@@ -618,7 +618,8 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   const opaque=late.filter(b=>materialsOf(b).every(m=>!m.transparent));
   bake?.add(opaque);bounce?.add(opaque.filter(b=>materialsOf(b).every(m=>!m.alphaTest)),[group]);probes?.add(group);clouds?.shade([group]);snowSurfaces([group]);if(live)addAlbedoOutput(group);
   await firstFrame;if(disposed)return;
-  await (post?post.compileAsync(group):renderer.compileAsync(group,camera,scene)).catch(()=>{});
+  // Shown for the moment the list is drawn up: three's WebGPU renderer makes nothing ready that is hidden.
+  group.visible=true;const made=post?post.compileAsync(group):renderer.compileAsync(group,camera,scene);group.visible=false;await made.catch(()=>{});
   if(post){
    const lights:T.Object3D[]=[];scene.traverse(o=>{if((o as T.Light).isLight)lights.push(o);});
    for(const batch of late){
@@ -633,7 +634,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    }
   }
   if(disposed)return;
-  group.visible=true;applyState();
+  group.visible=true;applyState();probes?.request(true);
   // Tests can read that the cars are in.
   canvas.dataset.cars='shown';
  };
