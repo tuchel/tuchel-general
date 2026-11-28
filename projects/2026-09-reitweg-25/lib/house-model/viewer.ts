@@ -529,9 +529,10 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    // The moving trace's scene knows no snow, rain or wet ground either: its light is left out while they last.
    const traced=snow.amount||raining||wet.value?undefined:motionTrace;
    const mirrored=mirror?timed('mirror',()=>mirror.render(low&&!!gpu)):undefined;post.render(still,renderer.toneMappingExposure,indoorOf(room),{eyeLevel:rig.eyeLevel,carry:carrying&&live&&level!=='upper'&&!snow.amount&&!raining&&!wet.value?live.generation:undefined,moving:!!traced?.valid});
-   // The mirror is drawn on every second moving frame (18 against 14.5 ms, M3 Max: every second one missed the
-   // screen's 16.7 ms): the trace takes its steps on the frames between, two at a time, so both cost about the same.
-   if(traced&&shows)for(let steps=low&&mirrored!==undefined?mirrored?0:2:1;steps>0;steps--){const sample=traced.step(shows.traceFrom,still&&!probes?.baking);if(sample)shows.traceDone(sample);}
+   // The mirror is drawn on every second moving frame, and costs about what a step of the trace does (3 ms each, M3
+   // Max, frames timed one by one): the trace steps on the frames between, so both kinds cost the same. With the pool
+   // in view a sample then takes twice as many frames.
+   if(traced&&shows&&!(low&&mirrored)){const sample=traced.step(shows.traceFrom,still&&!probes?.baking);if(sample)shows.traceDone(sample);}
    if(low)steer?.finish(performance.now());
    if(jitter)camera.clearViewOffset();
    fall();
