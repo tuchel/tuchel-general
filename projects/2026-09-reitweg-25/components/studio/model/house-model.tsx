@@ -36,6 +36,8 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   const q=qualityFromParam(new URLSearchParams(window.location.search).get('quality'))??detected;
   return q==='extreme'&&isPhone()?'detailed':q;
  });
+ // Smooth motion: Extreme's moving frames at a fixed half size (device-tier.ts, SMOOTH_MOTION); kept in the address.
+ const [smooth,setSmooth]=useState(()=>typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('motion')==='smooth');
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false),[plain,setPlain]=useState(false),[materials,setMaterials]=useState<'loading'|'ready'>('ready');
  // The preset that could not run here, when the model dropped to a lighter one.
  const [fellBack,setFellBack]=useState<Quality|false>(false);
@@ -104,7 +106,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
    drawn=!!webgpu;
    try{
     api.current=createHouseViewer(host.current,{
-     quality,extremeOnPhone:quality==='extreme'&&!computer,cars,webgpu,onSelect:r=>{setRegion(r);setPanel(null);},onReady:()=>setReady(true),onError:fail,onCapture:setCapture,onMaterials:setMaterials,
+     quality,extremeOnPhone:quality==='extreme'&&!computer,smooth,cars,webgpu,onSelect:r=>{setRegion(r);setPanel(null);},onReady:()=>setReady(true),onError:fail,onCapture:setCapture,onMaterials:setMaterials,
      onWander:setWandered,onHeading:deg=>{if(compass.current)compass.current.style.transform=`rotate(${deg}deg)`;},
      onRequest:()=>{const next=levelRef.current==='exterior'?'courtyard':'top';setView(next);setRegion(null);api.current?.view(next);},
     });
@@ -113,7 +115,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   }).catch(()=>{if(!cancelled)setFailed(true);});
   return()=>{cancelled=true;api.current?.dispose();api.current=null;};
   // The viewer is rebuilt only for a new preset.
- },[quality,plain,computer]);
+ },[quality,plain,computer,smooth]);
  // Keep the viewer in step with React state once it is ready (also after a rebuild).
  useEffect(()=>{if(!ready)return;const v=api.current;if(!v)return;v.setLevel(level);v.setRenovations(changes);v.setSun({enabled:true,...sun});if(view)apply(view,true);
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -155,6 +157,10 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   if(q===quality)return;saved.current=api.current?.snapshot()??null;setCapture(initialCapture);setReady(false);setFailed(false);setFellBack(false);setQuality(q);
   // A phone's Extreme is not kept in the address: opened again, or reloaded by a browser short of memory, the page starts in the phone's own setting.
   const url=new URL(window.location.href);if(q===detected||(q==='extreme'&&!computer))url.searchParams.delete('quality');else url.searchParams.set('quality',q);window.history.replaceState(null,'',url);
+ };
+ const chooseSmooth=(on:boolean)=>{
+  saved.current=api.current?.snapshot()??null;setCapture(initialCapture);setReady(false);setSmooth(on);
+  const url=new URL(window.location.href);if(on)url.searchParams.set('motion','smooth');else url.searchParams.delete('motion');window.history.replaceState(null,'',url);
  };
  // A lost 3D view can refuse to restart inside the same page, so a reload loads the page afresh, keeping the renovations.
  const reloadPage=()=>{
@@ -200,7 +206,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
     {panel==='floor'&&<FloorPanel level={level} onLevel={chooseLevel}/>}
     {panel==='changes'&&<div className="model-panel-body"><RenovationControls value={changes} onChange={setChanges} onFocus={focusRenovation} level={level} ready={ready&&!failed}/></div>}
     {panel==='light'&&<LightPanel day={sun.day} minutes={sun.minutes} onChange={setDate} snowing={quality==='model'?undefined:snowing} onSnowing={letItSnow} raining={quality==='model'?undefined:raining} onRaining={letItRain}/>}
-    {panel==='more'&&<MorePanel quality={quality} detected={detected} computer={computer} onQuality={chooseQuality} capture={capture} heavy={tiers[quality].photographic} eyeLevel={!!place} clouds={tiers[quality].clouds?clouds:undefined} onClouds={setClouds} neighbors={neighbors} onNeighbors={setNeighbors} sims={sims} onSims={setSims}
+    {panel==='more'&&<MorePanel quality={quality} detected={detected} computer={computer} onQuality={chooseQuality} smooth={smooth} onSmooth={quality==='extreme'&&computer?chooseSmooth:undefined} capture={capture} heavy={tiers[quality].photographic} eyeLevel={!!place} clouds={tiers[quality].clouds?clouds:undefined} onClouds={setClouds} neighbors={neighbors} onNeighbors={setNeighbors} sims={sims} onSims={setSims}
      onSave={limit=>{setPanel(null);void api.current?.saveImage(limit);}} onPhotograph={pano=>{setPanel(null);void api.current?.captures?.photograph(pano);}} onFilm={()=>{setPanel(null);if(place)chooseView('courtyard');api.current?.captures?.film();}}
      onExport={()=>{setPanel(null);void api.current?.captures?.exportModel();}} onBreeze={on=>api.current?.captures?.breeze(on)} onSound={on=>void api.current?.captures?.sound(on)} onAbout={()=>{setPanel(null);setAbout(true);}}/>}
    </section>}

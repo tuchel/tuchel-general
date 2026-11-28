@@ -106,3 +106,7 @@ export function qualityFromParam(value:string|null):Quality|undefined{
  if(value==='balanced')return 'balanced';
  if(value==='model'||value==='natural')return 'model';
 }
+/** Smooth motion (the More menu with Extreme on a computer, or `&motion=smooth`): moving frames at one fixed half size,
+ * never resized while the view moves, their softness taken back by sharpening the screen's copy. */
+export const SMOOTH_MOTION={scale:.5};
+export const smoothMotion=(tier:TierSettings):TierSettings=>tier.steerMotion?{...tier,steerMotion:false,motionScale:SMOOTH_MOTION.scale,crisp:true}:tier;

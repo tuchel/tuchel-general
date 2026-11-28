@@ -44,7 +44,7 @@ import {snowDrifts} from './snow-drift';
 import {snowSlabs} from './snow-slab';
 import {christmasTree} from './christmas-tree';
 import {createWalker,type WalkInput} from './walk';
-import {forWebGPU,lacking,tierFor,type Quality} from './device-tier';
+import {forWebGPU,lacking,smoothMotion,tierFor,type Quality} from './device-tier';
 import {createPerfReadout} from './perf-readout';
 import {neighborHouses} from './neighbors';
 import {renovationState,type RenovationState} from './renovation-data';
@@ -58,6 +58,8 @@ export type ViewerOptions={
  quality:Quality;
  /** On a phone, Extreme was chosen past the menu's warning (device-tier.ts, PHONE_EXTREME). */
  extremeOnPhone?:boolean;
+ /** Moving frames at one fixed half size, sharpened (device-tier.ts, SMOOTH_MOTION). */
+ smooth?:boolean;
  onSelect:(region:Region)=>void;onReady:()=>void;onError:()=>void;
  onCapture?:(state:CaptureState)=>void;
  /** The viewer asks to leave an eye-level view (Escape) or reset (Home). */
@@ -93,7 +95,7 @@ const SITE_CENTER=new T.Vector3(-5,0,8),SITE_RADIUS=70;
 
 export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const chosen=tierFor(options.quality,undefined,options.extremeOnPhone),gpu=options.webgpu;
- const tier=gpu?forWebGPU(chosen,new URLSearchParams(window.location.search).get('try')?.split(','),new URLSearchParams(window.location.search).get('without')?.split(',')):lacking(chosen,new URLSearchParams(window.location.search).get('without')?.split(',')),realistic=tier.quality!=='model';
+ const built=gpu?forWebGPU(chosen,new URLSearchParams(window.location.search).get('try')?.split(','),new URLSearchParams(window.location.search).get('without')?.split(',')):lacking(chosen,new URLSearchParams(window.location.search).get('without')?.split(',')),tier=options.smooth?smoothMotion(built):built,realistic=tier.quality!=='model';
  // What the WebGPU renderer cannot draw yet is left out there: of the image passes all but corner shading, the averaging of still frames and the finish (post-gpu.ts).
  drawWithNodes(gpu?.tsl&&{...gpu.tsl,PhysicalLightingModel:gpu.PhysicalLightingModel});
  // Whether to try for a screen brighter than white (hdr.ts).
