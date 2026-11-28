@@ -55,9 +55,9 @@ const move=(steer,seconds,gl,cost)=>{const drawn=[];let now=steer.clock??0;
  // frames is left alone for a minute, then two, four and eight.
  const long=count(move(createMotionResolution({gl:undefined,timer:null,initial:.7}),600,undefined,cost));
  assert(long>=2&&long<=4,`${long} tries in ten minutes`);assert(M.retry===60000&&M.longest===480000);
- // Only that step is left alone: a view that got lighter climbs again at once.
+ // Only that step is left alone, and another view starts afresh: one that is lighter climbs again at once.
  {const changing=createMotionResolution({gl:undefined,timer:null,initial:.7});move(changing,12,undefined,cost);move(changing,6,undefined,s=>cost(s)+8);
-  const lower=changing.scale,back=move(changing,6,undefined,cost);assert(lower<holds&&back.at(-1)===holds,`from ${lower} back to ${holds} within 6 s`);}
+  const lower=changing.scale;changing.forget();const back=move(changing,6,undefined,cost);assert(lower<holds&&back.at(-1)===holds,`from ${lower} back to ${holds} within 6 s`);}
  // Processor-bound frames: lowering the resolution would not help, so it does not.
  const cpuBound=createMotionResolution({gl:undefined,timer:null,initial:.85});let now=0;
  for(let i=0;i<300;i++){cpuBound.start(now);cpuBound.finish(now+30);now+=33.3;}
@@ -95,6 +95,7 @@ const move=(steer,seconds,gl,cost)=>{const drawn=[];let now=steer.clock??0;
 {
  const read=f=>fs.readFileSync(`lib/house-model/${f}`,'utf8'),viewer=read('viewer.ts'),tiers=read('device-tier.ts');
  assert(/extreme:\{[^}]*steerMotion:true/.test(tiers)&&/detailed:\{[^}]*steerMotion:false/.test(tiers),'Extreme steers');
+ assert(/const view=\(key:Viewpoint\|Place,instant=false\)=>\{\s*steer\?\.forget\(\);/.test(viewer)&&/setLevel:\(l:Level\)=>\{steer\?\.forget\(\);/.test(viewer),'a change of view or floor starts afresh');
  assert(/createMotionResolution\(/.test(viewer)&&/steer\?\.start\(/.test(viewer)&&/steer\?\.finish\(/.test(viewer)&&/steer\?\.rest\(/.test(viewer),'the viewer brackets moving frames');
  assert(/scaleFor=\(moving:boolean\)=>moving\?\(steer\?\.scale\?\?tier\.motionScale\):1/.test(viewer),'moving frames at the steered scale, resting ones at full');
  assert(/get motionScale\(\)/.test(viewer),'the readout shows the scale in use');

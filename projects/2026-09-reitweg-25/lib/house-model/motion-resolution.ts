@@ -73,6 +73,8 @@ export function createMotionResolution(options:{gl:Queries|undefined;timer:Timer
    if(open&&gl&&timer){gl.endQuery(timer.TIME_ELAPSED_EXT);pending.push({query:open,step});open=null;}
    const last=intervals.at(-1);if(last!==undefined&&now-started>.8*last)busy++;
   },
+  /** Another view, with another cost: steps up that dropped frames in the last one may be tried again. */
+  forget(){failed=-1;blockedUntil=0;block=retry;},
   /** The view came to rest: the next moving frame starts a new run, so the pause is not a slow frame. */
   rest(){lastStart=NaN;intervals=[];busy=0;},
   dispose(){if(gl)for(const {query} of pending)gl.deleteQuery(query);pending.length=0;},
