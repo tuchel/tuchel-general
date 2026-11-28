@@ -346,7 +346,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  };
  const leaveEyeLevel=()=>{if(!place)return;place=undefined;if(woods)woods.visible=false;pressed.clear();Object.assign(walkInput,{forward:0,strafe:0,run:false});lookRate.x=lookRate.y=0;room=roomTarget=1;lighting?.setRoom(1);if(grass){grass.hide();live?.invalidate();}fitShadowToView();};
  const view=(key:Viewpoint|Place,instant=false)=>{
-  captures?.stop();
+  steer?.forget();captures?.stop();
   if(key in places){
    const p=places[key as Place];place=key as Place;if(woods)woods.visible=true;
    rig.enterEyeLevel(new T.Vector3(...p.position),new T.Vector3(...p.target));walker.reset();walkAnchor.copy(rig.lens.position);placeStart.copy(rig.lens.position);wandered=false;options.onWander?.(false);
@@ -684,7 +684,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  return {
   view,focus,saveImage,
   zoom:(factor:number)=>{captures?.stop();rig.zoomBy(factor);changed();},
-  setLevel:(l:Level)=>{captures?.stop();leaveEyeLevel();const floorChanged=l!==level;level=l;applyState();if(floorChanged)controls.target.y=l==='basement'?-2:l==='upper'?3.1:1;rig.project();changed();},
+  setLevel:(l:Level)=>{steer?.forget();captures?.stop();leaveEyeLevel();const floorChanged=l!==level;level=l;applyState();if(floorChanged)controls.target.y=l==='basement'?-2:l==='upper'?3.1:1;rig.project();changed();},
   setRenovations:(state:RenovationState)=>{captures?.stop();renovations={...state};applyState();},
   // The trees and the snow follow the date (seasonTrees, relight); with the sun study off the trees stand in midsummer leaf.
   setSun:(next:SunStudy):LightReading|undefined=>{if(!lighting)return;study=next;const r=relight(),day=study.enabled?study.day:initialSunStudy.day;if(foliage&&day!==season){season=day;seasonTrees(scene,foliage,day);renderer.shadowMap.needsUpdate=true;motionTrace?.invalidate();live?.invalidate();}fitShadowToView();clearTimeout(sunSettle);sunSettle=setTimeout(()=>{void motionTrace?.relight();bounce?.request();probes?.request();live?.relight();changed();},SUN_SETTLE);changed();return r;},
