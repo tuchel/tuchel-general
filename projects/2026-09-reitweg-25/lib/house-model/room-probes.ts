@@ -143,10 +143,11 @@ export function createRoomProbes(renderer:T.WebGLRenderer,scene:T.Scene,receiver
  let boxes:ReturnType<typeof roomBoxes>|undefined,dirty=true,room=-1,face=0;let stale=true,making=false;const done=new Set<number>();
  const from=new T.Vector3();
  return {
-  /** Bakes again: a new sun, or renovations changed what is in the rooms. */
-  request:()=>{dirty=true;},
+  /** Bakes again: a new sun, or renovations changed what is in the rooms. `arrived`: something new is shown, to be made
+   * ready for the faces first. */
+  request:(arrived=false)=>{dirty=true;if(arrived)stale=true;},
   /** Something that arrives after the house (the garage's cars) reflects its room too, and is baked into it. */
-  add:(root:T.Object3D)=>{receive(root);dirty=true;stale=true;},
+  add:(root:T.Object3D)=>{receive(root);dirty=true;},
   /** One cube face of the next probe; call in the whole-house view only. True when a room's map was swapped in. */
   step(camera:T.Camera){
    if(dirty){boxes=roomBoxes(rooms,solids());dirty=false;done.clear();room=-1;
@@ -161,7 +162,7 @@ export function createRoomProbes(renderer:T.WebGLRenderer,scene:T.Scene,receiver
    const target=renderer.getRenderTarget(),active=uniforms.uRoomActive.value,shadows=renderer.shadowMap.autoUpdate;
    // A cube face is another kind of target than the view's, for which three's WebGPU renderer prepares every material
    // again: at the first face that held the page 2 s (M3 Max). In the background first, with nothing culled, and
-   // again for what arrives after the house.
+   // again when something arrives after the house.
    if(gpu&&(stale||making)){
     if(!making){
      stale=false;making=true;const culled:T.Object3D[]=[];scene.traverse(o=>{if(o.frustumCulled){culled.push(o);o.frustumCulled=false;}});

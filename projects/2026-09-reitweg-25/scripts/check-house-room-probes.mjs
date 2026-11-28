@@ -58,7 +58,10 @@ for(const [i,room] of rooms.entries()){
 // drawn until then.
 {const probes=fs.readFileSync('lib/house-model/room-probes.ts','utf8');
  assert(/if\(gpu&&\(stale\|\|making\)\)\{[^]*?renderer\.setRenderTarget\(cube,0\);[^]*?renderer\.compileAsync\(scene,eye\.children\[0\] as T\.Camera\)[^]*?return false;\}/.test(probes)&&/frustumCulled=false/.test(probes),'made ready before the first face');
- // What arrives after the house (furniture, the garage's cars) was not there to be made ready, and the next face
- // built it in one frame all the same (1.7 s): each arrival is made ready too.
- assert(/add:\(root:T\.Object3D\)=>\{receive\(root\);dirty=true;stale=true;\}/.test(probes),'and again for what arrives later');}
+ // The garage's cars arrive after the house and stay hidden until they are ready, so they were in neither that pass
+ // nor, under WebGPU, the view's own (three skips what is hidden): the garage's first face built their dozen materials
+ // in one frame, 1.7 s. They are shown for the moment each list is drawn up, and the faces wait for theirs.
+ const viewer=fs.readFileSync('lib/house-model/viewer.ts','utf8');
+ assert(/request:\(arrived=false\)=>\{dirty=true;if\(arrived\)stale=true;\}/.test(probes)&&/group\.visible=true;applyState\(\);probes\?\.request\(true\);/.test(viewer),'made ready again once the cars are shown');
+ assert(/group\.visible=true;const made=post\?post\.compileAsync\(group\):renderer\.compileAsync\(group,camera,scene\);group\.visible=false;await made\.catch\(\(\)=>\{\}\);/.test(viewer),'and for the view while they are still hidden');}
 console.log(`Passed: ${rooms.length} rooms boxed by their walls (${rooms.map((r,i)=>{const s=boxes[i].box.getSize(new T.Vector3());return `${r.id} ${s.x.toFixed(1)}×${s.z.toFixed(1)}×${s.y.toFixed(1)}`;}).join(', ')} m); reflections line up with the wall they meet and survive the map's layout.`);
