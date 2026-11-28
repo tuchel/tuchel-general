@@ -29,7 +29,7 @@ export function createMoveTrace(options:{renderer:unknown;scene:T.Scene;camera:T
  const prepare=async()=>{
   const mine=turn;preparing=true;
   try{
-   const [{photographicScene},{WebGPUPathTracer},{treesInBackground}]=await Promise.all([import('./photographic-scene'),import('three-gpu-pathtracer/webgpu'),import('./live-trace-webgpu')]);
+   const [{photographicScene},{WebGPUPathTracer},{treesInBackground},{setSceneSpread}]=await Promise.all([import('./photographic-scene'),import('three-gpu-pathtracer/webgpu'),import('./live-trace-webgpu'),import('./spread-scene')]);
    // Without the close grass, which comes and goes with every eye-level view: the lawn under it gives the same broad
    // light, and the scene need not be converted again at each change of view (0.9 s with the page held, M3 Max).
    const sky=await lighting.equirectGPU(),made=await photographicScene(scene,sky,new AbortController().signal,()=>{},{maxDistance:120,origin:new T.Vector3(-5,0,8),sunScale:lighting.sunThroughClouds,instances:true,leave:o=>o.name==='eye-level-grass'});
@@ -37,7 +37,9 @@ export function createMoveTrace(options:{renderer:unknown;scene:T.Scene;camera:T
    if(disposed||mine!==turn){made.dispose();sky.dispose();return;}
    const t=new WebGPUPathTracer(options.renderer as never);
    Object.assign(t,{maxBounces:asked.bounces,maxTransparentBounces:4,renderDelay:0,minSamples:0,fadeDuration:0,dynamicLowRes:false,synchronizeRenderSize:false,maxSamples:0,filterGlossyFactor:.5});
-   t.setSize(asked.width,asked.height);view.copy(camera);t.setScene(made.scene,view);
+   t.setSize(asked.width,asked.height);view.copy(camera);
+   // In steps with frames drawn between them (spread-scene.ts): in one go it held the page 0.9 s (M3 Max).
+   if(!await setSceneSpread(t,made.scene,view,()=>new Promise(r=>setTimeout(r,20)),()=>disposed||mine!==turn)){t.dispose();made.dispose();sky.dispose();return;}
    local=made;environment=sky;tracer=t as unknown as typeof tracer;age=0;options.ready();
   }finally{preparing=false;}
  };
