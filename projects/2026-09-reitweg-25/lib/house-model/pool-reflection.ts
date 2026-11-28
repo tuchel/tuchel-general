@@ -89,16 +89,17 @@ export function createPoolReflection(renderer:T.WebGLRenderer,scene:T.Scene,came
   setSize:(width:number,height:number)=>{full[0]=width*POOL_MIRROR.scale;full[1]=height*POOL_MIRROR.scale;size();},
   /** The mirror's camera for this frame, or undefined when the pool is out of view (draws only what it can see use it). */
   prepare:(spare=false)=>{if(!visible()||held(spare))return undefined;aim();return mirror;},
-  /** Draws the mirror image for the current camera; call before the frame. */
+  /** Draws the mirror image for the current camera; call before the frame. True when drawn, false when the one
+   * before was kept, undefined with the pool out of view. */
   render:(spare=false)=>{
    if(!visible()){uniforms.uMirrorReady.value=0;return;}
-   if(held(spare)){turn++;return;}
+   if(held(spare)){turn++;return false;}
    aim();turn=1;
    const shown=water.map(o=>o.visible),previous=renderer.getRenderTarget(),autoUpdate=renderer.shadowMap.autoUpdate;
    water.forEach(o=>{o.visible=false;});renderer.shadowMap.autoUpdate=false;
    renderer.setRenderTarget(target);renderer.clear();renderer.render(scene,mirror);
    renderer.setRenderTarget(previous);renderer.shadowMap.autoUpdate=autoUpdate;water.forEach((o,i)=>{o.visible=shown[i];});
-   uniforms.uMirrorReady.value=1;
+   uniforms.uMirrorReady.value=1;return true;
   },
   dispose:()=>target.dispose(),
  };
