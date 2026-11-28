@@ -11,7 +11,7 @@ assert(/const built=gpu\?forWebGPU\(chosen,new URLSearchParams\(window\.location
 // Extreme on a computer is drawn by it wherever the browser gives a WebGPU adapter; `?renderer=webgl` keeps WebGL there,
 // a browser without an adapter gets WebGL, and a WebGPU viewer that fails starts again on WebGL at the same preset.
 assert(page.includes("const asked=new URLSearchParams(window.location.search).get('renderer'),own=asked!=='webgpu'&&asked!=='webgl'&&quality==='extreme'&&computer&&!plain;")&&/const webgpu=asked==='webgpu'\|\|own\?await Promise\.all\(\[import\('three\/webgpu'\),import\('three\/tsl'\),import\('three\/addons\/objects\/SkyMesh\.js'\),/.test(page),'chosen for Extreme');
-assert(page.includes('.then(([gpu,tsl,{SkyMesh},{ao},{bloom},adapter])=>own&&!adapter?undefined:({')&&page.includes('if(drawn&&own){setPlain(true);setReady(false);return;}')&&page.includes('},[quality,plain,computer]);'),'with WebGL to fall back on');
+assert(page.includes('.then(([gpu,tsl,{SkyMesh},{ao},{bloom},adapter])=>own&&!adapter?undefined:({')&&page.includes('if(drawn&&own){setPlain(true);setReady(false);return;}')&&page.includes('},[quality,plain,computer,smooth]);'),'with WebGL to fall back on');
 // It has no device until `init` resolves: sky light and the first frame wait for it, and the canvas says which backend
 // it runs on.
 assert(/const device=gpu\?\(renderer as unknown as \{init\(\):Promise<unknown>\}\)\.init\(\)\.then\(\(\)=>\{canvas\.dataset\.renderer=/.test(viewer));
