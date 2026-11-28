@@ -147,6 +147,10 @@ const poolCode=fs.readFileSync('lib/house-model/pool-reflection.ts','utf8');
 assert(/image=texture\(target\.texture,vec2\(uv\.x,uv\.y\.oneMinus\(\)\)\)\.rgb;\s*slots\.indirect\.push\(context=>context\.radiance\.assign\(mix\(context\.radiance,image,ready\)\)\);/.test(poolCode)&&/mirror\.coordinateSystem=camera\.coordinateSystem;\s*clip\.multiplyScalar\(\(deep\?1:2\)\/clip\.dot\(q\)\);e\[2\]=clip\.x;e\[6\]=clip\.y;e\[10\]=deep\?clip\.z:clip\.z\+1;/.test(poolCode));
 // While the view moves the mirror image is redrawn every `pace` frames there and kept in between, with the view it was drawn for.
 assert(/pace:2/.test(poolCode)&&/const held=\(spare:boolean\)=>spare&&uniforms\.uMirrorReady\.value===1&&turn%POOL_MIRROR\.pace!==0;/.test(poolCode)&&/mirror\?\.prepare\(low&&!!gpu\)/.test(viewer)&&/mirror\.render\(low&&!!gpu\)/.test(viewer),'the pool mirror spared in motion');
+// Moving frames then cost in turn 18 and 14.5 ms (M3 Max): every second one missed the screen's 16.7 ms. The moving ray
+// trace takes its steps on the frames between, two at a time, and none on a frame that draws the mirror, so both kinds
+// of frame cost about the same; with the pool out of view it steps once a frame as before.
+assert(/if\(held\(spare\)\)\{turn\+\+;return false;\}/.test(poolCode)&&/uniforms\.uMirrorReady\.value=1;return true;/.test(poolCode)&&/const mirrored=mirror\?timed\('mirror',\(\)=>mirror\.render\(low&&!!gpu\)\):undefined;/.test(viewer)&&/for\(let steps=low&&mirrored!==undefined\?mirrored\?0:2:1;steps>0;steps--\)\{const sample=traced\.step\(/.test(viewer),'the moving trace steps between the mirror\'s frames');
 // The net of light on the pool's floor, as nodes.
 assert(/key:'pool-caustics',[\s\S]*?\},variant:'',nodes:slots=>\{[\s\S]*?fn causticNet\(p:vec2<f32>,t:f32\)->f32/.test(surfaces));
 // Room reflections and the softened sun shadow, as nodes: the rooms' maps as layers read by octahedral direction, and
@@ -202,7 +206,7 @@ assert(chain.includes('carries:(camera:T.Camera,generation:number)=>!!light&&lig
 // `&moveTrace=WxHxBOUNCESxFRAMES` sets its size for a test.
 {const view=fs.readFileSync('lib/house-model/viewer.ts','utf8'),move=fs.readFileSync('lib/house-model/move-trace.ts','utf8');
  assert(/extreme:\{[^\n]*moveTrace:true/.test(tierCode)&&/detailed:\{[^\n]*moveTrace:false/.test(tierCode)&&/PHONE_EXTREME=\{[^\n]*moveTrace:false/.test(tierCode)&&/export const WEBGPU_PENDING=\['treeOcclusion','crisp'\] as const;/.test(tierCode),'a part of Extreme');
- assert(view.includes('const tracing=gpu&&lighting&&camera instanceof T.PerspectiveCamera?moveTraceAsked(tier.moveTrace):undefined;')&&view.includes('if(traced&&shows){const sample=traced.step(shows.traceFrom,still&&!probes?.baking);if(sample)shows.traceDone(sample);}')&&view.includes('?live.generation:undefined,moving:!!traced?.valid});')&&view.includes('motionTrace?.dispose();'),'only where asked for');
+ assert(view.includes('const tracing=gpu&&lighting&&camera instanceof T.PerspectiveCamera?moveTraceAsked(tier.moveTrace):undefined;')&&view.includes('{const sample=traced.step(shows.traceFrom,still&&!probes?.baking);if(sample)shows.traceDone(sample);}')&&view.includes('?live.generation:undefined,moving:!!traced?.valid});')&&view.includes('motionTrace?.dispose();'),'only where asked for');
  assert(move.includes(".get('moveTrace')")&&move.includes('new WebGPUPathTracer(options.renderer as never)')&&!/^import .*(pathtracer|live-trace-webgpu|photographic-scene)/m.test(move),'on the renderer\'s own device, loaded only when asked for');
  // A sample is traced over several frames for the view it started from; what it changed against that view's frame,
  // both read broadly, becomes the kept ratio, blended with the one before where that saw the same place.
