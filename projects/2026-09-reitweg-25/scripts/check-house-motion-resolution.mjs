@@ -50,7 +50,14 @@ const move=(steer,seconds,gl,cost)=>{const drawn=[];let now=steer.clock??0;
  const cost=s=>4+16*s*s,steer=createMotionResolution({gl:undefined,timer:null,initial:.7});
  const drawn=move(steer,12,undefined,cost),holds=Math.max(...M.steps.filter(s=>cost(s)<=1000/60));
  assert.equal(drawn.at(-1),holds,`settles at ${holds}, the largest that holds 60 frames a second`);
- const tries=drawn.filter((s,i)=>i&&s>holds&&drawn[i-1]===holds).length;assert(tries<=3,`tries the step above ${tries} times in 12 s`);
+ const count=d=>d.filter((s,i)=>i&&s>holds&&d[i-1]===holds).length,tries=count(drawn);assert(tries<=1,`tries the step above ${tries} times in 12 s`);
+ // One resolution is held: each try is two changes of size and half a second of dropped frames, so a step that dropped
+ // frames is left alone for a minute, then two, four and eight.
+ const long=count(move(createMotionResolution({gl:undefined,timer:null,initial:.7}),600,undefined,cost));
+ assert(long>=2&&long<=4,`${long} tries in ten minutes`);assert(M.retry===60000&&M.longest===480000);
+ // Only that step is left alone: a view that got lighter climbs again at once.
+ {const changing=createMotionResolution({gl:undefined,timer:null,initial:.7});move(changing,12,undefined,cost);move(changing,6,undefined,s=>cost(s)+8);
+  const lower=changing.scale,back=move(changing,6,undefined,cost);assert(lower<holds&&back.at(-1)===holds,`from ${lower} back to ${holds} within 6 s`);}
  // Processor-bound frames: lowering the resolution would not help, so it does not.
  const cpuBound=createMotionResolution({gl:undefined,timer:null,initial:.85});let now=0;
  for(let i=0;i<300;i++){cpuBound.start(now);cpuBound.finish(now+30);now+=33.3;}
@@ -77,12 +84,12 @@ const move=(steer,seconds,gl,cost)=>{const drawn=[];let now=steer.clock??0;
  assert(steer.scale>=.7,'rests do not count as slow frames');
 }
 // Each move starts with slow frames whatever the scale (the buffers change size, the moving parts start): they are not
-// counted, and a failed step up is tried again within 16 s however often it failed.
+// counted.
 {
  const steer=createMotionResolution({gl:undefined,timer:null,initial:.85});let now=0;
  for(let r=0;r<10;r++){for(let i=0;i<60;i++){steer.start(now);steer.finish(now+5);now+=i<14?20:1000/60;}steer.rest();now+=2000;}
  assert(steer.scale>=.85,'the slow start of each move does not lower the resolution');
- assert(M.settle>=14&&/block=Math\.min\(block\*2,16000\)/.test(fs.readFileSync('lib/house-model/motion-resolution.ts','utf8')));
+ assert(M.settle>=14);
 }
 // The wiring: Extreme steers; moving frames use the steered scale; resting frames full resolution; the readout shows it.
 {
