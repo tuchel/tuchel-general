@@ -36,8 +36,8 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   const q=qualityFromParam(new URLSearchParams(window.location.search).get('quality'))??detected;
   return q==='extreme'&&isPhone()?'detailed':q;
  });
- // Smooth motion: Extreme's moving frames at a fixed half size (device-tier.ts, SMOOTH_MOTION); kept in the address.
- const [smooth,setSmooth]=useState(()=>typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('motion')==='smooth');
+ // Smooth motion: Extreme's moving frames at a fixed half size (device-tier.ts, SMOOTH_MOTION), unless turned off (`&motion=steered`).
+ const [smooth,setSmooth]=useState(()=>typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('motion')!=='steered');
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false),[plain,setPlain]=useState(false),[materials,setMaterials]=useState<'loading'|'ready'>('ready');
  // The preset that could not run here, when the model dropped to a lighter one.
  const [fellBack,setFellBack]=useState<Quality|false>(false);
@@ -160,7 +160,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  };
  const chooseSmooth=(on:boolean)=>{
   saved.current=api.current?.snapshot()??null;setCapture(initialCapture);setReady(false);setSmooth(on);
-  const url=new URL(window.location.href);if(on)url.searchParams.set('motion','smooth');else url.searchParams.delete('motion');window.history.replaceState(null,'',url);
+  const url=new URL(window.location.href);if(on)url.searchParams.delete('motion');else url.searchParams.set('motion','steered');window.history.replaceState(null,'',url);
  };
  // A lost 3D view can refuse to restart inside the same page, so a reload loads the page afresh, keeping the renovations.
  const reloadPage=()=>{

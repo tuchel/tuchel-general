@@ -103,9 +103,9 @@ const move=(steer,seconds,gl,cost)=>{const drawn=[];let now=steer.clock??0;
  assert(/const gl=gpu\?undefined:renderer\.getContext\(\) as WebGL2RenderingContext;steer=createMotionResolution\(\{gl,timer:perf\|\|!gl\?null:/.test(viewer),'WebGPU steers by frame intervals');
  assert(!/WEBGPU_PENDING=\[[^\]]*'steerMotion'/.test(tiers),'steering is on under WebGPU');
 }
-// Smooth motion (Extreme on a computer, the More menu or `&motion=smooth`): moving frames at one fixed half size, never
+// Smooth motion (Extreme on a computer; the default, turned off in the More menu or by `&motion=steered`): moving frames at one fixed half size, never
 // resized or retried while the view moves, with the softness of the smaller frames taken back by sharpening the
-// screen's copy. The steering is the default.
+// screen's copy.
 {
  await build({entryPoints:['lib/house-model/device-tier.ts'],outdir:'tmp/motion-resolution-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'error'});
  const {smoothMotion,forWebGPU,tiers,SMOOTH_MOTION}=await import('../tmp/motion-resolution-check/device-tier.mjs');
@@ -113,7 +113,7 @@ const move=(steer,seconds,gl,cost)=>{const drawn=[];let now=steer.clock??0;
  assert(SMOOTH_MOTION.scale===.5&&smooth.motionScale===.5&&smooth.steerMotion===false&&smooth.crisp===true&&forWebGPU(tiers.extreme).steerMotion===true&&forWebGPU(tiers.extreme).crisp===false,'half size, held, sharpened');
  assert.equal(smoothMotion(tiers.detailed),tiers.detailed,'only where the resolution is steered');
  const read=f=>fs.readFileSync(f,'utf8'),viewer=read('lib/house-model/viewer.ts'),page=read('components/studio/model/house-model.tsx'),panels=read('components/studio/model/model-panels.tsx');
- assert(/options\.smooth\?smoothMotion\(/.test(viewer)&&/get\('motion'\)==='smooth'/.test(page)&&/smooth,/.test(page)&&/\[quality,plain,computer,smooth\]/.test(page),'asked for in the address, and the viewer is rebuilt for it');
+ assert(/options\.smooth\?smoothMotion\(/.test(viewer)&&/get\('motion'\)!=='steered'/.test(page)&&/if\(on\)url\.searchParams\.delete\('motion'\);else url\.searchParams\.set\('motion','steered'\)/.test(page)&&/smooth,/.test(page)&&/\[quality,plain,computer,smooth\]/.test(page),'asked for in the address, and the viewer is rebuilt for it');
  assert(/p\.onSmooth&&<button aria-pressed=\{p\.smooth\}.*>Smooth motion<\/button>/.test(panels)&&/onSmooth=\{quality==='extreme'&&computer\?/.test(page),'offered in the More menu with Extreme on a computer');
 }
 console.log(`Passed: measured by the graphics card, a heavy view settles at the largest scale that fits ${M.budget.toFixed(1)} ms with ${Math.round((1-M.headroom)*100)}% to spare, a light one climbs to full resolution a step each ${M.period} ms, and the heaviest stays at ${M.steps[0]}; by frame intervals alone, the largest scale that holds 60 frames a second, with failed steps up not retried at once; processor-bound frames and rests change nothing.`);
