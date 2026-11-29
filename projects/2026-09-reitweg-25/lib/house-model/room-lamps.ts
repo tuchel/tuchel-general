@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {addShaderFeature,after,before,materialsOf} from './shader-features';
+import {addShaderFeature,after,before,hasShaderFeature,materialsOf} from './shader-features';
 
 /**
  * The rooms' own lamps (ceiling-lights.ts, FIXTURE_LIGHTS) lit inside the surfaces' shaders, as one loop over a short
@@ -21,7 +21,9 @@ export function roomLamps(root:T.Object3D,lamps:Lamp[]){
  const coneCos=Math.cos(ROOM_LAMP.angle),penumbraCos=Math.cos(ROOM_LAMP.angle*(1-ROOM_LAMP.penumbra));
  const patched=new Set<T.Material>();
  if(n)root.traverse(o=>{for(const m of materialsOf(o)){
-  if(patched.has(m)||!(m instanceof T.MeshStandardMaterial)||m.transparent)continue;patched.add(m);
+  // Not the leaves: no room lamp reaches a tree, and their shaders already carry the backlit glow for every scene
+  // light (foliage.ts); with the lamp loop on top, Safari's WebGPU drew no leaf at all (bare trees in midsummer).
+  if(patched.has(m)||!(m instanceof T.MeshStandardMaterial)||m.transparent||m.userData.foliage||hasShaderFeature(m,'leaf-translucency'))continue;patched.add(m);
   addShaderFeature(m,{key:'room-lamps',variant:'',last:true,compile:shader=>{
    Object.assign(shader.uniforms,uniforms);
    // World position from the view-space one three has just made, instancing and batching included.

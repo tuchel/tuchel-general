@@ -1,4 +1,5 @@
 import * as T from 'three';
+import type {TreeKind} from './foliage';
 import {sitePoint as s,planPoint as p} from './site-data';
 import {GARAGE_APRON,BIN_PATH,BIN_PATH_WIDTH,OLD_WALL_LINE,FORECOURT_LAWN,GARAGE_BEDS,ISLAND_LAWN,garagePoint,meet} from './front-garage';
 
@@ -11,6 +12,20 @@ export const entranceWidth=1.35;
 export const drivewayFootprint=[s(359,489),[-31.9,-2.50],[-30.2,-1.82],[-28.5,-1.15],[-27.1,-.95],[-26.3,-1.22],[-26.1,-2.59],[-24.95,-2.88],[-24.65,-1.4],p(116,535),s(498,541),s(477,716),s(337,707)] as [number,number][];
 export const roadsideInset=[[336,399],[365,422],[346,610],[246,626]].map(([x,z])=>s(x,z));
 export const drivewayIsland=[[-33.3,-4.40],[-31.6,-3.75],[-29.3,-2.90],[-27.2,-2.15],[-26.65,-1.7],[-27.1,-1.12],[-28.5,-1.32],[-30.2,-1.99],[-31.9,-2.67],[-33.3,-2.9]];
+/** Trees and a shrub along the walk that the owner's photographs show (the walk from the pedestrian gate in summer,
+ * autumn and snow, the drive from both ends and from the guest roof, the frontage from the lane): world metres. Two
+ * slender broadleaves in the bed along the guest wing's gable, their crowns up near its ridge; a Japanese-style pine in
+ * the island between walk and drive, its trunk bending toward the walk; and a small multi-stemmed tree in the bed north
+ * of the walk, just inside the gate. As garden trees: [x, z, crown radius, height, kind, tint, lean]. */
+const site=(x:number,z:number):[number,number]=>[x*181/12+874,z*181/12+531.5];
+export const ENTRANCE_TREES:(readonly [number,number,number,number,TreeKind,undefined,readonly [number,number]])[]=([
+ [-23.7,-.65,1.7,6.5,'broadleaf',[0,-.4]],[-22.3,-.55,1.6,6.2,'broadleaf',[.1,-.35]],
+ [-30.4,-2.7,2.4,4.8,'pine',[.4,-.7]],[-31.3,-6.3,1.3,4,'broadleaf',[0,-.3]],
+] as [number,number,number,number,TreeKind,[number,number]][]).map(([x,z,r,h,kind,lean])=>[...site(x,z),r,h,kind,undefined,lean] as const);
+/** Rounded evergreen shrubs, [x, z, radius, height], world metres: a rhododendron about 1.7 m tall and 1.9 m across in
+ * the island just inside the gate, and two lower ones north of the gate, behind the grasses (the walk photographed
+ * toward the gate). */
+export const ENTRANCE_SHRUBS:[number,number,number,number][]=[[-32.4,-3.27,.95,1.7],[-30.1,-7.05,.9,1.5],[-28.9,-6.45,.75,1.3]];
 export function insideEntrancePolygon(x:number,z:number,points:number[][]){let yes=false;for(let i=0,j=points.length-1;i<points.length;j=i++){const a=points[i],b=points[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])yes=!yes;}return yes;}
 function ribbon(points:[number,number][],width:number){
  const sides=[-1,1].map(side=>points.map((q,i)=>{const before=points[Math.max(0,i-1)],after=points[Math.min(points.length-1,i+1)];const normals=[];for(const [a,b] of [[before,q],[q,after]]){const len=Math.hypot(b[0]-a[0],b[1]-a[1]);if(len)normals.push(new T.Vector2(-(b[1]-a[1])/len,(b[0]-a[0])/len));}const n=normals.reduce((v,n)=>v.add(n),new T.Vector2()).normalize();const reach=width/2/Math.max(.5,n.dot(normals[0]));return [q[0]+side*n.x*reach,q[1]+side*n.y*reach] as [number,number];}));return [...sides[0],...sides[1].reverse()];
