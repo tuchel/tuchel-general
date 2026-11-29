@@ -77,6 +77,10 @@ export const treePositions:readonly (readonly [number,number,number,number?,Tree
  [690,858,2.7],[747,881,2],[793,895,2],[841,904,1.8],[931,918,1.4],[967,905,1.5],[992,929,1.4],[1045,934,1.4],
  [579,878,1.7],[357,846,1.4],[308,839,1.3],[256,833,1.3],[246,690,3.9]
 ];
+/** Garden trees from the grounds plan that the owner's photographs do not show, in site-plan units: left out of the model.
+ * Their entries stay in treePositions so that every other tree keeps its own build. North of the pedestrian gate the
+ * photographs show rounded shrubs rather than the plan's tree (ENTRANCE_SHRUBS, entrance-garden.ts). */
+export const UNSEEN_TREES:[number,number][]=[[421,426]];
 export const viewpoints = {
  courtyard:{label:'Courtyard',position:[24,25,44],target:[-10,1,9],span:36},
  east:{label:'East garden',position:[48,20,21],target:[-1,2,1],span:41},

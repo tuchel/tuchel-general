@@ -22,9 +22,10 @@ export const ENTRANCE_TREES:(readonly [number,number,number,number,TreeKind,unde
  [-23.7,-.65,1.7,6.5,'broadleaf',[0,-.4]],[-22.3,-.55,1.6,6.2,'broadleaf',[.1,-.35]],
  [-30.4,-2.7,2.4,4.8,'pine',[.4,-.7]],[-31.3,-6.3,1.3,4,'broadleaf',[0,-.3]],
 ] as [number,number,number,number,TreeKind,[number,number]][]).map(([x,z,r,h,kind,lean])=>[...site(x,z),r,h,kind,undefined,lean] as const);
-/** A rounded evergreen shrub (rhododendron), about 1.7 m tall and 1.9 m across, in the island just inside the gate:
- * [x, z, radius, height], world metres. */
-export const ENTRANCE_SHRUBS:[number,number,number,number][]=[[-32.4,-3.27,.95,1.7]];
+/** Rounded evergreen shrubs, [x, z, radius, height], world metres: a rhododendron about 1.7 m tall and 1.9 m across in
+ * the island just inside the gate, and two lower ones north of the gate, behind the grasses (the walk photographed
+ * toward the gate). */
+export const ENTRANCE_SHRUBS:[number,number,number,number][]=[[-32.4,-3.27,.95,1.7],[-30.1,-7.05,.9,1.5],[-28.9,-6.45,.75,1.3]];
 export function insideEntrancePolygon(x:number,z:number,points:number[][]){let yes=false;for(let i=0,j=points.length-1;i<points.length;j=i++){const a=points[i],b=points[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])yes=!yes;}return yes;}
 function ribbon(points:[number,number][],width:number){
  const sides=[-1,1].map(side=>points.map((q,i)=>{const before=points[Math.max(0,i-1)],after=points[Math.min(points.length-1,i+1)];const normals=[];for(const [a,b] of [[before,q],[q,after]]){const len=Math.hypot(b[0]-a[0],b[1]-a[1]);if(len)normals.push(new T.Vector2(-(b[1]-a[1])/len,(b[0]-a[0])/len));}const n=normals.reduce((v,n)=>v.add(n),new T.Vector2()).normalize();const reach=width/2/Math.max(.5,n.dot(normals[0]));return [q[0]+side*n.x*reach,q[1]+side*n.y*reach] as [number,number];}));return [...sides[0],...sides[1].reverse()];
