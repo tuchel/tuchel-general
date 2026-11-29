@@ -4,7 +4,6 @@ import {FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
 import {sunStudyReading,sunDirection,type SunStudy} from './sun-position';
 import {CLOUDS,type Clouds} from './clouds';
 import {SHADOW_RANGE,packShadow,softShadowFilter} from './soft-shadows';
-import {FIXTURE_LIGHTS} from './ceiling-lights';
 
 /** One sky drives everything: the visible sky, image-based light and reflections,
  * sun colour and strength, haze and exposure. Sky scattering follows three's
@@ -179,10 +178,6 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
  for(const [x,y,z] of [[-2.2,2.66,5],[2.3,2.66,5],[-2.2,2.66,8.3],[2.3,2.66,8.3],[3,2.45,1.7],[-4,2.45,-5.4],[-14,2.35,4.4],[-22,2.4,15]]){
   const light=new T.SpotLight('#ffd9a8',0,11,Math.PI*.42,.75,2);light.position.set(x,y,z);light.target.position.set(x,0,z);lamps.add(light,light.target);
  }
- // The upper rooms' and the garden bedroom's (ceiling-lights.ts): upstairs a short reach, so no light falls through the floor.
- for(const {at:[x,y,z],reach,gain} of FIXTURE_LIGHTS){
-  const light=new T.SpotLight('#ffd9a8',0,reach,Math.PI*.42,.75,2);light.position.set(x,y,z);light.target.position.set(x,y-3,z);light.userData.gain=gain;lamps.add(light,light.target);
- }
  const spills:T.Material[]=[],lampMaterials:T.MeshStandardMaterial[]=[],lines:{material:T.LineBasicMaterial;base:T.Color}[]=[],backdrops:T.MeshBasicMaterial[]=[];
  root.traverse(o=>{
   const mats=(o as T.Mesh).material?(Array.isArray((o as T.Mesh).material)?(o as T.Mesh).material as T.Material[]:[(o as T.Mesh).material as T.Material]):[];
@@ -234,7 +229,7 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
   const daylight=T.MathUtils.smoothstep(r.elevation,-8,10),dusk=1-T.MathUtils.smoothstep(r.elevation,-3,7);
   // Interior lamps light a floor to roughly 0.2% of the noon key, like 200 lux against 100 klx: at the evening's exposure
   // a pale sofa under one keeps its shape instead of burning out.
-  for(const o of lamps.children)if(o instanceof T.SpotLight)o.intensity=dusk*(o.userData.gain??1);
+  for(const o of lamps.children)if(o instanceof T.SpotLight)o.intensity=dusk*1;
   for(const m of lampMaterials){m.emissiveIntensity=dusk*3;}
   for(const m of spills){m.opacity=dusk;m.visible=dusk>.02;}
   for(const {material,base} of lines)material.color.copy(base).multiplyScalar(clamp(Math.pow(key/NOON_KEY,.3),.03,1)*NOON_EXPOSURE/exposure);

@@ -17,7 +17,6 @@ import {buildEastGarden,EAST_GARDEN_TREES} from './east-garden';
 import {buildNorthGarden} from './north-garden';
 import {furnishHouse} from './interiors';
 import {dressHouse} from './lived-in';
-import {upperFixtures,groundFixtures} from './ceiling-lights';
 import {roofSkylights,guestSkylightsAdded} from './solar-layout';
 import {buildRenovations,winterGardenOutline} from './renovations';
 import {renovationState,type RenovationId,type RenovationState} from './renovation-data';
@@ -330,8 +329,6 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  furnishHouse(ground,upper,basement,material);
  // What a lived-in house has lying about (lived-in.ts), in the photographic settings.
  if(realistic)dressHouse(root,material);
- // The light fittings upstairs (ceiling-lights.ts); the section cut clips their materials with the roof's.
- const fittingMaterials=realistic?upperFixtures(upper):[];
  // Upper-floor furniture that a renovation adds or replaces stands in a group of its own beside the upper floor's: its
  // batches hang from its own groups (static-batch.ts), which the upper floor's group, hidden in the whole-house view,
  // would hide with it.
@@ -672,7 +669,6 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
   box(ceilings,(west-6.75)/2,ridge-.08,mid,-6.75-west-.6,.03,.04,m.dark).name='link-light-track';
   for(let x=west+1;x<-6.75;x+=1.2){const spot=add(cylinderGeo,m.dark,ceilings);spot.scale.set(.035,.12,.035);spot.position.set(x,ridge-.16,mid);spot.name='link-spot';}}
  const detail=realistic?architecturalDetails(ground,ceilings):undefined;
- if(realistic)groundFixtures(ground,ceilings);
  // Details added after the renovations were collected, such as the family-room curtains, join them here, as do the
  // downpipes on the roofs that a renovation builds around.
  for(const part of [ground.getObjectByName('photo-led-interior-details'),roofs])part?.traverse(o=>{const id=o.userData.replacedBy as RenovationId|undefined;if(id)(originals[id]??=[]).push(o);});
@@ -684,7 +680,7 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  // The upper-floor view is a section: roofs, gables and roof windows stay, cut at the same height as the walls,
  // so the envelope rises from the ground-floor cladding in both wings.
  const sectionCut=new T.Plane(new T.Vector3(0,-1,0),4.12),roofMaterials=new Set<T.Material>();
- roofs.traverse(o=>{if(o instanceof T.Mesh)for(const mat of [o.material].flat())roofMaterials.add(mat);});roofMaterials.add(m.upperPlaster);roofMaterials.add(m.spruce);for(const mat of fittingMaterials)roofMaterials.add(mat);
+ roofs.traverse(o=>{if(o instanceof T.Mesh)for(const mat of [o.material].flat())roofMaterials.add(mat);});roofMaterials.add(m.upperPlaster);roofMaterials.add(m.spruce);
  let active=renovationState(),currentLevel:Level='exterior';
  const applyRenovations=()=>{for(const id of Object.keys(originals) as RenovationId[])for(const o of originals[id]!)o.visible=!active[id];for(const id of Object.keys(additions) as RenovationId[])for(const o of additions[id]!)o.visible=active[id];renovation.set(active,currentLevel);garden.setRenovations(active);};
  const setRenovations=(next:RenovationState)=>{active={...next};applyRenovations();};
