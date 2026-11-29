@@ -4,7 +4,7 @@ import {FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
 import {sunStudyReading,sunDirection,type SunStudy} from './sun-position';
 import {CLOUDS,type Clouds} from './clouds';
 import {SHADOW_RANGE,packShadow,softShadowFilter} from './soft-shadows';
-import {FIXTURE_LIGHTS} from './ceiling-lights';
+import {FIXTURE_LIGHTS,FITTINGS} from './ceiling-lights';
 
 /** One sky drives everything: the visible sky, image-based light and reflections,
  * sun colour and strength, haze and exposure. Sky scattering follows three's
@@ -180,7 +180,7 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
   const light=new T.SpotLight('#ffd9a8',0,11,Math.PI*.42,.75,2);light.position.set(x,y,z);light.target.position.set(x,0,z);lamps.add(light,light.target);
  }
  // The upper rooms' and the garden bedroom's (ceiling-lights.ts): upstairs a short reach, so no light falls through the floor.
- for(const {at:[x,y,z],reach,gain} of FIXTURE_LIGHTS){
+ for(const {at:[x,y,z],reach,gain} of FITTINGS.lights?FIXTURE_LIGHTS:[]){
   const light=new T.SpotLight('#ffd9a8',0,reach,Math.PI*.42,.75,2);light.position.set(x,y,z);light.target.position.set(x,y-3,z);light.userData.gain=gain;lamps.add(light,light.target);
  }
  const spills:T.Material[]=[],lampMaterials:T.MeshStandardMaterial[]=[],lines:{material:T.LineBasicMaterial;base:T.Color}[]=[],backdrops:T.MeshBasicMaterial[]=[];

@@ -12,6 +12,11 @@ import {planPoint as p,guestRoofFrame,GUEST_ROOF,UPPER_PLAN_X_OFFSET} from './si
  * at load and never hidden (reitweg-time-of-day-freeze).
  */
 
+/** On trial behind `?fittings=` while Extreme on WebGPU is checked with them on Apple GPUs: `mesh` builds the fittings,
+ * `lights` adds the room lights (`?fittings=mesh,lights` both). Off by default. */
+export const FITTINGS=(()=>{let asked='';try{asked=new URLSearchParams(globalThis.location?.search??'').get('fittings')??'';}catch{/* no page */}
+ const parts=asked.split(',');return {mesh:parts.includes('mesh'),lights:parts.includes('lights')};})();
+
 /** Main roof: the plastered ceiling's height (world m) at world x; ridge at x = 0 (build-model.ts, pitchedRoof(0,0,13.1,20.2,2.95,8)). */
 const CEILING=.28;
 const mainCeiling=(x:number)=>8-(8-2.95)*Math.abs(x)/6.55-.045-CEILING;
