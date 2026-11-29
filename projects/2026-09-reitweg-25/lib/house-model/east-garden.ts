@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
 import {buildHedge,type FoliageMaterials,type TreeKind} from './foliage';
+import {buildSwingSet} from './swing-set';
 
 /** The garden by the main house's east terrace and in front of the north hedge, and by the loggia's south end, from the
  * owner's photographs from the east meadow, the terrace, the lawn and the pool, placed on the aerial photograph (cameras
@@ -43,5 +44,6 @@ export function buildEastGarden(foliage?:FoliageMaterials){
  const plank=(x:number,y:number,z:number,w:number,h:number,d:number)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),boards);o.position.set(x,y+h/2,z);o.castShadow=true;o.receiveShadow=true;deck.add(o);};
  for(const v of [-.9,.9])plank(0,0,v,DECK.length-.1,DECK.height-.03,.1);
  for(let n=Math.round(DECK.width/.145),i=0;i<n;i++)plank(0,DECK.height-.03,-DECK.width/2+(i+.5)*DECK.width/n,DECK.length,.03,DECK.width/n-.01);
+ planting.add(buildSwingSet());
  return planting;
 }

@@ -49,9 +49,10 @@ export function createMoveTrace(options:{renderer:unknown;scene:T.Scene;camera:T
  return {
   /** One step of the sample; `started`: it starts from the camera as it is now. The image once the sample is in.
    * `rested`: the view is at rest with nothing else being prepared, so the scene may be converted now (it holds
-   * frames up for some seconds, which must not fall into motion). */
-  step(started:(width:number,height:number)=>void,rested:boolean){
+   * frames up for some seconds, which must not fall into motion). `sampling`: false traces nothing (the view is still). */
+  step(started:(width:number,height:number)=>void,rested:boolean,sampling=true){
    if(!tracer){if(rested&&!preparing&&!disposed)void prepare().catch(error=>{disposed=true;console.warn('Moving trace unavailable',error);});return;}
+   if(!sampling){age=0;return;}
    if(stale){if(rested)void this.relight();return;}
    // Into another room: the traced scene takes that room's lamps, and only those.
    if(!age&&lamps&&local){const key=lamps.tracedLampsKey(scene,camera.position);if(key!==lampKey){lampKey=key;lamps.copyLights(scene,local.scene,lighting.sunThroughClouds,camera.position);tracer.updateLights();}}

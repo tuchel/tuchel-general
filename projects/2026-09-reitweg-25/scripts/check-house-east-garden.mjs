@@ -10,6 +10,14 @@ await build({entryPoints:['lib/house-model/build-model.ts'],outdir:'tmp/east-gar
 const {buildHouseModel}=await import('../tmp/east-garden-check/build-model.mjs');
 const model=buildHouseModel(true),root=model.root;root.updateMatrixWorld(true);
 const trees=root.getObjectByName('garden-trees');assert(trees,'garden trees');
+// The swing set in the east meadow, from the owner's two photographs of it: a log crossbar about 2.45 m up, running
+// east-west, on two crossed-log A-frames, with two seats on chains.
+{const swing=root.getObjectByName('swing-set');assert(swing,'the swing set');const b=new T.Box3().setFromObject(swing),c=b.getCenter(new T.Vector3()),size=b.getSize(new T.Vector3());
+ assert(Math.hypot(c.x-44.4,c.z+3.3)<.6,`the swing set in the east meadow at (44.4, -3.3) (${c.x.toFixed(1)}, ${c.z.toFixed(1)})`);
+ assert(b.max.y>2.6&&b.max.y<3,`its crossed legs reach just above the crossbar (${b.max.y.toFixed(2)} m)`);
+ assert(size.x>3.4&&size.x<3.9&&size.z>1.5&&size.z<2,`the crossbar runs east-west, the A-frames stand across it (${size.x.toFixed(2)} × ${size.z.toFixed(2)} m)`);
+ let legs=0,seats=0;swing.traverse(o=>{if(o.name==='swing-set-leg')legs++;if(o.name==='swing-set-seat')seats++;});
+ assert.equal(legs,4,'four legs');assert.equal(seats,2,'two seats');}
 // Every garden tree: where its trunk stands, how tall it is and how far and how low its crown reaches.
 const found=[],v=new T.Vector3(),m=new T.Matrix4();
 for(const set of trees.userData.treeSets)set.matrices.forEach(matrix=>{const at=new T.Vector3().setFromMatrixPosition(matrix),box=new T.Box3();
@@ -93,4 +101,4 @@ for(const [x,z] of [[7.8,-9.3],[11.7,-7.4]]){let stems=0;
  assert(Math.hypot(dc.x-43.6,dc.z-21)<.6&&d.max.y>.1&&d.max.y<.16,`a low deck beside the boulder (${dc.x.toFixed(1)}, ${dc.z.toFixed(1)}; ${d.max.y.toFixed(2)} m)`);
  const tufts=root.getObjectByName('meadow-grass'),q=new T.Vector3();let under=0;for(let i=0;i<tufts.count;i++){tufts.getMatrixAt(i,m);q.setFromMatrixPosition(m);if((Math.hypot(q.x-43.6,q.z-21)<1&&q.y>-1)||Math.hypot(q.x-43.4,q.z-18.4)<.6)under++;}
  assert.equal(under,0,`no meadow grass through the deck or the boulder (${under} tufts)`);}
-console.log('Passed: the photographed mugo pines, Japanese maple, Japanese dogwood and hawthorns stand where and as tall as photographed; the yew hedge, fountain grass and boulder; the red Japanese maple by the loggia; no trees where none grow; many-stemmed hawthorns, stone terraces and the mown path through the meadow; the meadow pine, boulder and deck.');
+console.log('Passed: the photographed mugo pines, Japanese maple, Japanese dogwood and hawthorns stand where and as tall as photographed; the yew hedge, fountain grass and boulder; the red Japanese maple by the loggia; no trees where none grow; many-stemmed hawthorns, stone terraces and the mown path through the meadow; the meadow pine, boulder and deck; the swing set in the meadow.');
