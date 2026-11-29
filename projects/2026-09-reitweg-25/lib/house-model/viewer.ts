@@ -534,7 +534,8 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    // The mirror is drawn on every second moving frame, and costs about what a step of the trace does (3 ms each, M3
    // Max, frames timed one by one): the trace steps on the frames between, so both kinds cost the same. With the pool
    // in view a sample then takes twice as many frames.
-   if(traced&&shows&&!(low&&mirrored)){const sample=traced.step(shows.traceFrom,still&&!probes?.baking);if(sample)shows.traceDone(sample);}
+   // A still view whose resting trace is in keeps that trace's light: a moving sample there laid its grain over it in blotches.
+   if(traced&&shows&&!(low&&mirrored)){const sample=traced.step(shows.traceFrom,still&&!probes?.baking,!(still&&live?.ready));if(sample)shows.traceDone(sample);}
    if(low)steer?.finish(performance.now());
    if(jitter)camera.clearViewOffset();
    fall();

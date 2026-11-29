@@ -409,6 +409,8 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
   const from={frame:half(),depth:half(),camera:new T.PerspectiveCamera(),placed:uniform(new T.Matrix4()),optics:uniform(new T.Vector4(1,1,0,1))};
   const sample=texture(from.frame.texture),frame=texture(from.frame.texture),depth=texture(from.depth.texture),before=texture(light.ratio.texture),share=uniform(0),fogColour=uniform(new T.Color()),fogRange=uniform(new T.Vector2(1e9,1e9));
   let spare=broadly();const showing=new URLSearchParams(location.search).get('moveTraceShow');
+  // Samples in a row traced from the same view (MOVING.rest).
+  let alike=0;
   const quad=quadOf(Fn(()=>{
    const at=uv(),d=depth.sample(at).r.toVar(),o=from.optics;
    const world=from.placed.mul(vec4(at.x.mul(2).sub(1).mul(d).div(o.x),at.y.mul(-2).add(1).mul(d).div(o.y),d.negate(),1)).toVar(),clip=keptViewProj.mul(world).toVar();
@@ -425,6 +427,8 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
    /** A sample starts from the view as just drawn; `width`, `height`: the traced image's. */
    start(width:number,height:number){
     const previous=renderer.getRenderTarget();
+    const view=camera as T.PerspectiveCamera;
+    alike=from.camera.matrixWorld.equals(view.matrixWorld)&&from.camera.fov===view.fov&&from.camera.zoom===view.zoom?alike+1:0;
     from.frame.setSize(width,height);from.depth.setSize(target.width,target.height);texel.value.set(1/width,1/height);
     copied.value=settled[0].texture;renderer.setRenderTarget(from.frame);copy.render(renderer);
     renderer.setRenderTarget(from.depth);depthCopy.render(renderer);renderer.setRenderTarget(previous);
@@ -435,7 +439,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
    done(image:T.Texture){
     const previous=renderer.getRenderTarget(),w=Math.ceil(target.width/2),h=Math.ceil(target.height/2);
     if(spare.width!==w||spare.height!==h)spare.setSize(w,h);
-    sample.value=image;frame.value=from.frame.texture;depth.value=from.depth.texture;before.value=light.ratio.texture;share.value=light.generation===-1?0:MOVING.keep;
+    sample.value=image;frame.value=from.frame.texture;depth.value=from.depth.texture;before.value=light.ratio.texture;share.value=light.generation===-1?0:Math.max(MOVING.keep,Math.min(MOVING.rest,alike/(alike+1)));
     if(scene.fog instanceof T.Fog){fogColour.value.copy(scene.fog.color);fogRange.value.set(scene.fog.near,scene.fog.far);}
     renderer.setRenderTarget(spare);quad.render(renderer);renderer.setRenderTarget(previous);
     [light.ratio,spare]=[spare,light.ratio];[light.depth,from.depth]=[from.depth,light.depth];

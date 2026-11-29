@@ -10,7 +10,9 @@ import type {Lighting} from './lighting';
 /** `spread`: how far apart (pixels of the sample) the 4 by 4 taps lie that the sample and its frame are read with; `keep`: how much of the ratio
  * before stays where it saw the same place; `generation`: what the kept light is marked with while it is the moving
  * trace's. */
-export const MOVING={width:224,height:140,bounces:2,frames:8,spread:2,keep:.7,generation:-2};
+/** `rest`: the most of it kept while the view stands still, where every sample sees the same places: the ratio then
+ * averages the samples so far (up to about 25), where 0.7 alone left blotches of grain on shaded walls and roofs. */
+export const MOVING={width:224,height:140,bounces:2,frames:8,spread:2,keep:.7,rest:.96,generation:-2};
 export function moveTraceAsked(on:boolean){
  const m=/^(\d+)x(\d+)x(\d+)x(\d+)$/.exec(new URLSearchParams(location.search).get('moveTrace')??'');
  return m?{width:+m[1],height:+m[2],bounces:+m[3],frames:Math.max(1,+m[4])}:on?{width:MOVING.width,height:MOVING.height,bounces:MOVING.bounces,frames:MOVING.frames}:undefined;
@@ -49,9 +51,11 @@ export function createMoveTrace(options:{renderer:unknown;scene:T.Scene;camera:T
  return {
   /** One step of the sample; `started`: it starts from the camera as it is now. The image once the sample is in.
    * `rested`: the view is at rest with nothing else being prepared, so the scene may be converted now (it holds
-   * frames up for some seconds, which must not fall into motion). */
-  step(started:(width:number,height:number)=>void,rested:boolean){
+   * frames up for some seconds, which must not fall into motion). `sampling`: false leaves the light as it is (a
+   * resting trace's has taken over). */
+  step(started:(width:number,height:number)=>void,rested:boolean,sampling=true){
    if(!tracer){if(rested&&!preparing&&!disposed)void prepare().catch(error=>{disposed=true;console.warn('Moving trace unavailable',error);});return;}
+   if(!sampling){age=0;return;}
    if(stale){if(rested)void this.relight();return;}
    // Into another room: the traced scene takes that room's lamps, and only those.
    if(!age&&lamps&&local){const key=lamps.tracedLampsKey(scene,camera.position);if(key!==lampKey){lampKey=key;lamps.copyLights(scene,local.scene,lighting.sunThroughClouds,camera.position);tracer.updateLights();}}
