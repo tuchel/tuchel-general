@@ -25,16 +25,15 @@ const guestCeiling=(x:number)=>GUEST_ROOF.ridge-(GUEST_ROOF.ridge-GUEST_ROOF.eav
 const up=(px:number,pz:number):[number,number]=>{const q=p(px,pz);return [q[0]+UPPER_PLAN_X_OFFSET,q[1]];};
 
 /** The upper rooms' and garden bedroom's own light, as unshadowed downward spots (room-lamps.ts): world
- * x, y, z; `reach` (m), the distance at which three's falloff ends; `gain` on the lamps' intensity. Upstairs a spot
- * reaches the floor 2.3 m below it and ends before the ground-floor rooms under that floor, which it would otherwise
- * light through it (house lights cast no shadows). */
+ * x, y, z; `reach` (m), the distance at which three's falloff ends; `gain` on the lamps' intensity. Each lights only
+ * its own storey (room-lamps.ts, `storey`), so an upstairs spot's reach spans its room without lighting the rooms below. */
 export const FIXTURE_LIGHTS:{at:[number,number,number];reach:number;gain:number}[]=[
  // Upstairs, main house: four-poster room, its mirror, south bedroom, south bathroom, gallery.
- {at:[-2.6,5.35,-6.8],reach:3.6,gain:1.25},{at:[2.6,5.35,-6.8],reach:3.6,gain:1.25},
- {at:[2,5.4,6.8],reach:3.6,gain:1.25},{at:[-2.4,5.4,6.6],reach:3.6,gain:1.25},
- {at:[-2.9,5.2,.6],reach:3.4,gain:1.25},
+ {at:[-2.6,5.35,-6.8],reach:6,gain:1.25},{at:[2.6,5.35,-6.8],reach:6,gain:1.25},
+ {at:[2,5.4,6.8],reach:6,gain:1.25},{at:[-2.4,5.4,6.6],reach:6,gain:1.25},
+ {at:[-2.9,5.2,.6],reach:6,gain:1.25},
  // Guest wing upstairs: study, kitchenette, bedroom.
- ...[[0,-6],[.4,-.6],[0,6.5]].map(([x,z])=>{const [wx,wz]=wingPoint(x,z);return {at:[wx,5.4,wz] as [number,number,number],reach:3.6,gain:1.25};}),
+ ...[[0,-6],[.4,-.6],[0,6.5]].map(([x,z])=>{const [wx,wz]=wingPoint(x,z);return {at:[wx,5.4,wz] as [number,number,number],reach:6,gain:1.25};}),
  // Garden bedroom (ground floor), under its ceiling cylinders.
  {at:[...((q)=>[q[0],2.62,q[1]])(p(1100,286))] as [number,number,number],reach:11,gain:1},
 ];
