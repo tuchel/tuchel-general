@@ -180,7 +180,7 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
   const light=new T.SpotLight('#ffd9a8',0,11,Math.PI*.42,.75,2);light.position.set(x,y,z);light.target.position.set(x,0,z);lamps.add(light,light.target);
  }
  // The upper rooms' and the garden bedroom's (ceiling-lights.ts): upstairs a short reach, so no light falls through the floor.
- for(const {at:[x,y,z],reach,gain} of FITTINGS.lights?FIXTURE_LIGHTS:[]){
+ for(const {at:[x,y,z],reach,gain} of FIXTURE_LIGHTS.slice(0,FITTINGS.lights)){
   const light=new T.SpotLight('#ffd9a8',0,reach,Math.PI*.42,.75,2);light.position.set(x,y,z);light.target.position.set(x,y-3,z);light.userData.gain=gain;lamps.add(light,light.target);
  }
  const spills:T.Material[]=[],lampMaterials:T.MeshStandardMaterial[]=[],lines:{material:T.LineBasicMaterial;base:T.Color}[]=[],backdrops:T.MeshBasicMaterial[]=[];

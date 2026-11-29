@@ -12,10 +12,12 @@ import {planPoint as p,guestRoofFrame,GUEST_ROOF,UPPER_PLAN_X_OFFSET} from './si
  * at load and never hidden (reitweg-time-of-day-freeze).
  */
 
-/** On trial behind `?fittings=` while Extreme on WebGPU is checked with them on Apple GPUs: `mesh` builds the fittings,
- * `lights` adds the room lights (`?fittings=mesh,lights` both). Off by default. */
+/** The fittings are on (`?fittings=off` leaves them out). Their room lights are not: with them, 17 spot lights in all,
+ * Safari's WebGPU drew no lit surface at all on an Apple GPU (Extreme went flat grey). `?fittings=lights` adds all of
+ * them and `?fittings=lights:N` the first N, to find how many Safari takes. */
 export const FITTINGS=(()=>{let asked='';try{asked=new URLSearchParams(globalThis.location?.search??'').get('fittings')??'';}catch{/* no page */}
- const parts=asked.split(',');return {mesh:parts.includes('mesh'),lights:parts.includes('lights')};})();
+ const parts=asked.split(','),lights=parts.find(p=>p.startsWith('lights'));
+ return {mesh:!parts.includes('off'),lights:lights?(lights.includes(':')?Math.max(0,parseInt(lights.split(':')[1])||0):Infinity):0};})();
 
 /** Main roof: the plastered ceiling's height (world m) at world x; ridge at x = 0 (build-model.ts, pitchedRoof(0,0,13.1,20.2,2.95,8)). */
 const CEILING=.28;
