@@ -32,7 +32,9 @@ export function standardMaps(color:T.Texture,normal:T.Texture):Omit<Standard,'me
 export function copyLights(source:T.Scene,target:T.Scene,sunScale=1){
  for(const o of target.children.filter(c=>c.userData.copiedLight))o.removeFromParent();
  source.updateMatrixWorld(true);
- source.traverseVisible(o=>{
+ // Visible lights, and those kept hidden from the live view for the tracer alone (`tracedOnly`, room-lamps.ts).
+ const visit=(o:T.Object3D,each:(o:T.Object3D)=>void)=>{if(!o.visible&&!o.userData.tracedOnly)return;each(o);for(const c of o.children)visit(c,each);};
+ visit(source,o=>{
   if(!o.layers.isEnabled(0)||o.userData.skipPhotographic)return;
   if(!(o instanceof T.DirectionalLight||(o instanceof T.SpotLight&&o.intensity>0)))return;
   const light=o.clone();o.getWorldPosition(light.position);light.target=new T.Object3D();o.target.getWorldPosition(light.target.position);
