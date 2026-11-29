@@ -530,12 +530,13 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    cullTrees(low);
    // The moving trace's scene knows no snow, rain or wet ground either: its light is left out while they last.
    const traced=snow.amount||raining||wet.value?undefined:motionTrace;
-   const mirrored=mirror?timed('mirror',()=>mirror.render(low&&!!gpu)):undefined;post.render(still,renderer.toneMappingExposure,indoorOf(room),{eyeLevel:rig.eyeLevel,carry:carrying&&live&&level!=='upper'&&!snow.amount&&!raining&&!wet.value?live.generation:undefined,moving:!!traced?.valid});
+   const mirrored=mirror?timed('mirror',()=>mirror.render(low&&!!gpu)):undefined;post.render(still,renderer.toneMappingExposure,indoorOf(room),{eyeLevel:rig.eyeLevel,carry:carrying&&live&&level!=='upper'&&!snow.amount&&!raining&&!wet.value?live.generation:undefined,moving:!!traced?.valid&&!still});
    // The mirror is drawn on every second moving frame, and costs about what a step of the trace does (3 ms each, M3
    // Max, frames timed one by one): the trace steps on the frames between, so both kinds cost the same. With the pool
    // in view a sample then takes twice as many frames.
-   // A still view whose resting trace is in keeps that trace's light: a moving sample there laid its grain over it in blotches.
-   if(traced&&shows&&!(low&&mirrored)){const sample=traced.step(shows.traceFrom,still&&!probes?.baking,!(still&&live?.ready));if(sample)shows.traceDone(sample);}
+   // Its light is for moving frames only: on a still view its grain, one sample a pixel at a time, showed as blotches
+   // on shaded walls, roofs and paving. A still view keeps its drawn light until the resting trace is in.
+   if(traced&&shows&&!(low&&mirrored)){const sample=traced.step(shows.traceFrom,still&&!probes?.baking,!still);if(sample)shows.traceDone(sample);}
    if(low)steer?.finish(performance.now());
    if(jitter)camera.clearViewOffset();
    fall();
