@@ -24,15 +24,17 @@ export function createMoveTrace(options:{renderer:unknown;scene:T.Scene;camera:T
  // From a change of light until the traced scene has taken it, nothing is traced; `valid`: a sample traced under the
  // light and scene as they are now is in.
  let stale=false,valid=false,changes=0,relighting=false;
+ // The tracer-only room lamps the traced scene holds, for the eye it last took (photographic-scene.ts, copyLights).
+ let lampKey='',lamps:typeof import('./photographic-scene')|undefined;
  // The scene and its sky are taken once the view has been drawn and rests, not while it is still being set
  // up: a sky read before the sun is placed is dark, and everything in shade traced black.
  const prepare=async()=>{
   const mine=turn;preparing=true;
   try{
-   const [{photographicScene},{WebGPUPathTracer},{treesInBackground},{setSceneSpread}]=await Promise.all([import('./photographic-scene'),import('three-gpu-pathtracer/webgpu'),import('./live-trace-webgpu'),import('./spread-scene')]);
+   const [photographic,{WebGPUPathTracer},{treesInBackground},{setSceneSpread}]=await Promise.all([import('./photographic-scene'),import('three-gpu-pathtracer/webgpu'),import('./live-trace-webgpu'),import('./spread-scene')]);
    // Without the close grass, which comes and goes with every eye-level view: the lawn under it gives the same broad
    // light, and the scene need not be converted again at each change of view (0.9 s with the page held, M3 Max).
-   const sky=await lighting.equirectGPU(),made=await photographicScene(scene,sky,new AbortController().signal,()=>{},{maxDistance:120,origin:new T.Vector3(-5,0,8),sunScale:lighting.sunThroughClouds,instances:true,leave:o=>o.name==='eye-level-grass'});
+   const sky=await lighting.equirectGPU(),made=await photographic.photographicScene(scene,sky,new AbortController().signal,()=>{},{maxDistance:120,origin:new T.Vector3(-5,0,8),sunScale:lighting.sunThroughClouds,instances:true,leave:o=>o.name==='eye-level-grass',eye:camera.position});
    await treesInBackground(made.scene);
    if(disposed||mine!==turn){made.dispose();sky.dispose();return;}
    const t=new WebGPUPathTracer(options.renderer as never);
@@ -40,7 +42,7 @@ export function createMoveTrace(options:{renderer:unknown;scene:T.Scene;camera:T
    t.setSize(asked.width,asked.height);view.copy(camera);
    // In steps with frames drawn between them (spread-scene.ts): in one go it held the page 0.9 s (M3 Max).
    if(!await setSceneSpread(t,made.scene,view,()=>new Promise(r=>setTimeout(r,20)),()=>disposed||mine!==turn)){t.dispose();made.dispose();sky.dispose();return;}
-   local=made;environment=sky;tracer=t as unknown as typeof tracer;age=0;options.ready();
+   local=made;environment=sky;tracer=t as unknown as typeof tracer;age=0;lamps=photographic;lampKey=lamps.tracedLampsKey(scene,camera.position);options.ready();
   }finally{preparing=false;}
  };
  const release=()=>{tracer?.dispose();local?.dispose();environment?.dispose();tracer=local=environment=undefined;};
@@ -51,6 +53,8 @@ export function createMoveTrace(options:{renderer:unknown;scene:T.Scene;camera:T
   step(started:(width:number,height:number)=>void,rested:boolean){
    if(!tracer){if(rested&&!preparing&&!disposed)void prepare().catch(error=>{disposed=true;console.warn('Moving trace unavailable',error);});return;}
    if(stale){if(rested)void this.relight();return;}
+   // Into another room: the traced scene takes that room's lamps, and only those.
+   if(!age&&lamps&&local){const key=lamps.tracedLampsKey(scene,camera.position);if(key!==lampKey){lampKey=key;lamps.copyLights(scene,local.scene,lighting.sunThroughClouds,camera.position);tracer.updateLights();}}
    if(!age){view.copy(camera);view.clearViewOffset();tracer.updateCamera();started(asked.width,asked.height);}
    renderer.setRenderTarget(target);tracer.renderSample();renderer.setRenderTarget(null);
    if(++age<asked.frames)return;
@@ -62,9 +66,9 @@ export function createMoveTrace(options:{renderer:unknown;scene:T.Scene;camera:T
    const t=tracer,made=local,mine=changes;if(!t||!made){stale=false;return;}
    relighting=true;
    try{
-   const [{copyLights},sky]=await Promise.all([import('./photographic-scene'),lighting.equirectGPU()]);
+   const [{copyLights,tracedLampsKey},sky]=await Promise.all([import('./photographic-scene'),lighting.equirectGPU()]);
    if(t!==tracer){sky.dispose();return;}
-   copyLights(scene,made.scene,lighting.sunThroughClouds);made.scene.environment=made.scene.background=sky;
+   copyLights(scene,made.scene,lighting.sunThroughClouds,camera.position);lampKey=tracedLampsKey(scene,camera.position);made.scene.environment=made.scene.background=sky;
    t.updateLights();t.updateEnvironment();environment?.dispose();environment=sky;age=0;
    if(mine===changes)stale=false;
    }finally{relighting=false;}

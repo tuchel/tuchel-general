@@ -25,6 +25,8 @@ export function createLiveTrace(options:{renderer:T.WebGLRenderer;scene:T.Scene;
  const {renderer,scene,camera,lighting}=options;
  type Prepared={gpu:WebGPUTracer;local:{scene:T.Scene;dispose:()=>void};environment:T.Texture};
  let prepared:Prepared|undefined,abort:AbortController|undefined,cache:SceneCache|undefined;
+ // The tracer-only room lamps the traced scene holds, for the eye it last took (photographic-scene.ts, copyLights).
+ let lampKey='',lampsOf:((scene:T.Scene,eye:T.Vector3)=>string)|undefined;
  let lightStale=false,cameraStale=true,sceneStale=false,disposed=false,unavailable=false,generation=0;
  const release=()=>{
   abort?.abort();abort=undefined;
@@ -38,10 +40,11 @@ export function createLiveTrace(options:{renderer:T.WebGLRenderer;scene:T.Scene;
   const controller=new AbortController();abort=controller;
   let local:Prepared['local']|undefined,environment:T.Texture|undefined;
   try{
-   const {photographicScene,sceneCache}=await import('./photographic-scene');
+   const {photographicScene,sceneCache,tracedLampsKey}=await import('./photographic-scene');lampsOf=tracedLampsKey;
    if(controller.signal.aborted)return;
    cache??=sceneCache();environment=await sky();
-   local=await photographicScene(scene,environment,controller.signal,()=>{},{maxDistance:REACH,origin:ORIGIN,sunScale:lighting.sunThroughClouds,instances:true,cache});
+   local=await photographicScene(scene,environment,controller.signal,()=>{},{maxDistance:REACH,origin:ORIGIN,sunScale:lighting.sunThroughClouds,instances:true,cache,eye:camera.position.clone()});
+   lampKey=tracedLampsKey(scene,camera.position);
    if(controller.signal.aborted)throw cancelled();
    if(prepared){
     // The same tracer takes the new scene.
@@ -67,9 +70,9 @@ export function createLiveTrace(options:{renderer:T.WebGLRenderer;scene:T.Scene;
  };
  const relight=async()=>{
   if(!prepared)return;
-  const {copyLights}=await import('./photographic-scene'),p=prepared;if(!p||p!==prepared)return;
+  const {copyLights,tracedLampsKey}=await import('./photographic-scene'),p=prepared;if(!p||p!==prepared)return;
   const environment=await sky();if(p!==prepared){environment.dispose();return;}
-  copyLights(scene,p.local.scene,lighting.sunThroughClouds);p.local.scene.environment=p.local.scene.background=environment;
+  copyLights(scene,p.local.scene,lighting.sunThroughClouds,camera.position);lampKey=tracedLampsKey(scene,camera.position);p.local.scene.environment=p.local.scene.background=environment;
   p.gpu.relight();p.environment.dispose();p.environment=environment;
  };
  let relighting=false,stepping=false;
@@ -79,6 +82,8 @@ export function createLiveTrace(options:{renderer:T.WebGLRenderer;scene:T.Scene;
   step(){
    if(disposed||unavailable)return;
    if(!prepared||sceneStale){if(!abort)void prepare();return;}
+   // A rest in another room: the traced scene takes that room's lamps, and only those.
+   if(cameraStale&&!lightStale&&lampsOf&&lampsOf(scene,camera.position)!==lampKey){lightStale=true;generation++;}
    if(lightStale){if(!relighting){relighting=true;lightStale=false;void relight().finally(()=>{relighting=false;});}return;}
    if(relighting)return;
    const {gpu}=prepared;
