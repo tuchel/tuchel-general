@@ -202,11 +202,12 @@ assert(chain.includes('carries:(camera:T.Camera,generation:number)=>!!light&&lig
  assert(view.includes("...(gpu&&bright?{outputType:T.HalfFloatType}:{})")&&view.includes('const bright=tier.hdr&&hdrWanted(!!gpu);')&&view.includes('if(bright&&!gpu)void createHdrScreen(')&&view.includes('hdr:()=>(gpu?bright&&!plain&&!captures?.active&&!captures?.recording:screen&&renderer.outputColorSpace===DisplayP3ColorSpace)?HDR.peak:0')&&view.includes('plain=true;renderer.outputColorSpace=T.SRGBColorSpace;')&&view.includes('}finally{plain=false;'),'the WebGPU canvas takes the extended range');
  assert(hdr.includes("&&(own||'gpu' in navigator&&'drawingBufferStorage' in WebGL2RenderingContext.prototype)"),'no copy needed there');
  assert(chain.includes('graded0.mul(clamp(pow(dot(seen.mul(balance),luma).mul(exposure).div(HDR.knee),HDR.curve),1,max(bright,1)))')&&chain.includes('bright.value=options.hdr?.()??0;'),'light above the knee is shown brighter');}
-// The moving trace is a part of Extreme that only the WebGPU renderer has.
+// The moving trace is a part of Extreme that only the WebGPU renderer has, asked for with `&try=moveTrace`, and only
+// for moving frames: a still view neither traces nor takes its light.
 // `&moveTrace=WxHxBOUNCESxFRAMES` sets its size for a test.
 {const view=fs.readFileSync('lib/house-model/viewer.ts','utf8'),move=fs.readFileSync('lib/house-model/move-trace.ts','utf8');
- assert(/extreme:\{[^\n]*moveTrace:true/.test(tierCode)&&/detailed:\{[^\n]*moveTrace:false/.test(tierCode)&&/PHONE_EXTREME=\{[^\n]*moveTrace:false/.test(tierCode)&&/export const WEBGPU_PENDING=\['treeOcclusion','crisp'\] as const;/.test(tierCode),'a part of Extreme');
- assert(view.includes('const tracing=gpu&&lighting&&camera instanceof T.PerspectiveCamera?moveTraceAsked(tier.moveTrace):undefined;')&&view.includes('{const sample=traced.step(shows.traceFrom,still&&!probes?.baking);if(sample)shows.traceDone(sample);}')&&view.includes('?live.generation:undefined,moving:!!traced?.valid});')&&view.includes('motionTrace?.dispose();'),'only where asked for');
+ assert(/extreme:\{[^\n]*moveTrace:true/.test(tierCode)&&/detailed:\{[^\n]*moveTrace:false/.test(tierCode)&&/PHONE_EXTREME=\{[^\n]*moveTrace:false/.test(tierCode)&&/export const WEBGPU_PENDING=\['treeOcclusion','crisp','moveTrace'\] as const;/.test(tierCode),'a part of Extreme, asked for with &try=moveTrace');
+ assert(view.includes('const tracing=gpu&&lighting&&camera instanceof T.PerspectiveCamera?moveTraceAsked(tier.moveTrace):undefined;')&&view.includes('{const sample=traced.step(shows.traceFrom,still&&!probes?.baking,!still);if(sample)shows.traceDone(sample);}')&&view.includes('?live.generation:undefined,moving:!!traced?.valid&&!still});')&&view.includes('motionTrace?.dispose();'),'only where asked for');
  assert(move.includes(".get('moveTrace')")&&move.includes('new WebGPUPathTracer(options.renderer as never)')&&!/^import .*(pathtracer|live-trace-webgpu|photographic-scene)/m.test(move),'on the renderer\'s own device, loaded only when asked for');
  // A sample is traced over several frames for the view it started from; what it changed against that view's frame,
  // both read broadly, becomes the kept ratio, blended with the one before where that saw the same place.
@@ -220,10 +221,10 @@ assert(chain.includes('carries:(camera:T.Camera,generation:number)=>!!light&&lig
  // The traced scene and its sky are taken once the view has been drawn, and follow the sun and the scene after that:
  // a sky read while the view was still being set up was dark, and all that stood in shade traced black.
   // Its scene is prepared only while the view rests and the room maps are done, so motion after loading is not held up.
- assert(view.includes('traced.step(shows.traceFrom,still&&!probes?.baking)'),'prepared at rest');
+ assert(view.includes('traced.step(shows.traceFrom,still&&!probes?.baking,!still)'),'prepared at rest, traced in motion');
  // The traced scene knows no snow, rain or wet ground (as the resting trace, which stays off then): its light there
  // would tint white snow with the lawn's green and the roof's slate, in blotches.
- assert(view.includes('const traced=snow.amount||raining||wet.value?undefined:motionTrace;')&&view.includes('moving:!!traced?.valid})'),'no moving trace over snow or rain');
+ assert(view.includes('const traced=snow.amount||raining||wet.value?undefined:motionTrace;')&&view.includes('moving:!!traced?.valid&&!still})'),'no moving trace over snow or rain');
  // Nor does light traced under another sun, sky, season or snow belong on the frames after the change (a winter's
  // ratio turned June's roofs black): from the change until a sample traced under the new light is in, none is applied,
  // none is traced, and the kept ratio is dropped rather than blended on.
