@@ -8,16 +8,12 @@ import {planPoint as p,guestRoofFrame,GUEST_ROOF,UPPER_PLAN_X_OFFSET} from './si
  * metre. Fittings marked GUESS stand where no photograph shows the ceiling.
  *
  * Every lit part takes a lamp material (`userData.lamp`), which lighting.ts brightens with the evening; the room light
- * itself comes from `FIXTURE_LIGHTS`, a few more unshadowed spot lights among the house's evening lamps, made with them
- * at load and never hidden (reitweg-time-of-day-freeze).
+ * itself comes from `FIXTURE_LIGHTS`, lit inside the surfaces' shaders (room-lamps.ts) rather than as scene lights.
  */
 
-/** The fittings are on (`?fittings=off` leaves them out). Their room lights are not: with them, 17 spot lights in all,
- * Safari's WebGPU drew no lit surface at all on an Apple GPU (Extreme went flat grey). `?fittings=lights` adds all of
- * them and `?fittings=lights:N` the first N, to find how many Safari takes. */
+/** The fittings and their light are on; `?fittings=off` leaves both out. */
 export const FITTINGS=(()=>{let asked='';try{asked=new URLSearchParams(globalThis.location?.search??'').get('fittings')??'';}catch{/* no page */}
- const parts=asked.split(','),lights=parts.find(p=>p.startsWith('lights'));
- return {mesh:!parts.includes('off'),lights:lights?(lights.includes(':')?Math.max(0,parseInt(lights.split(':')[1])||0):Infinity):0};})();
+ return {mesh:!asked.split(',').includes('off')};})();
 
 /** Main roof: the plastered ceiling's height (world m) at world x; ridge at x = 0 (build-model.ts, pitchedRoof(0,0,13.1,20.2,2.95,8)). */
 const CEILING=.28;
@@ -28,7 +24,7 @@ const guestCeiling=(x:number)=>GUEST_ROOF.ridge-(GUEST_ROOF.ridge-GUEST_ROOF.eav
 /** Upper plan pixels to world m (the upper plan is drawn 52 px east of the ground plan). */
 const up=(px:number,pz:number):[number,number]=>{const q=p(px,pz);return [q[0]+UPPER_PLAN_X_OFFSET,q[1]];};
 
-/** The upper rooms' and garden bedroom's own light, as unshadowed spots among the evening lamps (lighting.ts): world
+/** The upper rooms' and garden bedroom's own light, as unshadowed downward spots (room-lamps.ts): world
  * x, y, z; `reach` (m), the distance at which three's falloff ends; `gain` on the lamps' intensity. Upstairs a spot
  * reaches the floor 2.3 m below it and ends before the ground-floor rooms under that floor, which it would otherwise
  * light through it (house lights cast no shadows). */
