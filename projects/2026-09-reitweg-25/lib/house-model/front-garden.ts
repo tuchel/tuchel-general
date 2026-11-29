@@ -104,3 +104,13 @@ export function buildRoseGarden(foliage?:FoliageMaterials){
  if(foliage)group.add(shrubLeaves(shapes,foliage));
  return group;
 }
+
+/** The evergreen shrubs along the entrance walk (entrance-garden.ts): a lumpy body in a shell of leaf cards that keeps
+ * its leaf all year. */
+export function buildEntranceShrubs(shrubs:[number,number,number,number][],foliage?:FoliageMaterials){
+ const group=new T.Group();group.name='entrance-evergreen-shrubs';
+ const body=new T.MeshStandardMaterial({color:foliage?'#22361b':'#3f5a2b',roughness:.85});body.userData.hedgeBody=true;
+ for(const [x,z,r,h] of shrubs){const m=new T.Mesh(mound(),body);m.position.set(x,.02,z);m.scale.set(r,h/1.12,r);m.castShadow=true;m.receiveShadow=true;m.name='entrance-rhododendron';group.add(m);}
+ if(foliage)group.add(shrubLeaves(shrubs,foliage));
+ return group;
+}

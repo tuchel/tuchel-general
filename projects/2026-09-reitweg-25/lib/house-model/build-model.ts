@@ -6,13 +6,13 @@ import {garageCars} from './garage-cars';
 import type {CarModels} from './car-models';
 import {guestStair} from './guest-stair';
 import {buildGarden} from './garden';
-import {buildEntranceGarden} from './entrance-garden';
+import {buildEntranceGarden,ENTRANCE_TREES,ENTRANCE_SHRUBS} from './entrance-garden';
 import {buildGardenLights} from './garden-lights';
 import {buildPool,poolHole} from './pool';
 import {boundaryHedge} from './landscape-context';
 import {buildTrees,foliageMaterials,type TreeSpec,type TreeKind} from './foliage';
 import {buildFrontWall} from './front-wall';
-import {buildFrontGarden,buildRoseGarden,FRUIT_TREES,SHRUBS,GARAGE_CLEARS,CHERRIES} from './front-garden';
+import {buildFrontGarden,buildRoseGarden,buildEntranceShrubs,FRUIT_TREES,SHRUBS,GARAGE_CLEARS,CHERRIES} from './front-garden';
 import {buildEastGarden,EAST_GARDEN_TREES} from './east-garden';
 import {buildNorthGarden} from './north-garden';
 import {furnishHouse} from './interiors';
@@ -606,7 +606,7 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  // the aerial photograph (site-data.ts), the trees round the house both (site-data.ts, east-garden.ts); they carry
  // their own height, and some their kind and lean. The trees the front garage clears, and the cherries it plants, stand
  // in groups of their own.
- const gardenTrees:readonly (readonly [number,number,number,number?,TreeKind?,(readonly [number,number,number])?,(readonly [number,number])?])[]=[...treePositions,...FRUIT_TREES,...SHRUBS,...MEADOW_TREES,...EAST_GARDEN_TREES];
+ const gardenTrees:readonly (readonly [number,number,number,number?,TreeKind?,(readonly [number,number,number])?,(readonly [number,number])?])[]=[...treePositions,...FRUIT_TREES,...SHRUBS,...MEADOW_TREES,...EAST_GARDEN_TREES,...ENTRANCE_TREES];
  const cleared=(x:number,z:number)=>GARAGE_CLEARS.some(([a,b])=>a===x&&b===z);
  // A tree whose trunk would stand in the Winter Garden, at the ground or where it leans through the glass roof, is
  // felled for it: it goes when that renovation is on.
@@ -626,6 +626,7 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  });
 
  trees.add(boundaryHedge(foliage));
+ trees.add(buildEntranceShrubs(ENTRANCE_SHRUBS,foliage));
  const frontGarden=buildFrontGarden(foliage);trees.add(frontGarden.planting);site.add(frontGarden.ground);
  // The front garage clears the well garden to lawn, and the last of the south hedge by the lane.
  originals.garage!.push(frontGarden.planting,frontGarden.ground,trees.getObjectByName('south-hedge-by-the-lane')!);

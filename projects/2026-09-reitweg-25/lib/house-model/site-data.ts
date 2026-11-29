@@ -69,9 +69,10 @@ export const MEADOW_TREES:[number,number,number,number,TreeKind?][]=[[1455,554,2
  * crossed bearings from two photographs, to about 1 m), as tall as photographed: a cherry about 1.8 m off the north
  * gable, its crown grown away from the wall; a pine north of the link; a Japanese dogwood in front of the north hedge,
  * two hawthorns by the north-east corner, a broad mugo pine in the east lawn and a Japanese maple over the south-east
- * corner, clear of its roof; and a maple about 9 m tall on the lawn beside the courtyard, forking low. */
+ * corner, clear of its roof; a maple about 9 m tall on the lawn beside the courtyard, forking low; and beside the entrance
+ * walk, north of it, the Japanese-style pine with ivy up its trunk (photographs along the walk, summer to snow). */
 export const treePositions:readonly (readonly [number,number,number,number?,TreeKind?,(readonly [number,number,number])?,(readonly [number,number])?])[] = [
- [473,294,2.8],[480,363,2.3],[421,426,2],[524,458,1.7],[613,329,2.8],[619,442,2.6],[843.8,358,1.6,7.5,'broadleaf',undefined,[0,-1.3]],[708,500,2.2,7.8,'pine'],
+ [473,294,2.8],[480,363,2.3],[421,426,2],[524,458,1.9,5.5,'pine'],[613,329,2.8],[619,442,2.6],[843.8,358,1.6,7.5,'broadleaf',undefined,[0,-1.3]],[708,500,2.2,7.8,'pine'],
  [1052,341.5,2.2,4.5],[1000.5,390,1.5,4,'hawthorn'],[1050.5,420,2.1,4,'hawthorn'],[1020,578,2],[1192.5,628,2.25,2.5,'mugo'],[969,723,3,8],[667,713,3.7,9,'maple'],
  [690,858,2.7],[747,881,2],[793,895,2],[841,904,1.8],[931,918,1.4],[967,905,1.5],[992,929,1.4],[1045,934,1.4],
  [579,878,1.7],[357,846,1.4],[308,839,1.3],[256,833,1.3],[246,690,3.9]

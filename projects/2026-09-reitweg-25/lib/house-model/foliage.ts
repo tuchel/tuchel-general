@@ -558,12 +558,13 @@ export function buildHedge(runs:[T.Vector2Like,T.Vector2Like][],options:{width:n
  return group;
 }
 
-/** A shell of leaf cards over small domed shrubs (roses in a bed), as a clipped hedge carries: [x, z, radius, height]. */
+/** A shell of leaf cards over small domed shrubs (roses in a bed), as a clipped hedge carries: [x, z, radius, height].
+ * A shrub larger than a rose takes cards in proportion to its surface. */
 export function shrubLeaves(shrubs:[number,number,number,number][],materials:FoliageMaterials){
  const r=random(613),out={p:[] as number[],n:[] as number[],uv:[] as number[],c:[] as number[]};
  for(const [x,z,rad,h] of shrubs){
-  const axis=new T.Vector3(x,h*.4,z);
-  for(let i=0;i<44;i++){
+  const axis=new T.Vector3(x,h*.4,z),cards=rad>.5?Math.round(44*rad*(rad+h)/.3):44;
+  for(let i=0;i<cards;i++){
    const theta=r()*Math.PI*2,up=Math.sqrt(r())*.95,round=Math.sqrt(1-up*up);
    const center=new T.Vector3(x+Math.cos(theta)*round*rad,.03+up*h,z+Math.sin(theta)*round*rad);
    const normal=center.clone().sub(axis).normalize().add(new T.Vector3(r()-.5,r()-.5,r()-.5).multiplyScalar(.7)).normalize();
