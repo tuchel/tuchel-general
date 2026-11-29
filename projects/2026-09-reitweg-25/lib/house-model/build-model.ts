@@ -21,7 +21,7 @@ import {upperFixtures,groundFixtures,FITTINGS} from './ceiling-lights';
 import {roofSkylights,guestSkylightsAdded} from './solar-layout';
 import {buildRenovations,winterGardenOutline} from './renovations';
 import {renovationState,type RenovationId,type RenovationState} from './renovation-data';
-import {planPoint as p,sitePoint as s,plotOutline,treePositions,MEADOW_TREES,guestRoofFrame,GUEST_ROOF,GUEST_FRAME,UPPER_PLAN_X_OFFSET,BASEMENT_PLAN_X_OFFSET,PLAN_SCALE,type Level,type Region} from './site-data';
+import {planPoint as p,sitePoint as s,plotOutline,treePositions,UNSEEN_TREES,MEADOW_TREES,guestRoofFrame,GUEST_ROOF,GUEST_FRAME,UPPER_PLAN_X_OFFSET,BASEMENT_PLAN_X_OFFSET,PLAN_SCALE,type Level,type Region} from './site-data';
 import {basementStairWell,hallStairWell,HALL_WELL,buildBasementStair,buildLightWells,BASEMENT_WINDOWS} from './site-openings';
 import {passable} from './walk';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -611,7 +611,7 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  // A tree whose trunk would stand in the Winter Garden, at the ground or where it leans through the glass roof, is
  // felled for it: it goes when that renovation is on.
  const inWinterGarden=(x:number,z:number,height:number,[lx,lz]:readonly [number,number]=[0,0])=>[0,2.8].some(y=>[[0,0],[.35,0],[-.35,0],[0,.35],[0,-.35]].some(([dx,dz])=>within(x+lx*y/height+dx,z+lz*y/height+dz,winterGardenOutline)));
- const specs:TreeSpec[]=[...gardenTrees.map((t,i)=>{const [px,pz,r,height,kind,tint,lean]=t,[x,z]=s(px,pz),seed=171+i*927;const tall=height??r*1.35+1.7;return {x,z,r,height:tall,seed,tint,lean,part:cleared(px,pz)?'garden-trees-cleared':inWinterGarden(x,z,tall,lean)?'garden-trees-winter-garden':undefined,kind:kind??([171,1098,2025,4806,5733].includes(seed)?'pine':i%5===3&&i<treePositions.length?'maple':'broadleaf')} as TreeSpec;}),
+ const specs:TreeSpec[]=[...gardenTrees.map((t,i)=>{const [px,pz,r,height,kind,tint,lean]=t,[x,z]=s(px,pz),seed=171+i*927;const tall=height??r*1.35+1.7;return {x,z,r,height:tall,seed,tint,lean,part:cleared(px,pz)?'garden-trees-cleared':inWinterGarden(x,z,tall,lean)?'garden-trees-winter-garden':undefined,kind:kind??([171,1098,2025,4806,5733].includes(seed)?'pine':i%5===3&&i<treePositions.length?'maple':'broadleaf')} as TreeSpec;}).filter((_,i)=>!UNSEEN_TREES.some(([a,b])=>gardenTrees[i][0]===a&&gardenTrees[i][1]===b)),
   ...CHERRIES.map(([px,pz,r,height,kind],i)=>{const [x,z]=s(px,pz);return {x,z,r,height,kind,seed:7001+i*389,part:'garden-trees-cherries'} as TreeSpec;})];
  const treeParts={cleared:new T.Group(),cherries:new T.Group(),glazed:new T.Group()};
  if(foliage){const built=buildTrees(specs,foliage,'garden-trees');trees.add(built);treeParts.cleared=built.getObjectByName('garden-trees-cleared') as T.Group;treeParts.cherries=built.getObjectByName('garden-trees-cherries') as T.Group;treeParts.glazed=(built.getObjectByName('garden-trees-winter-garden')??treeParts.glazed) as T.Group;}
