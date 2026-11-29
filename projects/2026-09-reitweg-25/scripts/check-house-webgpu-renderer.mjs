@@ -224,7 +224,7 @@ assert(chain.includes('carries:(camera:T.Camera,generation:number)=>!!light&&lig
  assert(view.includes('traced.step(shows.traceFrom,still&&!probes?.baking,!still)'),'prepared at rest, traced in motion');
  // The traced scene knows no snow, rain or wet ground (as the resting trace, which stays off then): its light there
  // would tint white snow with the lawn's green and the roof's slate, in blotches.
- assert(view.includes('const traced=snow.amount||raining||wet.value?undefined:motionTrace;')&&view.includes('moving:!!traced?.valid})'),'no moving trace over snow or rain');
+ assert(view.includes('const traced=snow.amount||raining||wet.value?undefined:motionTrace;')&&view.includes('moving:!!traced?.valid&&!still})'),'no moving trace over snow or rain');
  // Nor does light traced under another sun, sky, season or snow belong on the frames after the change (a winter's
  // ratio turned June's roofs black): from the change until a sample traced under the new light is in, none is applied,
  // none is traced, and the kept ratio is dropped rather than blended on.
