@@ -1,6 +1,6 @@
 'use client';
 import {useMemo,useState,type CSSProperties} from 'react';
-import {Sun,Sunrise,Sunset,Moon,Snowflake,CloudRain} from 'lucide-react';
+import {Sun,Sunrise,Sunset,Moon,Snowflake,CloudRain,Wind,Volume2,VolumeX,Cloud,CloudOff,Building2,Users,Gauge,Download,Box,Info,type LucideIcon} from 'lucide-react';
 import {Slider} from '@/components/ui/slider';
 import {viewpoints,type Level,type Viewpoint} from '@/lib/house-model/site-data';
 import type {Place,CaptureState} from '@/lib/house-model/experience-data';
@@ -106,31 +106,49 @@ export type MoreActions={
  /** Offered with Extreme on a computer. */
  smooth?:boolean;onSmooth?:(on:boolean)=>void;
 };
+/** Built but hidden from the More menu for now. Set any to true to offer it again; the handlers stay wired. */
+export const MORE_SHOWN={photograph:false,panorama:false,film:false,export:false};
+/** Signal-strength bars for the detail settings: more bars, more detail. */
+function DetailBars({n}:{n:number}){
+ return <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden className="model-detail-bars">{[0,1,2,3].map(i=><rect key={i} x={i*4.6} y={10-i*3.2} width="3.4" height={4+i*3.2} rx="1" data-on={i<n||undefined}/>)}</svg>;
+}
+function Toggle({on,icon:Icon,offIcon,label,title,onChange}:{on:boolean;icon:LucideIcon;offIcon?:LucideIcon;label:string;title:string;onChange:(on:boolean)=>void}){
+ const I=on||!offIcon?Icon:offIcon;
+ return <button className="model-toggle" aria-pressed={on} title={title} onClick={()=>onChange(!on)}><I size={18} aria-hidden/><span>{label}</span><i aria-hidden/></button>;
+}
 export function MorePanel(p:MoreActions){
  const realistic=p.quality!=='model',busy=p.capture.busy||p.capture.recording;
  const [warning,setWarning]=useState(false),labels={extreme:'Extreme',detailed:'Detailed',balanced:'Balanced',model:'Model'} as const;
+ const extras=[
+  MORE_SHOWN.photograph&&realistic&&p.heavy&&<button key="photo" className="model-row" disabled={busy} onClick={()=>p.onPhotograph(false)}>Photograph<small>path-traced light</small></button>,
+  MORE_SHOWN.panorama&&realistic&&p.heavy&&<button key="pano" className="model-row" disabled={busy||!p.eyeLevel} onClick={()=>p.onPhotograph(true)}>360° panorama<small>{p.eyeLevel?'from this view':'eye-level views only'}</small></button>,
+  MORE_SHOWN.film&&realistic&&<button key="film" className="model-row" disabled={p.capture.busy} onClick={p.onFilm}>{p.capture.recording?'Finish film':'Film'}<small>20-second orbit</small></button>,
+  MORE_SHOWN.export&&realistic&&p.heavy&&<button key="glb" className="model-row" disabled={busy} onClick={p.onExport}>Export 3D model<small>textured GLB for Blender</small></button>,
+ ].filter(Boolean);
  return <div className="model-panel-body model-more">
-  <button className="model-row" onClick={()=>p.onSave()}>Save image<small>{p.heavy?'3840 px PNG':'twice the screen'}</small></button>
-  <button className="model-row" title="The largest size that fits in 1 MB" onClick={()=>p.onSave(PHOTO_LIMIT)}>Save image<small>1 MB PNG</small></button>
-  {realistic&&p.heavy&&<button className="model-row" disabled={busy} onClick={()=>p.onPhotograph(false)}>Photograph<small>path-traced light</small></button>}
-  {realistic&&p.heavy&&<button className="model-row" disabled={busy||!p.eyeLevel} onClick={()=>p.onPhotograph(true)}>360° panorama<small>{p.eyeLevel?'from this view':'eye-level views only'}</small></button>}
-  {realistic&&<button className="model-row" disabled={p.capture.busy} onClick={p.onFilm}>{p.capture.recording?'Finish film':'Film'}<small>20-second orbit</small></button>}
-  {realistic&&p.heavy&&<button className="model-row" disabled={busy} onClick={p.onExport}>Export 3D model<small>textured GLB for Blender</small></button>}
-  <div className="model-more-toggles">
-   {realistic&&<button aria-pressed={p.capture.breeze} title="Leaves, grass and water move" onClick={()=>p.onBreeze(!p.capture.breeze)}>Breeze</button>}
-   {realistic&&<button aria-pressed={p.capture.sound} title="Designed ambience, not a recording" onClick={()=>p.onSound(!p.capture.sound)}>Garden sound</button>}
-   {p.clouds!==undefined&&<button aria-pressed={p.clouds} title="Drifting clouds and their shadows; off, the sun's light reads alone" onClick={()=>p.onClouds(!p.clouds)}>Clouds</button>}
-   <button aria-pressed={p.neighbors} title="The neighbors' buildings to the north and south, in plain massing from the state survey" onClick={()=>p.onNeighbors(!p.neighbors)}>Neighbors</button>
-   <button aria-pressed={p.sims} title="Two figures in Bavarian dress wander the house and garden" onClick={()=>p.onSims(!p.sims)}>Sims Mode</button>
-   {p.onSmooth&&<button aria-pressed={p.smooth} title="While the view moves it is drawn at half size and sharpened, so motion stays even; the full picture returns at rest" onClick={()=>p.onSmooth!(!p.smooth)}>Smooth motion</button>}
+  <div className="model-more-save">
+   <span className="model-more-label">Save image</span>
+   <button title={p.heavy?'A 3840 px wide PNG of this view':'A PNG at twice the screen size'} onClick={()=>p.onSave()}><Download size={15} aria-hidden/>{p.heavy?'3840 px':'Full size'}</button>
+   <button title="The largest PNG that fits in 1 MB, for email and messages" onClick={()=>p.onSave(PHOTO_LIMIT)}><Download size={15} aria-hidden/>1 MB</button>
   </div>
-  <div className="model-segments" role="radiogroup" aria-label="Detail">
-   {(['extreme','detailed','balanced','model'] as const).map(id=>[id,labels[id]] as const).map(([id,label])=><button key={id} role="radio" aria-checked={p.quality===id} title={id==='extreme'?'Path-traced when the camera rests, where the browser has WebGPU; asks a lot of the graphics card':p.detected===id?'Suits this device':undefined} onClick={()=>{if(id==='extreme'&&!p.computer&&p.quality!=='extreme')setWarning(true);else{setWarning(false);p.onQuality(id);}}}>{label}{p.detected===id&&<small aria-label="suits this device"/>}</button>)}
+  {extras}
+  <span className="model-more-label">Show</span>
+  <div className="model-more-toggles" data-four={[realistic,realistic,p.clouds!==undefined,true,true,!!p.onSmooth].filter(Boolean).length===4||undefined}>
+   {realistic&&<Toggle on={p.capture.breeze} icon={Wind} label="Breeze" title="Leaves, grass and water move" onChange={p.onBreeze}/>}
+   {realistic&&<Toggle on={p.capture.sound} icon={Volume2} offIcon={VolumeX} label="Sound" title="Garden sound: designed ambience, not a recording" onChange={p.onSound}/>}
+   {p.clouds!==undefined&&<Toggle on={p.clouds} icon={Cloud} offIcon={CloudOff} label="Clouds" title="Drifting clouds and their shadows; off, the sun's light reads alone" onChange={p.onClouds}/>}
+   <Toggle on={p.neighbors} icon={Building2} label="Neighbors" title="The neighbors' buildings to the north and south, in plain massing from the state survey" onChange={p.onNeighbors}/>
+   <Toggle on={p.sims} icon={Users} label="Sims Mode" title="Two figures in Bavarian dress wander the house and garden" onChange={p.onSims}/>
+   {p.onSmooth&&<Toggle on={!!p.smooth} icon={Gauge} label="Smooth motion" title="While the view moves it is drawn at half size and sharpened, so motion stays even; the full picture returns at rest" onChange={p.onSmooth}/>}
+  </div>
+  <span className="model-more-label">Detail</span>
+  <div className="model-segments model-detail" role="radiogroup" aria-label="Detail">
+   {(['extreme','detailed','balanced','model'] as const).map((id,i)=><button key={id} role="radio" aria-checked={p.quality===id} title={id==='extreme'?'Path-traced when the camera rests, where the browser has WebGPU; asks a lot of the graphics card':id==='model'?'The simplest drawing, for older devices: no grass, soft shading or reflections':p.detected===id?'Suits this device':undefined} onClick={()=>{if(id==='extreme'&&!p.computer&&p.quality!=='extreme')setWarning(true);else{setWarning(false);p.onQuality(id);}}}>{id==='model'?<Box size={16} aria-hidden/>:<DetailBars n={4-i}/>}<span>{labels[id]}</span>{p.detected===id&&<small aria-label="suits this device" title="Suits this device"/>}</button>)}
   </div>
   {warning&&<div className="model-warning" role="alertdialog" aria-label="Extreme on a phone">
    <p>Extreme is made for a computer’s graphics card. On a phone it can be slow, warm the phone and drain its battery, or make the browser reload the page.</p>
    <div><button onClick={()=>{setWarning(false);p.onQuality('extreme');}}>Use Extreme</button><button onClick={()=>setWarning(false)}>Keep {labels[p.quality]}</button></div>
   </div>}
-  <button className="model-link" onClick={p.onAbout}>About this model</button>
+  <button className="model-link" onClick={p.onAbout}><Info size={13} aria-hidden/>About this model</button>
  </div>;
 }
