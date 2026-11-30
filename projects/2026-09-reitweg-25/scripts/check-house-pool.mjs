@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import * as T from 'three';
 import {build} from 'esbuild';
-await build({entryPoints:['lib/house-model/build-model.ts','lib/house-model/pool.ts'],outdir:'tmp/pool-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external'});
+await build({entryPoints:['lib/house-model/build-model.ts','lib/house-model/pool.ts','lib/house-model/pool-cover.ts'],outdir:'tmp/pool-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external'});
 const {buildHouseModel}=await import('../tmp/pool-check/build-model.mjs');
 const {poolOpening,terrainWithPoolOpening}=await import('../tmp/pool-check/pool.mjs');
+const {buildPoolCover}=await import('../tmp/pool-check/pool-cover.mjs');
 // Where the aerial photograph puts it (the pool and its deck, 7.53 px a metre, calibrated on the house and the neighbors'
 // surveyed buildings), as the owner's pool-side photograph confirms: its east end beyond the main house's east wall.
 assert(Math.hypot(poolOpening.x-2.8,poolOpening.z-18.8)<.3,`the pool is centred at (2.8, 18.8), not (${poolOpening.x.toFixed(2)}, ${poolOpening.z.toFixed(2)})`);
@@ -27,4 +28,9 @@ for(const realistic of [false,true]){
  }
  model.dispose();terrain.geometry.dispose();terrain.material.dispose();
 }
-console.log('Passed: surround flush with lawn, recessed water, open soil/lawn/terrain aperture and intact basin in both detail modes.');
+// The winter cover (pool-cover.ts): over all the water and onto the coping, above the water, flush with the deck.
+{const cover=buildPoolCover(),sheet=cover.getObjectByName('pool-winter-cover');cover.updateMatrixWorld(true);const box=new T.Box3().setFromObject(cover),inner=new T.Box3().setFromObject(sheet);
+ assert(inner.min.x<=-poolOpening.width/2-.25&&inner.max.x>=poolOpening.width/2+.25&&inner.min.z<=-poolOpening.depth/2-.25&&inner.max.z>=poolOpening.depth/2+.25,'the winter cover reaches over the coping on every side');
+ assert(inner.min.y>-.085&&box.max.y<.05,'the winter cover sags above the water level and lies flush with the deck');
+ assert(!cover.visible&&sheet.userData.dynamic,'the winter cover starts hidden, outside the static batches');}
+console.log('Passed: winter cover over the coping; surround flush with lawn, recessed water, open soil/lawn/terrain aperture and intact basin in both detail modes.');
