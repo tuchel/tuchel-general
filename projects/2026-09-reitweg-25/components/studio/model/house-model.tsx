@@ -150,6 +150,8 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   // seen from outside, each from its own overview.
   // The guest suite's changes are seen from inside it, standing in the bedroom.
   if(id==='guestSuite'){chooseView('guest');return;}
+  // The reformer is seen standing in the yoga room.
+  if(id==='reformer'){chooseView('yoga');return;}
   if(id==='front'||id==='garage'||id==='skylights'||id==='masterWindows'||id==='alignedGable'||id==='solar'){chooseLevel('exterior');setView(r.view);apply(r.view);return;}
   setLevel('ground');api.current?.setLevel('ground');setView(null);api.current?.focus(r.center[0],r.center[1],.5,r.span);
  };

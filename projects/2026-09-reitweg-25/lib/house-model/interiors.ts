@@ -146,7 +146,48 @@ export function furnishHouse(ground:T.Group,upper:T.Group,basement:T.Group,mater
  // Charcoal base units with a pale worktop, sink and floating oak shelf (4DBC069B), on the south wall clear of both door positions.
  g=place(ground,415,645);cabinets(g,2.2,.87,m.charcoal,false);box(g,0,.87,0,2.24,.04,.65,m.white);sink(g,-.55,0,.88);box(g,0,1.5,.17,2.1,.035,.28,m.oak);rug(place(ground,270,580),4.1,.7,m.rust);
  // Guest yoga room, rust lounge modules and glazed sauna.
- g=place(ground,256,865,-.093);rug(g,.72,1.8,m.grey);round(g,.05,.04,-.63,.17,.55,m.rust).rotation.x=Math.PI/2;
+ g=place(ground,256,865,-.093);g.name='yoga-mat';g.userData.replacedBy='reformer';rug(g,.72,1.8,m.grey);round(g,.05,.04,-.63,.17,.55,m.rust).rotation.x=Math.PI/2;
+ // Pilates Reformer (James's concept A, 2026-11-30): a 2.41 × 0.70 m studio reformer along the stair wall, head to the
+ // north, 0.6 m off the west and north walls, leaving a 1.41 m walkway at its foot from the Entrée and wellness doors to
+ // the garden door. The mat moves east beside it, 0.81 m clear. Only the model's own materials.
+ g=place(ground,292.05,868.45,-.093);g.name='reformer-yoga-mat';g.userData.addedBy='reformer';rug(g,.72,1.8,m.grey);round(g,.05,.04,-.63,.17,.55,m.rust).rotation.x=Math.PI/2;
+ {const r=place(ground,240.94,847.88,-.093);r.name='pilates-reformer';r.userData.addedBy='reformer';
+  // Local frame: x across (0.70 m), z along (2.41 m), head end at z −1.205 (north), foot end at +1.205.
+  const L=2.41,half=L/2,top=.3,maple=m.pine,steel=nickel,pad=m.charcoal;
+  // Maple frame: two side rails and two end boards on low black feet.
+  for(const x of [-.32,.32])box(r,x,.1,0,.06,.2,L,maple);
+  for(const z of [-half+.03,half-.03])box(r,0,.1,z,.7,.2,.06,maple);
+  for(const x of [-.32,.32])for(const z of [-half+.08,0,half-.08])box(r,x,0,z,.08,.1,.12,m.charcoal);
+  // Aluminium tracks along the rails' inner edges, with a centre stop at the foot end.
+  for(const x of [-.27,.27])box(r,x,top-.035,0,.035,.035,L-.12,steel);
+  // Carriage at rest near the foot end: a black upholstered bed on a steel chassis with four wheels in the tracks, a
+  // headrest at its north end, two shoulder blocks and a cleat each side for the ropes.
+  const c0=-.345,c1=.585,cz=(c0+c1)/2,cl=c1-c0;
+  box(r,0,top,cz,.58,.04,cl,steel);
+  for(const x of [-.27,.27])for(const z of [c0+.12,c1-.12])mesh(r,cyl,m.charcoal,x,top-.01,z,.028,.02,.028).rotation.z=Math.PI/2;
+  box(r,0,top+.04,cz+.07,.58,.06,cl-.14,pad,true);
+  const head=box(r,0,top+.06,c0+.08,.4,.05,.18,pad,true);head.rotation.x=-.18;
+  for(const x of [-.13,.13]){box(r,x,top+.1,c0+.26,.1,.13,.12,pad,true);box(r,x,top+.1,c0+.26,.06,.015,.06,steel);}
+  for(const x of [-.3,.3])box(r,x,top+.02,c0+.12,.03,.05,.08,steel);
+  // Gear bar across the foot end and five springs from it to the carriage, colour-coded by tension (two red, green, blue
+  // and yellow, as on studio reformers): each a rod wound with rings.
+  const gear=c1+.2;rod(r,[-.26,top-.03,gear],[.26,top-.03,gear],.025,steel);
+  [m.rust,m.rust,m.sage,m.navy,m.brass].forEach((mat,i)=>{const x=-.2+i*.1;rod(r,[x,top-.03,gear],[x,top-.03,c1],.012,steel);
+   for(let k=0;k<7;k++){const ring=mesh(r,cyl,mat,x,top-.03,c1+.025+k*.025,.018,.016,.018);ring.rotation.x=Math.PI/2;}});
+  // Padded footbar on two uprights rising from the rails, leaning slightly towards the carriage.
+  const fz=half-.34;for(const x of [-.31,.31])rod(r,[x,top,fz+.04],[x,.62,fz-.04],.035,steel);
+  rod(r,[-.33,.62,fz-.04],[.33,.62,fz-.04],.055,pad);
+  // Standing platform over the foot end.
+  box(r,0,top,half-.15,.58,.035,.24,pad,true);
+  // Rope risers at the head end, a pulley on each, the ropes running from the carriage's cleats up over the pulleys and
+  // down to the loop straps hanging on the risers' hooks.
+  for(const s of [-1,1]){const x=s*.33,zr=-half+.04;
+   box(r,x,top-.1,zr,.04,.62,.04,steel);
+   const wheel=mesh(r,cyl,m.charcoal,x,top+.5,zr+.03,.035,.02,.035);wheel.rotation.z=Math.PI/2;
+   rod(r,[s*.3,top+.04,c0+.12],[x,top+.53,zr+.03],.008,m.charcoal);
+   rod(r,[x,top+.53,zr+.03],[x+s*.03,top+.3,zr+.02],.008,m.charcoal);
+   const loop=mesh(r,new T.TorusGeometry(.06,.012,6,16),pad,x+s*.03,top+.22,zr+.02);loop.rotation.y=Math.PI/2;
+   box(r,x+s*.03,top+.28,zr+.02,.015,.04,.02,steel);}}
  g=place(ground,245,1117,-.093);sofa(g,0,1.28,2.1,0,m.rust);sofa(g,.86,-.15,1.75,Math.PI/2,m.rust,false);table(group(g,-.24,0,-.24),.73,.73,.31,m.charcoal);
  // Full corner sauna, 2.1 m high: timber lining, stepped L benches, glazed front and stone heater.
  // Clay-plastered walls and ceiling inside; timber only on the benches and the spruce front frame (IMG_1582).
