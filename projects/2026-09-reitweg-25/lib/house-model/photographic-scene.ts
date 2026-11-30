@@ -31,7 +31,7 @@ export function standardMaps(color:T.Texture,normal:T.Texture):Omit<Standard,'me
  * storey and within `across` m of it, level. The tracer takes one light at random for each bounce, so every lamp that
  * cannot reach the view thins the samples of those that do (at night, blotches in the moving trace). */
 export const TRACED_LAMPS={storey:3.1,across:8};
-const tracedLit=(lamp:T.Object3D,eye:T.Vector3,at=new T.Vector3())=>{lamp.getWorldPosition(at);return (at.y>TRACED_LAMPS.storey)===(eye.y>TRACED_LAMPS.storey)&&Math.hypot(at.x-eye.x,at.z-eye.z)<TRACED_LAMPS.across;};
+const tracedLit=(lamp:T.Object3D,eye:T.Vector3,at=new T.Vector3())=>{lamp.getWorldPosition(at);return (lamp.userData.upper??at.y>TRACED_LAMPS.storey)===(eye.y>TRACED_LAMPS.storey)&&Math.hypot(at.x-eye.x,at.z-eye.z)<TRACED_LAMPS.across;};
 /** Which of those lamps a view from `eye` takes, as a key that changes when the set does. */
 export function tracedLampsKey(source:T.Scene,eye:T.Vector3){
  const group=source.getObjectByName('room-lamps-traced');if(!group)return '';
