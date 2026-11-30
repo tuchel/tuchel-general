@@ -14,7 +14,7 @@ export const places:Record<Place,{label:string;short:string;position:[number,num
  bedroom:{label:'The master bedroom',short:'Master bedroom',position:upper(1165,700,4.72),target:upper(1115,873,4.2),photo:'604A85F7-1750-41C0-B9F4-5B09375CB119_1_105_c.jpg',caption:'Standing height · looking toward the south gable'},
  guest:{label:'The guest bedroom',short:'Guest bedroom',position:upper(305,1185,4.75),target:upper(285,960,4.3),photo:'IMG_1609.jpg',caption:'Standing height · from the gable window toward the door'},
  gardenBedroom:{label:'The garden bedroom',short:'Bedroom',position:at(1085,381,1.65),target:at(1116,257,1.4),caption:'Standing height · from the hall door toward the bed'},
- yoga:{label:'The yoga room',short:'Yoga room',position:at(318,893,1.65),target:at(154,884,1.3),caption:'Guest wing · standing height · looking west'},
+ yoga:{label:'The yoga room',short:'Yoga room',position:at(180,918,1.65),target:at(326,850,1.3),caption:'Guest wing · standing height · looking east to the garden door'},
  wellness:{label:'The wellness room',short:'Wellness',position:at(283,1167,1.65),target:at(146,1030,1.3),caption:'Guest wing · standing height · toward the fireplace and sauna'},
  kid1:{label:"The first children's room",short:"Kid's room 1",position:upper(996,312,4.72),target:upper(940,180,4.3),caption:'Standing height · toward the north gable window'},
  kid2:{label:"The second children's room",short:"Kid's room 2",position:upper(1150,312,4.72),target:upper(1190,190,4.3),caption:'Standing height · toward the north gable window'},
