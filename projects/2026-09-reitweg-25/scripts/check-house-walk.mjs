@@ -69,10 +69,15 @@ assert(down.y-1.65<-2,`walker goes down the basement stair from the hall (feet a
 // a walking pace covers about 2.1 m a second (1.5× an everyday 1.4 m/s), so a second's walk from the lawn is over 2 m.
 // Curbside stands on the road outside the front wall and looks east across it to the house.
 {const q=places.lane;assert.equal(q.short,'Curbside');assert(q.position[0]<-37&&q.target[0]>q.position[0]+10,`curbside looks east from the road (${q.position[0]} → ${q.target[0]})`);}
-for(const [key,floor] of [['court',0],['bedroom',3.07],['guest',3.1],['lane',0],['gardenBedroom',0],['yoga',0],['wellness',0],['kid1',3.07],['kid2',3.07],['gallery',3.07],['guestStudy',3.1],['kitchenette',3.1]]){const q=places[key];assert(q,`${key} place exists`);
+for(const [key,floor] of [['court',0],['dining',0],['living',0],['kitchen',0],['bedroom',3.07],['guest',3.1],['lane',0],['gardenBedroom',0],['yoga',0],['wellness',0],['kid1',3.07],['kid2',3.07],['gallery',3.07],['guestStudy',3.1],['kitchenette',3.1]]){const q=places[key];assert(q,`${key} place exists`);
  const start=new T.Vector3(...q.position),end=walk(q.position,q.target,1),moved=Math.hypot(end.x-start.x,end.z-start.z);
  assert(Math.abs(end.y-1.65-floor)<.35,`${key}: the walk starts on its floor (feet at ${(end.y-1.65).toFixed(2)} m)`);
  assert(moved>(['court','lane'].includes(key)?2:.8),`${key}: a second's walk covers ${moved.toFixed(2)} m`);}
+// No place starts hemmed in by furniture (the old seated Dining view could not move at all): from every place, at least
+// half of eight directions are free for 0.6 m.
+for(const [key,q] of Object.entries(places)){let free=0;const s=q.position;
+ for(let i=0;i<8;i++){const an=i/8*Math.PI*2,e=walk(s,[s[0]+Math.cos(an)*10,s[1],s[2]+Math.sin(an)*10],1);if(Math.hypot(e.x-s[0],e.z-s[2])>.6)free++;}
+ assert(free>=4,`${key}: ${free} of 8 directions free to walk`);}
 // Exposure follows where the walker stands: the family room sees almost no sky and keeps the room exposure (4×); out
 // through the garden door, the terrace is exposed as outdoors.
 const {roomExposure}=await import('../tmp/walk-check/lighting.mjs');
