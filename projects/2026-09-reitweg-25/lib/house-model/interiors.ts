@@ -176,9 +176,26 @@ export function furnishHouse(ground:T.Group,upper:T.Group,basement:T.Group,mater
  round(g,0,0,-1.05,.24,.45,m.oak);
  // On the loggia paving, 0.14 m below the link floor.
  for(const o of ground.children.slice(courtyardStart)){o.userData.replacedBy='courtyard';o.position.y-=.14;}
- // The owner confirms the two mirrored north bedrooms; the east bed has its head against the dividing wall.
- g=place(upper,1020,225,-Math.PI/2);g.name='northwest-bed-against-divider';bed(g,1.6,true,false,[1]);desk(place(upper,925,337,-Math.PI/2),2.55);
- bed(place(upper,1108,225,Math.PI/2),1.6,true,false,[-1]);desk(place(upper,1203,337,Math.PI/2),2.55);
+ // The owner confirms the two mirrored north bedrooms. Each four-poster runs north–south with its long side along the
+ // dividing wall and its head against the bathroom wall, its foot clear of the gable window; the bedside table stands
+ // on the open side by the head (owner's sketch, 30 Nov 2026).
+ g=place(upper,1028,236,Math.PI);g.name='northwest-bed-against-divider';bed(g,1.6,true,false,[1]);desk(place(upper,925,337,-Math.PI/2),2.55);
+ g=place(upper,1100,236,Math.PI);g.name='northeast-bed-against-divider';bed(g,1.6,true,false,[-1]);desk(place(upper,1203,337,Math.PI/2),2.55);
+ // Northwest bedroom, in the corner under the west slope beside the gable window (owner photograph): a folding love
+ // seat of pale round timber with a grey sling cushion, a sheepskin over its back, and a black wire side table with a
+ // glass top. The seat faces into the room, turned toward the south-east.
+ g=place(upper,927,220,.6);g.name='northwest-bedroom-love-seat';
+ {const half=.64,lean=(t:number)=>[.95*t,.35-.8*t] as const;
+  for(const x of [-half,half]){rod(g,[x,0,.35],[x,.95,-.45],.04,m.pine);rod(g,[x,0,-.35],[x,.42,.4],.04,m.pine);}
+  for(const [y,z] of [[.03,-.35],[.03,.35],[.42,.4],[.95,-.45]])rod(g,[-half-.03,y,z],[half+.03,y,z],.035,m.pine);
+  const seat=box(g,0,.33,.06,1.2,.07,.6,m.grey,true);seat.rotation.x=-.12;
+  const [by,bz]=lean(.7);const back=box(g,0,by-.3,bz+.05,1.2,.6,.06,m.grey,true);back.rotation.x=-.7;
+  // The sheepskin: a soft, uneven fleece over the right of the back, its tail on the seat.
+  for(const [x,dy,rx,ry,turn] of [[.2,.1,.22,.3,-.3],[.36,-.08,.24,.24,.4],[.12,-.14,.18,.16,0]])mesh(g,ball,m.white,x,by+dy,bz+.1-dy*.8,rx,ry,.06).rotation.set(-.7,0,turn);mesh(g,ball,m.white,.36,.42,.06,.24,.04,.22).rotation.set(-.12,.4,0);
+  for(const [x,mat,turn] of [[-.36,m.white,.12],[.02,m.navy,-.1]] as [number,T.Material,number][]){const o=box(g,x,.38,-.12,.38,.34,.12,mat,true);o.rotation.set(-.55,turn,0);}
+  const t=group(g,-1.02,0,.34);const r=.24;round(t,0,.5,0,r,.012,clear);
+  for(let i=0;i<8;i++){const a=i*Math.PI/4,b=a+Math.PI/4,c=a+Math.PI*.55;rod(t,[r*Math.cos(a),.5,r*Math.sin(a)],[r*Math.cos(b),.5,r*Math.sin(b)],.012,m.charcoal);rod(t,[.17*Math.cos(a),.22,.17*Math.sin(a)],[.17*Math.cos(b),.22,.17*Math.sin(b)],.012,m.brass);rod(t,[r*Math.cos(a),.5,r*Math.sin(a)],[.19*Math.cos(c),0,.19*Math.sin(c)],.012,m.charcoal);}
+  round(t,.06,.506,.02,.06,.08,m.white);}
  g=place(upper,1128,766);rug(g,4,4.4,rugPink);
  // The bed's headboard stands against the west wall, facing the television across the rug.
  g=place(upper,1087,760,Math.PI/2);g.name='south-bedroom-bed-against-west-wall';bed(g,1.8,false,true,[]);g=place(upper,1201,768,Math.PI/2);box(g,0,.72,0,1.15,.66,.055,m.charcoal);rod(g,[0,.72,0],[0,.22,0],.04,m.charcoal);box(g,0,.18,0,.75,.025,.42,m.charcoal);

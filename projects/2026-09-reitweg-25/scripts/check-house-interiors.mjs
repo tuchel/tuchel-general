@@ -77,7 +77,8 @@ for(const name of ['upper-south-wc','upper-south-shower','upper-gallery-wc','upp
 assert(crosses(upstairs(930,395),upstairs(930,422),[upper]).length>0,'northwest bedroom south wall restored');
 assert.equal(crosses(upstairs(982,395),upstairs(982,422),[upper]).length,0,'northwest gallery doorway remains open');
 const nwBed=model.root.getObjectByName('northwest-bed-against-divider');assert(nwBed);
-const bedBounds=new T.Box3().setFromObject(nwBed);const dividerFace=p(1064,225)[0]+UPPER_PLAN_X_OFFSET-.09;assert(Math.abs(bedBounds.max.x-dividerFace)<.03,'northwest headboard touches divider');
+const bedBounds=new T.Box3().setFromObject(nwBed);const dividerFace=p(1064,225)[0]+UPPER_PLAN_X_OFFSET-.09;assert(Math.abs(bedBounds.max.x-dividerFace)<.03,'northwest bed runs along the divider');assert(bedBounds.max.z<p(1064,282)[1]-.09&&bedBounds.min.z>p(1064,186)[1],'northwest bed fits between the bathroom wall and the gable wall');
+assert(model.root.getObjectByName('northwest-bedroom-love-seat'),'love seat in the northwest bedroom');
 assert.equal(crosses(upstairs(245,819),upstairs(290,819),[upper]).length,0,'mezzanine railing has a landing opening');
 assert.equal(crosses(upstairs(283,996),upstairs(244,996),[upper]).length,0,'guest bathroom door remains open');
 for(const name of ['guest-upper-bath-toilet','guest-upper-bath-shower','guest-bedroom-corner-vanity','guest-study-daybed-against-wall','guest-bedroom-bed-under-skylights'])assert(model.root.getObjectByName(name),name+' present');
