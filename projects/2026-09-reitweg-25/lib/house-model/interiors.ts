@@ -190,8 +190,8 @@ export function furnishHouse(ground:T.Group,upper:T.Group,basement:T.Group,mater
   for(const [y,z] of [[.03,-.35],[.03,.35],[.42,.4],[.95,-.45]])rod(g,[-half-.03,y,z],[half+.03,y,z],.035,m.pine);
   const seat=box(g,0,.33,.06,1.2,.07,.6,m.grey,true);seat.rotation.x=-.12;
   const [by,bz]=lean(.7);const back=box(g,0,by-.3,bz+.05,1.2,.6,.06,m.grey,true);back.rotation.x=-.7;
-  const fleece=box(g,.24,by-.26,bz+.11,.62,.66,.07,m.white,true);fleece.rotation.set(-.72,0,-.12);
-  const tail=box(g,.36,.39,.08,.42,.05,.42,m.white,true);tail.rotation.set(-.12,.3,0);
+  // The sheepskin: a soft, uneven fleece over the right of the back, its tail on the seat.
+  for(const [x,dy,rx,ry,turn] of [[.2,.1,.22,.3,-.3],[.36,-.08,.24,.24,.4],[.12,-.14,.18,.16,0]])mesh(g,ball,m.white,x,by+dy,bz+.1-dy*.8,rx,ry,.06).rotation.set(-.7,0,turn);mesh(g,ball,m.white,.36,.42,.06,.24,.04,.22).rotation.set(-.12,.4,0);
   for(const [x,mat,turn] of [[-.36,m.white,.12],[.02,m.navy,-.1]] as [number,T.Material,number][]){const o=box(g,x,.38,-.12,.38,.34,.12,mat,true);o.rotation.set(-.55,turn,0);}
   const t=group(g,-1.02,0,.34);const r=.24;round(t,0,.5,0,r,.012,clear);
   for(let i=0;i<8;i++){const a=i*Math.PI/4,b=a+Math.PI/4,c=a+Math.PI*.55;rod(t,[r*Math.cos(a),.5,r*Math.sin(a)],[r*Math.cos(b),.5,r*Math.sin(b)],.012,m.charcoal);rod(t,[.17*Math.cos(a),.22,.17*Math.sin(a)],[.17*Math.cos(b),.22,.17*Math.sin(b)],.012,m.brass);rod(t,[r*Math.cos(a),.5,r*Math.sin(a)],[.19*Math.cos(c),0,.19*Math.sin(c)],.012,m.charcoal);}
