@@ -1,5 +1,4 @@
 import * as T from 'three';
-import type {Lamp} from './room-lamps';
 import {planPoint as p,guestRoofFrame,GUEST_ROOF,UPPER_PLAN_X_OFFSET} from './site-data';
 
 /**
@@ -28,7 +27,7 @@ const up=(px:number,pz:number):[number,number]=>{const q=p(px,pz);return [q[0]+U
 /** The upper rooms' and garden bedroom's own light, as unshadowed downward spots (room-lamps.ts): world
  * x, y, z; `reach` (m), the distance at which three's falloff ends; `gain` on the lamps' intensity. Each lights only
  * its own storey (room-lamps.ts, `storey`), so an upstairs spot's reach spans its room without lighting the rooms below. */
-export const FIXTURE_LIGHTS:Lamp[]=[
+export const FIXTURE_LIGHTS:{at:[number,number,number];reach:number;gain:number}[]=[
  // Upstairs, main house: four-poster room, its mirror, south bedroom, south bathroom, gallery.
  {at:[-2.6,5.35,-6.8],reach:6,gain:1.25},{at:[2.6,5.35,-6.8],reach:6,gain:1.25},
  {at:[2,5.4,6.8],reach:6,gain:1.25},{at:[-2.4,5.4,6.6],reach:6,gain:1.25},
@@ -37,13 +36,6 @@ export const FIXTURE_LIGHTS:Lamp[]=[
  ...[[0,-6],[.4,-.6],[0,6.5]].map(([x,z])=>{const [wx,wz]=wingPoint(x,z);return {at:[wx,5.4,wz] as [number,number,number],reach:6,gain:1.25};}),
  // Garden bedroom (ground floor), under its ceiling cylinders.
  {at:[...((q)=>[q[0],2.62,q[1]])(p(1100,286))] as [number,number,number],reach:11,gain:1},
- // Main hall: the gallery's rafter spots over the open stairwell light the hall floor through it (owner photograph of the
- // main hall). One lamp high over the opening, lighting the ground floor only.
- {at:[...((q)=>[q[0],6.6,q[1]])(p(975,563))] as [number,number,number],reach:9,gain:4,lights:'ground'},
- // Garage: its pairs of black ceiling cylinders (photograph of the garage).
- {at:[...((q)=>[q[0],2.62,q[1]])(p(252,657))] as [number,number,number],reach:11,gain:1.5},
- // Guest yoga room: the three pendants by the garden door.
- {at:[...((q)=>[q[0],2.4,q[1]])(p(330,810))] as [number,number,number],reach:7,gain:.8},
 ];
 
 export type FixtureMaterials={black:T.MeshStandardMaterial;glow:T.MeshStandardMaterial;shade:T.MeshStandardMaterial;brass:T.MeshStandardMaterial};
@@ -153,8 +145,6 @@ export function groundFixtures(ground:T.Group,ceilings:T.Group){
   b.add(cylinder,m.brass,x,1.25,-1.25,.035,.012,.035,'garden-bedroom-wall-light-plate').rotation.x=Math.PI/2;
   b.add(cylinder,m.brass,x,1.25,-1.17,.007,.16,.007,'garden-bedroom-wall-light-arm').rotation.x=Math.PI/2;
   b.add(sphere,m.glow,x,1.22,-1.08,.045,.045,.045,'garden-bedroom-wall-light-bulb');}}
- // Garage: pairs of black ceiling cylinders over the bays and the storage wall (photograph of the garage, 4DBC069B).
- for(const [x,z] of [[185,605],[320,620],[180,705],[315,720]]){const [wx,wz]=p(x,z);for(const d of [-.2,.2])c.downlight(wx+d,wz,2.79,'garage-downlight');}
  // Guest yoga room: three small black pendants hang in the corner by the garden door, over paper-globe floor lanterns
  // (owner photographs; position along the east wall to about a metre).
  {const [x,z]=p(330,800);for(const [dx,dz,y] of [[0,0,2.05],[.22,.2,2.2],[-.2,.24,2.12]])c.pendant(x+dx,z+dz,2.79,y,'black','yoga-pendant');

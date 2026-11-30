@@ -43,7 +43,6 @@ import {gardenLightPoints,GARDEN_LIGHTS} from './garden-lights';
 import {snowDrifts} from './snow-drift';
 import {snowSlabs} from './snow-slab';
 import {christmasTree} from './christmas-tree';
-import {buildPoolCover} from './pool-cover';
 import {createWalker,type WalkInput} from './walk';
 import {forWebGPU,lacking,smoothMotion,tierFor,type Quality} from './device-tier';
 import {createPerfReadout} from './perf-readout';
@@ -193,16 +192,6 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const slabs=realistic?snowSlabs(model.root,()=>bake?.cover):undefined;
  // Snow blown against the gable walls (snow-drift.ts), cut again when a renovation changes what stands by them.
  const drifts=realistic?snowDrifts(model.root,model.footprints.outlines):undefined;
- // While snow lies, or falls, the pool is drained and under its winter cover (pool-cover.ts): the water's batch is hidden,
- // and with it the pool's mirror. By the date whatever the view, as the Christmas tree.
- const poolCover=realistic?buildPoolCover():undefined;if(poolCover)model.root.getObjectByName('flush-in-ground-pool')?.add(poolCover);
- const poolWater=batches.meshes.filter(b=>materialsOf(b).some(m=>m.userData.water));let poolShut=false;
- const winterPool=()=>{
-  const shut=!!poolCover&&study.enabled&&(snowing||snowOn(study.day)>0);if(poolCover)poolCover.visible=shut;
-  if(!shut&&!poolShut)return;
-  if(shut)poolWater.forEach(b=>{b.visible=false;});else batches.sync(model.stateOf(level,renovations));
-  if(shut!==poolShut){poolShut=shut;renderer.shadowMap.needsUpdate=true;}
- };
  const pickables:T.Object3D[]=[...batches.meshes.filter(b=>b.userData.region)];
  model.root.traverse(o=>{if(o instanceof T.InstancedMesh&&o.userData.region)pickables.push(o);});
  let level:Level='exterior',renovations=renovationState(),place:Place|undefined;
@@ -256,11 +245,10 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   motionTrace?.hold();
   const lies=lighting?snowNow():0;if(!settling){snow.amount=lies;slabs?.show(lies>0);drifts?.show(snow.amount);}
   const r=lighting?.apply(study,lies,snowing||raining?1:0);if(r)mistFor?.(r);if(r)festive?.show(study.enabled&&(snowing||snowOn(study.day)===1),r.exposure,r.dusk);
-  winterPool();
   return r;
  };
  const applyState=()=>{
-  model.setLevel(level);model.setRenovations(renovations);batches.sync(model.stateOf(level,renovations));winterPool();
+  model.setLevel(level);model.setRenovations(renovations);batches.sync(model.stateOf(level,renovations));
   snow.cover(snowCovers(renovations));
   {const covers=snowCovers(renovations);drifts?.build((x,z)=>!model.footprints.indoors(x,z)&&!(renovations.kitchen&&insideEntrancePolygon(x,z,winterGardenOutline))&&!underCover(covers,x,.5,z));}
   if(lighting&&!settling&&snowNow()!==snow.amount)relight();slabs?.show(snow.amount>0);drifts?.show(snow.amount);
@@ -631,7 +619,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    group.clear();model.setLevel(level);model.setRenovations(renovations);
    await new Promise(resolve=>setTimeout(resolve));if(disposed)return;
   }
-  group.add(...late);group.visible=false;batches.meshes.push(...late);batches.sync(model.stateOf(level,renovations));winterPool();
+  group.add(...late);group.visible=false;batches.meshes.push(...late);batches.sync(model.stateOf(level,renovations));
   const opaque=late.filter(b=>materialsOf(b).every(m=>!m.transparent));
   bake?.add(opaque);bounce?.add(opaque.filter(b=>materialsOf(b).every(m=>!m.alphaTest)),[group]);probes?.add(group);clouds?.shade([group]);snowSurfaces([group]);if(live)addAlbedoOutput(group);
   await firstFrame;if(disposed)return;
