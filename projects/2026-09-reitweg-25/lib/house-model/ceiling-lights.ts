@@ -13,6 +13,9 @@ import {planPoint as p,guestRoofFrame,GUEST_ROOF,UPPER_PLAN_X_OFFSET} from './si
  */
 
 /** The fittings and their light are on; `?fittings=off` leaves both out. */
+/** `?lamps=more`: the room lamps marked `trial` (garage, main hall, yoga room) on the WebGPU renderer too. Safari's WebGPU
+ * drew the house without walls or roofs with them (30 Nov 2026), so there they wait for a check. */
+export const MORE_LAMPS=(()=>{try{return new URLSearchParams(globalThis.location?.search??'').get('lamps')==='more';}catch{return false;}})();
 export const FITTINGS=(()=>{let asked='';try{asked=new URLSearchParams(globalThis.location?.search??'').get('fittings')??'';}catch{/* no page */}
  return {mesh:!asked.split(',').includes('off')};})();
 
@@ -39,11 +42,11 @@ export const FIXTURE_LIGHTS:Lamp[]=[
  {at:[...((q)=>[q[0],2.62,q[1]])(p(1100,286))] as [number,number,number],reach:11,gain:1},
  // Main hall: the gallery's rafter spots over the open stairwell light the hall floor through it (owner photograph of the
  // main hall). One lamp high over the opening, lighting the ground floor only.
- {at:[...((q)=>[q[0],6.6,q[1]])(p(975,563))] as [number,number,number],reach:9,gain:4,lights:'ground'},
+ {at:[...((q)=>[q[0],6.6,q[1]])(p(975,563))] as [number,number,number],reach:9,gain:4,lights:'ground',trial:true},
  // Garage: its pairs of black ceiling cylinders (photograph of the garage).
- {at:[...((q)=>[q[0],2.62,q[1]])(p(252,657))] as [number,number,number],reach:11,gain:1.5},
+ {at:[...((q)=>[q[0],2.62,q[1]])(p(252,657))] as [number,number,number],reach:11,gain:1.5,trial:true},
  // Guest yoga room: the three pendants by the garden door.
- {at:[...((q)=>[q[0],2.4,q[1]])(p(330,810))] as [number,number,number],reach:7,gain:.8},
+ {at:[...((q)=>[q[0],2.4,q[1]])(p(330,810))] as [number,number,number],reach:7,gain:.8,trial:true},
 ];
 
 export type FixtureMaterials={black:T.MeshStandardMaterial;glow:T.MeshStandardMaterial;shade:T.MeshStandardMaterial;brass:T.MeshStandardMaterial};
