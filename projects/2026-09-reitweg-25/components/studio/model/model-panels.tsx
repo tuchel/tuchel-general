@@ -19,23 +19,27 @@ export const SHOWN={referencePhotos:false,roomShortcuts:false};
 
 export function ViewsPanel({level,view,onView}:{level:Level;view:ViewKey|null;onView:(v:ViewKey)=>void}){
  const rooms=interiorRooms.filter(r=>r.level===level),whole=level==='exterior';
- const [tab,setTab]=useState<Sheet>(()=>(view&&sheetOf(view))||(level==='ground'||level==='upper'?level:'grounds'));
+ const [tab,setTab]=useState<'outside'|'inside'|'guest'>(()=>{const sheet=view?sheetOf(view):undefined;return sheet==='ground'||sheet==='upper'?'inside':sheet==='guest'?'guest':'outside';});
  const chip=(id:ViewKey,label:string)=><button key={id} className="model-chip" aria-pressed={view===id} onClick={()=>onView(id)}>{label}</button>;
  return <div className="model-panel-body">
   {SHOWN.roomShortcuts&&!whole&&<div className="model-chips">{[chip('top','Whole floor'),...rooms.map(r=>chip(`room:${r.id}`,r.label))]}</div>}
   <div className="view-map-tabs" role="tablist" aria-label="Map">
-   {([['grounds','Outside'],['ground','Ground floor'],['upper','Upper floor']] as const).map(([id,label])=><button key={id} role="tab" aria-selected={tab===id} onClick={()=>setTab(id)}>{label}</button>)}
+   <button role="tab" aria-selected={tab==='outside'} onClick={()=>setTab('outside')}>Outside</button>
+   <button role="tab" aria-selected={tab==='inside'} onClick={()=>setTab('inside')}>Inside</button>
+   <button role="tab" aria-selected={tab==='guest'} onClick={()=>setTab('guest')}>Guest wing</button>
   </div>
-  {tab==='grounds'?<ViewMap sheet="grounds" overviews={whole} view={view} onView={onView}>{whole&&<div className="view-map-whole">{wholeViews.map(id=>chip(id,viewpoints[id].label))}</div>}</ViewMap>
-   :<ViewMap key={tab} sheet={tab} overviews={false} view={view} onView={onView}/>}
+  {tab==='guest'?<div className="view-map-guest"><ViewMap sheet="guest" overviews={false} view={view} onView={onView}/></div>
+   :tab==='inside'?<div className="view-map-pair">{(['ground','upper'] as const).map(sheet=><ViewMap key={sheet} sheet={sheet} overviews={false} view={view} onView={onView}/>)}</div>
+   :<ViewMap sheet="grounds" overviews={whole} view={view} onView={onView}>{whole&&<div className="view-map-whole">{wholeViews.map(id=>chip(id,viewpoints[id].label))}</div>}</ViewMap>}
  </div>;
 }
 
-/** An exposé plan (a floor map holds the main house and the guest wing) with a dot where each eye-level view stands, its cone the way it looks, and overview arrows on the frame. */
+/** An exposé plan with a dot where each eye-level view stands, its cone the way it looks, and overview arrows on the frame. */
 function ViewMap({sheet,overviews,view,onView,children}:{sheet:Sheet;overviews:boolean;view:ViewKey|null;onView:(v:ViewKey)=>void;children?:React.ReactNode}){
- const {src,crop,cover=[]}=sheets[sheet];
+ const {src,title,crop}=sheets[sheet];
  return <figure className="view-map" style={{aspectRatio:`${crop[2]} / ${crop[3]}`}}>
-  <svg viewBox={crop.join(' ')} aria-hidden><image href={'/assets/'+src} width="2200" height="1556"/>{cover.map(([x,y,w,h])=><rect key={`${x},${y}`} x={x} y={y} width={w} height={h} fill="#fff"/>)}</svg>
+  <svg viewBox={crop.join(' ')} aria-hidden><image href={'/assets/'+src} width="2200" height="1556"/></svg>
+  {sheet!=='grounds'&&<figcaption>{title}</figcaption>}
   {mapMarkers(sheet,overviews).map(m=><button key={m.id} className="view-map-marker" data-kind={m.kind} data-side={m.side} aria-pressed={view===m.id} onClick={()=>onView(m.id)}
    style={{left:`${m.x*100}%`,top:`${m.y*100}%`,'--heading':`${m.heading}deg`} as CSSProperties}>
    {m.kind==='eye'&&<span className="view-map-cone" aria-hidden/>}<span className="view-map-pin" aria-hidden/><span className="view-map-label">{m.label}<span className="sr-only">{m.kind==='eye'?', eye level':', from above'}</span></span>

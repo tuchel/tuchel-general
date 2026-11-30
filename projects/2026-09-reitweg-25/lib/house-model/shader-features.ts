@@ -36,8 +36,6 @@ let tsl:any;
 /** Features also build nodes from here on, with this `three/tsl` and three's `PhysicalLightingModel`; none, for the
  * WebGL renderer. */
 export const drawWithNodes=(kit?:unknown)=>{tsl=kit;};
-/** Whether features build nodes (the WebGPU renderer). */
-export const drawsWithNodes=()=>!!tsl;
 function composeNodes(material:T.Material,list:ShaderFeature[]){
  const slots:NodeSlots={tsl,direct:[],indirect:[]};for(const f of list)f.nodes?.(slots);
  // Light is changed in a lighting model of the material's own, three's with the features' additions.

@@ -25,7 +25,6 @@ import {planPoint as p,sitePoint as s,plotOutline,treePositions,UNSEEN_TREES,MEA
 import {basementStairWell,hallStairWell,HALL_WELL,buildBasementStair,buildLightWells,BASEMENT_WINDOWS} from './site-openings';
 import {passable} from './walk';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {addShaderFeature,drawsWithNodes} from './shader-features';
 
 /** Lamplight on the ground outside the glazing: `radiance` at the glass, against about 0.02 for an oak floor under the
  * lamps; `reach` metres out, widening by `spread` metres a side per metre; `height` clears the highest paving (0.055 m);
@@ -687,18 +686,12 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  // so the envelope rises from the ground-floor cladding in both wings.
  const sectionCut=new T.Plane(new T.Vector3(0,-1,0),4.12),roofMaterials=new Set<T.Material>();
  roofs.traverse(o=>{if(o instanceof T.Mesh)for(const mat of [o.material].flat())roofMaterials.add(mat);});roofMaterials.add(m.upperPlaster);roofMaterials.add(m.spruce);for(const mat of fittingMaterials)roofMaterials.add(mat);
- // The WebGPU renderer ignores a material's clipping planes: there the same materials mask out what lies above the cut,
- // at a height that is out of reach except on the upper floor. One uniform, so no shader changes with the floor.
- let cutHeight:{value:number}|undefined;
- if(drawsWithNodes())for(const mat of roofMaterials)addShaderFeature(mat,{key:'section-cut',variant:'',compile:()=>{},nodes:slots=>{
-  cutHeight??=slots.tsl.uniform(1e6);const below=slots.tsl.positionWorld.y.lessThanEqual(cutHeight);slots.mask=slots.mask?slots.mask.and(below):below;
- }});
  let active=renovationState(),currentLevel:Level='exterior';
  const applyRenovations=()=>{for(const id of Object.keys(originals) as RenovationId[])for(const o of originals[id]!)o.visible=!active[id];for(const id of Object.keys(additions) as RenovationId[])for(const o of additions[id]!)o.visible=active[id];renovation.set(active,currentLevel);garden.setRenovations(active);};
  const setRenovations=(next:RenovationState)=>{active={...next};applyRenovations();};
  // One consistent natural-material palette across the original house and all proposals.
  for(const mat of materials)mat.color.set(mat.userData.timber);garden.setFinish('timber');lineMat.opacity=.2;
- const setLevel=(level:Level)=>{currentLevel=level;if(setting)setting.visible=level==='exterior';ceilings.visible=level==='exterior'||level==='upper';slats.visible=level==='exterior'||level==='upper';site.visible=level!=='basement';trees.visible=level==='exterior';roofs.visible=level==='exterior'||level==='upper';for(const mat of roofMaterials){mat.clippingPlanes=level==='upper'?[sectionCut]:null;mat.clipShadows=true;}if(cutHeight)cutHeight.value=level==='upper'?sectionCut.constant:1e6;ground.visible=level!=='basement';upper.visible=level==='upper';upperSwaps.visible=level==='exterior'||level==='upper';basement.visible=level==='basement';for(const mesh of cutWalls){const h=mesh.userData.height as number,y=mesh.userData.base as number;const cap=mesh.parent===upper?4.12:mesh.parent===basement?-1:1.17;const full=level==='exterior'||(level==='upper'&&mesh.parent!==upper),shown=full?h:Math.max(0,Math.min(h,cap-y));mesh.visible=shown>0;mesh.scale.y=Math.max(.001,shown);mesh.position.y=y+shown/2;}applyRenovations();};
+ const setLevel=(level:Level)=>{currentLevel=level;if(setting)setting.visible=level==='exterior';ceilings.visible=level==='exterior'||level==='upper';slats.visible=level==='exterior'||level==='upper';site.visible=level!=='basement';trees.visible=level==='exterior';roofs.visible=level==='exterior'||level==='upper';for(const mat of roofMaterials){mat.clippingPlanes=level==='upper'?[sectionCut]:null;mat.clipShadows=true;}ground.visible=level!=='basement';upper.visible=level==='upper';upperSwaps.visible=level==='exterior'||level==='upper';basement.visible=level==='basement';for(const mesh of cutWalls){const h=mesh.userData.height as number,y=mesh.userData.base as number;const cap=mesh.parent===upper?4.12:mesh.parent===basement?-1:1.17;const full=level==='exterior'||(level==='upper'&&mesh.parent!==upper),shown=full?h:Math.max(0,Math.min(h,cap-y));mesh.visible=shown>0;mesh.scale.y=Math.max(.001,shown);mesh.position.y=y+shown/2;}applyRenovations();};
  const dispose=()=>{const gs=new Set<T.BufferGeometry>(),ms=new Set<T.Material>();root.traverse(o=>{if(o instanceof T.Mesh||o instanceof T.Line){gs.add(o.geometry);(Array.isArray(o.material)?o.material:[o.material]).forEach(a=>ms.add(a));}});gs.forEach(g=>g.dispose());ms.forEach(m=>{if(m instanceof T.MeshStandardMaterial)m.map?.dispose();m.dispose();});};
  // Every floor × renovation combination, for static batching: state = floor*combinations + renovation bits.
  // A renovation whose parts each sit in a group of their own (its group and its additions), as do its originals, toggles
