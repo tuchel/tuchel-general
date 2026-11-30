@@ -84,8 +84,6 @@ export type WebGPUKit=Partial<LightingGPU>&{
  /** The graphics card's own buffer limits: a photograph's scene passes WebGPU's default 128 MB per buffer. */
  limits?:Record<string,number>;
  PMREMGenerator:new(renderer:never)=>{fromScene(scene:T.Scene,sigma:number):{texture:T.Texture;dispose():void};dispose():void};
- /** Where the upper floor's section cuts the roofs (build-model.ts, cutWithGroups). */
- ClippingGroup?:new()=>T.Group&{enabled:boolean;clippingPlanes:T.Plane[];clipShadows:boolean};
 };
 /** A dragged sun re-traces bounced light and the traced scene once it has been still this long (ms). */
 const SUN_SETTLE=150;
@@ -195,8 +193,6 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const slabs=realistic?snowSlabs(model.root,()=>bake?.cover):undefined;
  // Snow blown against the gable walls (snow-drift.ts), cut again when a renovation changes what stands by them.
  const drifts=realistic?snowDrifts(model.root,model.footprints.outlines):undefined;
- // WebGPU cuts the roofs for the upper floor only inside clipping groups.
- if(gpu?.ClippingGroup){const ClippingGroup=gpu.ClippingGroup;model.cutWithGroups(()=>new ClippingGroup());}
  // While snow lies, or falls, the pool is drained and under its winter cover (pool-cover.ts): the water's batch is hidden,
  // and with it the pool's mirror. By the date whatever the view, as the Christmas tree.
  const poolCover=realistic?buildPoolCover():undefined;if(poolCover)model.root.getObjectByName('flush-in-ground-pool')?.add(poolCover);
