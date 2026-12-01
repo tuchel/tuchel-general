@@ -41,6 +41,9 @@ export const SRC = {
   evercoreInit: { label: 'Tech Times, Evercore ISI initiates SpaceX at Outperform, $230, Jul 14, 2026', url: 'https://www.techtimes.com/articles/320503/20260714/spacex-stock-hits-record-low-before-starship-flight-13-evercore-turns-bullish.htm' },
   evercoreOct: { label: 'Stocktwits, Evercore raises SpaceX target to $275 from $230, Oct 16, 2026', url: 'https://stocktwits.com/news-articles/markets/equity/spacex-catalysts-2027-evercore-upside-potential/cZxKduaRBsN' },
   pivotalInit: { label: '24/7 Wall St., Pivotal Research launches SpaceX coverage at Buy, $220, Sep 8, 2026', url: 'https://247wallst.com/investing/2026/09/08/spacex-rises-4-as-pivotal-research-launches-coverage-at-220-intuitive-machines-climbs-5-rocket-lab-gains-3/' },
+  jefferiesInit: { label: 'Quantisnow, Jefferies starts SpaceX at Buy with a $210 target (Sheila Kahyaoglu), Nov 23, 2026', url: 'https://www.quantisnow.com/articles/jefferies-starts-spacex-at-buy-210-target-compute-over-half-of-revenue' },
+  hsbcNov: { label: 'TradingView (Benzinga), analyst actions: HSBC Hold, $150, Nov 20, 2026', url: 'https://www.tradingview.com/news/tradingview:0ea8dbf3599d0:0-jefferies-initiates-coverage-of-spacex-at-buy-sets-price-target-at-210/' },
+  crInit: { label: 'TIKR, China Renaissance initiates SpaceX at Buy, $194.20, Nov 5, 2026', url: 'https://www.tikr.com/blog/could-spacex-actually-climb-52-or-is-china-renaissance-totally-wrong' },
   susqInit: { label: 'CoinGape, Susquehanna initiates SpaceX at Neutral, $170, Jun 23, 2026', url: 'https://coingape.com/news/stocks/spacex-stock-gets-neutral-rating-with-170-target-as-shares-fall-below-debut-price/' },
   fccStarmind: { label: 'TechCrunch, FCC approves SpaceX plan to put AI data centers in space, Nov 25, 2026', url: 'https://techcrunch.com/2026/11/25/fcc-approves-spacex-plan-to-put-ai-data-centers-in-space/' },
   cfraNov: { label: 'Motley Fool via Mitrade, CFRA keeps Sell and $115 target, Nov 17, 2026', url: 'https://www.mitrade.com/insights/news/live-news/article-8-2258831-20261117' },
@@ -311,6 +314,9 @@ export const FIRMS: Firm[] = [
   { firm: 'Piper Sandler', rating: 'Neutral', points: [pt('2026-07-16', 156, SRC.piperInit), pt('2026-08-05', 140, SRC.piperAug), pt('2026-10-21', 140, SRC.piperOct)] },
   { firm: 'CFRA', rating: 'Sell', points: [pt('2026-06-12', 115, SRC.cfraInit), pt('2026-11-17', 115, SRC.cfraNov)] },
   { firm: 'Phillip Securities', rating: 'Buy', points: [pt('2026-10-20', 75, SRC.phillipQ3), pt('2026-10-23', 250, SRC.phillipQ3)] },
+  { firm: 'China Renaissance', rating: 'Buy', points: [pt('2026-11-05', 194.2, SRC.crInit)] },
+  { firm: 'HSBC', rating: 'Hold', points: [pt('2026-11-20', 150, SRC.hsbcNov)] },
+  { firm: 'Jefferies', rating: 'Buy', points: [pt('2026-11-23', 210, SRC.jefferiesInit, { horizon: '2027-11-23' })] },
 ];
 
 export type VintageId = 'jul7' | 'oct20' | 'oct21' | 'latest';
