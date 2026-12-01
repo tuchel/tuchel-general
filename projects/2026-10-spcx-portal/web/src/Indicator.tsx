@@ -1,16 +1,19 @@
 /**
  * The Tuchel Indicator: a one-line reading that opens onto its evidence.
  *
- * The figure has two panels on one 0–100 scale. The map plots execution credit against market
- * mood, one dot per trading day joined in order and shaded from pale to blue by date, with the score's bands as diagonals. The
- * history draws credit, mood, and their mean over time. A day lights in both panels at once.
+ * The figure has three panels on one 0–100 scale. The history draws credit, mood, and their mean over time;
+ * the map plots credit against mood, one dot per trading day shaded by date, with the score's bands as diagonals;
+ * the third draws the score at every possible next close. A what-if next close, set in the bar above the figure
+ * or by dragging on any panel, lands in all three. A past day lights in the history and the map at once.
  */
+import { useMemo, useState } from 'react';
+
 import {
-  AxisX, AxisY, Dots, Figure, Line, Rules, Texts, c, d3, labelBox,
-  type Dot, type Label, type RenderMode, type Rule, type Tip,
+  AxisX, AxisY, Bars, Dots, Figure, Line, Rules, Texts, c, d3,
+  type Bar, type Dot, type Label, type RenderMode, type Rule, type Tip,
 } from '../../../../shared/charts/src/index.ts';
 import { QUARTERS } from './data.ts';
-import { BANDS, HORIZON, LATEST, READINGS, RECORD, WARMUP, moodName, type Reading } from './tuchel.ts';
+import { BANDS, HELD, HORIZON, LATEST, READINGS, RECORD, WARMUP, moodName, nextSession, verdict, whatIf, type Reading, type WhatIf } from './tuchel.ts';
 import { MARKET_SRC, SHARES } from './sentiment.ts';
 
 const t = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
@@ -43,15 +46,48 @@ function tip(r: Reading): Tip {
 const ramp = (f: number) => `color-mix(in srgb, ${c('series1')} ${Math.round(18 + 82 * f)}%, ${c('halo')})`;
 const span = Math.max(1, READINGS.length - 1);
 
-type Box = { x0: number; x1: number; y0: number; y1: number };
-const boxOf = (l: Label): Box => {
-  const b = labelBox(l.text, { size: l.size ?? 12, weight: l.weight });
-  const x0 = l.anchor === 'end' ? l.x - b.width : l.anchor === 'middle' ? l.x - b.width / 2 : l.x;
-  return { x0, x1: x0 + b.width, y0: l.y - b.height, y1: l.y + 3 };
-};
-const hits = (a: Box, b: Box) => a.x0 < b.x1 + 4 && b.x0 < a.x1 + 4 && a.y0 < b.y1 + 2 && b.y0 < a.y1 + 2;
+/** The what-if's price range: about a third either side of the latest close, on $5 marks. */
+export const RANGE = { lo: Math.floor((LATEST.close * 0.65) / 5) * 5, hi: Math.ceil((LATEST.close * 1.35) / 5) * 5, step: 0.25 };
+export const NEXT = nextSession(LATEST.date);
+export type Scenario = { next: WhatIf; curve: WhatIf[]; ndx: number };
+export const curveFor = (mood: number, ndx: number) =>
+  d3.range(RANGE.lo, RANGE.hi + RANGE.step / 2, RANGE.step).map((p) => whatIf(p, mood, ndx));
+const HELD_SCENARIO: Scenario = { next: whatIf(LATEST.close, LATEST.mood, HELD.ndx), curve: curveFor(LATEST.mood, HELD.ndx), ndx: HELD.ndx };
+/** The price on the curve whose value is nearest `v`; ties go to the price nearest the current one. */
+const nearest = (curve: WhatIf[], f: (w: WhatIf) => number, v: number, now: number) =>
+  curve.reduce((a, w) => (Math.abs(f(w) - v) + Math.abs(w.close - now) * 1e-6 < Math.abs(f(a) - v) + Math.abs(a.close - now) * 1e-6 ? w : a)).close;
 
-export function TuchelIndicator({ mode }: { mode?: RenderMode }) {
+/** Panel geometry, shared by the figure's height and its drawing. */
+function layout(width: number) {
+  const wide = width >= 700;
+  const ml = 30;
+  const hr = wide ? 86 : 72;
+  const hTop = 26;
+  const hBot = hTop + (wide ? Math.round(Math.min(380, Math.max(280, width * 0.4))) : 240);
+  const r2 = hBot + 70;
+  const size = wide ? Math.min(Math.round((width - ml) * 0.52), 460) : Math.min(width - ml - 18, 380);
+  const p = wide
+    ? { x0: ml + size + 70, x1: width - 14, top: r2, bot: r2 + size }
+    : { x0: ml, x1: width - 14, top: r2 + size + 70, bot: r2 + size + 70 + 200 };
+  return { wide, ml, hr, hTop, hBot, r2, size, p, height: p.bot + 40 };
+}
+
+/** Pointer drags on a hit area turn into a price. */
+function dragProps(onPrice: ((p: number) => void) | undefined, toPrice: (x: number, y: number) => number) {
+  if (!onPrice) return {};
+  const at = (e: React.PointerEvent<SVGRectElement>) => {
+    const r = e.currentTarget.ownerSVGElement!.getBoundingClientRect();
+    onPrice(toPrice(e.clientX - r.left, e.clientY - r.top));
+  };
+  return {
+    onPointerDown: (e: React.PointerEvent<SVGRectElement>) => { e.currentTarget.setPointerCapture(e.pointerId); at(e); },
+    onPointerMove: (e: React.PointerEvent<SVGRectElement>) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) at(e); },
+  };
+}
+
+export function TuchelIndicator({ mode, scenario = HELD_SCENARIO, onPrice }: { mode?: RenderMode; scenario?: Scenario; onPrice?: (p: number) => void }) {
+  const { next, curve } = scenario;
+  const nv = verdict(next.score);
   return (
     <Figure
       id="tuchel-indicator"
@@ -61,46 +97,74 @@ export function TuchelIndicator({ mode }: { mode?: RenderMode }) {
         `, ${LATEST.verdict.label.toLowerCase()}: execution credit `, { value: LATEST.credit, format: n0, from: 50 },
         ', market mood ', { value: LATEST.mood, format: n0, from: 50 },
       ]}
-      dek={`Execution credit is how richly SPCX is priced against analyst targets, the Nasdaq-100, and its sales, as a percentile of every day since the IPO. Market mood is the CNN Fear & Greed Index. Both run 0 to 100; the score is their mean. Daily, ${day(first.date)} to ${day(LATEST.date)}, 2026.`}
+      dek={`Execution credit is how richly SPCX is priced against analyst targets, the Nasdaq-100, and its sales, as a percentile of every day since the IPO. Market mood is the CNN Fear & Greed Index. Both run 0 to 100; the score is their mean. Daily, ${day(first.date)} to ${day(LATEST.date)}, 2026, with a what-if next close.`}
       takeaways={{
-        look: `The filled dot on the map, ${day(LATEST.date)}: credit ${n0(LATEST.credit)} and mood ${n0(LATEST.mood)}, against ${n0(high.credit)} and ${n0(high.mood)} on ${day(high.date)}, the highest score so far at ${n0(high.score)}.`,
+        look: `The ringed point past ${day(LATEST.date)}: a close of ${usd(next.close)} would read ${n0(next.score)}, ${nv.label.toLowerCase()}, against ${n0(LATEST.score)} today; the highest score so far was ${n0(high.score)} on ${day(high.date)}.`,
         learn: low.mean !== undefined && sellMean !== undefined
           ? `Scores under 25 were followed by a mean ${pct(low.mean)} move in the close over ${HORIZON} trading days (${low.complete} days); the ${sells.length} scores above 55 by ${pct(sellMean)}.`
           : `The score has ranged from ${n0(Math.min(...READINGS.map((r) => r.score)))} to ${n0(high.score)} over ${READINGS.length} trading days.`,
-        scrutinize: `${READINGS.length} trading days hold one low and one high, and the ${HORIZON}-day windows overlap; the gauge has read ${side(LATEST)} since ${day(runStart.date)}, while the close went from ${usd(runStart.close)} to ${usd(LATEST.close)}.`,
+        scrutinize: `At mood ${n0(next.mood)} no next close takes the score outside ${n0(curve[0].score)} to ${n0(curve[curve.length - 1].score)}, because credit is a percentile capped at 100; the gauge has read ${side(LATEST)} since ${day(runStart.date)}.`,
       }}
-      note={`Not investment advice. Each percentile uses only the days up to that reading, so past readings never change; the first is trading day ${WARMUP + 1}. Bands are CNN's for its index, applied to the score. The map's path darkens with time, as along the history's axis.`}
+      note={`Not investment advice. The what-if adds one hypothetical day and ranks it as a real one would be; analyst targets and the latest quarter's revenue are held. Past readings never change; the first is trading day ${WARMUP + 1}. Bands are CNN's for its index, applied to the score. The map's path darkens with time, as along the history's axis.`}
       keyItems={[
         { label: 'Score', color: c('ink'), shape: 'line' },
         { label: 'Execution credit', color: c('series1'), shape: 'line' },
         { label: 'Market mood', color: c('series2'), shape: 'line' },
+        { label: 'What-if next close', color: c('ink'), shape: 'ring' },
       ]}
-      label={`Two panels. A map of execution credit against market mood with one dot per trading day from ${day(first.date)} to ${day(LATEST.date)}, 2026, and the same two measures and their mean over time. The latest score is ${n0(LATEST.score)}, ${LATEST.verdict.label.toLowerCase()}.`}
+      label={`Three panels. The score, execution credit and market mood since ${day(first.date)}, with a what-if next close; a map of credit against mood; and the score at every next close from $${RANGE.lo} to $${RANGE.hi}. The latest score is ${n0(LATEST.score)}, ${LATEST.verdict.label.toLowerCase()}; a close of ${usd(next.close)} would read ${n0(next.score)}.`}
       data={{
         caption: 'Daily readings',
         columns: ['Date', 'Close ($)', 'Execution credit', 'Market mood', 'Score', 'Reading', `Close ${HORIZON} trading days later`],
         rows: [...READINGS].reverse().map((r) => [day(r.date), r.close.toFixed(2), n0(r.credit), r.mood.toFixed(1), n0(r.score), r.verdict.label, r.forward === undefined ? '—' : pct(r.forward)]),
       }}
-      height={(w) => (w < 700 ? Math.min(w - 48, 340) + 66 + 238 : 372)}
+      height={(w) => layout(w).height}
     >
-      {({ width, height }) => {
-        const wide = width >= 700;
-        const mt = 26;
-        const mb = 40;
-        const ml = 30;
-        const size = wide ? height - mt - mb : Math.min(width - 48, 340);
-        // Map: a square, credit across and mood up.
-        const mx = d3.scaleLinear().domain([0, 100]).range([ml, ml + size]);
-        const my = d3.scaleLinear().domain([0, 100]).range([mt + size, mt]);
-        // History: beside the map when there is room, under it otherwise.
-        const hr = 78;
-        const hx0 = wide ? ml + size + 64 : ml;
-        const hTop = wide ? mt : mt + size + mb + 26;
-        const hBot = wide ? mt + size : height - 30;
-        const hx = d3.scaleLinear().domain([t(first.date), t(LATEST.date)]).range([hx0, width - hr]);
-        const hy = d3.scaleLinear().domain([0, 100]).range([hBot, hTop]);
-
+      {({ width }) => {
+        const L = layout(width);
+        const { ml, hr, hTop, hBot, r2, size, p } = L;
         const edges = BANDS.slice(1).map((b) => b.from);
+        const quarter = [0, 25, 50, 75, 100];
+        const tint = (id: string) => (id.endsWith('buy') ? 'var(--up)' : id.endsWith('sell') ? 'var(--down)' : 'transparent');
+        const tintO = (id: string) => (id.startsWith('strong') ? 0.08 : 0.04);
+        const nb = verdict(next.score);
+        const lo = curve[0];
+        const hi = curve[curve.length - 1];
+        const ghost = { r: 6.5, fill: c('halo'), stroke: c('ink'), strokeWidth: 2.5 };
+
+        // ---- History, with the next session one step past the last reading.
+        const hx = d3.scaleLinear().domain([t(first.date), t(NEXT) + 2 * 864e5]).range([ml, width - hr]);
+        const hy = d3.scaleLinear().domain([0, 100]).range([hBot, hTop]);
+        const lx = hx(t(LATEST.date));
+        const nx = hx(t(NEXT));
+        const months = d3.range(0, 12).map((m) => Date.UTC(2026, m, 1)).filter((v) => v >= t(first.date) && v < t(NEXT) - 5 * 864e5);
+        const hBands: Bar[] = BANDS.filter((b) => b.id !== 'hold').map((b) => ({ id: `hb-${b.id}`, x: ml, w: width - hr - ml, y: hy(b.to), h: hy(b.from) - hy(b.to), fill: tint(b.id), opacity: tintO(b.id) }));
+        const bandNames: Label[] = BANDS.map((b) => ({
+          id: `band-${b.id}`, x: width - hr + 8, y: hy((b.from + b.to) / 2), baseline: 'middle', text: b.label, anchor: 'start', size: 11.5,
+          weight: b.id === nb.id ? 600 : 400, fill: b.id === nb.id ? c('ink') : c('slate'),
+        }));
+        const series = (id: string, f: (r: Reading) => number, stroke: string, w: number) => (
+          <Line spec={{ id, points: READINGS.map((r) => [hx(t(r.date)), hy(f(r))] as const), stroke, width: w }} />
+        );
+        const scrub: Dot[] = READINGS.map((r, i) => ({
+          id: `h${i}`, cx: hx(t(r.date)), cy: hy(r.score), r: 3.5, fill: c('ink'), stroke: c('halo'), strokeWidth: 2, hit: 9,
+          label: `${day(r.date)}: score ${n0(r.score)}`, tip: tip(r), keys: [`d${i}`],
+        }));
+        const hGhost: Rule[] = [
+          { id: 'g-reach', x1: nx, x2: nx, y1: hy(hi.score), y2: hy(lo.score), stroke: c('slate'), width: 8, opacity: 0.25 },
+          { id: 'g-mood', x1: lx, y1: hy(LATEST.mood), x2: nx, y2: hy(next.mood), stroke: c('series2'), dash: '3 3', width: 1.5 },
+          { id: 'g-credit', x1: lx, y1: hy(LATEST.credit), x2: nx, y2: hy(next.credit), stroke: c('series1'), dash: '3 3', width: 1.5 },
+          { id: 'g-score', x1: lx, y1: hy(LATEST.score), x2: nx, y2: hy(next.score), stroke: c('ink'), dash: '3 3', width: 2 },
+        ];
+        const hGhostDots: Dot[] = [
+          { id: 'gd-mood', cx: nx, cy: hy(next.mood), r: 3.5, fill: c('series2') },
+          { id: 'gd-credit', cx: nx, cy: hy(next.credit), r: 3.5, fill: c('series1') },
+          { id: 'gd-score', cx: nx, cy: hy(next.score), ...ghost },
+        ];
+
+        // ---- Map: credit across, mood up; the track is every next close at the set mood.
+        const mx = d3.scaleLinear().domain([0, 100]).range([ml, ml + size]);
+        const my = d3.scaleLinear().domain([0, 100]).range([r2 + size, r2]);
         const diagonals: Rule[] = edges.map((s) => {
           const sum = 2 * s;
           const [a, b] = sum <= 100 ? [[0, sum], [sum, 0]] : [[sum - 100, 100], [100, sum - 100]];
@@ -110,81 +174,95 @@ export function TuchelIndicator({ mode }: { mode?: RenderMode }) {
           { id: 'mx', x1: mx(0), x2: mx(100), y1: my(0), y2: my(0), stroke: c('slate'), opacity: 0.6 },
           { id: 'my', x1: mx(0), x2: mx(0), y1: my(0), y2: my(100), stroke: c('slate'), opacity: 0.6 },
         ];
-        // Band names sit in the map's lower right, where low mood meets high credit and days are rare.
-        const zoneAt: Array<[number, number, 'middle' | 'end']> = [[27, 4, 'middle'], [66, 4, 'middle'], [98, 4, 'end'], [98, 31, 'end'], [98, 78, 'end']];
+        const zoneAt: Array<[number, number, 'middle' | 'end']> = [[14, 4, 'middle'], [62, 4, 'middle'], [98, 4, 'end'], [98, 31, 'end'], [98, 80, 'end']];
         const zones: Label[] = BANDS.map((b, i) => ({
           id: `zone-${b.id}`, x: mx(zoneAt[i][0]), y: my(zoneAt[i][1]), text: b.label, anchor: zoneAt[i][2], size: 11.5,
-          weight: b.id === LATEST.verdict.id ? 600 : 400, fill: b.id === LATEST.verdict.id ? c('ink') : c('slate'), halo: c('halo'),
+          weight: b.id === nb.id ? 600 : 400, fill: b.id === nb.id ? c('ink') : c('slate'), halo: c('halo'),
         }));
-
         const path = READINGS.map((r) => [mx(r.credit), my(r.mood)] as const);
-        // The path is one segment per day, shaded by date, so its order reads without tracing it.
-        const steps: Rule[] = path.slice(1).map((p, i) => ({
-          id: `step${i}`, x1: path[i][0], y1: path[i][1], x2: p[0], y2: p[1], stroke: ramp((i + 1) / span), width: 1.5,
+        const steps: Rule[] = path.slice(1).map((pt, i) => ({
+          id: `step${i}`, x1: path[i][0], y1: path[i][1], x2: pt[0], y2: pt[1], stroke: ramp((i + 1) / span), width: 1.25,
         }));
-        // The same shading runs along the history's time axis, as the key to the map.
         const clock: Rule[] = READINGS.slice(1).map((r, i) => ({
           id: `clock${i}`, x1: hx(t(READINGS[i].date)), x2: hx(t(r.date)), y1: hy(0) + 2, y2: hy(0) + 2, stroke: ramp((i + 1) / span), width: 4,
         }));
-        const dots: Dot[] = READINGS.map((r, i) => {
-          const latest = r === LATEST;
-          return {
-            id: `m${i}`, cx: path[i][0], cy: path[i][1], r: latest ? 5 : r === high ? 3.5 : 2,
-            fill: ramp(i / span), stroke: latest || r === high ? c('halo') : undefined, strokeWidth: 1.5, hit: 7,
-            label: `${day(r.date)}: ${r.verdict.label}, score ${n0(r.score)}, credit ${n0(r.credit)}, mood ${n0(r.mood)}`, tip: tip(r), keys: [`d${i}`],
-          };
-        });
-        // The latest day and the highest score are named; each label takes the first seat clear of the others.
-        const placed: Box[] = zones.map(boxOf);
-        const named: Label[] = [];
-        for (const r of high === LATEST ? [LATEST] : [LATEST, high]) {
-          const [px, py] = [mx(r.credit), my(r.mood)];
-          const base = { id: `name-${r.date}`, text: day(r.date), size: 12, weight: 600, fill: r === LATEST ? c('series1') : c('ink'), halo: c('halo') };
-          const seats: Label[] = [
-            { ...base, x: px + 9, y: py + 4, anchor: 'start' }, { ...base, x: px, y: py - 10, anchor: 'middle' },
-            { ...base, x: px - 9, y: py + 4, anchor: 'end' }, { ...base, x: px, y: py + 19, anchor: 'middle' },
-          ];
-          const seat = seats.find((s) => {
-            const b = boxOf(s);
-            return b.x0 >= mx(0) + 2 && b.x1 <= mx(100) && b.y0 >= my(100) && b.y1 <= my(0) - 2 && !placed.some((o) => hits(b, o));
-          });
-          if (seat) { named.push(seat); placed.push(boxOf(seat)); }
+        const dots: Dot[] = READINGS.map((r, i) => ({
+          id: `m${i}`, cx: path[i][0], cy: path[i][1], r: r === LATEST ? 5 : r === high ? 3.5 : 2,
+          fill: ramp(i / span), stroke: r === LATEST || r === high ? c('halo') : undefined, strokeWidth: 1.5, hit: 7,
+          label: `${day(r.date)}: ${r.verdict.label}, score ${n0(r.score)}, credit ${n0(r.credit)}, mood ${n0(r.mood)}`, tip: tip(r), keys: [`d${i}`],
+        }));
+        const ty = my(next.mood);
+        const marks = d3.range(Math.ceil(RANGE.lo / 10) * 10, RANGE.hi + 1, 10);
+        const track: Rule[] = [
+          { id: 'track', x1: mx(lo.credit), x2: mx(hi.credit), y1: ty, y2: ty, stroke: c('ink'), width: 6, opacity: 0.12 },
+          ...marks.map((v) => { const w = whatIf(v, next.mood, scenario.ndx); return { id: `tk${v}`, x1: mx(w.credit), x2: mx(w.credit), y1: ty - 5, y2: ty + 5, stroke: c('ink2') }; }),
+          { id: 'm-ghost', x1: mx(LATEST.credit), y1: my(LATEST.mood), x2: mx(next.credit), y2: ty, stroke: c('ink'), dash: '3 3', width: 1.5 },
+        ];
+        // Price names on the track, each kept clear of the one before.
+        const trackNames: Label[] = [];
+        let lastX = -1e9;
+        for (const v of marks.filter((m) => m % 20 === 0)) {
+          const x = mx(whatIf(v, next.mood, scenario.ndx).credit);
+          if (x - lastX < 38 || x < mx(0) + 24) continue;
+          trackNames.push({ id: `tn${v}`, x, y: ty + 19, text: `$${v}`, anchor: 'middle', size: 11.5, fill: c('slate'), halo: c('halo') });
+          lastX = x;
         }
-        const titles: Label[] = [
-          { id: 't-mood', x: 0, y: mt - 12, text: 'Market mood', anchor: 'start', size: 11.5, weight: 600, fill: c('series2') },
-          { id: 't-credit', x: mx(100), y: my(0) + 34, text: 'Execution credit', anchor: 'end', size: 11.5, weight: 600, fill: c('series1') },
-          { id: 't-hist', x: hx0, y: hTop - 12, text: 'Since July', anchor: 'start', size: 11.5, weight: 600, fill: c('ink') },
+        const right = next.credit > 62;
+        const mapNames: Label[] = [
+          { id: 'name-latest', x: mx(LATEST.credit) - 9, y: my(LATEST.mood) + (Math.abs(next.credit - LATEST.credit) < 12 && Math.abs(next.mood - LATEST.mood) < 4 ? 30 : -9), text: day(LATEST.date), anchor: 'end', size: 12, weight: 600, fill: c('series1'), halo: c('halo') },
+          { id: 'name-next', x: mx(next.credit) + (right ? -11 : 11), y: ty - 12, text: `${usd(next.close)}: ${n0(next.score)}`, anchor: right ? 'end' : 'start', size: 12, weight: 600, fill: c('ink'), halo: c('halo') },
         ];
 
-        const series = (id: string, f: (r: Reading) => number, stroke: string, w: number) => (
-          <Line spec={{ id, points: READINGS.map((r) => [hx(t(r.date)), hy(f(r))] as const), stroke, width: w }} />
-        );
-        const bandNames: Label[] = BANDS.map((b) => ({
-          id: `band-${b.id}`, x: width - hr + 8, y: hy((b.from + b.to) / 2), baseline: 'middle', text: b.label, anchor: 'start', size: 11.5,
-          weight: b.id === LATEST.verdict.id ? 600 : 400, fill: b.id === LATEST.verdict.id ? c('ink') : c('slate'),
-        }));
-        const scrub: Dot[] = READINGS.map((r, i) => ({
-          id: `h${i}`, cx: hx(t(r.date)), cy: hy(r.score), r: 3.5, fill: c('ink'), stroke: c('halo'), strokeWidth: 2, hit: 9,
-          label: `${day(r.date)}: score ${n0(r.score)}`, tip: tip(r), keys: [`d${i}`],
-        }));
-        const months = d3.range(0, 12).map((m) => Date.UTC(2026, m, 1)).filter((v) => v >= t(first.date) && v <= t(LATEST.date));
-        const quarter = [0, 25, 50, 75, 100];
+        // ---- Score at every next close.
+        const px = d3.scaleLinear().domain([RANGE.lo, RANGE.hi]).range([p.x0, p.x1]);
+        const py = d3.scaleLinear().domain([0, 100]).range([p.bot, p.top]);
+        const pBands: Bar[] = BANDS.filter((b) => b.id !== 'hold').map((b) => ({ id: `pb-${b.id}`, x: p.x0, w: p.x1 - p.x0, y: py(b.to), h: py(b.from) - py(b.to), fill: tint(b.id), opacity: tintO(b.id) }));
+        const priceTicks = d3.range(Math.ceil(RANGE.lo / 20) * 20, RANGE.hi + 1, 20);
+        const pRules: Rule[] = [
+          { id: 'p-close', x1: px(LATEST.close), x2: px(LATEST.close), y1: p.top, y2: p.bot, stroke: c('slate'), dash: '2 3' },
+          { id: 'p-pick', x1: px(next.close), x2: px(next.close), y1: py(next.score), y2: p.bot, stroke: c('ink'), opacity: 0.35 },
+        ];
+        const pNames: Label[] = [
+          { id: 'p-close-n', x: px(LATEST.close) + (px(next.close) < px(LATEST.close) ? 5 : -5), y: p.top + 12, text: `${day(LATEST.date)} close`, anchor: px(next.close) < px(LATEST.close) ? 'start' : 'end', size: 11.5, fill: c('slate'), halo: c('halo') },
+        ];
+        const titles: Label[] = [
+          { id: 't-hist', x: ml, y: hTop - 12, text: 'Since July, and the next close', anchor: 'start', size: 11.5, weight: 600, fill: c('ink') },
+          { id: 't-mood', x: 0, y: r2 - 12, text: 'Market mood', anchor: 'start', size: 11.5, weight: 600, fill: c('series2') },
+          { id: 't-credit', x: mx(100), y: my(0) + 34, text: 'Execution credit', anchor: 'end', size: 11.5, weight: 600, fill: c('series1') },
+          { id: 't-price', x: p.x0, y: p.top - 12, text: `Score at each next close, mood ${n0(next.mood)}`, anchor: 'start', size: 11.5, weight: 600, fill: c('ink') },
+        ];
+        const hit = { fill: 'transparent', style: { touchAction: 'none' as const } };
 
         return (
           <>
+            <Bars data={[...hBands, ...pBands]} />
+            <AxisY scale={hy} ticks={[0, ...edges, 100]} format={n0} at={ml} grid={{ to: width - hr }} unit="score" />
+            <AxisX scale={hx} ticks={months} format={(v) => new Date(v).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' })} at={hy(0)} unit="time" />
             <AxisY scale={my} ticks={quarter} format={n0} at={mx(0)} grid={{ to: mx(100) }} unit="mood" />
             <AxisX scale={mx} ticks={quarter} format={n0} at={my(0)} unit="credit" />
-            <AxisY scale={hy} ticks={[0, ...edges, 100]} format={n0} at={hx0} grid={{ to: width - hr }} unit="score" />
-            <AxisX scale={hx} ticks={months} format={(v) => new Date(v).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' })} at={hy(0)} unit="time" />
-            <Rules data={[...frame, ...diagonals]} />
+            <AxisY scale={py} ticks={[0, ...edges, 100]} format={n0} at={p.x0} grid={{ to: p.x1 }} unit="score" />
+            <AxisX scale={px} ticks={priceTicks} format={(v) => `$${v}`} at={py(0)} unit="price" />
+            <Rules data={[...frame, ...diagonals, ...pRules]} />
             <Rules data={[...steps, ...clock]} />
-            <Texts data={[...zones, ...titles, ...bandNames]} />
+            <Texts data={[...zones, ...titles, ...bandNames, ...pNames]} />
             {series('credit', (r) => r.credit, c('series1'), 1.25)}
             {series('mood', (r) => r.mood, c('series2'), 1.25)}
             {series('score', (r) => r.score, c('ink'), 2)}
+            <Line spec={{ id: 'p-curve', points: curve.map((w) => [px(w.close), py(w.score)] as const), stroke: c('ink'), width: 1.75 }} />
+            <Rules data={[...hGhost, ...track]} />
             <Dots data={dots} className="ti-days" />
-            <Texts data={named} />
+            <Texts data={[...mapNames, ...trackNames]} />
             <Dots data={scrub} className="spcx-days" />
+            <Dots data={[...hGhostDots, { id: 'gm', cx: mx(next.credit), cy: ty, ...ghost }, { id: 'gp', cx: px(next.close), cy: py(next.score), ...ghost }]} className="ti-ghost" />
+            <Texts data={[{ id: 'g-name', x: nx - 12, y: Math.max(hTop + 12, Math.min(hBot - 8, hy(next.score) - 12)), text: `${usd(next.close)} → ${n0(next.score)}`, anchor: 'end', size: 12, weight: 600, fill: c('ink'), halo: c('halo') }]} />
+            <g className="ti-drag" aria-hidden="true">
+              <rect x={nx - 16} width={32} y={hTop} height={hBot - hTop} {...hit} style={{ ...hit.style, cursor: 'ns-resize' }}
+                {...dragProps(onPrice, (_x, y) => nearest(curve, (w) => w.score, hy.invert(y), next.close))} />
+              <rect x={mx(0)} width={size} y={ty - 14} height={28} {...hit} style={{ ...hit.style, cursor: 'ew-resize' }}
+                {...dragProps(onPrice, (x) => nearest(curve, (w) => w.credit, mx.invert(x), next.close))} />
+              <rect x={p.x0} width={p.x1 - p.x0} y={p.top} height={p.bot - p.top} {...hit} style={{ ...hit.style, cursor: 'ew-resize' }}
+                {...dragProps(onPrice, (x) => px.invert(x))} />
+            </g>
           </>
         );
       }}
@@ -292,10 +370,113 @@ export function TuchelParts({ mode }: { mode?: RenderMode }) {
   );
 }
 
+const PRESETS = [-10, -5, 0, 5, 10];
+const snap = (p: number) => Math.min(RANGE.hi, Math.max(RANGE.lo, Math.round(p / RANGE.step) * RANGE.step));
+const signed = (v: number, f: (n: number) => string) => (Math.abs(v) < 0.5 ? '—' : `${v > 0 ? '+' : '−'}${f(Math.abs(v))}`);
+
+/** The next-close controls: a price, a ladder coloured by where each price lands, and the held inputs. */
+function WhatIfBar({ s, price, setPrice, mood, setMood, ndxMove, setNdxMove }: {
+  s: Scenario; price: number; setPrice: (p: number) => void;
+  mood: number; setMood: (m: number) => void; ndxMove: number; setNdxMove: (m: number) => void;
+}) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const at = (p: number) => `${((p - RANGE.lo) / (RANGE.hi - RANGE.lo)) * 100}%`;
+  const v = verdict(s.next.score);
+  const vs = side({ verdict: v } as Reading);
+  const move = price / LATEST.close - 1;
+  const held = Math.abs(mood - LATEST.mood) < 0.05 && ndxMove === 0;
+  const cuts = s.curve.flatMap((w, i) => (i && verdict(s.curve[i - 1].score).id !== verdict(w.score).id ? [{ p: w.close, label: verdict(w.score).label, up: w.score > s.curve[i - 1].score }] : []));
+  const shownCuts = cuts.filter((cut, i) => i === 0 || cut.p - cuts[i - 1].p > (RANGE.hi - RANGE.lo) * 0.14);
+  const commit = () => { if (draft !== null) { const n = parseFloat(draft); if (Number.isFinite(n)) setPrice(snap(n)); setDraft(null); } };
+  return (
+    <div className="wi" role="group" aria-label="What-if next close">
+      <div className="wi-top">
+        <label className="wi-px">
+          <span className="wi-l">Next close, {day(NEXT)}</span>
+          <span className="wi-in">$<input type="number" inputMode="decimal" step="0.01" min={RANGE.lo} max={RANGE.hi}
+            value={draft ?? price.toFixed(2)} onChange={(e) => setDraft(e.target.value)} onBlur={commit}
+            onKeyDown={(e) => { if (e.key === 'Enter') commit(); }} /></span>
+        </label>
+        <p className="wi-out" aria-live="polite">
+          <span className="wi-chg">{pct(move)} on {usd(LATEST.close)}</span>
+          <span>reads <b className="wi-v" data-side={vs}>{n0(s.next.score)}, {v.label.toLowerCase()}</b></span>
+          <span className="wi-sub">credit {n0(s.next.credit)}, mood {n0(s.next.mood)}</span>
+        </p>
+        <div className="wi-presets">
+          {PRESETS.map((k) => {
+            const p = snap(LATEST.close * (1 + k / 100));
+            return <button key={k} type="button" aria-pressed={Math.abs(p - price) < 0.01} onClick={() => setPrice(p)}>{k === 0 ? 'Flat' : `${k > 0 ? '+' : '−'}${Math.abs(k)}%`}</button>;
+          })}
+        </div>
+      </div>
+      <div className="wi-ladder">
+        <div className="wi-cuts" aria-hidden="true">
+          {shownCuts.map((cut) => <span key={cut.p} style={{ left: at(cut.p) }}>{cut.label} {cut.up ? 'from' : 'below'} ${cut.p.toFixed(0)}</span>)}
+        </div>
+        <div className="wi-track" aria-hidden="true">
+          {s.curve.map((w) => <i key={w.close} data-band={verdict(w.score).id} />)}
+          <span className="wi-now" style={{ left: at(LATEST.close) }} />
+        </div>
+        <input type="range" min={RANGE.lo} max={RANGE.hi} step={RANGE.step} value={price} onChange={(e) => { setDraft(null); setPrice(+e.target.value); }}
+          aria-label="Next close" aria-valuetext={`${usd(price)}, reads ${n0(s.next.score)}, ${v.label}`} />
+        <div className="wi-ticks" aria-hidden="true">
+          {d3.range(Math.ceil(RANGE.lo / 20) * 20, RANGE.hi + 1, 20).map((p) => <span key={p} style={{ left: at(p) }}>${p}</span>)}
+        </div>
+      </div>
+      <div className="wi-assume">
+        <label>Market mood <input type="range" min={0} max={100} step={1} value={mood} onChange={(e) => setMood(+e.target.value)} className="wi-mood" /><b>{n0(mood)}{Math.abs(mood - LATEST.mood) < 0.05 ? ', held' : ''}</b></label>
+        <label>Nasdaq-100 <input type="range" min={-5} max={5} step={0.5} value={ndxMove} onChange={(e) => setNdxMove(+e.target.value)} className="wi-ndx" /><b>{ndxMove === 0 ? 'flat, held' : `${ndxMove > 0 ? '+' : '−'}${Math.abs(ndxMove)}%`}</b></label>
+        {!held && <button type="button" onClick={() => { setMood(LATEST.mood); setNdxMove(0); }}>Hold both at {day(LATEST.date)}</button>}
+      </div>
+    </div>
+  );
+}
+
+/** What the next close does to each part, and where the bands begin. */
+function WhatMoves({ s }: { s: Scenario }) {
+  const n = s.next;
+  const rows: Array<[string, number, number, boolean?]> = [
+    ['Price against analyst targets', LATEST.target.rank, n.target],
+    ['SpaceX against the market', LATEST.relative.rank, n.relative],
+    ['Price against sales', LATEST.sales.rank, n.sales],
+    ['Execution credit', LATEST.credit, n.credit, true],
+    ['Market mood', LATEST.mood, n.mood],
+    ['Score', LATEST.score, n.score, true],
+  ];
+  const cuts = s.curve.flatMap((w, i) => (i && verdict(s.curve[i - 1].score).id !== verdict(w.score).id ? [{ p: w.close, label: verdict(w.score).label }] : []));
+  const top = verdict(s.curve[s.curve.length - 1].score);
+  const bottom = verdict(s.curve[0].score);
+  return (
+    <>
+      <h3 className="ti-h">What moves at {usd(n.close)}</h3>
+      <table className="cov ti-table ti-moves">
+        <thead><tr><th scope="col">Part</th><th scope="col">{day(LATEST.date)}</th><th scope="col">{day(NEXT)}, what-if</th><th scope="col">Change</th></tr></thead>
+        <tbody>
+          {rows.map(([name, a, b, sum]) => (
+            <tr key={name} className={sum ? 'ti-sum' : undefined}><th scope="row">{name}</th><td>{n0(a)}</td><td>{n0(b)}</td><td>{signed(b - a, n0)}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="more-note">
+        At mood {n0(n.mood)}, a next close between ${RANGE.lo} and ${RANGE.hi} reads from {n0(s.curve[0].score)} ({bottom.label.toLowerCase()}) to {n0(s.curve[s.curve.length - 1].score)} ({top.label.toLowerCase()})
+        {cuts.length ? `; ${cuts.map((c2) => `${c2.label.toLowerCase()} from ${usd(c2.p)}`).join(', ')}` : ''}.
+        {top.id !== 'sell' && top.id !== 'strong-sell' ? ' Sell is out of reach on price alone: credit is a percentile, so it tops out at 100, and the score is half mood.' : ''}
+        {' '}Analyst targets (median ${HELD.median}) and {HELD.quarter} revenue are held.
+      </p>
+    </>
+  );
+}
+
 /** The always-visible reading; opening it shows the figure, the parts, and the record. */
 export function TuchelPanel() {
   const r = LATEST;
   const s = side(r);
+  const [price, setPrice] = useState(LATEST.close);
+  const [mood, setMood] = useState(LATEST.mood);
+  const [ndxMove, setNdxMove] = useState(0);
+  const ndx = HELD.ndx * (1 + ndxMove / 100);
+  const curve = useMemo(() => curveFor(mood, ndx), [mood, ndx]);
+  const scenario: Scenario = useMemo(() => ({ next: whatIf(price, mood, ndx), curve, ndx }), [price, mood, ndx, curve]);
   const parts: Array<[string, string, string]> = [
     ['Price against analyst targets', `${fix(r.target.value, 2)} (${usd(r.close)} against $${r.target.median}, ${r.target.firms} firms)`, n0(r.target.rank)],
     ['SpaceX against the market', 'SPCX close ÷ Nasdaq-100 close', n0(r.relative.rank)],
@@ -322,7 +503,9 @@ export function TuchelPanel() {
         <span className="ti-more" aria-hidden="true"><span className="ti-more-open">Details</span><span className="ti-more-close">Close</span></span>
       </summary>
       <div className="ti-body">
-        <TuchelIndicator />
+        <WhatIfBar s={scenario} price={price} setPrice={(p) => setPrice(snap(p))} mood={mood} setMood={setMood} ndxMove={ndxMove} setNdxMove={setNdxMove} />
+        <TuchelIndicator scenario={scenario} onPrice={(p) => setPrice(snap(p))} />
+        <WhatMoves s={scenario} />
 
         <h3 className="ti-h">What execution credit measures</h3>
         <p className="ti-lede">How much the market is paying for SpaceX's results, compared with every other day since the IPO. It asks the question three ways and averages the answers.</p>

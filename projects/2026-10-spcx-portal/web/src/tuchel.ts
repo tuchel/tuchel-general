@@ -114,3 +114,29 @@ export const RECORD = BANDS.map((b) => {
     rose: done.filter((v) => v > 0).length,
   };
 });
+
+/** The latest day's inputs, which a what-if holds unless the reader moves them. */
+const lastDay = days[days.length - 1];
+export const HELD = { ndx: lastDay.m.ndx, median: lastDay.med, quarter: lastDay.q.label };
+const series = { target: days.map((d) => d.toTarget), relative: days.map((d) => d.rel), sales: days.map((d) => d.perSales) };
+
+export type WhatIf = { close: number; target: number; relative: number; sales: number; credit: number; mood: number; score: number };
+/**
+ * A hypothetical next trading day, ranked exactly as a real one would be: against every day so far
+ * plus itself. Analyst targets and the latest quarter's revenue are held; the Nasdaq-100 and the
+ * mood are whatever the reader sets. Nothing here changes a past reading.
+ */
+export function whatIf(close: number, mood: number, ndx: number): WhatIf {
+  const target = rank([...series.target, close / lastDay.med]);
+  const relative = rank([...series.relative, close / ndx]);
+  const sales = rank([...series.sales, close / lastDay.q.revenue]);
+  const credit = (target + relative + sales) / 3;
+  return { close, target, relative, sales, credit, mood, score: (credit + mood) / 2 };
+}
+
+/** The next weekday after a date (exchange holidays aside), for placing the what-if on the time axis. */
+export function nextSession(iso: string): string {
+  const d = new Date(`${iso}T00:00:00Z`);
+  do d.setUTCDate(d.getUTCDate() + 1); while (d.getUTCDay() === 0 || d.getUTCDay() === 6);
+  return d.toISOString().slice(0, 10);
+}
