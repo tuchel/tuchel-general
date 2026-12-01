@@ -133,7 +133,9 @@ James's brief (Nov 25, 2026): combine how much credit the market gives SpaceX fo
 
 Jun 12 to Nov 24 was read twice, independently, on Nov 25 and Nov 26. Nasdaq-100 and VIX agreed on every day. CNN differed on one day, Jun 15 (39.5 against 40.1); the raw point is 40.14, so 40.1 stands.
 
-**CNN revises its latest points.** Read on Nov 25 and early Nov 26, the Nov 24 point was 17.42; read at 14:00 UTC on Nov 26 it was 10.96, and the row was corrected to 11.0. Points for Nov 23 and earlier were unchanged between reads. The Nov 25 point read 15.6 on Nov 26 and 20.91 on Nov 30; the row was corrected to 20.9. Treat the last two CNN points as provisional.
+**CNN revises its latest points.** Read on Nov 25 and early Nov 26, the Nov 24 point was 17.42; read at 14:00 UTC on Nov 26 it was 10.96, and the row was corrected to 11.0. Points for Nov 23 and earlier were unchanged between reads. The Nov 25 point read 15.6 on Nov 26 and 20.91 on Nov 30; the row was corrected to 20.9. The Nov 27 point read 24.9 on Nov 30 and 29.46 on Dec 1; the row was corrected to 29.5. Treat the last two CNN points as provisional.
+
+**Nov 30 row.** FRED had not posted Nov 30 for the Nasdaq-100 or the VIX by Dec 1, so both came from Yahoo Finance's ^NDX and ^VIX history pages (27,065.43 and 21.96), read in the browser; Yahoo's Nov 27 values match FRED's (26,726.39 and 23.81). The SPCX close of $137.92 is from Yahoo's SPCX history page.
 
 **Daily refresh.** After adding the day's close to `data.ts`, append one row to `sentiment.ts` for the same date from the three URLs above. Read each value from the fetched text itself, not from a summary of it, and re-read the CNN values for the last three rows and correct any that CNN has revised, saying so in the summary. If a source cannot be read, leave the row out: the page then shows the last day with a full row and its date. Never estimate or carry a value forward. Refresh the share count at each quarterly filing.
 
