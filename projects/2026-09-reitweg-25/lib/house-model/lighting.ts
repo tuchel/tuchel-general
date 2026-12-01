@@ -4,7 +4,7 @@ import {FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
 import {sunStudyReading,sunDirection,type SunStudy} from './sun-position';
 import {CLOUDS,type Clouds} from './clouds';
 import {SHADOW_RANGE,packShadow,softShadowFilter} from './soft-shadows';
-import {FIXTURE_LIGHTS,FITTINGS,MORE_LAMPS} from './ceiling-lights';
+import {FIXTURE_LIGHTS,FITTINGS} from './ceiling-lights';
 import {roomLamps} from './room-lamps';
 
 /** One sky drives everything: the visible sky, image-based light and reflections,
@@ -182,7 +182,7 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
  }
  // The upper rooms' and the garden bedroom's (ceiling-lights.ts) are lit inside the surfaces' shaders, not as more scene
  // lights: Safari's WebGPU drew nothing lit with 14 spot lights (room-lamps.ts).
- const rooms=roomLamps(root,FITTINGS.mesh?FIXTURE_LIGHTS.filter(l=>!gpu||!l.trial||MORE_LAMPS):[]);lamps.add(rooms.traced);
+ const rooms=roomLamps(root,FITTINGS.mesh?FIXTURE_LIGHTS:[]);lamps.add(rooms.traced);
  const spills:T.Material[]=[],lampMaterials:T.MeshStandardMaterial[]=[],lines:{material:T.LineBasicMaterial;base:T.Color}[]=[],backdrops:T.MeshBasicMaterial[]=[];
  root.traverse(o=>{
   const mats=(o as T.Mesh).material?(Array.isArray((o as T.Mesh).material)?(o as T.Mesh).material as T.Material[]:[(o as T.Mesh).material as T.Material]):[];
