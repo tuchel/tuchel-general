@@ -17,7 +17,7 @@ export const ROOM_LAMP={color:'#ffd9a8',angle:Math.PI*.42,penumbra:.75,
   * never falls through the upper floor (house lights cast no shadows) and its reach can span the room. */
  storey:3};
 /** `lights`: the storey it lights, where that is not the one it hangs in (a lamp high over an open hall). */
-export type Lamp={at:[number,number,number];reach:number;gain:number;lights?:'upper'|'ground';/** Left out on WebGPU unless asked for (ceiling-lights.ts, MORE_LAMPS). */trial?:boolean};
+export type Lamp={at:[number,number,number];reach:number;gain:number;lights?:'upper'|'ground'};
 /** Whether a lamp lights the upper storey. */
 export const lightsUpper=(l:{at:[number,number,number];lights?:'upper'|'ground'})=>l.lights?l.lights==='upper':l.at[1]>ROOM_LAMP.storey;
 
