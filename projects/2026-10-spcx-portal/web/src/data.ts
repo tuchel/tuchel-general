@@ -42,6 +42,7 @@ export const SRC = {
   evercoreOct: { label: 'Stocktwits, Evercore raises SpaceX target to $275 from $230, Oct 16, 2026', url: 'https://stocktwits.com/news-articles/markets/equity/spacex-catalysts-2027-evercore-upside-potential/cZxKduaRBsN' },
   pivotalInit: { label: '24/7 Wall St., Pivotal Research launches SpaceX coverage at Buy, $220, Sep 8, 2026', url: 'https://247wallst.com/investing/2026/09/08/spacex-rises-4-as-pivotal-research-launches-coverage-at-220-intuitive-machines-climbs-5-rocket-lab-gains-3/' },
   jefferiesInit: { label: 'Quantisnow, Jefferies starts SpaceX at Buy with a $210 target (Sheila Kahyaoglu), Nov 23, 2026', url: 'https://www.quantisnow.com/articles/jefferies-starts-spacex-at-buy-210-target-compute-over-half-of-revenue' },
+  jefferiesDec: { label: 'Investing.com, Jefferies reiterates Buy on SpaceX stock, cites record Starlink demand, $210, Dec 1, 2026', url: 'https://www.investing.com/news/analyst-ratings/jefferies-reiterates-buy-on-spacex-stock-cites-record-starlink-demand-93CH-5058874' },
   hsbcNov: { label: 'TradingView (Benzinga), analyst actions: HSBC Hold, $150, Nov 20, 2026', url: 'https://www.tradingview.com/news/tradingview:0ea8dbf3599d0:0-jefferies-initiates-coverage-of-spacex-at-buy-sets-price-target-at-210/' },
   crInit: { label: 'TIKR, China Renaissance initiates SpaceX at Buy, $194.20, Nov 5, 2026', url: 'https://www.tikr.com/blog/could-spacex-actually-climb-52-or-is-china-renaissance-totally-wrong' },
   susqInit: { label: 'CoinGape, Susquehanna initiates SpaceX at Neutral, $170, Jun 23, 2026', url: 'https://coingape.com/news/stocks/spacex-stock-gets-neutral-rating-with-170-target-as-shares-fall-below-debut-price/' },
@@ -256,6 +257,7 @@ const CLOSES = `
 2026-11-25 127.44
 2026-11-27 133.59
 2026-11-30 137.92
+2026-12-01 137.50
 `;
 
 /** `intraday` marks a price taken during the session, before the close. */
@@ -316,7 +318,7 @@ export const FIRMS: Firm[] = [
   { firm: 'Phillip Securities', rating: 'Buy', points: [pt('2026-10-20', 75, SRC.phillipQ3), pt('2026-10-23', 250, SRC.phillipQ3)] },
   { firm: 'China Renaissance', rating: 'Buy', points: [pt('2026-11-05', 194.2, SRC.crInit)] },
   { firm: 'HSBC', rating: 'Hold', points: [pt('2026-11-20', 150, SRC.hsbcNov)] },
-  { firm: 'Jefferies', rating: 'Buy', points: [pt('2026-11-23', 210, SRC.jefferiesInit, { horizon: '2027-11-23' })] },
+  { firm: 'Jefferies', rating: 'Buy', points: [pt('2026-11-23', 210, SRC.jefferiesInit, { horizon: '2027-11-23' }), pt('2026-12-01', 210, SRC.jefferiesDec)] },
 ];
 
 export type VintageId = 'jul7' | 'oct20' | 'oct21' | 'latest';
