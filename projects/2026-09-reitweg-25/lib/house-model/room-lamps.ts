@@ -26,6 +26,7 @@ export function roomLamps(root:T.Object3D,lamps:Lamp[]){
  const uniforms={uRoomLamps:{value:lamps.map(l=>new T.Vector4(...l.at,l.reach))},uRoomLampGain:{value:lamps.map(l=>l.gain)},uRoomLampUpper:{value:lamps.map(l=>lightsUpper(l)?1:0)},uRoomLampLight:{value:new T.Color(0,0,0)}};
  const coneCos=Math.cos(ROOM_LAMP.angle),penumbraCos=Math.cos(ROOM_LAMP.angle*(1-ROOM_LAMP.penumbra));
  const patched=new Set<T.Material>();
+ let shared:any; // eslint-disable-line @typescript-eslint/no-explicit-any
  if(n)root.traverse(o=>{for(const m of materialsOf(o)){
   // Not the leaves: no room lamp reaches a tree, and their shaders already carry the backlit glow for every scene
   // light (foliage.ts); with the lamp loop on top, Safari's WebGPU drew no leaf at all (bare trees in midsummer).
@@ -47,18 +48,26 @@ export function roomLamps(root:T.Object3D,lamps:Lamp[]){
     }`);
   },nodes:slots=>{
    /* eslint-disable @typescript-eslint/no-explicit-any */
-   const {uniform,uniformArray,vec3,float,max,dot,step,smoothstep,positionWorld,normalWorld}=slots.tsl;
-   const light=uniform(uniforms.uRoomLampLight.value),at=uniformArray(uniforms.uRoomLamps.value,'vec4'),gain=uniformArray(uniforms.uRoomLampGain.value,'float');
+   const {If,Loop,uniform,uniformArray,renderGroup,vec3,float,max,dot,mix,step,smoothstep,positionWorld,normalWorld}=slots.tsl;
+   // One set of values for every material, bound once a render (as room-probes.ts): a set per material is a buffer
+   // and an update per drawn object each frame.
+   const {light,at,gain,upper}=shared??={light:uniform(new T.Color()).setGroup(renderGroup).onRenderUpdate(()=>uniforms.uRoomLampLight.value),
+    at:uniformArray(uniforms.uRoomLamps.value,'vec4').setGroup(renderGroup),gain:uniformArray(uniforms.uRoomLampGain.value,'float').setGroup(renderGroup),
+    upper:uniformArray(uniforms.uRoomLampUpper.value,'float').setGroup(renderGroup)};
    slots.indirect.push((context:any)=>{
-    // Unrolled: one term per lamp (assignments in a node loop need a Fn).
-    let sum:any=vec3(0);
-    for(let i=0;i<n;i++){
-     const lamp=at.element(i),toLamp=lamp.xyz.sub(positionWorld),d=toLamp.length(),l=toLamp.div(max(d,1e-4));
-     const cone=smoothstep(float(coneCos),float(penumbraCos),l.y),f=max(float(1).sub(d.div(lamp.w).pow(4)),0);
-     const above=step(ROOM_LAMP.storey,positionWorld.y),storey=lightsUpper(lamps[i])?above:above.oneMinus();
-     sum=sum.add(light.mul(gain.element(i)).mul(cone).mul(f.mul(f)).mul(storey).div(max(d.mul(d),.01)).mul(max(dot(normalWorld,l),0)));
-    }
-    context.irradiance.addAssign(sum);
+    // A real loop with the lamps off as a branch, not one written-out term per lamp: Safari's WebGPU drew the house
+    // without walls or roofs once the written-out terms reached twelve lamps (3 Dec 2026), and this keeps every
+    // wall and roof shader the same size however many lamps there are.
+    If(light.x.add(light.y).add(light.z).greaterThan(0),()=>{
+     const sum=vec3(0).toVar(),above=step(ROOM_LAMP.storey,positionWorld.y);
+     Loop(n,({i}:any)=>{
+      const lamp=at.element(i),toLamp=lamp.xyz.sub(positionWorld),d=toLamp.length(),l=toLamp.div(max(d,1e-4));
+      const cone=smoothstep(float(coneCos),float(penumbraCos),l.y),f=max(float(1).sub(d.div(lamp.w).pow(4)),0);
+      const storey=mix(above.oneMinus(),above,upper.element(i));
+      sum.addAssign(light.mul(gain.element(i)).mul(cone).mul(f.mul(f)).mul(storey).div(max(d.mul(d),.01)).mul(max(dot(normalWorld,l),0)));
+     });
+     context.irradiance.addAssign(sum);
+    });
    });
    /* eslint-enable @typescript-eslint/no-explicit-any */
   }});
