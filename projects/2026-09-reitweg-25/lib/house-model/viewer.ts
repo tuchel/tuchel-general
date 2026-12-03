@@ -578,7 +578,9 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   for(const floor of ['upper','exterior'] as const){
    if(disposed)return;
    const shown=new Map<T.Object3D,boolean>();scene.traverse(o=>shown.set(o,o.visible));
-   model.setLevel(floor);scene.traverse(o=>{o.visible=true;});
+   // Not the lamps kept for the path tracer alone (room-lamps.ts, `tracedOnly`): shown here, their twelve spot lights
+   // went into a second copy of every lit shader, built in the background and never drawn.
+   model.setLevel(floor);scene.traverse(o=>{o.visible=true;});scene.traverse(o=>{if(o.userData.tracedOnly)o.visible=false;});
    const done=post?post.compileAsync(scene):renderer.compileAsync(scene,camera);
    model.setLevel(level);for(const [o,v] of shown)o.visible=v;
    await done.catch(()=>{});
