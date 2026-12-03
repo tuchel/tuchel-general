@@ -143,7 +143,9 @@ h1 { font-family: Fraunces, Georgia, serif; font-weight: 800; font-size: clamp(3
 .countdown div { flex: 1; text-align: center; background: rgba(0,0,0,.25); border-radius: 10px; padding: 10px 4px; }
 .countdown b { display: block; font-family: Fraunces, Georgia, serif; font-size: 26px; font-variant-numeric: tabular-nums; }
 .countdown span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
-.idea { font-family: Fraunces, Georgia, serif; font-size: 20px; font-weight: 600; min-height: 2.6em; display: flex; align-items: center; margin: 4px 0 10px; line-height: 1.25; }
+.idea { font-family: Fraunces, Georgia, serif; font-size: 20px; font-weight: 600; min-height: 3.8em; display: flex; align-items: center; margin: 4px 0 10px; line-height: 1.25; }
+.idea-cat { display: inline-block; margin-top: 4px; font: 800 11px/1 Nunito, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--card-ink); background: var(--gold); padding: 5px 8px; border-radius: 999px; }
+.idea-cat[hidden] { display: none; }
 .idea.spinning { filter: blur(1px); opacity: .7; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -218,6 +220,7 @@ dialog[open] { animation: dlg .35s cubic-bezier(.2,1.3,.4,1); }
   <section class="after" id="after" hidden>
     <div class="panel">
       <h2>Gift idea spinner</h2>
+      <span class="idea-cat" id="ideaCat" hidden></span>
       <div class="idea" id="idea">Stuck? Spin for inspiration.</div>
       <button class="btn" id="spinBtn" type="button">🎰 Spin for an idea</button>
     </div>
@@ -390,13 +393,66 @@ const IDEAS = [
   'A vinyl, playlist and speaker combo (within budget!)', 'Their favorite treat from childhood',
   'A custom star map of a meaningful date'
 ];
-let lastIdea = -1;
+const GAGS = {
+  'Outrageous': [
+    'A single five-pound gummy bear', 'A pet rock, with official adoption papers',
+    'A life-size cardboard cutout of you, for when you can\'t be there', 'A deed to one acre of the Moon',
+    'A star named after them (star not included)', 'A potty putting green, for the golfer who has everything',
+    'A bacon-scented candle', 'Thirty pairs of socks printed with your face',
+    'A ten-pound bag of googly eyes, to put on everything they own', 'A giant pillow shaped like a slice of toast',
+    'A mullet wig, with matching attitude', 'An inflatable unicorn horn for their cat',
+    'A banana slicer, plus printouts of its funniest online reviews', 'A fanny pack for their fanny pack',
+    'A sequin pillow that flips to reveal Nicolas Cage', 'A can of "unicorn meat" (it\'s a gag, relax)',
+    'A rubber chicken with a pulley in the middle', 'A tiny crown for impromptu royal occasions',
+    'A "World\'s Okayest" mug, personalized', 'A hot sauce sampler, ranked "mild" to "call a priest"'
+  ],
+  'As seen on TV': [
+    'The Snuggie, the blanket with sleeves', 'A Chia Pet. Ch-ch-ch-chia!',
+    'The Clapper. Clap on! Clap off!', 'A rotisserie oven. Set it and forget it!',
+    'A ShamWow, and the confidence of the guy who sold it', 'Ginsu knives. They cut through a shoe!',
+    'A Bedazzler, for bedazzling literally anything', 'The Flowbee: a haircut from your vacuum cleaner',
+    'A Shake Weight', 'A ThighMaster', 'The Pocket Fisherman',
+    'Big Mouth Billy Bass, the singing fish', 'A Slap Chop. You\'re gonna love my nuts.',
+    'Pajama Jeans: pajamas that look like jeans', 'Spray-on hair in a can',
+    'A Topsy Tail, the 1990s ponytail flipping marvel', 'OxiClean, delivered at full Billy Mays volume',
+    'A Magic Bullet blender. But wait, there\'s more!',
+    'A Bumpit, for instant volume'
+  ],
+  'Movie & pop culture': [
+    'A cane from Citizen Kane. A Citizen Kane cane.', 'A sled. Name it Rosebud.',
+    'A leg lamp. It\'s fra-GEE-lay. (A Christmas Story)', 'A Red Ryder BB gun replica. You\'ll shoot your eye out!',
+    'A membership to the Jelly of the Month Club (Christmas Vacation)', 'A moose mug full of eggnog (Christmas Vacation)',
+    'A bowling ball engraved "Homer" (The Simpsons)', 'Spaghetti with maple syrup: the Buddy the Elf meal kit',
+    'A volleyball with a face painted on it. Name it Wilson.', 'A box of chocolates. You never know what you\'re gonna get.',
+    'A Festivus pole, for the airing of grievances (Seinfeld)', 'A coffee table book about coffee tables (Seinfeld)',
+    'A puffy shirt (Seinfeld)', 'A red Swingline stapler (Office Space)',
+    'A Dundie award for something oddly specific (The Office)', 'A rug that really ties the room together (The Big Lebowski)',
+    'A Golden Ticket hidden in a chocolate bar', 'A sports almanac from the future (Back to the Future)',
+    'A towel. Don\'t panic. (Hitchhiker\'s Guide)', 'A ring, kept secret, kept safe (Lord of the Rings)',
+    'Ruby slippers. There\'s no place like home.', 'Paint cans on a rope, for defending the house (Home Alone)',
+    'A frozen banana kit. There\'s always money in the banana stand.', 'A stapler encased in Jell-O (The Office)'
+  ],
+  'Wild card': [
+    'A Tamagotchi, so they can feel 1997 guilt again', 'A Furby that will never, ever sleep',
+    'A lava lamp', 'A mood ring', 'A Magic 8 Ball for all future decisions',
+    'A lunchbox with their own face on it', 'A really nice rock you found. Wrap it beautifully.',
+    'A jar of air from somewhere meaningful, labeled like fine wine', 'A whoopee cushion, gift-wrapped with a bow',
+    'A box inside a box inside a box... twelve layers deep, with a gift card at the center',
+    'A brick, wrapped, inside a much bigger box', 'A coupon for one (1) hug. Non-transferable.',
+    'A lifetime supply of fruitcake (one fruitcake)', 'A giant novelty pencil for very important notes',
+    'A disposable camera, to be developed next Christmas', 'An inflatable T. rex costume for the family photo',
+    'A trophy that says "Participant"', 'A framed photo of yourself, for their desk'
+  ]
+};
+const CATS = [['Real idea', IDEAS], ...Object.entries(GAGS)];
+let lastIdea = '';
 $('spinBtn').onclick = () => {
-  const el = $('idea'); el.classList.add('spinning');
+  const el = $('idea'), cat = $('ideaCat'); el.classList.add('spinning');
   let n = 0; const total = 14;
   (function step() {
-    let i; do { i = Math.random() * IDEAS.length | 0; } while (i === lastIdea);
-    lastIdea = i; el.textContent = IDEAS[i];
+    let c, t;
+    do { c = CATS[Math.random() * CATS.length | 0]; t = c[1][Math.random() * c[1].length | 0]; } while (t === lastIdea);
+    lastIdea = t; el.textContent = t; cat.textContent = c[0]; cat.hidden = false;
     bell(1500 + n * 40, 0, .08, .04);
     if (++n < total) setTimeout(step, 40 + n * n * 1.6);
     else { el.classList.remove('spinning'); bell(1318, 0, .7, .12); }
