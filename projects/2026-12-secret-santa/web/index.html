@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f2a22">
+<title>Secret Santa 2026</title>
+<meta property="og:title" content="Secret Santa 2026">
+<meta property="og:description" content="Someone's gift is waiting with you. Open this link on your own.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg1: #0f2a22; --bg2: #08150f;
+  --ink: #fdf6ec; --muted: #c9d8cf;
+  --red: #c8302b; --red-dark: #8f1d1a; --gold: #f2c14e; --gold-dark: #c8932a;
+  --card: #fffaf1; --card-ink: #2a1a12;
+  --chip: rgba(255,255,255,.1); --chip-border: rgba(255,255,255,.22);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: radial-gradient(120% 80% at 50% 0%, #1d4a3b 0%, var(--bg1) 45%, var(--bg2) 100%) fixed;
+  background-color: var(--bg2);
+  color: var(--ink);
+  font-family: Nunito, system-ui, sans-serif;
+  overflow-x: hidden;
+  min-height: 100dvh;
+}
+#snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; }
+main {
+  position: relative; z-index: 1;
+  max-width: 440px; margin: 0 auto;
+  min-height: 100dvh;
+  padding: max(20px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.topbar { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pill {
+  font: 600 14px/1 Nunito, sans-serif; color: var(--ink);
+  background: var(--chip); border: 1px solid var(--chip-border);
+  padding: 10px 14px; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.pill:active { transform: scale(.96); }
+.eyebrow { margin: 28px 0 4px; letter-spacing: .18em; text-transform: uppercase; font-size: 12px; color: var(--gold); font-weight: 800; }
+h1 { font-family: Fraunces, Georgia, serif; font-weight: 800; font-size: clamp(34px, 10vw, 46px); line-height: 1.05; margin: 0 0 8px; }
+.sub { color: var(--muted); margin: 0 0 8px; font-size: 16px; line-height: 1.45; min-height: 2.9em; }
+
+/* ---------- Gift box ---------- */
+.stage { position: relative; width: 260px; height: 300px; margin: 40px auto 8px; cursor: pointer; outline: none; }
+.stage:focus-visible .box { box-shadow: 0 0 0 4px var(--gold); }
+.shadow { position: absolute; left: 30px; right: 30px; bottom: 6px; height: 22px; border-radius: 50%; background: rgba(0,0,0,.35); filter: blur(6px); }
+.gift { position: absolute; left: 30px; bottom: 20px; width: 200px; height: 230px; transform-origin: 50% 100%; }
+.box {
+  position: absolute; left: 0; bottom: 0; width: 200px; height: 160px; border-radius: 6px;
+  background: linear-gradient(90deg, transparent 84px, var(--gold) 84px, var(--gold) 116px, transparent 116px),
+              linear-gradient(160deg, #e0453f, var(--red) 45%, var(--red-dark));
+  box-shadow: inset 0 -14px 24px rgba(0,0,0,.18);
+}
+.box::after { /* polka dots */
+  content: ""; position: absolute; inset: 0; border-radius: 6px; opacity: .18;
+  background-image: radial-gradient(#fff 2.5px, transparent 3px); background-size: 26px 26px;
+}
+.lid {
+  position: absolute; left: -10px; bottom: 150px; width: 220px; height: 46px; border-radius: 6px;
+  background: linear-gradient(90deg, transparent 94px, var(--gold) 94px, var(--gold) 126px, transparent 126px),
+              linear-gradient(170deg, #ec5650, var(--red) 60%, var(--red-dark));
+  box-shadow: 0 6px 10px rgba(0,0,0,.25);
+  transform-origin: 20% 100%;
+  z-index: 3;
+}
+.bow { position: absolute; left: 50%; bottom: 40px; width: 0; height: 0; }
+.bow i {
+  position: absolute; bottom: 0; width: 58px; height: 40px; border: 9px solid var(--gold); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: rgba(200,147,42,.35);
+}
+.bow i:nth-child(1) { right: 2px; transform: rotate(-18deg); transform-origin: 100% 100%; }
+.bow i:nth-child(2) { left: 2px; transform: rotate(18deg); transform-origin: 0 100%; }
+.bow b { position: absolute; left: -11px; bottom: -6px; width: 22px; height: 18px; border-radius: 6px; background: var(--gold-dark); }
+.tag {
+  position: absolute; right: -18px; bottom: 70px; z-index: 4;
+  background: var(--card); color: var(--card-ink); font: 800 13px/1 Nunito, sans-serif;
+  padding: 7px 10px 7px 16px; border-radius: 4px 10px 10px 4px; transform: rotate(12deg);
+  box-shadow: 0 4px 8px rgba(0,0,0,.3);
+}
+.tag::before { content: ""; position: absolute; left: 5px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--bg1); }
+.glow {
+  position: absolute; left: 50%; bottom: 150px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%;
+  background: #fff6c8; box-shadow: 0 0 60px 40px rgba(255,230,150,.0); opacity: 0; z-index: 1;
+  transition: opacity .6s, box-shadow .8s;
+}
+
+/* shakes */
+@keyframes wobble1 { 0%,100%{transform:rotate(0)} 20%{transform:rotate(-5deg)} 40%{transform:rotate(5deg)} 60%{transform:rotate(-3deg)} 80%{transform:rotate(2deg)} }
+@keyframes wobble2 { 0%,100%{transform:rotate(0) translateY(0)} 15%{transform:rotate(-9deg) translateY(-10px)} 30%{transform:rotate(9deg) translateY(-14px)} 45%{transform:rotate(-7deg) translateY(-6px)} 60%{transform:rotate(6deg) translateY(-10px)} 80%{transform:rotate(-3deg)} }
+@keyframes hop { 0%,100%{transform:translateY(0) scale(1,1)} 30%{transform:translateY(0) scale(1.08,.9)} 60%{transform:translateY(-26px) scale(.95,1.06)} 85%{transform:translateY(0) scale(1.04,.96)} }
+@keyframes idle { 0%,92%,100%{transform:rotate(0)} 94%{transform:rotate(-3deg)} 96%{transform:rotate(3deg)} 98%{transform:rotate(-2deg)} }
+.gift.idle { animation: idle 3.2s ease-in-out infinite; }
+.gift.s1 { animation: wobble1 .55s ease-in-out; }
+.gift.s2 { animation: wobble2 .7s ease-in-out; }
+.gift.s3 { animation: hop .5s ease-in-out; }
+.gift.open .lid { transition: transform 1.1s cubic-bezier(.2,.9,.3,1), opacity .5s .7s; transform: translate(190px,-90px) rotate(75deg); opacity: 0; }
+.gift.open .tag { transition: transform .8s ease-in, opacity .6s; transform: translate(60px, 200px) rotate(70deg); opacity: 0; }
+.gift.open .glow { opacity: 1; box-shadow: 0 0 80px 60px rgba(255,230,150,.55); }
+
+/* reveal card */
+.card {
+  position: absolute; left: 50%; bottom: 60px; width: 230px; margin-left: -115px; z-index: 2;
+  background: var(--card); color: var(--card-ink); border-radius: 14px; padding: 18px 14px 20px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.45);
+  transform: translateY(90px) scale(.6); opacity: 0;
+  transition: transform 1s cubic-bezier(.2,1.3,.4,1), opacity .3s;
+}
+.card.up { transform: translateY(-100px) scale(1); opacity: 1; z-index: 5; }
+.card small { display: block; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: 11px; color: var(--red); }
+.card .name { font-family: Fraunces, Georgia, serif; font-weight: 800; font-size: 40px; line-height: 1.1; margin: 6px 0 4px; color: var(--card-ink); }
+.card .name span { display: inline-block; opacity: 0; transform: translateY(14px) scale(.5); }
+.card .name span.in { animation: pop .45s cubic-bezier(.2,1.6,.4,1) forwards; }
+@keyframes pop { to { opacity: 1; transform: none; } }
+.card .note { font-size: 13px; color: #6b5547; }
+
+.hint { font-weight: 800; color: var(--gold); min-height: 1.4em; margin: 4px 0 0; font-size: 17px; }
+.taps { display: flex; gap: 8px; justify-content: center; margin: 10px 0 0; }
+.taps[hidden] { display: none; }
+.taps i { width: 10px; height: 10px; border-radius: 50%; background: var(--chip-border); transition: background .3s, transform .3s; }
+.taps i.on { background: var(--gold); transform: scale(1.25); }
+
+/* after reveal */
+.after { width: 100%; opacity: 0; transform: translateY(16px); transition: opacity .6s .4s, transform .6s .4s; pointer-events: none; }
+.after.show { opacity: 1; transform: none; pointer-events: auto; }
+.after[hidden] { display: none; }
+.panel {
+  margin-top: 14px; padding: 16px; border-radius: 16px; text-align: left;
+  background: rgba(255,255,255,.07); border: 1px solid var(--chip-border);
+}
+.panel h2 { margin: 0 0 6px; font: 800 13px/1.2 Nunito, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.countdown { display: flex; gap: 8px; }
+.countdown div { flex: 1; text-align: center; background: rgba(0,0,0,.25); border-radius: 10px; padding: 10px 4px; }
+.countdown b { display: block; font-family: Fraunces, Georgia, serif; font-size: 26px; font-variant-numeric: tabular-nums; }
+.countdown span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.idea { font-family: Fraunces, Georgia, serif; font-size: 20px; font-weight: 600; min-height: 2.6em; display: flex; align-items: center; margin: 4px 0 10px; line-height: 1.25; }
+.idea.spinning { filter: blur(1px); opacity: .7; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: 800 16px/1 Nunito, sans-serif; color: var(--card-ink); background: var(--gold);
+  border: 0; border-radius: 12px; padding: 14px 18px; cursor: pointer; width: 100%;
+  box-shadow: 0 4px 0 var(--gold-dark);
+}
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--gold-dark); }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--chip-border); box-shadow: none; }
+.row { display: flex; gap: 10px; margin-top: 14px; }
+.row .btn { flex: 1; }
+.shh { margin-top: 18px; color: var(--muted); font-size: 14px; }
+
+/* modal */
+dialog {
+  border: 0; padding: 0; border-radius: 20px; width: min(400px, calc(100vw - 32px));
+  background: var(--card); color: var(--card-ink); box-shadow: 0 24px 60px rgba(0,0,0,.5);
+}
+dialog::backdrop { background: rgba(4,12,8,.65); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+dialog[open] { animation: dlg .35s cubic-bezier(.2,1.3,.4,1); }
+@keyframes dlg { from { transform: translateY(30px) scale(.94); opacity: 0; } }
+.dlg-head { background: var(--red); color: #fff; padding: 18px 20px 16px; position: relative; }
+.dlg-head h3 { margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; }
+.dlg-head p { margin: 4px 0 0; opacity: .9; font-size: 14px; }
+.dlg-body { padding: 8px 20px 20px; }
+.rules { list-style: none; padding: 0; margin: 8px 0 16px; }
+.rules li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px dashed #e6d8c6; line-height: 1.4; font-size: 15px; }
+.rules li:last-child { border: 0; }
+.rules .ico { font-size: 22px; line-height: 1; flex: none; width: 28px; text-align: center; }
+.rules strong { display: block; }
+.limit { font-family: Fraunces, Georgia, serif; font-size: 44px; font-weight: 800; color: var(--red); line-height: 1; }
+.x { position: absolute; right: 10px; top: 10px; border: 0; background: rgba(255,255,255,.2); color: #fff; width: 36px; height: 36px; border-radius: 50%; font-size: 20px; cursor: pointer; }
+
+.error h1 { font-size: 30px; }
+@media (prefers-reduced-motion: reduce) {
+  .gift.idle { animation: none; }
+}
+@media (max-height: 640px) { .eyebrow { margin-top: 12px; } .stage { transform: scale(.88); margin: 0 auto; } }
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<canvas id="confetti"></canvas>
+
+<main id="app">
+  <div class="topbar">
+    <button class="pill" id="rulesBtn" type="button" aria-haspopup="dialog">📜 Rules</button>
+    <button class="pill" id="soundBtn" type="button" aria-pressed="true">🔔 Sound on</button>
+  </div>
+
+  <p class="eyebrow">Family Secret Santa · 2026</p>
+  <h1 id="hello">Ho ho hold on…</h1>
+  <p class="sub" id="sub">Unwrapping your link.</p>
+
+  <div class="stage" id="stage" role="button" tabindex="0" aria-label="Tap the present to open it" hidden>
+    <div class="shadow"></div>
+    <div class="gift idle" id="gift">
+      <div class="glow"></div>
+      <div class="card" id="card" aria-live="polite">
+        <small>You're the Secret Santa for</small>
+        <div class="name" id="giftee"></div>
+        <div class="note">Shh. Only you know.</div>
+      </div>
+      <div class="box"></div>
+      <div class="lid"><div class="bow"><i></i><i></i><b></b></div></div>
+      <div class="tag" id="tag">To: you</div>
+    </div>
+  </div>
+  <p class="hint" id="hint"></p>
+  <div class="taps" id="taps" hidden><i></i><i></i><i></i></div>
+
+  <section class="after" id="after" hidden>
+    <div class="panel">
+      <h2>Gift idea spinner</h2>
+      <div class="idea" id="idea">Stuck? Spin for inspiration.</div>
+      <button class="btn" id="spinBtn" type="button">🎰 Spin for an idea</button>
+    </div>
+    <div class="panel">
+      <h2>Christmas is in</h2>
+      <div class="countdown" id="countdown">
+        <div><b id="cd-d">–</b><span>days</span></div>
+        <div><b id="cd-h">–</b><span>hours</span></div>
+        <div><b id="cd-m">–</b><span>min</span></div>
+        <div><b id="cd-s">–</b><span>sec</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn ghost" id="againBtn" type="button">🎁 Open it again</button>
+      <button class="btn ghost" id="rulesBtn2" type="button">📜 Rules</button>
+    </div>
+    <p class="shh">🤫 Screenshot it if you like, but keep it to yourself.</p>
+  </section>
+</main>
+
+<dialog id="rules" aria-labelledby="rules-title">
+  <div class="dlg-head">
+    <h3 id="rules-title">The Rules</h3>
+    <p>Straight from the North Pole legal department.</p>
+    <button class="x" type="button" id="closeRules" aria-label="Close">×</button>
+  </div>
+  <div class="dlg-body">
+    <ul class="rules">
+      <li><span class="ico">💵</span><div><strong>Spend limit</strong><span class="limit">$50</span><br>Up to $50 per gift. Creativity beats price.</div></li>
+      <li><span class="ico">🤫</span><div><strong>Keep it secret</strong>Don't tell anyone who you drew, especially not them.</div></li>
+      <li><span class="ico">🏷️</span><div><strong>Label it</strong>Write your giftee's name on the tag, not yours.</div></li>
+      <li><span class="ico">🎭</span><div><strong>Stay in character</strong>Act surprised when everyone else opens theirs.</div></li>
+      <li><span class="ico">🔗</span><div><strong>Your link is yours</strong>Don't open anyone else's link. Santa is watching.</div></li>
+    </ul>
+    <button class="btn" type="button" id="okRules">Got it 🎄</button>
+  </div>
+</dialog>
+
+<script>
+const VAULT = {"5fd53ac68892c5a33a39b174":{"iv":"Q8arqma7Ogvy1Ons","ct":"4j8ptMM7ipa5RUzcM7s+hRewIlpGkXI9F+My/HzQDgVVI08kfU3LKqpFA5c4iT0K"},"09b5402e23b55e679c9185f1":{"iv":"M5XOjtP05jK+sK/l","ct":"wGyx8S+QzOI92uu5crRw1mDXboOi4QNg0tXVFxeq0DYFGIQ1wQGJvYdMu5My1etQSH06"},"8e56506e794076abcd895393":{"iv":"1nb5pOa3UIYh4BNp","ct":"SIXbkPYGIRHZgfMFqTlPcKZygs+ErHRDxq6Y0YJ1/WJmG0d3IKXokQb1hW30dUKitEH5eg=="},"7d0eefa24f806a5d8ba37bba":{"iv":"IiIXsotEZ26rg24C","ct":"l2LF5mkD+srEv3zz4ohLt+ilflwEgaoejVCV4D2rJTX5Kgs2l9qyTIj9QHhF/qskbg=="},"78c3fa20328bfa9c0258d784":{"iv":"UejuzSLifujAvMm1","ct":"3IL9qvNCFzYCys3PzVZeDQE0bW1WENSnBisD8tv+TeW+B414aYkHHPLVVLHtlSqTuU0h"},"d5583341d58b9caf9a93bd19":{"iv":"Z9ZhRxkCPf+ZKjJ7","ct":"uavHDwvMb/QSJj8z3tkXa4gTjjXgzyfwQSjp6/SzFQhsUOtkoKljI8M4N9Dy6Y2HCklmb+I="}};
+
+const $ = (id) => document.getElementById(id);
+const enc = new TextEncoder();
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+const sha = (s) => crypto.subtle.digest('SHA-256', enc.encode(s));
+
+async function unlock(token) {
+  const id = hex(await sha('ss-id:' + token)).slice(0, 24);
+  const entry = VAULT[id];
+  if (!entry) return null;
+  const key = await crypto.subtle.importKey('raw', await sha('ss-key:' + token), 'AES-GCM', false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(entry.iv) }, key, b64(entry.ct));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+/* ---------- sound (Web Audio, no files) ---------- */
+let soundOn = true, actx;
+function ac() { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); return actx; }
+function bell(freq, when = 0, dur = 1.2, vol = .18) {
+  if (!soundOn) return;
+  const c = ac(), t = c.currentTime + when;
+  [1, 2.76, 5.4].forEach((m, i) => {
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine'; o.frequency.value = freq * m;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol / (i + 1), t + .01);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur / (i + 1));
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur);
+  });
+}
+function jingle(n = 6) { for (let i = 0; i < n; i++) bell(1800 + Math.random() * 900, i * .045, .25, .05); }
+function fanfare() {
+  // the first line of "Jingle Bells", because of course
+  const E = 659.3, G = 784, C = 523.3, D = 587.3;
+  [[E,0],[E,.18],[E,.36],[E,.66],[E,.84],[E,1.02],[E,1.32],[G,1.5],[C,1.68],[D,1.86],[E,2.04]]
+    .forEach(([f, w]) => bell(f, w, .9, .16));
+}
+$('soundBtn').onclick = () => {
+  soundOn = !soundOn;
+  $('soundBtn').textContent = soundOn ? '🔔 Sound on' : '🔕 Sound off';
+  $('soundBtn').setAttribute('aria-pressed', soundOn);
+  if (soundOn) bell(1318, 0, .6);
+};
+
+/* ---------- snow ---------- */
+(function snow() {
+  const cv = $('snow'), cx = cv.getContext('2d');
+  let W, H, flakes;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr;
+    cv.style.width = W + 'px'; cv.style.height = H + 'px'; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    flakes = Array.from({ length: Math.round(W * H / 9000) }, () => ({
+      x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.2 + .6,
+      v: Math.random() * .6 + .3, p: Math.random() * 6.28
+    }));
+  }
+  size(); addEventListener('resize', size);
+  (function frame() {
+    cx.clearRect(0, 0, W, H); cx.fillStyle = 'rgba(255,255,255,.8)';
+    for (const f of flakes) {
+      if (!reduce) { f.y += f.v; f.p += .01; f.x += Math.sin(f.p) * .3; }
+      if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+      cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.28); cx.fill();
+    }
+    requestAnimationFrame(frame);
+  })();
+})();
+
+/* ---------- confetti ---------- */
+function confetti(x, y) {
+  const cv = $('confetti'), cx = cv.getContext('2d');
+  const dpr = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const cols = ['#f2c14e', '#c8302b', '#fdf6ec', '#2e8b57', '#7ed6a7', '#ff8fa3'];
+  const shapes = ['rect', 'rect', 'circle', 'star'];
+  const ps = Array.from({ length: 160 }, () => {
+    const a = -Math.PI / 2 + (Math.random() - .5) * 1.9, s = Math.random() * 11 + 5;
+    return { x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: Math.random() * 6.28, vr: (Math.random() - .5) * .4,
+      w: Math.random() * 7 + 5, c: cols[Math.random() * cols.length | 0], sh: shapes[Math.random() * shapes.length | 0], life: 0 };
+  });
+  (function tick() {
+    cx.clearRect(0, 0, W, H);
+    let alive = 0;
+    for (const p of ps) {
+      p.vy += .28; p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life++;
+      if (p.y > H + 20) continue; alive++;
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c;
+      if (p.sh === 'circle') { cx.beginPath(); cx.arc(0, 0, p.w / 2.5, 0, 6.28); cx.fill(); }
+      else if (p.sh === 'star') { cx.font = `${p.w * 2}px serif`; cx.fillText('✦', -p.w / 2, p.w / 2); }
+      else cx.fillRect(-p.w / 2, -p.w / 4, p.w, p.w / 2 * Math.abs(Math.cos(p.life / 6)) + 1);
+      cx.restore();
+    }
+    if (alive) requestAnimationFrame(tick); else cx.clearRect(0, 0, W, H);
+  })();
+}
+
+/* ---------- rules ---------- */
+const dlg = $('rules');
+const openRules = () => { dlg.showModal(); bell(1046, 0, .5, .08); };
+[$('rulesBtn'), $('rulesBtn2')].forEach((b) => b.onclick = openRules);
+[$('closeRules'), $('okRules')].forEach((b) => b.onclick = () => dlg.close());
+dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+/* ---------- countdown ---------- */
+function countdown() {
+  const now = new Date();
+  let xmas = new Date(now.getFullYear(), 11, 25);
+  if (now > new Date(now.getFullYear(), 11, 26)) xmas = new Date(now.getFullYear() + 1, 11, 25);
+  let s = Math.max(0, Math.floor((xmas - now) / 1000));
+  if (s === 0) { $('countdown').innerHTML = '<div style="flex:1"><b>🎄 It\'s Christmas!</b></div>'; return; }
+  $('cd-d').textContent = Math.floor(s / 86400); s %= 86400;
+  $('cd-h').textContent = Math.floor(s / 3600); s %= 3600;
+  $('cd-m').textContent = String(Math.floor(s / 60)).padStart(2, '0');
+  $('cd-s').textContent = String(s % 60).padStart(2, '0');
+}
+
+/* ---------- idea spinner ---------- */
+const IDEAS = [
+  'A cozy throw blanket and a good book', 'A fancy hot chocolate kit with homemade marshmallows',
+  'A framed photo of a favorite family memory', 'A plant and a cute pot to go with it',
+  'Their favorite snacks, gift-basket style', 'A really good candle (smell it first)',
+  'A board or card game for the next family night', 'Nice socks. Elevated socks. Statement socks.',
+  'A cooking class or kitchen gadget they keep eyeing', 'A personalized mug with an inside joke',
+  'A puzzle of a place they love', 'A gift card to their go-to coffee shop, plus a handwritten note',
+  'Something for their hobby that they would never buy themselves', 'A "coupon book" of favors you will actually honor',
+  'A cookbook from a cuisine they love', 'A cozy pair of slippers', 'A mini spa kit',
+  'A vinyl, playlist and speaker combo (within budget!)', 'Their favorite treat from childhood',
+  'A custom star map of a meaningful date'
+];
+let lastIdea = -1;
+$('spinBtn').onclick = () => {
+  const el = $('idea'); el.classList.add('spinning');
+  let n = 0; const total = 14;
+  (function step() {
+    let i; do { i = Math.random() * IDEAS.length | 0; } while (i === lastIdea);
+    lastIdea = i; el.textContent = IDEAS[i];
+    bell(1500 + n * 40, 0, .08, .04);
+    if (++n < total) setTimeout(step, 40 + n * n * 1.6);
+    else { el.classList.remove('spinning'); bell(1318, 0, .7, .12); }
+  })();
+};
+
+/* ---------- reveal flow ---------- */
+let taps = 0, revealed = false, giftee = '';
+const LINES = ['Something is rattling in there…', 'Hmm, it feels like a person-shaped secret…', 'One more!'];
+function vibrate(p) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} }
+
+function shake() {
+  if (revealed) return;
+  const g = $('gift');
+  taps++;
+  [...$('taps').children].forEach((d, i) => d.classList.toggle('on', i < taps));
+  g.className = 'gift';
+  void g.offsetWidth;
+  if (taps < 3) {
+    g.classList.add(taps === 1 ? 's1' : 's2');
+    jingle(taps * 5); vibrate(taps === 1 ? 40 : [40, 40, 60]);
+    $('hint').textContent = LINES[taps - 1];
+  } else {
+    g.classList.add('s3'); vibrate([60, 40, 120]); jingle(10);
+    $('hint').textContent = LINES[2];
+    setTimeout(openGift, 480);
+  }
+}
+
+function openGift() {
+  revealed = true;
+  const g = $('gift'), card = $('card');
+  g.classList.add('open');
+  const r = $('stage').getBoundingClientRect();
+  setTimeout(() => confetti(r.left + r.width / 2, r.top + r.height * .35), 250);
+  setTimeout(fanfare, 150);
+  setTimeout(() => {
+    card.classList.add('up');
+    const nm = $('giftee'); nm.innerHTML = '';
+    [...giftee].forEach((ch, i) => {
+      const s = document.createElement('span'); s.textContent = ch === ' ' ? ' ' : ch; nm.appendChild(s);
+      setTimeout(() => s.classList.add('in'), 500 + i * 110);
+    });
+  }, 350);
+  setTimeout(() => {
+    $('hint').textContent = '';
+    $('taps').hidden = true;
+    $('sub').textContent = 'Ho ho ho! Now go find them something wonderful.';
+    $('stage').setAttribute('aria-label', 'Your giftee is ' + giftee);
+    const a = $('after'); a.hidden = false; void a.offsetWidth; a.classList.add('show');
+    countdown(); setInterval(countdown, 1000);
+    try { localStorage.setItem('ss-opened', '1'); } catch (e) {}
+  }, 1400);
+}
+
+$('againBtn').onclick = () => {
+  const g = $('gift');
+  revealed = false; taps = 0;
+  $('card').classList.remove('up');
+  g.className = 'gift idle';
+  [...$('taps').children].forEach((d) => d.classList.remove('on'));
+  $('taps').hidden = false;
+  $('hint').textContent = 'Tap the present again.';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+$('stage').addEventListener('click', shake);
+$('stage').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); shake(); } });
+
+(async function init() {
+  const token = decodeURIComponent(location.hash.replace(/^#\/?/, '')).trim();
+  let who = null;
+  try { if (token) who = await unlock(token); } catch (e) { who = null; }
+  if (!who) {
+    document.body.classList.add('error');
+    $('hello').textContent = 'Lost in the snow';
+    $('sub').textContent = "This link isn't quite right. Open the exact link you were sent (the bit after the # matters).";
+    $('rulesBtn').hidden = true;
+    return;
+  }
+  giftee = who.giftee;
+  let back = false; try { back = localStorage.getItem('ss-opened') === '1'; } catch (e) {}
+  $('hello').textContent = (back ? 'Welcome back, ' : 'Hi, ') + who.name + '!';
+  $('sub').textContent = 'The elves left something for you. Tap the present to open it.';
+  $('tag').textContent = 'To: ' + who.name;
+  $('stage').hidden = false; $('taps').hidden = false;
+  $('hint').textContent = 'Tap, tap, tap…';
+})();
+</script>
+</body>
+</html>

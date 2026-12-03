@@ -15,6 +15,7 @@ on:
       - 'daycare-search/**'
       - 'projects/2026-10-spcx-portal/web/**'
       - 'projects/2026-11-constellation-zero/**'
+      - 'projects/2026-12-secret-santa/web/**'
       - 'shared/charts/src/**'
       - '.github/workflows/deploy-pages.yml'
       - '.github/workflows/deploy-metro-budget-tax.yml'
@@ -130,7 +131,7 @@ jobs:
       - name: Stage Pages artifact
         run: |
           SITE="${{ github.workspace }}/_site"
-          mkdir -p "$SITE/tax" "$SITE/metro-budget-tax" "$SITE/star-mind" "$SITE/whale" "$SITE/storytime" "$SITE/gyms" "$SITE/drone" "$SITE/reitweg-25" "$SITE/daycare-search" "$SITE/spcx" "$SITE/constellation-zero"
+          mkdir -p "$SITE/tax" "$SITE/metro-budget-tax" "$SITE/star-mind" "$SITE/whale" "$SITE/storytime" "$SITE/gyms" "$SITE/drone" "$SITE/reitweg-25" "$SITE/daycare-search" "$SITE/spcx" "$SITE/constellation-zero" "$SITE/secret-santa"
           cp -a projects/2026-07-metro-budget-tax/web/dist/. "$SITE/tax/"
           cp -a projects/2026-07-star-mind/game/dist/. "$SITE/star-mind/"
           cp -a projects/2026-07-san-juan-whale-map/web/dist/. "$SITE/whale/"
@@ -141,6 +142,7 @@ jobs:
           cp -a daycare-search/dist/. "$SITE/daycare-search/"
           cp -a projects/2026-10-spcx-portal/web/dist/. "$SITE/spcx/"
           cp -a projects/2026-11-constellation-zero/dist/. "$SITE/constellation-zero/"
+          cp projects/2026-12-secret-santa/web/index.html "$SITE/secret-santa/index.html"
 
           # Keep old metro path working as a redirect
           cat > "$SITE/metro-budget-tax/index.html" <<'HTML'
