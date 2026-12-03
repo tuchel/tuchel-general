@@ -180,13 +180,20 @@ export function bakeSkyVisibility(renderer:T.WebGLRenderer,occluders:T.Mesh[],re
     }`);
   },nodes:slots=>{
    // The same as nodes: the light from all round is scaled before three uses it. Not yet there: the clear coat.
-   const {vec3,float,clamp,mix,dot,select,positionWorld,normalWorld,texture3D,sampler,pmremTexture,materialEnvIntensity}=slots.tsl;
-   slots.sky={low:uniforms.uSkyMin,grid:uniforms.uSkyGrid,cell:uniforms.uSkyCell,linked:uniforms.uSkyLinked,reach:texture3D(links)};
+   const {If,vec3,float,clamp,mix,dot,positionWorld,normalWorld,texture3D,sampler,pmremTexture,materialEnvIntensity}=slots.tsl;
+   const reach=texture3D(links);
+   slots.sky={low:uniforms.uSkyMin,grid:uniforms.uSkyGrid,cell:uniforms.uSkyCell,linked:uniforms.uSkyLinked,reach};
    slots.indirect.push(context=>{
     const p=positionWorld,n=normalWorld,g=p.add(n.mul(.35)).sub(uniforms.uSkyMin).div(uniforms.uSkyCell),grid=uniforms.uSkyGrid as any;
     const inside=(uniforms.uSkyReady as any).greaterThan(.5).and(g.x.greaterThan(0)).and(g.y.greaterThan(0)).and(g.z.greaterThan(0)).and(g.x.lessThan(grid.x)).and(g.y.lessThan(grid.y)).and(g.z.lessThan(grid.z));
-    const s=skyAtNode({p,n,low:uniforms.uSkyMin,grid,cell:uniforms.uSkyCell,linked:uniforms.uSkyLinked,volume:uniforms.uSkyVolume,volumeSampler:sampler(uniforms.uSkyVolume),reach:texture3D(links)}).div(DIRECTIONS).toVar();
-    const open=select(inside,clamp(s.x.add(dot(s.yzw,n).mul(2)),0,1),float(1)).toVar(),lift=select(inside,mix(.15,1,clamp(s.x.mul(5),0,1)),float(1)).mul(uniforms.uSkyBounce).toVar();
+    // The sky search runs only inside the baked grid, as a branch: a selection ran it at every pixel, sky and far
+    // garden included, and threw the answer away there.
+    const open=float(1).toVar(),lift=float(1).toVar();
+    If(inside,()=>{
+     const s=skyAtNode({p,n,low:uniforms.uSkyMin,grid,cell:uniforms.uSkyCell,linked:uniforms.uSkyLinked,volume:uniforms.uSkyVolume,volumeSampler:sampler(uniforms.uSkyVolume),reach}).div(DIRECTIONS).toVar();
+     open.assign(clamp(s.x.add(dot(s.yzw,n).mul(2)),0,1));lift.assign(mix(.15,1,clamp(s.x.mul(5),0,1)));
+    });
+    lift.mulAssign(uniforms.uSkyBounce as any);
     const environment=world instanceof T.Scene?world.environment:null;
     const overhead=environment?pmremTexture(environment,vec3(0,1,0),float(1)).mul(Math.PI).mul(materialEnvIntensity):context.iblIrradiance;
     const visible=mix(lift,1,open),warm=vec3(1.08,.97,.84);
