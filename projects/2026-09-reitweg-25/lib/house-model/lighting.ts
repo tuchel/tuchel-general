@@ -177,12 +177,12 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
  // sunset. A light switched off changes every lit material's shader, and the first dusk and the first night each
  // held the page for seconds while some forty were made ready.
  const lamps=new T.Group();lamps.name='evening-interior-light';root.add(lamps);
- for(const [x,y,z] of [[-2.2,2.66,5],[2.3,2.66,5],[-2.2,2.66,8.3],[2.3,2.66,8.3],[3,2.45,1.7],[-4,2.45,-5.4],[-14,2.35,4.4],[-22,2.4,15]]){
-  const light=new T.SpotLight('#ffd9a8',0,11,Math.PI*.42,.75,2);light.position.set(x,y,z);light.target.position.set(x,0,z);lamps.add(light,light.target);
- }
+ // The ground floor's recessed lights, lit inside the surfaces' shaders with the fittings' lamps (room-lamps.ts): as
+ // scene lights each wrote a whole light's shading into every lit shader, eight times over. Diffuse only, as those are.
+ const DOWNLIGHTS=[[-2.2,2.66,5],[2.3,2.66,5],[-2.2,2.66,8.3],[2.3,2.66,8.3],[3,2.45,1.7],[-4,2.45,-5.4],[-14,2.35,4.4],[-22,2.4,15]].map(at=>({at:at as [number,number,number],reach:11,gain:1}));
  // The upper rooms' and the garden bedroom's (ceiling-lights.ts) are lit inside the surfaces' shaders, not as more scene
  // lights: Safari's WebGPU drew nothing lit with 14 spot lights (room-lamps.ts).
- const rooms=roomLamps(root,FITTINGS.mesh?FIXTURE_LIGHTS:[]);lamps.add(rooms.traced);
+ const rooms=roomLamps(root,[...DOWNLIGHTS,...(FITTINGS.mesh?FIXTURE_LIGHTS:[])]);lamps.add(rooms.traced);
  const spills:T.Material[]=[],lampMaterials:T.MeshStandardMaterial[]=[],lines:{material:T.LineBasicMaterial;base:T.Color}[]=[],backdrops:T.MeshBasicMaterial[]=[];
  root.traverse(o=>{
   const mats=(o as T.Mesh).material?(Array.isArray((o as T.Mesh).material)?(o as T.Mesh).material as T.Material[]:[(o as T.Mesh).material as T.Material]):[];

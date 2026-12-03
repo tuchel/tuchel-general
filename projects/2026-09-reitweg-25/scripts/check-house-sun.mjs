@@ -46,7 +46,7 @@ const noon=lighting.apply({enabled:true,day:172,minutes:780}),sun=lighting.sun;
 const direction=sun.position.clone().sub(sun.target.position).normalize(),reading=solarPosition(studyInstant(172,780).date);
 assert(direction.distanceTo(new T.Vector3(...sunDirection(reading.azimuth,reading.apparentElevation)))<1e-10,'sun light follows the calculated sun');
 assert(sun.intensity>0&&sun.visible);
-const lamps=root.getObjectByName('evening-interior-light'),lamp=lamps.children.find(o=>o.isSpotLight);
+const lamps=root.getObjectByName('evening-interior-light');let lamp;lamps.traverse(o=>{if(o.isSpotLight&&!lamp)lamp=o;});
 assert(lamps.visible&&lamp.intensity===0,'the lamps stay in the scene by day, dark');
 const noonFog=scene.fog.color.clone();assert(noonFog.r>0&&noonFog.b>noonFog.r,'midday haze is a pale blue');
 // A mid-grey wall's exposed brightness: the key light times exposure.
