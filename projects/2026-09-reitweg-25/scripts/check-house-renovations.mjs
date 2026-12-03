@@ -31,6 +31,15 @@ for(const id of ['terrace','courtyard','front','solar','catslide'])assert.equal(
 // not an eye-level place, held close enough on a narrow screen to stay clear of the trees beyond the road.
 {const {viewpoints}=await import('../tmp/renovation-check/site-data.mjs'),wall=renovations.find(r=>r.id==='front'),v=viewpoints[wall.view];
  assert.equal(wall.view,'wall','the arrival wall has its own overview');assert(v.position[1]>2.5&&v.position[1]<6,'a low flying view');assert(v.reach&&v.reach<=20,'held close on narrow screens');}
+// Three tiles sit in the panel's "Other Changes" tab; "All on" fills the main list, so the Winter Garden gets Large Panes
+// and the gable is evenly divided, and leaves the reformer as it was.
+{const {mainChanges,otherOffered,allMainOn,shownOn}=await import('../tmp/renovation-check/renovation-data.mjs');
+ assert.deepEqual(otherOffered.map(r=>r.id),['kitchen','alignedGable','reformer'],'Other Changes tab');
+ assert.equal(mainChanges.length+otherOffered.length,offered.length,'every offered tile is in one tab');
+ const on=allMainOn(offeredState(['kitchen','alignedGable']));
+ assert(mainChanges.every(r=>shownOn(on,r.id)),'All on lights every main tile');
+ assert(on.kitchen&&on.wideGlass&&on.masterWindows&&!on.alignedGable&&!on.reformer,'All on: Large Panes, even gable, reformer untouched');
+ assert(allMainOn(offeredState(['reformer'])).reformer,'All on keeps the reformer on');}
 assert.deepEqual(Object.entries(offeredState(['east','solar'])).filter(([,on])=>on).map(([id])=>id),['east'],'a link turns on only offered renovations');
 const realistic=process.argv.includes('--realism');
 const model=buildHouseModel(realistic),ids=Object.keys(renovationState());

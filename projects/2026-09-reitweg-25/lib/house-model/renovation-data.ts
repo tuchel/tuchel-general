@@ -41,5 +41,12 @@ export const toggled=(state:RenovationState,id:RenovationId):RenovationState=>{c
  const off=Object.fromEntries(versionsOf[base]!.map(v=>[v,false]));return id===base?{...state,...off,[base]:on}:{...state,...off,[base]:on,[id]:on};};
 /** Offered renovations switched on: all of them (with the permitted Winter Garden), or only those named (a link's `renovations` list). */
 export const offeredState=(ids?:readonly string[]):RenovationState=>versionNormal({...renovationState(),...Object.fromEntries(offered.filter(r=>ids?ids.includes(r.id):!allVersions.includes(r.id)).map(r=>[r.id,true]))});
+/** In the Changes panel's "Other Changes" tab, apart from the main list (James, 2026-12-03): the permitted Winter Garden,
+ * the aligned master windows and the Pilates reformer. */
+export const otherChanges:ReadonlySet<RenovationId>=new Set<RenovationId>(['kitchen','alignedGable','reformer']);
+export const mainChanges=offered.filter(r=>!otherChanges.has(r.id)),otherOffered=offered.filter(r=>otherChanges.has(r.id));
+/** "All on": every tile of the main list on, so the Winter Garden with Large Panes and the evenly divided gable. The
+ * reformer keeps its state; the other two give way, being versions of a main tile. "Original house" still turns all off. */
+export const allMainOn=(state:RenovationState):RenovationState=>mainChanges.reduce((s,r)=>shownOn(s,r.id)?s:toggled(s,r.id),state);
 export const renovationVisibleOn=(level:Level)=>level==='exterior'||level==='ground';
 export function renovationView(id:RenovationId):Viewpoint{return renovations.find(r=>r.id===id)!.view;}
