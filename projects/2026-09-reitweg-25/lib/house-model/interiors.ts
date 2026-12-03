@@ -54,12 +54,21 @@ export function furnishHouse(ground:T.Group,upper:T.Group,basement:T.Group,mater
   // Loose pillows against the back, one turned into the corner.
   [[long*.42,-back-.07,0],[long*.7,-back-.07,0],[back+.2,-back-.2,Math.PI/4]].forEach(([x,z,turn],i)=>{const o=box(g,x,.47,z,.42,.4,.13,accents[i%accents.length],true);o.rotation.set(-.18,turn,0);});
  }
- /** A deep club armchair facing −z: thick arms, a loose seat cushion and a pillow. */
- function armchair(g:T.Group,mat:T.Material,accent:T.Material){
-  for(const x of [-.36,.36])for(const z of [-.36,.36])box(g,x,0,z,.05,.08,.05,m.oak);
-  box(g,0,.08,0,.9,.3,.88,mat,true);box(g,0,.38,.33,.9,.42,.22,mat,true);
-  for(const x of [-.37,.37])box(g,x,.38,-.02,.16,.22,.84,mat,true);
-  box(g,0,.38,-.08,.58,.13,.66,mat,true);box(g,0,.5,.17,.4,.34,.12,accent,true).rotation.x=-.25;
+ /** Bolia's Cosima sofa bed with a chaise longue, "rechts" (kaschkasch; bolia.com 01-054-54_00131): 3.82 m wide, 1.04 m
+  * deep, 0.65 m high to the back and the arms, seat 0.40 m high and 0.74 m deep, arms 0.31 m wide; the chaise is 1.34 m
+  * wide with its arm and 1.80 m deep. The back's middle is at the origin, at z = 0, seats facing −z; seen from the front,
+  * the chaise is on the right (−x). Low square modules on hidden feet: a base, a loose seat cushion and a back bolster
+  * on each, and a block arm at each end. */
+ function cosima(g:T.Group,mat:T.Material){
+  const W=3.82,D=1.04,H=.65,arm=.31,chaise=1.34,deep=1.8,back=.3,base=.27,seat=.4,left=-W/2,right=W/2;
+  const cut=left+chaise,middle=(right-arm-cut)/2;
+  for(const x of [left+.05,cut-.05,cut+.05,right-.05])for(const z of [-.06,x<cut?-deep+.06:-D+.06])box(g,x,0,z,.04,.025,.04,m.charcoal);
+  for(const x of [left+arm/2,right-arm/2])box(g,x,.02,-D/2,arm,H-.02,D,mat,true);
+  const module=(x0:number,x1:number,depth:number)=>{const x=(x0+x1)/2,w=x1-x0-.01;
+   box(g,x,.02,-depth/2,w,base-.02,depth-.01,mat,true);// the base
+   box(g,x,base,-(back+depth)/2,w-.02,seat-base,depth-back-.02,mat,true);// the seat cushion
+   box(g,x,.02,-.075,w,.5,.15,mat,true);box(g,x,.38,-.225,w-.02,H-.38,.15,mat,true);};// the frame and the back bolster
+  module(left+arm,cut,deep);module(cut,cut+middle,D);module(cut+middle,right-arm,D);
  }
  function plant(g:T.Group){round(g,0,0,0,.24,.43,m.rust);for(let i=0;i<7;i++){const a=i*2.4,x=Math.cos(a)*.35,z=Math.sin(a)*.35;rod(g,[0,.35,0],[x,1+i*.07,z],.018,m.leaf);const leaf=mesh(g,ball,m.leaf,x,1+i*.07,z,.16,.26,.08);leaf.rotation.z=a;}}
  const kitchenStart=ground.children.length;
@@ -105,20 +114,19 @@ export function furnishHouse(ground:T.Group,upper:T.Group,basement:T.Group,mater
  {const glassTable=group(g,0,0,0);glassTable.name='living-glass-table';glassTable.userData.replacedBy='nook';table(glassTable,1.45,1.05,.42,clear);}
  const cane=place(ground,1190,827,-.5);chair(cane,0,0,0,m.oak);box(cane,0,.47,0,.5,.13,.48,m.cream,true);plant(place(ground,1194,700));g=place(ground,920,841);round(g,0,0,0,.22,.025,m.charcoal);rod(g,[0,0,0],[0,1.5,0],.025,m.charcoal);mesh(g,new T.ConeGeometry(.25,.2,20),m.charcoal,.13,1.53,0);
  // Layout Updates (renovation-data.ts), shown only with it. The garden bedroom becomes a family room: a television hangs
- // low on the north wall where the bed stood, just over an oak console, an L-shaped couch faces it with a club armchair by
- // the east wall, and the striped rug lies between them.
+ // low on the north wall where the bed stood, just over an oak console, Bolia's Cosima sofa with a chaise faces it, and the
+ // striped rug lies between them.
  const screen=material('#2b2e30','#14171a',.28),walnut=material('#8a6a4f','#5e4130',.5),leather=material('#3b3532','#26201d',.42);
  const darkMetal=material('#4a4d4c','#2e3131',.35);darkMetal.metalness=.6;
- const oatmeal=material('#e2d9c9','#cdbfa5');oatmeal.userData.photo='linen';
+ const dustGreen=material('#cfd2c6','#5c6555',.95);dustGreen.userData.photo='linen';dustGreen.userData.piping='#55584a';
  const wool=material('#ece4d4','#e6dac3'),terracotta=material('#d9b6a0','#b4664b'),ochreWool=material('#e2cfa6','#c7994e');
  const northFace=-9.61+.12+.225,southFace=9.61-.12-.225,westFace=-6+.12+.225;
  {const family=group(ground,0,.16,0);family.name='family-room';family.userData.addedBy='nook';const [bx]=p(1124,0);
   // An 85-inch screen (1.885 × 1.06 m) over a console a little wider.
   const media=group(family,bx,0,northFace+.21);media.name='family-room-console';box(media,0,0,0,2.1,.08,.36,m.charcoal);box(media,0,.08,0,2.2,.38,.42,m.oak);for(const x of [-.55,.55])box(media,x,.11,.212,1.07,.32,.008,m.oak);
   const tv=group(family,bx,0,northFace+.025);tv.name='family-room-tv';box(tv,0,.58,0,1.905,1.08,.035,m.charcoal);box(tv,0,.59,.019,1.885,1.06,.004,screen).name='family-room-tv-screen';
-  const couch=group(family,1.25,0,-5.4);couch.name='family-room-l-couch';lCouch(couch,2.9,2.6,oatmeal,[m.rust,m.sage,m.navy]);
-  box(couch,.57,.5,-1.75,.5,.05,.62,m.rust,true);// a folded throw on the chaise
-  const club=group(family,4.95,0,-6.45,.59);club.name='family-room-armchair';armchair(club,m.rust,m.cream);
+  // Bolia's Cosima with its chaise in Globa corduroy, Dust Green, centred on the television (no armchair).
+  const couch=group(family,bx,0,-5.4);couch.name='family-room-couch';cosima(couch,dustGreen);
   const mat=group(family,3,0,-7.45);mat.name='family-room-rug';rug(mat,2.6,2.2,m.cream,true);
  }
  // In the living room: an L-shaped couch pressed into the south-west corner with the glass coffee table inside the L,

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import * as T from 'three';
 import {build} from 'esbuild';
 // Layout Updates: the garden bedroom, whose north wall behind the bed has no window, becomes a family room (a television
-// where the bed stood, an L-shaped couch and an armchair); the library nook's desk moves to the hall wall and a lounge chair with an
+// where the bed stood, Bolia’s Cosima sofa with a chaise and no armchair); the library nook's desk moves to the hall wall and a lounge chair with an
 // ottoman takes the east window; the living room gets an L-shaped couch in its south-west corner with the glass coffee
 // table inside the L, a second lounge chair, a warm rug before the fire and, with the east façade, a centred dining table.
 await build({entryPoints:['lib/house-model/build-model.ts','lib/house-model/renovation-data.ts','lib/house-model/site-data.ts'],outdir:'tmp/layout-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'error'});
@@ -40,7 +40,7 @@ for(const east of [false,true]){
  const wall=window(true,east);assert(wall&&!glassy(wall)&&Math.abs(wall.point.z-north)<.03,'the north wall stays solid behind the television');
  // In the ground-floor view no glass stands above the cut wall.
  assert(!glassy(first([2.8,2,-8],[2.8,2,-10.5])),'no window glass above the cut wall');
- const tv=bounds(named('family-room-tv')),couch=bounds(named('family-room-l-couch')),chair=bounds(named('family-room-armchair'));
+ const tv=bounds(named('family-room-tv')),couch=bounds(named('family-room-couch'));
  assert(tv.min.z-north<.06&&tv.min.z>=north-.001,'the television hangs on the north wall');
  assert(Math.abs((tv.min.x+tv.max.x)/2-p(1124,0)[0])<.3,'where the bed stood');
  assert(tv.max.y-tv.min.y>.7&&tv.min.y>.6,'at viewing height');
@@ -48,9 +48,11 @@ for(const east of [false,true]){
  const screen=bounds(named('family-room-tv-screen')),diagonal=Math.hypot(screen.max.x-screen.min.x,screen.max.y-screen.min.y);
  assert(diagonal>=2.159,`the screen is at least 85 inches (${(diagonal/.0254).toFixed(1)} in)`);
  const media=bounds(named('family-room-console'));assert(media.max.x-media.min.x>=tv.max.x-tv.min.x,'the console is as wide as the television');
- assert(couch.max.x-couch.min.x>2.6&&couch.max.z-couch.min.z>2.2,'an L-shaped couch');
- const seat=couch.min.z+(couch.max.z-couch.min.z)*.75;assert(seat-north>2.4&&seat-north<4.2,'facing the television from 2.4–4.2 m');
- assert(chair.min.x>couch.max.x-.2,'the armchair stands east of the couch');
+ // Bolia Cosima with a chaise: 3.82 m wide, 1.80 m deep at the chaise, 0.65 m high, centred on the television.
+ assert(Math.abs(couch.max.x-couch.min.x-3.82)<.03&&Math.abs(couch.max.z-couch.min.z-1.8)<.03&&Math.abs(couch.max.y-couch.min.y-.65)<.03,`the Cosima's size (${(couch.max.x-couch.min.x).toFixed(2)} × ${(couch.max.z-couch.min.z).toFixed(2)} × ${(couch.max.y-couch.min.y).toFixed(2)} m)`);
+ assert(Math.abs((couch.min.x+couch.max.x)/2-(tv.min.x+tv.max.x)/2)<.05,'centred on the television');
+ const seat=couch.max.z-.6;assert(seat-north>2.4&&seat-north<4.2,'facing the television from 2.4–4.2 m');
+ assert(!named('family-room-armchair')&&!named('family-room-l-couch'),'the L couch and the armchair are gone');
  // Library nook: desk on the hall wall, lounge chair and ottoman at the east window, no sofa.
  assert(!named('nook-sofa'),'the nook has no sofa');
  const desk=bounds(named('nook-desk')),lounge=bounds(named('nook-lounge-chair')),ottoman=bounds(named('nook-ottoman'));
@@ -72,7 +74,7 @@ for(const east of [false,true]){
  assert(Math.abs((d.min.z+d.max.z)/2-room)<.15,`centred between the north and south walls (${((d.min.z+d.max.z)/2).toFixed(2)} vs ${room.toFixed(2)})`);
  // Nothing new stands in other furniture: no mesh of a new piece meets a mesh of another piece (an L's bounding box
  // holds its own inner corner, so meshes are compared, not pieces). A chair and its ottoman stand together.
- const pieces=['family-room-l-couch','family-room-armchair','family-room-console','nook-desk','nook-desk-chair','nook-lounge-chair','nook-ottoman','living-l-couch','living-glass-table-in-l','living-lounge-chair','living-lounge-ottoman','living-dining-table'];
+ const pieces=['family-room-couch','family-room-console','nook-desk','nook-desk-chair','nook-lounge-chair','nook-ottoman','living-l-couch','living-glass-table-in-l','living-lounge-chair','living-lounge-ottoman','living-dining-table'];
  const together=new Set(['nook-lounge-chair|nook-ottoman','living-lounge-chair|living-lounge-ottoman','nook-desk|nook-desk-chair']);
  const meshes=o=>{const out=[];o.traverse(m=>{if(m.isMesh&&shown(m))out.push(new T.Box3().setFromObject(m).expandByScalar(-.02));});return out;};
  const meet=(a,b)=>{const x=meshes(a),y=meshes(b);return x.some(u=>y.some(v=>u.intersectsBox(v)));};
@@ -104,4 +106,4 @@ for(const east of [false,true]){
   assert(mid&&!glassy(mid)&&Math.abs(mid.point.z-(9.61-.12))<.1,`the mullion stands ${narrow==='east'?'0.4 of the width from the east end':'0.4 of the width from the west end'}`);}
  set(false,true,'exterior');for(const x of [-3.1,3]){const seat=first([x,1.5,south-.05],[x,0,south-.05]);assert(seat?.object.name!=='window-bench','the benches go with the east façade');}}
 set(false,false);
-console.log('Passed: the living room’s south windows sit low over a timber bench, the narrow light away from the chimney; Layout Updates turns the garden bedroom into a family room (no window behind the bed either way, television where the bed stood, L couch facing it, armchair), moves the nook’s desk to the hall wall with a lounge chair and ottoman at the east window, and gives the living room an L couch in its south-west corner around the glass table, a second lounge chair, a fireside rug and a dining table centred where the east sofa stood; nothing overlaps, doorways stay clear, and without it the house is as before, east façade or not.');
+console.log('Passed: the living room’s south windows sit low over a timber bench, the narrow light away from the chimney; Layout Updates turns the garden bedroom into a family room (no window behind the bed either way, television where the bed stood, Bolia’s Cosima sofa with a chaise facing it, no armchair), moves the nook’s desk to the hall wall with a lounge chair and ottoman at the east window, and gives the living room an L couch in its south-west corner around the glass table, a second lounge chair, a fireside rug and a dining table centred where the east sofa stood; nothing overlaps, doorways stay clear, and without it the house is as before, east façade or not.');
