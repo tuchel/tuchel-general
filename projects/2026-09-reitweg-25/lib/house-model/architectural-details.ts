@@ -81,8 +81,10 @@ export function architecturalDetails(ground:T.Group,ceilings:T.Group){
  for(const wall of walls){const trim=box(group,wall.position.x,.14,wall.position.z,wall.scale.x,.075,.2,skirting);trim.rotation.copy(wall.rotation);}
  // Fine sewn edges catch light around photographed upholstered seat cushions.
  const cushions:T.Mesh[]=[];ground.traverse(o=>{if(o instanceof T.Mesh&&o.material instanceof T.MeshStandardMaterial&&o.material.userData.photo==='linen'&&o.scale.x>.35&&o.scale.z>.3&&o.scale.y>.07&&o.scale.y<.18)cushions.push(o);});
- const piping=new T.MeshStandardMaterial({color:'#cbc7b8',roughness:.97});
- for(const cushion of cushions){const corners=[[-.43,.38,-.43],[.43,.38,-.43],[.48,.38,-.37],[.48,.38,.37],[.43,.38,.43],[-.43,.38,.43],[-.48,.38,.37],[-.48,.38,-.37]].map(v=>new T.Vector3(...v));const edge=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(corners,true,'centripetal'),40,.004,5,true),piping);edge.name='upholstery-piping';edge.receiveShadow=true;cushion.add(edge);}
+ const piping=new T.MeshStandardMaterial({color:'#cbc7b8',roughness:.97}),own=new Map<string,T.MeshStandardMaterial>();
+ // A fabric may name its own piping colour (userData.piping), sewn in the same cloth.
+ const pipingOf=(m:T.MeshStandardMaterial)=>{const c=m.userData.piping as string|undefined;if(!c)return piping;if(!own.has(c))own.set(c,new T.MeshStandardMaterial({color:c,roughness:.97}));return own.get(c)!;};
+ for(const cushion of cushions){const corners=[[-.43,.38,-.43],[.43,.38,-.43],[.48,.38,-.37],[.48,.38,.37],[.43,.38,.43],[-.43,.38,.43],[-.48,.38,.37],[-.48,.38,-.37]].map(v=>new T.Vector3(...v));const edge=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(corners,true,'centripetal'),40,.004,5,true),pipingOf(cushion.material as T.MeshStandardMaterial));edge.name='upholstery-piping';edge.receiveShadow=true;cushion.add(edge);}
  // Everything here takes the house's shadows; lit as if outdoors, curtains glowed beside windows facing away from the sun.
  for(const parent of [group,ceilings])parent.traverse(o=>{if(o instanceof T.Mesh)o.receiveShadow=true;});
  return {ceilings,lamps,emit};
