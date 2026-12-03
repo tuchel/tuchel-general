@@ -250,6 +250,12 @@ body:has(.house-model-page) .topbar{display:none!important}
 .renovation-actions{display:flex;align-items:center;gap:6px;margin:0 32px 8px 0}
 .renovation-actions button{min-height:32px;padding:4px 12px;border-radius:999px;border:1px solid var(--model-line,#dde2d8);background:#ffffffb0;font-size:13px;color:inherit}
 .renovation-actions button:disabled{opacity:.45}
+.renovation-actions button{white-space:nowrap}
+.renovation-actions .renovation-tab{display:inline-flex;align-items:center;gap:6px;margin-left:4px;font-weight:600;color:var(--model-accent,#3f5a45)}
+.renovation-actions .renovation-tab.is-on{background:var(--model-accent,#3f5a45);border-color:var(--model-accent,#3f5a45);color:#fff}
+.renovation-tab b{min-width:18px;height:18px;padding:0 5px;border-radius:999px;display:grid;place-items:center;font-size:11px;background:var(--model-accent,#3f5a45);color:#fff}
+.renovation-tab.is-on b{background:#fff;color:var(--model-accent,#3f5a45)}
+@media(max-width:500px){.renovation-actions{gap:5px}.renovation-actions button{padding:4px 10px}.renovation-actions .renovation-tab{margin-left:0;gap:5px}}
 .renovation-floor-note{font-size:12px;color:var(--model-muted,#6b7a68);margin:0 0 8px}
 .renovation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .renovation-tile{display:flex;min-height:44px;border-radius:10px;border:1px solid var(--model-line,#dde2d8);background:#ffffff90;overflow:hidden}
