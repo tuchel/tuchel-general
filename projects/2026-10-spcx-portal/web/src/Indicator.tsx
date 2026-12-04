@@ -200,18 +200,22 @@ export function TuchelIndicator({ mode, scenario = HELD_SCENARIO, onPrice }: { m
           ...marks.map((v) => { const w = whatIf(v, next.mood, scenario.ndx); return { id: `tk${v}`, x1: mx(w.credit), x2: mx(w.credit), y1: ty - 5, y2: ty + 5, stroke: c('ink2') }; }),
           { id: 'm-ghost', x1: mx(LATEST.credit), y1: my(LATEST.mood), x2: mx(next.credit), y2: ty, stroke: c('ink'), dash: '3 3', width: 1.5 },
         ];
+        const latestBelow = Math.abs(next.credit - LATEST.credit) < 12 && Math.abs(next.mood - LATEST.mood) < 4;
         // Price names on the track, each kept clear of the one before.
         const trackNames: Label[] = [];
         let lastX = -1e9;
         for (const v of marks.filter((m) => m % 20 === 0)) {
           const x = mx(whatIf(v, next.mood, scenario.ndx).credit);
           if (x - lastX < 38 || x < mx(0) + 24) continue;
+          // Leave room for the latest day's name when it drops below its point onto this row.
+          const lx2 = mx(LATEST.credit) - 9;
+          if (latestBelow && Math.abs(my(LATEST.mood) + 30 - (ty + 19)) < 16 && x > lx2 - 60 && x < lx2 + 22) continue;
           trackNames.push({ id: `tn${v}`, x, y: ty + 19, text: `$${v}`, anchor: 'middle', size: 11.5, fill: c('slate'), halo: c('halo') });
           lastX = x;
         }
         const right = next.credit > 62;
         const mapNames: Label[] = [
-          { id: 'name-latest', x: mx(LATEST.credit) - 9, y: my(LATEST.mood) + (Math.abs(next.credit - LATEST.credit) < 12 && Math.abs(next.mood - LATEST.mood) < 4 ? 30 : -9), text: day(LATEST.date), anchor: 'end', size: 12, weight: 600, fill: c('series1'), halo: c('halo') },
+          { id: 'name-latest', x: mx(LATEST.credit) - 9, y: my(LATEST.mood) + (latestBelow ? 30 : -9), text: day(LATEST.date), anchor: 'end', size: 12, weight: 600, fill: c('series1'), halo: c('halo') },
           { id: 'name-next', x: mx(next.credit) + (right ? -11 : 11), y: ty - 12, text: `${usd(next.close)}: ${n0(next.score)}`, anchor: right ? 'end' : 'start', size: 12, weight: 600, fill: c('ink'), halo: c('halo') },
         ];
 
@@ -500,7 +504,7 @@ export function TuchelPanel() {
           <span className="ti-ends"><span>Buy</span><span>Hold</span><span>Sell</span></span>
         </span>
         <span className="ti-axes">
-          Execution credit <b>{n0(r.credit)}</b> · Market mood <b>{n0(r.mood)}</b>, {moodName(r.mood)} · as of {day(r.date)} close{LAST.date > r.date ? (nextSession(r.date) >= LAST.date ? `; ${day(LAST.date)} waits on Nasdaq-100 and VIX data` : `; ${day(nextSession(r.date))} to ${day(LAST.date)} wait on Nasdaq-100 and VIX data`) : ''}
+          Execution credit <b>{n0(r.credit)}</b> · Market mood <b>{n0(r.mood)}</b>, {moodName(r.mood)} · as of {day(r.date)} close{LAST.date > r.date ? (nextSession(r.date) >= LAST.date ? `; ${day(LAST.date)} waits on FRED market data` : `; ${day(nextSession(r.date))} to ${day(LAST.date)} wait on FRED market data`) : ''}
         </span>
         <span className="ti-more" aria-hidden="true"><span className="ti-more-open">Details</span><span className="ti-more-close">Close</span></span>
       </summary>
