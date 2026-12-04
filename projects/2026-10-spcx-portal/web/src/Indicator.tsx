@@ -500,7 +500,7 @@ export function TuchelPanel() {
           <span className="ti-ends"><span>Buy</span><span>Hold</span><span>Sell</span></span>
         </span>
         <span className="ti-axes">
-          Execution credit <b>{n0(r.credit)}</b> · Market mood <b>{n0(r.mood)}</b>, {moodName(r.mood)} · {day(r.date)} close
+          Execution credit <b>{n0(r.credit)}</b> · Market mood <b>{n0(r.mood)}</b>, {moodName(r.mood)} · as of {day(r.date)} close{LAST.date > r.date ? (nextSession(r.date) >= LAST.date ? `; ${day(LAST.date)} waits on Nasdaq-100 and VIX data` : `; ${day(nextSession(r.date))} to ${day(LAST.date)} wait on Nasdaq-100 and VIX data`) : ''}
         </span>
         <span className="ti-more" aria-hidden="true"><span className="ti-more-open">Details</span><span className="ti-more-close">Close</span></span>
       </summary>
