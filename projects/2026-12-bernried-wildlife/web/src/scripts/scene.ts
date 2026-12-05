@@ -59,7 +59,7 @@ export function initScene(reduced: boolean) {
     gsap.delayedCall(4, dive);
 
     // The kite circles over the meadow.
-    gsap.to('.kite', { motionPath: { path: 'M1120 232 C1180 200 1260 214 1250 250 C1240 286 1150 280 1110 258 C1080 242 1090 240 1120 232', autoRotate: false }, duration: 32, ease: 'none', repeat: -1 });
+    gsap.to('.kite', { motionPath: { path: 'M1040 222 C1090 192 1170 204 1164 238 C1156 272 1070 268 1034 248 C1006 232 1014 230 1040 222', autoRotate: false }, duration: 32, ease: 'none', repeat: -1 });
     gsap.to('.kite use', { rotation: 9, transformOrigin: '50% 50%', duration: 4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
 
     // A gull crosses now and then, wings beating slowly.

@@ -6,7 +6,7 @@
   --paper-deep: #dccfae;
   --ink: #2b241c;
   --ink-soft: #5b4f41;
-  --ink-faint: #8a7c68;
+  --ink-faint: #6f6250;
   --rule: #b9a98a;
   --lake: #7fa3a6;
   --lake-deep: #48686e;
@@ -192,10 +192,11 @@ dialog.search input { width: 100%; font: inherit; font-family: var(--display); f
 dialog.search input::placeholder { color: var(--ink-faint); font-style: italic; }
 dialog.search ul { list-style: none; margin: 0; padding: 0.4rem 0; max-height: 52vh; overflow: auto; }
 dialog.search li a { display: grid; grid-template-columns: 3.2rem 1fr; gap: 0.9rem; align-items: center; padding: 0.5rem 1.3rem; text-decoration: none; color: inherit; }
-dialog.search li a[aria-selected='true'], dialog.search li a:hover { background: var(--paper-shade); }
+dialog.search li[aria-selected='true'] a, dialog.search li a:hover { background: var(--paper-shade); }
 dialog.search li img { width: 3.2rem; height: 2.4rem; object-fit: cover; border: 1px solid var(--rule); }
 dialog.search .en { font-size: 1.2rem; line-height: 1.1; }
 dialog.search .de { font-size: 1rem; }
+dialog.search .lit { font-size: 0.95rem; }
 dialog.search .sci { font-size: 0.9rem; color: var(--ink-soft); }
 dialog.search .empty { padding: 1rem 1.3rem; color: var(--ink-soft); font-style: italic; }
 dialog.search .hint { padding: 0.55rem 1.3rem; border-top: 1px solid var(--rule); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); display: flex; justify-content: space-between; }
@@ -263,3 +264,5 @@ dialog.search .hint { padding: 0.55rem 1.3rem; border-top: 1px solid var(--rule)
 [data-tree].has-focus .links path:not(.is-on) { opacity: 0.12; }
 [data-tree].has-focus .links path.is-on { stroke: var(--rust-deep); opacity: 1; stroke-width: 1.9; }
 [data-tree].has-focus .node.is-on > circle { fill: var(--rust-deep); }
+a.visually-hidden:focus { position: fixed; left: 1rem; top: 1rem; z-index: 200; width: auto; height: auto; clip-path: none; background: var(--ink); color: var(--paper-light); padding: 0.5rem 0.9rem; border-radius: 2px; }
+@media (max-width: 600px) { .bav-label.city { font-size: 0.72rem; } .bav-label.home { font-size: 0.86rem; } .bav-label.region { font-size: 0.58rem; } .bav-label.river { font-size: 0.68rem; } }

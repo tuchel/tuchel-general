@@ -29,7 +29,7 @@ for (const s of species) for (const m of [...s.photos, s.plate, s.audio]) if (m 
       <div><dt>Recordings</dt><dd>{nAudio}</dd></div>
       <div><dt>Occurrence records</dt><dd>{records.toLocaleString('en-US')}</dd></div>
     </dl>
-    <p>Each item is credited where it appears. This page lists them all in one place. The licenses in use are {[...licences.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([name, href], i, arr) => <>{i > 0 && (i === arr.length - 1 ? ' and ' : ', ')}{href ? <a href={href} rel="license noopener">{name}</a> : name}</>)}. Photographs are resized and cropped to fit; recordings are shortened to an excerpt of up to 18 seconds and leveled; plates are cropped to the species where a sheet shows several. Works under a ShareAlike license remain under that license in their adapted form.</p>
+    <p>Each item is credited where it appears. This page lists them all in one place. The licenses in use are {[...licences.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([name, href], i, arr) => <>{i > 0 && (i === arr.length - 1 ? ' and ' : ', ')}{href ? <a href={href} rel="license noopener">{name}</a> : name}</>)}. Photographs and plates are resized, and some are cropped to fit their frame; recordings are shortened to an excerpt of up to 18 seconds and leveled. Works under a ShareAlike license remain under that license in their adapted form.</p>
   </section>
 
   <section class="wrap section">

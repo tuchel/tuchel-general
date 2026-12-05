@@ -41,7 +41,7 @@ const r2 = rng(31);
 const woods: [number, number, number][] = [];
 for (let i = 0; i < 900 && woods.length < 190; i++) {
   const lon = B.w + r2() * (B.e - B.w), lat = B.s + r2() * (B.n - B.s);
-  if (inLake(lon, lat)) continue;
+  if (inLake(lon, lat) || (lon > 11.288 && lon < 11.325 && lat > 47.772 && lat < 47.802)) continue; // keep the lakes clear
   const x = px(lon), y = py(lat);
   const west = lon < 11.272 && !(lat > 47.855 && lat < 47.872 && lon > 11.262); // forest belt, leaving the station meadows open
   const south = lat < 47.815 && lon > 11.275;
@@ -55,11 +55,15 @@ for (let i = 0; i < 900 && woods.length < 190; i++) {
 woods.sort((a, b) => a[1] - b[1]);
 
 const rail = [rawPlaces.bahnhofTutzing, rawPlaces.bahnhof, rawPlaces.bahnhofSeeshaupt].map((p) => [px(p.lon), py(p.lat)]);
-const railPath = `M${f(rail[0][0] - 6)} -10 L${f(rail[0][0])} ${f(rail[0][1])} C${f(rail[0][0] + 6)} ${f(rail[0][1] + 90)} ${f(rail[1][0] - 22)} ${f(rail[1][1] - 110)} ${f(rail[1][0])} ${f(rail[1][1])} C${f(rail[1][0] + 16)} ${f(rail[1][1] + 90)} ${f(rail[2][0] + 14)} ${f(rail[2][1] - 100)} ${f(rail[2][0])} ${f(rail[2][1])} L${f(rail[2][0] - 30)} ${f(rail[2][1] + 60)} L${f(rail[2][0] - 20)} ${H + 10}`;
+// The line is drawn schematically through its three stations, passing inland of the Karpfenwinkel reserve.
+const wp = [px(Math.min(...ringsOf(rawPlaces.karpfenwinkel.geometry)[0].map((p) => p[0]))) - 12, py(rawPlaces.karpfenwinkel.lat)];
+const railPath = `M${f(rail[0][0] - 6)} -10 L${f(rail[0][0])} ${f(rail[0][1])} C${f(rail[0][0])} ${f(rail[0][1] + 60)} ${f(wp[0])} ${f(wp[1] - 70)} ${f(wp[0])} ${f(wp[1])} C${f(wp[0])} ${f(wp[1] + 70)} ${f(rail[1][0] - 8)} ${f(rail[1][1] - 80)} ${f(rail[1][0])} ${f(rail[1][1])} C${f(rail[1][0] + 16)} ${f(rail[1][1] + 90)} ${f(rail[2][0] + 14)} ${f(rail[2][1] - 100)} ${f(rail[2][0])} ${f(rail[2][1])} L${f(rail[2][0] - 30)} ${f(rail[2][1] + 60)} L${f(rail[2][0] - 20)} ${H + 10}`;
 const kmPx = W / ((B.e - B.w) * 111.32 * Math.cos((47.85 * Math.PI) / 180));
 const labelSide: Record<string, 'l' | 'r'> = { karpfenwinkel: 'l', buchheim: 'r', steg: 'r', kloster: 'l', park: 'r', bahnhof: 'l', filz: 'l', nussberger: 'l', seeseiten: 'r', seeshaupt: 'r', stheinrich: 'r', osterseen: 'r' };
-const labelDy: Record<string, number> = { steg: 3, kloster: 9, buchheim: -7, seeshaupt: -14 };
+const labelDy: Record<string, number> = { steg: 0, kloster: 9, buchheim: -9, seeshaupt: -14 };
 const villagePos: Record<string, [number, number, string]> = { bernried: [-46, -14, 'end'], tutzing: [-12, 4, 'end'], seeshaupt: [-10, 26, 'end'], stheinrich: [0, 20, 'middle'], ambach: [10, 4, 'start'], ammerland: [10, 4, 'start'], seeseiten: [-12, 4, 'end'] };
+// The jetty and the monastery shore lie 150 m apart; the jetty marker is moved a few pixels onto the water so both can be read.
+const nudge: Record<string, [number, number]> = { steg: [10, -7] };
 const isOn = (sid: string) => !highlight || highlight.includes(sid);
 ---
 <svg class="localmap" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Map of Bernried and the western shore of the Starnberger See, from Tutzing in the north to the Osterseen in the south, with numbered places to watch birds." data-localmap={interactive ? '' : undefined}>
@@ -126,7 +130,6 @@ const isOn = (sid: string) => !highlight || highlight.includes(sid);
 
     <!-- lettering -->
     <text class="water-name" transform={`translate(${f(px(11.318))} ${f(py(47.868))}) rotate(-78)`} text-anchor="middle">Starnberger See</text>
-    <text class="area" x={f(px(11.32))} y={f(py(47.787))} text-anchor="start">Osterseen</text>
     <text class="edge" x={W / 2} y={H - 16} text-anchor="middle">to the Alps ↓</text>
     <text class="edge" x={f(px(11.31))} y="24" text-anchor="middle">↑ to Starnberg and Munich</text>
 
@@ -145,7 +148,7 @@ const isOn = (sid: string) => !highlight || highlight.includes(sid);
 
     <!-- numbered places -->
     {spots.map((s) => {
-      const x = px(s.lon), y = py(s.lat); const side = labelSide[s.id] ?? 'r'; const dy = labelDy[s.id] ?? 0;
+      const [nx, ny] = nudge[s.id] ?? [0, 0]; const x = px(s.lon) + nx, y = py(s.lat) + ny; const side = labelSide[s.id] ?? 'r'; const dy = labelDy[s.id] ?? 0;
       return (
         <g class:list={['spot', { 'is-on': isOn(s.id), 'is-dim': !isOn(s.id) }]} data-spot={s.id} transform={`translate(${f(x)} ${f(y)})`} tabindex={interactive ? 0 : undefined} role={interactive ? 'button' : undefined} aria-label={interactive ? `${s.n}. ${s.name}` : undefined}>
           <circle class="halo" r="15" />

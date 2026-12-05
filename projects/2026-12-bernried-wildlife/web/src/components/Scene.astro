@@ -54,6 +54,10 @@ function slopeHatch(pts: [number, number][], base: number, rand: () => number, g
   }
   return d;
 }
+// Snow line: a ragged edge about 90 units above the lake; everything above it on the far range is white.
+let snowLine = `M240 ${HORIZON - 200}`;
+for (let x = 240; x <= 1650; x += 14) snowLine += `L${x} ${f(HORIZON - 92 + Math.sin(x / 23) * 7 + (r1() - 0.5) * 16)}`;
+snowLine += `L1650 ${HORIZON - 200}Z`;
 const farHatch = slopeHatch(farAlps, HORIZON, r1, 4.2, 46);
 const nearHatch = slopeHatch(nearAlps, HORIZON, r1, 5, 20);
 
@@ -138,7 +142,7 @@ function spruce(x: number, base: number, h: number, w: number, rand: () => numbe
   for (let i = 1; i <= tiers; i++) { const t = i / tiers; const y = base - h + t * h; const half = w * (0.12 + t * 0.88); for (let k = 0; k < 5; k++) { const hx = x + half * (0.05 + rand() * 0.85); hatch += `M${f(hx)} ${f(y - 2 - rand() * 12)}l${f(-3 - rand() * 3)} ${f(7 + rand() * 5)}`; } }
   return { d: l + `L${f(x)} ${f(base)}` + rr + 'Z', hatch };
 }
-const spruces = [[36, 560, 250, 46], [112, 574, 300, 54], [196, 566, 262, 48], [268, 580, 320, 56], [346, 572, 236, 44], [414, 584, 196, 40], [470, 590, 150, 32]].map(([x, b, h, w]) => spruce(x, b, h, w, r5));
+const spruces = [[-16, 566, 286, 50], [36, 560, 250, 46], [112, 574, 300, 54], [196, 566, 262, 48], [268, 580, 320, 56], [346, 572, 236, 44], [414, 584, 196, 40], [470, 590, 150, 32]].map(([x, b, h, w]) => spruce(x, b, h, w, r5));
 
 // Distant forest along the hill behind the meadow (right)
 let hillForest = 'M1010 318';
@@ -244,6 +248,7 @@ const clouds = [cloud(140, 118, 250), cloud(1010, 96, 200), cloud(600, 250, 170)
       <stop offset="1" stop-color="#fff8e4" stop-opacity="0" />
     </linearGradient>
     <filter id={u('soft')} x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="34 6" /></filter>
+    <clipPath id={u('alpclip')}><path d={toPath(farAlps, HORIZON + 8)} /></clipPath>
     <clipPath id={u('lakeclip')}><rect x="0" y={HORIZON} width={W} height={H - HORIZON} /></clipPath>
 
     <!-- Bird drawings, reused by the animation -->
@@ -326,6 +331,8 @@ const clouds = [cloud(140, 118, 250), cloud(1010, 96, 200), cloud(600, 250, 170)
   <!-- ============ ALPS ============ -->
   <g data-depth="0.008" class="layer-alps">
     <path d={toPath(farAlps, HORIZON + 8)} fill={`url(#${u('alp')})`} filter={`url(#${u('wash')})`} opacity="0.9" />
+    <!-- snow above the tree line, left as bare paper -->
+    <g clip-path={`url(#${u('alpclip')})`}><path d={snowLine} fill="#fbf7ea" opacity="0.92" filter={`url(#${u('wash')})`} /></g>
     <path d={farHatch} stroke="#55606a" stroke-width="0.7" fill="none" opacity="0.6" />
     <path d={toPath(farAlps)} fill="none" stroke="#3c3a3a" stroke-width="1.2" stroke-linejoin="round" filter={`url(#${u('wobble')})`} />
   </g>
@@ -527,7 +534,7 @@ const clouds = [cloud(140, 118, 250), cloud(1010, 96, 200), cloud(600, 250, 170)
   .swan-a { transform: translate(905px, 590px); }
   .swan-b { transform: translate(872px, 500px) scale(-1, 1); }
   .grebe { transform: translate(470px, 640px); }
-  .kite { transform: translate(1120px, 232px); }
+  .kite { transform: translate(1040px, 222px); }
   .far-flock { transform: translate(560px, 150px); }
   .gull-fly { transform: translate(470px, 286px) scale(0.6); }
 </style>

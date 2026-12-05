@@ -83,7 +83,7 @@ A commissioned or photo-derived illustrated plate goes in the species file under
 
 ## Media budget
 
-About 24 MB committed under `web/public`: photographs in WebP at 1400, 700 and 350 px; plates at 1200 and 600 px; mono MP3 clips of up to 18 seconds at 72 kbit/s, under 170 KB each.
+About 26 MB committed under `web/public`: photographs in WebP at 1400, 700 and 350 px; plates at 1200 and 600 px; mono MP3 clips of up to 18 seconds at 72 kbit/s, under 170 KB each.
 
 ## Open questions
 

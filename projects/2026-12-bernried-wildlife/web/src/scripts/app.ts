@@ -20,19 +20,20 @@ function initReveal() {
 }
 
 interface Entry { id: string; en: string; de: string; lit: string; sci: string; fam: string; img: string }
+// Search lives in the layout, which is replaced on every page turn, so the dialog is looked up
+// afresh each time and the listeners sit on the document.
 let searchWired = false;
 function initSearch() {
   if (searchWired) return;
-  const dlg = document.querySelector<HTMLDialogElement>('dialog[data-search]');
-  const idx = document.getElementById('search-index');
-  if (!dlg || !idx) return;
   searchWired = true;
-  const entries: Entry[] = JSON.parse(idx.textContent || '[]');
-  const input = dlg.querySelector('input')!;
-  const list = dlg.querySelector('ul')!;
+  const dialog = () => document.querySelector<HTMLDialogElement>('dialog[data-search]');
   const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss');
-  let sel = 0, shown: Entry[] = [];
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  let entries: Entry[] | null = null; let sel = 0, shown: Entry[] = [];
   const render = () => {
+    const dlg = dialog(); if (!dlg) return;
+    entries ??= JSON.parse(document.getElementById('search-index')?.textContent || '[]') as Entry[];
+    const input = dlg.querySelector('input')!, list = dlg.querySelector('ul')!;
     const q = norm(input.value.trim());
     const scored = entries.map((e) => {
       const fields = [e.en, e.de, e.sci, e.lit, e.fam].map(norm);
@@ -48,25 +49,28 @@ function initSearch() {
     shown = scored.slice(0, q ? 12 : 8).map((x) => x.e);
     sel = Math.min(sel, Math.max(shown.length - 1, 0));
     list.innerHTML = shown.length
-      ? shown.map((e, i) => `<li role="option"><a href="${base()}species/${e.id}/" aria-selected="${i === sel}">${e.img ? `<img src="${e.img}" alt="" loading="lazy">` : '<span></span>'}<span class="names"><span class="en">${e.en}</span> · <span class="de">${e.de}</span><br><span class="sci">${e.sci}</span></span></a></li>`).join('')
+      ? shown.map((e, i) => `<li role="option" aria-selected="${i === sel}"><a href="${base()}species/${e.id}/" tabindex="-1">${e.img ? `<img src="${e.img}" alt="" loading="lazy">` : '<span></span>'}<span class="names"><span class="en">${esc(e.en)}</span> · <span class="de" lang="de">${esc(e.de)}</span>${e.lit ? ` <span class="lit">“${esc(e.lit)}”</span>` : ''}<br><span class="sci">${esc(e.sci)}</span></span></a></li>`).join('')
       : `<li class="empty">Nothing in the journal under that name yet.</li>`;
+    list.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
   };
-  const open = () => { if (!dlg.open) { dlg.showModal(); input.value = ''; sel = 0; render(); input.focus(); } };
+  const open = () => { const dlg = dialog(); if (!dlg || dlg.open) return; dlg.showModal(); const input = dlg.querySelector('input')!; input.value = ''; sel = 0; render(); input.focus(); };
   document.addEventListener('click', (ev) => {
-    const t = ev.target as HTMLElement;
+    const t = ev.target as HTMLElement; const dlg = dialog();
     if (t.closest('[data-search-open]')) open();
-    else if (t === dlg) dlg.close();
-    else if (t.closest('dialog[data-search] a')) dlg.close();
+    else if (dlg && (t === dlg || t.closest('dialog[data-search] a'))) dlg.close();
   });
+  document.addEventListener('input', (ev) => { if ((ev.target as HTMLElement).closest('dialog[data-search]')) { sel = 0; render(); } });
   document.addEventListener('keydown', (ev) => {
-    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((ev.target as HTMLElement).tagName);
+    const t = ev.target as HTMLElement;
+    if (t.closest('dialog[data-search]')) {
+      if (ev.key === 'ArrowDown') { sel = Math.min(sel + 1, shown.length - 1); render(); ev.preventDefault(); }
+      else if (ev.key === 'ArrowUp') { sel = Math.max(sel - 1, 0); render(); ev.preventDefault(); }
+      else if (ev.key === 'Escape') { ev.preventDefault(); dialog()?.close(); }
+      else if (ev.key === 'Enter' && shown[sel]) { ev.preventDefault(); dialog()?.querySelectorAll('a')[sel]?.click(); }
+      return;
+    }
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable;
     if ((ev.key === '/' && !typing) || (ev.key === 'k' && (ev.metaKey || ev.ctrlKey))) { ev.preventDefault(); open(); }
-  });
-  input.addEventListener('input', () => { sel = 0; render(); });
-  input.addEventListener('keydown', (ev) => {
-    if (ev.key === 'ArrowDown') { sel = Math.min(sel + 1, shown.length - 1); render(); ev.preventDefault(); }
-    else if (ev.key === 'ArrowUp') { sel = Math.max(sel - 1, 0); render(); ev.preventDefault(); }
-    else if (ev.key === 'Enter' && shown[sel]) { ev.preventDefault(); list.querySelectorAll('a')[sel]?.click(); }
   });
 }
 

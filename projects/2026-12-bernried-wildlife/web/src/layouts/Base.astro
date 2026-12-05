@@ -80,7 +80,7 @@ const pageTurn = {
 
     <dialog class="search" data-search aria-label="Search species">
       <input type="search" placeholder="Kingfisher, Eisvogel, Alcedo…" aria-label="Search by English, German or scientific name" autocomplete="off" spellcheck="false" />
-      <ul role="listbox"></ul>
+      <ul role="listbox" aria-label="Matching species"></ul>
       <div class="hint"><span>English · Deutsch · Latin</span><span>Enter to open · Esc to close</span></div>
     </dialog>
     <script type="application/json" id="search-index" set:html={JSON.stringify(searchIndex)} />

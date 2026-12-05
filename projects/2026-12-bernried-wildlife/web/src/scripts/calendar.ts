@@ -40,8 +40,9 @@ export function initCalendar(_reduced: boolean) {
     // bar heights: how many species are present each month
     root.querySelectorAll<HTMLButtonElement>('.month').forEach((b) => {
       const m = Number(b.dataset.month); const n = cards.filter((c) => has(c, 'present', m)).length;
-      b.querySelector<HTMLElement>('[data-bar]')?.style.setProperty('--h', (n / cards.length).toFixed(3));
-      b.title = `${MONTHS[m - 1]}: ${n} species present`;
+      const v = cards.filter((c) => has(c, 'present', m) && has(c, 'voice', m)).length;
+      b.querySelector<HTMLElement>('[data-bar]')?.style.setProperty('--h', (v / cards.length).toFixed(3));
+      b.title = `${MONTHS[m - 1]}: ${n} species present, ${v} in voice`;
       b.addEventListener('click', () => { month = m; history.replaceState(history.state, '', `?month=${m}`); render(); });
       b.addEventListener('keydown', (ev) => {
         if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
