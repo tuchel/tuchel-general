@@ -75,5 +75,5 @@ const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('e
   .bars b { font-size: 0.62rem; font-weight: 400; color: var(--ink-soft); margin-top: 0.2rem; }
   .months figcaption { margin-top: 0.3rem; }
   .caveat { margin-top: 1.6rem; border-top: 1px solid var(--rule); padding-top: 0.8rem; }
-  @media (max-width: 900px) { .bv { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .bv { grid-template-columns: minmax(0, 1fr); } }
 </style>

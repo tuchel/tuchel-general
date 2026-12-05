@@ -247,7 +247,7 @@ const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('e
   .lightbox button { position: absolute; right: -0.4rem; top: -2.6rem; font-size: 2rem; line-height: 1; background: none; border: 0; color: var(--paper-light); cursor: pointer; padding: 0.3rem 0.6rem; }
 
   @media (max-width: 900px) {
-    .sp-head, .sp-body, .where, .bav { grid-template-columns: 1fr; }
+    .sp-head, .sp-body, .where, .bav { grid-template-columns: minmax(0, 1fr); }
     .sp-head .hero { order: -1; }
     .sp-wheel { position: static; }
     .mapframe { max-width: 22rem; margin-inline: auto; }

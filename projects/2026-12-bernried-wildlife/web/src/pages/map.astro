@@ -76,5 +76,5 @@ const bySpot = Object.fromEntries(spots.map((p) => [p.id, species.filter((s) => 
   .spot-index small { color: var(--ink-soft); font-size: 0.8rem; }
   .spot-index button:hover b { color: var(--rust-deep); }
   .spot-index li.is-faded { opacity: 0.35; }
-  @media (max-width: 900px) { .lm { grid-template-columns: 1fr; } .lm-map { position: static; justify-self: center; } .spot-index { columns: 1; } }
+  @media (max-width: 900px) { .lm { grid-template-columns: minmax(0, 1fr); } .lm-map { position: static; justify-self: center; } .spot-index { columns: 1; } }
 </style>

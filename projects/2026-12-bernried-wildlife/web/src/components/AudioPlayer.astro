@@ -46,5 +46,5 @@ const mmss = (t: number) => `0:${String(Math.round(t)).padStart(2, '0')}`;
   :global(.player.is-started) .head { opacity: 1; }
   .meta { grid-column: 2; display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; justify-content: space-between; align-items: baseline; }
   .time { font-size: 0.78rem; letter-spacing: 0.08em; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-  @media (max-width: 560px) { .player { grid-template-columns: 1fr; } .play { width: 3.6rem; height: 3.6rem; } .meta { grid-column: 1; } }
+  @media (max-width: 560px) { .player { grid-template-columns: minmax(0, 1fr); } .play { width: 3.6rem; height: 3.6rem; } .meta { grid-column: 1; } }
 </style>

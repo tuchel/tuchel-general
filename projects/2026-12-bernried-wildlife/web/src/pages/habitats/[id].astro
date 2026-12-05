@@ -74,5 +74,5 @@ const places = [...placeIds.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).m
   .pager a[rel='next'] { text-align: right; }
   .pager .en { font-family: var(--display); font-size: 1.6rem; }
   .pager a:hover .en { color: var(--rust-deep); }
-  @media (max-width: 900px) { .hab-head, .hab-body { grid-template-columns: 1fr; } .hab-head .plate { order: -1; } }
+  @media (max-width: 900px) { .hab-head, .hab-body { grid-template-columns: minmax(0, 1fr); } .hab-head .plate { order: -1; } }
 </style>

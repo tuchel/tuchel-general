@@ -128,7 +128,7 @@ const count = (id: string) => species.filter((s) => s.habitats.includes(id as an
     .tag b { font-size: 0.92rem; }
     .tag i { font-size: 0.78rem; }
     .swipe { display: block; }
-    .chapters { grid-template-columns: 1fr; }
+    .chapters { grid-template-columns: minmax(0, 1fr); }
   }
   @media (prefers-reduced-motion: reduce) { .pin::after { animation: none; } .scene-title > *, .hotspot { opacity: 1; transform: none; } .hotspot { transform: translate(-50%, -50%); } }
 </style>
