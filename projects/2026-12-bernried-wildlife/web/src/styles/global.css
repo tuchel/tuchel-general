@@ -234,3 +234,34 @@ dialog.search .hint { padding: 0.55rem 1.3rem; border-top: 1px solid var(--rule)
 .bav-pop .maplibregl-popup-tip { border-top-color: var(--ink) !important; border-bottom-color: var(--ink) !important; }
 .maplibregl-cooperative-gesture-screen { background: rgba(43, 36, 28, 0.55) !important; font-family: var(--display) !important; font-size: 1.2rem !important; }
 [data-bavaria-map].no-webgl { display: grid; place-items: center; padding: 2rem; text-align: center; color: var(--ink-soft); font-style: italic; }
+
+/* ---------- Family tree (drawn by D3) ---------- */
+[data-tree] svg { display: block; font-family: var(--display); }
+[data-tree] .links path { fill: none; stroke: var(--ink); stroke-width: 1; stroke-linecap: round; opacity: 0.62; transition: opacity 0.35s, stroke 0.35s, stroke-width 0.35s; }
+[data-tree] .links path[data-depth='1'] { stroke-width: 1.7; }
+[data-tree] .links path[data-depth='2'] { stroke-width: 1.3; }
+[data-tree] .node circle { fill: var(--paper-light); stroke: var(--ink); stroke-width: 1; }
+[data-tree] .rank-class circle { fill: var(--rust-deep); stroke: var(--ink); }
+[data-tree] .node { transition: opacity 0.35s; }
+[data-tree] .inner { font-size: 10.5px; fill: var(--ink-soft); paint-order: stroke; stroke: #f6efdd; stroke-width: 3.5px; stroke-linejoin: round; pointer-events: none; }
+[data-tree] .rank-order .inner { font-family: var(--body); font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; fill: var(--ink); font-weight: 500; }
+[data-tree] .rank-family .inner { font-style: italic; font-size: 11.5px; }
+[data-tree] .rank-genus .inner { font-style: italic; font-size: 9px; opacity: 0; transition: opacity 0.4s; }
+[data-tree].is-close .rank-genus .inner { opacity: 1; }
+[data-tree].is-far .rank-family .inner { opacity: 0; }
+[data-tree] .root-label { font-size: 15px; font-style: italic; font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: #f6efdd; stroke-width: 4px; }
+[data-tree] .rank-labels text { font-family: var(--body); font-size: 7.5px; letter-spacing: 0.22em; text-transform: uppercase; fill: var(--ink-faint); paint-order: stroke; stroke: #f6efdd; stroke-width: 4px; }
+[data-tree] .rank-species a { cursor: pointer; text-decoration: none; }
+[data-tree] .rank-species text { font-size: 14.5px; fill: var(--ink); }
+[data-tree] .rank-species .en { font-weight: 500; }
+[data-tree] .rank-species .de { fill: var(--rust-deep); font-weight: 600; font-size: 12.5px; }
+[data-tree] .medal { fill: var(--paper-light); stroke: var(--ink); stroke-width: 0.9; }
+[data-tree] .medal-ring { fill: none; stroke: var(--paper-light); stroke-width: 1.4; }
+[data-tree] .rank-species image { filter: saturate(0.85) sepia(0.12); }
+[data-tree] .rank-species a:hover .en, [data-tree] .rank-species a:focus-visible .en { fill: var(--rust-deep); }
+[data-tree] .rank-species a:focus-visible { outline: none; }
+[data-tree] .rank-species a:focus-visible .medal { stroke: var(--rust); stroke-width: 3; }
+[data-tree].has-focus .node:not(.is-on) { opacity: 0.28; }
+[data-tree].has-focus .links path:not(.is-on) { opacity: 0.14; }
+[data-tree].has-focus .links path.is-on { stroke: var(--rust-deep); opacity: 1; stroke-width: 1.9; }
+[data-tree].has-focus .node.is-on circle:not(.medal):not(.medal-ring) { fill: var(--rust-deep); }

@@ -1,6 +1,7 @@
 // Bavaria distribution map: MapLibre drawing only bundled geometry (no tiles, no glyph server),
 // styled as an engraved plate. Occurrence grids are static JSON written at build time.
-import maplibregl from 'maplibre-gl';
+import * as maplibregl from 'maplibre-gl';
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import geo from '../data/geo.json';
 import places from '../../../data/places.json';
@@ -10,6 +11,7 @@ const fc = (features: any[]) => ({ type: 'FeatureCollection', features }) as any
 const poly = (ring: Ring, props = {}) => ({ type: 'Feature', properties: props, geometry: { type: 'Polygon', coordinates: [ring] } });
 const line = (l: Ring, props = {}) => ({ type: 'Feature', properties: props, geometry: { type: 'LineString', coordinates: l } });
 
+maplibregl.setWorkerUrl(workerUrl);
 const g = geo as any; const P = places as any;
 const WORLD: Ring = [[-10, 30], [40, 30], [40, 65], [-10, 65], [-10, 30]];
 const bavariaRing: Ring = g.bavaria[0][0];

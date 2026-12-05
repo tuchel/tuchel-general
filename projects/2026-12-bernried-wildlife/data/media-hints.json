@@ -75,7 +75,10 @@
   "audio": "File:Cormorán grande (Phalacrocorax carbo).mp3"
  },
  "great-crested-grebe": {
-  "audio": "File:Great Crested Grebe (Podiceps cristatus) (W1CDR0001488 BD4).ogg"
+  "audio": {
+   "file": "File:Great Crested Grebe (Podiceps cristatus) (W1CDR0001488 BD4).ogg",
+   "author": "Aubrey John Williams / The British Library Board"
+  }
  },
  "great-spotted-woodpecker": {
   "audio": "File:Dendrocopos major - Great Spotted Woodpecker XC309807.mp3"

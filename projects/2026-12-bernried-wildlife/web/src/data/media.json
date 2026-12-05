@@ -1439,7 +1439,7 @@
    "sonogram": "media/sono/great-crested-grebe.webp",
    "duration": 18,
    "maxHz": 11000,
-   "author": "",
+   "author": "Aubrey John Williams / The British Library Board",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File%3AGreat_Crested_Grebe_(Podiceps_cristatus)_(W1CDR0001488_BD4).ogg",
@@ -2224,7 +2224,19 @@
    }
   ],
   "plate": null,
-  "audio": null
+  "audio": {
+   "file": "media/audio/reed-warbler.mp3",
+   "sonogram": "media/sono/reed-warbler.webp",
+   "duration": 17.71,
+   "maxHz": 11000,
+   "author": "Jochem verweij",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAcrocephalus_scirpaceus_-_Eurasian_Reed_Warbler_XC503640.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/503640",
+   "excerpt": true
+  }
  },
  "short-toed-treecreeper": {
   "photos": [
@@ -2278,7 +2290,19 @@
    }
   ],
   "plate": null,
-  "audio": null
+  "audio": {
+   "file": "media/audio/short-toed-treecreeper.mp3",
+   "sonogram": "media/sono/short-toed-treecreeper.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Marie-Lan Taÿ Pamart",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3ACerthia_brachydactyla_-_Short-toed_Treecreeper_XC474508.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/474508",
+   "excerpt": true
+  }
  },
  "tawny-owl": {
   "photos": [
@@ -2332,7 +2356,19 @@
    }
   ],
   "plate": null,
-  "audio": null
+  "audio": {
+   "file": "media/audio/tawny-owl.mp3",
+   "sonogram": "media/sono/tawny-owl.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Alvaro Ortiz Troncoso",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AStrix_aluco_-_Tawny_Owl_XC497317.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/497317",
+   "excerpt": true
+  }
  },
  "tufted-duck": {
   "photos": [
@@ -2386,7 +2422,18 @@
    }
   ],
   "plate": null,
-  "audio": null
+  "audio": {
+   "file": "media/audio/tufted-duck.mp3",
+   "sonogram": "media/sono/tufted-duck.webp",
+   "duration": 6.14,
+   "maxHz": 11000,
+   "author": "Radu L.",
+   "licence": "CC BY-NC 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "source": "https://www.inaturalist.org/observations/344518380",
+   "sourceName": "iNaturalist",
+   "excerpt": true
+  }
  },
  "water-rail": {
   "photos": [
@@ -2440,7 +2487,19 @@
    }
   ],
   "plate": null,
-  "audio": null
+  "audio": {
+   "file": "media/audio/water-rail.mp3",
+   "sonogram": "media/sono/water-rail.webp",
+   "duration": 14.89,
+   "maxHz": 11000,
+   "author": "Pascal Christe",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3ARallus_aquaticus_-_Water_Rail_XC477941.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/477941",
+   "excerpt": true
+  }
  },
  "yellow-legged-gull": {
   "photos": [
@@ -2494,7 +2553,18 @@
    }
   ],
   "plate": null,
-  "audio": null
+  "audio": {
+   "file": "media/audio/yellow-legged-gull.mp3",
+   "sonogram": "media/sono/yellow-legged-gull.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Cedric MROCZKO",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AYellow-legged_Gull_-_Larus_michahellis_michahellis.ogg",
+   "sourceName": "Wikimedia Commons",
+   "excerpt": true
+  }
  },
  "yellowhammer": {
   "photos": [
@@ -2548,6 +2618,18 @@
    }
   ],
   "plate": null,
-  "audio": null
+  "audio": {
+   "file": "media/audio/yellowhammer.mp3",
+   "sonogram": "media/sono/yellowhammer.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Hannu Varkki",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AEmberiza_citrinella_-_Yellowhammer_XC457380.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/457380",
+   "excerpt": true
+  }
  }
 }

@@ -100,7 +100,7 @@ const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('e
           {s.media.commissioned.map((c) => (
             <figure class="plate">
               <div class="plate-frame"><img src={url(c.src)} alt={c.caption ?? `${s.names.en}, commissioned plate`} loading="lazy" /></div>
-              <figcaption><span class="cap">{c.caption ?? 'Plate'}</span><span class="credit">{c.author}, {c.licence}</span></figcaption>
+              <figcaption><span class="cap">{c.caption ?? 'Plate'}</span><span class="credit">{c.author}, {c.licence}{c.sourcePhoto && <>. Drawn from a photograph by {c.sourcePhoto.author}, <a href={c.sourcePhoto.source} rel="noopener">{c.sourcePhoto.licence}</a></>}</span></figcaption>
             </figure>
           ))}
           {s.plate && (

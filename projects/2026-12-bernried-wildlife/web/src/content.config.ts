@@ -52,8 +52,17 @@ export const speciesSchema = z.object({
   spots: z.array(z.object({ place: z.string(), note: z.string().min(10) })).min(1),
   sources: z.array(z.object({ title: z.string(), url: z.string().url() })).min(2),
   media: z.object({
-    /** Slot for future commissioned plates; shown ahead of historical plates when present. */
-    commissioned: z.array(z.object({ src: z.string(), author: z.string(), licence: z.string(), caption: z.string().optional() })).default([]),
+    /**
+     * Slot for commissioned or photo-derived illustrated plates. Shown ahead of historical plates when present.
+     * `src` is a path under public/. `sourcePhoto` credits the photograph an illustration was drawn from.
+     */
+    commissioned: z.array(z.object({
+      src: z.string(),
+      author: z.string().min(2),
+      licence: z.string().min(2),
+      caption: z.string().optional(),
+      sourcePhoto: z.object({ author: z.string().min(2), licence: z.string().min(2), source: z.string().url() }).optional(),
+    })).default([]),
   }).default({ commissioned: [] }),
 });
 
