@@ -1,0 +1,45 @@
+group: bird
+names:
+  en: Goosander
+  de: Gänsesäger
+  deLiteral: goose sawbill
+  dePronunciation: GEN-zeh-zay-ger
+  scientific: Mergus merganser
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Anseriformes
+  family: Anatidae
+  familyCommon: Ducks, geese and swans
+  genus: Mergus
+habitats: [lake]
+status: resident
+statusNote: Most numerous from November to March; some remain to breed in the region.
+size:
+  lengthCm: [58, 68]
+  wingspanCm: [78, 94]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [11, 12, 1, 2, 3]
+  breeding: [4, 5, 6, 7]
+  voice: []
+  passage: []
+text:
+  recognise: A long, low duck with a thin red bill hooked at the tip. The drake is white, often flushed salmon-pink below, with a bottle-green head; the female is grey with a rust-red head, a shaggy crest and a sharply defined white chin.
+  find: On open water, often in groups that fish together, swimming with their faces under the surface to look for prey. In early summer a female may lead a string of ducklings along the shore, some riding on her back.
+  fact: The bill is edged with backward-pointing teeth of horn for gripping slippery fish, which gives the sawbills their name. Goosanders nest in tree cavities, sometimes far from the water.
+voiceNote: Mostly silent; a hoarse croak in flight.
+spots:
+  - place: steg
+    note: Fishing groups pass the jetty in winter.
+  - place: park
+    note: Often close in along the park shore.
+  - place: seeshaupt
+    note: Winter groups in the southern bay.
+sources:
+  - title: "Wikipedia: Common merganser"
+    url: https://en.wikipedia.org/wiki/Common_merganser
+  - title: "GBIF: Mergus merganser, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/9537647
+  - title: "Birdingplaces: Starnberger See (wintering waterbirds)"
+    url: https://www.birdingplaces.eu/de/birdingplaces/germany/starnberger-see

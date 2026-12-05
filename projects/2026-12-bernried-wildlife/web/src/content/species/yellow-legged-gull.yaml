@@ -1,0 +1,56 @@
+group: bird
+names:
+  en: Yellow-legged Gull
+  de: Mittelmeermöwe
+  deLiteral: Mediterranean gull
+  deNote: 'A trap for translators: the English "Mediterranean Gull" is a different species, the Schwarzkopfmöwe.'
+  dePronunciation: MIT-tel-mair-mer-veh
+  scientific: Larus michahellis
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Charadriiformes
+  family: Laridae
+  familyCommon: Gulls and terns
+  genus: Larus
+habitats: [lake]
+status: resident
+statusNote: Recorded all year, most often from October to March.
+size:
+  lengthCm: [52, 68]
+  wingspanCm: [120, 155]
+phenology:
+  present: &a1
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+  peak: [10, 11, 12, 1, 2, 3]
+  breeding: [4, 5, 6, 7]
+  voice: *a1
+  passage: []
+text:
+  recognise: The big gull of the lake. Adults have a mid-grey back, black wingtips with small white spots, bright yellow legs and a strong yellow bill with a red spot. Brown-mottled birds of the same size are youngsters, which take four years to reach adult plumage.
+  find: Standing on buoys, jetties and breakwaters, or cruising along the shore on broad wings. One or two usually stand among the smaller black-headed gulls, a head taller than their neighbors.
+  fact: Until the 1990s it was treated as a form of the herring gull. It has spread north from the Mediterranean and now breeds on lakes and rivers across southern Germany.
+voiceNote: A deep, nasal laughing call, lower than a herring gull's.
+spots:
+  - place: steg
+    note: Often on the outermost post or buoy.
+  - place: seeshaupt
+    note: Regular around the harbor.
+  - place: kloster
+    note: Cruises the village shore.
+sources:
+  - title: "Wikipedia: Yellow-legged gull"
+    url: https://en.wikipedia.org/wiki/Yellow-legged_gull
+  - title: "GBIF: Larus michahellis, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/9413670

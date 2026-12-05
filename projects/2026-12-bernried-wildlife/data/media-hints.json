@@ -1,0 +1,130 @@
+{
+ "goldcrest": {
+  "skipPhotos": [
+   100995222,
+   448229120
+  ],
+  "photos": [
+   110000029
+  ],
+  "audio": "File:Regulus regulus - Goldcrest XC501794.mp3"
+ },
+ "black-woodpecker": {
+  "skipPhotos": [
+   79480526
+  ],
+  "audio": "File:Dryocopus martius - Black Woodpecker XC407246.mp3"
+ },
+ "great-egret": {
+  "skipPhotos": [
+   767031910,
+   359167878
+  ],
+  "audio": "File:Ardea alba - Great Egret XC131650.ogg"
+ },
+ "barn-swallow": {
+  "audio": "File:Hirundo rustica - Barn Swallow XC83449.mp3"
+ },
+ "black-headed-gull": {
+  "audio": "File:Chroicocephalus ridibundus - Black-headed Gull XC143894.mp3"
+ },
+ "black-throated-loon": {},
+ "blue-tit": {
+  "audio": "File:Cyanistes caeruleus - Eurasian Blue Tit XC539315.mp3"
+ },
+ "common-buzzard": {
+  "audio": "File:Buteo buteo - Common Buzzard XC538678.mp3"
+ },
+ "common-chaffinch": {
+  "audio": "File:XC176182 - Vink - Fringilla coelebs.ogg"
+ },
+ "common-goldeneye": {
+  "audio": "File:Bucephala clangula - Common Goldeneye XC518957.mp3"
+ },
+ "common-kestrel": {
+  "audio": "File:Falco tinnunculus - Common Kestrel XC485216.mp3"
+ },
+ "common-kingfisher": {
+  "audio": "File:Alcedo atthis - Common Kingfisher XC476785.mp3"
+ },
+ "common-pochard": {
+  "audio": "File:Porrón europeo · Aythya ferina.wav"
+ },
+ "eurasian-blackcap": {
+  "audio": "File:Sylvia atricapilla - Eurasian Blackcap XC539580.mp3"
+ },
+ "eurasian-coot": {
+  "audio": "File:Fulica atra - Eurasian Coot XC432890.mp3"
+ },
+ "eurasian-jay": {
+  "audio": "File:Garrulus glandarius - Eurasian Jay XC461843.mp3"
+ },
+ "eurasian-nuthatch": {
+  "audio": "File:Sitta europaea - Eurasian Nuthatch XC433160.mp3"
+ },
+ "eurasian-wren": {
+  "audio": "File:Troglodytes troglodytes - Eurasian Wren XC461185.mp3"
+ },
+ "european-robin": {
+  "audio": "File:Erithacus rubecula - European Robin XC604462.mp3"
+ },
+ "goosander": {
+  "audio": "File:Mergus merganser - Common Merganser XC513502.mp3"
+ },
+ "great-cormorant": {
+  "audio": "File:Cormorán grande (Phalacrocorax carbo).mp3"
+ },
+ "great-crested-grebe": {
+  "audio": "File:Great Crested Grebe (Podiceps cristatus) (W1CDR0001488 BD4).ogg"
+ },
+ "great-spotted-woodpecker": {
+  "audio": "File:Dendrocopos major - Great Spotted Woodpecker XC309807.mp3"
+ },
+ "great-tit": {
+  "audio": "File:Parus major - Great Tit XC129643.ogg"
+ },
+ "green-woodpecker": {
+  "audio": "File:Picus viridis - European Green Woodpecker XC416424.mp3"
+ },
+ "grey-heron": {
+  "audio": "File:Ardea cinerea - Grey Heron XC432231.mp3"
+ },
+ "little-grebe": {
+  "audio": "File:Tachybaptus ruficollis - Little Grebe XC483193.mp3"
+ },
+ "mallard": {
+  "audio": "File:Anas platyrhynchos - Mallard - XC112828.ogg"
+ },
+ "mute-swan": {
+  "audio": "File:Cygnus olor - Mute Swan XC307509.mp3"
+ },
+ "red-crested-pochard": {},
+ "red-kite": {
+  "audio": "File:Milvus milvus - Red Kite XC576967.mp3"
+ },
+ "reed-bunting": {
+  "audio": "File:Emberiza schoeniclus - Common Reed Bunting XC552170.mp3"
+ },
+ "reed-warbler": {
+  "audio": "File:Acrocephalus scirpaceus - Eurasian Reed Warbler XC503640.mp3"
+ },
+ "short-toed-treecreeper": {
+  "audio": "File:Certhia brachydactyla - Short-toed Treecreeper XC474508.mp3"
+ },
+ "tawny-owl": {
+  "audio": "File:Strix aluco - Tawny Owl XC497317.mp3"
+ },
+ "tufted-duck": {},
+ "water-rail": {
+  "audio": "File:Rallus aquaticus - Water Rail XC477941.mp3"
+ },
+ "yellow-legged-gull": {
+  "audio": "File:Yellow-legged Gull - Larus michahellis michahellis.ogg"
+ },
+ "yellowhammer": {
+  "audio": "File:Emberiza citrinella - Yellowhammer XC457380.mp3"
+ },
+ "common-blackbird": {
+  "audio": "File:Turdus merula - Common Blackbird XC573899.mp3"
+ }
+}

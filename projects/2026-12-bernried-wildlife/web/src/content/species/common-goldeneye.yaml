@@ -1,0 +1,46 @@
+group: bird
+names:
+  en: Common Goldeneye
+  de: Schellente
+  deLiteral: bell duck
+  deNote: For the ringing whistle of its wings.
+  dePronunciation: SHELL-en-teh
+  scientific: Bucephala clangula
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Anseriformes
+  family: Anatidae
+  familyCommon: Ducks, geese and swans
+  genus: Bucephala
+habitats: [lake]
+status: winter
+statusNote: A winter visitor, recorded mainly from November to March.
+size:
+  lengthCm: [42, 50]
+  wingspanCm: [65, 80]
+phenology:
+  present: [10, 11, 12, 1, 2, 3, 4]
+  peak: [12, 1, 2]
+  breeding: []
+  voice: [1, 2, 3]
+  passage: [11, 3]
+text:
+  recognise: A stocky diving duck with a large, peaked head. The drake is brilliant white with a black back, a dark green head and a round white spot in front of the golden eye. Females are grey with a chocolate-brown head and a white collar.
+  find: On open water in midwinter, usually in small, scattered groups that dive almost continuously. From January the drakes begin to display, throwing the head back onto the rump and kicking up a spurt of water.
+  fact: The wings whistle so clearly in flight that a passing flock can be identified with closed eyes. In the north it nests in tree holes, often old black woodpecker cavities, and day-old ducklings leap out to the ground.
+voiceNote: The wing whistle is the usual sound. Displaying drakes add a grating double note.
+spots:
+  - place: steg
+    note: Diving groups on open water in midwinter.
+  - place: seeseiten
+    note: Quiet water off the southern shore.
+  - place: seeshaupt
+    note: Regular in the southern bay in winter.
+sources:
+  - title: "Wikipedia: Common goldeneye"
+    url: https://en.wikipedia.org/wiki/Common_goldeneye
+  - title: "GBIF: Bucephala clangula, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2498326
+  - title: "Birdingplaces: Starnberger See (wintering waterbirds)"
+    url: https://www.birdingplaces.eu/de/birdingplaces/germany/starnberger-see

@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Black Woodpecker
+  de: Schwarzspecht
+  deLiteral: black woodpecker
+  dePronunciation: SHVARTS-shpekht
+  scientific: Dryocopus martius
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Piciformes
+  family: Picidae
+  familyCommon: Woodpeckers
+  genus: Dryocopus
+habitats: [forest]
+status: resident
+statusNote: A thinly spread resident of larger forests; most vocal from February to April.
+size:
+  lengthCm: [45, 55]
+  wingspanCm: [64, 84]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [4, 5, 6]
+  voice: [2, 3, 4, 5]
+  passage: []
+text:
+  recognise: Europe's largest woodpecker, the size of a crow and entirely black, with a pale ivory bill and a staring white eye. The male has a red crown from forehead to nape; the female only a red patch at the back of the head.
+  find: In the larger stands of old beech and spruce behind the shore. It needs big trunks and space, so it is never numerous; expect to hear it before seeing it. Look for tall oval nest holes in smooth-barked beeches and for stumps torn open in search of carpenter ants.
+  fact: It is the forest's builder. Its roomy cavities, cut fresh in most years, are later taken over by stock doves, owls, goldeneyes, bats, pine martens and hornets, none of which could make such a home themselves.
+voiceNote: A far-carrying "krrü-krrü-krrü" in flight and a plaintive, drawn-out "kliööh" when perched; the drum roll is loud and long.
+spots:
+  - place: seeseiten
+    note: Mixed forest along the shore south of the park.
+  - place: filz
+    note: Forest around the bog.
+  - place: park
+    note: Occasionally in the largest beeches of the park.
+sources:
+  - title: "Wikipedia: Black woodpecker"
+    url: https://en.wikipedia.org/wiki/Black_woodpecker
+  - title: "GBIF: Dryocopus martius, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2477872

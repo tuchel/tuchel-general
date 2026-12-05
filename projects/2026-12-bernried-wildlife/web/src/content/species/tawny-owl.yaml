@@ -1,0 +1,44 @@
+group: bird
+names:
+  en: Tawny Owl
+  de: Waldkauz
+  deLiteral: forest owl
+  deNote: A "Kauz" is an owl without ear tufts; one with tufts is an "Eule".
+  dePronunciation: VALT-kowts
+  scientific: Strix aluco
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Strigiformes
+  family: Strigidae
+  familyCommon: Owls
+  genus: Strix
+habitats: [park, forest]
+status: resident
+statusNote: Resident and strictly nocturnal, so far more often heard than recorded.
+size:
+  lengthCm: [37, 43]
+  wingspanCm: [81, 96]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [2, 3, 4, 5, 6]
+  voice: [1, 2, 3, 4, 10, 11, 12]
+  passage: []
+text:
+  recognise: A stocky, large-headed owl with no ear tufts and gentle black eyes set in a round face. The plumage is bark-patterned, in either a rusty or a grey form. By day it sits pressed against a trunk or in the mouth of a tree hole.
+  find: After dark, with ears rather than eyes. On still evenings from October, and again from January to March, the hooting carries across the park and from the wooded slopes behind the village. By day, a mob of scolding blackbirds and tits sometimes gives away a roosting owl.
+  fact: The storybook "tu-whit, tu-whoo" is a duet. One bird, usually the female, calls a sharp "ke-wick"; the male answers with the long, quavering hoot.
+voiceNote: A drawn-out "hoo", a pause, then a quavering "hu-hu-hu-hooooo"; the contact call is a sharp "ke-wick".
+spots:
+  - place: park
+    note: Old hollow trees offer nest sites; listen from the park edge on still evenings.
+  - place: kloster
+    note: Mature trees around the monastery.
+  - place: seeseiten
+    note: Wooded shore south of the park.
+sources:
+  - title: "Wikipedia: Tawny owl"
+    url: https://en.wikipedia.org/wiki/Tawny_owl
+  - title: "GBIF: Strix aluco, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/9282206

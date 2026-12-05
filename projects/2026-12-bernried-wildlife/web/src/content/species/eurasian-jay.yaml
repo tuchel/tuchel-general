@@ -1,0 +1,55 @@
+group: bird
+names:
+  en: Eurasian Jay
+  de: Eichelhäher
+  deLiteral: acorn jay
+  dePronunciation: EYE-khel-hay-er
+  scientific: Garrulus glandarius
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Corvidae
+  familyCommon: Crows and jays
+  genus: Garrulus
+habitats: [forest, park]
+status: resident
+statusNote: Resident; most conspicuous in autumn when carrying acorns.
+size:
+  lengthCm: [32, 35]
+  wingspanCm: [52, 58]
+phenology:
+  present: &a1
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+  peak: [9, 10, 11]
+  breeding: [4, 5, 6]
+  voice: *a1
+  passage: []
+text:
+  recognise: A pinkish-brown crow relative with a black mustache, a streaked crown it can raise into a crest, and a panel of brilliant blue, finely barred with black, on each wing. In flight a bold white rump shows above the black tail.
+  find: Along forest edges and among the park oaks. Jays are wary and usually announce themselves with a tearing screech before flying off. In September and October they ferry acorns across open ground all day long.
+  fact: A single jay can hide several thousand acorns in one autumn, pushing each into the soil separately and remembering most of them for months. The ones it forgets grow into oaks, often far from the parent tree.
+voiceNote: A harsh, rasping screech, "skaaak"; also a convincing imitation of a buzzard's mew.
+spots:
+  - place: park
+    note: Collects acorns under the old oaks in autumn.
+  - place: seeseiten
+    note: Forest edge along the southern shore.
+  - place: filz
+    note: Woodland around the bog.
+sources:
+  - title: "Wikipedia: Eurasian jay"
+    url: https://en.wikipedia.org/wiki/Eurasian_jay
+  - title: "GBIF: Garrulus glandarius, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5229493

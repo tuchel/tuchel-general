@@ -1,0 +1,184 @@
+---
+/**
+ * Hand-styled map of Bernried and the western shore of the Starnberger See.
+ * Every outline and position is projected from OpenStreetMap data (data/places.json);
+ * the styling, symbols and lettering are drawn here.
+ */
+import { rawPlaces, spots, villages } from '../data/places';
+interface Props { highlight?: string[]; interactive?: boolean; id?: string }
+const { highlight, interactive = false, id = 'lm' } = Astro.props;
+
+const B = { w: 11.228, e: 11.372, s: 47.772, n: 47.915 };
+const W = 660, H = Math.round((W * (B.n - B.s)) / ((B.e - B.w) * Math.cos((47.85 * Math.PI) / 180)));
+const px = (lon: number) => ((lon - B.w) / (B.e - B.w)) * W;
+const py = (lat: number) => ((B.n - lat) / (B.n - B.s)) * H;
+const f = (n: number) => n.toFixed(1);
+const ringsOf = (g: any): number[][][] => (g.type === 'Polygon' ? g.coordinates : g.coordinates.flat());
+const pathOf = (g: any) => ringsOf(g).map((r) => 'M' + r.map(([x, y]) => `${f(px(x))} ${f(py(y))}`).join('L') + 'Z').join('');
+const lake = pathOf(rawPlaces.see.geometry);
+const park = pathOf(rawPlaces.park.geometry);
+const karpfen = pathOf(rawPlaces.karpfenwinkel.geometry);
+const filz = pathOf(rawPlaces.filz.geometry);
+const oster = pathOf(rawPlaces.osterseen.geometry) + pathOf(rawPlaces.ostersee2.geometry);
+
+function rng(seed: number) { let a = seed >>> 0; return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const inRing = (ring: number[][], x: number, y: number) => { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, yi] = ring[i], [xj, yj] = ring[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; };
+const lakeRing = ringsOf(rawPlaces.see.geometry)[0];
+const inLake = (lon: number, lat: number) => inRing(lakeRing, lon, lat);
+function scatter(g: any, n: number, seed: number) {
+  const ring = ringsOf(g)[0]; const xs = ring.map((p) => p[0]), ys = ring.map((p) => p[1]); const r = rng(seed); const out: [number, number][] = [];
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  for (let i = 0; i < n * 30 && out.length < n; i++) { const x = x0 + r() * (x1 - x0), y = y0 + r() * (y1 - y0); if (inRing(ring, x, y) && !out.some(([a, b]) => Math.hypot(px(a) - px(x), py(b) - py(y)) < 9)) out.push([x, y]); }
+  return out.sort((a, b) => b[1] - a[1]);
+}
+const parkTrees = scatter(rawPlaces.park.geometry, 46, 5);
+const bogTufts = scatter(rawPlaces.filz.geometry, 26, 9);
+const reedMarks = scatter(rawPlaces.karpfenwinkel.geometry, 20, 13);
+
+// Woodland stipple on the land: sparse tree marks west of the shore (forest belt between the
+// village meadows and the bog) and on the east-shore ridge. Decorative, placed by rule not by survey.
+const r2 = rng(31);
+const woods: [number, number, number][] = [];
+for (let i = 0; i < 900 && woods.length < 190; i++) {
+  const lon = B.w + r2() * (B.e - B.w), lat = B.s + r2() * (B.n - B.s);
+  if (inLake(lon, lat)) continue;
+  const x = px(lon), y = py(lat);
+  const west = lon < 11.272 && !(lat > 47.855 && lat < 47.872 && lon > 11.262); // forest belt, leaving the station meadows open
+  const south = lat < 47.815 && lon > 11.275;
+  const east = lon > 11.345;
+  if (!(west || south || east)) continue;
+  if (r2() > (west ? 0.75 : 0.5)) continue;
+  if (woods.some(([a, b]) => Math.hypot(a - x, b - y) < 13)) continue;
+  if (spots.some((s) => Math.hypot(px(s.lon) - x, py(s.lat) - y) < 22) || villages.some((v) => Math.hypot(px(v.lon) - x, py(v.lat) - y) < 30)) continue;
+  woods.push([x, y, r2()]);
+}
+woods.sort((a, b) => a[1] - b[1]);
+
+const rail = [rawPlaces.bahnhofTutzing, rawPlaces.bahnhof, rawPlaces.bahnhofSeeshaupt].map((p) => [px(p.lon), py(p.lat)]);
+const railPath = `M${f(rail[0][0] - 6)} -10 L${f(rail[0][0])} ${f(rail[0][1])} C${f(rail[0][0] + 6)} ${f(rail[0][1] + 90)} ${f(rail[1][0] - 22)} ${f(rail[1][1] - 110)} ${f(rail[1][0])} ${f(rail[1][1])} C${f(rail[1][0] + 16)} ${f(rail[1][1] + 90)} ${f(rail[2][0] + 14)} ${f(rail[2][1] - 100)} ${f(rail[2][0])} ${f(rail[2][1])} L${f(rail[2][0] - 30)} ${f(rail[2][1] + 60)} L${f(rail[2][0] - 20)} ${H + 10}`;
+const kmPx = W / ((B.e - B.w) * 111.32 * Math.cos((47.85 * Math.PI) / 180));
+const labelSide: Record<string, 'l' | 'r'> = { karpfenwinkel: 'l', buchheim: 'l', steg: 'r', kloster: 'l', park: 'r', bahnhof: 'l', filz: 'l', nussberger: 'l', seeseiten: 'r', seeshaupt: 'r', stheinrich: 'r', osterseen: 'r' };
+const labelDy: Record<string, number> = { steg: -6, kloster: 9, buchheim: 2, seeshaupt: -14 };
+const villagePos: Record<string, [number, number, string]> = { bernried: [-14, -10, 'end'], tutzing: [-12, 4, 'end'], seeshaupt: [-10, 26, 'end'], stheinrich: [0, 20, 'middle'], ambach: [10, 4, 'start'], ammerland: [10, 4, 'start'], seeseiten: [-12, 4, 'end'] };
+const isOn = (sid: string) => !highlight || highlight.includes(sid);
+---
+<svg class="localmap" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Map of Bernried and the western shore of the Starnberger See, from Tutzing in the north to the Osterseen in the south, with numbered places to watch birds." data-localmap={interactive ? '' : undefined}>
+  <defs>
+    <clipPath id={`${id}-lake`}><path d={lake} /></clipPath>
+    <clipPath id={`${id}-frame`}><rect x="0" y="0" width={W} height={H} /></clipPath>
+    <filter id={`${id}-wob`} x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" /></filter>
+    <pattern id={`${id}-bog`} width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 3.500h4" stroke="#6b5a3a" stroke-width="0.7" /></pattern>
+    <symbol id={`${id}-tree`} viewBox="-8 -14 16 18" overflow="visible"><path d="M0 3V-2" stroke="#2b241c" stroke-width="1" /><path d="M-5-3a4 4 0 0 1 1.500-6.500a4.500 4.500 0 0 1 7.500 0A4 4 0 0 1 5-3Z" fill="#8a9458" stroke="#2b241c" stroke-width="0.8" stroke-linejoin="round" /><path d="M-1-8q2 1 1 3" fill="none" stroke="#2b241c" stroke-width="0.5" /></symbol>
+    <symbol id={`${id}-fir`} viewBox="-6 -14 12 18" overflow="visible"><path d="M0 3V0" stroke="#2b241c" stroke-width="1" /><path d="M0-13L4.500-5H2L5.500 0H-5.500L-2-5H-4.500Z" fill="#5c6c4a" stroke="#2b241c" stroke-width="0.8" stroke-linejoin="round" /></symbol>
+  </defs>
+  <g clip-path={`url(#${id}-frame)`}>
+    <rect width={W} height={H} fill="#f6efdd" />
+    <!-- land wash: meadow tone, darker toward the forested west -->
+    <rect width={W} height={H} fill="#c9c58f" opacity="0.28" />
+
+    <!-- lake with engraved water-lining along the shore -->
+    <path d={lake} fill="#bcd0cb" />
+    <g clip-path={`url(#${id}-lake)`} fill="none" stroke="#3f6168" filter={`url(#${id}-wob)`}>
+      <path d={lake} stroke-width="30" opacity="0.1" />
+      <path d={lake} stroke-width="21" opacity="0.14" stroke="#f6efdd" />
+      <path d={lake} stroke-width="20" opacity="0.2" />
+      <path d={lake} stroke-width="13" stroke="#bcd0cb" opacity="1" />
+      <path d={lake} stroke-width="12" opacity="0.3" />
+      <path d={lake} stroke-width="6.500" stroke="#bcd0cb" opacity="1" />
+      <path d={lake} stroke-width="5.500" opacity="0.45" />
+      <path d={lake} stroke-width="1.500" stroke="#bcd0cb" opacity="1" />
+    </g>
+    <path d={lake} fill="none" stroke="#2b241c" stroke-width="1.3" filter={`url(#${id}-wob)`} />
+
+    <!-- moor lakes -->
+    <path d={oster} fill="#bcd0cb" stroke="#2b241c" stroke-width="0.9" filter={`url(#${id}-wob)`} />
+
+    <!-- woodland stipple -->
+    <g opacity="0.8">{woods.map(([x, y, k]) => <use href={`#${id}-${k > 0.45 ? 'fir' : 'tree'}`} x={f(x - 6)} y={f(y - 12)} width="12" height="16" />)}</g>
+
+    <!-- protected areas -->
+    <path d={filz} fill={`url(#${id}-bog)`} stroke="#6b5a3a" stroke-width="0.9" stroke-dasharray="4 3" />
+    {bogTufts.map(([x, y]) => <path d={`M${f(px(x) - 3)} ${f(py(y))}l1.500-5M${f(px(x))} ${f(py(y))}v-6M${f(px(x) + 3)} ${f(py(y))}l-1.500-5`} stroke="#5a4d2c" stroke-width="0.8" fill="none" stroke-linecap="round" />)}
+    <path d={karpfen} fill="#b98f3e" fill-opacity="0.22" stroke="#6b5a3a" stroke-width="0.9" stroke-dasharray="4 3" />
+    {reedMarks.map(([x, y]) => <path d={`M${f(px(x))} ${f(py(y))}v-7m-2.500 7l1-5m4 5l-1-5.500`} stroke="#7a5d1e" stroke-width="0.8" fill="none" stroke-linecap="round" />)}
+    <path d={park} fill="#a9b073" fill-opacity="0.5" stroke="#2b241c" stroke-width="0.8" stroke-dasharray="1 3" stroke-linecap="round" />
+    {parkTrees.map(([x, y]) => <use href={`#${id}-tree`} x={f(px(x) - 7)} y={f(py(y) - 13)} width="14" height="17" />)}
+
+    <!-- railway -->
+    <path d={railPath} fill="none" stroke="#2b241c" stroke-width="1.1" filter={`url(#${id}-wob)`} />
+    <path d={railPath} fill="none" stroke="#2b241c" stroke-width="5" stroke-dasharray="1 9" />
+    {rail.map(([x, y]) => <rect x={f(x - 3.5)} y={f(y - 3.5)} width="7" height="7" fill="#f6efdd" stroke="#2b241c" stroke-width="1" />)}
+
+    <!-- villages -->
+    {villages.map((v) => {
+      const x = px(v.lon), y = py(v.lat); const [dx, dy, anchor] = villagePos[v.id];
+      return (
+        <g>
+          {v.id === 'bernried' ? null : <g transform={`translate(${f(x)} ${f(y)})`} fill="#f6efdd" stroke="#2b241c" stroke-width="0.9" stroke-linejoin="round"><path d="M-7 3V-2l4-3.500 4 3.500V3ZM2 3V-1l3.500-3 3.500 3V3Z" /></g>}
+          <text x={f(x + dx)} y={f(y + dy)} text-anchor={anchor} class:list={['village', { major: v.major }]}>{v.name}</text>
+        </g>
+      );
+    })}
+    <!-- Bernried: monastery church and houses -->
+    <g transform={`translate(${f(px(rawPlaces.kloster.lon))} ${f(py(rawPlaces.kloster.lat))})`} stroke="#2b241c" stroke-width="0.9" stroke-linejoin="round" fill="#f6efdd">
+      <path d="M-24 2v-5l4-3.500 4 3.500v5ZM-36 8v-5l4-3.500 4 3.500v5ZM-22 14V9l4-3.500 4 3.500v5Z" />
+    </g>
+
+    <!-- lettering -->
+    <text class="water-name" transform={`translate(${f(px(11.318))} ${f(py(47.868))}) rotate(-78)`} text-anchor="middle">Starnberger See</text>
+    <text class="area" x={f(px(11.2525))} y={f(py(47.8415))} text-anchor="middle">Bernrieder Filz</text>
+    <text class="area" x={f(px(11.2745))} y={f(py(47.8925))} text-anchor="end">Karpfenwinkel</text>
+    <text class="area" x={f(px(11.32))} y={f(py(47.787))} text-anchor="start">Osterseen</text>
+    <text class="edge" x={W / 2} y={H - 16} text-anchor="middle">to the Alps ↓</text>
+    <text class="edge" x={f(px(11.31))} y="24" text-anchor="middle">↑ to Starnberg and Munich</text>
+
+    <!-- scale and compass -->
+    <g transform={`translate(${W - 34 - 2 * kmPx} ${H - 50})`}>
+      <path d={`M0 0H${f(2 * kmPx)}M0-4V4M${f(kmPx)}-3V3M${f(2 * kmPx)}-4V4`} stroke="#2b241c" stroke-width="1" fill="none" />
+      <path d={`M0 0H${f(kmPx)}`} stroke="#2b241c" stroke-width="3" />
+      <text class="scale" x="0" y="-8" text-anchor="middle">0</text><text class="scale" x={f(kmPx)} y="-8" text-anchor="middle">1</text><text class="scale" x={f(2 * kmPx)} y="-8" text-anchor="middle">2 km</text>
+    </g>
+    <g transform={`translate(${W - 62} 86)`} class="compass">
+      <circle r="27" fill="#f6efdd" fill-opacity="0.8" stroke="#2b241c" stroke-width="0.8" /><circle r="23" fill="none" stroke="#2b241c" stroke-width="0.4" />
+      <path d="M0-34L5 0L0 34L-5 0Z" fill="#f6efdd" stroke="#2b241c" stroke-width="0.8" /><path d="M0-34L5 0H-5Z" fill="#2b241c" />
+      <path d="M-34 0L0-4L34 0L0 4Z" fill="#f6efdd" stroke="#2b241c" stroke-width="0.6" />
+      <text y="-39" text-anchor="middle" class="north">N</text>
+    </g>
+
+    <!-- numbered places -->
+    {spots.map((s) => {
+      const x = px(s.lon), y = py(s.lat); const side = labelSide[s.id] ?? 'r'; const dy = labelDy[s.id] ?? 0;
+      return (
+        <g class:list={['spot', { 'is-on': isOn(s.id), 'is-dim': !isOn(s.id) }]} data-spot={s.id} transform={`translate(${f(x)} ${f(y)})`} tabindex={interactive ? 0 : undefined} role={interactive ? 'button' : undefined} aria-label={interactive ? `${s.n}. ${s.name}` : undefined}>
+          <circle class="halo" r="15" />
+          <circle class="dot" r="9.500" />
+          <text class="num" y="3.600" text-anchor="middle">{s.n}</text>
+          <text class="spot-name" x={side === 'r' ? 15 : -15} y={4 + dy} text-anchor={side === 'r' ? 'start' : 'end'}>{s.name}</text>
+        </g>
+      );
+    })}
+  </g>
+  <rect x="1" y="1" width={W - 2} height={H - 2} fill="none" stroke="#2b241c" stroke-width="1.2" />
+  <rect x="6" y="6" width={W - 12} height={H - 12} fill="none" stroke="#2b241c" stroke-width="0.5" />
+</svg>
+<style>
+  .localmap { display: block; width: 100%; height: auto; }
+  text { font-family: var(--display); fill: var(--ink); }
+  .village { font-size: 14px; font-weight: 500; paint-order: stroke; stroke: #f6efdd; stroke-width: 3.500px; stroke-linejoin: round; }
+  .village.major { font-size: 20px; font-weight: 600; letter-spacing: 0.02em; }
+  .water-name { font-size: 25px; font-style: italic; fill: #33555c; letter-spacing: 0.32em; }
+  .area { font-size: 12.500px; font-style: italic; fill: #5a4d2c; paint-order: stroke; stroke: #f6efdd; stroke-width: 3px; stroke-linejoin: round; }
+  .edge { font-size: 12px; font-style: italic; fill: var(--ink-soft); letter-spacing: 0.04em; paint-order: stroke; stroke: #f6efdd; stroke-width: 3px; }
+  .scale { font-family: var(--body); font-size: 9px; letter-spacing: 0.1em; }
+  .north { font-size: 13px; font-weight: 600; }
+  .spot .dot { fill: var(--rust-deep); stroke: #f6efdd; stroke-width: 1.500px; transition: fill 0.25s, r 0.25s; }
+  .spot .halo { fill: var(--rust); opacity: 0; transition: opacity 0.3s; }
+  .spot .num { font-family: var(--body); font-size: 10.500px; font-weight: 600; fill: #fbf6e8; pointer-events: none; }
+  .spot .spot-name { font-size: 13.500px; font-weight: 600; paint-order: stroke; stroke: #f6efdd; stroke-width: 3.500px; stroke-linejoin: round; }
+  .spot.is-dim .dot { fill: #b9a98a; }
+  .spot.is-dim .spot-name { display: none; }
+  .spot[role='button'] { cursor: pointer; outline: none; }
+  .spot[role='button']:hover .halo, .spot[role='button']:focus-visible .halo, .spot.is-active .halo { opacity: 0.28; }
+  .spot.is-active .dot { fill: var(--ink); }
+  .spot.is-faded { opacity: 0.3; }
+</style>

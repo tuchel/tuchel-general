@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import SpeciesCard from '../../components/SpeciesCard.astro';
+import { allSpecies } from '../../lib/site';
+import { habitats } from '../../data/habitats';
+const species = await allSpecies();
+---
+<Base title="All species" description="Index of the birds around Bernried am Starnberger See: English, German and scientific names, by habitat and family." current="species">
+  <header class="page-head wrap">
+    <span class="label">The index</span>
+    <h1>{species.length} birds of the shore</h1>
+    <p class="lede">Every species in the journal. Filter by habitat, or type a name in English, German or Latin.</p>
+  </header>
+  <div class="wrap" data-index>
+    <div class="tools">
+      <ul class="chips" role="group" aria-label="Filter by habitat">
+        <li><button class="chip" type="button" data-habitat="" aria-pressed="true">All</button></li>
+        {habitats.map((h) => <li><button class="chip" type="button" data-habitat={h.id} aria-pressed="false">{h.name.replace(/^The /, '')}</button></li>)}
+      </ul>
+      <label class="filter"><span class="visually-hidden">Filter by name</span><input type="search" placeholder="Filter by name…" autocomplete="off" spellcheck="false" /></label>
+      <label class="sort"><span class="label">Order</span>
+        <select><option value="name">English name</option><option value="de">German name</option><option value="family">Family</option></select>
+      </label>
+    </div>
+    <p class="count label" aria-live="polite"><span data-count>{species.length}</span> species</p>
+    <ul class="card-grid" data-grid>
+      {species.map((s, i) => <li data-name={s.names.en} data-de={s.names.de} data-fam={`${s.taxonomy.order} ${s.taxonomy.family} ${s.names.en}`}><SpeciesCard species={s} eager={i < 8} /></li>)}
+    </ul>
+    <p class="none aside" hidden>No bird in the journal matches that. Try a shorter name.</p>
+  </div>
+</Base>
+<style>
+  .tools { display: flex; flex-wrap: wrap; gap: 0.9rem 1.5rem; align-items: center; justify-content: space-between; border-block: 1px solid color-mix(in srgb, var(--rule) 60%, transparent); padding: 0.9rem 0; }
+  .filter input { font: inherit; font-family: var(--display); font-size: 1.15rem; background: transparent; border: 0; border-bottom: 1px solid var(--rule); padding: 0.2rem 0.2rem; width: 14rem; color: var(--ink); }
+  .filter input::placeholder { font-style: italic; color: var(--ink-faint); }
+  .sort { display: flex; align-items: center; gap: 0.6rem; }
+  .sort select { font: inherit; font-family: var(--display); font-size: 1.05rem; background: transparent; border: 1px solid var(--rule); border-radius: 2px; padding: 0.15rem 0.5rem; color: var(--ink); }
+  .count { margin: 1rem 0 1.6rem; }
+  .none { text-align: center; padding: 3rem 0; }
+</style>

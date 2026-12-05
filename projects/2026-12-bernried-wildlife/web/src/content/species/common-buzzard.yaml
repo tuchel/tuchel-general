@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Common Buzzard
+  de: Mäusebussard
+  deLiteral: mouse buzzard
+  dePronunciation: MOY-zeh-boos-sart
+  scientific: Buteo buteo
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Accipitriformes
+  family: Accipitridae
+  familyCommon: Hawks, kites and eagles
+  genus: Buteo
+habitats: [meadow, forest]
+status: resident
+statusNote: Present all year.
+size:
+  lengthCm: [48, 58]
+  wingspanCm: [110, 130]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [4, 5, 6, 7]
+  voice: [2, 3, 4, 5, 6, 7, 8]
+  passage: []
+text:
+  recognise: A broad-winged, short-tailed bird of prey, usually brown with a pale band across the breast, though individuals range from almost white to very dark. It soars in circles with wings raised in a shallow V and tail fanned.
+  find: Circling over the meadows and forest edges on any fine day, or sitting hunched on a fence post or a tree at the field edge, watching for voles.
+  fact: It is the most numerous bird of prey in Germany, and its mewing call is the standard sound of open country. Jays imitate it convincingly, so a mew from inside a wood is not always a buzzard.
+voiceNote: A plaintive, descending mew, "peee-yaah", given in soaring flight.
+spots:
+  - place: bahnhof
+    note: Soars over the meadows and perches on posts along the field edges.
+  - place: filz
+    note: Circles over the bog and the surrounding forest.
+  - place: park
+    note: Often overhead above the open park meadows.
+sources:
+  - title: "Wikipedia: Common buzzard"
+    url: https://en.wikipedia.org/wiki/Common_buzzard
+  - title: "GBIF: Buteo buteo, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2480537

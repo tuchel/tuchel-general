@@ -1,0 +1,50 @@
+---
+import { url, type Species } from '../lib/site';
+interface Props { species: Species }
+const { species: s } = Astro.props;
+const a = s.audio!;
+const mmss = (t: number) => `0:${String(Math.round(t)).padStart(2, '0')}`;
+---
+<div class="player" data-audio data-src={url(a.file)} data-duration={a.duration}>
+  <button class="play" type="button" aria-label={`Play the voice of the ${s.names.en}`}>
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="22.500" fill="none" stroke="currentColor" stroke-width="1" />
+      <circle class="prog" cx="24" cy="24" r="22.500" fill="none" stroke="currentColor" stroke-width="2.500" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 24 24)" />
+      <path class="i-play" d="M19 14.500 34 24 19 33.500Z" fill="currentColor" />
+      <path class="i-pause" d="M17 15h5v18h-5zM26 15h5v18h-5z" fill="currentColor" />
+    </svg>
+  </button>
+  <div class="sono" role="slider" tabindex="0" aria-label="Position in the recording" aria-valuemin="0" aria-valuemax={Math.round(a.duration)} aria-valuenow="0" aria-valuetext="0 seconds">
+    <div class="axis" aria-hidden="true"><span>10 kHz</span><span>5</span><span>0</span></div>
+    <div class="track">
+      <img class="ghost" src={url(a.sonogram)} alt="" width="1400" height="220" loading="lazy" decoding="async" />
+      <div class="inked"><img src={url(a.sonogram)} alt={`Sonogram of the ${s.names.en}: frequency against time for the ${Math.round(a.duration)}-second recording`} width="1400" height="220" loading="lazy" decoding="async" /></div>
+      <div class="head" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="meta">
+    <span class="time" aria-hidden="true"><span data-now>0:00</span> / {mmss(a.duration)}</span>
+    <span class="credit">Recording: {a.author}, <a href={a.source} rel="noopener">{a.sourceName}</a>{a.xenoCanto && <>, <a href={a.xenoCanto} rel="noopener">xeno-canto</a></>}, {a.licenceUrl ? <a href={a.licenceUrl} rel="license noopener">{a.licence}</a> : a.licence}. Excerpt.</span>
+  </div>
+</div>
+<style>
+  .player { display: grid; grid-template-columns: auto 1fr; gap: 0.7rem 1.2rem; align-items: center; }
+  .play { width: 4.2rem; height: 4.2rem; padding: 0; border: 0; background: var(--paper-light); border-radius: 50%; color: var(--rust-deep); cursor: pointer; transition: transform 0.3s var(--ease), color 0.2s; box-shadow: 0 6px 14px -8px rgba(70, 50, 20, 0.6); }
+  .play:hover { transform: scale(1.05); color: var(--ink); }
+  .play svg { display: block; width: 100%; height: 100%; }
+  .i-pause { display: none; }
+  :global(.player.is-playing) .i-pause { display: block; }
+  :global(.player.is-playing) .i-play { display: none; }
+  .sono { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 0.5rem; cursor: pointer; border-radius: 2px; }
+  .axis { display: flex; flex-direction: column; justify-content: space-between; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); text-align: right; padding-block: 0.1rem; }
+  .track { position: relative; border-left: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background:
+    repeating-linear-gradient(to bottom, transparent 0, transparent calc(50% - 0.5px), color-mix(in srgb, var(--rule) 45%, transparent) calc(50% - 0.5px), color-mix(in srgb, var(--rule) 45%, transparent) 50%); overflow: hidden; }
+  .track img { display: block; width: 100%; height: clamp(5.5rem, 14vw, 9rem); object-fit: fill; }
+  .ghost { opacity: 0.3; }
+  .inked { position: absolute; inset: 0; clip-path: inset(0 100% 0 0); }
+  .head { position: absolute; top: 0; bottom: 0; left: 0; width: 1.5px; background: var(--rust); opacity: 0; box-shadow: 0 0 0 0.5px rgba(165, 80, 44, 0.3); }
+  :global(.player.is-started) .head { opacity: 1; }
+  .meta { grid-column: 2; display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; justify-content: space-between; align-items: baseline; }
+  .time { font-size: 0.78rem; letter-spacing: 0.08em; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  @media (max-width: 560px) { .player { grid-template-columns: 1fr; } .play { width: 3.6rem; height: 3.6rem; } .meta { grid-column: 1; } }
+</style>

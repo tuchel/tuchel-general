@@ -1,0 +1,58 @@
+group: bird
+names:
+  en: Eurasian Coot
+  de: Blässhuhn
+  deLiteral: blaze hen
+  deNote: A "Blässe" is the white blaze on a horse's forehead.
+  dePronunciation: BLESS-hoon
+  scientific: Fulica atra
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Gruiformes
+  family: Rallidae
+  familyCommon: Rails and coots
+  genus: Fulica
+habitats: [lake, reed]
+status: resident
+statusNote: Present all year and the most numerous waterbird on the lake in winter.
+size:
+  lengthCm: [36, 39]
+  wingspanCm: [70, 80]
+phenology:
+  present: &a1
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+  peak: [10, 11, 12, 1, 2, 3]
+  breeding: [4, 5, 6, 7]
+  voice: *a1
+  passage: []
+text:
+  recognise: A round, slate-black waterbird with a gleaming white bill and forehead shield and a ruby eye. It swims with a nodding head and patters across the surface in a long, splashing run to take off.
+  find: "Everywhere on the water: grazing in rafts offshore in winter, squabbling along the reed edge in spring. It is a rail rather than a duck, and on land it shows large greenish feet with lobed toes instead of webs."
+  fact: Coots are famously quarrelsome. Rivals rear back in the water and box with their feet, and the white shield, which gave English the phrase "bald as a coot", works as a badge of rank.
+voiceNote: A sharp, explosive "kowk" and a metallic "pix".
+spots:
+  - place: kloster
+    note: Rafts feed off the village shore in winter.
+  - place: karpfenwinkel
+    note: Nests among the reeds in spring.
+  - place: steg
+    note: Always in view from the jetty.
+sources:
+  - title: "Wikipedia: Eurasian coot"
+    url: https://en.wikipedia.org/wiki/Eurasian_coot
+  - title: "GBIF: Fulica atra, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2474377
+  - title: "Birdingplaces: Starnberger See (wintering waterbirds)"
+    url: https://www.birdingplaces.eu/de/birdingplaces/germany/starnberger-see

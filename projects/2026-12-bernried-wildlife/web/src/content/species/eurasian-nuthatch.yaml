@@ -1,0 +1,44 @@
+group: bird
+names:
+  en: Eurasian Nuthatch
+  de: Kleiber
+  deLiteral: plasterer
+  deNote: From "kleiben", to stick or plaster with clay.
+  dePronunciation: KLY-ber
+  scientific: Sitta europaea
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Sittidae
+  familyCommon: Nuthatches
+  genus: Sitta
+habitats: [park, forest]
+status: resident
+statusNote: A common resident, loud from January onward.
+size:
+  lengthCm: [12, 14.5]
+  wingspanCm: [22.5, 27]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [4, 5, 6]
+  voice: [1, 2, 3, 4, 5]
+  passage: []
+text:
+  recognise: "A compact, short-tailed bird shaped like a small woodpecker: blue-grey above, warm buff to rust below, with a black bandit stripe through the eye and a chisel bill."
+  find: On the trunks and big limbs of old oaks and beeches throughout the park. It is the only bird here that routinely walks down a trunk head first. Follow the loud whistles on any bright winter morning.
+  fact: The German name describes its craft. It takes over an old woodpecker hole and plasters the entrance with mud until the opening fits a nuthatch exactly, keeping out starlings and other larger rivals.
+voiceNote: Loud, liquid whistles, "tuit, tuit, tuit", and a fast ringing trill.
+spots:
+  - place: park
+    note: Every stand of old oaks has a pair.
+  - place: kloster
+    note: Old trees around the monastery.
+  - place: buchheim
+    note: Parkland at Höhenried.
+sources:
+  - title: "Wikipedia: Eurasian nuthatch"
+    url: https://en.wikipedia.org/wiki/Eurasian_nuthatch
+  - title: "GBIF: Sitta europaea, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2484916

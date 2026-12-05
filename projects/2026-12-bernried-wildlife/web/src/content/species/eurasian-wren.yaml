@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Eurasian Wren
+  de: Zaunkönig
+  deLiteral: fence king
+  dePronunciation: TSOWN-ker-nikh
+  scientific: Troglodytes troglodytes
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Troglodytidae
+  familyCommon: Wrens
+  genus: Troglodytes
+habitats: [park, forest]
+status: resident
+statusNote: Resident; sings in almost every month.
+size:
+  lengthCm: [9, 10.5]
+  wingspanCm: [13, 17]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [4, 5, 6, 7]
+  voice: [1, 2, 3, 4, 5, 6, 7, 10, 11, 12]
+  passage: []
+text:
+  recognise: A tiny, round, russet-brown bird, finely barred, with a pale line over the eye and a short tail cocked straight up. It moves like a mouse through roots, log piles and bramble.
+  find: "Low in tangled places: fallen trees, stream banks, ivy and brushwood along the shore. The song, astonishingly loud for the size of the singer, is usually the first clue."
+  fact: In the old fable the birds agreed that whoever flew highest would be king. The wren hid in the eagle's feathers, hopped out at the top and flew a little higher, and it has been the "fence king" ever since. In spring the male builds several domed nests, and the female chooses one.
+voiceNote: A long, forceful burst of clear notes with a rattling trill in the middle, delivered at full volume.
+spots:
+  - place: park
+    note: Fallen wood and tangled banks along the park shore.
+  - place: seeseiten
+    note: Root plates and brushwood in the shore forest.
+  - place: kloster
+    note: Hedges and ivy-covered walls.
+sources:
+  - title: "Wikipedia: Eurasian wren"
+    url: https://en.wikipedia.org/wiki/Eurasian_wren
+  - title: "GBIF: Troglodytes troglodytes, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5231438

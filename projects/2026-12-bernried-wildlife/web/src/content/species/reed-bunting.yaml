@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Common Reed Bunting
+  de: Rohrammer
+  deLiteral: reed bunting
+  dePronunciation: ROHR-am-mer
+  scientific: Emberiza schoeniclus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Emberizidae
+  familyCommon: Buntings
+  genus: Emberiza
+habitats: [reed]
+status: summer
+statusNote: Mostly a breeding visitor from March to October; a few are seen in winter.
+size:
+  lengthCm: [14, 16]
+  wingspanCm: [21, 28]
+phenology:
+  present: [3, 4, 5, 6, 7, 8, 9, 10]
+  peak: [3, 4, 5]
+  breeding: [4, 5, 6, 7]
+  voice: [3, 4, 5, 6, 7]
+  passage: [3, 10]
+text:
+  recognise: "A sparrow-sized, streaky brown bird of wet places. The spring male is unmistakable: a jet-black head and bib, a white collar and a white mustache. Females and winter birds are streaked brown with a pale mustache; all flick white outer tail feathers."
+  find: From March, males sing from the tops of reed stems and waterside bushes, in full view. Look along the reed beds and the wet litter meadows behind them.
+  fact: "The song is so short and simple that birdwatchers joke it sounds like a beginner counting: three or four hesitant notes and a hurried ending."
+voiceNote: A brief, halting "tsip, tsip, tsip, tississik".
+spots:
+  - place: karpfenwinkel
+    note: Reed beds and litter meadows; males sing from the reed tops in spring.
+  - place: osterseen
+    note: Reed and sedge margins of the moor lakes.
+  - place: filz
+    note: Wet edges of the bog.
+sources:
+  - title: "Wikipedia: Common reed bunting"
+    url: https://en.wikipedia.org/wiki/Common_reed_bunting
+  - title: "GBIF: Emberiza schoeniclus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2491557

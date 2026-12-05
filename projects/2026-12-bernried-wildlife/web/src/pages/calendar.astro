@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import SpeciesCard from '../components/SpeciesCard.astro';
+import { allSpecies } from '../lib/site';
+import { MONTHS, MONTHS_SHORT, MONTHS_DE } from '../data/habitats';
+const species = await allSpecies();
+const notes = [
+  'The lake is at its fullest. Rafts of tufted ducks, pochards and coots lie offshore, goldeneyes begin to display and loons fish far out. In the bare park the first great tits and nuthatches are already singing, and woodpeckers drum on mild mornings.',
+  'The winter ducks are still here and starting to pair. Tawny owls call at dusk, woodpeckers drum in earnest, and the first red kites are back over the meadows.',
+  'The turn of the year. Winter visitors thin out week by week while chaffinches, robins and blackbirds reach full song. Reed buntings return to the reed beds, and the first blackcaps arrive at the end of the month.',
+  'Swallows arrive, grebes dance and swans build. The last loons and goldeneyes leave for the north, and at dawn every resident songbird is singing at once.',
+  'The peak of song. Reed warblers chatter from the reed beds and blackcaps from every thicket; there are nests in every hedge, hole and reed clump.',
+  'The month of young birds: striped grebe chicks riding on backs, cygnets, strings of ducklings. Kites and buzzards hunt over the first mown meadows. Song begins to fade toward the end of the month.',
+  'High summer is quiet. Yellowhammers still sing through the heat, swallows hunt low over the meadows, and the lake belongs to families of grebes, swans and coots.',
+  'The quietest month for song. Swallows line the wires before leaving, reed warblers slip away south, and the first autumn migrants pass through.',
+  'A month of departures. Swallows and warblers leave, jays begin ferrying acorns across the park, and the first great egrets appear in the meadows.',
+  'The lake fills again. Diving ducks and cormorants build up, the first loons arrive, and kingfishers move to the lakeshore. Robins sing their thin autumn song and tawny owls start calling.',
+  'Winter numbers build into the thousands. Loons, goldeneyes and goosanders are out on open water, great egrets stand in the fields, and goldcrests travel with the tit flocks.',
+  'Midwinter, and the lake\'s great gathering. Scan from the jetty on a calm, grey morning. In the bare oaks, nuthatches, treecreepers and woodpeckers are easier to see than at any other time.',
+];
+---
+<Base title="What's around this month" description="A month-by-month calendar of the birds around Bernried am Starnberger See: who is present, singing, breeding or passing through." current="calendar">
+  <div data-calendar>
+    <header class="page-head wrap">
+      <span class="label">The calendar</span>
+      <h1>Around in <span data-month-name>{MONTHS[0]}</span></h1>
+      <p class="names"><span class="de" lang="de" data-month-de>{MONTHS_DE[0]}</span></p>
+    </header>
+    <div class="wrap">
+      <div class="months" role="tablist" aria-label="Month">
+        {MONTHS.map((m, i) => <button type="button" role="tab" class="month" data-month={i + 1} aria-selected="false" aria-label={m}><span>{MONTHS_SHORT[i]}</span><i data-bar style="--h:0"></i></button>)}
+      </div>
+      {notes.map((n, i) => <p class="note narrow" data-note={i + 1} hidden>{n}</p>)}
+      <div class="tools">
+        <ul class="chips" role="group" aria-label="Show">
+          <li><button class="chip" type="button" data-mode="present" aria-pressed="true">Here now <b data-n="present"></b></button></li>
+          <li><button class="chip" type="button" data-mode="voice" aria-pressed="false">In voice <b data-n="voice"></b></button></li>
+          <li><button class="chip" type="button" data-mode="breeding" aria-pressed="false">Breeding <b data-n="breeding"></b></button></li>
+          <li><button class="chip" type="button" data-mode="passage" aria-pressed="false">On passage <b data-n="passage"></b></button></li>
+        </ul>
+        <p class="label away-line" data-away-line></p>
+      </div>
+      <ul class="card-grid">
+        {species.map((s) => <li><SpeciesCard species={s} /></li>)}
+      </ul>
+      <p class="none aside" hidden>Nothing to report under this heading this month.</p>
+    </div>
+  </div>
+</Base>
+<style>
+  .page-head { padding-bottom: 1rem; }
+  .page-head .de { font-size: 1.6rem; }
+  .months { display: grid; grid-template-columns: repeat(12, 1fr); border-block: 1px solid var(--rule); margin-top: 0.5rem; }
+  .month { font: inherit; background: none; border: 0; border-right: 1px solid color-mix(in srgb, var(--rule) 50%, transparent); padding: 0.5rem 0 0.4rem; cursor: pointer; color: var(--ink-soft); display: grid; gap: 0.3rem; justify-items: center; transition: background 0.3s, color 0.3s; }
+  .month:last-child { border-right: 0; }
+  .month span { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; }
+  .month i { display: block; width: 60%; height: 2.4rem; position: relative; }
+  .month i::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--h) * 100%); background: var(--moss); opacity: 0.45; transition: height 0.8s var(--ease), background 0.3s, opacity 0.3s; border-top: 1px solid var(--ink); }
+  .month:hover { background: color-mix(in srgb, var(--paper-light) 70%, transparent); color: var(--ink); }
+  .month[aria-selected='true'] { background: var(--paper-light); color: var(--rust-deep); font-weight: 600; box-shadow: inset 0 -3px 0 var(--rust-deep); }
+  .month[aria-selected='true'] i::after { background: var(--rust); opacity: 0.85; }
+  .month.is-today span::after { content: ' •'; color: var(--rust); }
+  .note { font-family: var(--display); font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.4; text-align: center; margin: 2rem auto 0.5rem; font-style: italic; }
+  .tools { display: flex; flex-wrap: wrap; gap: 0.8rem 2rem; justify-content: space-between; align-items: center; margin: 2rem 0 1.8rem; }
+  .chip b { font-weight: 500; opacity: 0.7; margin-left: 0.25rem; }
+  .away-line { margin: 0; text-transform: none; letter-spacing: 0.02em; font-size: 0.88rem; font-style: italic; }
+  .none { text-align: center; padding: 3rem 0; }
+  @media (max-width: 640px) { .months { grid-template-columns: repeat(6, 1fr); } .month:nth-child(6) { border-right: 0; } .month:nth-child(-n + 6) { border-bottom: 1px solid color-mix(in srgb, var(--rule) 50%, transparent); } .month i { height: 1.6rem; } }
+</style>

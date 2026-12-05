@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import LocalMap from '../components/LocalMap.astro';
+import { allSpecies, url, src } from '../lib/site';
+import { spots } from '../data/places';
+const species = await allSpecies();
+const bySpot = Object.fromEntries(spots.map((p) => [p.id, species.filter((s) => s.spots.some((x) => x.place === p.id)).map((s) => ({ s, note: s.spots.find((x) => x.place === p.id)!.note }))]));
+---
+<Base title="Local map" description="A hand-drawn map of Bernried and the western shore of the Starnberger See with twelve places to watch birds, from the Karpfenwinkel reed beds to the Osterseen." current="map">
+  <header class="page-head wrap">
+    <span class="label">The local map</span>
+    <h1>Bernried &amp; the western shore</h1>
+    <p class="lede">Twelve places within a short walk, bike ride or train stop of the village. Choose a place to see its birds, or a bird to see its places.</p>
+  </header>
+  <div class="wrap lm" data-localmap-root>
+    <div class="lm-map"><div class="plate-frame"><LocalMap interactive id="lm" /></div>
+      <p class="credit">Shorelines, reserve boundaries and positions from <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors (ODbL). Tree symbols are decorative.</p>
+    </div>
+    <div class="lm-side">
+      <label class="pick"><span class="label">Find a bird</span>
+        <select data-species-pick><option value="">All birds</option>{species.map((s) => <option value={s.id} data-spots={s.spots.map((x) => x.place).join(' ')}>{s.names.en} · {s.names.de}</option>)}</select>
+      </label>
+      <p class="hint aside" data-hint>Select a numbered place on the map.</p>
+      {spots.map((p) => (
+        <section class="panel" data-panel={p.id} hidden>
+          <p class="label"><span class="n">{p.n}</span>{p.kind}</p>
+          <h2>{p.name}</h2>
+          {p.de && p.de !== p.name && <p class="names"><span class="de" lang="de">{p.de}</span></p>}
+          <p>{p.blurb}</p>
+          <p class="access">{p.access}</p>
+          <p class="coords label">{p.lat.toFixed(4)}° N, {p.lon.toFixed(4)}° E · <a href={`https://www.openstreetmap.org/${p.osm}`} rel="noopener">OpenStreetMap</a></p>
+          <h3 class="label">Birds to look for here</h3>
+          <ul class="birds">
+            {bySpot[p.id].map(({ s, note }) => (
+              <li data-bird={s.id}>
+                <a href={url(`species/${s.id}/`)}>
+                  {s.photos[0] && <img src={src(s.photos[0], 350)} alt="" width="64" height="48" loading="lazy" />}
+                  <span><b>{s.names.en}</b> <i lang="de">{s.names.de}</i><br /><small>{note}</small></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <ol class="spot-index">
+        {spots.map((p) => <li><button type="button" data-goto={p.id}><span class="n">{p.n}</span><span><b>{p.name}</b><small>{p.kind}</small></span></button></li>)}
+      </ol>
+    </div>
+  </div>
+</Base>
+<style>
+  .lm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
+  .lm-map { position: sticky; top: 1rem; max-width: 34rem; justify-self: end; width: 100%; }
+  .lm-map .credit { margin-top: 0.6rem; }
+  .pick { display: grid; gap: 0.3rem; margin-bottom: 1.4rem; }
+  .pick select { font: inherit; font-family: var(--display); font-size: 1.15rem; background: var(--paper-light); border: 1px solid var(--rule); border-radius: 2px; padding: 0.4rem 0.6rem; color: var(--ink); max-width: 24rem; }
+  .n { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--rust-deep); color: var(--paper-light); font-size: 0.82rem; font-weight: 600; letter-spacing: 0; margin-right: 0.6rem; flex: none; }
+  .panel { border-top: 1px solid var(--rule); padding-top: 1.2rem; margin-bottom: 2rem; animation: rise 0.6s var(--ease); }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+  .panel h2 { margin: 0.5rem 0 0.2rem; }
+  .panel .de { font-size: 1.2rem; }
+  .panel > p { max-width: 34rem; }
+  .access { font-style: italic; color: var(--ink-soft); }
+  .coords { margin-bottom: 1.4rem; }
+  .birds { list-style: none; padding: 0; margin: 0.7rem 0 0; display: grid; gap: 0.2rem; }
+  .birds a { display: grid; grid-template-columns: 64px 1fr; gap: 0.9rem; align-items: center; text-decoration: none; color: inherit; padding: 0.4rem 0.4rem; border-radius: 2px; }
+  .birds a:hover { background: color-mix(in srgb, var(--paper-light) 80%, transparent); }
+  .birds img { width: 64px; height: 48px; object-fit: cover; border: 1px solid var(--rule); }
+  .birds b { font-family: var(--display); font-size: 1.2rem; font-weight: 500; }
+  .birds i { font-family: var(--display); color: var(--rust-deep); font-weight: 600; font-style: normal; }
+  .birds small { color: var(--ink-soft); font-size: 0.88rem; line-height: 1.3; display: inline-block; }
+  .birds li.is-pick a { background: var(--paper-light); box-shadow: inset 3px 0 0 var(--rust); }
+  .spot-index { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); columns: 2; column-gap: 1.5rem; padding-top: 1rem; }
+  .spot-index button { font: inherit; background: none; border: 0; padding: 0.35rem 0; cursor: pointer; display: flex; align-items: center; text-align: left; color: var(--ink); width: 100%; break-inside: avoid; }
+  .spot-index b { font-family: var(--display); font-size: 1.12rem; font-weight: 500; display: block; line-height: 1.15; }
+  .spot-index small { color: var(--ink-soft); font-size: 0.8rem; }
+  .spot-index button:hover b { color: var(--rust-deep); }
+  .spot-index li.is-faded { opacity: 0.35; }
+  @media (max-width: 900px) { .lm { grid-template-columns: 1fr; } .lm-map { position: static; justify-self: center; } .spot-index { columns: 1; } }
+</style>

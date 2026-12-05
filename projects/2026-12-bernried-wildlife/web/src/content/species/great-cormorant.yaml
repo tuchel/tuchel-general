@@ -1,0 +1,45 @@
+group: bird
+names:
+  en: Great Cormorant
+  de: Kormoran
+  deNote: From the Latin corvus marinus, "sea raven".
+  dePronunciation: kor-mo-RAHN
+  scientific: Phalacrocorax carbo
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Suliformes
+  family: Phalacrocoracidae
+  familyCommon: Cormorants
+  genus: Phalacrocorax
+habitats: [lake]
+status: resident
+statusNote: Recorded all year, most often from October to March.
+size:
+  lengthCm: [80, 100]
+  wingspanCm: [130, 160]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [10, 11, 12, 1, 2]
+  breeding: [4, 5, 6, 7]
+  voice: []
+  passage: [10, 11, 3]
+text:
+  recognise: A large, dark, reptilian waterbird with a long hooked bill and a thick neck. It swims very low, sometimes with only neck and head showing, and flies in lines or V-formations with slow, goose-like beats.
+  find: On posts, buoys and bare trees along the shore, often standing with wings held half open. On the water it leaps forward into each dive and stays under for half a minute or more.
+  fact: Its plumage is less water-repellent than a duck's. That makes the bird less buoyant and a better underwater hunter, and it is why cormorants stand about with their wings spread out to dry.
+voiceNote: Silent away from colonies, where it gives deep, guttural croaks.
+spots:
+  - place: steg
+    note: Birds dry their wings on posts and buoys near the jetty.
+  - place: park
+    note: Lines of cormorants fly low along the shore at dawn and dusk.
+  - place: seeshaupt
+    note: Fishing groups in the southern bay.
+sources:
+  - title: "Wikipedia: Great cormorant"
+    url: https://en.wikipedia.org/wiki/Great_cormorant
+  - title: "GBIF: Phalacrocorax carbo, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2481890
+  - title: "Birdingplaces: Starnberger See (wintering waterbirds)"
+    url: https://www.birdingplaces.eu/de/birdingplaces/germany/starnberger-see

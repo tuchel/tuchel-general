@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Eurasian Reed Warbler
+  de: Teichrohrsänger
+  deLiteral: pond reed singer
+  dePronunciation: TYKH-rohr-zeng-er
+  scientific: Acrocephalus scirpaceus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Acrocephalidae
+  familyCommon: Reed warblers
+  genus: Acrocephalus
+habitats: [reed]
+status: summer
+statusNote: A summer visitor, here from late April to September; winters south of the Sahara.
+size:
+  lengthCm: [12.5, 14]
+  wingspanCm: [17, 21]
+phenology:
+  present: [4, 5, 6, 7, 8, 9]
+  peak: [5, 6, 7]
+  breeding: [5, 6, 7, 8]
+  voice: [5, 6, 7]
+  passage: [4, 9]
+text:
+  recognise: A plain, slim warbler, warm brown above and buff-white below, with a long sloping forehead and a fine bill. It has no striking marks at all; the habitat and the song identify it.
+  find: Listen at the reed belts from May. The song comes from inside the stems, and with patience the singer appears, sidling up a reed with one foot above the other. It is rarely seen away from reeds.
+  fact: The nest is a deep cup woven around three or four reed stems, so that it rides up and down with them in the wind. Reed warblers are among the most frequent foster parents of the cuckoo.
+voiceNote: A steady, unhurried chatter of repeated notes, "trett-trett-trett, tiri-tiri, trek-trek", kept up for minutes on end.
+spots:
+  - place: karpfenwinkel
+    note: The largest reed beds near Bernried; listen from the shore path in May and June.
+  - place: seeshaupt
+    note: Reed fringes around the southern bay.
+  - place: osterseen
+    note: Reed-lined moor lakes south of Seeshaupt.
+sources:
+  - title: "Wikipedia: Common reed warbler"
+    url: https://en.wikipedia.org/wiki/Common_reed_warbler
+  - title: "GBIF: Acrocephalus scirpaceus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2493118

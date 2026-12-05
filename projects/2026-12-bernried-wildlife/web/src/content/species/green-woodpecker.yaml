@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: European Green Woodpecker
+  de: Grünspecht
+  deLiteral: green woodpecker
+  dePronunciation: GRUEN-shpekht
+  scientific: Picus viridis
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Piciformes
+  family: Picidae
+  familyCommon: Woodpeckers
+  genus: Picus
+habitats: [park, meadow]
+status: resident
+statusNote: Resident; loudest from February to May.
+size:
+  lengthCm: [31, 33]
+  wingspanCm: [40, 42]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [4, 5, 6, 7]
+  voice: [2, 3, 4, 5, 6]
+  passage: []
+text:
+  recognise: A large woodpecker in moss green, with a crimson crown, a black mask around a pale eye and a yellow rump that glows when it flies away. It is as often on the ground as in a tree.
+  find: "On short grass under old trees: park lawns, orchards and meadow edges, where it hops about probing for ants. More often heard than seen; the ringing laugh carries across the whole park."
+  fact: It lives almost entirely on ants. The tongue is sticky, barbed at the tip and so long, around ten centimeters, that when retracted it wraps over the top of the skull. Unlike its relatives it rarely drums.
+voiceNote: A loud, laughing series, "klü-klü-klü-klü-klü", falling slightly toward the end.
+spots:
+  - place: park
+    note: Feeds on the park meadows between the old trees.
+  - place: buchheim
+    note: Lawns and old trees at Höhenried.
+  - place: bahnhof
+    note: Meadow edges and orchards west of the village.
+sources:
+  - title: "Wikipedia: European green woodpecker"
+    url: https://en.wikipedia.org/wiki/European_green_woodpecker
+  - title: "GBIF: Picus viridis, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2478523

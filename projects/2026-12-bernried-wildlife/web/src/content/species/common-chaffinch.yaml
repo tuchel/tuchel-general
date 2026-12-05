@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Common Chaffinch
+  de: Buchfink
+  deLiteral: beech finch
+  dePronunciation: BOOKH-fink
+  scientific: Fringilla coelebs
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Fringillidae
+  familyCommon: Finches
+  genus: Fringilla
+habitats: [park, forest]
+status: resident
+statusNote: One of the commonest birds; northern migrants pass through and join winter flocks.
+size:
+  lengthCm: [14, 16]
+  wingspanCm: [24.5, 28.5]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [4, 5, 6, 7]
+  voice: [2, 3, 4, 5, 6, 7]
+  passage: [3, 10]
+text:
+  recognise: A sparrow-sized finch with two white wing bars and white outer tail feathers in every plumage. The spring male has a blue-grey crown and nape, a rust-pink face and breast and a chestnut back; the female is a soft olive-brown.
+  find: In every wood, park and garden. In winter, flocks feed on the ground under the park beeches, picking through fallen beech mast, which is where the German name comes from.
+  fact: Linnaeus named it coelebs, "bachelor", because in his native Sweden the females migrated south for the winter and left flocks of males behind. Chaffinch song also has regional dialects, learned by young males from their neighbors.
+voiceNote: A bright, accelerating rattle that tumbles downhill and ends in a flourish; also a sharp "pink".
+spots:
+  - place: park
+    note: Winter flocks feed under the beeches; song from every tree in spring.
+  - place: seeseiten
+    note: Mixed forest along the southern shore.
+  - place: kloster
+    note: Gardens and paths around the monastery.
+sources:
+  - title: "Wikipedia: Eurasian chaffinch"
+    url: https://en.wikipedia.org/wiki/Eurasian_chaffinch
+  - title: "GBIF: Fringilla coelebs, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2494422

@@ -1,0 +1,56 @@
+group: bird
+names:
+  en: Common Kingfisher
+  de: Eisvogel
+  deLiteral: ice bird
+  deNote: Whether the name began as "ice" or as "Eisen", iron, for the metallic sheen, is an old argument.
+  dePronunciation: ICE-foh-gel
+  scientific: Alcedo atthis
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Coraciiformes
+  family: Alcedinidae
+  familyCommon: Kingfishers
+  genus: Alcedo
+habitats: [reed, lake]
+status: resident
+statusNote: Present all year; most often recorded along the shore from October to January.
+size:
+  lengthCm: [16, 18]
+  wingspanCm: [24, 26]
+phenology:
+  present: &a1
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+  peak: [10, 11, 12, 1]
+  breeding: [4, 5, 6, 7, 8]
+  voice: *a1
+  passage: []
+text:
+  recognise: Smaller than expected, barely larger than a sparrow, with a big head and a long dagger bill. The underside is orange, the upper side blue-green, with a streak of electric turquoise down the back that flashes when the bird flies away. Females have a red base to the lower bill.
+  find: "Learn the call first: a thin, piercing whistle. Then look low over the water for a blue spark flying dead straight along the shore. It fishes from posts, overhanging branches and reed stems, and autumn and winter bring birds to the lakeshore, jetties and boathouses."
+  fact: The blue is not a pigment. The feathers are built of microscopic sponge-like structures that scatter blue light, which is why the color shifts between turquoise and cobalt as the bird turns. The orange underneath is ordinary pigment.
+voiceNote: A sharp, high whistle, "tsiii", often doubled, given in flight.
+spots:
+  - place: park
+    note: Fishes from overhanging branches along the natural park shore.
+  - place: karpfenwinkel
+    note: Perches on reed stems and posts in the bay.
+  - place: kloster
+    note: Boathouses and jetties near the monastery in autumn and winter.
+sources:
+  - title: "Wikipedia: Common kingfisher"
+    url: https://en.wikipedia.org/wiki/Common_kingfisher
+  - title: "GBIF: Alcedo atthis, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2475532

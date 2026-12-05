@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Mute Swan
+  de: Höckerschwan
+  deLiteral: knob swan
+  dePronunciation: HER-ker-shvahn
+  scientific: Cygnus olor
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Anseriformes
+  family: Anatidae
+  familyCommon: Ducks, geese and swans
+  genus: Cygnus
+habitats: [lake, reed]
+status: resident
+statusNote: Present all year; pairs hold territories from March and gather in loose flocks in winter.
+size:
+  lengthCm: [125, 160]
+  wingspanCm: [200, 240]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [10, 11, 12, 1, 2]
+  breeding: [4, 5, 6, 7, 8]
+  voice: []
+  passage: []
+text:
+  recognise: "The largest bird on the lake: all white, with an orange bill and a black knob at its base, and a neck held in a graceful S. Young birds are grey-brown with a grey bill for their first year."
+  find: Anywhere along the shore, at any time. Pairs build their great mound nests in the reed belt in April, and the grey cygnets follow their parents along the reed edge all summer.
+  fact: "It is not mute: it hisses, snorts and grunts. The sound it is known for is not a voice at all but its wings, which throb with a loud, singing hum on every beat in flight."
+voiceNote: Hisses and soft grunts; in flight the wings make a rhythmic, humming throb.
+spots:
+  - place: kloster
+    note: Swans gather at the village shore in every season.
+  - place: karpfenwinkel
+    note: Nests in the reed belt; keep a respectful distance from April to June.
+  - place: steg
+    note: Often loafing beside the jetty.
+sources:
+  - title: "Wikipedia: Mute swan"
+    url: https://en.wikipedia.org/wiki/Mute_swan
+  - title: "GBIF: Cygnus olor, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2498343

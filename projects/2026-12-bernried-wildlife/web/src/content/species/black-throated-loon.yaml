@@ -1,0 +1,45 @@
+group: bird
+names:
+  en: Black-throated Loon
+  de: Prachttaucher
+  deLiteral: splendor diver
+  dePronunciation: PRAKHT-tow-kher
+  scientific: Gavia arctica
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Gaviiformes
+  family: Gaviidae
+  familyCommon: Loons
+  genus: Gavia
+habitats: [lake]
+status: winter
+statusNote: A winter visitor from northern breeding lakes, recorded mainly from October to March.
+size:
+  lengthCm: [58, 73]
+  wingspanCm: [100, 130]
+phenology:
+  present: [10, 11, 12, 1, 2, 3, 4]
+  peak: [11, 12, 1]
+  breeding: []
+  voice: []
+  passage: [10, 11, 4]
+text:
+  recognise: A big, heavy diver that swims low with its straight, dagger-shaped bill held level. Winter birds are dark grey above and clean white below, with a sharp border down the side of the neck and a white patch on the flank at the waterline. The checkered back and black throat of the German name belong to the breeding plumage, which is seldom seen here.
+  find: Far out on open water between November and January, usually alone or in loose groups. Use a telescope from the steamer jetty or the park shore on a calm day; the southern basin toward Seeshaupt is the classic stretch. Loons dive for a minute or more and travel far under water, so keep watching the same patch.
+  fact: The legs sit so far back on the body that a loon is superb under water and almost helpless on land; it comes ashore only to nest, at the very edge of northern lakes.
+voiceNote: Silent in winter. On its breeding lakes it gives a long, wailing call that carries for kilometers.
+spots:
+  - place: steg
+    note: The best all-round viewpoint over open water; bring a telescope.
+  - place: seeseiten
+    note: Quiet shore facing the southern basin.
+  - place: seeshaupt
+    note: The southern bay is known for wintering loons and sea ducks.
+sources:
+  - title: "Wikipedia: Black-throated loon"
+    url: https://en.wikipedia.org/wiki/Black-throated_loon
+  - title: "GBIF: Gavia arctica, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2481959
+  - title: "Birdingplaces: Starnberger See (wintering waterbirds)"
+    url: https://www.birdingplaces.eu/de/birdingplaces/germany/starnberger-see

@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Red Kite
+  de: Rotmilan
+  deLiteral: red kite
+  dePronunciation: ROHT-mee-lahn
+  scientific: Milvus milvus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Accipitriformes
+  family: Accipitridae
+  familyCommon: Hawks, kites and eagles
+  genus: Milvus
+habitats: [meadow]
+status: resident
+statusNote: Recorded in every month; many leave for Spain in autumn and return in February.
+size:
+  lengthCm: [60, 70]
+  wingspanCm: [150, 180]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [3, 4, 5, 6, 7]
+  breeding: [4, 5, 6, 7]
+  voice: [3, 4, 5, 6]
+  passage: [2, 3, 10]
+text:
+  recognise: A large, long-winged raptor in rust red, with a pale grey head, a white window near each black wingtip, and a long, deeply forked tail that it twists like a rudder as it steers.
+  find: Sailing low and loose-winged over open farmland west of the village. Freshly mown meadows draw it in at once, often with buzzards alongside.
+  fact: This is very nearly a European endemic, and Germany holds about half of the world's breeding pairs. No other bird gives the country so large a share of responsibility for a species.
+voiceNote: A thin, whistling "weee-oo, ee-oo, ee-oo", rising and falling.
+spots:
+  - place: bahnhof
+    note: Hunts over the meadows, especially after mowing.
+  - place: filz
+    note: Drifts over the open bog and its meadows.
+  - place: nussberger
+    note: Open country around the pond.
+sources:
+  - title: "Wikipedia: Red kite"
+    url: https://en.wikipedia.org/wiki/Red_kite
+  - title: "GBIF: Milvus milvus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5229168

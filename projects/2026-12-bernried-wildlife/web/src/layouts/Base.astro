@@ -1,0 +1,86 @@
+---
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/cormorant-garamond/400-italic.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource-variable/eb-garamond';
+import '@fontsource-variable/eb-garamond/wght-italic.css';
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import { url, allSpecies, src } from '../lib/site';
+
+interface Props { title?: string; description?: string; current?: string; wide?: boolean }
+const { title, description = 'An illustrated field journal of the birds around Bernried am Starnberger See and across Bavaria: habitats, songs, seasons and maps.', current = '' } = Astro.props;
+const fullTitle = title ? `${title} · Bernried Field Journal` : 'Bernried Field Journal · Wildlife of the Starnberger See shore';
+const nav = [
+  ['habitats', 'Habitats', url('#habitats')],
+  ['species', 'Species', url('species/')],
+  ['calendar', 'This month', url('calendar/')],
+  ['map', 'Local map', url('map/')],
+  ['bavaria', 'Bavaria', url('bavaria/')],
+  ['tree', 'Family tree', url('tree/')],
+];
+const species = await allSpecies();
+const searchIndex = species.map((s) => ({ id: s.id, en: s.names.en, de: s.names.de, lit: s.names.deLiteral ?? '', sci: s.names.scientific, fam: s.taxonomy.familyCommon, img: s.photos[0] ? src(s.photos[0], 350) : '' }));
+const pageTurn = {
+  forwards: { old: { name: 'leaf-out', duration: '0.32s', easing: 'ease-in', fillMode: 'both' }, new: { name: 'leaf-in', duration: '0.62s', easing: 'cubic-bezier(0.22,0.61,0.36,1)', fillMode: 'both' } },
+  backwards: { old: { name: 'leaf-out-back', duration: '0.32s', easing: 'ease-in', fillMode: 'both' }, new: { name: 'leaf-in-back', duration: '0.62s', easing: 'cubic-bezier(0.22,0.61,0.36,1)', fillMode: 'both' } },
+};
+---
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f4ecd9" />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <script is:inline>document.documentElement.classList.remove('no-js');</script>
+    <ClientRouter />
+  </head>
+  <body data-base={url()}>
+    <a class="visually-hidden" href="#main">Skip to content</a>
+    <header class="site-head" transition:persist="head">
+      <a class="wordmark" href={url()} aria-label="Bernried Field Journal, home">
+        <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="24" cy="24" r="22" stroke-width="1" />
+          <circle cx="24" cy="24" r="19.5" stroke-width="0.5" />
+          <path d="M9 31c5-1.5 8 1.500 12 0s8-1.500 12 0 5 1 6 .6" stroke-width="1" />
+          <path d="M13 35.500c4-1 6 1 9 0s6-1 9 0" stroke-width="0.8" />
+          <path d="M15 27.500c1-6.500 5-9 9.500-9.500 1.500-3.500 4-5.500 6.500-5.500.4 1.500-.3 3-1.200 4.200L35 17.500l-4.500 1.800c1.200 4-1 7.500-5.500 8.200z" fill="#f4ecd9" />
+          <path d="M19 24.500c2.500-.5 5-1.800 6.500-4" stroke-width="0.9" />
+          <circle cx="29.300" cy="15.300" r="0.5" fill="currentColor" />
+        </svg>
+        <span><b>Bernried Field Journal</b><span>Wildlife of the Starnberger See shore</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        {nav.map(([id, label, href]) => <a href={href} data-nav={id}>{label}</a>)}
+      </nav>
+      <button class="search-btn" type="button" data-search-open aria-haspopup="dialog">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="6.800" cy="6.800" r="4.800" /><path d="M10.500 10.500 15 15" stroke-linecap="round" /></svg>
+        Search <kbd>/</kbd>
+      </button>
+    </header>
+
+    <main id="main" data-current={current} transition:animate={pageTurn}>
+      <slot />
+    </main>
+
+    <footer class="site-foot">
+      <p>Bernried Field Journal. Photographs, plates and recordings are the work of their authors, used under open licenses and credited beside each item. Occurrence data from GBIF.</p>
+      <p><a href={url('credits/')}>Credits &amp; sources</a></p>
+    </footer>
+
+    <dialog class="search" data-search aria-label="Search species">
+      <input type="search" placeholder="Kingfisher, Eisvogel, Alcedo…" aria-label="Search by English, German or scientific name" autocomplete="off" spellcheck="false" />
+      <ul role="listbox"></ul>
+      <div class="hint"><span>English · Deutsch · Latin</span><span>Enter to open · Esc to close</span></div>
+    </dialog>
+    <script type="application/json" id="search-index" set:html={JSON.stringify(searchIndex)} />
+    <script>
+      import '../scripts/app.ts';
+    </script>
+  </body>
+</html>

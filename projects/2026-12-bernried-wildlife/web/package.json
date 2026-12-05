@@ -1,0 +1,31 @@
+{
+  "name": "bernried-wildlife",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "validate": "node ../scripts/validate.mjs",
+    "build": "node ../scripts/validate.mjs && astro build",
+    "preview": "astro preview",
+    "fetch": "node ../scripts/fetch-media.mjs && node ../scripts/fetch-occurrences.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/eb-garamond": "^5.3.0",
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "astro": "^7.4.14",
+    "d3": "^7.9.2",
+    "gsap": "^3.15.1",
+    "maplibre-gl": "^6.21.0"
+  },
+  "devDependencies": {
+    "@mapbox/vector-tile": "^3.0.0",
+    "@types/d3": "^7.4.3",
+    "adm-zip": "^0.6.1",
+    "pbf": "^5.2.1",
+    "shapefile": "^0.6.6",
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2",
+    "yaml": "^2.9.1"
+  }
+}

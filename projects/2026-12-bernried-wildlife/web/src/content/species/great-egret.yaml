@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Great Egret
+  de: Silberreiher
+  deLiteral: silver heron
+  dePronunciation: ZIL-ber-rye-er
+  scientific: Ardea alba
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Pelecaniformes
+  family: Ardeidae
+  familyCommon: Herons
+  genus: Ardea
+habitats: [reed, meadow]
+status: winter
+statusNote: A visitor outside the breeding season, recorded mainly from October to February.
+size:
+  lengthCm: [85, 100]
+  wingspanCm: [145, 170]
+phenology:
+  present: [9, 10, 11, 12, 1, 2, 3, 4]
+  peak: [11, 12, 1]
+  breeding: []
+  voice: []
+  passage: [9, 10, 3]
+text:
+  recognise: A heron the size of the grey heron but entirely white, with a very long, kinked neck, black legs and, in winter, a yellow bill. Nothing else here is so large and so white except a swan, which never stands on stilts.
+  find: In autumn and winter, look for a white figure standing in the meadows and damp fields west of the village, or at the edge of a reed bed. It often keeps company with grey herons.
+  fact: Around 1900 its long breeding plumes were worth more than their weight in gold to the hat trade, and the species was nearly wiped out. The campaign to stop the plume trade launched modern bird protection, and the egret has since returned across central Europe.
+voiceNote: A low, dry croak when flushed; otherwise silent.
+spots:
+  - place: bahnhof
+    note: Hunts voles in the open meadows in winter.
+  - place: karpfenwinkel
+    note: Stands at the reed edge.
+  - place: osterseen
+    note: Shallow margins of the moor lakes.
+sources:
+  - title: "Wikipedia: Great egret"
+    url: https://en.wikipedia.org/wiki/Great_egret
+  - title: "GBIF: Ardea alba, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/9752617

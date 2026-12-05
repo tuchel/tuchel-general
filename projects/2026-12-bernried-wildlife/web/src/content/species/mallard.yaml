@@ -1,0 +1,55 @@
+group: bird
+names:
+  en: Mallard
+  de: Stockente
+  deNote: The origin of "Stock" is disputed; one reading ties it to the pollarded trees and stumps where ducks sometimes nest.
+  dePronunciation: SHTOCK-en-teh
+  scientific: Anas platyrhynchos
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Anseriformes
+  family: Anatidae
+  familyCommon: Ducks, geese and swans
+  genus: Anas
+habitats: [lake, reed]
+status: resident
+statusNote: Common all year; winter brings extra birds from the north and east.
+size:
+  lengthCm: [50, 65]
+  wingspanCm: [81, 98]
+phenology:
+  present: &a1
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+  peak: [10, 11, 12, 1, 2, 3]
+  breeding: [3, 4, 5, 6, 7]
+  voice: *a1
+  passage: []
+text:
+  recognise: The familiar duck. The drake has a glossy green head, a white collar, a chestnut breast and a curled black tail feather; the duck is streaked brown. Both show a blue wing panel edged with white.
+  find: Along every stretch of shore, in harbors and on park ponds. Unlike the diving ducks out on the lake, mallards dabble in the shallows and up-end with their tails in the air.
+  fact: Nearly every breed of domestic duck descends from the mallard. Only the female gives the loud, descending quack; the drake manages a quiet, rasping "rehb".
+voiceNote: The female's loud "quack-quack-quack", falling in pitch.
+spots:
+  - place: kloster
+    note: Always present along the village shore.
+  - place: steg
+    note: Dabbling in the shallows beside the jetty.
+  - place: karpfenwinkel
+    note: Feeds along the reed edge.
+sources:
+  - title: "Wikipedia: Mallard"
+    url: https://en.wikipedia.org/wiki/Mallard
+  - title: "GBIF: Anas platyrhynchos, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/9761484

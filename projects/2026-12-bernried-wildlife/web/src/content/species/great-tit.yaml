@@ -1,0 +1,44 @@
+group: bird
+names:
+  en: Great Tit
+  de: Kohlmeise
+  deLiteral: coal tit
+  deNote: For the coal-black head. The English "Coal Tit" is another species, the Tannenmeise.
+  dePronunciation: KOHL-my-zeh
+  scientific: Parus major
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Paridae
+  familyCommon: Tits
+  genus: Parus
+habitats: [park, forest]
+status: resident
+statusNote: Abundant all year; sings from the first bright days of January.
+size:
+  lengthCm: [13.5, 15]
+  wingspanCm: [22.5, 25.5]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [4, 5, 6, 7]
+  voice: [1, 2, 3, 4, 5, 6]
+  passage: []
+text:
+  recognise: "The largest tit: a glossy black head with big white cheeks, a moss-green back and a yellow underside split by a black stripe down the middle. The stripe is broad on males and thin on females."
+  find: Everywhere there are trees, from the park oaks to garden feeders. It is bold and curious and usually the first bird to investigate a visitor.
+  fact: It has one of the largest repertoires of any European songbird, and a strange call in the woods often turns out to be a great tit. Males with broader black stripes rank higher and are preferred by females.
+voiceNote: A bright, seesawing two-note song, "tea-cher, tea-cher, tea-cher", with countless variations.
+spots:
+  - place: park
+    note: Abundant throughout the park.
+  - place: kloster
+    note: Gardens and old trees around the monastery.
+  - place: seeseiten
+    note: Forest edge along the southern shore.
+sources:
+  - title: "Wikipedia: Great tit"
+    url: https://en.wikipedia.org/wiki/Great_tit
+  - title: "GBIF: Parus major, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/9705453
