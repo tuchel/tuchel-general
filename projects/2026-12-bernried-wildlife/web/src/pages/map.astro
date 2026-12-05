@@ -13,7 +13,8 @@ const bySpot = Object.fromEntries(spots.map((p) => [p.id, species.filter((s) => 
     <p class="lede">Twelve places within a short walk, bike ride or train stop of the village. Choose a place to see its birds, or a bird to see its places.</p>
   </header>
   <div class="wrap lm" data-localmap-root>
-    <div class="lm-map"><div class="plate-frame"><LocalMap interactive id="lm" /></div>
+    <div class="lm-map"><div class="plate-frame" data-map-pan><LocalMap interactive id="lm" /></div>
+      <p class="swipe label" aria-hidden="true">← Swipe the map sideways →</p>
       <p class="credit">Shorelines, reserve boundaries and positions from <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors (ODbL). Tree symbols are decorative, and the railway is drawn schematically between its stations.</p>
     </div>
     <div class="lm-side">
@@ -77,4 +78,13 @@ const bySpot = Object.fromEntries(spots.map((p) => [p.id, species.filter((s) => 
   .spot-index button:hover b { color: var(--rust-deep); }
   .spot-index li.is-faded { opacity: 0.35; }
   @media (max-width: 900px) { .lm { grid-template-columns: minmax(0, 1fr); } .lm-map { position: static; justify-self: center; } .spot-index { columns: 1; } }
+  .swipe { display: none; text-align: center; margin: 0.7rem 0 0; }
+  @media (max-width: 700px) {
+    /* The map is drawn larger than the screen so that labels and pins stay legible and easy to tap. */
+    .lm-map .plate-frame { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 0.45rem; }
+    .lm-map .plate-frame::-webkit-scrollbar { display: none; }
+    .lm-map .plate-frame::before { display: none; }
+    .lm-map :global(.localmap) { width: 172%; max-width: none; }
+    .swipe { display: block; }
+  }
 </style>

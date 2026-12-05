@@ -20,16 +20,25 @@ export function initLocalMap(_reduced: boolean) {
     history.replaceState(history.state, '', params.toString() ? `?${params}` : location.pathname);
     if (scroll && window.matchMedia('(max-width: 900px)').matches) panels.find((p) => !p.hidden)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
+  // On a phone the map is wider than its frame: bring the chosen place to the middle.
+  const pan = root.querySelector<HTMLElement>('[data-map-pan]');
+  const center = (smooth: boolean) => {
+    if (!pan || pan.scrollWidth <= pan.clientWidth + 1) return;
+    const dot = spots.find((s) => s.dataset.spot === active)?.querySelector('.dot'); if (!dot) return;
+    const d = dot.getBoundingClientRect(), f = pan.getBoundingClientRect();
+    pan.scrollTo({ left: pan.scrollLeft + d.left + d.width / 2 - f.left - f.width / 2, behavior: smooth ? 'smooth' : 'auto' });
+  };
   const select = (id: string, scroll = true) => { active = id; render(scroll); };
   spots.forEach((s) => {
     s.addEventListener('click', () => select(s.dataset.spot!));
     s.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(s.dataset.spot!); } });
   });
   index.forEach((b) => b.addEventListener('click', () => select(b.dataset.goto!)));
-  pick.addEventListener('change', () => { bird = pick.value; const allowed = birdSpots(); if (allowed && !allowed.includes(active)) active = allowed[0] ?? ''; render(); });
+  pick.addEventListener('change', () => { bird = pick.value; const allowed = birdSpots(); if (allowed && !allowed.includes(active)) active = allowed[0] ?? ''; render(); center(!_reduced); });
   const q = new URLSearchParams(location.search);
   const wantBird = q.get('species'); if (wantBird && pick.querySelector(`option[value="${wantBird}"]`)) { pick.value = wantBird; bird = wantBird; }
   const wantPlace = q.get('place');
   active = wantPlace && spots.some((s) => s.dataset.spot === wantPlace) ? wantPlace : bird ? (birdSpots()?.[0] ?? '') : 'park';
   render();
+  center(false);
 }
