@@ -200,7 +200,7 @@ export function TuchelIndicator({ mode, scenario = HELD_SCENARIO, onPrice }: { m
           ...marks.map((v) => { const w = whatIf(v, next.mood, scenario.ndx); return { id: `tk${v}`, x1: mx(w.credit), x2: mx(w.credit), y1: ty - 5, y2: ty + 5, stroke: c('ink2') }; }),
           { id: 'm-ghost', x1: mx(LATEST.credit), y1: my(LATEST.mood), x2: mx(next.credit), y2: ty, stroke: c('ink'), dash: '3 3', width: 1.5 },
         ];
-        const latestBelow = Math.abs(next.credit - LATEST.credit) < 12 && Math.abs(next.mood - LATEST.mood) < 4;
+        const latestBelow = Math.abs(next.credit - LATEST.credit) < 30 && Math.abs(next.mood - LATEST.mood) < 4;
         // Price names on the track, each kept clear of the one before.
         const trackNames: Label[] = [];
         let lastX = -1e9;
