@@ -108,7 +108,7 @@ async function plate(sp) {
   if (!okLicence(info.licence)) throw new Error(`plate licence not open: ${info.title} (${info.licence})`);
   const ext = info.url.split('.').pop().toLowerCase();
   // Commons serves a JPEG rendition at the requested width; avoids pulling multi-hundred-MB scans.
-  const src = info.width > 2400 && info.thumb ? info.thumb.replace(/\/\d+px-/, '/2000px-') : info.url;
+  const src = info.width > 2400 && info.thumb ? info.thumb : info.url; // the API returns a rendition at a permitted width
   const orig = await download(src, `plates/${sp.id}.${/tif/.test(ext) ? 'jpg' : ext}`);
   let input = orig;
   if (spec.crop) { // fractions of the image: [left, top, width, height]

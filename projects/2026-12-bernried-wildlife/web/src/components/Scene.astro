@@ -290,13 +290,6 @@ const clouds = [cloud(140, 118, 250), cloud(1010, 96, 200), cloud(600, 250, 170)
       <path d="M-5-18C-2-17 2-17 5-19" fill="none" stroke="#fbf7ec" stroke-width="1.6" stroke-linecap="round" />
       <circle cx="-2" cy="-22.500" r="1.100" fill="#2b241c" />
     </symbol>
-    <symbol id={u('gull')} viewBox="-60 -30 120 50" overflow="visible">
-      <path class="wing wing-l" d="M-3-1C-14-12-32-18-56-14C-40-9-26-4-14 3Z" fill="#dfe3e0" stroke="#2b241c" stroke-width="1.2" stroke-linejoin="round" />
-      <path class="wing wing-r" d="M3-1C14-12 32-18 56-14C40-9 26-4 14 3Z" fill="#dfe3e0" stroke="#2b241c" stroke-width="1.2" stroke-linejoin="round" />
-      <path d="M-12 1C-6-4 6-4 12 0C16 2 20 3 24 3C18 6 8 7 0 6C-6 6-10 4-12 1Z" fill="#fbf7ec" stroke="#2b241c" stroke-width="1.2" stroke-linejoin="round" />
-      <path d="M-12 1L-18 2.500L-12 3.500Z" fill="#c8642e" stroke="#2b241c" stroke-width="0.6" />
-      <path d="M-56-14L-46-13M56-14L46-13" stroke="#2b241c" stroke-width="2.4" stroke-linecap="round" />
-    </symbol>
     <symbol id={u('soar')} viewBox="-40 -14 80 28" overflow="visible">
       <path d="M0 2C-8-4-22-8-38-5C-30-5-34-1-27-2C-30 2-22 1-18 3C-10 3-4 5 0 6C4 5 10 3 18 3C22 1 30 2 27-2C34-1 30-5 38-5C22-8 8-4 0 2Z" fill="#6b4a32" stroke="#2b241c" stroke-width="1" stroke-linejoin="round" />
       <path d="M0 5L-4 16L0 12.500L4 16Z" fill="#a5502c" stroke="#2b241c" stroke-width="0.8" stroke-linejoin="round" />
@@ -319,9 +312,9 @@ const clouds = [cloud(140, 118, 250), cloud(1010, 96, 200), cloud(600, 250, 170)
   <!-- ============ SKY ============ -->
   <g data-depth="0.004">
     <rect x="-40" y="-40" width={W + 80} height={HORIZON + 60} fill={`url(#${u('sky')})`} />
-    <circle cx="905" cy="188" r="150" fill={`url(#${u('sun')})`} />
-    <circle cx="905" cy="188" r="30" fill="#fff8e2" opacity="0.9" />
-    <circle cx="905" cy="188" r="30" fill="none" stroke="#b9a98a" stroke-width="0.8" filter={`url(#${u('wobble')})`} />
+    <circle cx="1118" cy="208" r="150" fill={`url(#${u('sun')})`} />
+    <circle cx="1118" cy="208" r="26" fill="#fff8e2" opacity="0.9" />
+    <circle cx="1118" cy="208" r="26" fill="none" stroke="#b9a98a" stroke-width="0.8" filter={`url(#${u('wobble')})`} />
     <g class="clouds" stroke="#8a7c68" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5">
       {clouds.map((d, i) => <path d={d} class={`cloud cloud-${i}`} />)}
     </g>
@@ -520,7 +513,12 @@ const clouds = [cloud(140, 118, 250), cloud(1010, 96, 200), cloud(600, 250, 170)
 
   <!-- ============ BIRDS IN THE AIR ============ -->
   <g data-depth="0.04" class="layer-air">
-    <g class="gull-fly"><use href={`#${u('gull')}`} x="-60" y="-30" width="120" height="50" /></g>
+    <g class="gull-fly">
+      <path class="wing" d="M-3-1C-14-12-32-18-56-14C-40-9-26-4-14 3Z" fill="#dfe3e0" stroke="#2b241c" stroke-width="1.2" stroke-linejoin="round" />
+      <path class="wing" d="M3-1C14-12 32-18 56-14C40-9 26-4 14 3Z" fill="#dfe3e0" stroke="#2b241c" stroke-width="1.2" stroke-linejoin="round" />
+      <path d="M-12 1C-6-4 6-4 12 0C16 2 20 3 24 3C18 6 8 7 0 6C-6 6-10 4-12 1Z" fill="#fbf7ec" stroke="#2b241c" stroke-width="1.2" stroke-linejoin="round" />
+      <path d="M-12 1L-18 2.5L-12 3.5Z" fill="#c8642e" stroke="#2b241c" stroke-width="0.6" />
+    </g>
   </g>
 </svg>
 
@@ -531,5 +529,5 @@ const clouds = [cloud(140, 118, 250), cloud(1010, 96, 200), cloud(600, 250, 170)
   .grebe { transform: translate(470px, 640px); }
   .kite { transform: translate(1120px, 232px); }
   .far-flock { transform: translate(560px, 150px); }
-  .gull-fly { transform: translate(620px, 330px) scale(0.7); }
+  .gull-fly { transform: translate(470px, 286px) scale(0.6); }
 </style>

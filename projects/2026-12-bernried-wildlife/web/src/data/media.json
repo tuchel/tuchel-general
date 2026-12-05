@@ -50,7 +50,22 @@
     "inatPhotoId": 129915927
    }
   ],
-  "plate": null,
+  "plate": {
+   "file": "media/plates/barn-swallow",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 1200,
+   "height": 981,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1897–1905",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AHirundo_rustica._Naumann.jpg",
+   "sourceName": "Wikimedia Commons"
+  },
   "audio": {
    "file": "media/audio/barn-swallow.mp3",
    "sonogram": "media/sono/barn-swallow.webp",
@@ -379,7 +394,21 @@
     "inatPhotoId": 115760860
    }
   ],
-  "plate": null,
+  "plate": {
+   "file": "media/plates/common-blackbird",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 838,
+   "height": 1200,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1905",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ATurdus_merula_20050321.jpg",
+   "sourceName": "Wikimedia Commons"
+  },
   "audio": {
    "file": "media/audio/common-blackbird.mp3",
    "sonogram": "media/sono/common-blackbird.webp",
@@ -445,7 +474,21 @@
     "inatPhotoId": 192398523
    }
   ],
-  "plate": null,
+  "plate": {
+   "file": "media/plates/common-buzzard",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 811,
+   "height": 1200,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1897–1905",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3APoster_Buteo_buteo.jpg",
+   "sourceName": "Wikimedia Commons"
+  },
   "audio": {
    "file": "media/audio/common-buzzard.mp3",
    "sonogram": "media/sono/common-buzzard.webp",
@@ -643,7 +686,21 @@
     "inatPhotoId": 548396375
    }
   ],
-  "plate": null,
+  "plate": {
+   "file": "media/plates/common-kestrel",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 913,
+   "height": 1200,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1899",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ATurmfalke_grosse_version.jpg",
+   "sourceName": "Wikimedia Commons"
+  },
   "audio": {
    "file": "media/audio/common-kestrel.mp3",
    "sonogram": "media/sono/common-kestrel.webp",
@@ -709,7 +766,22 @@
     "inatPhotoId": 332559894
    }
   ],
-  "plate": null,
+  "plate": {
+   "file": "media/plates/common-kingfisher",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 979,
+   "height": 1200,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1897–1905",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAlcedo_atthis._Naumann.jpg",
+   "sourceName": "Wikimedia Commons"
+  },
   "audio": {
    "file": "media/audio/common-kingfisher.mp3",
    "sonogram": "media/sono/common-kingfisher.webp",
@@ -906,7 +978,21 @@
     "inatPhotoId": 608456245
    }
   ],
-  "plate": null,
+  "plate": {
+   "file": "media/plates/eurasian-coot",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 800,
+   "height": 1053,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1899",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AFulica_atra_by_Naumann.jpg",
+   "sourceName": "Wikimedia Commons"
+  },
   "audio": {
    "file": "media/audio/eurasian-coot.mp3",
    "sonogram": "media/sono/eurasian-coot.webp",
@@ -1170,7 +1256,22 @@
     "inatPhotoId": 591732718
    }
   ],
-  "plate": null,
+  "plate": {
+   "file": "media/plates/european-robin",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 1052,
+   "height": 1200,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1905",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AErithacus_rubecula_Naumann.png",
+   "sourceName": "Wikimedia Commons"
+  },
   "audio": {
    "file": "media/audio/european-robin.mp3",
    "sonogram": "media/sono/european-robin.webp",
@@ -1433,7 +1534,21 @@
     "inatPhotoId": 30394781
    }
   ],
-  "plate": null,
+  "plate": {
+   "file": "media/plates/great-crested-grebe",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 1200,
+   "height": 808,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1903",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3APodiceps_cristatus_Naumann.jpg",
+   "sourceName": "Wikimedia Commons"
+  },
   "audio": {
    "file": "media/audio/great-crested-grebe.mp3",
    "sonogram": "media/sono/great-crested-grebe.webp",
@@ -1564,7 +1679,21 @@
     "inatPhotoId": 548398727
    }
   ],
-  "plate": null,
+  "plate": {
+   "file": "media/plates/great-spotted-woodpecker",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 771,
+   "height": 1200,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1901",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ABuntspecht_Dendrocopos_major1.jpg",
+   "sourceName": "Wikimedia Commons"
+  },
   "audio": {
    "file": "media/audio/great-spotted-woodpecker.mp3",
    "sonogram": "media/sono/great-spotted-woodpecker.webp",
@@ -1696,7 +1825,21 @@
     "inatPhotoId": 61377876
    }
   ],
-  "plate": null,
+  "plate": {
+   "file": "media/plates/green-woodpecker",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 787,
+   "height": 1200,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1901",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ANaumann_gruenspecht.jpg",
+   "sourceName": "Wikimedia Commons"
+  },
   "audio": {
    "file": "media/audio/green-woodpecker.mp3",
    "sonogram": "media/sono/green-woodpecker.webp",
@@ -1894,7 +2037,21 @@
     "inatPhotoId": 28620553
    }
   ],
-  "plate": null,
+  "plate": {
+   "file": "media/plates/mallard",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 1200,
+   "height": 828,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1902",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AStockente-Naumann.jpg",
+   "sourceName": "Wikimedia Commons"
+  },
   "audio": {
    "file": "media/audio/mallard.mp3",
    "sonogram": "media/sono/mallard.webp",
@@ -2157,7 +2314,21 @@
     "inatPhotoId": 114149552
    }
   ],
-  "plate": null,
+  "plate": {
+   "file": "media/plates/reed-bunting",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 831,
+   "height": 1200,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1900",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ARohrammer.jpg",
+   "sourceName": "Wikimedia Commons"
+  },
   "audio": {
    "file": "media/audio/reed-bunting.mp3",
    "sonogram": "media/sono/reed-bunting.webp",
@@ -2355,7 +2526,21 @@
     "inatPhotoId": 111584775
    }
   ],
-  "plate": null,
+  "plate": {
+   "file": "media/plates/tawny-owl",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 750,
+   "height": 1122,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1899",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AWaldkauz_strix_aluco_750pix.jpg",
+   "sourceName": "Wikimedia Commons"
+  },
   "audio": {
    "file": "media/audio/tawny-owl.mp3",
    "sonogram": "media/sono/tawny-owl.webp",
@@ -2486,7 +2671,21 @@
     "inatPhotoId": 190642089
    }
   ],
-  "plate": null,
+  "plate": {
+   "file": "media/plates/water-rail",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 1062,
+   "height": 1092,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1899",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ARallusaquaticusnaumann.jpg",
+   "sourceName": "Wikimedia Commons"
+  },
   "audio": {
    "file": "media/audio/water-rail.mp3",
    "sonogram": "media/sono/water-rail.webp",

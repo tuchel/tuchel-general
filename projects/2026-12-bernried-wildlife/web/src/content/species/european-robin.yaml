@@ -10,7 +10,7 @@ taxonomy:
   class: Aves
   order: Passeriformes
   family: Muscicapidae
-  familyCommon: Old World flycatchers and chats
+  familyCommon: Chats and flycatchers
   genus: Erithacus
 habitats: [park, forest]
 status: resident

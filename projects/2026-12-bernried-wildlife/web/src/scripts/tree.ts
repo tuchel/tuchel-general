@@ -6,8 +6,8 @@ void transition; // keeps selection.transition() in the bundle
 interface Node { name: string; rank: string; common?: string; id?: string; de?: string; en?: string; img?: string; children?: Node[] }
 type P = HierarchyPointNode<Node>;
 
-const R = 300; // radius of the species ring
-const RING: Record<string, number> = { class: 0, order: 0.3, family: 0.58, genus: 0.82, species: 1 };
+const R = 380; // radius of the species ring
+const RING: Record<string, number> = { class: 0, order: 0.42, family: 0.66, genus: 0.84, species: 1 };
 const SVGNS = 'http://www.w3.org/2000/svg';
 
 export function initTree(reduced: boolean) {
@@ -19,7 +19,7 @@ export function initTree(reduced: boolean) {
   const captionIdle = caption?.innerHTML ?? '';
 
   const root = hierarchy(data);
-  cluster<Node>().size([Math.PI * 2, R]).separation((a, b) => (a.parent === b.parent ? 1 : a.parent?.parent === b.parent?.parent ? 1.35 : 2))(root);
+  cluster<Node>().size([Math.PI * 2, R]).separation((a, b) => (a.parent === b.parent ? 1 : a.parent?.parent === b.parent?.parent ? 1.25 : a.parent?.parent?.parent === b.parent?.parent?.parent ? 1.6 : 3))(root);
   const nodes = root.descendants() as P[];
   nodes.forEach((n) => { n.y = R * (RING[n.data.rank] ?? 1); n.x += 0.06; });
   const xy = (n: { x: number; y: number }) => [Math.sin(n.x) * n.y, -Math.cos(n.x) * n.y];
@@ -34,11 +34,11 @@ export function initTree(reduced: boolean) {
     .attr('r', (d) => d * R).attr('fill', 'none').attr('stroke', '#b9a98a').attr('stroke-width', 0.6).attr('stroke-dasharray', '1 5').attr('opacity', 0.8);
   const rankLabels: [string, number][] = [['Order', RING.order], ['Family', RING.family], ['Genus', RING.genus]];
   view.append('g').attr('class', 'rank-labels').selectAll('text').data(rankLabels).join('text')
-    .attr('x', 0).attr('y', (d) => -d[1] * R - 5).attr('text-anchor', 'middle').text((d) => d[0]);
+    .attr('x', 0).attr('y', (d) => -d[1] * R + 2.6).attr('text-anchor', 'middle').text((d) => d[0]);
 
   const link = linkRadial<unknown, P>().angle((d) => d.x).radius((d) => d.y);
   const links = view.append('g').attr('class', 'links').selectAll('path').data(root.links()).join('path')
-    .attr('d', (d) => link({ source: d.source, target: d.target } as any))
+    .attr('d', (d) => { if (d.source.depth === 0) { const [x, y] = xy(d.target as P); return `M0,0L${x.toFixed(1)},${y.toFixed(1)}`; } return link({ source: d.source, target: d.target } as any); })
     .attr('data-depth', (d) => d.target.depth);
 
   const g = view.append('g').attr('class', 'nodes').selectAll<SVGGElement, P>('g').data(nodes).join('g')
@@ -50,12 +50,21 @@ export function initTree(reduced: boolean) {
   // Inner labels sit beside their node, turned to follow the branch.
   const flip = (d: P) => d.x > Math.PI;
   const rot = (d: P) => (d.x * 180) / Math.PI - 90 + (flip(d) ? 180 : 0);
-  g.filter((d) => d.data.rank === 'order' || d.data.rank === 'family' || d.data.rank === 'genus').append('text')
+  // Orders are lettered along their spoke; families along the branch (inward when the family
+  // fans out into several genera, outward otherwise); genera beside their node.
+  const inward = (d: P) => d.data.rank === 'order' || (d.data.rank === 'family' && (d.children?.length ?? 0) > 1);
+  g.filter((d) => d.data.rank === 'order' || d.data.rank === 'family').append('text')
     .attr('class', 'inner')
     .attr('transform', (d) => `rotate(${rot(d).toFixed(1)})`)
-    .attr('x', (d) => (flip(d) ? 7 : -7)).attr('y', -5)
-    .attr('text-anchor', (d) => (flip(d) ? 'start' : 'end'))
+    .attr('x', (d) => (inward(d) ? -1 : 1) * (flip(d) ? -1 : 1) * (d.data.rank === 'order' ? 9 : 8)).attr('y', 3.2)
+    .attr('text-anchor', (d) => (inward(d) !== flip(d) ? 'end' : 'start'))
     .text((d) => (d.data.rank === 'family' ? (d.data.common ?? d.data.name) : d.data.name));
+  g.filter((d) => d.data.rank === 'genus').append('text')
+    .attr('class', 'inner')
+    .attr('transform', (d) => `rotate(${rot(d).toFixed(1)})`)
+    .attr('x', (d) => (flip(d) ? -6 : 6)).attr('y', -4.5)
+    .attr('text-anchor', (d) => (flip(d) ? 'end' : 'start'))
+    .text((d) => d.data.name);
   g.filter((d) => d.data.rank === 'class').append('text').attr('class', 'root-label').attr('y', 22).attr('text-anchor', 'middle').text('Aves');
 
   // Species: portrait medallion, English name, German name.
@@ -70,9 +79,9 @@ export function initTree(reduced: boolean) {
     med.append('circle').attr('r', 13.6).attr('class', 'medal');
     if (d.data.img) med.append('image').attr('href', d.data.img).attr('x', -17).attr('y', -12.5).attr('width', 34).attr('height', 25).attr('preserveAspectRatio', 'xMidYMid slice').attr('clip-path', 'url(#tree-thumb)');
     med.append('circle').attr('r', 12.5).attr('class', 'medal-ring');
-    const t = inner.append('text').attr('x', dir * 35).attr('y', 4).attr('text-anchor', flip(d) ? 'end' : 'start');
-    if (flip(d)) { t.append('tspan').attr('class', 'de').text(d.data.de ?? ''); t.append('tspan').attr('class', 'en').attr('dx', 7).text(d.data.en ?? ''); }
-    else { t.append('tspan').attr('class', 'en').text(d.data.en ?? ''); t.append('tspan').attr('class', 'de').attr('dx', 7).text(d.data.de ?? ''); }
+    const anchor = flip(d) ? 'end' : 'start';
+    inner.append('text').attr('class', 'en').attr('x', dir * 35).attr('y', -1.5).attr('text-anchor', anchor).text(d.data.en ?? '');
+    inner.append('text').attr('class', 'de').attr('x', dir * 35).attr('y', 12).attr('text-anchor', anchor).attr('lang', 'de').text(d.data.de ?? '');
     this.appendChild(a);
   });
 
@@ -97,7 +106,7 @@ export function initTree(reduced: boolean) {
 
   // Zoom and pan.
   const size = () => host.getBoundingClientRect();
-  const extent = R + 215;
+  const extent = R + 178;
   const fit = () => { const r = size(); const k = Math.min(r.width, r.height - 30) / (extent * 2); return zoomIdentity.translate(r.width / 2, (r.height - 30) / 2 + 4).scale(k); };
   const z: ZoomBehavior<SVGSVGElement, unknown> = zoom<SVGSVGElement, unknown>().scaleExtent([0.25, 5]).on('zoom', (ev) => {
     view.attr('transform', ev.transform.toString());

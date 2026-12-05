@@ -24,8 +24,8 @@ export const habitats: Habitat[] = [
       'The Starnberger See is deep, clear and slow to freeze. From October, when northern waters close, it fills with diving ducks, grebes, cormorants and a few loons from the Arctic; by April most have left and the lake belongs to the grebes and swans that nest along its edge.',
       'The steamer jetty and the park shore give a wide view over open water. Calm, overcast winter mornings are best: no glare, no waves, and every bird on the surface stands out.',
     ],
-    focus: [620, 430, 760, 300],
-    anchor: [1010, 560],
+    focus: [560, 420, 620, 372],
+    anchor: [770, 545],
     plate: 'II',
   },
   {
@@ -55,7 +55,7 @@ export const habitats: Habitat[] = [
       'Late winter is the time to learn this community: the branches are bare, the woodpeckers drum, and the resident songbirds start singing weeks before the migrants return.',
     ],
     focus: [980, 150, 620, 430],
-    anchor: [1300, 330],
+    anchor: [1420, 300],
     plate: 'IV',
   },
   {
@@ -83,8 +83,8 @@ export const habitats: Habitat[] = [
       'West of the railway the land opens into pasture, hay meadow and small fields edged with hedges. This is where to look up: buzzards and red kites circle over the mown grass, kestrels hover above the verges, and swallows hawk insects low over the cattle.',
       'After the first hay cut in early summer the raptors gather over the fresh stubble, where voles have nowhere left to hide.',
     ],
-    focus: [560, 260, 520, 240],
-    anchor: [640, 372],
+    focus: [800, 224, 520, 312],
+    anchor: [1150, 452],
     plate: 'VI',
   },
 ];

@@ -57,7 +57,7 @@ const nGenera = orders.reduce((n, o) => n + o.children!.reduce((m, f) => m + f.c
           <button type="button" class="chip" data-tree-zoom="0.667" aria-label="Zoom out">−</button>
           <button type="button" class="chip" data-tree-reset>Whole tree</button>
         </div>
-        <p class="tree-caption" data-tree-caption aria-live="polite"><span class="label">Drag to move · scroll or pinch to zoom · select a bird to open its page</span></p>
+        <p class="tree-caption" data-tree-caption aria-live="polite"><span class="label"><span class="wide">Drag to move · scroll or pinch to zoom · select a bird to open its page</span><span class="narrow-only">Drag · pinch to zoom · tap a bird</span></span></p>
       </div>
       <figcaption><span class="cap">Classification of the birds in this journal</span><span class="credit">Orders and families follow the IOC World Bird List.</span></figcaption>
     </figure>
@@ -110,5 +110,6 @@ const nGenera = orders.reduce((n, o) => n + o.children!.reduce((m, f) => m + f.c
   .fam li .de { font-family: var(--display); font-weight: 600; color: var(--rust-deep); }
   .fam li .sci { font-size: 0.88rem; color: var(--ink-soft); display: block; }
   .fam li a:hover .en { color: var(--rust-deep); }
-  @media (max-width: 700px) { .tree { height: 74vh; } .tree-caption { font-size: 1rem; } }
+  .narrow-only { display: none; }
+  @media (max-width: 700px) { .wide { display: none; } .narrow-only { display: inline; } .tree { height: 74vh; } .tree-caption { font-size: 1rem; } }
 </style>

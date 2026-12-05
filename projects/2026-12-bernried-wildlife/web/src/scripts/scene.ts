@@ -65,7 +65,7 @@ export function initScene(reduced: boolean) {
     // A gull crosses now and then, wings beating slowly.
     const gull = svg.querySelector<SVGGElement>('.gull-fly')!;
     gsap.set(gull, { opacity: 0 });
-    gsap.to(gull.querySelectorAll('.wing'), { scaleY: -0.55, transformOrigin: '50% 100%', duration: 0.42, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    gsap.to(gull.querySelectorAll('.wing'), { scaleY: -0.5, transformOrigin: '50% 85%', duration: 0.46, ease: 'sine.inOut', yoyo: true, repeat: -1 });
     const cross = () => {
       const ltr = Math.random() > 0.5; const y0 = 250 + Math.random() * 90;
       gsap.set(gull, { scaleX: ltr ? -0.7 : 0.7, scaleY: 0.7, opacity: 1 });
