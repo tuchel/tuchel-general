@@ -1,0 +1,46 @@
+group: bird
+names:
+  en: Tufted Duck
+  de: Reiherente
+  deLiteral: heron duck
+  deNote: Named for the drooping crest, like a heron's plume.
+  dePronunciation: RYE-er-en-teh
+  scientific: Aythya fuligula
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Anseriformes
+  family: Anatidae
+  familyCommon: Ducks, geese and swans
+  genus: Aythya
+habitats: [lake]
+status: winter
+statusNote: One of the most numerous winter ducks on the lake from October to March; a few stay through summer.
+size:
+  lengthCm: [40, 47]
+  wingspanCm: [65, 72]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [11, 12, 1, 2]
+  breeding: [6, 7, 8]
+  voice: []
+  passage: [10, 3]
+text:
+  recognise: A compact black-and-white diving duck. The drake is glossy black with bright white flanks, a golden eye and a thin crest hanging from the back of the head. Females are dark chocolate brown, often with a little white at the base of the bill.
+  find: In winter, look for dense rafts of dark ducks off the park shore and the jetty; most of them are tufted ducks, mixed with pochards and coots. They dive in unison for mussels on the lake bed and pop up like corks.
+  fact: Together with coots and pochards, tufted ducks make up most of the roughly 20,000 waterbirds that rest on the Starnberger See in autumn and winter.
+voiceNote: Mostly quiet. Females give a low growl in flight.
+spots:
+  - place: steg
+    note: Winter rafts lie within easy view of the jetty.
+  - place: park
+    note: Scan from the park shore on calm days.
+  - place: seeshaupt
+    note: Large winter gatherings in the southern bay.
+sources:
+  - title: "Wikipedia: Tufted duck"
+    url: https://en.wikipedia.org/wiki/Tufted_duck
+  - title: "GBIF: Aythya fuligula, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2498261
+  - title: "Birdingplaces: Starnberger See (wintering waterbirds)"
+    url: https://www.birdingplaces.eu/de/birdingplaces/germany/starnberger-see

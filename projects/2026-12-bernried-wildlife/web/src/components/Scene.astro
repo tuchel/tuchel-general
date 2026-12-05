@@ -1,0 +1,540 @@
+---
+/**
+ * Plate I: the lakeshore at Bernried, looking south over the Starnberger See to the Alps.
+ * Drawn as layered SVG: hand-authored key shapes, with hatching, reeds, foliage and water
+ * lines generated from a seeded random source so every build draws the same plate.
+ *
+ * `focus` crops the plate to a region (used for habitat chapter headers); the crop is static.
+ */
+interface Props { focus?: [number, number, number, number]; animated?: boolean; id?: string }
+const { focus, animated = true, id = 'scene' } = Astro.props;
+const W = 1600, H = 900, HORIZON = 408;
+const vb = focus ? focus.join(' ') : `0 0 ${W} ${H}`;
+const u = (name: string) => `${id}-${name}`;
+
+function rng(seed: number) {
+  let a = seed >>> 0;
+  return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const f = (n: number) => n.toFixed(1);
+
+// ---------------------------------------------------------------- Alps
+const r1 = rng(11);
+function ridge(x0: number, x1: number, base: number, peaks: [number, number][], jag: number, rand: () => number) {
+  // peaks: [x, height]. Builds a jagged ridge line through the peaks.
+  const pts: [number, number][] = [[x0, base]];
+  const all = [[x0, 0], ...peaks, [x1, 0]] as [number, number][];
+  for (let i = 0; i < all.length - 1; i++) {
+    const [ax, ah] = all[i], [bx, bh] = all[i + 1];
+    const steps = Math.max(2, Math.round((bx - ax) / 11));
+    for (let s = 1; s <= steps; s++) {
+      const t = s / steps;
+      const x = ax + (bx - ax) * t;
+      const h = ah + (bh - ah) * t - Math.sin(t * Math.PI) * Math.abs(bh - ah) * 0.12 - Math.sin(t * Math.PI) * 9;
+      pts.push([x + (rand() - 0.5) * 5, base - Math.max(0, h + (s < steps ? (rand() - 0.5) * jag : 0))]);
+    }
+  }
+  return pts;
+}
+const farAlps = ridge(250, 1640, HORIZON, [[300, 26], [370, 48], [430, 40], [500, 78], [548, 64], [610, 104], [656, 88], [716, 126], [760, 108], [822, 148], [866, 132], [918, 160], [968, 140], [1030, 118], [1086, 128], [1150, 96], [1216, 106], [1290, 78], [1370, 86], [1460, 60], [1560, 64]], 9, r1);
+const nearAlps = ridge(120, 1640, HORIZON, [[220, 22], [330, 44], [430, 34], [520, 58], [620, 46], [730, 70], [830, 52], [930, 76], [1040, 56], [1160, 66], [1280, 44], [1400, 50], [1540, 30]], 8, r1);
+const toPath = (pts: [number, number][], close?: number) => 'M' + pts.map(([x, y]) => `${f(x)} ${f(y)}`).join('L') + (close !== undefined ? `L${f(pts[pts.length - 1][0])} ${close}L${f(pts[0][0])} ${close}Z` : '');
+// Shadow hatching on the east-facing (right) slopes, and snow left as bare paper on the tops.
+function slopeHatch(pts: [number, number][], base: number, rand: () => number, gap: number, len: number) {
+  let d = '';
+  for (let i = 1; i < pts.length; i++) {
+    const [ax, ay] = pts[i - 1], [bx, by] = pts[i];
+    if (by <= ay + 1) continue; // only descending (right-hand) slopes
+    const n = Math.max(1, Math.round((bx - ax) / gap));
+    for (let k = 0; k < n; k++) {
+      const t = (k + rand() * 0.6) / n; const x = ax + (bx - ax) * t, y = ay + (by - ay) * t + 2;
+      const l = Math.min(len * (0.5 + rand()), (base - y) * 0.75);
+      if (l > 3) d += `M${f(x)} ${f(y)}l${f(-l * 0.42)} ${f(l)}`;
+    }
+  }
+  return d;
+}
+// Snow line: a ragged edge about 90 units above the lake; everything above it on the far range is white.
+let snowLine = `M240 ${HORIZON - 200}`;
+for (let x = 240; x <= 1650; x += 14) snowLine += `L${x} ${f(HORIZON - 92 + Math.sin(x / 23) * 7 + (r1() - 0.5) * 16)}`;
+snowLine += `L1650 ${HORIZON - 200}Z`;
+const farHatch = slopeHatch(farAlps, HORIZON, r1, 4.2, 46);
+const nearHatch = slopeHatch(nearAlps, HORIZON, r1, 5, 20);
+
+// ---------------------------------------------------------------- Water
+const r2 = rng(23);
+const waterLayers: string[] = ['', '', ''];
+for (let i = 0; i < 64; i++) {
+  const t = i / 63; const y = HORIZON + 6 + Math.pow(t, 1.9) * (H - HORIZON - 10);
+  const scale = 0.35 + t * 2.2; let x = -60 + r2() * 80; let d = '';
+  while (x < W + 60) {
+    const len = (18 + r2() * 70) * scale; const gapw = (14 + r2() * 90) * scale;
+    if (r2() > 0.22) d += `M${f(x)} ${f(y + (r2() - 0.5) * 1.2)}q${f(len / 2)} ${f((r2() - 0.5) * 2.4 * scale)} ${f(len)} 0`;
+    x += len + gapw;
+  }
+  waterLayers[i % 3] += d;
+}
+// Mountain reflection: faint vertical-ish strokes under the ridge
+let reflect = '';
+for (let i = 0; i < 90; i++) { const x = 300 + r2() * 1100; const y = HORIZON + 6 + r2() * 46; reflect += `M${f(x)} ${f(y)}h${f(10 + r2() * 34)}`; }
+
+// ---------------------------------------------------------------- Far shore
+const r3 = rng(37);
+let farShore = `M0 ${HORIZON + 4}`;
+for (let x = 0; x <= 860; x += 9) { const fade = Math.min(1, (860 - x) / 260); farShore += `L${x} ${f(HORIZON - (5 + r3() * 7 + Math.sin(x / 60) * 3) * fade)}`; }
+farShore += `L860 ${HORIZON + 4}Z`;
+
+// ---------------------------------------------------------------- Trees
+interface Blob { x: number; y: number; r: number }
+function crown(cx: number, cy: number, rx: number, ry: number, n: number, rand: () => number): Blob[] {
+  const out: Blob[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = rand() * Math.PI * 2, d = Math.pow(rand(), 0.72);
+    const x = cx + Math.cos(a) * rx * d, y = cy + Math.sin(a) * ry * d * (Math.sin(a) > 0 ? 0.7 : 1);
+    out.push({ x, y, r: (0.13 + rand() * 0.13) * Math.min(rx, ry) * (1.2 - d * 0.4) });
+  }
+  return out;
+}
+function scallops(blobs: Blob[], rand: () => number, density: number, size: number) {
+  // little leaf-clump arcs, denser on the shaded lower right
+  let light = '', dark = '';
+  for (const b of blobs) {
+    const n = Math.round(b.r * b.r * density * 0.012);
+    for (let i = 0; i < n; i++) {
+      const a = rand() * Math.PI * 2, d = Math.sqrt(rand()) * b.r * 0.92;
+      const x = b.x + Math.cos(a) * d, y = b.y + Math.sin(a) * d;
+      const shade = (Math.cos(a - 0.9) * d) / b.r; // +1 toward lower right
+      const s = size * (0.7 + rand() * 0.7);
+      const arc = `M${f(x - s)} ${f(y)}q${f(s)} ${f(-s * 1.5)} ${f(s * 2)} 0`;
+      if (shade > 0.15 || rand() < 0.25) dark += arc; else if (rand() < 0.55) light += arc;
+    }
+  }
+  return { light, dark };
+}
+const r4 = rng(51);
+// Old park oaks (right). Each: trunk path + crown blobs.
+const oaks = [
+  { trunk: 'M1392 740C1396 690 1392 640 1396 590M1408 742C1412 700 1406 650 1410 600M1378 744C1384 700 1382 660 1386 620M1424 742C1420 700 1418 660 1414 620M1400 580C1398 550 1400 520 1404 500',
+    body: 'M1346 754C1366 742 1374 700 1376 640C1378 590 1372 540 1360 500L1326 468L1338 456L1376 488C1380 468 1384 448 1392 428L1412 428C1408 458 1410 480 1416 500L1472 466L1482 480L1426 524C1418 560 1420 600 1424 640C1428 700 1436 742 1458 754Z',
+    crown: crown(1410, 322, 228, 178, 110, r4), scale: 1 },
+  { trunk: 'M1576 716C1580 670 1576 620 1582 570', body: 'M1552 724 C1566 670 1560 610 1568 560 C1556 532 1540 512 1524 494 L1532 486 C1548 500 1562 516 1574 534 C1580 504 1586 478 1600 452 L1600 720 Z',
+    crown: crown(1580, 400, 140, 150, 60, r4), scale: 1 },
+  { trunk: 'M1200 636C1202 610 1200 584 1202 560', body: 'M1184 642 C1192 610 1188 580 1192 552 C1182 536 1170 524 1158 514 L1164 508 C1176 516 1188 526 1196 538 C1202 520 1210 504 1220 490 L1228 494 C1218 510 1210 530 1208 552 C1206 582 1208 612 1214 640 Z',
+    crown: crown(1196, 462, 92, 76, 48, r4), scale: 0.6 },
+];
+const oakArt = oaks.map((o) => ({ ...o, tex: scallops(o.crown, r4, 1, 5.2 * (o.scale < 1 ? 0.75 : 1)) }));
+
+// Forest on the left bank: beech crowns behind, spruces in front.
+const r5 = rng(67);
+const beeches = [crown(60, 330, 150, 100, 60, r5), crown(250, 300, 150, 96, 64, r5), crown(400, 372, 100, 70, 40, r5), crown(160, 400, 170, 80, 50, r5)];
+const beechArt = beeches.map((b) => ({ blobs: b, tex: scallops(b, r5, 0.9, 4.4) }));
+function spruce(x: number, base: number, h: number, w: number, rand: () => number) {
+  let l = `M${f(x)} ${f(base - h)}`, r = '';
+  const tiers = Math.round(h / 17);
+  for (let i = 1; i <= tiers; i++) {
+    const t = i / tiers; const y = base - h + t * h; const half = w * (0.12 + t * 0.88) * (0.85 + rand() * 0.3);
+    l += `L${f(x - half)} ${f(y)}L${f(x - half * 0.55)} ${f(y - 5)}`;
+    r = `L${f(x + half * 0.55)} ${f(y - 5)}L${f(x + half)} ${f(y)}` + r;
+  }
+  // right side traverses bottom-up
+  const rr = r.split('L').filter(Boolean).reverse().map((p) => 'L' + p).join('');
+  let hatch = '';
+  for (let i = 1; i <= tiers; i++) { const t = i / tiers; const y = base - h + t * h; const half = w * (0.12 + t * 0.88); for (let k = 0; k < 5; k++) { const hx = x + half * (0.05 + rand() * 0.85); hatch += `M${f(hx)} ${f(y - 2 - rand() * 12)}l${f(-3 - rand() * 3)} ${f(7 + rand() * 5)}`; } }
+  return { d: l + `L${f(x)} ${f(base)}` + rr + 'Z', hatch };
+}
+const spruces = [[-16, 566, 286, 50], [36, 560, 250, 46], [112, 574, 300, 54], [196, 566, 262, 48], [268, 580, 320, 56], [346, 572, 236, 44], [414, 584, 196, 40], [470, 590, 150, 32]].map(([x, b, h, w]) => spruce(x, b, h, w, r5));
+
+// Distant forest along the hill behind the meadow (right)
+let hillForest = 'M1010 318';
+for (let x = 1010; x <= 1610; x += 7) hillForest += `L${x} ${f(300 - Math.sin((x - 1010) / 190) * 26 - r5() * 13 - (x % 21 === 0 ? 8 : 0))}`;
+hillForest += 'L1610 360L1010 352Z';
+
+// ---------------------------------------------------------------- Meadow
+const r6 = rng(81);
+let fieldLines = '';
+for (let i = 0; i < 9; i++) { const y = 338 + i * 9; fieldLines += `M${f(880 + i * 6 + r6() * 30)} ${f(y + 22)}C${f(1010)} ${f(y - 4)} ${f(1150)} ${f(y - 12)} ${f(1260 + r6() * 60)} ${f(y - 2)}`; }
+let hedge = '';
+for (let i = 0; i < 16; i++) { const x = 915 + i * 15 + r6() * 5, y = 372 - i * 1.5 + Math.sin(i / 2) * 2; hedge += `M${f(x)} ${f(y)}a${f(5 + r6() * 3)} ${f(4 + r6() * 3)} 0 1 1 0.1 0Z`; }
+let flowers: [number, number, string][] = [];
+for (let i = 0; i < 70; i++) { const x = 1090 + r6() * 500, y = 640 + r6() * 250; flowers.push([x, y, ['#fbf7ec', '#d9a441', '#fbf7ec', '#b5563a'][i % 4]]); }
+function shadow(cx: number, cy: number, rx: number, ry: number) { let d = ''; for (let y = -ry; y <= ry; y += 4.5) { const w = rx * Math.sqrt(1 - (y * y) / (ry * ry)); d += `M${f(cx - w + r6() * 8)} ${f(cy + y)}h${f(w * 2 - r6() * 16)}`; } return d; }
+const shadows = [shadow(1420, 756, 150, 16), shadow(1590, 724, 80, 10), shadow(1206, 644, 60, 7)];
+let grass = '';
+for (let i = 0; i < 260; i++) { const x = 1000 + r6() * 600, y = 610 + Math.pow(r6(), 0.7) * 290; if (x < 1040 + (900 - y) * 0.1) continue; const s = 4 + ((y - 600) / 300) * 9; grass += `M${f(x)} ${f(y)}l${f(-s * 0.3)} ${f(-s)}M${f(x + 2)} ${f(y)}l${f(s * 0.1)} ${f(-s * 1.2)}M${f(x + 4)} ${f(y)}l${f(s * 0.4)} ${f(-s * 0.9)}`; }
+
+// ---------------------------------------------------------------- Reeds
+const r7 = rng(97);
+interface Reed { d: string; plume?: string; leaf?: string }
+function reedClump(x0: number, x1: number, base: number, hMin: number, hMax: number, n: number): Reed[] {
+  const out: Reed[] = [];
+  for (let i = 0; i < n; i++) {
+    const x = x0 + r7() * (x1 - x0), h = hMin + r7() * (hMax - hMin), lean = (r7() - 0.35) * h * 0.2;
+    const tx = x + lean, ty = base - h;
+    const reed: Reed = { d: `M${f(x)} ${base}Q${f(x + lean * 0.2)} ${f(base - h * 0.55)} ${f(tx)} ${f(ty)}` };
+    if (r7() < 0.5) { // feathery seed head, hanging to one side
+      const dir = lean >= 0 ? 1 : -1, pl = 22 + r7() * 26;
+      reed.plume = `M${f(tx)} ${f(ty)}c${f(dir * 4)} ${f(-pl * 0.5)} ${f(dir * 14)} ${f(-pl * 0.9)} ${f(dir * 20)} ${f(-pl)}c${f(-dir * 1)} ${f(pl * 0.5)} ${f(-dir * 10)} ${f(pl * 0.95)} ${f(-dir * 20)} ${f(pl)}Z`;
+    }
+    if (r7() < 0.75) { // long blade
+      const ly = base - h * (0.3 + r7() * 0.45), lx = x + lean * 0.25, dir = r7() < 0.5 ? -1 : 1, ll = 40 + r7() * 60;
+      reed.leaf = `M${f(lx)} ${f(ly)}q${f(dir * ll * 0.55)} ${f(-ll * 0.5)} ${f(dir * ll)} ${f(-ll * 0.12)}q${f(-dir * ll * 0.5)} ${f(-ll * 0.2)} ${f(-dir * ll)} ${f(ll * 0.18)}Z`;
+    }
+    out.push(reed);
+  }
+  return out;
+}
+// back row (paler, shorter) and front row (taller), split into swaying clumps
+const reedBack = [reedClump(0, 120, 760, 150, 250, 16), reedClump(110, 250, 770, 150, 260, 16), reedClump(240, 380, 780, 130, 230, 16), reedClump(370, 500, 800, 100, 190, 13), reedClump(480, 600, 830, 70, 140, 9)];
+const reedFront = [reedClump(-20, 90, 905, 250, 390, 15), reedClump(70, 190, 905, 230, 370, 15), reedClump(170, 300, 905, 200, 330, 14), reedClump(280, 400, 905, 160, 280, 12), reedClump(380, 500, 905, 110, 210, 10), reedClump(470, 580, 905, 60, 140, 7)];
+
+// ---------------------------------------------------------------- Clouds
+const r8 = rng(113);
+function cloud(x: number, y: number, w: number) {
+  let d = '';
+  for (let i = 0; i < 7; i++) { const ly = y + i * 5; const inset = Math.abs(i - 2.5) * w * 0.11 + r8() * 20; d += `M${f(x + inset)} ${f(ly)}h${f(w - inset * 2 - r8() * 30)}`; }
+  return d;
+}
+const clouds = [cloud(140, 118, 250), cloud(1010, 96, 200), cloud(600, 250, 170)];
+---
+<svg
+  class:list={['scene-svg', { 'is-detail': Boolean(focus) }]}
+  viewBox={vb}
+  preserveAspectRatio="xMidYMid slice"
+  role="img"
+  aria-label="Engraved-style illustration of the lakeshore at Bernried: reeds and a wooded bank on the left, the Starnberger See with swans and grebes in the middle, the monastery with its onion-domed tower, meadows and old park oaks on the right, and the Alps along the southern horizon."
+  data-scene={animated && !focus ? '' : undefined}
+>
+  <defs>
+    <filter id={u('wobble')} x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" />
+    </filter>
+    <filter id={u('wash')} x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="9" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="9" result="d" />
+      <feGaussianBlur in="d" stdDeviation="0.7" />
+    </filter>
+    <linearGradient id={u('sky')} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4ecd9" />
+      <stop offset="0.55" stop-color="#f3e9d2" />
+      <stop offset="0.86" stop-color="#f0dcc0" />
+      <stop offset="1" stop-color="#ecd2b4" />
+    </linearGradient>
+    <linearGradient id={u('lake')} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9dccb" />
+      <stop offset="0.25" stop-color="#bccbc2" />
+      <stop offset="0.7" stop-color="#98b1ad" />
+      <stop offset="1" stop-color="#7b9a99" />
+    </linearGradient>
+    <linearGradient id={u('alp')} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9c2c6" />
+      <stop offset="1" stop-color="#cfd3cb" />
+    </linearGradient>
+    <linearGradient id={u('meadow')} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfc996" />
+      <stop offset="1" stop-color="#b3b47e" />
+    </linearGradient>
+    <linearGradient id={u('bank')} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#aeb47a" />
+      <stop offset="1" stop-color="#8d9a5e" />
+    </linearGradient>
+    <radialGradient id={u('sun')} cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff6dc" stop-opacity="0.95" />
+      <stop offset="0.45" stop-color="#fbe9c2" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#f6dcae" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id={u('glint')} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff8e4" stop-opacity="0.75" />
+      <stop offset="1" stop-color="#fff8e4" stop-opacity="0" />
+    </linearGradient>
+    <filter id={u('soft')} x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="34 6" /></filter>
+    <clipPath id={u('alpclip')}><path d={toPath(farAlps, HORIZON + 8)} /></clipPath>
+    <clipPath id={u('lakeclip')}><rect x="0" y={HORIZON} width={W} height={H - HORIZON} /></clipPath>
+
+    <!-- Bird drawings, reused by the animation -->
+    <symbol id={u('swan')} viewBox="-70 -70 140 90" overflow="visible">
+      <path d="M-52 4C-50-10-30-20-6-20C14-20 30-17 42-22C50-25 57-31 63-36C61-24 55-12 44-4C30 5 6 9-18 9C-34 9-48 8-52 4Z" fill="#fbf7ec" stroke="#2b241c" stroke-width="1.5" stroke-linejoin="round" />
+      <path d="M-44-2C-50-12-54-26-50-40C-47-50-39-56-33-52C-28-49-29-43-33-41C-37-43-40-41-41-36C-43-26-38-16-30-10C-34-4-40-1-44-2Z" fill="#fbf7ec" stroke="#2b241c" stroke-width="1.5" stroke-linejoin="round" />
+      <path d="M-33-41C-28-41-23-39-19-36C-23-36-28-36-31-37Z" fill="#c8642e" stroke="#2b241c" stroke-width="1" stroke-linejoin="round" />
+      <path d="M-34-46.500C-32-48-30-47-30-45" fill="none" stroke="#2b241c" stroke-width="1.8" stroke-linecap="round" />
+      <path d="M-14-8C0-14 20-13 36-18M-8-1C8-6 24-5 40-11M-24 2C-8 0 8 2 22 0" fill="none" stroke="#2b241c" stroke-width="0.7" opacity="0.55" stroke-linecap="round" />
+    </symbol>
+    <symbol id={u('grebe')} viewBox="-40 -40 80 50" overflow="visible">
+      <path d="M-30 3C-28-6-14-11 2-10C14-9 24-6 31-1C22 5 4 7-12 6C-20 6-27 5-30 3Z" fill="#8c7a62" stroke="#2b241c" stroke-width="1.3" stroke-linejoin="round" />
+      <path d="M-24-2C-27-10-27-20-25-27C-24-31-20-33-17-31L-6-28.500L-17-26C-18-20-17-12-13-7C-17-4-21-2-24-2Z" fill="#f6f0df" stroke="#2b241c" stroke-width="1.3" stroke-linejoin="round" />
+      <path d="M-25-28C-24-34-20-37-15-37C-17-35-17-33-17-31.500C-20-32-23-31-25-28Z" fill="#2b241c" />
+      <path d="M-24-24C-21-22-19-22-17-24" fill="none" stroke="#a5502c" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M-8-3C2-6 12-5 22-2" fill="none" stroke="#2b241c" stroke-width="0.6" opacity="0.6" />
+    </symbol>
+    <symbol id={u('duck')} viewBox="-30 -24 60 34" overflow="visible">
+      <path d="M-22 2C-22-6-10-10 2-9C10-9 18-10 24-14C23-7 18-1 10 3C0 6-14 6-22 2Z" fill="#2b241c" stroke="#2b241c" stroke-width="1" stroke-linejoin="round" />
+      <path d="M-8-1C0-5 8-4 14-1C8 3-2 4-8 2Z" fill="#fbf7ec" />
+      <path d="M-18-4C-22-8-22-15-17-17C-13-18-10-15-10-11C-10-8-13-5-18-4Z" fill="#2b241c" />
+      <path d="M-21-12L-27-10.500L-21-9Z" fill="#7a8a96" stroke="#2b241c" stroke-width="0.6" />
+      <path d="M-13-16C-10-17-7-15-5-12" fill="none" stroke="#2b241c" stroke-width="1.4" stroke-linecap="round" />
+    </symbol>
+    <symbol id={u('coot')} viewBox="-26 -22 52 30" overflow="visible">
+      <path d="M-18 2C-19-6-8-11 4-10C12-9 18-6 20-1C14 4 0 6-10 5C-14 5-17 4-18 2Z" fill="#2b241c" />
+      <path d="M-15-4C-18-9-17-15-12-16C-8-16-6-13-7-9C-8-6-11-4-15-4Z" fill="#2b241c" />
+      <path d="M-17-13L-22-10.500L-16.500-9.500C-15.500-11-16-12.500-17-13Z" fill="#fbf7ec" stroke="#2b241c" stroke-width="0.5" />
+    </symbol>
+    <symbol id={u('heron')} viewBox="-30 -120 70 130" overflow="visible">
+      <path d="M2-2L1-44M9-2L8-46" stroke="#2b241c" stroke-width="1.6" fill="none" stroke-linecap="round" />
+      <path d="M-6-52C-4-66 6-76 14-74C24-71 28-58 26-44C20-38 4-40-6-52Z" fill="#aab2b4" stroke="#2b241c" stroke-width="1.4" stroke-linejoin="round" />
+      <path d="M26-44C29-36 28-28 24-22C20-30 14-38 6-42Z" fill="#6f777b" stroke="#2b241c" stroke-width="1.2" stroke-linejoin="round" />
+      <path d="M10-72C4-80 0-88 4-96C7-102 12-104 12-108C12-112 8-114 4-113L-20-108L3-106.500C4-104 1-101-1-97C-6-88-2-76 4-68Z" fill="#f6f0df" stroke="#2b241c" stroke-width="1.4" stroke-linejoin="round" />
+      <path d="M12-110C15-112 20-110 24-104" fill="none" stroke="#2b241c" stroke-width="1.8" stroke-linecap="round" />
+      <path d="M4-90C3-84 5-78 8-74" fill="none" stroke="#2b241c" stroke-width="0.9" stroke-dasharray="2 2.500" />
+      <path d="M-20-108L3-109" stroke="#b98f3e" stroke-width="1.6" />
+    </symbol>
+    <symbol id={u('kingfisher')} viewBox="-24 -30 48 44" overflow="visible">
+      <path d="M-4 8C-9 2-10-8-6-14C-2-19 6-19 9-14C12-8 10 2 6 9C4 13 5 17 6 20L2 20C1 16-2 12-4 8Z" fill="#c8642e" stroke="#2b241c" stroke-width="1.2" stroke-linejoin="round" />
+      <path d="M2-17C8-17 12-10 11-2C10 5 7 10 6 16C4 8 1 0-1-8C-2-12-1-16 2-17Z" fill="#2f8f9d" stroke="#2b241c" stroke-width="1.1" stroke-linejoin="round" />
+      <path d="M-6-14C-9-20-6-27 1-28C7-28 11-23 9-17C6-13-2-12-6-14Z" fill="#2f8f9d" stroke="#2b241c" stroke-width="1.2" stroke-linejoin="round" />
+      <path d="M-7-22L-23-19.500L-7-18.500Z" fill="#2b241c" />
+      <path d="M-5-18C-2-17 2-17 5-19" fill="none" stroke="#fbf7ec" stroke-width="1.6" stroke-linecap="round" />
+      <circle cx="-2" cy="-22.500" r="1.100" fill="#2b241c" />
+    </symbol>
+    <symbol id={u('soar')} viewBox="-40 -14 80 28" overflow="visible">
+      <path d="M0 2C-8-4-22-8-38-5C-30-5-34-1-27-2C-30 2-22 1-18 3C-10 3-4 5 0 6C4 5 10 3 18 3C22 1 30 2 27-2C34-1 30-5 38-5C22-8 8-4 0 2Z" fill="#6b4a32" stroke="#2b241c" stroke-width="1" stroke-linejoin="round" />
+      <path d="M0 5L-4 16L0 12.500L4 16Z" fill="#a5502c" stroke="#2b241c" stroke-width="0.8" stroke-linejoin="round" />
+    </symbol>
+    <symbol id={u('far-bird')} viewBox="-10 -6 20 12" overflow="visible">
+      <path d="M-9-3Q-4-6 0 0Q4-6 9-3" fill="none" stroke="#2b241c" stroke-width="1.4" stroke-linecap="round" />
+    </symbol>
+    <symbol id={u('woodpecker')} viewBox="-16 -34 32 60" overflow="visible">
+      <path d="M-2 22L6 24L5 6" fill="#2b241c" />
+      <path d="M-6-8C-10-2-9 8-3 14C1 12 5 8 6 2C7-6 4-14 0-18C-4-16-6-12-6-8Z" fill="#fbf7ec" stroke="#2b241c" stroke-width="1.1" stroke-linejoin="round" />
+      <path d="M0-18C5-14 8-6 7 2C6 8 5 14 5 20C2 12 0 4 0-4Z" fill="#2b241c" />
+      <path d="M2-10L5.500-9M2-5L6-4M2.500 0L6 1" stroke="#fbf7ec" stroke-width="1.300" />
+      <path d="M-6-18C-8-23-5-28 0-28C4-28 6-24 5-20C3-17-3-16-6-18Z" fill="#fbf7ec" stroke="#2b241c" stroke-width="1.1" />
+      <path d="M-2-28C2-29 5-27 5.500-23" fill="none" stroke="#2b241c" stroke-width="2.600" stroke-linecap="round" />
+      <path d="M-6.500-23L-15-21.500L-6.500-20.500Z" fill="#2b241c" />
+      <path d="M-3 13C-1 15 2 15 4 13" fill="none" stroke="#b03a2a" stroke-width="3" stroke-linecap="round" />
+    </symbol>
+  </defs>
+
+  <!-- ============ SKY ============ -->
+  <g data-depth="0.004">
+    <rect x="-40" y="-40" width={W + 80} height={HORIZON + 60} fill={`url(#${u('sky')})`} />
+    <circle cx="1118" cy="208" r="150" fill={`url(#${u('sun')})`} />
+    <circle cx="1118" cy="208" r="26" fill="#fff8e2" opacity="0.9" />
+    <circle cx="1118" cy="208" r="26" fill="none" stroke="#b9a98a" stroke-width="0.8" filter={`url(#${u('wobble')})`} />
+    <g class="clouds" stroke="#8a7c68" stroke-width="0.9" stroke-linecap="round" fill="none" opacity="0.5">
+      {clouds.map((d, i) => <path d={d} class={`cloud cloud-${i}`} />)}
+    </g>
+    <g class="far-flock" opacity="0.75">
+      {[[0, 0, 1], [16, -7, 0.9], [33, -3, 0.95], [49, -11, 0.85], [66, -6, 0.9]].map(([x, y, s]) => <use href={`#${u('far-bird')}`} x={x - 10} y={y - 6} width={20 * s} height={12 * s} />)}
+    </g>
+  </g>
+
+  <!-- ============ ALPS ============ -->
+  <g data-depth="0.008" class="layer-alps">
+    <path d={toPath(farAlps, HORIZON + 8)} fill={`url(#${u('alp')})`} filter={`url(#${u('wash')})`} opacity="0.9" />
+    <!-- snow above the tree line, left as bare paper -->
+    <g clip-path={`url(#${u('alpclip')})`}><path d={snowLine} fill="#fbf7ea" opacity="0.92" filter={`url(#${u('wash')})`} /></g>
+    <path d={farHatch} stroke="#55606a" stroke-width="0.7" fill="none" opacity="0.6" />
+    <path d={toPath(farAlps)} fill="none" stroke="#3c3a3a" stroke-width="1.2" stroke-linejoin="round" filter={`url(#${u('wobble')})`} />
+  </g>
+  <g data-depth="0.012" class="layer-foothills">
+    <path d={toPath(nearAlps, HORIZON + 8)} fill="#a9b3a6" filter={`url(#${u('wash')})`} />
+    <path d={nearHatch} stroke="#3f4a44" stroke-width="0.7" fill="none" opacity="0.55" />
+    <path d={toPath(nearAlps)} fill="none" stroke="#39382f" stroke-width="1.1" stroke-linejoin="round" filter={`url(#${u('wobble')})`} />
+  </g>
+
+  <!-- ============ LAKE ============ -->
+  <g data-depth="0.016" class="layer-lake">
+    <rect x="-40" y={HORIZON} width={W + 80} height={H - HORIZON + 40} fill={`url(#${u('lake')})`} />
+    <path d={`M820 ${HORIZON}L990 ${HORIZON}L1060 ${H}L700 ${H}Z`} fill={`url(#${u('glint')})`} opacity="0.55" filter={`url(#${u('soft')})`} />
+    <g class="sail" transform="translate(690 416)"><path d="M0 0V-22L11-2ZM-2-1V-17L-9-2Z" fill="#fbf7ec" stroke="#2b241c" stroke-width="0.8" stroke-linejoin="round" /><path d="M-11 0H13L10 4H-8Z" fill="#6b4a32" stroke="#2b241c" stroke-width="0.7" /><path d="M-6 8h14" stroke="#fbf7ec" stroke-width="1" opacity="0.7" /></g>
+    <path d={reflect} stroke="#5d6c70" stroke-width="0.8" opacity="0.35" fill="none" />
+    <g clip-path={`url(#${u('lakeclip')})`} fill="none" stroke-linecap="round">
+      {waterLayers.map((d, i) => <path d={d} class={`water water-${i}`} stroke={i === 1 ? '#f8f3e3' : '#35555c'} stroke-width={i === 1 ? 1.3 : 0.9} opacity={i === 1 ? 0.75 : 0.5} />)}
+    </g>
+    <!-- far east shore fading toward the mountains -->
+    <path d={farShore} fill="#6d7a5c" filter={`url(#${u('wash')})`} opacity="0.85" />
+    <path d={`M0 ${HORIZON + 4}H850`} stroke="#2b241c" stroke-width="0.9" opacity="0.6" />
+  </g>
+
+  <!-- ============ MEADOW HILL, MONASTERY (right middle distance) ============ -->
+  <g data-depth="0.022" class="layer-hill">
+    <path d={hillForest} fill="#5c6848" filter={`url(#${u('wash')})`} />
+    <path d="M760 422C800 404 880 372 960 352C1060 328 1180 316 1300 322C1420 328 1520 330 1640 320L1640 720L1086 720C1100 650 1092 596 1062 548C1034 506 968 474 900 454C850 440 800 432 760 422Z" fill={`url(#${u('meadow')})`} filter={`url(#${u('wash')})`} />
+    <path d="M760 422C800 432 850 440 900 454C968 474 1034 506 1062 548C1092 596 1100 650 1086 720" fill="none" stroke="#2b241c" stroke-width="1" filter={`url(#${u('wobble')})`} />
+    <path d="M770 428C810 438 850 446 894 460C958 480 1020 510 1050 552" fill="none" stroke="#f8f3e3" stroke-width="1.6" opacity="0.7" stroke-dasharray="20 9 8 9" />
+    <path d="M760 420C820 396 880 372 960 352C1060 328 1180 316 1300 322C1420 328 1520 330 1640 320" fill="none" stroke="#2b241c" stroke-width="1.1" filter={`url(#${u('wobble')})`} />
+    <path d={fieldLines} fill="none" stroke="#5c5a30" stroke-width="0.7" opacity="0.55" />
+    <path d={hedge} fill="#4f5b38" stroke="#2b241c" stroke-width="0.6" />
+    <g class="kite"><use href={`#${u('soar')}`} x="-22" y="-8" width="44" height="16" /></g>
+
+    <!-- Bernried monastery and St. Martin's tower -->
+    <g class="monastery" filter={`url(#${u('wobble')})`}>
+      <!-- long convent wing -->
+      <path d="M842 404V376H948V404Z" fill="#f7f1e1" stroke="#2b241c" stroke-width="1.2" />
+      <path d="M836 377L848 360H942L954 377Z" fill="#b56a45" stroke="#2b241c" stroke-width="1.2" stroke-linejoin="round" />
+      <path d="M852 384v8M864 384v8M876 384v8M888 384v8M900 384v8M912 384v8M924 384v8M936 384v8" stroke="#2b241c" stroke-width="1.6" />
+      <path d="M852 366h86M850 371h92" stroke="#7a3f25" stroke-width="0.5" opacity="0.7" />
+      <!-- church nave -->
+      <path d="M948 404V368H1000V404Z" fill="#fbf6e8" stroke="#2b241c" stroke-width="1.2" />
+      <path d="M944 369L956 350H1000V369Z" fill="#b56a45" stroke="#2b241c" stroke-width="1.2" stroke-linejoin="round" />
+      <path d="M960 378v14M974 378v14M988 378v14" stroke="#2b241c" stroke-width="1.8" stroke-linecap="round" />
+      <!-- tower with onion dome -->
+      <path d="M1000 404V336H1022V404Z" fill="#fbf6e8" stroke="#2b241c" stroke-width="1.2" />
+      <path d="M1006 346h10v9h-10zM1011 366v10" stroke="#2b241c" stroke-width="1.2" fill="none" />
+      <circle cx="1011" cy="386" r="3.200" fill="none" stroke="#2b241c" stroke-width="0.9" />
+      <path d="M998 336H1024L1021 330H1001Z" fill="#fbf6e8" stroke="#2b241c" stroke-width="1" />
+      <path d="M1002 330C996 322 998 312 1005 308C1009 306 1010 302 1011 296C1012 302 1013 306 1017 308C1024 312 1026 322 1020 330Z" fill="#5f7f7a" stroke="#2b241c" stroke-width="1.2" stroke-linejoin="round" />
+      <path d="M1011 296V286M1008 289.500h6" stroke="#2b241c" stroke-width="1.1" stroke-linecap="round" />
+      <path d="M1006 312C1004 318 1005 324 1007 329M1016 312C1018 318 1017 324 1015 329" stroke="#2b241c" stroke-width="0.5" fill="none" opacity="0.7" />
+      <!-- boathouse and shore trees -->
+      <path d="M806 410V400L818 393L830 400V410Z" fill="#c9b58f" stroke="#2b241c" stroke-width="1" />
+      <path d="M1032 404a12 14 0 1 1 22 0ZM1050 406a10 12 0 1 1 20 0ZM818 392a9 11 0 1 1 18 2Z" fill="#5d6b40" stroke="#2b241c" stroke-width="0.9" />
+    </g>
+    <!-- reflection of the white walls -->
+    <path d="M846 424h98M852 430h80M950 424h70M960 431h50M1002 438h18" stroke="#fbf6e8" stroke-width="1.6" opacity="0.7" stroke-linecap="round" />
+  </g>
+
+  <!-- ============ BIRDS ON THE WATER ============ -->
+  <g data-depth="0.028" class="layer-waterbirds">
+    <g class="raft" opacity="0.9">
+      {[[540, 452, 0.5], [562, 455, 0.45], [585, 451, 0.5], [612, 456, 0.42], [640, 453, 0.48], [668, 458, 0.45], [520, 458, 0.4]].map(([x, y, s]) => <use href={`#${u(s > 0.46 ? 'duck' : 'coot')}`} x={x - 30 * s} y={y - 24 * s} width={60 * s} height={34 * s} />)}
+    </g>
+    <g class="swan swan-a"><ellipse cx="0" cy="8" rx="56" ry="3.500" fill="#35555c" opacity="0.25" /><use href={`#${u('swan')}`} x="-70" y="-70" width="140" height="90" /></g>
+    <g class="swan swan-b"><ellipse cx="0" cy="5" rx="34" ry="2.200" fill="#35555c" opacity="0.25" /><use href={`#${u('swan')}`} x="-42" y="-42" width="84" height="54" /></g>
+    <g class="grebe"><g class="ripples" fill="none" stroke="#f8f3e3" stroke-width="1.1"><ellipse class="ring" rx="18" ry="3" opacity="0" /><ellipse class="ring" rx="18" ry="3" opacity="0" /></g><g class="grebe-body"><ellipse cx="0" cy="5" rx="28" ry="2" fill="#35555c" opacity="0.25" /><use href={`#${u('grebe')}`} x="-40" y="-40" width="80" height="50" /></g></g>
+  </g>
+
+  <!-- ============ FOREST BANK (left) ============ -->
+  <g data-depth="0.034" class="layer-forest">
+    <path d="M-40 470C60 440 220 452 380 500C470 528 540 566 600 600L600 640L-40 640Z" fill={`url(#${u('bank')})`} filter={`url(#${u('wash')})`} />
+    {beechArt.map((b, i) => (
+      <g>
+        <g fill="#2b241c">{b.blobs.map((c) => <circle cx={f(c.x)} cy={f(c.y)} r={f(c.r + 1.3)} />)}</g>
+        <g fill={i % 2 ? '#858b5c' : '#90966a'}>{b.blobs.map((c) => <circle cx={f(c.x)} cy={f(c.y)} r={f(c.r)} />)}</g>
+        <path d={b.tex.dark} fill="none" stroke="#2b241c" stroke-width="0.75" opacity="0.7" stroke-linecap="round" />
+        <path d={b.tex.light} fill="none" stroke="#2b241c" stroke-width="0.5" opacity="0.4" stroke-linecap="round" />
+      </g>
+    ))}
+    <g filter={`url(#${u('wobble')})`}>
+      {spruces.map((s) => (
+        <g>
+          <path d={s.d} fill="#4d5c45" stroke="#2b241c" stroke-width="1.2" stroke-linejoin="round" />
+          <path d={s.hatch} stroke="#1f2a1c" stroke-width="0.8" fill="none" opacity="0.7" />
+        </g>
+      ))}
+    </g>
+    <path d="M-40 560C80 548 240 556 400 580C480 594 550 612 620 640L-40 660Z" fill="#7f8c55" filter={`url(#${u('wash')})`} />
+  </g>
+
+  <!-- ============ REEDS, back row ============ -->
+  <g data-depth="0.044" class="layer-reeds-back">
+    <path d="M-40 742C120 730 300 746 440 790C520 815 580 840 640 880L640 940L-40 940Z" fill="#9fb3a4" opacity="0.6" />
+    {reedBack.map((clump, i) => (
+      <g class="reed-clump" data-phase={i}>
+        {clump.map((r) => (
+          <>
+            {r.leaf && <path d={r.leaf} fill="#a5a469" stroke="#3b3524" stroke-width="0.6" />}
+            <path d={r.d} fill="none" stroke="#5a5132" stroke-width="1.5" stroke-linecap="round" />
+            {r.plume && <path d={r.plume} fill="#b79a62" stroke="#3b3524" stroke-width="0.6" />}
+          </>
+        ))}
+      </g>
+    ))}
+    <!-- heron at the edge of the reeds -->
+    <g class="heron" transform="translate(596 648) scale(0.62)"><use href={`#${u('heron')}`} x="-30" y="-120" width="70" height="130" /><path d="M-14 0h38M-8 5h26" stroke="#f8f3e3" stroke-width="1.1" opacity="0.8" stroke-linecap="round" /></g>
+  </g>
+
+  <!-- ============ JETTY ============ -->
+  <g data-depth="0.05" class="layer-jetty">
+    <g filter={`url(#${u('wobble')})`}>
+      <!-- posts and their reflections -->
+      {[[742, 664, 30], [800, 672, 34], [864, 681, 38], [934, 692, 43], [1010, 704, 48]].map(([x, y, h]) => (
+        <>
+          <path d={`M${x} ${y - 6}V${y + h}`} stroke="#3a2f22" stroke-width={3 + h / 12} stroke-linecap="round" />
+          <path d={`M${x} ${y + h + 4}v${h * 0.7}`} stroke="#3a2f22" stroke-width={2 + h / 14} stroke-linecap="round" opacity="0.25" stroke-dasharray="5 4" />
+        </>
+      ))}
+      <path d="M716 652L1080 700L1080 722L716 664Z" fill="#c7ab7c" stroke="#2b241c" stroke-width="1.3" stroke-linejoin="round" />
+      <path d="M716 664L1080 722L1080 730L716 669Z" fill="#7b6445" stroke="#2b241c" stroke-width="1" stroke-linejoin="round" />
+      <path d="M760 658l-3 13M806 664l-3 15M854 670l-3 16M904 677l-3 18M956 684l-3 19M1010 691l-3 21M1052 697l-2 22" stroke="#2b241c" stroke-width="0.8" opacity="0.7" />
+      <path d="M730 656.500L1070 703" stroke="#2b241c" stroke-width="0.5" opacity="0.5" />
+      <!-- mooring post with a gull -->
+      <path d="M722 620V668" stroke="#3a2f22" stroke-width="7" stroke-linecap="round" />
+      <path d="M718.500 621h7" stroke="#8d7550" stroke-width="2" stroke-linecap="round" />
+    </g>
+    <g class="post-gull" transform="translate(722 612)">
+      <path d="M-13 2C-9-5 3-7 11-3C15-1 20-1 25 0C19 4 9 7 0 6C-6 6-11 5-13 2Z" fill="#dfe3e0" stroke="#2b241c" stroke-width="1.1" stroke-linejoin="round" />
+      <path d="M-11 0C-15-4-15-10-10-11C-6-11-4-8-5-4Z" fill="#fbf7ec" stroke="#2b241c" stroke-width="1.1" stroke-linejoin="round" />
+      <path d="M-14-8L-20-6.500L-14-5.500Z" fill="#c8642e" stroke="#2b241c" stroke-width="0.5" />
+      <path d="M14-1L27 1" stroke="#2b241c" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M-1 6v4M3 6v4" stroke="#c8642e" stroke-width="1.100" />
+      <circle cx="-10.500" cy="-7.500" r="0.800" fill="#2b241c" />
+    </g>
+  </g>
+
+  <!-- ============ PARK: shore, grass and old oaks (right) ============ -->
+  <g data-depth="0.06" class="layer-park">
+    <path d="M1004 940C1016 860 1050 800 1040 740C1034 700 1064 664 1110 640C1180 604 1300 590 1640 580L1640 940Z" fill="#b0b17a" filter={`url(#${u('wash')})`} />
+    <path d="M1004 940C1016 860 1050 800 1040 740C1034 700 1064 664 1110 640C1180 604 1300 590 1640 580" fill="none" stroke="#2b241c" stroke-width="1.3" filter={`url(#${u('wobble')})`} />
+    <path d="M1030 940C1040 870 1070 806 1062 748" fill="none" stroke="#f8f3e3" stroke-width="2" opacity="0.6" stroke-dasharray="14 10" transform="translate(-34 0)" />
+    <path d={grass} stroke="#3d4a28" stroke-width="0.9" fill="none" stroke-linecap="round" opacity="0.75" />
+    {shadows.map((d) => <path d={d} stroke="#39452a" stroke-width="1" opacity="0.4" fill="none" stroke-linecap="round" />)}
+    {flowers.map(([x, y, c]) => <circle cx={f(x)} cy={f(y)} r={1.6 + ((y - 640) / 250) * 1.6} fill={c} stroke="#2b241c" stroke-width="0.4" />)}
+    <!-- a bench under the oak -->
+    <g filter={`url(#${u('wobble')})`} stroke="#2b241c" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M1236 716h66M1240 704h58M1242 716v14M1296 716v14M1240 704v-12M1298 704v-12M1238 692h62" /></g>
+    {oakArt.map((o, i) => (
+      <g class={`oak oak-${i}`}>
+        <path d={o.body} fill="#7a6650" stroke="#2b241c" stroke-width="1.5" stroke-linejoin="round" filter={`url(#${u('wobble')})`} />
+        <path d={o.trunk} fill="none" stroke="#2b241c" stroke-width="0.8" stroke-dasharray="14 5 6 7" opacity="0.6" stroke-linecap="round" />
+        <g fill="#2b241c">{o.crown.map((c) => <circle cx={f(c.x)} cy={f(c.y)} r={f(c.r + 1.6)} />)}</g>
+        <g fill="#868c5a">{o.crown.map((c) => <circle cx={f(c.x)} cy={f(c.y)} r={f(c.r)} />)}</g>
+        <g fill="#5d6a40" opacity="0.5">{o.crown.filter((_, k) => k % 3 === 0).map((c) => <circle cx={f(c.x + c.r * 0.22)} cy={f(c.y + c.r * 0.26)} r={f(c.r * 0.72)} />)}</g>
+        <g fill="#a7ab6e" opacity="0.5">{o.crown.filter((_, k) => k % 4 === 1).map((c) => <circle cx={f(c.x - c.r * 0.25)} cy={f(c.y - c.r * 0.28)} r={f(c.r * 0.55)} />)}</g>
+        <path d={o.tex.dark} fill="none" stroke="#2b241c" stroke-width="0.85" opacity="0.72" stroke-linecap="round" />
+        <path d={o.tex.light} fill="none" stroke="#2b241c" stroke-width="0.55" opacity="0.4" stroke-linecap="round" />
+      </g>
+    ))}
+    <g class="woodpecker" transform="translate(1374 640)"><use href={`#${u('woodpecker')}`} x="-16" y="-34" width="32" height="60" /></g>
+  </g>
+
+  <!-- ============ REEDS, front row with the kingfisher's perch ============ -->
+  <g data-depth="0.085" class="layer-reeds-front">
+    {reedFront.map((clump, i) => (
+      <g class="reed-clump" data-phase={i + 2}>
+        {clump.map((r) => (
+          <>
+            {r.leaf && <path d={r.leaf} fill="#8f9455" stroke="#2b241c" stroke-width="0.8" />}
+            <path d={r.d} fill="none" stroke="#3d3722" stroke-width="2.2" stroke-linecap="round" />
+            {r.plume && <path d={r.plume} fill="#b98f3e" stroke="#2b241c" stroke-width="0.8" />}
+          </>
+        ))}
+      </g>
+    ))}
+    <g filter={`url(#${u('wobble')})`}>
+      <path d="M604 905C606 850 600 800 606 742" stroke="#3a2f22" stroke-width="7" fill="none" stroke-linecap="round" />
+      <path d="M606 790C622 782 636 770 650 752" stroke="#3a2f22" stroke-width="3.500" fill="none" stroke-linecap="round" />
+    </g>
+    <g class="kingfisher" transform="translate(640 748)"><use href={`#${u('kingfisher')}`} x="-24" y="-30" width="48" height="44" /></g>
+    <g class="splash" transform="translate(700 850)" fill="none" stroke="#f8f3e3" stroke-width="1.4"><ellipse class="ring" rx="10" ry="2.500" opacity="0" /><ellipse class="ring" rx="10" ry="2.500" opacity="0" /></g>
+  </g>
+
+  <!-- ============ BIRDS IN THE AIR ============ -->
+  <g data-depth="0.04" class="layer-air">
+    <g class="gull-fly">
+      <path class="wing" d="M-3-1C-14-12-32-18-56-14C-40-9-26-4-14 3Z" fill="#dfe3e0" stroke="#2b241c" stroke-width="1.2" stroke-linejoin="round" />
+      <path class="wing" d="M3-1C14-12 32-18 56-14C40-9 26-4 14 3Z" fill="#dfe3e0" stroke="#2b241c" stroke-width="1.2" stroke-linejoin="round" />
+      <path d="M-12 1C-6-4 6-4 12 0C16 2 20 3 24 3C18 6 8 7 0 6C-6 6-10 4-12 1Z" fill="#fbf7ec" stroke="#2b241c" stroke-width="1.2" stroke-linejoin="round" />
+      <path d="M-12 1L-18 2.5L-12 3.5Z" fill="#c8642e" stroke="#2b241c" stroke-width="0.6" />
+    </g>
+  </g>
+</svg>
+
+<style>
+  .scene-svg { display: block; width: 100%; height: 100%; }
+  .swan-a { transform: translate(905px, 590px); }
+  .swan-b { transform: translate(872px, 500px) scale(-1, 1); }
+  .grebe { transform: translate(470px, 640px); }
+  .kite { transform: translate(1040px, 222px); }
+  .far-flock { transform: translate(560px, 150px); }
+  .gull-fly { transform: translate(470px, 286px) scale(0.6); }
+</style>

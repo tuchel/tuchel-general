@@ -1,0 +1,42 @@
+group: bird
+names:
+  en: Common Blackbird
+  de: Amsel
+  dePronunciation: AM-zel
+  scientific: Turdus merula
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Turdidae
+  familyCommon: Thrushes
+  genus: Turdus
+habitats: [park, forest]
+status: resident
+statusNote: Abundant all year; song from late February to July.
+size:
+  lengthCm: [23.5, 29]
+  wingspanCm: [34, 38.5]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [3, 4, 5, 6, 7]
+  voice: [2, 3, 4, 5, 6, 7]
+  passage: []
+text:
+  recognise: The male is all black with an orange-yellow bill and eye ring. The female is dark brown with a faintly mottled breast and a duller bill. Both run across lawns in short bursts, then stop with the head tilted.
+  find: On every lawn, in every hedge and throughout the park. Listen from a rooftop or treetop at dusk in spring; in autumn, watch for birds tossing dead leaves aside under the beeches.
+  fact: Two centuries ago the blackbird was a shy bird of deep forest. It began moving into towns in the 19th century and is now one of the most familiar garden birds in Europe.
+voiceNote: A rich, unhurried, fluting song with relaxed pauses, often ending in a squeaky twitter; a hysterical chatter of alarm at dusk.
+spots:
+  - place: kloster
+    note: Sings from rooftops and gardens at dusk.
+  - place: park
+    note: Common on the park meadows and under the beeches.
+  - place: buchheim
+    note: Lawns and shrubbery at Höhenried.
+sources:
+  - title: "Wikipedia: Common blackbird"
+    url: https://en.wikipedia.org/wiki/Common_blackbird
+  - title: "GBIF: Turdus merula, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2490719

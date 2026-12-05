@@ -1,0 +1,76 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const month = z.number().int().min(1).max(12);
+const months = z.array(month).default([]);
+
+/**
+ * One schema for every kind of organism. Birds are the first product; the same
+ * fields describe a mammal, a dragonfly or a wildflower (for plants the
+ * phenology rings can be relabelled, e.g. "in leaf", "flowering", "fruiting").
+ */
+export const speciesSchema = z.object({
+  group: z.enum(['bird', 'mammal', 'amphibian', 'reptile', 'fish', 'insect', 'plant', 'fungus']).default('bird'),
+  names: z.object({
+    en: z.string().min(2),
+    de: z.string().min(2),
+    deLiteral: z.string().optional(),
+    deNote: z.string().optional(),
+    dePronunciation: z.string().min(2),
+    scientific: z.string().regex(/^[A-Z][a-z]+ [a-z-]+$/),
+  }),
+  taxonomy: z.object({
+    kingdom: z.string(),
+    class: z.string(),
+    order: z.string(),
+    family: z.string(),
+    familyCommon: z.string(),
+    genus: z.string(),
+  }),
+  habitats: z.array(z.enum(['lake', 'reed', 'park', 'forest', 'meadow', 'moor'])).min(1),
+  status: z.enum(['resident', 'summer', 'winter', 'passage']),
+  statusNote: z.string(),
+  size: z.object({
+    lengthCm: z.tuple([z.number(), z.number()]),
+    wingspanCm: z.tuple([z.number(), z.number()]).optional(),
+  }),
+  phenology: z.object({
+    present: months.refine((m) => m.length > 0, 'present months required'),
+    peak: months,
+    breeding: months,
+    voice: months,
+    passage: months,
+    labels: z.object({ breeding: z.string(), voice: z.string(), passage: z.string() }).partial().optional(),
+  }),
+  text: z.object({
+    recognise: z.string().min(80),
+    find: z.string().min(80),
+    fact: z.string().min(60),
+  }),
+  voiceNote: z.string().optional(),
+  spots: z.array(z.object({ place: z.string(), note: z.string().min(10) })).min(1),
+  sources: z.array(z.object({ title: z.string(), url: z.string().url() })).min(2),
+  media: z.object({
+    /**
+     * Slot for commissioned or photo-derived illustrated plates. Shown ahead of historical plates when present.
+     * `src` is a path under public/. `sourcePhoto` credits the photograph an illustration was drawn from.
+     */
+    commissioned: z.array(z.object({
+      src: z.string(),
+      author: z.string().min(2),
+      licence: z.string().min(2),
+      caption: z.string().optional(),
+      sourcePhoto: z.object({ author: z.string().min(2), licence: z.string().min(2), source: z.string().url() }).optional(),
+    })).default([]),
+  }).default({ commissioned: [] }),
+});
+
+export type SpeciesData = z.infer<typeof speciesSchema>;
+
+export const collections = {
+  species: defineCollection({
+    loader: glob({ pattern: '*.yaml', base: './src/content/species' }),
+    schema: speciesSchema,
+  }),
+};

@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Water Rail
+  de: Wasserralle
+  deLiteral: water rail
+  dePronunciation: VAS-ser-ral-leh
+  scientific: Rallus aquaticus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Gruiformes
+  family: Rallidae
+  familyCommon: Rails and coots
+  genus: Rallus
+habitats: [reed]
+status: resident
+statusNote: Secretive and seldom recorded; most local records fall between October and March.
+size:
+  lengthCm: [23, 28]
+  wingspanCm: [38, 45]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [11, 12, 1]
+  breeding: [4, 5, 6, 7]
+  voice: [3, 4, 5, 6, 10, 11, 12]
+  passage: []
+text:
+  recognise: A slim, long-billed marsh bird, smaller than a moorhen. Brown and streaked above, blue-grey on the face and breast, barred black and white on the flanks, with a long red bill and a short tail that it flicks to show pale feathers beneath.
+  find: This is a bird to hear rather than see. Stand beside a dense reed bed at dusk and wait for the call. In hard frost, when the reed bed freezes, rails step out to feed along the open edges and are far easier to see.
+  fact: The body is flattened from side to side, so the bird can slip between reed stems without moving them. Its commonest call is a series of grunts ending in a drawn-out squeal remarkably like a piglet.
+voiceNote: Grunts that swell into a long, piglet-like squeal; also a sharp, repeated "kipp, kipp, kipp".
+spots:
+  - place: karpfenwinkel
+    note: Dense reeds; listen from the path at dusk.
+  - place: osterseen
+    note: Reed and sedge fringes of the moor lakes.
+  - place: seeshaupt
+    note: Reed beds around the southern bay.
+sources:
+  - title: "Wikipedia: Water rail"
+    url: https://en.wikipedia.org/wiki/Water_rail
+  - title: "GBIF: Rallus aquaticus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2474831

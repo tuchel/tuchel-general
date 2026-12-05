@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Great Spotted Woodpecker
+  de: Buntspecht
+  deLiteral: colorful woodpecker
+  dePronunciation: BOONT-shpekht
+  scientific: Dendrocopos major
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Piciformes
+  family: Picidae
+  familyCommon: Woodpeckers
+  genus: Dendrocopos
+habitats: [park, forest]
+status: resident
+statusNote: A common resident; drumming starts on mild days in January.
+size:
+  lengthCm: [20, 24]
+  wingspanCm: [34, 39]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [4, 5, 6, 7]
+  voice: [1, 2, 3, 4, 5]
+  passage: []
+text:
+  recognise: A starling-sized black-and-white woodpecker with large white shoulder patches and a bright red patch under the tail. Males have a small red square on the back of the head; young birds wear a whole red cap.
+  find: In any old tree in the park, the village gardens or the forest. Listen for the sharp "kick" call, then look for a bird hitching up a trunk or bounding away in deep swoops. From late winter the drumming gives it away.
+  fact: "Drumming is the woodpecker's song: a burst of ten to fifteen strikes in well under a second, played on a dead branch chosen for its resonance. In autumn it wedges spruce cones into bark crevices, called anvils, to hammer out the seeds."
+voiceNote: A hard, sharp "kick!"; in spring a short, fast drum roll that fades at the end.
+spots:
+  - place: park
+    note: Old oaks and beeches with plenty of dead wood.
+  - place: kloster
+    note: Mature trees around the monastery and village gardens.
+  - place: buchheim
+    note: Parkland at Höhenried, north of the village.
+sources:
+  - title: "Wikipedia: Great spotted woodpecker"
+    url: https://en.wikipedia.org/wiki/Great_spotted_woodpecker
+  - title: "GBIF: Dendrocopos major, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2477968

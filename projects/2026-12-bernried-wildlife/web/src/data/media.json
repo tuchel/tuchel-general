@@ -1,0 +1,2834 @@
+{
+ "barn-swallow": {
+  "photos": [
+   {
+    "file": "media/photos/barn-swallow-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 948,
+    "author": "Ad Konings",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/122469139",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 122469139
+   },
+   {
+    "file": "media/photos/barn-swallow-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Donald Davesne",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/635249690",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 635249690
+   },
+   {
+    "file": "media/photos/barn-swallow-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 934,
+    "author": "Blair Dudeck",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/129915927",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 129915927
+   }
+  ],
+  "plate": {
+   "file": "media/plates/barn-swallow",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 1200,
+   "height": 981,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1897–1905",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AHirundo_rustica._Naumann.jpg",
+   "sourceName": "Wikimedia Commons"
+  },
+  "audio": {
+   "file": "media/audio/barn-swallow.mp3",
+   "sonogram": "media/sono/barn-swallow.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Jonathon Jongsma",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AHirundo_rustica_-_Barn_Swallow_XC83449.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/83449",
+   "excerpt": true
+  }
+ },
+ "black-headed-gull": {
+  "photos": [
+   {
+    "file": "media/photos/black-headed-gull-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Dmitry Dubikovskiy",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/198109587",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 198109587
+   },
+   {
+    "file": "media/photos/black-headed-gull-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 927,
+    "author": "Kauê Teles",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/619136409",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 619136409
+   },
+   {
+    "file": "media/photos/black-headed-gull-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1016,
+    "author": "Robin Gwen Agarwal",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/345692342",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 345692342
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/black-headed-gull.mp3",
+   "sonogram": "media/sono/black-headed-gull.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Dan Stowell",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AChroicocephalus_ridibundus_-_Black-headed_Gull_XC143894.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/143894",
+   "excerpt": true
+  }
+ },
+ "black-throated-loon": {
+  "photos": [
+   {
+    "file": "media/photos/black-throated-loon-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Aleksandr Tolchkov",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/437543805",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 437543805
+   },
+   {
+    "file": "media/photos/black-throated-loon-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Erik Eckstein",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/407076608",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 407076608
+   },
+   {
+    "file": "media/photos/black-throated-loon-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 934,
+    "author": "Владимир Панкратов",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/215165039",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 215165039
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/black-throated-loon.mp3",
+   "sonogram": "media/sono/black-throated-loon.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "nerna",
+   "licence": "CC BY-NC 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "source": "https://www.inaturalist.org/observations/121140392",
+   "sourceName": "iNaturalist",
+   "excerpt": true
+  }
+ },
+ "black-woodpecker": {
+  "photos": [
+   {
+    "file": "media/photos/black-woodpecker-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1204,
+    "height": 804,
+    "author": "cesare dolzani",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/150466350",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 150466350
+   },
+   {
+    "file": "media/photos/black-woodpecker-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1096,
+    "author": "hedera.baltica",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/150466352",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 150466352
+   },
+   {
+    "file": "media/photos/black-woodpecker-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 908,
+    "author": "hedera.baltica",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/150466351",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 150466351
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/black-woodpecker.mp3",
+   "sonogram": "media/sono/black-woodpecker.webp",
+   "duration": 10,
+   "maxHz": 11000,
+   "author": "Klaus-Jürgen Papke",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3ADryocopus_martius_-_Black_Woodpecker_XC407246.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/407246",
+   "excerpt": true
+  }
+ },
+ "blue-tit": {
+  "photos": [
+   {
+    "file": "media/photos/blue-tit-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "rorygardner79",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/41677354",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 41677354
+   },
+   {
+    "file": "media/photos/blue-tit-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 927,
+    "author": "Марина Горбунова-Ëлкина",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/32558473",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 32558473
+   },
+   {
+    "file": "media/photos/blue-tit-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1353,
+    "height": 1353,
+    "author": "Bengt Nyman",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/405357242",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 405357242
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/blue-tit.mp3",
+   "sonogram": "media/sono/blue-tit.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Benoît Van Hecke",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3ACyanistes_caeruleus_-_Eurasian_Blue_Tit_XC539315.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/539315",
+   "excerpt": true
+  }
+ },
+ "common-blackbird": {
+  "photos": [
+   {
+    "file": "media/photos/common-blackbird-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Luiz Lapa",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/356885346",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 356885346
+   },
+   {
+    "file": "media/photos/common-blackbird-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Andreas Trepte",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/481473985",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 481473985
+   },
+   {
+    "file": "media/photos/common-blackbird-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "johanni",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/115760860",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 115760860
+   }
+  ],
+  "plate": {
+   "file": "media/plates/common-blackbird",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 838,
+   "height": 1200,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1905",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ATurdus_merula_20050321.jpg",
+   "sourceName": "Wikimedia Commons"
+  },
+  "audio": {
+   "file": "media/audio/common-blackbird.mp3",
+   "sonogram": "media/sono/common-blackbird.webp",
+   "duration": 9.85,
+   "maxHz": 11000,
+   "author": "Lorenzo",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3ATurdus_merula_-_Common_Blackbird_XC573899.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/573899",
+   "excerpt": true
+  }
+ },
+ "common-buzzard": {
+  "photos": [
+   {
+    "file": "media/photos/common-buzzard-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 934,
+    "author": "Manuel Raab",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/457121231",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 457121231
+   },
+   {
+    "file": "media/photos/common-buzzard-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1400,
+    "author": "Davide Diana",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/334076359",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 334076359
+   },
+   {
+    "file": "media/photos/common-buzzard-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1119,
+    "author": "rociomar",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/192398523",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 192398523
+   }
+  ],
+  "plate": {
+   "file": "media/plates/common-buzzard",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 811,
+   "height": 1200,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1897–1905",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3APoster_Buteo_buteo.jpg",
+   "sourceName": "Wikimedia Commons"
+  },
+  "audio": {
+   "file": "media/audio/common-buzzard.mp3",
+   "sonogram": "media/sono/common-buzzard.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Benoît Van Hecke",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AButeo_buteo_-_Common_Buzzard_XC538678.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/538678",
+   "excerpt": true
+  }
+ },
+ "common-chaffinch": {
+  "photos": [
+   {
+    "file": "media/photos/common-chaffinch-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1070,
+    "author": "Jonny Andrews",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/151143058",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 151143058
+   },
+   {
+    "file": "media/photos/common-chaffinch-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 921,
+    "author": "Caiden",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/438379192",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 438379192
+   },
+   {
+    "file": "media/photos/common-chaffinch-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "William Stephens",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/112941859",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 112941859
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/common-chaffinch.mp3",
+   "sonogram": "media/sono/common-chaffinch.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Sander Pieterse",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AXC176182_-_Vink_-_Fringilla_coelebs.ogg",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/176182",
+   "excerpt": true
+  }
+ },
+ "common-goldeneye": {
+  "photos": [
+   {
+    "file": "media/photos/common-goldeneye-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "brian stahls",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/248120204",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 248120204
+   },
+   {
+    "file": "media/photos/common-goldeneye-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1200,
+    "height": 795,
+    "author": "Виктор",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/54718402",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 54718402
+   },
+   {
+    "file": "media/photos/common-goldeneye-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "brian stahls",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/338284171",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 338284171
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/common-goldeneye.mp3",
+   "sonogram": "media/sono/common-goldeneye.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Pascal Christe",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3ABucephala_clangula_-_Common_Goldeneye_XC518957.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/518957",
+   "excerpt": true
+  }
+ },
+ "common-kestrel": {
+  "photos": [
+   {
+    "file": "media/photos/common-kestrel-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Erik Eckstein",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/393845767",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 393845767
+   },
+   {
+    "file": "media/photos/common-kestrel-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 934,
+    "author": "Manuel Raab",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/474105285",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 474105285
+   },
+   {
+    "file": "media/photos/common-kestrel-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Luis P. B.",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/548396375",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 548396375
+   }
+  ],
+  "plate": {
+   "file": "media/plates/common-kestrel",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 913,
+   "height": 1200,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1899",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ATurmfalke_grosse_version.jpg",
+   "sourceName": "Wikimedia Commons"
+  },
+  "audio": {
+   "file": "media/audio/common-kestrel.mp3",
+   "sonogram": "media/sono/common-kestrel.webp",
+   "duration": 14.05,
+   "maxHz": 11000,
+   "author": "Marie-Lan Taÿ Pamart",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AFalco_tinnunculus_-_Common_Kestrel_XC485216.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/485216",
+   "excerpt": true
+  }
+ },
+ "common-kingfisher": {
+  "photos": [
+   {
+    "file": "media/photos/common-kingfisher-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Mark Kilner",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/61266631",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 61266631
+   },
+   {
+    "file": "media/photos/common-kingfisher-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1000,
+    "author": "Frank Sengpiel",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/33183952",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 33183952
+   },
+   {
+    "file": "media/photos/common-kingfisher-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1120,
+    "height": 1400,
+    "author": "Erik Eckstein",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/332559894",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 332559894
+   }
+  ],
+  "plate": {
+   "file": "media/plates/common-kingfisher",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 979,
+   "height": 1200,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1897–1905",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAlcedo_atthis._Naumann.jpg",
+   "sourceName": "Wikimedia Commons"
+  },
+  "audio": {
+   "file": "media/audio/common-kingfisher.mp3",
+   "sonogram": "media/sono/common-kingfisher.webp",
+   "duration": 17.89,
+   "maxHz": 11000,
+   "author": "Marie-Lan Taÿ Pamart",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAlcedo_atthis_-_Common_Kingfisher_XC476785.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/476785",
+   "excerpt": true
+  }
+ },
+ "common-pochard": {
+  "photos": [
+   {
+    "file": "media/photos/common-pochard-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Erik Eckstein",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/355915419",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 355915419
+   },
+   {
+    "file": "media/photos/common-pochard-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1030,
+    "author": "Яна",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/232744062",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 232744062
+   },
+   {
+    "file": "media/photos/common-pochard-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 934,
+    "author": "Gabi Rusu",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/295934682",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 295934682
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/common-pochard.mp3",
+   "sonogram": "media/sono/common-pochard.webp",
+   "duration": 9.66,
+   "maxHz": 11000,
+   "author": "Noé Ferrari",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3APorr%C3%B3n_europeo_%C2%B7_Aythya_ferina.wav",
+   "sourceName": "Wikimedia Commons",
+   "excerpt": true
+  }
+ },
+ "eurasian-blackcap": {
+  "photos": [
+   {
+    "file": "media/photos/eurasian-blackcap-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Marina Ribeiro",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/187041112",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 187041112
+   },
+   {
+    "file": "media/photos/eurasian-blackcap-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 961,
+    "height": 1126,
+    "author": "albissers_grund",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/121860337",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 121860337
+   },
+   {
+    "file": "media/photos/eurasian-blackcap-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 934,
+    "author": "lrathbone",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/277522385",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 277522385
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/eurasian-blackcap.mp3",
+   "sonogram": "media/sono/eurasian-blackcap.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Pascal Christe",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASylvia_atricapilla_-_Eurasian_Blackcap_XC539580.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/539580",
+   "excerpt": true
+  }
+ },
+ "eurasian-coot": {
+  "photos": [
+   {
+    "file": "media/photos/eurasian-coot-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1000,
+    "author": "Wei Li Jiang",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/123574818",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 123574818
+   },
+   {
+    "file": "media/photos/eurasian-coot-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 881,
+    "author": "Caiden",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/441173091",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 441173091
+   },
+   {
+    "file": "media/photos/eurasian-coot-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Erik Eckstein",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/608456245",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 608456245
+   }
+  ],
+  "plate": {
+   "file": "media/plates/eurasian-coot",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 800,
+   "height": 1053,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1899",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AFulica_atra_by_Naumann.jpg",
+   "sourceName": "Wikimedia Commons"
+  },
+  "audio": {
+   "file": "media/audio/eurasian-coot.mp3",
+   "sonogram": "media/sono/eurasian-coot.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Joost van Bruggen",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AFulica_atra_-_Eurasian_Coot_XC432890.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/432890",
+   "excerpt": true
+  }
+ },
+ "eurasian-jay": {
+  "photos": [
+   {
+    "file": "media/photos/eurasian-jay-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 984,
+    "author": "Luc Viatour",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/168146456",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 168146456
+   },
+   {
+    "file": "media/photos/eurasian-jay-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Manuel Raab",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/384775597",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 384775597
+   },
+   {
+    "file": "media/photos/eurasian-jay-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 921,
+    "author": "Mikhail Ezdakov",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/32531591",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 32531591
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/eurasian-jay.mp3",
+   "sonogram": "media/sono/eurasian-jay.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Marie-Lan Taÿ Pamart",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AGarrulus_glandarius_-_Eurasian_Jay_XC461843.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/461843",
+   "excerpt": true
+  }
+ },
+ "eurasian-nuthatch": {
+  "photos": [
+   {
+    "file": "media/photos/eurasian-nuthatch-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1117,
+    "author": "Frank Vassen",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/98789726",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 98789726
+   },
+   {
+    "file": "media/photos/eurasian-nuthatch-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1010,
+    "author": "Bengt Nyman",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/98789955",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 98789955
+   },
+   {
+    "file": "media/photos/eurasian-nuthatch-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1400,
+    "author": "Jakob Fahr",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/6676277",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 6676277
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/eurasian-nuthatch.mp3",
+   "sonogram": "media/sono/eurasian-nuthatch.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Joost van Bruggen",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3ASitta_europaea_-_Eurasian_Nuthatch_XC433160.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/433160",
+   "excerpt": true
+  }
+ },
+ "eurasian-wren": {
+  "photos": [
+   {
+    "file": "media/photos/eurasian-wren-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "William Stephens",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/123587461",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 123587461
+   },
+   {
+    "file": "media/photos/eurasian-wren-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1050,
+    "height": 1400,
+    "author": "Imran Shah",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/113892319",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 113892319
+   },
+   {
+    "file": "media/photos/eurasian-wren-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1000,
+    "author": "caroline legg",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/113892317",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 113892317
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/eurasian-wren.mp3",
+   "sonogram": "media/sono/eurasian-wren.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Marie-Lan Taÿ Pamart",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3ATroglodytes_troglodytes_-_Eurasian_Wren_XC461185.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/461185",
+   "excerpt": true
+  }
+ },
+ "european-robin": {
+  "photos": [
+   {
+    "file": "media/photos/european-robin-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1200,
+    "height": 800,
+    "author": "naturpel",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/104940884",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 104940884
+   },
+   {
+    "file": "media/photos/european-robin-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Sean",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/409892794",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 409892794
+   },
+   {
+    "file": "media/photos/european-robin-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 933,
+    "height": 1400,
+    "author": "Arjan Haverkamp",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/591732718",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 591732718
+   }
+  ],
+  "plate": {
+   "file": "media/plates/european-robin",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 1052,
+   "height": 1200,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1905",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AErithacus_rubecula_Naumann.png",
+   "sourceName": "Wikimedia Commons"
+  },
+  "audio": {
+   "file": "media/audio/european-robin.mp3",
+   "sonogram": "media/sono/european-robin.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Klaus-Jürgen Papke",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AErithacus_rubecula_-_European_Robin_XC604462.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/604462",
+   "excerpt": true
+  }
+ },
+ "goldcrest": {
+  "photos": [
+   {
+    "file": "media/photos/goldcrest-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1400,
+    "author": "Frank Sengpiel",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/110000029",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 110000029
+   },
+   {
+    "file": "media/photos/goldcrest-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1220,
+    "author": "Cliff Watkinson",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/339460964",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 339460964
+   },
+   {
+    "file": "media/photos/goldcrest-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1303,
+    "author": "gailhampshire",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/340630943",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 340630943
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/goldcrest.mp3",
+   "sonogram": "media/sono/goldcrest.webp",
+   "duration": 17.46,
+   "maxHz": 11000,
+   "author": "Hannu Varkki",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3ARegulus_regulus_-_Goldcrest_XC501794.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/501794",
+   "excerpt": true
+  }
+ },
+ "goosander": {
+  "photos": [
+   {
+    "file": "media/photos/goosander-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "brian stahls",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/251363753",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 251363753
+   },
+   {
+    "file": "media/photos/goosander-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 934,
+    "author": "louisetrussler",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/234160024",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 234160024
+   },
+   {
+    "file": "media/photos/goosander-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Nigel Voaden",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/6176280",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 6176280
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/goosander.mp3",
+   "sonogram": "media/sono/goosander.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Pascal Christe",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AMergus_merganser_-_Common_Merganser_XC513502.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/513502",
+   "excerpt": true
+  }
+ },
+ "great-cormorant": {
+  "photos": [
+   {
+    "file": "media/photos/great-cormorant-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 934,
+    "author": "Дмитрий Осипов",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/141367445",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 141367445
+   },
+   {
+    "file": "media/photos/great-cormorant-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "David Kaliss",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/375263196",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 375263196
+   },
+   {
+    "file": "media/photos/great-cormorant-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1120,
+    "height": 1400,
+    "author": "samara_a",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/373967586",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 373967586
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/great-cormorant.mp3",
+   "sonogram": "media/sono/great-cormorant.webp",
+   "duration": 13.3,
+   "maxHz": 11000,
+   "author": "Sonothèque ADVL",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File%3ACormor%C3%A1n_grande_(Phalacrocorax_carbo).mp3",
+   "sourceName": "Wikimedia Commons",
+   "excerpt": true
+  }
+ },
+ "great-crested-grebe": {
+  "photos": [
+   {
+    "file": "media/photos/great-crested-grebe-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "caroline legg",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/556162413",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 556162413
+   },
+   {
+    "file": "media/photos/great-crested-grebe-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 981,
+    "author": "Chris Moody",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/132117",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 132117
+   },
+   {
+    "file": "media/photos/great-crested-grebe-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1045,
+    "author": "Константин Ординарцев",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/30394781",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 30394781
+   }
+  ],
+  "plate": {
+   "file": "media/plates/great-crested-grebe",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 1200,
+   "height": 808,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1903",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3APodiceps_cristatus_Naumann.jpg",
+   "sourceName": "Wikimedia Commons"
+  },
+  "audio": {
+   "file": "media/audio/great-crested-grebe.mp3",
+   "sonogram": "media/sono/great-crested-grebe.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Aubrey John Williams / The British Library Board",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AGreat_Crested_Grebe_(Podiceps_cristatus)_(W1CDR0001488_BD4).ogg",
+   "sourceName": "Wikimedia Commons",
+   "excerpt": true
+  }
+ },
+ "great-egret": {
+  "photos": [
+   {
+    "file": "media/photos/great-egret-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1000,
+    "height": 667,
+    "author": "daverowe",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/56653891",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 56653891
+   },
+   {
+    "file": "media/photos/great-egret-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 728,
+    "author": "William Harland",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/525481634",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 525481634
+   },
+   {
+    "file": "media/photos/great-egret-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1120,
+    "height": 1400,
+    "author": "Kyle Tansley",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/50369455",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 50369455
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/great-egret.mp3",
+   "sonogram": "media/sono/great-egret.webp",
+   "duration": 6.16,
+   "maxHz": 11000,
+   "author": "Jonathon Jongsma",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AArdea_alba_-_Great_Egret_XC131650.ogg",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/131650",
+   "excerpt": true
+  }
+ },
+ "great-spotted-woodpecker": {
+  "photos": [
+   {
+    "file": "media/photos/great-spotted-woodpecker-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "yury-redkin",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/340333963",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 340333963
+   },
+   {
+    "file": "media/photos/great-spotted-woodpecker-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Paolo Zucca",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/11783387",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 11783387
+   },
+   {
+    "file": "media/photos/great-spotted-woodpecker-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Luis P. B.",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/548398727",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 548398727
+   }
+  ],
+  "plate": {
+   "file": "media/plates/great-spotted-woodpecker",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 771,
+   "height": 1200,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1901",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ABuntspecht_Dendrocopos_major1.jpg",
+   "sourceName": "Wikimedia Commons"
+  },
+  "audio": {
+   "file": "media/audio/great-spotted-woodpecker.mp3",
+   "sonogram": "media/sono/great-spotted-woodpecker.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Alexander Kürthy",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3ADendrocopos_major_-_Great_Spotted_Woodpecker_XC309807.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/309807",
+   "excerpt": true
+  }
+ },
+ "great-tit": {
+  "photos": [
+   {
+    "file": "media/photos/great-tit-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Oscar Valencoso - Salomé Planas",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/340613122",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 340613122
+   },
+   {
+    "file": "media/photos/great-tit-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 865,
+    "author": "hedera.baltica",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/452217076",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 452217076
+   },
+   {
+    "file": "media/photos/great-tit-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1195,
+    "author": "Antti Henttonen",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/352663332",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 352663332
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/great-tit.mp3",
+   "sonogram": "media/sono/great-tit.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Gavin Vella",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AParus_major_-_Great_Tit_XC129643.ogg",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/129643",
+   "excerpt": true
+  }
+ },
+ "green-woodpecker": {
+  "photos": [
+   {
+    "file": "media/photos/green-woodpecker-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 935,
+    "author": "toppieronnie77",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/91230943",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 91230943
+   },
+   {
+    "file": "media/photos/green-woodpecker-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Steven Schulting",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/38760291",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 38760291
+   },
+   {
+    "file": "media/photos/green-woodpecker-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1049,
+    "author": "Karsten Rohweder",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/61377876",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 61377876
+   }
+  ],
+  "plate": {
+   "file": "media/plates/green-woodpecker",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 787,
+   "height": 1200,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1901",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ANaumann_gruenspecht.jpg",
+   "sourceName": "Wikimedia Commons"
+  },
+  "audio": {
+   "file": "media/audio/green-woodpecker.mp3",
+   "sonogram": "media/sono/green-woodpecker.webp",
+   "duration": 13.88,
+   "maxHz": 11000,
+   "author": "Alvaro Ortiz Troncoso",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3APicus_viridis_-_European_Green_Woodpecker_XC416424.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/416424",
+   "excerpt": true
+  }
+ },
+ "grey-heron": {
+  "photos": [
+   {
+    "file": "media/photos/grey-heron-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Frank Sengpiel",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/73516715",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 73516715
+   },
+   {
+    "file": "media/photos/grey-heron-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Michel NOEL",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/194963194",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 194963194
+   },
+   {
+    "file": "media/photos/grey-heron-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Anton D.",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/334606225",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 334606225
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/grey-heron.mp3",
+   "sonogram": "media/sono/grey-heron.webp",
+   "duration": 13.49,
+   "maxHz": 11000,
+   "author": "Joost van Bruggen",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AArdea_cinerea_-_Grey_Heron_XC432231.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/432231",
+   "excerpt": true
+  }
+ },
+ "little-grebe": {
+  "photos": [
+   {
+    "file": "media/photos/little-grebe-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1009,
+    "author": "jjulio2000",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/194462197",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 194462197
+   },
+   {
+    "file": "media/photos/little-grebe-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1051,
+    "author": "nar_scol",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/492112929",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 492112929
+   },
+   {
+    "file": "media/photos/little-grebe-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "lava_chen",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/115878742",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 115878742
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/little-grebe.mp3",
+   "sonogram": "media/sono/little-grebe.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Jens Loose",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3ATachybaptus_ruficollis_-_Little_Grebe_XC483193.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/483193",
+   "excerpt": true
+  }
+ },
+ "mallard": {
+  "photos": [
+   {
+    "file": "media/photos/mallard-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 859,
+    "author": "anonymous",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/95268822",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 95268822
+   },
+   {
+    "file": "media/photos/mallard-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 788,
+    "author": "Kyle Tansley",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/19738773",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 19738773
+   },
+   {
+    "file": "media/photos/mallard-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1243,
+    "height": 829,
+    "author": "Alberto_VO5",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/28620553",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 28620553
+   }
+  ],
+  "plate": {
+   "file": "media/plates/mallard",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 1200,
+   "height": 828,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1902",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AStockente-Naumann.jpg",
+   "sourceName": "Wikimedia Commons"
+  },
+  "audio": {
+   "file": "media/audio/mallard.mp3",
+   "sonogram": "media/sono/mallard.webp",
+   "duration": 16.82,
+   "maxHz": 11000,
+   "author": "Jonathon Jongsma",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAnas_platyrhynchos_-_Mallard_-_XC112828.ogg",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/112828",
+   "excerpt": true
+  }
+ },
+ "mute-swan": {
+  "photos": [
+   {
+    "file": "media/photos/mute-swan-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 932,
+    "author": "missoulabirdnerd",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/622245220",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 622245220
+   },
+   {
+    "file": "media/photos/mute-swan-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 837,
+    "author": "Laura H",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/389335657",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 389335657
+   },
+   {
+    "file": "media/photos/mute-swan-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Пакалнис Дэниел",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/482124381",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 482124381
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/mute-swan.mp3",
+   "sonogram": "media/sono/mute-swan.webp",
+   "duration": 11.75,
+   "maxHz": 11000,
+   "author": "Alexander Kürthy",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3ACygnus_olor_-_Mute_Swan_XC307509.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/307509",
+   "excerpt": true
+  }
+ },
+ "red-crested-pochard": {
+  "photos": [
+   {
+    "file": "media/photos/red-crested-pochard-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Diego González Dopico",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/458515851",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 458515851
+   },
+   {
+    "file": "media/photos/red-crested-pochard-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Michel NOEL",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/191519324",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 191519324
+   },
+   {
+    "file": "media/photos/red-crested-pochard-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Diego González Dopico",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/458515830",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 458515830
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/red-crested-pochard.mp3",
+   "sonogram": "media/sono/red-crested-pochard.webp",
+   "duration": 8.91,
+   "maxHz": 11000,
+   "author": "Jeremy Barker",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "source": "https://www.inaturalist.org/observations/64236245",
+   "sourceName": "iNaturalist",
+   "excerpt": true
+  }
+ },
+ "red-kite": {
+  "photos": [
+   {
+    "file": "media/photos/red-kite-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Dr. Sven Gippner",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/385450468",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 385450468
+   },
+   {
+    "file": "media/photos/red-kite-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1400,
+    "author": "Frank Sengpiel",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/51455243",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 51455243
+   },
+   {
+    "file": "media/photos/red-kite-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 916,
+    "author": "Manuel Raab",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/300209194",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 300209194
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/red-kite.mp3",
+   "sonogram": "media/sono/red-kite.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Pascal Christe",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AMilvus_milvus_-_Red_Kite_XC576967.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/576967",
+   "excerpt": true
+  }
+ },
+ "reed-bunting": {
+  "photos": [
+   {
+    "file": "media/photos/reed-bunting-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 934,
+    "author": "raz1940 et Charlotte",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/6119774",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 6119774
+   },
+   {
+    "file": "media/photos/reed-bunting-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 934,
+    "author": "Charles Sharp",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/6119773",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 6119773
+   },
+   {
+    "file": "media/photos/reed-bunting-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 934,
+    "author": "Vyacheslav Luzanov",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/114149552",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 114149552
+   }
+  ],
+  "plate": {
+   "file": "media/plates/reed-bunting",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 831,
+   "height": 1200,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1900",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ARohrammer.jpg",
+   "sourceName": "Wikimedia Commons"
+  },
+  "audio": {
+   "file": "media/audio/reed-bunting.mp3",
+   "sonogram": "media/sono/reed-bunting.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Tommy Andriollo",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AEmberiza_schoeniclus_-_Common_Reed_Bunting_XC552170.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/552170",
+   "excerpt": true
+  }
+ },
+ "reed-warbler": {
+  "photos": [
+   {
+    "file": "media/photos/reed-warbler-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1120,
+    "author": "Alan Shearman, nekatere pravice pridžane (CC BY)",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/355963136",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 355963136
+   },
+   {
+    "file": "media/photos/reed-warbler-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 790,
+    "height": 1063,
+    "author": "Frans Vandewalle, nekatere pravice pridžane (CC BY-NC)",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/355963148",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 355963148
+   },
+   {
+    "file": "media/photos/reed-warbler-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1015,
+    "height": 1282,
+    "author": "Frans Vandewalle, nekatere pravice pridžane (CC BY-NC)",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/355963152",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 355963152
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/reed-warbler.mp3",
+   "sonogram": "media/sono/reed-warbler.webp",
+   "duration": 17.71,
+   "maxHz": 11000,
+   "author": "Jochem verweij",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AAcrocephalus_scirpaceus_-_Eurasian_Reed_Warbler_XC503640.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/503640",
+   "excerpt": true
+  }
+ },
+ "short-toed-treecreeper": {
+  "photos": [
+   {
+    "file": "media/photos/short-toed-treecreeper-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1200,
+    "height": 900,
+    "author": "Ina Siebert",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/6260571",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 6260571
+   },
+   {
+    "file": "media/photos/short-toed-treecreeper-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1200,
+    "height": 800,
+    "author": "naturpel",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/31520897",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 31520897
+   },
+   {
+    "file": "media/photos/short-toed-treecreeper-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1200,
+    "height": 900,
+    "author": "Ina Siebert",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/30451997",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 30451997
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/short-toed-treecreeper.mp3",
+   "sonogram": "media/sono/short-toed-treecreeper.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Marie-Lan Taÿ Pamart",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3ACerthia_brachydactyla_-_Short-toed_Treecreeper_XC474508.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/474508",
+   "excerpt": true
+  }
+ },
+ "tawny-owl": {
+  "photos": [
+   {
+    "file": "media/photos/tawny-owl-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1200,
+    "height": 800,
+    "author": "naturpel",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/31660213",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 31660213
+   },
+   {
+    "file": "media/photos/tawny-owl-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1399,
+    "author": "Jakob Fahr",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/40675990",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 40675990
+   },
+   {
+    "file": "media/photos/tawny-owl-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Pekka Malinen",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/111584775",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 111584775
+   }
+  ],
+  "plate": {
+   "file": "media/plates/tawny-owl",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 750,
+   "height": 1122,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1899",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3AWaldkauz_strix_aluco_750pix.jpg",
+   "sourceName": "Wikimedia Commons"
+  },
+  "audio": {
+   "file": "media/audio/tawny-owl.mp3",
+   "sonogram": "media/sono/tawny-owl.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Alvaro Ortiz Troncoso",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AStrix_aluco_-_Tawny_Owl_XC497317.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/497317",
+   "excerpt": true
+  }
+ },
+ "tufted-duck": {
+  "photos": [
+   {
+    "file": "media/photos/tufted-duck-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Irina Krug",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/110387197",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 110387197
+   },
+   {
+    "file": "media/photos/tufted-duck-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1141,
+    "author": "Frans Vandewalle",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/90504242",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 90504242
+   },
+   {
+    "file": "media/photos/tufted-duck-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Stephen Flynn",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/187419990",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 187419990
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/tufted-duck.mp3",
+   "sonogram": "media/sono/tufted-duck.webp",
+   "duration": 6.14,
+   "maxHz": 11000,
+   "author": "Radu L.",
+   "licence": "CC BY-NC 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "source": "https://www.inaturalist.org/observations/344518380",
+   "sourceName": "iNaturalist",
+   "excerpt": true
+  }
+ },
+ "water-rail": {
+  "photos": [
+   {
+    "file": "media/photos/water-rail-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "egorbirder",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/118677610",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 118677610
+   },
+   {
+    "file": "media/photos/water-rail-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1016,
+    "author": "Геннадий",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/252919028",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 252919028
+   },
+   {
+    "file": "media/photos/water-rail-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 902,
+    "author": "Pavel Shukov",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/190642089",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 190642089
+   }
+  ],
+  "plate": {
+   "file": "media/plates/water-rail",
+   "widths": [
+    600,
+    1200
+   ],
+   "width": 1062,
+   "height": 1092,
+   "author": "J. F. Naumann, edited by C. R. Hennicke",
+   "work": "Naturgeschichte der Vögel Mitteleuropas",
+   "year": "1899",
+   "licence": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File%3ARallusaquaticusnaumann.jpg",
+   "sourceName": "Wikimedia Commons"
+  },
+  "audio": {
+   "file": "media/audio/water-rail.mp3",
+   "sonogram": "media/sono/water-rail.webp",
+   "duration": 14.89,
+   "maxHz": 11000,
+   "author": "Pascal Christe",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3ARallus_aquaticus_-_Water_Rail_XC477941.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/477941",
+   "excerpt": true
+  }
+ },
+ "yellow-legged-gull": {
+  "photos": [
+   {
+    "file": "media/photos/yellow-legged-gull-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1060,
+    "author": "JÃ¶rg Hempel",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/12831",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 12831
+   },
+   {
+    "file": "media/photos/yellow-legged-gull-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Filippo Melis",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/29845971",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 29845971
+   },
+   {
+    "file": "media/photos/yellow-legged-gull-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Diego González Dopico",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/470971328",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 470971328
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/yellow-legged-gull.mp3",
+   "sonogram": "media/sono/yellow-legged-gull.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Cedric MROCZKO",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AYellow-legged_Gull_-_Larus_michahellis_michahellis.ogg",
+   "sourceName": "Wikimedia Commons",
+   "excerpt": true
+  }
+ },
+ "yellowhammer": {
+  "photos": [
+   {
+    "file": "media/photos/yellowhammer-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Diego González Dopico",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/500177041",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 500177041
+   },
+   {
+    "file": "media/photos/yellowhammer-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Pekka Malinen",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/115890496",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 115890496
+   },
+   {
+    "file": "media/photos/yellowhammer-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "joba102",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/129150871",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 129150871
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/yellowhammer.mp3",
+   "sonogram": "media/sono/yellowhammer.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Hannu Varkki",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File%3AEmberiza_citrinella_-_Yellowhammer_XC457380.mp3",
+   "sourceName": "Wikimedia Commons",
+   "xenoCanto": "https://xeno-canto.org/457380",
+   "excerpt": true
+  }
+ }
+}

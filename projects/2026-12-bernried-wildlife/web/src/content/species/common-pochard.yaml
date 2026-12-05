@@ -1,0 +1,46 @@
+group: bird
+names:
+  en: Common Pochard
+  de: Tafelente
+  deLiteral: table duck
+  deNote: Usually explained by its old reputation on the dinner table.
+  dePronunciation: TAH-fel-en-teh
+  scientific: Aythya ferina
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Anseriformes
+  family: Anatidae
+  familyCommon: Ducks, geese and swans
+  genus: Aythya
+habitats: [lake]
+status: winter
+statusNote: A winter visitor in numbers from October to March.
+size:
+  lengthCm: [42, 49]
+  wingspanCm: [67, 75]
+phenology:
+  present: [9, 10, 11, 12, 1, 2, 3, 4]
+  peak: [11, 12, 1, 2]
+  breeding: []
+  voice: []
+  passage: [10, 3]
+text:
+  recognise: "A diving duck in three clean blocks of color: chestnut-red head, black breast, pale grey body. The profile is distinctive, with a long sloping forehead running straight into the bill. Females are a soft grey-brown with a pale face pattern."
+  find: Among the winter rafts of diving ducks on open water. Pochards feed mostly at night and spend the day asleep, bill tucked into the back feathers, so look for rows of resting red heads from the jetty or the park shore.
+  fact: Despite the flocks, the species has declined across Europe and has been listed as Vulnerable on the global Red List since 2015.
+voiceNote: Quiet in winter. Displaying males give a soft, wheezing whistle.
+spots:
+  - place: steg
+    note: Sleeping rafts on open water in winter.
+  - place: park
+    note: Mixed with tufted ducks off the park shore.
+  - place: seeshaupt
+    note: Winter flocks in the southern bay.
+sources:
+  - title: "Wikipedia: Common pochard"
+    url: https://en.wikipedia.org/wiki/Common_pochard
+  - title: "GBIF: Aythya ferina, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2498255
+  - title: "Birdingplaces: Starnberger See (wintering waterbirds)"
+    url: https://www.birdingplaces.eu/de/birdingplaces/germany/starnberger-see

@@ -1,0 +1,34 @@
+---
+import { url, src, srcset, type Species } from '../lib/site';
+import { habitatById } from '../data/habitats';
+interface Props { species: Species; eager?: boolean; note?: string }
+const { species: s, eager = false, note } = Astro.props;
+const p = s.photos[0];
+const ph = s.phenology;
+---
+<a
+  class="card"
+  href={url(`species/${s.id}/`)}
+  data-card
+  data-id={s.id}
+  data-habitats={s.habitats.join(' ')}
+  data-family={s.taxonomy.familyCommon}
+  data-present={ph.present.join(' ')}
+  data-peak={ph.peak.join(' ')}
+  data-breeding={ph.breeding.join(' ')}
+  data-voice={ph.voice.join(' ')}
+  data-passage={ph.passage.join(' ')}
+  data-search={`${s.names.en} ${s.names.de} ${s.names.scientific} ${s.names.deLiteral ?? ''} ${s.taxonomy.familyCommon}`.toLowerCase()}
+>
+  <div class="plate-frame">
+    <div class="thumb">
+      {p && <img src={src(p, 700)} srcset={srcset(p)} sizes="(max-width: 600px) 90vw, 320px" width={p.width} height={p.height} alt={`${s.names.en} (${s.names.de})`} loading={eager ? 'eager' : 'lazy'} decoding="async" />}
+    </div>
+  </div>
+  <span class="names">
+    <span class="en">{s.names.en}</span>
+    <span class="de" lang="de">{s.names.de}</span>{s.names.deLiteral && <span class="lit"> · “{s.names.deLiteral}”</span>}
+    <span class="sci">{s.names.scientific}</span>
+    {note ? <span class="label tags">{note}</span> : <span class="label tags" data-tags>{s.habitats.map((h) => habitatById[h].name.replace(/^The /, '')).join(' · ')}</span>}
+  </span>
+</a>

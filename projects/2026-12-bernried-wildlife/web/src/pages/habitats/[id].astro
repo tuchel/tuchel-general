@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import SpeciesCard from '../../components/SpeciesCard.astro';
+import { allSpecies, url } from '../../lib/site';
+import { habitats, type Habitat } from '../../data/habitats';
+import { spots } from '../../data/places';
+export function getStaticPaths() { return habitats.map((h, i) => ({ params: { id: h.id }, props: { h, prev: habitats[(i - 1 + habitats.length) % habitats.length], next: habitats[(i + 1) % habitats.length] } })); }
+const { h, prev, next } = Astro.props as { h: Habitat; prev: Habitat; next: Habitat };
+const species = (await allSpecies()).filter((s) => s.habitats.includes(h.id));
+const primary = species.filter((s) => s.habitats[0] === h.id);
+const visitors = species.filter((s) => s.habitats[0] !== h.id);
+const placeIds = new Map<string, number>();
+for (const s of primary) for (const sp of s.spots) placeIds.set(sp.place, (placeIds.get(sp.place) ?? 0) + 1);
+const places = [...placeIds.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id]) => spots.find((s) => s.id === id)!);
+---
+<Base title={`${h.name} (${h.de})`} description={`${h.name}: ${h.tagline}. The birds of this habitat around Bernried am Starnberger See.`} current="habitats">
+  <header class="hab-head wrap">
+    <div>
+      <p class="label">Plate {h.plate} · Habitat</p>
+      <h1>{h.name}</h1>
+      <p class="names de-line"><span class="de" lang="de">{h.de}</span>{h.deLiteral && <span class="lit">“{h.deLiteral}”</span>}<span class="pron">say {h.dePronunciation}</span></p>
+      <p class="lede">{h.tagline}.</p>
+    </div>
+    <figure class="plate">
+      <div class="plate-frame"><img src={url(`plates/habitat-${h.id}-1400.webp`)} srcset={`${url(`plates/habitat-${h.id}-700.webp`)} 700w, ${url(`plates/habitat-${h.id}-1400.webp`)} 1400w`} sizes="(max-width: 900px) 92vw, 52vw" width="1400" height="840" alt={`Detail of the lakeshore plate showing ${h.name.toLowerCase()}`} fetchpriority="high" /></div>
+      <figcaption><span class="cap">Detail of Plate I, the lakeshore at Bernried</span></figcaption>
+    </figure>
+  </header>
+
+  <div class="wrap hab-body">
+    <div class="prose">{h.intro.map((p) => <p>{p}</p>)}</div>
+    <aside class="go">
+      <h2 class="label">Where to go</h2>
+      <ul>{places.map((p) => <li><span class="n">{p.n}</span><div><a href={url('map/') + `?place=${p.id}`}>{p.name}</a><span>{p.kind}</span></div></li>)}</ul>
+    </aside>
+  </div>
+
+  <section class="wrap section">
+    <div class="section-head"><h2>At home here</h2><span class="label">{primary.length} species</span></div>
+    <ul class="card-grid">{primary.map((s, i) => <li class="reveal"><SpeciesCard species={s} eager={i < 4} /></li>)}</ul>
+  </section>
+  {visitors.length > 0 && (
+    <section class="wrap section">
+      <div class="section-head"><h2>Also seen here</h2><span class="label">{visitors.length} species</span></div>
+      <ul class="card-grid small">{visitors.map((s) => <li class="reveal"><SpeciesCard species={s} /></li>)}</ul>
+    </section>
+  )}
+  <nav class="wrap pager" aria-label="Habitats">
+    <a href={url(`habitats/${prev.id}/`)} rel="prev"><span class="label">Previous habitat</span><span class="en">{prev.name}</span></a>
+    <a href={url(`habitats/${next.id}/`)} rel="next"><span class="label">Next habitat</span><span class="en">{next.name}</span></a>
+  </nav>
+</Base>
+<style>
+  .hab-head { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; padding-top: clamp(1.8rem, 5vw, 4rem); }
+  h1 { margin-top: 0.7rem; }
+  .de-line { margin: 0.5rem 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.9rem; }
+  .de-line .de { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+  .de-line .lit { font-size: 1.3rem; }
+  .de-line .pron { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.14em; }
+  .lede { font-family: var(--display); font-style: italic; font-size: clamp(1.2rem, 2vw, 1.5rem); color: var(--ink-soft); line-height: 1.35; margin-top: 1.2rem; }
+  .plate .plate-frame { transform: rotate(0.5deg); }
+  .hab-body { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: clamp(2rem, 6vw, 5rem); margin-top: clamp(2.5rem, 6vw, 4rem); align-items: start; }
+  .prose p:first-child { font-size: 1.22rem; }
+  .prose p:first-child::first-letter { font-family: var(--display); font-size: 3.5em; float: left; line-height: 0.82; padding: 0.06em 0.09em 0 0; color: var(--rust-deep); font-weight: 500; }
+  .go { border: 1px solid var(--rule); padding: 1.3rem 1.4rem; background: color-mix(in srgb, var(--paper-light) 60%, transparent); }
+  .go ul { list-style: none; margin: 0.9rem 0 0; padding: 0; display: grid; gap: 0.9rem; }
+  .go li { display: grid; grid-template-columns: 2rem 1fr; gap: 0.7rem; align-items: start; }
+  .go .n { width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--rust-deep); color: var(--paper-light); display: grid; place-items: center; font-size: 0.85rem; font-weight: 600; }
+  .go a { font-family: var(--display); font-size: 1.3rem; font-weight: 500; display: block; line-height: 1.15; }
+  .go span:not(.n) { color: var(--ink-soft); font-size: 0.9rem; }
+  .small { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); }
+  .pager { margin-top: clamp(3rem, 7vw, 5rem); display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--rule); padding-top: 1.4rem; }
+  .pager a { text-decoration: none; color: inherit; display: grid; }
+  .pager a[rel='next'] { text-align: right; }
+  .pager .en { font-family: var(--display); font-size: 1.6rem; }
+  .pager a:hover .en { color: var(--rust-deep); }
+  @media (max-width: 900px) { .hab-head, .hab-body { grid-template-columns: minmax(0, 1fr); } .hab-head .plate { order: -1; } }
+</style>

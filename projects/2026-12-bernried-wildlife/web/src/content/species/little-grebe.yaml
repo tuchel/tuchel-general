@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Little Grebe
+  de: Zwergtaucher
+  deLiteral: dwarf diver
+  dePronunciation: TSVERK-tow-kher
+  scientific: Tachybaptus ruficollis
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Podicipediformes
+  family: Podicipedidae
+  familyCommon: Grebes
+  genus: Tachybaptus
+habitats: [lake, reed]
+status: resident
+statusNote: Most often recorded from October to January, close to the reed edges.
+size:
+  lengthCm: [23, 29]
+  wingspanCm: [40, 45]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [10, 11, 12, 1]
+  breeding: [4, 5, 6, 7, 8]
+  voice: [3, 4, 5, 6, 7]
+  passage: []
+text:
+  recognise: "Europe's smallest grebe: a round, tailless ball of fluff no longer than a blackbird, with a blunt powder-puff rear end. Breeding birds are dark with chestnut cheeks and a pale yellow spot at the base of the bill; winter birds turn buff and brown."
+  find: Look along sheltered reed edges, boat harbors and quiet bays rather than on open water. It dives constantly and often surfaces far from where it went down; in winter small parties feed together off the park shore and in the southern bay.
+  fact: When alarmed it sinks rather than flies, squeezing the air out of its plumage until only the head shows above the surface like a periscope.
+voiceNote: A high, whinnying trill that rises and falls, heard from reed beds in spring.
+spots:
+  - place: karpfenwinkel
+    note: Sheltered water at the reed edge suits it in every season.
+  - place: kloster
+    note: Winter birds dive close to the village shore.
+  - place: seeshaupt
+    note: Small winter parties in the harbor bay.
+sources:
+  - title: "Wikipedia: Little grebe"
+    url: https://en.wikipedia.org/wiki/Little_grebe
+  - title: "GBIF: Tachybaptus ruficollis, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2482048

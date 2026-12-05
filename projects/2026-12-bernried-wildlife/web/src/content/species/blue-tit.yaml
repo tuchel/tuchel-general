@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Eurasian Blue Tit
+  de: Blaumeise
+  deLiteral: blue tit
+  dePronunciation: BLAU-my-zeh
+  scientific: Cyanistes caeruleus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Paridae
+  familyCommon: Tits
+  genus: Cyanistes
+habitats: [park, reed]
+status: resident
+statusNote: Common all year; in winter it also feeds in the reed beds.
+size:
+  lengthCm: [10.5, 12]
+  wingspanCm: [17.5, 20]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [4, 5, 6]
+  voice: [1, 2, 3, 4, 5, 6]
+  passage: []
+text:
+  recognise: A small, round tit with a cobalt-blue cap, white face, dark line through the eye, blue wings and tail, and a yellow underside. Lighter and more acrobatic than the great tit, it hangs upside down from the thinnest twigs.
+  find: In the outer twigs of oaks and limes, at feeders, and in winter in the reed belt, where small flocks cling to the stems and split them open for overwintering insects.
+  fact: The blue cap reflects ultraviolet light that birds can see and people cannot. To one another, males and females look clearly different, and females prefer males whose caps shine brightest in the ultraviolet.
+voiceNote: A high "tsee-tsee-tsee" followed by a silvery trill; a scolding churr when annoyed.
+spots:
+  - place: park
+    note: Outer twigs of the park oaks and limes.
+  - place: karpfenwinkel
+    note: Winter flocks feed on the reed stems.
+  - place: kloster
+    note: Village gardens and feeders.
+sources:
+  - title: "Wikipedia: Eurasian blue tit"
+    url: https://en.wikipedia.org/wiki/Eurasian_blue_tit
+  - title: "GBIF: Cyanistes caeruleus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2487879

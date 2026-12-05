@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import { allSpecies, url, src } from '../lib/site';
+const species = await allSpecies();
+
+// What each order is, in a few plain words.
+const ORDER_NOTE: Record<string, string> = {
+  Anseriformes: 'Waterfowl',
+  Podicipediformes: 'Grebes',
+  Gaviiformes: 'Loons',
+  Suliformes: 'Cormorants and allies',
+  Pelecaniformes: 'Herons, ibises and pelicans',
+  Gruiformes: 'Rails and cranes',
+  Charadriiformes: 'Shorebirds, gulls and auks',
+  Accipitriformes: 'Hawks, kites and eagles',
+  Strigiformes: 'Owls',
+  Coraciiformes: 'Kingfishers and allies',
+  Piciformes: 'Woodpeckers and allies',
+  Falconiformes: 'Falcons',
+  Passeriformes: 'Perching birds',
+};
+const ORDER_SEQ = Object.keys(ORDER_NOTE);
+const rank = (o: string) => { const i = ORDER_SEQ.indexOf(o); return i < 0 ? 99 : i; };
+
+interface Node { name: string; rank: string; common?: string; id?: string; de?: string; en?: string; img?: string; children?: Node[] }
+const root: Node = { name: 'Aves', rank: 'class', common: 'Birds', children: [] };
+const child = (parent: Node, name: string, rankName: string, common?: string) => {
+  parent.children ??= [];
+  let n = parent.children.find((c) => c.name === name);
+  if (!n) { n = { name, rank: rankName, common, children: [] }; parent.children.push(n); }
+  return n;
+};
+for (const s of [...species].sort((a, b) => rank(a.taxonomy.order) - rank(b.taxonomy.order) || a.taxonomy.family.localeCompare(b.taxonomy.family) || a.names.scientific.localeCompare(b.names.scientific))) {
+  const o = child(root, s.taxonomy.order, 'order', ORDER_NOTE[s.taxonomy.order]);
+  const f = child(o, s.taxonomy.family, 'family', s.taxonomy.familyCommon);
+  const g = child(f, s.taxonomy.genus, 'genus');
+  g.children!.push({ name: s.names.scientific, rank: 'species', id: s.id, en: s.names.en, de: s.names.de, img: s.photos[0] ? src(s.photos[0], 350) : undefined });
+}
+const orders = root.children!;
+const nFamilies = orders.reduce((n, o) => n + o.children!.length, 0);
+const nGenera = orders.reduce((n, o) => n + o.children!.reduce((m, f) => m + f.children!.length, 0), 0);
+---
+<Base title="Family tree" description="An interactive family tree of the birds around Bernried am Starnberger See: orders, families, genera and species, with zoom and pan." current="tree">
+  <header class="page-head wrap">
+    <span class="label">The family tree</span>
+    <h1>Who is related to whom</h1>
+    <p class="lede">The {species.length} birds of the journal belong to {orders.length} orders, {nFamilies} families and {nGenera} genera. Follow a branch outward from the center: order, family, genus, species.</p>
+  </header>
+  <div class="wrap">
+    <figure class="plate tree-plate">
+      <div class="plate-frame">
+        <div class="tree" data-tree tabindex="0" role="group" aria-label="Family tree diagram. The same tree follows as a list below.">
+          <script type="application/json" set:html={JSON.stringify(root)} />
+        </div>
+        <div class="tree-tools">
+          <button type="button" class="chip" data-tree-zoom="1.5" aria-label="Zoom in">+</button>
+          <button type="button" class="chip" data-tree-zoom="0.667" aria-label="Zoom out">−</button>
+          <button type="button" class="chip" data-tree-reset>Whole tree</button>
+        </div>
+        <p class="tree-caption" data-tree-caption aria-live="polite"><span class="label"><span class="wide">Drag to move · scroll or pinch to zoom · select a bird to open its page</span><span class="narrow-only">Drag · pinch to zoom · tap a bird</span></span></p>
+      </div>
+      <figcaption><span class="cap">Classification of the birds in this journal</span><span class="credit">Orders and families follow the IOC World Bird List.</span></figcaption>
+    </figure>
+  </div>
+
+  <section class="wrap section outline">
+    <div class="section-head"><h2>The tree as a list</h2><span class="label">{orders.length} orders</span></div>
+    <div class="orders">
+      {orders.map((o) => (
+        <section class="order reveal">
+          <h3><span lang="la">{o.name}</span></h3>
+          <p class="label">{o.common}</p>
+          {o.children!.map((f) => (
+            <div class="fam">
+              <h4><span class="sci" lang="la">{f.name}</span> <span class="fc">{f.common}</span></h4>
+              <ul>
+                {f.children!.flatMap((g) => g.children!).map((sp) => (
+                  <li><a href={url(`species/${sp.id}/`)}><span class="en">{sp.en}</span> <span class="de" lang="de">{sp.de}</span> <span class="sci" lang="la">{sp.name}</span></a></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .page-head { padding-bottom: 1.4rem; }
+  .tree-plate .plate-frame { padding: 0; background: #f6efdd; }
+  .tree { width: 100%; height: min(86vh, 58rem); min-height: 30rem; cursor: grab; touch-action: none; overflow: hidden; position: relative; }
+  .tree:active { cursor: grabbing; }
+  .tree-tools { position: absolute; right: 0.9rem; top: 0.9rem; display: flex; gap: 0.35rem; }
+  .tree-tools .chip { background: var(--paper-light); font-size: 0.72rem; }
+  .tree-tools .chip[data-tree-zoom] { width: 2rem; padding-inline: 0; font-size: 1.05rem; line-height: 1; letter-spacing: 0; }
+  .tree-caption { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 0.55rem 1rem 0.6rem; text-align: center; background: linear-gradient(transparent, #f6efdd 45%); font-family: var(--display); font-size: 1.12rem; line-height: 1.25; pointer-events: none; min-height: 2.6rem; }
+  .tree-caption :global(i) { color: var(--ink-soft); }
+  .tree-caption :global(b) { font-weight: 600; color: var(--rust-deep); }
+
+  .orders { columns: 3 17rem; column-gap: clamp(1.5rem, 4vw, 3rem); }
+  .order { break-inside: avoid; margin: 0 0 1.9rem; }
+  .order h3 { font-size: 1.55rem; font-weight: 500; font-style: italic; }
+  .order > .label { margin: 0.1rem 0 0.5rem; }
+  .fam { border-left: 1px solid var(--rule); padding-left: 0.9rem; margin: 0.6rem 0 0.8rem 0.2rem; }
+  .fam h4 { margin: 0; font-size: 1.05rem; font-weight: 400; font-family: var(--display); }
+  .fam .fc { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); font-family: var(--body); margin-left: 0.3rem; }
+  .fam ul { list-style: none; margin: 0.25rem 0 0; padding: 0; }
+  .fam li a { display: block; text-decoration: none; color: inherit; padding: 0.12rem 0; line-height: 1.25; }
+  .fam li .en { font-family: var(--display); font-size: 1.15rem; font-weight: 500; }
+  .fam li .de { font-family: var(--display); font-weight: 600; color: var(--rust-deep); }
+  .fam li .sci { font-size: 0.88rem; color: var(--ink-soft); display: block; }
+  .fam li a:hover .en { color: var(--rust-deep); }
+  .narrow-only { display: none; }
+  @media (max-width: 700px) { .wide { display: none; } .narrow-only { display: inline; } .tree { height: 74vh; } .tree-caption { font-size: 1rem; } }
+</style>

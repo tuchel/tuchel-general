@@ -1,0 +1,45 @@
+group: bird
+names:
+  en: Great Crested Grebe
+  de: Haubentaucher
+  deLiteral: hooded diver
+  dePronunciation: HOW-ben-tow-kher
+  scientific: Podiceps cristatus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Podicipediformes
+  family: Podicipedidae
+  familyCommon: Grebes
+  genus: Podiceps
+habitats: [lake, reed]
+status: resident
+statusNote: On the lake all year; numbers rise from October when birds from colder waters arrive.
+size:
+  lengthCm: [46, 51]
+  wingspanCm: [59, 73]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [10, 11, 12, 1, 2, 3]
+  breeding: [4, 5, 6, 7, 8]
+  voice: [3, 4, 5, 6]
+  passage: []
+text:
+  recognise: A slim, long-necked diver that rides low in the water, with a dagger of a pink bill and a white face. In spring both sexes wear a black double crest and a chestnut-and-black ruff around the head; in winter the ruff is gone and the bird is plain grey-brown above and silky white below.
+  find: Scan the open water from the Bernried steamer jetty or the park shore at any time of year. Pairs nest at the outer edge of the reed belts from April, on floating platforms of rotting stems, and in summer the striped chicks ride between the wings of a parent.
+  fact: Courting pairs face each other and shake their heads in mirror image, then dive, surface with beakfuls of water weed and rise breast to breast, treading water. Parents also feed their chicks feathers, which line the stomach before the first fish bones arrive.
+voiceNote: A rolling, growling "krra-ahrr", carrying far over calm water in spring.
+spots:
+  - place: steg
+    note: Wide view over the open lake; grebes dive within telescope range in every season.
+  - place: karpfenwinkel
+    note: Nesting platforms sit at the outer reed edge in spring; watch from the shore path.
+  - place: seeshaupt
+    note: Winter gatherings in the southern bay.
+sources:
+  - title: "Wikipedia: Great crested grebe"
+    url: https://en.wikipedia.org/wiki/Great_crested_grebe
+  - title: "GBIF: Podiceps cristatus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2482054
+  - title: "Birdingplaces: Starnberger See (wintering waterbirds)"
+    url: https://www.birdingplaces.eu/de/birdingplaces/germany/starnberger-see

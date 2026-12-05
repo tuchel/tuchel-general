@@ -1,0 +1,134 @@
+---
+import Base from '../layouts/Base.astro';
+import Scene from '../components/Scene.astro';
+import SpeciesCard from '../components/SpeciesCard.astro';
+import { allSpecies, url } from '../lib/site';
+import { habitats } from '../data/habitats';
+const species = await allSpecies();
+const count = (id: string) => species.filter((s) => s.habitats.includes(id as any)).length;
+---
+<Base current="home">
+  <section class="scene" aria-labelledby="plate-title">
+    <div class="scene-scroll">
+      <div class="scene-box">
+        <Scene />
+        <div class="scene-title">
+          <p class="label">Plate I · Bernried am Starnberger See</p>
+          <h1 id="plate-title">The Lakeshore</h1>
+          <p class="sub">A field journal of the birds between reed and oak, lake and Alps.<span class="cta"><br />Choose a place on the plate and wander in.</span></p>
+        </div>
+        <nav class="hotspots" aria-label="Habitats on the plate">
+          {habitats.map((h, i) => (
+            <a class="hotspot" href={url(`habitats/${h.id}/`)} style={`left:${(h.anchor[0] / 16).toFixed(2)}%;top:${(h.anchor[1] / 9).toFixed(2)}%;--i:${i}`}>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="tag"><b>{h.name}</b><i lang="de">{h.de}</i></span>
+            </a>
+          ))}
+        </nav>
+      </div>
+    </div>
+    <p class="swipe label" aria-hidden="true">← Swipe to wander the plate →</p>
+  </section>
+
+  <section class="narrow intro">
+    <hr class="rule" />
+    <p class="lead">Bernried sits on the western shore of the Starnberger See, half an hour south of Munich, where old park oaks stand over the water and the Alps close the view to the south. This journal collects the birds of that shore: {species.length} species to begin with, each with its portrait, its voice, its calendar and the places to look for it.</p>
+    <p class="aside">Every bird carries its German name too, with what the name means and how to say it, so that an <span lang="de">Eisvogel</span> is an “ice bird” before it is a kingfisher.</p>
+  </section>
+
+  <section class="wrap section" data-calendar data-teaser>
+    <div class="section-head">
+      <h2>Around <span data-month-name>this month</span></h2>
+      <a class="more" href={url('calendar/')}>The whole year</a>
+    </div>
+    <ul class="card-grid teaser">
+      {species.map((s) => <li hidden><SpeciesCard species={s} /></li>)}
+    </ul>
+  </section>
+
+  <section class="wrap section" id="habitats">
+    <div class="section-head"><h2>Five habitats</h2><a class="more" href={url('map/')}>See them on the map</a></div>
+    <ol class="chapters">
+      {habitats.map((h) => (
+        <li class="reveal">
+          <a href={url(`habitats/${h.id}/`)}>
+            <div class="plate-frame"><img src={url(`plates/habitat-${h.id}-700.webp`)} srcset={`${url(`plates/habitat-${h.id}-700.webp`)} 700w, ${url(`plates/habitat-${h.id}-1400.webp`)} 1400w`} sizes="(max-width: 700px) 92vw, 30vw" width="700" height="420" alt={`Detail of the lakeshore plate: ${h.name.toLowerCase()}`} loading="lazy" decoding="async" /></div>
+            <span class="label">Plate {h.plate} · {count(h.id)} species</span>
+            <h3>{h.name}</h3>
+            <span class="names"><span class="de" lang="de">{h.de}</span></span>
+            <p>{h.tagline}</p>
+          </a>
+        </li>
+      ))}
+      <li class="reveal also">
+        <div>
+          <span class="label">Also in the journal</span>
+          <ul>
+            <li><a href={url('species/')}>All {species.length} species</a><span>The full index, by name, family or habitat.</span></li>
+            <li><a href={url('bavaria/')}>Bavaria map</a><span>Where each bird has been recorded across the state.</span></li>
+            <li><a href={url('tree/')}>Family tree</a><span>Who is related to whom, from order down to species.</span></li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </section>
+</Base>
+
+<style>
+  .scene { position: relative; border-bottom: 1px solid var(--rule); background: #efe4cb; overflow: hidden; }
+  .scene-box { position: relative; width: min(100vw, calc((100vh - 4.6rem) * 16 / 9)); min-width: min(100vw, 60rem); aspect-ratio: 16 / 9; margin-inline: auto; overflow: hidden; }
+  .scene-title { position: absolute; left: 50%; top: 5.2%; transform: translateX(-50%); width: min(44%, 36rem); text-align: center; pointer-events: none; }
+  .scene-title h1 { font-size: clamp(2.6rem, 6.2vw, 5.6rem); margin: 0.3rem 0 0.4rem; letter-spacing: -0.01em; }
+  .scene-title .sub { font-family: var(--display); font-style: italic; font-size: clamp(0.95rem, 1.45vw, 1.3rem); line-height: 1.3; color: var(--ink-soft); margin: 0; text-shadow: 0 0 6px #f3e9d2, 0 0 6px #f3e9d2, 0 0 12px #f3e9d2; }
+  .scene-title > * { opacity: 0; transform: translateY(8px); transition: opacity 1.4s var(--ease) 0.5s, transform 1.4s var(--ease) 0.5s; }
+  .scene-title h1 { transition-delay: 0.7s; }
+  .scene-title .sub { transition-delay: 1s; }
+  :global(.scene.is-in) .scene-title > *, :global(.no-js) .scene-title > * { opacity: 1; transform: none; }
+
+  .hotspot { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 0.35rem; text-decoration: none; color: var(--ink); opacity: 0; transition: opacity 0.9s var(--ease) calc(1.5s + var(--i) * 0.16s); }
+  :global(.scene.is-in) .hotspot, :global(.no-js) .hotspot { opacity: 1; }
+  .pin { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--rust-deep); border: 2px solid var(--paper-light); box-shadow: 0 0 0 1px var(--ink); position: relative; order: 2; }
+  .pin::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 1px solid var(--rust-deep); animation: pulse 3.4s var(--ease) infinite; animation-delay: calc(var(--i) * 0.6s); }
+  @keyframes pulse { 0% { transform: scale(1); opacity: 0.9; } 70%, 100% { transform: scale(3.2); opacity: 0; } }
+  .tag { order: 1; background: color-mix(in srgb, var(--paper-light) 92%, transparent); border: 1px solid rgba(43, 36, 28, 0.55); padding: 0.26rem 0.85rem 0.34rem; margin-bottom: 0.2rem; text-align: center; line-height: 1.12; box-shadow: 0 0 0 3px color-mix(in srgb, var(--paper-light) 92%, transparent), 0 0 0 4px rgba(43, 36, 28, 0.55), 3px 6px 10px -3px rgba(43, 36, 28, 0.45); transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background 0.2s; white-space: nowrap; }
+  .tag b { display: block; font-family: var(--display); font-size: clamp(0.95rem, 1.35vw, 1.3rem); font-weight: 600; }
+  .tag i { display: block; font-family: var(--display); font-size: clamp(0.8rem, 1vw, 1rem); color: var(--rust-deep); font-weight: 500; }
+  .hotspot:hover .tag, .hotspot:focus-visible .tag { transform: translateY(-3px); box-shadow: 0 0 0 3px var(--paper-light), 0 0 0 4px var(--rust-deep), 4px 12px 16px -5px rgba(43, 36, 28, 0.5); background: var(--paper-light); }
+  .swipe { display: none; text-align: center; padding: 0.55rem 0 0.6rem; margin: 0; border-top: 1px solid var(--rule); background: var(--paper); }
+
+  .intro { text-align: center; margin-top: clamp(1rem, 3vw, 2rem); }
+  .intro .lead { font-size: clamp(1.15rem, 1.7vw, 1.36rem); line-height: 1.55; }
+  .intro .aside { max-width: 34rem; margin-inline: auto; }
+
+  .teaser { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); }
+
+  .chapters { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.8rem, 4vw, 3rem) clamp(1.2rem, 3vw, 2.4rem); }
+  .chapters a { text-decoration: none; color: inherit; display: block; }
+  .chapters .plate-frame { transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); margin-bottom: 0.9rem; }
+  .chapters a:hover .plate-frame { transform: translateY(-4px) rotate(-0.4deg); box-shadow: 0 26px 36px -22px rgba(70, 50, 20, 0.55); }
+  .chapters img { aspect-ratio: 5 / 3; object-fit: cover; }
+  .chapters h3 { font-size: 1.9rem; font-weight: 500; margin-top: 0.3rem; }
+  .chapters .de { font-size: 1.15rem; }
+  .chapters p { margin: 0.35rem 0 0; color: var(--ink-soft); }
+  .also > div { border: 1px solid var(--rule); padding: 1.4rem 1.5rem; height: 100%; background: color-mix(in srgb, var(--paper-light) 60%, transparent); }
+  .also ul { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 1.1rem; }
+  .also a { font-family: var(--display); font-size: 1.45rem; font-weight: 500; display: block; line-height: 1.15; }
+  .also span { color: var(--ink-soft); font-size: 0.95rem; }
+
+  @media (max-width: 900px) { .chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 700px) {
+    .scene-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .scene-scroll::-webkit-scrollbar { display: none; }
+    .scene-box { width: calc(max(58vh, 23rem) * 16 / 9); min-width: 0; height: max(58vh, 23rem); aspect-ratio: auto; }
+    .scene-title { top: 4%; width: 30%; left: 53%; }
+    .scene-title h1 { font-size: 2.3rem; }
+    .scene-title .sub { font-size: 0.86rem; }
+    .scene-title .sub .cta { display: none; }
+    .scene-title { width: 34%; }
+    .tag b { font-size: 0.92rem; }
+    .tag i { font-size: 0.78rem; }
+    .swipe { display: block; }
+    .chapters { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { .pin::after { animation: none; } .scene-title > *, .hotspot { opacity: 1; transform: none; } .hotspot { transform: translate(-50%, -50%); } }
+</style>

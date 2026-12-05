@@ -1,0 +1,46 @@
+group: bird
+names:
+  en: Red-crested Pochard
+  de: Kolbenente
+  deLiteral: club duck
+  deNote: For the drake's big, rounded head.
+  dePronunciation: KOL-ben-en-teh
+  scientific: Netta rufina
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Anseriformes
+  family: Anatidae
+  familyCommon: Ducks, geese and swans
+  genus: Netta
+habitats: [lake]
+status: resident
+statusNote: Recorded in every month, most often from January to May.
+size:
+  lengthCm: [53, 57]
+  wingspanCm: [85, 90]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [1, 2, 3, 4, 5]
+  breeding: [5, 6, 7, 8]
+  voice: []
+  passage: []
+text:
+  recognise: "The drake looks dressed for a parade: a big, rounded fox-orange head that glows paler on the crown, a coral-red bill, a black breast and white flanks. The female is plain brown with a dark cap and pale grey cheeks."
+  find: On open water and along weedy shallows, often in pairs or small groups among the other diving ducks. Spring is the easiest time, when the drakes are brightest and pairs feed close to shore.
+  fact: It is a specialist of clear lakes, feeding largely on stoneworts, the brittle green algae that carpet clean lake beds. Courting drakes dive for water plants and present them to the female.
+voiceNote: Males give a rasping, sneezing "bait"; females a harsh bark.
+spots:
+  - place: steg
+    note: Pairs among the diving ducks, best from January to May.
+  - place: park
+    note: Feeds over weedy shallows off the park.
+  - place: stheinrich
+    note: Shallow bay on the opposite shore.
+sources:
+  - title: "Wikipedia: Red-crested pochard"
+    url: https://en.wikipedia.org/wiki/Red-crested_pochard
+  - title: "GBIF: Netta rufina, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2498180
+  - title: "Birdingplaces: Starnberger See (wintering waterbirds)"
+    url: https://www.birdingplaces.eu/de/birdingplaces/germany/starnberger-see

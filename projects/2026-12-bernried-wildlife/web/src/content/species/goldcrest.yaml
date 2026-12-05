@@ -1,0 +1,44 @@
+group: bird
+names:
+  en: Goldcrest
+  de: Wintergoldhähnchen
+  deLiteral: little winter gold-cockerel
+  deNote: Its summer counterpart, the Firecrest, is the Sommergoldhähnchen.
+  dePronunciation: VIN-ter-golt-hayn-khen
+  scientific: Regulus regulus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Regulidae
+  familyCommon: Kinglets
+  genus: Regulus
+habitats: [forest]
+status: resident
+statusNote: Resident in conifers; most often noticed from October to January.
+size:
+  lengthCm: [8.5, 9.5]
+  wingspanCm: [13.5, 15.5]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [10, 11, 12, 1]
+  breeding: [4, 5, 6, 7]
+  voice: [2, 3, 4, 5, 6]
+  passage: [10]
+text:
+  recognise: "Europe's smallest bird: a round, olive-green mite with a plain face, a large dark eye and a yellow crown stripe bordered with black. The male hides a streak of orange in the center of the crown."
+  find: High in spruces and firs, hovering at the tips of branches. In winter it joins roving flocks of tits, and its thin calls are often the only sign that a flock is passing overhead.
+  fact: An adult weighs five to six grams, about as much as a sheet of writing paper. The song is so high-pitched that many people lose the ability to hear it as they grow older.
+voiceNote: A very high, thin, cycling phrase, "tee-de-dee, tee-de-dee", ending in a small flourish.
+spots:
+  - place: seeseiten
+    note: Spruce stands in the forest along the southern shore.
+  - place: filz
+    note: Conifers around the bog.
+  - place: park
+    note: Any group of conifers in the park, especially in winter.
+sources:
+  - title: "Wikipedia: Goldcrest"
+    url: https://en.wikipedia.org/wiki/Goldcrest
+  - title: "GBIF: Regulus regulus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2484596

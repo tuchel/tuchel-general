@@ -1,0 +1,93 @@
+---
+import type { Species } from '../lib/site';
+import { MONTHS, MONTHS_SHORT } from '../data/habitats';
+interface Props { species: Species }
+const { species: s } = Astro.props;
+const ph = s.phenology;
+const C = 180, TAU = Math.PI * 2;
+const pt = (r: number, a: number) => [C + r * Math.sin(a), C - r * Math.cos(a)];
+const seg = (r0: number, r1: number, m: number, pad = 0.012) => {
+  const a0 = (m / 12) * TAU + pad, a1 = ((m + 1) / 12) * TAU - pad;
+  const [x0, y0] = pt(r1, a0), [x1, y1] = pt(r1, a1), [x2, y2] = pt(r0, a1), [x3, y3] = pt(r0, a0);
+  return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${r1} ${r1} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}A${r0} ${r0} 0 0 0 ${x3.toFixed(1)} ${y3.toFixed(1)}Z`;
+};
+const labels = { breeding: 'Breeding', voice: 'Song & calls', passage: 'On passage', ...(ph.labels ?? {}) };
+const rings = [
+  { key: 'present', label: 'Present', r0: 118, r1: 146, color: '#6f7d4a', months: ph.present },
+  { key: 'breeding', label: labels.breeding, r0: 98, r1: 114, color: '#a5502c', months: ph.breeding },
+  { key: 'voice', label: labels.voice, r0: 78, r1: 94, color: '#b98f3e', months: ph.voice },
+  { key: 'passage', label: labels.passage, r0: 58, r1: 74, color: '#48686e', months: ph.passage },
+];
+const counts = s.occ.bavaria.byMonth;
+const maxCount = Math.max(...counts, 1);
+// Records by month as a closed, smoothed rose around the hub.
+const rosePts = counts.map((c, m) => pt(9 + (c / maxCount) * 40, ((m + 0.5) / 12) * TAU));
+const rose = rosePts.map((p, i) => {
+  const n = rosePts.length, p0 = rosePts[(i - 1 + n) % n], p2 = rosePts[(i + 1) % n], p3 = rosePts[(i + 2) % n], k = 0.14;
+  const c1 = [p[0] + (p2[0] - p0[0]) * k, p[1] + (p2[1] - p0[1]) * k], c2 = [p2[0] - (p3[0] - p[0]) * k, p2[1] - (p3[1] - p[1]) * k];
+  return `${i === 0 ? `M${p[0].toFixed(1)} ${p[1].toFixed(1)}` : ''}C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+}).join('') + 'Z';
+const summary = MONTHS.map((name, i) => {
+  const m = i + 1; const bits: string[] = [];
+  if (!ph.present.includes(m)) bits.push('away');
+  else {
+    bits.push(ph.peak.includes(m) ? 'present, at its most numerous' : 'present');
+    if (ph.breeding.includes(m)) bits.push(labels.breeding.toLowerCase());
+    if (ph.voice.includes(m)) bits.push(labels.voice === 'Song & calls' ? 'in voice' : labels.voice.toLowerCase());
+    if (ph.passage.includes(m)) bits.push('on passage');
+  }
+  return `${name}: ${bits.join(', ')}`;
+});
+---
+<figure class="wheel" data-wheel data-summary={JSON.stringify(summary)}>
+  <svg viewBox="0 0 360 360" role="img" aria-label={`Year wheel for ${s.names.en}. ${summary.join('. ')}.`}>
+    <circle cx={C} cy={C} r="150" fill="none" stroke="#b9a98a" stroke-width="0.8" />
+    <circle cx={C} cy={C} r="54" fill="none" stroke="#b9a98a" stroke-width="0.6" />
+    {rings.map((ring, ri) => (
+      <g class="ring" style={`--i:${ri}`}>
+        {Array.from({ length: 12 }, (_, m) => {
+          const on = ring.months.includes(m + 1);
+          const peak = ring.key === 'present' && ph.peak.includes(m + 1);
+          return <path d={seg(ring.r0, ring.r1, m)} fill={on ? ring.color : 'none'} fill-opacity={on ? (ring.key === 'present' ? (peak ? 0.95 : 0.5) : 0.85) : 0} stroke={on ? '#2b241c' : '#b9a98a'} stroke-width={on ? 0.7 : 0.5} stroke-opacity={on ? 0.7 : 0.55} />;
+        })}
+      </g>
+    ))}
+    <g class="ring records" style="--i:4">
+      <path d={rose} fill="#2b241c" fill-opacity="0.16" stroke="#2b241c" stroke-width="1" stroke-linejoin="round" />
+      {rosePts.map(([x, y]) => <line x1={C} y1={C} x2={x.toFixed(1)} y2={y.toFixed(1)} stroke="#2b241c" stroke-width="0.5" opacity="0.45" />)}
+    </g>
+    {MONTHS_SHORT.map((m, i) => {
+      const [x, y] = pt(164, ((i + 0.5) / 12) * TAU);
+      return <text x={x.toFixed(1)} y={(y + 4).toFixed(1)} text-anchor="middle" class="m" data-m={i + 1}>{m}</text>;
+    })}
+    {Array.from({ length: 12 }, (_, m) => <path class="hit" d={seg(4, 176, m, 0)} data-m={m + 1} tabindex="0" role="button" aria-label={summary[m]} />)}
+    <g class="now" aria-hidden="true"><path d="M180 33L176 25.5h8Z" fill="#a5502c" /><circle cx="180" cy="180" r="2.500" fill="#a5502c" /></g>
+  </svg>
+  <figcaption>
+    <p class="readout" aria-live="polite">{summary[0]}</p>
+    <ul class="legend">
+      <li><i style="background:#6f7d4a;opacity:.5"></i><i style="background:#6f7d4a"></i>Present · most numerous</li>
+      {rings.slice(1).map((r) => <li><i style={`background:${r.color}`}></i>{r.label}</li>)}
+      <li><i class="rose"></i>Records by month in Bavaria (GBIF)</li>
+    </ul>
+  </figcaption>
+</figure>
+<style>
+  .wheel { margin: 0; }
+  svg { display: block; width: min(100%, 22rem); margin-inline: auto; overflow: visible; }
+  .m { font-family: var(--body); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; fill: var(--ink-soft); }
+  .m.is-now { fill: var(--rust-deep); font-weight: 600; }
+  .hit { fill: transparent; cursor: pointer; outline: none; }
+  .hit:hover, .hit:focus-visible { fill: rgba(165, 80, 44, 0.08); stroke: var(--rust); stroke-width: 0.8; }
+  .now { transform-origin: 180px 180px; transition: transform 1.2s var(--ease); }
+  .ring { transform-origin: 180px 180px; }
+  :global(.wheel:not(.is-in)) .ring { opacity: 0; transform: rotate(-14deg) scale(0.96); }
+  .ring { transition: opacity 0.9s var(--ease), transform 1.1s var(--ease); transition-delay: calc(var(--i) * 130ms); }
+  .readout { font-family: var(--display); font-style: italic; font-size: 1.12rem; text-align: center; margin: 0.6rem 0 0.8rem; min-height: 2.9em; color: var(--ink); }
+  .legend { list-style: none; padding: 0; margin: 0; font-size: 0.74rem; letter-spacing: 0.04em; color: var(--ink-soft); display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem 1rem; }
+  .legend li:first-child, .legend li:last-child { grid-column: 1 / -1; }
+  .legend i { display: inline-block; width: 0.8rem; height: 0.55rem; margin-right: 0.35rem; border: 1px solid rgba(43, 36, 28, 0.5); vertical-align: baseline; }
+  .legend i + i { margin-left: -0.2rem; margin-right: 0.45rem; }
+  .legend i.rose { width: 0.7rem; height: 0.7rem; border-radius: 50% 50% 50% 20%; background: rgba(43, 36, 28, 0.16); border: 1px solid var(--ink); vertical-align: -0.08rem; }
+  @media (prefers-reduced-motion: reduce) { :global(.wheel) .ring { opacity: 1 !important; transform: none !important; } }
+</style>

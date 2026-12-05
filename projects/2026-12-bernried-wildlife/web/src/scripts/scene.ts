@@ -1,0 +1,108 @@
+// Quiet life for the landing plate. Everything here is slow; with reduced motion nothing moves.
+import { gsap } from 'gsap';
+import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
+gsap.registerPlugin(MotionPathPlugin);
+
+let ctx: gsap.Context | null = null;
+document.addEventListener('astro:before-swap', () => { ctx?.revert(); ctx = null; });
+
+export function initScene(reduced: boolean) {
+  const svg = document.querySelector<SVGSVGElement>('svg[data-scene]');
+  const wrap = svg?.closest<HTMLElement>('.scene');
+  if (!svg || !wrap || svg.dataset.ready) return; svg.dataset.ready = '1';
+  // On small screens the plate is wider than the screen; start the visitor in the middle of it.
+  const scroller = wrap.querySelector<HTMLElement>('.scene-scroll');
+  if (scroller && scroller.scrollWidth > scroller.clientWidth) scroller.scrollLeft = (scroller.scrollWidth - scroller.clientWidth) * 0.56;
+  if (reduced) { wrap.classList.add('is-in'); return; }
+
+  ctx = gsap.context(() => {
+    const q = (s: string) => Array.from(svg.querySelectorAll<SVGElement>(s));
+
+    // The plate assembles: layers settle from back to front, then the labels are inked.
+    const layers = q('[data-depth]');
+    gsap.from(layers, { opacity: 0, y: (i) => 10 + i * 3, duration: 1.5, ease: 'power2.out', stagger: 0.09, clearProps: 'opacity', onComplete: () => wrap.classList.add('is-in') });
+    gsap.delayedCall(0.9, () => wrap.classList.add('is-in'));
+
+    // Water: three sets of engraved lines drift against each other.
+    q('.water').forEach((w, i) => gsap.to(w, { x: i % 2 ? -26 : 26, duration: 9 + i * 3, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
+    // Clouds and the distant flock
+    q('.cloud').forEach((c, i) => gsap.to(c, { x: 50 + i * 20, duration: 60 + i * 15, ease: 'none', yoyo: true, repeat: -1 }));
+    gsap.fromTo('.far-flock', { x: 420, y: 170, opacity: 0 }, { x: 760, y: 120, opacity: 0.75, duration: 46, ease: 'none', repeat: -1, repeatDelay: 14 });
+
+    // Reeds: each clump sways from its foot, slightly out of phase with its neighbors.
+    q('.reed-clump').forEach((c) => {
+      const phase = Number(c.dataset.phase) || 0;
+      gsap.set(c, { transformOrigin: '50% 100%' });
+      gsap.fromTo(c, { rotation: -1.1, skewX: -0.8 }, { rotation: 1.5, skewX: 1.2, duration: 3.6 + (phase % 3) * 0.7, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: -phase * 0.55 });
+    });
+    // Oak crowns breathe very slightly
+    q('.oak').forEach((o, i) => { gsap.set(o, { transformOrigin: '50% 100%' }); gsap.to(o, { rotation: 0.35, duration: 6 + i, ease: 'sine.inOut', yoyo: true, repeat: -1 }); });
+
+    // Swans drift; the grebe dives and comes up somewhere else.
+    gsap.to('.swan-a', { x: '-=70', duration: 38, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    gsap.to('.swan-a', { y: '+=2.5', duration: 2.8, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    gsap.to('.swan-b', { x: '+=46', duration: 44, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    gsap.to('.raft', { x: 24, duration: 30, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    gsap.to('.sail', { x: '+=120', duration: 120, ease: 'none', yoyo: true, repeat: -1 });
+
+    const grebe = svg.querySelector<SVGGElement>('.grebe')!, body = grebe.querySelector('.grebe-body')!, rings = grebe.querySelectorAll('.ring');
+    const places = [[470, 640], [560, 600], [420, 690], [650, 640], [520, 660]]; let gi = 0;
+    const ripple = (targets: NodeListOf<Element> | Element[]) => gsap.fromTo(targets, { attr: { rx: 6, ry: 1.2 }, opacity: 0.9 }, { attr: { rx: 46, ry: 7 }, opacity: 0, duration: 2.2, ease: 'power1.out', stagger: 0.45 });
+    const dive = () => {
+      const tl = gsap.timeline({ onComplete: () => gsap.delayedCall(5 + Math.random() * 6, dive) });
+      tl.to(body, { rotation: 28, y: 10, opacity: 0, duration: 0.55, ease: 'power2.in', transformOrigin: '50% 50%' })
+        .add(() => { ripple(rings); }, '<0.25')
+        .add(() => { gi = (gi + 1 + Math.floor(Math.random() * 3)) % places.length; gsap.set(grebe, { x: places[gi][0], y: places[gi][1] }); }, '+=3.4')
+        .add(() => { ripple(rings); })
+        .fromTo(body, { rotation: -14, y: 8, opacity: 0 }, { rotation: 0, y: 0, opacity: 1, duration: 0.7, ease: 'back.out(2)' }, '<0.1');
+    };
+    gsap.delayedCall(4, dive);
+
+    // The kite circles over the meadow.
+    gsap.to('.kite', { motionPath: { path: 'M1040 222 C1090 192 1170 204 1164 238 C1156 272 1070 268 1034 248 C1006 232 1014 230 1040 222', autoRotate: false }, duration: 32, ease: 'none', repeat: -1 });
+    gsap.to('.kite use', { rotation: 9, transformOrigin: '50% 50%', duration: 4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+
+    // A gull crosses now and then, wings beating slowly.
+    const gull = svg.querySelector<SVGGElement>('.gull-fly')!;
+    gsap.set(gull, { opacity: 0 });
+    gsap.to(gull.querySelectorAll('.wing'), { scaleY: -0.5, transformOrigin: '50% 85%', duration: 0.46, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    const cross = () => {
+      const ltr = Math.random() > 0.5; const y0 = 250 + Math.random() * 90;
+      gsap.set(gull, { scaleX: ltr ? -0.7 : 0.7, scaleY: 0.7, opacity: 1 });
+      gsap.fromTo(gull, { x: ltr ? -80 : 1680, y: y0 }, { x: ltr ? 1680 : -80, y: y0 + (Math.random() - 0.5) * 120, duration: 24, ease: 'none', onComplete: () => { gsap.set(gull, { opacity: 0 }); gsap.delayedCall(8 + Math.random() * 10, cross); } });
+      gsap.to(gull, { y: '+=14', duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: 8 });
+    };
+    gsap.delayedCall(6, cross);
+
+    // The kingfisher: mostly still, a bob of the head, and once in a while a dive.
+    const kf = svg.querySelector<SVGGElement>('.kingfisher')!, splash = svg.querySelectorAll('.splash .ring');
+    gsap.to(kf, { y: '-=1.6', duration: 0.25, ease: 'power1.inOut', yoyo: true, repeat: -1, repeatDelay: 2.4 });
+    const plunge = () => {
+      const tl = gsap.timeline({ onComplete: () => gsap.delayedCall(16 + Math.random() * 14, plunge) });
+      tl.to(kf, { x: 700, y: 846, rotation: 70, duration: 0.42, ease: 'power2.in', transformOrigin: '50% 50%' })
+        .set(kf, { opacity: 0 })
+        .add(() => { ripple(splash as any); })
+        .set(kf, { opacity: 1, rotation: -40 }, '+=0.7')
+        .to(kf, { x: 640, y: 748, rotation: 0, duration: 0.7, ease: 'power2.out' });
+    };
+    gsap.delayedCall(11, plunge);
+
+    // The woodpecker hitches up the trunk and slips back down.
+    gsap.to('.woodpecker', { y: '-=46', duration: 7, ease: 'steps(9)', yoyo: true, repeat: -1, repeatDelay: 3 });
+    // The heron shifts its weight.
+    gsap.to('.heron', { rotation: -2.5, transformOrigin: '40% 100%', duration: 5, ease: 'sine.inOut', yoyo: true, repeat: -1, repeatDelay: 4 });
+
+    // Parallax: layers shift with the pointer, the near ones most.
+    const setters = layers.map((l) => ({ d: Number(l.dataset.depth) || 0, x: gsap.quickTo(l, 'x', { duration: 1.4, ease: 'power3.out' }), y: gsap.quickTo(l, 'y', { duration: 1.4, ease: 'power3.out' }) }));
+    const onMove = (ev: PointerEvent) => {
+      if (ev.pointerType === 'touch') return;
+      const r = wrap.getBoundingClientRect(); const nx = (ev.clientX - r.left) / r.width - 0.5, ny = (ev.clientY - r.top) / r.height - 0.5;
+      setters.forEach((s) => { s.x(-nx * s.d * 1100); s.y(-ny * s.d * 420); });
+    };
+    wrap.addEventListener('pointermove', onMove);
+    // Pause everything while the plate is off screen.
+    const io = new IntersectionObserver(([e]) => { gsap.globalTimeline.paused(!e.isIntersecting); }, { threshold: 0.02 });
+    io.observe(wrap);
+    return () => { wrap.removeEventListener('pointermove', onMove); io.disconnect(); gsap.globalTimeline.paused(false); };
+  }, svg);
+}

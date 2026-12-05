@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import { allSpecies, url, src, occMeta } from '../lib/site';
+const species = await allSpecies();
+const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const nPhotos = species.reduce((n, s) => n + s.photos.length, 0);
+const nPlates = species.filter((s) => s.plate).length;
+const nAudio = species.filter((s) => s.audio).length;
+const records = species.reduce((n, s) => n + s.occ.bavaria.records, 0);
+
+// People who contributed, with how many items each.
+const tally = new Map<string, number>();
+for (const s of species) for (const m of [...s.photos, s.plate, s.audio]) if (m) tally.set(m.author, (tally.get(m.author) ?? 0) + 1);
+const people = [...tally.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+const licences = new Map<string, string | undefined>();
+for (const s of species) for (const m of [...s.photos, s.plate, s.audio]) if (m && !licences.has(m.licence)) licences.set(m.licence, m.licenceUrl);
+---
+<Base title="Credits & sources" description="Every photograph, plate, recording and dataset used in the Bernried Field Journal, with author, source and license.">
+  <header class="page-head wrap">
+    <span class="label">Credits &amp; sources</span>
+    <h1>With thanks to</h1>
+    <p class="lede">The journal is built from the work of {people.length} photographers, recordists and illustrators who share it under open licenses, and from public data.</p>
+  </header>
+
+  <section class="narrow">
+    <dl class="sum">
+      <div><dt>Photographs</dt><dd>{nPhotos}</dd></div>
+      {nPlates > 0 && <div><dt>Historical plates</dt><dd>{nPlates}</dd></div>}
+      <div><dt>Recordings</dt><dd>{nAudio}</dd></div>
+      <div><dt>Occurrence records</dt><dd>{records.toLocaleString('en-US')}</dd></div>
+    </dl>
+    <p>Each item is credited where it appears. This page lists them all in one place. The licenses in use are {[...licences.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([name, href], i, arr) => <>{i > 0 && (i === arr.length - 1 ? ' and ' : ', ')}{href ? <a href={href} rel="license noopener">{name}</a> : name}</>)}. Photographs and plates are resized, and some are cropped to fit their frame; recordings are shortened to an excerpt of up to 18 seconds and leveled. Works under a ShareAlike license remain under that license in their adapted form.</p>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><h2>By species</h2><span class="label">{species.length} species</span></div>
+    <ul class="by-species">
+      {species.map((s) => (
+        <li id={s.id}>
+          <a class="who" href={url(`species/${s.id}/`)}>
+            {s.photos[0] && <img src={src(s.photos[0], 350)} alt="" width="72" height="54" loading="lazy" decoding="async" />}
+            <span><b>{s.names.en}</b> <i lang="de">{s.names.de}</i></span>
+          </a>
+          <ul>
+            {s.photos.map((p, i) => <li><span class="label">Photograph {i + 1}</span> {p.author}, <a href={p.source} rel="noopener">{p.sourceName}</a>, <a href={p.licenceUrl} rel="license noopener">{p.licence}</a></li>)}
+            {s.plate && <li><span class="label">Plate</span> {s.plate.author}{s.plate.work ? <>, <i>{s.plate.work}</i></> : ''}{s.plate.year ? `, ${s.plate.year}` : ''}, <a href={s.plate.source} rel="noopener">{s.plate.sourceName}</a>, {s.plate.licenceUrl ? <a href={s.plate.licenceUrl} rel="license noopener">{s.plate.licence}</a> : s.plate.licence}</li>}
+            {s.audio && <li><span class="label">Recording</span> {s.audio.author}, <a href={s.audio.source} rel="noopener">{s.audio.sourceName}</a>{s.audio.xenoCanto && <> (<a href={s.audio.xenoCanto} rel="noopener">xeno-canto</a>)</>}, {s.audio.licenceUrl ? <a href={s.audio.licenceUrl} rel="license noopener">{s.audio.licence}</a> : s.audio.licence}</li>}
+            {s.media.commissioned.map((c) => <li><span class="label">Plate</span> {c.author}, {c.licence}{c.sourcePhoto ? <>, after a photograph by {c.sourcePhoto.author} ({c.sourcePhoto.licence})</> : ''}</li>)}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><h2>Contributors</h2><span class="label">{people.length} people and collections</span></div>
+    <p class="people">{people.map(([name, n], i) => <>{i > 0 && ' · '}<span>{name}{n > 1 && <small> ×{n}</small>}</span></>)}</p>
+  </section>
+
+  <section class="narrow section data">
+    <h2>Data, maps and type</h2>
+    <dl>
+      <dt>Occurrence records</dt>
+      <dd><a href="https://www.gbif.org/" rel="noopener">GBIF.org</a>, the Global Biodiversity Information Facility: records from 2000 onward for Bavaria and for the country within {species[0].occ.local.radiusKm} km of Bernried, retrieved on {snapshot}. Each species page links to its GBIF source.</dd>
+      <dt>Local map</dt>
+      <dd>Shorelines, lakes, reserve boundaries and place positions © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors, Open Database License, looked up through Nominatim.</dd>
+      <dt>Bavaria map</dt>
+      <dd>State outlines © <a href="https://www.bkg.bund.de/" rel="noopener">GeoBasis-DE / BKG</a> (Data licence Germany, attribution, version 2.0). Rivers, lakes and neighboring countries from <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a> (public domain). Drawn with <a href="https://maplibre.org/" rel="noopener">MapLibre GL JS</a>.</dd>
+      <dt>Classification</dt>
+      <dd>Orders and families follow the <a href="https://www.worldbirdnames.org/" rel="noopener">IOC World Bird List</a>.</dd>
+      <dt>Typefaces</dt>
+      <dd>Cormorant Garamond by Christian Thalmann and EB Garamond by Georg Duffner and Octavio Pardo, both under the SIL Open Font License.</dd>
+      <dt>Text and drawings</dt>
+      <dd>The species texts, the lakeshore plate, the maps and the diagrams are original to this journal. The sources behind each species text are listed at the foot of its page.</dd>
+    </dl>
+  </section>
+</Base>
+<style>
+  .sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 1rem; border-block: 1px solid var(--rule); padding: 1.1rem 0; margin: 0 0 1.6rem; text-align: center; }
+  .sum dt { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); }
+  .sum dd { margin: 0.1rem 0 0; font-family: var(--display); font-size: 2.2rem; font-weight: 500; line-height: 1; font-variant-numeric: lining-nums; }
+  .by-species { list-style: none; padding: 0; margin: 0; columns: 2 26rem; column-gap: clamp(1.5rem, 4vw, 3.5rem); }
+  .by-species > li { break-inside: avoid; padding: 0.9rem 0 1rem; border-bottom: 1px solid color-mix(in srgb, var(--rule) 55%, transparent); }
+  .who { display: flex; align-items: center; gap: 0.9rem; text-decoration: none; color: inherit; }
+  .who img { width: 72px; height: 54px; object-fit: cover; border: 1px solid var(--rule); flex: none; }
+  .who b { font-family: var(--display); font-size: 1.35rem; font-weight: 500; }
+  .who i { font-family: var(--display); font-style: normal; font-weight: 600; color: var(--rust-deep); margin-left: 0.25rem; }
+  .who:hover b { color: var(--rust-deep); }
+  .by-species ul { list-style: none; padding: 0; margin: 0.55rem 0 0; font-size: 0.9rem; line-height: 1.45; color: var(--ink-soft); }
+  .by-species ul li { padding-left: 7.2rem; text-indent: -7.2rem; }
+  .by-species ul .label { display: inline-block; width: 7.2rem; text-indent: 0; font-size: 0.64rem; }
+  .people { font-family: var(--display); font-size: 1.15rem; line-height: 1.6; color: var(--ink); max-width: none; }
+  @media (min-width: 600px) { .people span { white-space: nowrap; } }
+  .people small { color: var(--ink-faint); font-size: 0.8em; }
+  .data h2 { text-align: center; margin-bottom: 1.4rem; }
+  .data dt { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); margin-top: 1.2rem; }
+  .data dd { margin: 0.2rem 0 0; }
+</style>

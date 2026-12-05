@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Common Kestrel
+  de: Turmfalke
+  deLiteral: tower falcon
+  dePronunciation: TOORM-fal-keh
+  scientific: Falco tinnunculus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Falconiformes
+  family: Falconidae
+  familyCommon: Falcons
+  genus: Falco
+habitats: [meadow]
+status: resident
+statusNote: Present all year over open country.
+size:
+  lengthCm: [32, 39]
+  wingspanCm: [65, 82]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [4, 5, 6, 7]
+  voice: [3, 4, 5, 6, 7]
+  passage: []
+text:
+  recognise: A small falcon with pointed wings and a long tail. The male has a brick-red, black-spotted back, a grey head and a grey tail with a black band; the female is brown and barred all over.
+  find: "Over rough grass, field margins and road verges. Its trademark is the hover: hanging in one spot against the wind, tail fanned, before dropping onto a vole."
+  fact: While the wings and tail work constantly to hold position, the head of a hovering kestrel stays almost perfectly fixed in space, so that the eyes can pick out the slightest movement below. Church towers and barns stand in for the cliffs where it once nested.
+voiceNote: A shrill, rapid "kee-kee-kee-kee".
+spots:
+  - place: bahnhof
+    note: Hovers over the meadows and field margins.
+  - place: kloster
+    note: Towers and tall buildings are classic nest sites; watch the sky above the village.
+  - place: nussberger
+    note: Open fields around the pond.
+sources:
+  - title: "Wikipedia: Common kestrel"
+    url: https://en.wikipedia.org/wiki/Common_kestrel
+  - title: "GBIF: Falco tinnunculus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/9616058

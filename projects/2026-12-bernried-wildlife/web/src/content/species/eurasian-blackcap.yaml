@@ -1,0 +1,44 @@
+group: bird
+names:
+  en: Eurasian Blackcap
+  de: Mönchsgrasmücke
+  deLiteral: monk warbler
+  deNote: For the neat black skullcap, like a monk's.
+  dePronunciation: MERNKHS-grahs-mue-keh
+  scientific: Sylvia atricapilla
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Sylviidae
+  familyCommon: Sylviid warblers
+  genus: Sylvia
+habitats: [forest, park]
+status: summer
+statusNote: A summer visitor, here from late March to October.
+size:
+  lengthCm: [13, 14]
+  wingspanCm: [20, 23]
+phenology:
+  present: [3, 4, 5, 6, 7, 8, 9, 10]
+  peak: [4, 5, 6]
+  breeding: [5, 6, 7]
+  voice: [4, 5, 6, 7]
+  passage: [3, 9, 10]
+text:
+  recognise: "A sturdy grey warbler with a cap: glossy black on the male, chestnut brown on the female and on young birds. There are no other markings."
+  find: In shrubby undergrowth, forest edges and overgrown corners of the park. From April the song pours out of dense cover; wait and the singer usually moves into view.
+  fact: Blackcaps are evolution caught in the act. Since the 1960s, part of the central European population has stopped flying to Spain in autumn and winters in British gardens instead, and those birds are already beginning to differ from their southbound neighbors.
+voiceNote: A hesitant warble that swells into loud, pure, fluting notes; the call is a hard "tack", like two pebbles struck together.
+spots:
+  - place: park
+    note: Shrubby edges and undergrowth.
+  - place: seeseiten
+    note: Forest edge along the southern shore.
+  - place: buchheim
+    note: Shrubbery at Höhenried.
+sources:
+  - title: "Wikipedia: Eurasian blackcap"
+    url: https://en.wikipedia.org/wiki/Eurasian_blackcap
+  - title: "GBIF: Sylvia atricapilla, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2492956

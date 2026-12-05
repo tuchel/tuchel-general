@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: European Robin
+  de: Rotkehlchen
+  deLiteral: little red throat
+  dePronunciation: ROHT-kayl-khen
+  scientific: Erithacus rubecula
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Muscicapidae
+  familyCommon: Chats and flycatchers
+  genus: Erithacus
+habitats: [park, forest]
+status: resident
+statusNote: Present all year; sings through autumn and winter as well as spring.
+size:
+  lengthCm: [12.5, 14]
+  wingspanCm: [20, 22]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [4, 5, 6, 7]
+  voice: [1, 2, 3, 4, 5, 6, 9, 10, 11, 12]
+  passage: [3, 10]
+text:
+  recognise: A plump, upright little bird on thin legs, with an orange-red face and breast edged in grey, olive-brown upperparts and a large dark eye. Young birds are spotted brown with no red at all.
+  find: Low down in shady undergrowth, along hedges and at the edges of paths, bobbing and flicking its wings. It is often the first bird singing before dawn and the last at dusk.
+  fact: Robins defend a territory in winter too, females as well as males, which is why they sing in the cold months when most birds are silent. The large eyes let them feed in very low light.
+voiceNote: A wistful, silvery ramble of clear notes and trills, slower and more melancholy in autumn; a sharp "tick" of alarm.
+spots:
+  - place: park
+    note: Shady paths and undergrowth throughout the park.
+  - place: kloster
+    note: Monastery gardens.
+  - place: seeseiten
+    note: Forest floor along the southern shore.
+sources:
+  - title: "Wikipedia: European robin"
+    url: https://en.wikipedia.org/wiki/European_robin
+  - title: "GBIF: Erithacus rubecula, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2492462

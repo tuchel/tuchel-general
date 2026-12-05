@@ -10,3 +10,4 @@ Operator schema: [`AGENTS.md`](AGENTS.md) (already in agent context). Work lives
 - [APL Storytime Fall 2026](https://tuchel.github.io/tuchel-general/storytime/) — Austin Public Library storytimes on a map and iCal feed
 - [Austin luxury gyms](https://tuchel.github.io/tuchel-general/gyms/) — Equinox-level clubs mapped from 427 Ridgewood Road
 - [Schools for Finn](https://tuchel.github.io/tuchel-general/daycare-search/) — ranked daycare explorer from West Lake Hills
+- [Bernried Field Journal](https://tuchel.github.io/tuchel-general/bernried/) — illustrated guide to the birds around Bernried am Starnberger See

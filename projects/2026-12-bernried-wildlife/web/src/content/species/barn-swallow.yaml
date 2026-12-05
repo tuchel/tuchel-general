@@ -1,0 +1,44 @@
+group: bird
+names:
+  en: Barn Swallow
+  de: Rauchschwalbe
+  deLiteral: smoke swallow
+  deNote: It once nested inside smoky farmhouses and chimneys.
+  dePronunciation: ROWKH-shval-beh
+  scientific: Hirundo rustica
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Hirundinidae
+  familyCommon: Swallows and martins
+  genus: Hirundo
+habitats: [meadow, lake]
+status: summer
+statusNote: A summer visitor from April to September; winters in Africa south of the Sahara.
+size:
+  lengthCm: [17, 19]
+  wingspanCm: [32, 34.5]
+phenology:
+  present: [4, 5, 6, 7, 8, 9]
+  peak: [4, 5]
+  breeding: [5, 6, 7, 8]
+  voice: [4, 5, 6, 7, 8]
+  passage: [4, 9]
+text:
+  recognise: Glossy blue-black above and cream below, with a brick-red forehead and throat and long, fine tail streamers. Flight is low, fast and fluid, with sudden swerves after insects.
+  find: Around farms with livestock, where it nests on beams inside barns and stables, and low over meadows and the lake. In cool, wet weather swallows gather over the water, where insects still fly.
+  fact: A swallow that nests in a Bavarian cowshed spends the winter south of the Sahara, a round trip of well over 10,000 kilometers, and often returns to the same beam the following April.
+voiceNote: A cheerful, rambling twitter ending in a dry rattle; a sharp "vit, vit" in flight.
+spots:
+  - place: bahnhof
+    note: Hunts low over the meadows; nests in farm buildings.
+  - place: steg
+    note: Skims the lake surface in cool weather and on migration.
+  - place: nussberger
+    note: Feeds over the pond.
+sources:
+  - title: "Wikipedia: Barn swallow"
+    url: https://en.wikipedia.org/wiki/Barn_swallow
+  - title: "GBIF: Hirundo rustica, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/9515886

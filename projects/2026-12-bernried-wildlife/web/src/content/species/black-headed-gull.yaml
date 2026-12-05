@@ -1,0 +1,56 @@
+group: bird
+names:
+  en: Black-headed Gull
+  de: Lachmöwe
+  deLiteral: laughing gull
+  deNote: Usually read as "laughing gull"; an older explanation derives it from "Lache", a shallow pool.
+  dePronunciation: LAKH-mer-veh
+  scientific: Chroicocephalus ridibundus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Charadriiformes
+  family: Laridae
+  familyCommon: Gulls and terns
+  genus: Chroicocephalus
+habitats: [lake]
+status: resident
+statusNote: Present all year, most numerous from November to March.
+size:
+  lengthCm: [37, 43]
+  wingspanCm: [94, 110]
+phenology:
+  present: &a1
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+  peak: [11, 12, 1, 2, 3]
+  breeding: [4, 5, 6, 7]
+  voice: *a1
+  passage: []
+text:
+  recognise: A small, slender gull with red legs and bill and a white wedge along the front edge of the wing. The hood is chocolate brown, not black, and is worn only from late winter to July; winter birds keep just a dark smudge behind the eye.
+  find: At jetties, harbors and the village shore, perched in rows on railings and posts, and following the steamers in summer. In winter, flocks commute along the lake at dusk to roost on open water.
+  fact: 'The scientific name ridibundus means "laughing". A gull that is still white-headed in December and wearing a full dark hood by March is the same bird: the head feathers are replaced in a late-winter molt.'
+voiceNote: Harsh, rolling "kree-arr" calls, loud and constant around a flock.
+spots:
+  - place: steg
+    note: Gulls line the jetty rails and posts.
+  - place: kloster
+    note: Patrols the village shore all year.
+  - place: seeshaupt
+    note: Flocks around the harbor.
+sources:
+  - title: "Wikipedia: Black-headed gull"
+    url: https://en.wikipedia.org/wiki/Black-headed_gull
+  - title: "GBIF: Chroicocephalus ridibundus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/6065824

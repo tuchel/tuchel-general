@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Yellowhammer
+  de: Goldammer
+  deLiteral: gold bunting
+  dePronunciation: GOLT-am-mer
+  scientific: Emberiza citrinella
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Emberizidae
+  familyCommon: Buntings
+  genus: Emberiza
+habitats: [meadow]
+status: resident
+statusNote: Resident in hedged farmland; sings from February into August.
+size:
+  lengthCm: [16, 16.5]
+  wingspanCm: [23, 29.5]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [4, 5, 6, 7, 8]
+  voice: [2, 3, 4, 5, 6, 7, 8]
+  passage: []
+text:
+  recognise: A long-tailed bunting with a lemon-yellow head and underside, a streaked chestnut back and an unmarked rusty rump, obvious as it flies away. Females and winter birds are duller and more heavily streaked.
+  find: In farmland with hedges, bushes and forest edges. The male sings from the top of a bush or a wire, often through the heat of a summer afternoon when other birds have fallen silent.
+  fact: The song is a run of quick notes and one long, wheezing finish. English ears hear "a little bit of bread and no cheeeese"; German children learn it as "Wie, wie, wie hab ich dich lieb", which means "how, how, how I love you".
+voiceNote: 'Six or seven rapid notes and a drawn-out final one: "tsi-tsi-tsi-tsi-tsi-tsi-tsiiiih".'
+spots:
+  - place: bahnhof
+    note: Hedges and field edges west of the village.
+  - place: filz
+    note: Bushy margins of the bog.
+  - place: nussberger
+    note: Hedged fields around the pond.
+sources:
+  - title: "Wikipedia: Yellowhammer"
+    url: https://en.wikipedia.org/wiki/Yellowhammer
+  - title: "GBIF: Emberiza citrinella, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2491534

@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Short-toed Treecreeper
+  de: Gartenbaumläufer
+  deLiteral: garden tree-runner
+  dePronunciation: GAR-ten-bowm-loy-fer
+  scientific: Certhia brachydactyla
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Certhiidae
+  familyCommon: Treecreepers
+  genus: Certhia
+habitats: [park]
+status: resident
+statusNote: Resident in parkland and old gardens; sings from late winter.
+size:
+  lengthCm: [12, 13.5]
+  wingspanCm: [17, 20.5]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [4, 5, 6, 7]
+  voice: [2, 3, 4, 5, 6]
+  passage: []
+text:
+  recognise: "A tiny, mouse-like bird pressed against the bark: mottled brown above, off-white below, with a fine, down-curved bill and a stiff tail used as a prop. Against an oak trunk it all but disappears."
+  find: Watch the trunks of the rough-barked old oaks. A treecreeper starts at the foot of a tree, spirals upward in jerks, then drops to the base of the next tree and begins again. It only ever climbs up.
+  fact: "It has a twin, the Eurasian Treecreeper (Waldbaumläufer) of darker forest, so alike that even birds in the hand are hard to tell apart. The voice settles it: this species gives a short, loud, emphatic phrase."
+voiceNote: A short, clear phrase, "tit, tit, titeroi-tit", and a penetrating single "tüt".
+spots:
+  - place: park
+    note: Rough-barked old oaks are its favorite climbing ground.
+  - place: kloster
+    note: Old trees in the monastery grounds.
+  - place: buchheim
+    note: Parkland at Höhenried.
+sources:
+  - title: "Wikipedia: Short-toed treecreeper"
+    url: https://en.wikipedia.org/wiki/Short-toed_treecreeper
+  - title: "GBIF: Certhia brachydactyla, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/7806848

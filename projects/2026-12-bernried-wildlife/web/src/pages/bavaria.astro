@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import { allSpecies, url, occMeta } from '../lib/site';
+import { MONTHS_SHORT } from '../data/habitats';
+const species = await allSpecies();
+const fmt = (n: number) => n.toLocaleString('en-US');
+const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title="Bavaria map" description="Where each bird of the Bernried shore has been recorded across Bavaria, drawn from GBIF occurrence data." current="bavaria">
+  <header class="page-head wrap">
+    <span class="label">The wider country</span>
+    <h1>Across Bavaria</h1>
+    <p class="lede">Where the birds of the Bernried shore have been recorded across the state since 2000. Water birds trace the rivers and lakes; forest and garden birds fill the map.</p>
+  </header>
+  <div class="wrap bv">
+    <div class="bv-map">
+      <div class="plate-frame"><div class="bavmap" data-bavaria-map role="img" aria-label="Map of Bavaria with dots showing where the selected species has been recorded"></div></div>
+      <div class="key">
+        <span class="label">Records per square</span>
+        <span class="dots" aria-hidden="true"><i style="--s:5px;--o:.5"></i>few<i style="--s:9px;--o:.7"></i><i style="--s:14px;--o:.92"></i>many</span>
+        <span class="credit">Occurrence data: <a href="https://www.gbif.org/" rel="noopener">GBIF.org</a>, snapshot of {snapshot}. Squares are about 6.5 km across. Outlines: BKG and Natural Earth.</span>
+      </div>
+    </div>
+    <div class="bv-side">
+      <label class="pick"><span class="label">Species</span>
+        <select data-bavaria-picker>{species.map((s) => <option value={s.id}>{s.names.en} · {s.names.de}</option>)}</select>
+      </label>
+      <div class="steps"><button type="button" class="chip" data-bavaria-step="-1">← Previous</button><button type="button" class="chip" data-bavaria-step="1">Next →</button></div>
+      {species.map((s, i) => {
+        const max = Math.max(...s.occ.bavaria.byMonth, 1);
+        return (
+          <section class="panel" data-bavaria-panel={s.id} hidden={i > 0}>
+            <h2>{s.names.en}</h2>
+            <p class="names"><span class="de" lang="de">{s.names.de}</span>{s.names.deLiteral && <span class="lit"> · “{s.names.deLiteral}”</span>}</p>
+            <p class="sci">{s.names.scientific}</p>
+            <dl>
+              <div><dt>Records in Bavaria</dt><dd>{fmt(s.occ.bavaria.records)}</dd></div>
+              <div><dt>Squares occupied</dt><dd>{fmt(s.occ.bavaria.cells)}</dd></div>
+              <div><dt>Within {s.occ.local.radiusKm} km of Bernried</dt><dd>{fmt(s.occ.local.records)}</dd></div>
+            </dl>
+            <figure class="months" aria-label={`Records by month in Bavaria: ${s.occ.bavaria.byMonth.map((n, m) => `${MONTHS_SHORT[m]} ${n}`).join(', ')}`}>
+              <div class="bars" aria-hidden="true">{s.occ.bavaria.byMonth.map((n, m) => <span><i style={`height:${((n / max) * 100).toFixed(1)}%`}></i><b>{MONTHS_SHORT[m][0]}</b></span>)}</div>
+              <figcaption class="label">Records by month</figcaption>
+            </figure>
+            <p>{s.statusNote}</p>
+            <a class="more" href={url(`species/${s.id}/`)}>Read about the {s.names.en}</a>
+          </section>
+        );
+      })}
+      <p class="credit caveat">The map shows where people have reported each species, so cities, lakes and nature reserves stand out. Empty country is not proof of absence.</p>
+    </div>
+  </div>
+</Base>
+<style>
+  .bv { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
+  .bavmap { width: 100%; aspect-ratio: 1 / 0.98; background: #f6efdd; }
+  .key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; align-items: center; margin-top: 0.7rem; }
+  .dots { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--ink-soft); font-style: italic; }
+  .dots i { width: var(--s); height: var(--s); border-radius: 50%; background: #8a3a1c; opacity: var(--o); display: inline-block; }
+  .pick { display: grid; gap: 0.3rem; }
+  .pick select { font: inherit; font-family: var(--display); font-size: 1.15rem; background: var(--paper-light); border: 1px solid var(--rule); border-radius: 2px; padding: 0.4rem 0.6rem; color: var(--ink); width: 100%; }
+  .steps { display: flex; gap: 0.5rem; margin: 0.7rem 0 1.6rem; }
+  .panel h2 { font-size: clamp(2rem, 3.4vw, 2.8rem); }
+  .panel .de { font-size: 1.35rem; }
+  .panel .lit { font-size: 1.15rem; }
+  .panel .sci { color: var(--ink-soft); margin: 0.1rem 0 1.2rem; font-size: 1.1rem; }
+  dl { margin: 0 0 1.4rem; display: grid; gap: 0.5rem; border-block: 1px solid var(--rule); padding: 0.9rem 0; }
+  dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  dt { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+  dd { margin: 0; font-family: var(--display); font-size: 1.5rem; font-weight: 500; font-variant-numeric: lining-nums; }
+  .months { margin: 0 0 1.2rem; }
+  .bars { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; height: 5.5rem; align-items: end; }
+  .bars span { height: 100%; display: grid; grid-template-rows: 1fr auto; align-items: end; justify-items: center; }
+  .bars i { display: block; width: 100%; background: var(--ink); opacity: 0.72; min-height: 1px; align-self: end; }
+  .bars b { font-size: 0.62rem; font-weight: 400; color: var(--ink-soft); margin-top: 0.2rem; }
+  .months figcaption { margin-top: 0.3rem; }
+  .caveat { margin-top: 1.6rem; border-top: 1px solid var(--rule); padding-top: 0.8rem; }
+  @media (max-width: 900px) { .bv { grid-template-columns: minmax(0, 1fr); } }
+</style>
