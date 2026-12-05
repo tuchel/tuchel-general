@@ -100,9 +100,16 @@ export function initScene(reduced: boolean) {
       setters.forEach((s) => { s.x(-nx * s.d * 1100); s.y(-ny * s.d * 420); });
     };
     wrap.addEventListener('pointermove', onMove);
+    // On a phone the plate is swiped sideways instead: the layers slide past each other as it moves.
+    const onSwipe = () => {
+      if (!scroller) return; const span = scroller.scrollWidth - scroller.clientWidth; if (span <= 0) return;
+      const nx = scroller.scrollLeft / span - 0.5;
+      setters.forEach((s) => s.x(-nx * s.d * 1100));
+    };
+    scroller?.addEventListener('scroll', onSwipe, { passive: true });
     // Pause everything while the plate is off screen.
     const io = new IntersectionObserver(([e]) => { gsap.globalTimeline.paused(!e.isIntersecting); }, { threshold: 0.02 });
     io.observe(wrap);
-    return () => { wrap.removeEventListener('pointermove', onMove); io.disconnect(); gsap.globalTimeline.paused(false); };
+    return () => { wrap.removeEventListener('pointermove', onMove); scroller?.removeEventListener('scroll', onSwipe); io.disconnect(); gsap.globalTimeline.paused(false); };
   }, svg);
 }
