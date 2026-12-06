@@ -22,6 +22,22 @@ function initNav() {
   }
 }
 
+// Hear the German name. Browsers differ in the voices they carry, so the buttons appear only where a German one exists.
+let sayWired = false;
+function initSay() {
+  if (sayWired || !('speechSynthesis' in window)) return; sayWired = true;
+  const voice = () => speechSynthesis.getVoices().find((v) => /^de(-|_|$)/i.test(v.lang));
+  const check = () => document.documentElement.classList.toggle('can-say', !!voice());
+  check(); speechSynthesis.addEventListener?.('voiceschanged', check);
+  document.addEventListener('click', (ev) => {
+    const b = (ev.target as HTMLElement).closest<HTMLElement>('[data-say]'); if (!b) return;
+    ev.preventDefault(); ev.stopPropagation();
+    const u = new SpeechSynthesisUtterance(b.dataset.say!); u.lang = 'de-DE'; const v = voice(); if (v) u.voice = v; u.rate = 0.85;
+    u.onstart = () => b.classList.add('is-saying'); u.onend = u.onerror = () => b.classList.remove('is-saying');
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }, true);
+}
+
 function initReveal() {
   const els = document.querySelectorAll<HTMLElement>('.reveal:not(.is-in)');
   if (reduced() || !('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('is-in')); return; }
@@ -94,6 +110,7 @@ async function boot() {
   initNav();
   initReveal();
   initSearch();
+  initSay();
   const has = (sel: string) => document.querySelector(sel) !== null;
   if (has('[data-scene]')) import('./scene').then((m) => m.initScene(reduced()));
   if (has('[data-audio]')) import('./audio').then((m) => m.initAudio(reduced()));

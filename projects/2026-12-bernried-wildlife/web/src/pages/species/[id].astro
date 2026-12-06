@@ -35,7 +35,7 @@ const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('e
         <p class="label"><a href={url('tree/') + `?focus=${s.id}`}>{t.familyCommon}</a> · {t.order}</p>
         <h1 class="en">{s.names.en}</h1>
         <p class="de-line names">
-          <span class="de" lang="de">{s.names.de}</span>
+          <span class="de" lang="de">{s.names.de}</span><button class="say" type="button" data-say={s.names.de} aria-label={`Hear ${s.names.de} said in German`}><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 6.200h2.300L8 3.500v9L4.800 9.800H2.500z" /><path d="M10.300 6c.9 1.200.9 2.800 0 4M12.200 4.300c1.800 2.200 1.800 5.200 0 7.400" /></svg></button>
           {s.names.deLiteral && <span class="lit">“{s.names.deLiteral}”</span>}
           <span class="pron">say {s.names.dePronunciation}</span>
         </p>
