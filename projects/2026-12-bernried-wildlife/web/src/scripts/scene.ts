@@ -47,6 +47,16 @@ export function initScene(reduced: boolean) {
     spots.forEach((h) => h.classList.toggle('is-near', h === best));
   };
   near(); scroller?.addEventListener('scroll', near, { passive: true });
+  // The plate keeps Bernried's own time of day and season, whatever the visitor's clock says. ?time= and ?month= preview the others.
+  {
+    const ask = new URLSearchParams(location.search);
+    const now = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hour: 'numeric', minute: 'numeric', month: 'numeric', hour12: false }).formatToParts(new Date()).map((p) => [p.type, Number(p.value)]));
+    const month = Math.min(12, Math.max(1, Number(ask.get('month')) || now.month)), h = (now.hour % 24) + now.minute / 60;
+    // Sunrise and sunset on the Bernried clock, mid-month, to the nearest quarter hour.
+    const SUN = [[8, 16.75], [7.25, 17.5], [6.5, 18.5], [6.5, 20], [5.5, 20.75], [5.25, 21.25], [5.5, 21], [6.25, 20.25], [6.75, 19.25], [7.5, 18.25], [7.25, 16.5], [8, 16.25]][month - 1];
+    const time = ask.get('time') ?? (h < SUN[0] - 0.6 || h > SUN[1] + 0.6 ? 'night' : h < SUN[0] + 0.7 ? 'dawn' : h > SUN[1] - 0.8 ? 'dusk' : 'day');
+    wrap.dataset.time = time; wrap.dataset.season = month <= 2 || month === 12 ? 'winter' : month <= 5 ? 'spring' : month <= 8 ? 'summer' : 'autumn';
+  }
   // The birds on the plate answer back: a press makes the bird move, plays its call and raises its name with a way in.
   const react: Record<string, () => void> = {};
   const castEl = wrap.querySelector<HTMLElement>('[data-cast]'), card = wrap.querySelector<HTMLElement>('[data-bird-card]'), box = wrap.querySelector<HTMLElement>('.scene-box');

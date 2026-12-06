@@ -21,6 +21,8 @@ const count = (id: string) => regulars.filter((s) => s.habitats.includes(id as a
     <div class="scene-scroll">
       <div class="scene-box">
         <Scene />
+        <div class="sky-tint" aria-hidden="true"></div>
+        <div class="sky-lights" aria-hidden="true"><i class="stars"></i><i class="moon"></i></div>
         <div class="scene-title">
           <p class="label">Plate I · Bernried am Starnberger See</p>
           <h1>The Lakeshore</h1>
@@ -107,6 +109,16 @@ const count = (id: string) => regulars.filter((s) => s.habitats.includes(id as a
   :global(.scene.is-in) .scene-title > *, :global(.no-js) .scene-title > * { opacity: 1; transform: none; }
 
   @container (max-width: 1000px) { .scene-title { width: 66%; top: 3.5%; } .scene-title .cta { display: none; } }
+  .sky-tint { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 2s; mix-blend-mode: multiply; }
+  :global(.scene[data-time='dawn']) .sky-tint { opacity: 1; background: linear-gradient(to bottom, rgba(244, 170, 150, 0.5), rgba(250, 214, 170, 0.28) 55%, rgba(200, 190, 210, 0.3)); }
+  :global(.scene[data-time='dusk']) .sky-tint { opacity: 1; background: linear-gradient(to bottom, rgba(150, 120, 170, 0.5), rgba(240, 150, 100, 0.45) 48%, rgba(120, 110, 150, 0.45)); }
+  :global(.scene[data-time='night']) .sky-tint { opacity: 1; background: linear-gradient(to bottom, #2c3a66, #3f4f7c 50%, #33426c); }
+  .sky-lights { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 2s; }
+  :global(.scene[data-time='night']) .sky-lights { opacity: 1; }
+  .sky-lights .moon { position: absolute; left: 68.17%; top: 22.13%; width: 3.2cqw; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: #fff8e2; box-shadow: 0 0 2.4cqw 0.6cqw rgba(255, 248, 226, 0.28), inset -0.5cqw -0.3cqw 0 rgba(170, 160, 140, 0.35); }
+  .sky-lights .stars { position: absolute; left: 0; top: 0; width: 0.12cqw; height: 0.12cqw; border-radius: 50%; box-shadow: 32.7cqw 3.0cqw 0 0cqw rgba(255,248,226,0.49), 53.5cqw 6.5cqw 0 0cqw rgba(255,248,226,0.90), 22.0cqw 1.9cqw 0 0.06cqw rgba(255,248,226,0.48), 9.9cqw 7.5cqw 0 0cqw rgba(255,248,226,0.92), 62.8cqw 10.1cqw 0 0cqw rgba(255,248,226,0.74), 39.9cqw 16.6cqw 0 0cqw rgba(255,248,226,0.73), 14.1cqw 7.4cqw 0 0cqw rgba(255,248,226,0.74), 55.9cqw 11.8cqw 0 0cqw rgba(255,248,226,0.74), 63.6cqw 6.6cqw 0 0cqw rgba(255,248,226,0.73), 61.7cqw 8.7cqw 0 0.06cqw rgba(255,248,226,0.84), 46.6cqw 15.7cqw 0 0.03cqw rgba(255,248,226,0.60), 78.8cqw 12.0cqw 0 0cqw rgba(255,248,226,0.49), 30.4cqw 8.7cqw 0 0.03cqw rgba(255,248,226,0.81), 29.2cqw 16.7cqw 0 0cqw rgba(255,248,226,0.71), 17.2cqw 6.1cqw 0 0.06cqw rgba(255,248,226,0.66), 95.3cqw 1.8cqw 0 0.03cqw rgba(255,248,226,0.62), 35.3cqw 8.7cqw 0 0.06cqw rgba(255,248,226,0.48), 10.2cqw 5.0cqw 0 0cqw rgba(255,248,226,0.48), 69.7cqw 11.2cqw 0 0.06cqw rgba(255,248,226,0.59), 38.8cqw 11.5cqw 0 0cqw rgba(255,248,226,0.92), 35.8cqw 10.6cqw 0 0.06cqw rgba(255,248,226,0.48), 76.3cqw 2.6cqw 0 0cqw rgba(255,248,226,0.65), 90.8cqw 8.7cqw 0 0cqw rgba(255,248,226,0.67), 54.8cqw 15.1cqw 0 0.06cqw rgba(255,248,226,0.88), 28.3cqw 7.4cqw 0 0.03cqw rgba(255,248,226,0.79), 38.3cqw 4.3cqw 0 0cqw rgba(255,248,226,0.54), 23.7cqw 4.4cqw 0 0.06cqw rgba(255,248,226,0.87), 18.9cqw 5.2cqw 0 0cqw rgba(255,248,226,0.66), 37.2cqw 9.8cqw 0 0cqw rgba(255,248,226,0.80), 51.5cqw 10.7cqw 0 0cqw rgba(255,248,226,0.68), 86.4cqw 16.2cqw 0 0.06cqw rgba(255,248,226,0.65), 39.6cqw 8.4cqw 0 0.06cqw rgba(255,248,226,0.48), 7.6cqw 3.9cqw 0 0cqw rgba(255,248,226,0.50), 59.9cqw 2.2cqw 0 0cqw rgba(255,248,226,0.72), 94.0cqw 10.6cqw 0 0cqw rgba(255,248,226,0.89), 61.2cqw 3.0cqw 0 0.03cqw rgba(255,248,226,0.93), 60.0cqw 8.3cqw 0 0cqw rgba(255,248,226,0.87), 98.3cqw 8.2cqw 0 0.06cqw rgba(255,248,226,0.61), 15.1cqw 12.9cqw 0 0.03cqw rgba(255,248,226,0.69), 68.8cqw 9.0cqw 0 0cqw rgba(255,248,226,0.93), 52.8cqw 2.9cqw 0 0cqw rgba(255,248,226,0.83), 30.2cqw 11.1cqw 0 0cqw rgba(255,248,226,0.80), 26.6cqw 6.6cqw 0 0cqw rgba(255,248,226,0.63), 22.8cqw 9.4cqw 0 0.03cqw rgba(255,248,226,0.77), 61.1cqw 13.5cqw 0 0cqw rgba(255,248,226,0.85), 81.2cqw 12.7cqw 0 0cqw rgba(255,248,226,0.55); }
+  :global(.scene[data-time='night']) .scene-title, :global(.scene[data-time='night']) .scene-title .label { color: #f4ecd9; }
+  :global(.scene[data-time='night']) .scene-title .sub { color: #e6dcc4; text-shadow: none; }
   .bird-card { position: absolute; z-index: 3; transform: translate(-50%, calc(-100% - 0.5rem)); pointer-events: none; opacity: 0; transition: opacity 0.3s var(--ease), translate 0.45s var(--ease); translate: 0 8px; }
   .bird-card[hidden] { display: block; visibility: hidden; }
   :global(.bird-card.is-up) { opacity: 1; translate: 0 0; pointer-events: auto; }

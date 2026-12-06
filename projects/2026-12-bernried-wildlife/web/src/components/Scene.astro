@@ -479,7 +479,7 @@ const clouds = [cloud(140, 118, 250), cloud(1010, 96, 200), cloud(600, 250, 170)
     <path d="M1030 940C1040 870 1070 806 1062 748" fill="none" stroke="#f8f3e3" stroke-width="2" opacity="0.6" stroke-dasharray="14 10" transform="translate(-34 0)" />
     <path d={grass} stroke="#3d4a28" stroke-width="0.9" fill="none" stroke-linecap="round" opacity="0.75" />
     {shadows.map((d) => <path d={d} stroke="#39452a" stroke-width="1" opacity="0.4" fill="none" stroke-linecap="round" />)}
-    {flowers.map(([x, y, c]) => <circle cx={f(x)} cy={f(y)} r={1.6 + ((y - 640) / 250) * 1.6} fill={c} stroke="#2b241c" stroke-width="0.4" />)}
+    <g class="flowers">{flowers.map(([x, y, c]) => <circle cx={f(x)} cy={f(y)} r={1.6 + ((y - 640) / 250) * 1.6} fill={c} stroke="#2b241c" stroke-width="0.4" />)}</g>
     <!-- a bench under the oak -->
     <g filter={`url(#${u('wobble')})`} stroke="#2b241c" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M1236 716h66M1240 704h58M1242 716v14M1296 716v14M1240 704v-12M1298 704v-12M1238 692h62" /></g>
     {oakArt.map((o, i) => (
@@ -537,4 +537,7 @@ const clouds = [cloud(140, 118, 250), cloud(1010, 96, 200), cloud(600, 250, 170)
   .kite { transform: translate(1150px, 222px); }
   .far-flock { transform: translate(560px, 150px); }
   .gull-fly { transform: translate(470px, 286px) scale(0.6); }
+  /* The plate keeps Bernried's season: winter ducks from October to March, meadow flowers from April to September. */
+  :global(.scene[data-season='spring']) .raft, :global(.scene[data-season='summer']) .raft { display: none; }
+  :global(.scene[data-season='winter']) .flowers, :global(.scene[data-season='autumn']) .flowers { display: none; }
 </style>
