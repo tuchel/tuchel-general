@@ -52,7 +52,7 @@ const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('e
           <button class="plate-frame zoom" type="button" data-zoom={src(hero, 1400)} aria-label={`Enlarge photograph of ${s.names.en}`}>
             <img src={src(hero, 700)} srcset={srcset(hero)} sizes="(max-width: 900px) 92vw, 46vw" width={hero.width} height={hero.height} alt={`${s.names.en} (${s.names.de})`} fetchpriority="high" />
           </button>
-          <figcaption><span class="credit">Photograph: {hero.author}, <a href={hero.source} rel="noopener">{hero.sourceName}</a>, <a href={hero.licenceUrl} rel="license noopener">{hero.licence}</a></span></figcaption>
+          <figcaption><span class="credit">© <a href={hero.source} rel="noopener">{hero.author}</a> · <a href={hero.licenceUrl} rel="license noopener">{hero.licence}</a></span></figcaption>
         </figure>
       )}
     </header>
@@ -132,7 +132,7 @@ const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('e
               <button class="plate-frame zoom" type="button" data-zoom={src(p, 1400)} aria-label={`Enlarge photograph of ${s.names.en}`}>
                 <img src={src(p, 700)} srcset={srcset(p)} sizes="(max-width: 700px) 92vw, 30vw" width={p.width} height={p.height} alt={`${s.names.en} (${s.names.de})`} loading="lazy" decoding="async" />
               </button>
-              <figcaption><span class="credit">Photograph: {p.author}, <a href={p.source} rel="noopener">{p.sourceName}</a>, <a href={p.licenceUrl} rel="license noopener">{p.licence}</a></span></figcaption>
+              <figcaption><span class="credit">© <a href={p.source} rel="noopener">{p.author}</a> · <a href={p.licenceUrl} rel="license noopener">{p.licence}</a></span></figcaption>
             </figure>
           ))}
         </div>
@@ -179,8 +179,8 @@ const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('e
     )}
 
     <section class="narrow section sources">
-      <h2 class="label">Sources</h2>
-      <ul>{s.sources.map((x) => <li><a href={x.url} rel="noopener">{x.title}</a></li>)}</ul>
+      <details><summary class="label">Sources ({s.sources.length})</summary>
+      <ul>{s.sources.map((x) => <li><a href={x.url} rel="noopener">{x.title}</a></li>)}</ul></details>
     </section>
 
     <nav class="wrap pager" aria-label="Species">
@@ -248,7 +248,8 @@ const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('e
   .bav-text strong { font-weight: 600; color: var(--rust-deep); }
 
   .rel { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
-  .sources { text-align: center; }
+  .sources { text-align: center; margin-top: 1.6rem; }
+  .sources summary { cursor: pointer; display: inline-block; }
   .sources ul { list-style: none; padding: 0; margin: 0.8rem 0 0; font-size: 0.92rem; display: grid; gap: 0.25rem; }
   .pager { margin-top: clamp(3rem, 7vw, 5rem); display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: center; border-top: 1px solid var(--rule); padding-top: 1.4rem; }
   .pager a { text-decoration: none; color: inherit; display: grid; }

@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import LocalMap from '../components/LocalMap.astro';
 import { allSpecies, url, src } from '../lib/site';
 import { spots } from '../data/places';
+import { habitats } from '../data/habitats';
 const species = (await allSpecies()).filter((s) => s.spots.length > 0);
 const bySpot = Object.fromEntries(spots.map((p) => [p.id, species.filter((s) => s.spots.some((x) => x.place === p.id)).map((s) => ({ s, note: s.spots.find((x) => x.place === p.id)!.note }))]));
 ---
@@ -12,6 +13,10 @@ const bySpot = Object.fromEntries(spots.map((p) => [p.id, species.filter((s) => 
     <h1>Bernried &amp; the western shore</h1>
     <p class="lede">Twelve places within a short walk, bike ride or train stop of the village. Choose a place to see its birds, or a bird to see its places.</p>
   </header>
+  <nav class="wrap hab-row" aria-label="Habitats">
+    <span class="label">Five habitats</span>
+    {habitats.map((h) => <a class="chip" href={url(`habitats/${h.id}/`)}>{h.name.replace(/^The /, '')} <i lang="de">{h.de}</i></a>)}
+  </nav>
   <div class="wrap lm" data-localmap-root>
     <div class="lm-map"><div class="plate-frame" data-map-pan><LocalMap interactive id="lm" /></div>
       <p class="swipe label" aria-hidden="true">← Swipe the map sideways →</p>
@@ -50,6 +55,10 @@ const bySpot = Object.fromEntries(spots.map((p) => [p.id, species.filter((s) => 
   </div>
 </Base>
 <style>
+  .hab-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.5rem; margin-bottom: 1rem; }
+  .hab-row .label { margin-right: 0.4rem; }
+  .hab-row .chip { text-decoration: none; }
+  .hab-row i { text-transform: none; letter-spacing: 0.02em; color: var(--rust-deep); margin-left: 0.3rem; }
   .lm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
   .lm-map { position: sticky; top: 1rem; max-width: 34rem; justify-self: end; width: 100%; }
   .lm-map .credit { margin-top: 0.6rem; }

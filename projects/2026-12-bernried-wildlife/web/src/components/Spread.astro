@@ -59,7 +59,7 @@ const len = (s.size.lengthCm[0] + s.size.lengthCm[1]) / 2;
       )}
       <p class="credit sp-credits">
         {shots.map((m, i) => (
-          <span data-credit={i} hidden={i !== 0}>{m.kind}: {m.credit.author}, <a href={m.credit.source} rel="noopener">{m.credit.sourceName}</a>, {m.credit.licenceUrl ? <a href={m.credit.licenceUrl} rel="license noopener">{m.credit.licence}</a> : m.credit.licence}</span>
+          <span data-credit={i} hidden={i !== 0}>{m.kind === 'Photograph' ? '©' : `${m.kind}:`} <a href={m.credit.source} rel="noopener">{m.credit.author || m.credit.sourceName}</a> · {m.credit.licenceUrl ? <a href={m.credit.licenceUrl} rel="license noopener">{m.credit.licence}</a> : m.credit.licence}</span>
         ))}
       </p>
     </div>

@@ -18,7 +18,8 @@ const S = 1024;
 // Coarse noise is tiled 3 x 3 before it is enlarged and blurred, and the middle tile is kept, so the edges meet.
 const small = await noise(S / 64, 30).png().toBuffer(), n = S / 64;
 const tiled = await sharp({ create: { width: n * 3, height: n * 3, channels: 3, background: '#808080' } }).composite(Array.from({ length: 9 }, (_, i) => ({ input: small, left: (i % 3) * n, top: Math.floor(i / 3) * n }))).png().toBuffer();
-const mottle = sharp(await sharp(tiled).greyscale().resize(S * 3, S * 3, { kernel: 'cubic' }).blur(30).extract({ left: S, top: S, width: S, height: S }).png().toBuffer());
+const blurred = await sharp(tiled).greyscale().resize(S * 3, S * 3, { kernel: 'cubic' }).blur(30).png().toBuffer(); // cut the middle out in a second step: sharp crops before it blurs
+const mottle = sharp(await sharp(blurred).extract({ left: S, top: S, width: S, height: S }).png().toBuffer());
 // Fibres: short, faint, slightly curved hairs at every angle; those that cross an edge are drawn again on the far side.
 let fibres = '';
 for (let i = 0; i < 150; i++) {
@@ -30,5 +31,5 @@ for (let i = 0; i < 150; i++) {
   }
 }
 const fibreLayer = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}">${fibres}</svg>`)).png().toBuffer();
-await (await ink(mottle, S, 0.5)).composite([{ input: fibreLayer }]).webp({ quality: 30, alphaQuality: 80 }).toFile(path.join(WEB, 'public/tex/paper.webp'));
+await (await ink(mottle, S, 0.5)).composite([{ input: fibreLayer }]).webp({ quality: 30, alphaQuality: 100 }).toFile(path.join(WEB, 'public/tex/paper.webp'));
 console.log('paper textures written');

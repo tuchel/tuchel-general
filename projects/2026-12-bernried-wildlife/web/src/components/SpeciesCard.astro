@@ -1,6 +1,5 @@
 ---
 import { url, src, srcset, type Species } from '../lib/site';
-import { habitatById } from '../data/habitats';
 interface Props { species: Species; eager?: boolean; note?: string }
 const { species: s, eager = false, note } = Astro.props;
 const p = s.photos[0];
@@ -28,8 +27,7 @@ const ph = s.phenology;
   </div>
   <span class="names">
     <span class="en">{s.names.en}</span>
-    <span class="de" lang="de">{s.names.de}</span>{s.names.deLiteral && <span class="lit"> · “{s.names.deLiteral}”</span>}
-    <span class="sci">{s.names.scientific}</span>
-    {note ? <span class="label tags">{note}</span> : <span class="label tags" data-tags>{s.habitats.map((h) => habitatById[h].name.replace(/^The /, '')).join(' · ')}</span>}
+    <span class="de" lang="de">{s.names.de}</span>
+    {note ? <span class="label tags">{note}</span> : <span class="label tags" data-tags></span>}
   </span>
 </a>

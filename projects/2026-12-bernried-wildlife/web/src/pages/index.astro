@@ -36,16 +36,12 @@ const count = (id: string) => regulars.filter((s) => s.habitats.includes(id as a
     <p class="swipe label" aria-hidden="true"><span>←</span> Swipe to wander the plate <span>→</span></p>
   </section>
 
-  <section class="narrow intro">
-    <hr class="rule" />
-    <p class="lead">Bernried sits on the western shore of the Starnberger See, half an hour south of Munich, where old park oaks stand over the water and the Alps close the view to the south. This journal collects the birds of that shore: {regulars.length} regular species, each with its portrait, its voice, its calendar and the places to look for it, and {species.length - regulars.length} rarer and passing birds in shorter notes.</p>
-    <p class="aside">Every bird carries its German name too, with what the name means and how to say it, so that an <span lang="de">Eisvogel</span> is an “ice bird” before it is a kingfisher.</p>
-  </section>
+  <p class="wrap intro">The birds of Bernried's shore on the Starnberger See: {regulars.length} regular species and {species.length - regulars.length} rarer visitors, each with its German name, its voice and its calendar. <a href={url('species/')}>Leaf through all {species.length}</a></p>
 
   <section class="wrap section" data-calendar data-teaser>
     <div class="section-head">
       <h2>Around <span data-month-name>this month</span></h2>
-      <a class="more" href={url('calendar/')}>The whole year</a>
+      <a class="more" href={url('species/')}>All birds, in season order</a>
     </div>
     <ul class="card-grid teaser">
       {regulars.map((s) => <li hidden><SpeciesCard species={s} /></li>)}
@@ -117,9 +113,7 @@ const count = (id: string) => regulars.filter((s) => s.habitats.includes(id as a
   .phone-title .sub { font-family: var(--display); font-style: italic; font-size: 1.14rem; line-height: 1.3; color: var(--ink-soft); margin: 0 auto; max-width: 19rem; }
   .swipe { display: none; text-align: center; padding: 0.55rem 0 0.6rem; margin: 0; border-top: 1px solid var(--rule); background: var(--paper); }
 
-  .intro { text-align: center; margin-top: clamp(1rem, 3vw, 2rem); }
-  .intro .lead { font-size: clamp(1.15rem, 1.7vw, 1.36rem); line-height: 1.55; }
-  .intro .aside { max-width: 34rem; margin-inline: auto; }
+  .intro { text-align: center; font-family: var(--display); font-style: italic; font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: var(--ink-soft); margin-block: 1.1rem 0.4rem; }
 
   .teaser { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); }
 

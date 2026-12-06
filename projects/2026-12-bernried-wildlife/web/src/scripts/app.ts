@@ -4,10 +4,22 @@ const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matc
 const base = () => document.body.dataset.base ?? '/';
 
 function initNav() {
-  const cur = document.querySelector<HTMLElement>('main')?.dataset.current ?? '';
-  document.querySelectorAll<HTMLAnchorElement>('.site-nav a').forEach((a) => {
-    if (a.dataset.nav === cur) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  const page = document.querySelector<HTMLElement>('main')?.dataset.current ?? '';
+  const cur = page === 'habitats' ? 'map' : page; // the habitats belong to Places
+  let sub = false;
+  document.querySelectorAll<HTMLElement>('.site-nav [data-nav-sub]').forEach((a) => { const on = a.dataset.navSub === cur; sub ||= on; if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  document.querySelectorAll<HTMLElement>('.site-nav [data-nav]').forEach((a) => {
+    const on = a.dataset.nav === cur || (a.dataset.nav === 'more' && sub);
+    if (on && a.tagName === 'A') a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    a.classList.toggle('is-current', on);
   });
+  const more = document.querySelector<HTMLDetailsElement>('[data-nav-more]');
+  if (more) more.open = false;
+  if (more && !more.dataset.ready) {
+    more.dataset.ready = '1';
+    document.addEventListener('click', (ev) => { if (more.open && !more.contains(ev.target as Node)) more.open = false; });
+    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && more.open) { more.open = false; more.querySelector('summary')!.focus(); } });
+  }
 }
 
 function initReveal() {
