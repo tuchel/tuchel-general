@@ -28,7 +28,10 @@ export function initScroll(reduced: boolean) {
   const has = (el: HTMLElement, key: string, m: number) => (el.dataset[key] ?? '').split(' ').includes(String(m));
   const behavior: ScrollBehavior = reduced ? 'auto' : 'smooth';
 
+  const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][month - 1];
   all.forEach((a) => {
+    const stamp = a.querySelector<HTMLElement>('[data-stamp]'), here = has(a, 'present', month);
+    if (stamp) { stamp.textContent = `${here ? 'Here' : 'Away'} in ${MONTH}`; stamp.classList.toggle('is-here', here); }
     a.querySelectorAll<HTMLElement>('.ribbon li').forEach((li, i) => { li.style.setProperty('--m', String(i)); if (Number(li.dataset.m) === month) li.classList.add('is-now'); });
   });
 
@@ -83,6 +86,7 @@ export function initScroll(reduced: boolean) {
         h.innerHTML = `<span>${g.label}</span>${g.de ? `<span class="de" lang="de">${g.de}</span>` : ''}<small></small>`;
         frag.appendChild(h); groups.push({ g, first: h, n: 0 });
       }
+      a.classList.toggle('is-first', groups[groups.length - 1].n === 0);
       groups[groups.length - 1].n++; groupOf.set(a, g.key);
       a.querySelector<HTMLElement>('[data-pos]')!.textContent = `${i + 1} of ${shown.length}`;
       frag.appendChild(a);
@@ -111,10 +115,11 @@ export function initScroll(reduced: boolean) {
   const observe = () => {
     io?.disconnect(); arriveIo?.disconnect();
     io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) setCurrent(e.target as HTMLElement); }, { rootMargin: '-42% 0px -56% 0px' });
-    arriveIo = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('is-in'); arriveIo!.unobserve(e.target); } }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
-    shown.forEach((a) => { io!.observe(a); if (!a.classList.contains('is-in')) arriveIo!.observe(a); });
+    // A plate prints itself each time it is reached, and is blank again once it has left the screen.
+    arriveIo = new IntersectionObserver((es) => { for (const e of es) { if (e.intersectionRatio >= 0.4) e.target.classList.add('is-in'); else if (!e.isIntersecting) e.target.classList.remove('is-in'); } }, { threshold: [0, 0.4] });
+    shown.forEach((a) => { io!.observe(a); arriveIo!.observe(a); });
   };
-  signal.addEventListener('abort', () => { io?.disconnect(); arriveIo?.disconnect(); fadeTo(0, 150, () => player?.pause()); });
+  signal.addEventListener('abort', () => { document.documentElement.classList.remove('plates'); document.documentElement.style.scrollPaddingTop = ''; io?.disconnect(); arriveIo?.disconnect(); fadeTo(0, 150, () => player?.pause()); });
 
   // Spreads off screen are not laid out until needed, so a long jump is corrected once the target has settled.
   const goTo = (el: HTMLElement, smooth = true) => {
@@ -122,14 +127,14 @@ export function initScroll(reduced: boolean) {
     // Check until the target has stayed put for three looks in a row.
     let tries = 0, calm = 0; const settle = () => {
       if (signal.aborted || ++tries > 16) return;
-      const off = el.getBoundingClientRect().top - barH();
+      const off = el.getBoundingClientRect().top - (barH() + (parseFloat(getComputedStyle(el).scrollMarginTop) || 0));
       if (Math.abs(off) > 6) { calm = 0; if (!smooth || reduced || tries > 2) window.scrollBy({ top: off, behavior: 'instant' }); } else if (++calm >= 3) { writeUrl(); return; }
       setTimeout(settle, 140);
     };
     setTimeout(settle, smooth && !reduced ? 700 : 60);
   };
   const barH = () => root.querySelector<HTMLElement>('[data-bar]')!.offsetHeight;
-  const syncBar = () => root.style.setProperty('--bar-h', `${barH()}px`);
+  const syncBar = () => { root.style.setProperty('--bar-h', `${barH()}px`); document.documentElement.style.scrollPaddingTop = `${barH()}px`; };
 
   // ---- listen as you scroll -------------------------------------------------------------------
   // One audio element, unlocked by the visitor's press on the switch, carries every call: phones allow
@@ -165,7 +170,7 @@ export function initScroll(reduced: boolean) {
   q.addEventListener('input', () => rearrange(false), { signal });
   rail.addEventListener('click', (ev) => { const b = (ev.target as HTMLElement).closest<HTMLElement>('[data-jump]'); const h = b && list.querySelector<HTMLElement>(`.sc-group[data-group="${CSS.escape(b.dataset.jump!)}"]`); if (h) goTo(h); }, { signal });
 
-  const setSheet = (on: boolean) => { root.classList.toggle('is-sheet', on); viewBtn.setAttribute('aria-pressed', String(on)); viewBtn.textContent = on ? 'Back to the journal' : 'Overview'; if (on && listening) setListening(false); syncBar(); };
+  const setSheet = (on: boolean) => { root.classList.toggle('is-sheet', on); document.documentElement.classList.toggle('plates', !on); viewBtn.setAttribute('aria-pressed', String(on)); viewBtn.textContent = on ? 'Back to the journal' : 'Overview'; if (on && listening) setListening(false); syncBar(); };
   viewBtn.addEventListener('click', () => { const at = current; setSheet(!root.classList.contains('is-sheet')); writeUrl(); if (root.classList.contains('is-sheet')) window.scrollTo({ top: root.offsetTop, behavior: 'auto' }); else if (at) goTo(at, false); }, { signal });
 
   list.addEventListener('click', (ev) => {
@@ -180,12 +185,14 @@ export function initScroll(reduced: boolean) {
       (document as any).startViewTransition(open).finished.finally(() => { pic.style.viewTransitionName = ''; setCurrent(a); goTo(a, false); });
       return;
     }
-    const b = t.closest<HTMLButtonElement>('[data-shot]');
+    // A press on the picture itself turns to the bird's next picture.
+    const shotBtns = Array.from(a.querySelectorAll<HTMLButtonElement>('[data-shot]'));
+    const b = t.closest<HTMLButtonElement>('[data-shot]') ?? (t.closest('[data-stage]') && shotBtns.length > 1 ? shotBtns[(shotBtns.findIndex((x) => x.getAttribute('aria-pressed') === 'true') + 1) % shotBtns.length] : null);
     if (b) {
       const img = a.querySelector<HTMLImageElement>('.sp-stage img')!;
       a.querySelectorAll('[data-shot]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       a.querySelectorAll<HTMLElement>('[data-credit]').forEach((c) => (c.hidden = c.dataset.credit !== b.dataset.shot));
-      const swap = () => { img.srcset = b.dataset.srcset!; img.src = b.dataset.src!; img.alt = b.dataset.alt!; img.width = Number(b.dataset.w); img.height = Number(b.dataset.h); img.className = `fit-${b.dataset.fit}`; const done = () => img.classList.remove('is-swapping'); img.classList.add('is-swapping'); if (img.decode) img.decode().then(done, done); else img.onload = done; };
+      const swap = () => { img.srcset = b.dataset.srcset!; img.src = b.dataset.src!; img.alt = b.dataset.alt!; img.width = Number(b.dataset.w); img.height = Number(b.dataset.h); img.className = `fit-${b.dataset.fit}`; img.parentElement!.dataset.fit = b.dataset.fit; const done = () => img.classList.remove('is-swapping'); img.classList.add('is-swapping'); if (img.decode) img.decode().then(done, done); else img.onload = done; };
       if (reduced) swap(); else { img.classList.add('is-swapping'); setTimeout(swap, 180); }
     }
   }, { signal });
@@ -208,7 +215,7 @@ export function initScroll(reduced: boolean) {
   if (asked.get('q')) q.value = asked.get('q')!;
   if (habitatSel.value && !asked.get('order')) orderSel.value = 'name';
   arrange();
-  root.classList.add('is-live');
+  root.classList.add('is-live'); document.documentElement.classList.add('plates');
   syncBar();
   if (asked.get('view') === 'sheet') setSheet(true);
   const toHash = () => {

@@ -12,10 +12,15 @@ const t = s.taxonomy, ph = s.phenology, full = s.tier === 'full';
 const range = ([a, b]: [number, number]) => (a === b ? `${a}` : `${a}–${b}`);
 const mmss = (x: number) => `${Math.floor(Math.round(x) / 60)}:${String(Math.round(x) % 60).padStart(2, '0')}`;
 type Shot = { file: string; widths: number[]; width: number; height: number; kind: string; alt: string; credit: MediaCredit; fit: 'cover' | 'contain' };
+// Photographs lead; a historical plate, where the journal has one, follows them.
 const shots: Shot[] = [
-  ...(s.plate ? [{ ...s.plate, kind: 'Historical plate', alt: `Historical plate of the ${s.names.en}`, credit: s.plate, fit: 'contain' as const }] : []),
   ...s.photos.map((p, i) => ({ ...p, kind: 'Photograph', alt: `${s.names.en} (${s.names.de}), photograph ${i + 1}`, credit: p, fit: 'cover' as const })),
+  ...(s.plate ? [{ ...s.plate, kind: 'Historical plate', alt: `Historical plate of the ${s.names.en}`, credit: s.plate, fit: 'contain' as const }] : []),
 ];
+// The English name is set letter by letter as the plate arrives; words stay whole so a line never breaks inside one.
+const esc = (c: string) => c.replace(/[&<>"]/g, (x) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[x]!);
+let j = 0;
+const lettered = s.names.en.split(' ').map((w) => `<span class="w">${[...w].map((c) => `<span style="--j:${j++}">${esc(c)}</span>`).join('')}</span>`).join(' ');
 const main = shots[0];
 const M = 'JFMAMJJASOND';
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -41,9 +46,10 @@ const len = (s.size.lengthCm[0] + s.size.lengthCm[1]) / 2;
   data-voice={s.audio ? url(s.audio.file) : undefined}
   data-search={`${s.names.en} ${s.names.de} ${s.names.scientific} ${s.names.deLiteral ?? ''} ${t.familyCommon}`.toLowerCase()}
 >
+  <span class="sp-ghost" aria-hidden="true" lang="de">{s.names.de}</span>
   <div class="sp-frame">
     <div class="plate-frame">
-      <div class="sp-stage">
+      <div class="sp-stage" data-stage data-fit={main?.fit}>
         {main && <img class={`fit-${main.fit}`} src={src(main, 700)} srcset={srcset(main)} sizes="(max-width: 900px) 92vw, 42vw" width={main.width} height={main.height} alt={main.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />}
       </div>
     </div>
@@ -68,9 +74,9 @@ const len = (s.size.lengthCm[0] + s.size.lengthCm[1]) / 2;
   <div class="sp-entry">
     <p class="label sp-kicker"><span>{t.familyCommon} · {t.order}</span><span class="sp-pos" data-pos aria-hidden="true"></span></p>
     <div class="sp-names names">
-      <h3 class="en"><a href={url(`species/${s.id}/`)}>{s.names.en}</a></h3>
+      <h3 class="en"><a href={url(`species/${s.id}/`)} aria-label={s.names.en}><span aria-hidden="true" set:html={lettered} /></a></h3>
       <p class="sp-de"><span class="de" lang="de">{s.names.de}</span><button class="say" type="button" data-say={s.names.de} aria-label={`Hear ${s.names.de} said in German`}><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 6.200h2.300L8 3.500v9L4.800 9.800H2.500z" /><path d="M10.300 6c.9 1.200.9 2.800 0 4M12.200 4.300c1.800 2.200 1.800 5.200 0 7.400" /></svg></button>{s.names.deLiteral && <span class="lit"> “{s.names.deLiteral}”</span>} <span class="pron">say {s.names.dePronunciation}</span></p>
-      <p class="sci">{s.names.scientific} <span class="label sp-status">{full ? STATUS_LABEL[s.status] : `${STATUS_LABEL[s.status]} · rarer here`}</span></p>
+      <p class="sci">{s.names.scientific} <span class="label sp-status">{full ? STATUS_LABEL[s.status] : `${STATUS_LABEL[s.status]} · rarer here`}</span><span class="label sp-stamp" data-stamp></span></p>
     </div>
     <p class="sp-text">{text}</p>
     {full && <p class="sp-find">{s.text.find}</p>}
@@ -119,6 +125,7 @@ const len = (s.size.lengthCm[0] + s.size.lengthCm[1]) / 2;
       <details class="sp-more">
         <summary class="label">More</summary>
         <div>
+          {full && <p class="sp-find-again">{s.text.find}</p>}
           {s.text.fact && <p class="aside">{s.text.fact}</p>}
           {s.names.deNote && <p>{s.names.deNote}</p>}
           <p class="label">Length {range(s.size.lengthCm)} cm{s.size.wingspanCm && <> · Wingspan {range(s.size.wingspanCm)} cm</>} · {s.occ.local.records.toLocaleString('en-US')} records within {s.occ.local.radiusKm} km of Bernried</p>

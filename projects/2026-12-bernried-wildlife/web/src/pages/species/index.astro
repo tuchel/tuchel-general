@@ -95,14 +95,14 @@ const habitatInfo = habitats.map((h) => ({ id: h.id, name: h.name, de: h.de, sho
   @media (min-width: 901px) and (max-width: 1700px) { .scroll .spreads, .sc-bar-in { padding-right: 3rem; } }
   @media (min-width: 901px) and (max-width: 1500px) { [data-now-fam] { display: none; } }
 
-  .sc-group { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 1rem; margin: 0; padding: 1.4rem 0 0.5rem; font-size: clamp(1.3rem, 2.2vw, 1.7rem); border-bottom: 1px solid var(--rule); scroll-margin-top: var(--bar-h); }
+  .sc-group { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 1rem; margin: 0; padding: 1.4rem 0 0.5rem; font-size: clamp(1.3rem, 2.2vw, 1.7rem); border-bottom: 1px solid var(--rule); }
   .sc-group small { font-family: var(--body); font-size: 0.68rem; letter-spacing: 0.19em; text-transform: uppercase; color: var(--ink-soft); font-weight: 500; }
   .sc-group .de { font-style: italic; color: var(--rust-deep); font-size: 0.8em; }
   .sc-group.has-plate { position: relative; align-items: flex-end; height: clamp(8rem, 22vw, 15rem); padding: 0 1.2rem 0.8rem; margin-top: 1.4rem; border: 1px solid var(--rule); overflow: hidden; color: var(--ink); background-size: cover; background-position: center 55%; }
   .sc-group.has-plate::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(244, 236, 217, 0.92), rgba(244, 236, 217, 0) 62%); }
   .sc-group.has-plate > * { position: relative; }
 
-  .spread { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(1.2rem, 3vw, 2.6rem); align-items: start; padding: 1.6rem 0 1.8rem; border-bottom: 1px solid color-mix(in srgb, var(--rule) 60%, transparent); scroll-margin-top: var(--bar-h); content-visibility: auto; contain-intrinsic-size: auto 46rem; }
+  .spread { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(1.2rem, 3vw, 2.6rem); align-items: start; padding: 1.6rem 0 1.8rem; border-bottom: 1px solid color-mix(in srgb, var(--rule) 60%, transparent); content-visibility: auto; contain-intrinsic-size: auto 46rem; }
   .spread[hidden] { display: none; }
   .sp-stage { position: relative; aspect-ratio: 4 / 3; background: var(--paper-shade); overflow: hidden; }
   .sp-stage img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 0.35s var(--ease); }
@@ -176,18 +176,61 @@ const habitatInfo = habitats.map((h) => ({ id: h.id, name: h.name, de: h.de, sho
   .sp-more > div { padding-top: 0.6rem; font-size: 0.95rem; }
   .sp-more p { margin: 0 0 0.5rem; }
 
-  /* Arrival: a spread settles once as it is reached. */
-  .scroll.is-live .spread:not(.is-in) .sp-frame { opacity: 0; transform: translateY(12px); }
-  .scroll.is-live .spread:not(.is-in) .ribbon li { transform: scaleY(0.15); opacity: 0.3; }
-  .spread .sp-frame { transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
-  .spread .ribbon li { transition: transform 0.5s var(--ease), opacity 0.5s; transition-delay: calc(var(--m, 0) * 28ms + 0.15s); }
+  /* ---------- The plate book: one bird fills the screen, and the page turns from bird to bird ---------- */
+  @property --r { syntax: '<number>'; inherits: true; initial-value: 130; }
+  .scroll { --tab: 0px; --group-h: 2.6rem; --plate-h: calc(100vh - var(--bar-h) - var(--tab)); }
+  @supports (height: 100svh) { .scroll { --plate-h: calc(100svh - var(--bar-h) - var(--tab)); } }
+  @media (max-width: 1023px) { .scroll { --tab: calc(3.5rem + env(safe-area-inset-bottom)); } }
+  html.plates { scroll-snap-type: y mandatory; }
+  html.plates .site-head { scroll-snap-align: start; }
+  html.plates .site-foot { scroll-snap-align: end; }
+  .scroll:not(.is-sheet) .sc-group, .scroll:not(.is-sheet) .sc-group.has-plate { height: var(--group-h); margin: 0; padding: 0 0.9rem 0 0; align-items: center; font-size: 1.25rem; border: 0; border-bottom: 1px solid var(--rule); background-position: center 60%; }
+  .scroll:not(.is-sheet) .sc-group.has-plate { padding-left: 0.9rem; }
+  .scroll:not(.is-sheet) .sc-group.has-plate::before { background: linear-gradient(to right, rgba(244, 236, 217, 0.94) 30%, rgba(244, 236, 217, 0.3)); }
+  .scroll:not(.is-sheet) .spread { position: relative; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 4vw, 4.5rem); min-height: var(--plate-h); padding: 0.8rem 0 1.2rem; border-bottom: 0; overflow-x: clip; scroll-snap-align: start; contain-intrinsic-size: auto 100vh; }
+  .scroll:not(.is-sheet) .spread.is-first { min-height: calc(var(--plate-h) - var(--group-h)); scroll-margin-top: var(--group-h); }
+  .sp-ghost { position: absolute; z-index: -1; left: 0; bottom: 0.5rem; font: 700 clamp(7rem, 30vh, 19rem) / 0.82 var(--display); letter-spacing: -0.02em; color: var(--rust); opacity: 0.075; white-space: nowrap; pointer-events: none; user-select: none; }
+  @supports (animation-timeline: view()) {
+    .scroll:not(.is-sheet) .sp-ghost { animation: sp-ghost linear both; animation-timeline: view(); }
+    @keyframes sp-ghost { from { transform: translateX(30%); } to { transform: translateX(-45%); } }
+  }
+  .scroll.is-sheet .sp-ghost { display: none; }
+  /* The photograph has no frame: it fades into the paper like a vignette in an old book. */
+  .spread .plate-frame { background: none; border: 0; box-shadow: none; padding: 0; }
+  .spread .plate-frame::before { display: none; }
+  .spread .sp-stage { background: none; cursor: pointer; }
+  .sp-stage[data-fit='cover'] { -webkit-mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 60%, transparent 100%); mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 60%, transparent 100%); }
+  .spread .sp-stage img.fit-contain { background: none; mix-blend-mode: multiply; }
+  .scroll:not(.is-sheet) .sp-stage { width: min(100%, calc((var(--plate-h) - 7.5rem) * 4 / 3)); margin-inline: auto; }
+  .scroll:not(.is-sheet) .sp-under { width: min(100%, calc((var(--plate-h) - 7.5rem) * 4 / 3)); margin: 0.2rem auto 0; }
+  .scroll:not(.is-sheet) .sp-entry { max-width: 35rem; }
+  .scroll:not(.is-sheet) .sp-names h3 { font-size: clamp(2.6rem, 4.7vw, 4.8rem); line-height: 0.95; letter-spacing: -0.012em; }
+  .sp-names h3 .w { display: inline-block; white-space: nowrap; }
+  .sp-names h3 .w span { display: inline-block; }
+  .scroll:not(.is-sheet) .sp-de { font-size: 1.65rem; margin-top: 0.35rem; }
+  .sp-stamp { display: inline-block; margin-left: 0.5rem; font-style: normal; font-size: 0.6rem; letter-spacing: 0.16em; color: var(--ink-faint); border: 1px solid currentColor; border-radius: 2px; padding: 0.1rem 0.45rem; transform: rotate(-2deg); white-space: nowrap; }
+  .sp-stamp.is-here { color: var(--rust-deep); border-width: 1.5px; }
+  .sp-stamp:empty, .scroll.is-sheet .sp-stamp, .sp-find-again { display: none; }
+
+  /* Arrival: the photograph develops across the plate, the name is set letter by letter, the entry follows. */
+  .scroll.is-live:not(.is-sheet) .sp-stage img { -webkit-mask: linear-gradient(100deg, #000 calc(var(--r) * 1%), transparent calc(var(--r) * 1% + 24%)); mask: linear-gradient(100deg, #000 calc(var(--r) * 1%), transparent calc(var(--r) * 1% + 24%)); }
+  .scroll.is-live:not(.is-sheet) .spread:not(.is-in) .sp-stage img { --r: -30; filter: sepia(0.9) saturate(0.45) brightness(1.08); }
+  .scroll.is-live:not(.is-sheet) .spread:not(.is-in) h3 .w span { opacity: 0; transform: translateY(0.45em) rotate(4deg); }
+  .scroll.is-live:not(.is-sheet) .spread:not(.is-in) :is(.sp-kicker, .sp-de, .sci, .sp-text, .sp-find, .sp-inst, .sp-foot, .sp-under) { opacity: 0; transform: translateY(10px); }
+  .scroll.is-live:not(.is-sheet) .spread:not(.is-in) .ribbon li { transform: scaleY(0.15); opacity: 0.3; }
+  .spread.is-in .sp-stage img { transition: --r 1.3s cubic-bezier(0.4, 0, 0.3, 1) 0.05s, filter 1.7s ease 0.55s, opacity 0.35s var(--ease); }
+  .spread.is-in h3 .w span { transition: opacity 0.5s var(--ease), transform 0.6s var(--ease); transition-delay: calc(0.25s + var(--j) * 30ms); }
+  .spread.is-in :is(.sp-kicker, .sp-de, .sci, .sp-text, .sp-find, .sp-inst, .sp-foot, .sp-under) { transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); transition-delay: var(--d, 0.2s); }
+  .spread .sp-de { --d: 0.6s; } .spread .sci { --d: 0.7s; } .spread .sp-text { --d: 0.8s; } .spread .sp-find { --d: 0.88s; } .spread .sp-inst { --d: 0.96s; } .spread .sp-foot { --d: 1.04s; } .spread .sp-under { --d: 0.9s; }
+  .spread.is-in .ribbon li { transition: transform 0.5s var(--ease), opacity 0.5s; transition-delay: calc(var(--m, 0) * 28ms + 1s); }
 
   /* Overview: every bird as a small plate. */
   .scroll.is-sheet .spreads { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.6rem, 1fr)); gap: 1rem 0.8rem; padding-top: 1rem; }
   .scroll.is-sheet .spread { display: block; min-height: 0; padding: 0; border: 0; cursor: pointer; contain-intrinsic-size: auto 12rem; }
   .scroll.is-sheet .sp-under, .scroll.is-sheet .sp-kicker, .scroll.is-sheet .sp-text, .scroll.is-sheet .sp-find, .scroll.is-sheet .sp-inst, .scroll.is-sheet .sp-foot, .scroll.is-sheet .pron, .scroll.is-sheet .lit, .scroll.is-sheet .sci { display: none; }
-  .scroll.is-sheet .plate-frame { padding: 0.3rem; transition: transform 0.4s var(--ease); }
-  .scroll.is-sheet .spread:hover .plate-frame { transform: translateY(-3px) rotate(-0.4deg); }
+  .scroll.is-sheet .plate-frame { transition: transform 0.4s var(--ease); }
+  .scroll.is-sheet .spread:hover .plate-frame { transform: scale(1.06); }
+  .scroll.is-sheet .sp-names { text-align: center; }
   .scroll.is-sheet .sp-names h3 { font-size: 1.02rem; font-weight: 600; margin-top: 0.4rem; line-height: 1.1; }
   .scroll.is-sheet .sp-names a { pointer-events: none; }
   .scroll.is-sheet .sp-de { font-size: 0.92rem; margin: 0; }
@@ -195,31 +238,59 @@ const habitatInfo = habitats.map((h) => ({ id: h.id, name: h.name, de: h.de, sho
   .scroll.is-sheet .sc-rail { display: none; }
   .scroll.is-sheet .sc-now { visibility: hidden; }
 
+  /* Shorter windows keep the plate to one screen by moving the finer print behind "More". */
+  @media (min-width: 901px) and (max-height: 940px) { .sp-find { display: none; } .sp-find-again { display: block; } .scroll:not(.is-sheet) .sp-names h3 { font-size: clamp(2.4rem, 4vw, 3.9rem); } .sp-foot { flex-wrap: nowrap; align-items: center; } .sp-more { flex: 0 1 auto; } .sp-spots { flex-wrap: nowrap; overflow: hidden; } .sp-more[open] { flex-basis: 100%; } .sp-foot:has(.sp-more[open]) { flex-wrap: wrap; } }
+  @media (min-width: 901px) and (max-height: 780px) { .scroll:not(.is-sheet) .spread:not(:has(.sp-more[open])) :is(.sp-statusnote, .sp-spots, .sp-voicenote) { display: none; } .scroll:not(.is-sheet) .spread:not(:has(.sp-more[open])) .sp-text { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; } .scroll:not(.is-sheet) .sp-names h3 { font-size: clamp(2.2rem, 3.4vw, 3.2rem); } .scroll:not(.is-sheet) .sp-de { font-size: 1.4rem; } .sp-inst { margin-top: 0.6rem; padding-top: 0.6rem; } }
+  @media (max-width: 900px) and (max-height: 640px) { .scroll:not(.is-sheet) .spread:not(:has(.sp-more[open])) .sp-text { -webkit-line-clamp: 2 !important; } }
   @media (max-width: 1180px) { .sc-q { display: none; } }
   @media (max-width: 900px) {
-    .scroll { --bar-h: 7rem; }
+    .scroll { --bar-h: 2.7rem; }
     .sc-head { padding: 0.8rem 0 0.5rem; }
     .sc-key, .sc-now [data-now-fam] { display: none; }
     .sc-now { justify-content: space-between; }
-    .sc-bar { overflow: hidden; }
-    .sc-bar-in { flex-direction: column; align-items: stretch; gap: 0.3rem; padding-block: 0.4rem 0.35rem; min-height: 0; }
-    .sc-tools { flex: 0 1 auto; }
-    .sc-tools { overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
-    .sc-tools::-webkit-scrollbar { display: none; }
+    /* One thin row of tools, so the plate gets the screen: the plate itself names the bird. */
+    .sc-bar { display: flex; align-items: center; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; padding: 0.35rem var(--gutter); }
+    .sc-bar::-webkit-scrollbar { display: none; }
+    .sc-bar-in { display: contents; }
+    .sc-now { display: none; }
+    .sc-tools { flex: none; }
     .sc-tools > * { flex: none; }
     .sc-q { display: block; }
-    .sc-rail { position: static; transform: none; flex-direction: row; max-height: none; overflow-x: auto; scrollbar-width: none; padding: 0 var(--gutter) 0.3rem; gap: 3px; }
-    .sc-rail::-webkit-scrollbar { display: none; }
+    .sc-rail { position: static; transform: none; flex: none; flex-direction: row; max-height: none; gap: 3px; order: -1; }
     .sc-rail button { flex: none; border-right-width: 1px; border-bottom-width: 3px; border-radius: 3px 3px 0 0; padding: 0.3rem 0.5rem; }
     .sc-rail button:hover, .sc-rail button[aria-current='true'] { padding-right: 0.5rem; }
-    .spread { grid-template-columns: minmax(0, 1fr); gap: 0.7rem; min-height: 0; padding: 1rem 0 1.3rem; align-items: start; contain-intrinsic-size: auto 60rem; }
-    .sp-stage { aspect-ratio: 3 / 2; }
-    .sp-under { min-height: 0; }
-    .sp-thumbs button img { width: 2.6rem; height: 1.95rem; }
-    .sp-inst { grid-template-columns: minmax(0, 1fr) 5.2rem; gap: 0.6rem 0.8rem; }
+    /* On a phone the plate is one screen: picture above, entry below, the rest behind "More". */
+    .scroll:not(.is-sheet) .spread { display: flex; flex-direction: column; align-items: stretch; gap: 0.3rem; padding: 0.45rem 0 0.6rem; }
+    .scroll:not(.is-sheet) .sp-frame { flex: 1 1 0; min-height: 9rem; display: flex; flex-direction: column; }
+    .scroll:not(.is-sheet) .plate-frame { flex: 1 1 0; min-height: 0; container-type: size; display: grid; place-items: center; }
+    .scroll:not(.is-sheet) .sp-stage { width: min(100cqw, 100cqh * 1.5); aspect-ratio: 3 / 2; margin: 0; }
+    .scroll:not(.is-sheet) .sp-status { display: none; }
+    .scroll:not(.is-sheet) .sp-de .pron { font-size: 0.8em; }
+    .scroll:not(.is-sheet) .sp-under { width: 100%; min-height: 0; margin-top: -0.5rem; position: relative; }
+    .scroll:not(.is-sheet) .sp-thumbs { gap: 0.4rem; }
+    .scroll:not(.is-sheet) .sp-thumbs button { width: 0.55rem; height: 0.55rem; padding: 0; border-radius: 50%; border-color: var(--ink-soft); background: transparent; }
+    .scroll:not(.is-sheet) .sp-thumbs button[aria-pressed='true'] { background: var(--rust-deep); }
+    .scroll:not(.is-sheet) .sp-thumbs button img { display: none; }
+    .scroll:not(.is-sheet) .sp-credits { font-size: 0.58rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .scroll:not(.is-sheet) .sp-entry { flex: none; max-width: none; }
+    .sp-ghost { bottom: auto; top: 0.2rem; font-size: 8.5rem; }
+    .scroll:not(.is-sheet) .sp-kicker { margin: 0; font-size: 0.58rem; }
+    .scroll:not(.is-sheet) .sp-names h3 { font-size: clamp(2.2rem, 10.5vw, 3rem); }
+    .scroll:not(.is-sheet) .sp-de { font-size: 1.3rem; margin-top: 0.2rem; }
+    .scroll:not(.is-sheet) .sp-names .sci { font-size: 1rem; }
+    .scroll:not(.is-sheet) .sp-text { margin-top: 0.4rem; font-size: 1rem; line-height: 1.36; }
+    .scroll:not(.is-sheet) .spread:not(:has(.sp-more[open])) .sp-text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .scroll:not(.is-sheet) .spread:not(:has(.sp-more[open])) :is(.sp-voicemeta, .sp-statusnote, .sp-spots) { display: none; }
+    .sp-find { display: none; } .sp-find-again { display: block; }
+    .sp-inst { grid-template-columns: minmax(0, 1fr) 4.4rem; gap: 0.4rem 0.8rem; margin-top: 0.5rem; padding-top: 0.5rem; }
+    .sp-voice .play { width: 2.6rem; height: 2.6rem; grid-row: auto; }
+    .sp-voice .track img { height: 2.4rem; }
+    .ribbon li { height: 1.5rem; }
+    .sp-foot { margin-top: 0.35rem; }
+    .scroll:not(.is-sheet) .spread:has(.sp-more[open]) .sp-voicemeta { grid-column: 1 / -1; }
     .scroll.is-sheet .spreads { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem 0.5rem; }
     .scroll.is-sheet .sp-names h3 { font-size: 0.86rem; }
     .scroll.is-sheet .sp-de { font-size: 0.8rem; }
   }
-  @media (prefers-reduced-motion: reduce) { .scroll.is-live .spread:not(.is-in) .sp-frame, .scroll.is-live .spread:not(.is-in) .ribbon li { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .scroll.is-live .spread .sp-stage img { --r: 130 !important; filter: none !important; } .scroll.is-live .spread h3 .w span, .scroll.is-live .spread :is(.sp-kicker, .sp-de, .sci, .sp-text, .sp-find, .sp-inst, .sp-foot, .sp-under), .scroll.is-live .spread .ribbon li { opacity: 1 !important; transform: none !important; } .sp-ghost { animation: none !important; } }
 </style>
