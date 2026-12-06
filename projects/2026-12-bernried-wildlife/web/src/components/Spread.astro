@@ -69,7 +69,7 @@ const len = (s.size.lengthCm[0] + s.size.lengthCm[1]) / 2;
     <p class="label sp-kicker"><span>{t.familyCommon} · {t.order}</span><span class="sp-pos" data-pos aria-hidden="true"></span></p>
     <div class="sp-names names">
       <h3 class="en"><a href={url(`species/${s.id}/`)}>{s.names.en}</a></h3>
-      <p class="sp-de"><span class="de" lang="de">{s.names.de}</span>{s.names.deLiteral && <span class="lit"> “{s.names.deLiteral}”</span>} <span class="pron">say {s.names.dePronunciation}</span></p>
+      <p class="sp-de"><span class="de" lang="de">{s.names.de}</span><button class="say" type="button" data-say={s.names.de} aria-label={`Hear ${s.names.de} said in German`}><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 6.200h2.300L8 3.500v9L4.800 9.800H2.500z" /><path d="M10.300 6c.9 1.200.9 2.800 0 4M12.200 4.300c1.800 2.200 1.800 5.200 0 7.400" /></svg></button>{s.names.deLiteral && <span class="lit"> “{s.names.deLiteral}”</span>} <span class="pron">say {s.names.dePronunciation}</span></p>
       <p class="sci">{s.names.scientific} <span class="label sp-status">{full ? STATUS_LABEL[s.status] : `${STATUS_LABEL[s.status]} · rarer here`}</span></p>
     </div>
     <p class="sp-text">{text}</p>
