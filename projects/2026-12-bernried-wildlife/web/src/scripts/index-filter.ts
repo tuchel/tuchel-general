@@ -10,8 +10,10 @@ export function initIndex() {
   const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-habitat]'));
   const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const tierChips = Array.from(root.querySelectorAll<HTMLButtonElement>('button[data-tier]'));
-  let habitat = new URLSearchParams(location.search).get('habitat') ?? '';
-  let tier = new URLSearchParams(location.search).get('tier') ?? '';
+  const asked = new URLSearchParams(location.search);
+  let habitat = asked.get('habitat') ?? '';
+  let tier = asked.get('tier') ?? '';
+  if (asked.get('q')) input.value = asked.get('q')!;
   const apply = () => {
     const q = norm(input.value.trim()); let n = 0;
     for (const li of items) {
@@ -20,6 +22,8 @@ export function initIndex() {
       li.hidden = !ok; if (ok) n++;
     }
     count.textContent = String(n); none.hidden = n > 0;
+    const params = new URLSearchParams(); if (habitat) params.set('habitat', habitat); if (tier) params.set('tier', tier); if (input.value.trim()) params.set('q', input.value.trim());
+    history.replaceState(history.state, '', params.toString() ? `?${params}` : location.pathname);
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.habitat === habitat)));
     tierChips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.tier === tier)));
   };

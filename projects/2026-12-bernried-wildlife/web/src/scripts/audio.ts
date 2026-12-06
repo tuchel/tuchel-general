@@ -20,7 +20,7 @@ export function initAudio(_reduced: boolean) {
       inked.style.clipPath = `inset(0 ${(100 - f * 100).toFixed(2)}% 0 0)`;
       head.style.left = `${(f * 100).toFixed(2)}%`;
       prog.setAttribute('stroke-dasharray', `${(f * 100).toFixed(1)} 100`);
-      now.textContent = `0:${String(Math.floor(t)).padStart(2, '0')}`;
+      now.textContent = `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
       sono.setAttribute('aria-valuenow', String(Math.round(t))); sono.setAttribute('aria-valuetext', `${Math.round(t)} seconds`);
       root.dataset.progress = f.toFixed(3);
     };

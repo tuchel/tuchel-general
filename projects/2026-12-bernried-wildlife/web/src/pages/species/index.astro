@@ -14,7 +14,7 @@ const regulars = species.filter(isFull).length;
   </header>
   <div class="wrap" data-index>
     <div class="tools">
-      <ul class="chips" role="group" aria-label="Filter by habitat">
+      <ul class="chips" aria-label="Filter by habitat">
         <li><button class="chip" type="button" data-habitat="" aria-pressed="true">All</button></li>
         {habitats.map((h) => <li><button class="chip" type="button" data-habitat={h.id} aria-pressed="false">{h.name.replace(/^The /, '')}</button></li>)}
       </ul>

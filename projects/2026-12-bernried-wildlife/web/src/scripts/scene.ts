@@ -13,6 +13,7 @@ export function initScene(reduced: boolean) {
   // On small screens the plate is wider than the screen; start the visitor in the middle of it.
   const scroller = wrap.querySelector<HTMLElement>('.scene-scroll');
   if (scroller && scroller.scrollWidth > scroller.clientWidth) scroller.scrollLeft = (scroller.scrollWidth - scroller.clientWidth) * 0.56;
+  wrap.classList.add('is-live'); // lifts the pre-script hold on the layers (see index.astro)
   if (reduced) { wrap.classList.add('is-in'); return; }
 
   ctx = gsap.context(() => {
