@@ -81,7 +81,7 @@ const nGenera = orders.reduce((n, o) => n + o.children!.reduce((m, f) => m + f.c
               <h4><span class="sci" lang="la">{f.name}</span> <span class="fc">{f.common}</span></h4>
               <ul>
                 {f.children!.flatMap((g) => g.children!).map((sp) => (
-                  <li><a href={url(`species/${sp.id}/`)}><span class="en">{sp.en}</span> <span class="de" lang="de">{sp.de}</span> <span class="sci" lang="la">{sp.name}</span></a></li>
+                  <li><a href={url("species/") + `#${sp.id}`}><span class="en">{sp.en}</span> <span class="de" lang="de">{sp.de}</span> <span class="sci" lang="la">{sp.name}</span></a></li>
                 ))}
               </ul>
             </div>

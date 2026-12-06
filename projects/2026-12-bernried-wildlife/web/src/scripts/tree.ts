@@ -76,7 +76,7 @@ export function initTree(reduced: boolean) {
   const leaves = g.filter((d) => d.data.rank === 'species');
   leaves.each(function (d) {
     const a = document.createElementNS(SVGNS, 'a');
-    a.setAttribute('href', `${base}species/${d.data.id}/`);
+    a.setAttribute('href', `${base}species/#${d.data.id}`);
     a.setAttribute('aria-label', `${d.data.en}, ${d.data.de}, ${d.data.name}`);
     const inner = select(a).append('g').attr('transform', `rotate(${rot(d).toFixed(1)})`);
     const dir = flip(d) ? -1 : 1;
@@ -123,9 +123,16 @@ export function initTree(reduced: boolean) {
   const go = (t: typeof zoomIdentity, d = dur) => (d ? svg.transition().duration(d).call(z.transform as any, t) : svg.call(z.transform as any, t));
   const focusOn = (d: P, k = 1.7) => { const r = size(); const [x, y] = xy({ x: d.x, y: d.y * 0.86 }); go(zoomIdentity.translate(r.width / 2 - x * k, (r.height - 30) / 2 - y * k).scale(k)); };
 
-  // Phones open closer in, on the heart of the tree; wide screens show all of it.
-  const start = () => { const f = fit(); if (size().width >= 700) return f; const r = size(); const k = 0.62; return zoomIdentity.translate(r.width / 2, (r.height - 30) / 2).scale(k); };
+  // Every screen opens on the whole tree. A press on an order, family or genus brings that branch to fill the view.
+  const start = fit;
   svg.call(z.transform as any, start());
+  const frame = (d: P) => {
+    const pts = d.descendants().map((n) => xy(n as P)).concat([xy(d)]); const pad = d.data.rank === 'genus' ? 150 : 190;
+    const x0 = Math.min(...pts.map((p) => p[0])) - pad, x1 = Math.max(...pts.map((p) => p[0])) + pad, y0 = Math.min(...pts.map((p) => p[1])) - pad, y1 = Math.max(...pts.map((p) => p[1])) + pad;
+    const r = size(); const k = Math.min(5, r.width / (x1 - x0), (r.height - 30) / (y1 - y0));
+    go(zoomIdentity.translate(r.width / 2 - ((x0 + x1) / 2) * k, (r.height - 30) / 2 - ((y0 + y1) / 2) * k).scale(k));
+  };
+  g.filter((d) => d.data.rank !== 'species' && d.data.rank !== 'class').style('cursor', 'pointer').on('click', (_e, d) => { pinned = d; light(d); frame(d); });
 
   document.querySelectorAll<HTMLButtonElement>('[data-tree-zoom]').forEach((b) => b.addEventListener('click', () => (reduced ? svg.call(z.scaleBy as any, Number(b.dataset.treeZoom)) : svg.transition().duration(350).call(z.scaleBy as any, Number(b.dataset.treeZoom)))));
   document.querySelector('[data-tree-reset]')?.addEventListener('click', () => { pinned = null; light(null); go(fit()); });

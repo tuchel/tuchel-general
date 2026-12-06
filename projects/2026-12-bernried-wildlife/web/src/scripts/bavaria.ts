@@ -2,7 +2,6 @@
 // styled as an engraved plate. Occurrence grids are static JSON written at build time.
 import * as maplibregl from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
-import 'maplibre-gl/dist/maplibre-gl.css';
 import geo from '../data/geo.json';
 import places from '../../../data/places.json';
 

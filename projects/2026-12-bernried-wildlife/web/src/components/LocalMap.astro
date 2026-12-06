@@ -60,8 +60,8 @@ const wp = [px(Math.min(...ringsOf(rawPlaces.karpfenwinkel.geometry)[0].map((p) 
 const railPath = `M${f(rail[0][0] - 6)} -10 L${f(rail[0][0])} ${f(rail[0][1])} C${f(rail[0][0])} ${f(rail[0][1] + 60)} ${f(wp[0])} ${f(wp[1] - 70)} ${f(wp[0])} ${f(wp[1])} C${f(wp[0])} ${f(wp[1] + 70)} ${f(rail[1][0] - 8)} ${f(rail[1][1] - 80)} ${f(rail[1][0])} ${f(rail[1][1])} C${f(rail[1][0] + 16)} ${f(rail[1][1] + 90)} ${f(rail[2][0] + 14)} ${f(rail[2][1] - 100)} ${f(rail[2][0])} ${f(rail[2][1])} L${f(rail[2][0] - 30)} ${f(rail[2][1] + 60)} L${f(rail[2][0] - 20)} ${H + 10}`;
 const kmPx = W / ((B.e - B.w) * 111.32 * Math.cos((47.85 * Math.PI) / 180));
 const labelSide: Record<string, 'l' | 'r'> = { karpfenwinkel: 'l', buchheim: 'r', steg: 'r', kloster: 'l', park: 'r', bahnhof: 'l', filz: 'l', nussberger: 'l', seeseiten: 'r', seeshaupt: 'r', stheinrich: 'r', osterseen: 'r' };
-const labelDy: Record<string, number> = { steg: 0, kloster: 9, buchheim: -9, seeshaupt: -14 };
-const villagePos: Record<string, [number, number, string]> = { bernried: [-46, -14, 'end'], tutzing: [-12, 4, 'end'], seeshaupt: [-10, 26, 'end'], stheinrich: [0, 20, 'middle'], ambach: [10, 4, 'start'], ammerland: [10, 4, 'start'], seeseiten: [-12, 4, 'end'] };
+const labelDy: Record<string, number> = { steg: 0, kloster: 15, buchheim: -10, seeshaupt: -14 };
+const villagePos: Record<string, [number, number, string]> = { bernried: [-46, -14, 'end'], tutzing: [-12, 4, 'end'], seeshaupt: [-10, 26, 'end'], stheinrich: [0, 20, 'middle'], ambach: [-12, 22, 'end'], ammerland: [-12, 4, 'end'], seeseiten: [-12, 4, 'end'] };
 // The jetty and the monastery shore lie 150 m apart; the jetty marker is moved a few pixels onto the water so both can be read.
 const nudge: Record<string, [number, number]> = { steg: [10, -7] };
 const isOn = (sid: string) => !highlight || highlight.includes(sid);

@@ -4,6 +4,8 @@ import SpeciesCard from '../../components/SpeciesCard.astro';
 import YearWheel from '../../components/YearWheel.astro';
 import AudioPlayer from '../../components/AudioPlayer.astro';
 import LocalMap from '../../components/LocalMap.astro';
+import BavariaMini from '../../components/BavariaMini.astro';
+import BavariaDefs from '../../components/BavariaDefs.astro';
 import { allSpecies, url, src, srcset, STATUS_LABEL, occMeta, type Species } from '../../lib/site';
 import { habitatById } from '../../data/habitats';
 import { spotById } from '../../data/places';
@@ -26,6 +28,7 @@ const credit = (m: { author: string; licence: string; licenceUrl?: string; sourc
 const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <Base title={`${s.names.en} (${s.names.de})`} description={`${s.names.en}, ${s.names.de}, ${s.names.scientific}: how to recognize it, where and when to find it around Bernried am Starnberger See, its voice and its year.`} current="species">
+  <BavariaDefs />
   <article class="sp" data-gallery>
     <header class="sp-head wrap">
       <div class="sp-title">
@@ -49,7 +52,7 @@ const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('e
           <button class="plate-frame zoom" type="button" data-zoom={src(hero, 1400)} aria-label={`Enlarge photograph of ${s.names.en}`}>
             <img src={src(hero, 700)} srcset={srcset(hero)} sizes="(max-width: 900px) 92vw, 46vw" width={hero.width} height={hero.height} alt={`${s.names.en} (${s.names.de})`} fetchpriority="high" />
           </button>
-          <figcaption><span class="credit">Photograph: {hero.author}, <a href={hero.source} rel="noopener">{hero.sourceName}</a>, <a href={hero.licenceUrl} rel="license noopener">{hero.licence}</a></span></figcaption>
+          <figcaption><span class="credit">© <a href={hero.source} rel="noopener">{hero.author}</a> · <a href={hero.licenceUrl} rel="license noopener">{hero.licence}</a></span></figcaption>
         </figure>
       )}
     </header>
@@ -129,7 +132,7 @@ const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('e
               <button class="plate-frame zoom" type="button" data-zoom={src(p, 1400)} aria-label={`Enlarge photograph of ${s.names.en}`}>
                 <img src={src(p, 700)} srcset={srcset(p)} sizes="(max-width: 700px) 92vw, 30vw" width={p.width} height={p.height} alt={`${s.names.en} (${s.names.de})`} loading="lazy" decoding="async" />
               </button>
-              <figcaption><span class="credit">Photograph: {p.author}, <a href={p.source} rel="noopener">{p.sourceName}</a>, <a href={p.licenceUrl} rel="license noopener">{p.licence}</a></span></figcaption>
+              <figcaption><span class="credit">© <a href={p.source} rel="noopener">{p.author}</a> · <a href={p.licenceUrl} rel="license noopener">{p.licence}</a></span></figcaption>
             </figure>
           ))}
         </div>
@@ -157,7 +160,7 @@ const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('e
     <section class="wrap section">
       <div class="section-head"><h2>Across Bavaria</h2><a class="more" href={url('bavaria/') + `?species=${s.id}`}>Compare species on the Bavaria map</a></div>
       <div class="bav">
-        <div class="plate-frame"><div class="bavmap" data-bavaria-map data-species={s.id} data-static="1" role="img" aria-label={`Map of Bavaria showing where the ${s.names.en} has been recorded`}></div></div>
+        <div class="plate-frame bavmap"><BavariaMini id={s.id} name={s.names.en} records={s.occ.bavaria.records} /></div>
         <div class="bav-text">
           <p class="lead"><strong>{fmt(s.occ.bavaria.records)}</strong> records in Bavaria since 2000, spread over <strong>{fmt(s.occ.bavaria.cells)}</strong> map squares about 6.5 km across.</p>
           <p>Each dot is one square; larger dots mean more records. Dots show where people have reported the species, so cities and popular lakes stand out. Empty country is not proof of absence.</p>
@@ -176,8 +179,8 @@ const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('e
     )}
 
     <section class="narrow section sources">
-      <h2 class="label">Sources</h2>
-      <ul>{s.sources.map((x) => <li><a href={x.url} rel="noopener">{x.title}</a></li>)}</ul>
+      <details><summary class="label">Sources ({s.sources.length})</summary>
+      <ul>{s.sources.map((x) => <li><a href={x.url} rel="noopener">{x.title}</a></li>)}</ul></details>
     </section>
 
     <nav class="wrap pager" aria-label="Species">
@@ -210,11 +213,11 @@ const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('e
   .sp-text h2.label { margin-bottom: 0.6rem; }
   .sp-text p { font-size: 1.1rem; }
   .sp-text .lead { font-size: 1.24rem; line-height: 1.5; }
-  .sp-text .lead::first-letter { font-family: var(--display); font-size: 3.5em; float: left; line-height: 0.82; padding: 0.06em 0.09em 0 0; color: var(--rust-deep); font-weight: 500; }
+  .sp-text .lead::first-letter { font-family: var(--display); font-size: 3.5em; float: left; line-height: 0.82; padding: 0 0.09em 0 0; margin-top: -0.02em; color: var(--rust-deep); font-weight: 500; }
   .fact { position: relative; max-width: var(--measure); margin: 2.2rem 0; padding: 1.3rem 1.5rem 1.3rem 4.2rem; background: color-mix(in srgb, var(--paper-light) 75%, transparent); border-block: 1px solid var(--rule); }
   .fact svg { position: absolute; left: 1.1rem; top: 1.2rem; width: 2.2rem; color: var(--rust); }
   .fact p { margin: 0; font-family: var(--display); font-size: 1.32rem; line-height: 1.38; font-style: italic; }
-  .measures { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem 1.5rem; margin: 0; max-width: var(--measure); }
+  .measures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; margin: 0; max-width: var(--measure); }
   .measures dt { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); }
   .measures dd { margin: 0.1rem 0 0; font-family: var(--display); font-size: 1.45rem; font-weight: 500; line-height: 1.15; }
   .measures small { display: block; font-family: var(--body); font-size: 0.72rem; color: var(--ink-soft); letter-spacing: 0.02em; }
@@ -240,12 +243,13 @@ const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('e
   .spot-list p { margin: 0; }
 
   .bav { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
-  .bavmap { width: 100%; aspect-ratio: 1 / 1; background: #f6efdd; }
+  .bavmap { background: #f6efdd; padding: 4%; }
   .bav-text .lead { font-family: var(--display); font-size: 1.5rem; line-height: 1.3; }
   .bav-text strong { font-weight: 600; color: var(--rust-deep); }
 
   .rel { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
-  .sources { text-align: center; }
+  .sources { text-align: center; margin-top: 1.6rem; }
+  .sources summary { cursor: pointer; display: inline-block; }
   .sources ul { list-style: none; padding: 0; margin: 0.8rem 0 0; font-size: 0.92rem; display: grid; gap: 0.25rem; }
   .pager { margin-top: clamp(3rem, 7vw, 5rem); display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: center; border-top: 1px solid var(--rule); padding-top: 1.4rem; }
   .pager a { text-decoration: none; color: inherit; display: grid; }
@@ -256,6 +260,13 @@ const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('e
   .lightbox { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; overflow: visible; }
   .lightbox::backdrop { background: rgba(30, 24, 16, 0.86); }
   .lightbox img { max-width: 94vw; max-height: 92vh; border: 0.6rem solid var(--paper-light); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); }
+  @media (max-width: 700px) {
+    .lightbox[open] { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; background: #1e1810; overflow: auto; display: grid; place-items: center; overscroll-behavior: contain; }
+    .lightbox img { max-width: 100vw; max-height: 100dvh; border: 0; box-shadow: none; cursor: zoom-in; }
+    .lightbox.is-zoomed { place-items: start; }
+    .lightbox.is-zoomed img { max-width: none; max-height: none; width: 260vw; cursor: zoom-out; }
+    .lightbox button { position: fixed !important; right: 0.4rem !important; top: 0.4rem !important; z-index: 1; background: rgba(30, 24, 16, 0.6) !important; border-radius: 50% !important; width: 2.75rem; height: 2.75rem; }
+  }
   .lightbox button { position: absolute; right: -0.4rem; top: -2.6rem; font-size: 2rem; line-height: 1; background: none; border: 0; color: var(--paper-light); cursor: pointer; padding: 0.3rem 0.6rem; }
 
   @media (max-width: 900px) {

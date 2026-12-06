@@ -1,0 +1,130 @@
+---
+/**
+ * One bird as a single spread: the picture on the left, the entry on the right, and along the bottom
+ * its voice, its year and its map. Used in the continuous scroll, where every bird follows the last.
+ */
+import BavariaMini from './BavariaMini.astro';
+import { url, src, srcset, STATUS_LABEL, type Species, type MediaCredit } from '../lib/site';
+import { spotById } from '../data/places';
+interface Props { species: Species; eager?: boolean }
+const { species: s, eager = false } = Astro.props;
+const t = s.taxonomy, ph = s.phenology, full = s.tier === 'full';
+const range = ([a, b]: [number, number]) => (a === b ? `${a}` : `${a}–${b}`);
+const mmss = (x: number) => `${Math.floor(Math.round(x) / 60)}:${String(Math.round(x) % 60).padStart(2, '0')}`;
+type Shot = { file: string; widths: number[]; width: number; height: number; kind: string; alt: string; credit: MediaCredit; fit: 'cover' | 'contain' };
+const shots: Shot[] = [
+  ...(s.plate ? [{ ...s.plate, kind: 'Historical plate', alt: `Historical plate of the ${s.names.en}`, credit: s.plate, fit: 'contain' as const }] : []),
+  ...s.photos.map((p, i) => ({ ...p, kind: 'Photograph', alt: `${s.names.en} (${s.names.de}), photograph ${i + 1}`, credit: p, fit: 'cover' as const })),
+];
+const main = shots[0];
+const M = 'JFMAMJJASOND';
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const cell = (m: number) => [ph.present.includes(m) && 'p', ph.peak.includes(m) && 'k', ph.breeding.includes(m) && 'b', ph.voice.includes(m) && 'v', ph.passage.includes(m) && 's'].filter(Boolean).join(' ');
+const says = (m: number) => !ph.present.includes(m) ? 'away' : ['present', ph.peak.includes(m) && 'most numerous', ph.breeding.includes(m) && 'breeding', ph.voice.includes(m) && 'in voice', ph.passage.includes(m) && 'on passage'].filter(Boolean).join(', ');
+const text = full ? s.text.recognise! : s.text.note!;
+const len = (s.size.lengthCm[0] + s.size.lengthCm[1]) / 2;
+---
+<article
+  class="spread"
+  id={s.id}
+  data-spread
+  data-tier={s.tier}
+  data-name={s.names.en}
+  data-de={s.names.de}
+  data-order={t.order}
+  data-fam={`${t.order} ${t.family} ${s.names.en}`}
+  data-famname={t.familyCommon}
+  data-habitats={s.habitats.join(' ')}
+  data-present={ph.present.join(' ')}
+  data-peak={ph.peak.join(' ')}
+  data-len={len}
+  data-voice={s.audio ? url(s.audio.file) : undefined}
+  data-search={`${s.names.en} ${s.names.de} ${s.names.scientific} ${s.names.deLiteral ?? ''} ${t.familyCommon}`.toLowerCase()}
+>
+  <div class="sp-frame">
+    <div class="plate-frame">
+      <div class="sp-stage">
+        {main && <img class={`fit-${main.fit}`} src={src(main, 700)} srcset={srcset(main)} sizes="(max-width: 900px) 92vw, 42vw" width={main.width} height={main.height} alt={main.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />}
+      </div>
+    </div>
+    <div class="sp-under">
+      {shots.length > 1 && (
+        <div class="sp-thumbs" role="group" aria-label={`Pictures of the ${s.names.en}`}>
+          {shots.map((m, i) => (
+            <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`${m.kind} ${i + 1}`} data-shot={i} data-src={src(m, 700)} data-srcset={srcset(m)} data-w={m.width} data-h={m.height} data-fit={m.fit} data-alt={m.alt}>
+              <img src={src(m, 350)} width="56" height="42" alt="" loading="lazy" decoding="async" />
+            </button>
+          ))}
+        </div>
+      )}
+      <p class="credit sp-credits">
+        {shots.map((m, i) => (
+          <span data-credit={i} hidden={i !== 0}>{m.kind === 'Photograph' ? '©' : `${m.kind}:`} <a href={m.credit.source} rel="noopener">{m.credit.author || m.credit.sourceName}</a> · {m.credit.licenceUrl ? <a href={m.credit.licenceUrl} rel="license noopener">{m.credit.licence}</a> : m.credit.licence}</span>
+        ))}
+      </p>
+    </div>
+  </div>
+
+  <div class="sp-entry">
+    <p class="label sp-kicker"><span>{t.familyCommon} · {t.order}</span><span class="sp-pos" data-pos aria-hidden="true"></span></p>
+    <div class="sp-names names">
+      <h3 class="en"><a href={url(`species/${s.id}/`)}>{s.names.en}</a></h3>
+      <p class="sp-de"><span class="de" lang="de">{s.names.de}</span>{s.names.deLiteral && <span class="lit"> “{s.names.deLiteral}”</span>} <span class="pron">say {s.names.dePronunciation}</span></p>
+      <p class="sci">{s.names.scientific} <span class="label sp-status">{full ? STATUS_LABEL[s.status] : `${STATUS_LABEL[s.status]} · rarer here`}</span></p>
+    </div>
+    <p class="sp-text">{text}</p>
+    {full && <p class="sp-find">{s.text.find}</p>}
+
+    <div class="sp-inst">
+      {s.audio ? (
+        <div class="sp-voice player" data-audio data-src={url(s.audio.file)} data-duration={s.audio.duration}>
+          <button class="play" type="button" aria-label={`Play the voice of the ${s.names.en}`}>
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="22.500" fill="none" stroke="currentColor" stroke-width="1" />
+              <circle class="prog" cx="24" cy="24" r="22.500" fill="none" stroke="currentColor" stroke-width="2.500" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 24 24)" />
+              <path class="i-play" d="M19 14.500 34 24 19 33.500Z" fill="currentColor" />
+              <path class="i-pause" d="M17 15h5v18h-5zM26 15h5v18h-5z" fill="currentColor" />
+            </svg>
+          </button>
+          <div class="sono" role="slider" tabindex="0" aria-label={`Position in the recording of the ${s.names.en}`} aria-valuemin="0" aria-valuemax={Math.round(s.audio.duration)} aria-valuenow="0" aria-valuetext="0 seconds">
+            <div class="track">
+              <img class="ghost" src={url(s.audio.sonogram)} alt="" width="1400" height="220" loading="lazy" decoding="async" />
+              <div class="inked"><img src={url(s.audio.sonogram)} alt={`Sonogram of the ${s.names.en}`} width="1400" height="220" loading="lazy" decoding="async" /></div>
+              <div class="head" aria-hidden="true"></div>
+            </div>
+          </div>
+          <p class="credit sp-voicemeta"><span class="time" aria-hidden="true"><span data-now>0:00</span> / {mmss(s.audio.duration)}</span>{s.voiceNote && <span class="sp-voicenote">{s.voiceNote}</span>}<span>Recording: {s.audio.author}, <a href={s.audio.source} rel="noopener">{s.audio.sourceName}</a>, {s.audio.licenceUrl ? <a href={s.audio.licenceUrl} rel="license noopener">{s.audio.licence}</a> : s.audio.licence}</span></p>
+        </div>
+      ) : (
+        <p class="sp-voice sp-silent label">No recording in the journal yet</p>
+      )}
+      <div class="sp-year">
+        <ol class="ribbon" aria-label={`The year of the ${s.names.en}`}>
+          {MONTHS.map((name, i) => <li class={cell(i + 1)} data-m={i + 1} title={`${name}: ${says(i + 1)}`}><span aria-hidden="true">{M[i]}</span><span class="visually-hidden">{name}: {says(i + 1)}</span></li>)}
+        </ol>
+        <p class="sp-statusnote">{s.statusNote}</p>
+      </div>
+      <a class="sp-map" href={url('bavaria/') + `?species=${s.id}`} aria-label={`${s.names.en} across Bavaria: open the large map`}>
+        <BavariaMini id={s.id} name={s.names.en} records={s.occ.bavaria.records} />
+        <span class="label">{s.occ.bavaria.records.toLocaleString('en-US')} records</span>
+      </a>
+    </div>
+
+    <div class="sp-foot">
+      {s.spots.length > 0 && (
+        <ul class="sp-spots" aria-label="Where to look near Bernried">
+          {s.spots.slice(0, 3).map((sp) => <li><a class="chip" href={url('map/') + `?place=${sp.place}&species=${s.id}`} title={sp.note}>{spotById[sp.place]?.name ?? sp.place}</a></li>)}
+        </ul>
+      )}
+      <details class="sp-more">
+        <summary class="label">More</summary>
+        <div>
+          {s.text.fact && <p class="aside">{s.text.fact}</p>}
+          {s.names.deNote && <p>{s.names.deNote}</p>}
+          <p class="label">Length {range(s.size.lengthCm)} cm{s.size.wingspanCm && <> · Wingspan {range(s.size.wingspanCm)} cm</>} · {s.occ.local.records.toLocaleString('en-US')} records within {s.occ.local.radiusKm} km of Bernried</p>
+          <p><a class="more" href={url(`species/${s.id}/`)}>The full entry</a></p>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>

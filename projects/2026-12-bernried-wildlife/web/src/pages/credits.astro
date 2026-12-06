@@ -37,7 +37,7 @@ for (const s of species) for (const m of [...s.photos, s.plate, s.audio]) if (m 
     <ul class="by-species">
       {species.map((s) => (
         <li id={s.id}>
-          <a class="who" href={url(`species/${s.id}/`)}>
+          <a class="who" href={url("species/") + `#${s.id}`}>
             {s.photos[0] && <img src={src(s.photos[0], 350)} alt="" width="72" height="54" loading="lazy" decoding="async" />}
             <span><b>{s.names.en}</b> <i lang="de">{s.names.de}</i></span>
           </a>

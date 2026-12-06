@@ -51,7 +51,7 @@ const places = [...placeIds.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).m
     <section class="wrap section">
       <div class="section-head"><h2>Rarer and passing</h2><span class="label">{rarer.length} species</span></div>
       <ul class="rarer">
-        {rarer.map((s) => <li><a href={url(`species/${s.id}/`)}><span class="en">{s.names.en}</span> <span class="de" lang="de">{s.names.de}</span></a></li>)}
+        {rarer.map((s) => <li><a href={url("species/") + `#${s.id}`}><span class="en">{s.names.en}</span> <span class="de" lang="de">{s.names.de}</span></a></li>)}
       </ul>
     </section>
   )}

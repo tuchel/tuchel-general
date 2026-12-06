@@ -4,10 +4,22 @@ const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matc
 const base = () => document.body.dataset.base ?? '/';
 
 function initNav() {
-  const cur = document.querySelector<HTMLElement>('main')?.dataset.current ?? '';
-  document.querySelectorAll<HTMLAnchorElement>('.site-nav a').forEach((a) => {
-    if (a.dataset.nav === cur) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  const page = document.querySelector<HTMLElement>('main')?.dataset.current ?? '';
+  const cur = page === 'habitats' ? 'map' : page; // the habitats belong to Places
+  let sub = false;
+  document.querySelectorAll<HTMLElement>('.site-nav [data-nav-sub]').forEach((a) => { const on = a.dataset.navSub === cur; sub ||= on; if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  document.querySelectorAll<HTMLElement>('.site-nav [data-nav]').forEach((a) => {
+    const on = a.dataset.nav === cur || (a.dataset.nav === 'more' && sub);
+    if (on && a.tagName === 'A') a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    a.classList.toggle('is-current', on);
   });
+  const more = document.querySelector<HTMLDetailsElement>('[data-nav-more]');
+  if (more) more.open = false;
+  if (more && !more.dataset.ready) {
+    more.dataset.ready = '1';
+    document.addEventListener('click', (ev) => { if (more.open && !more.contains(ev.target as Node)) more.open = false; });
+    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && more.open) { more.open = false; more.querySelector('summary')!.focus(); } });
+  }
 }
 
 function initReveal() {
@@ -32,7 +44,7 @@ function initSearch() {
   let entries: Entry[] | null = null; let sel = 0, shown: Entry[] = [];
   const render = () => {
     const dlg = dialog(); if (!dlg) return;
-    entries ??= JSON.parse(document.getElementById('search-index')?.textContent || '[]') as Entry[];
+    if (!entries) return;
     const input = dlg.querySelector('input')!, list = dlg.querySelector('ul')!;
     const q = norm(input.value.trim());
     const scored = entries.map((e) => {
@@ -49,11 +61,15 @@ function initSearch() {
     shown = scored.slice(0, q ? 12 : 8).map((x) => x.e);
     sel = Math.min(sel, Math.max(shown.length - 1, 0));
     list.innerHTML = shown.length
-      ? shown.map((e, i) => `<li role="option" aria-selected="${i === sel}"><a href="${base()}species/${e.id}/" tabindex="-1">${e.img ? `<img src="${e.img}" alt="" loading="lazy">` : '<span></span>'}<span class="names"><span class="en">${esc(e.en)}</span> · <span class="de" lang="de">${esc(e.de)}</span>${e.lit ? ` <span class="lit">“${esc(e.lit)}”</span>` : ''}<br><span class="sci">${esc(e.sci)}</span></span></a></li>`).join('')
+      ? shown.map((e, i) => `<li role="option" aria-selected="${i === sel}"><a href="${base()}species/#${e.id}" tabindex="-1">${e.img ? `<img src="${e.img}" alt="" loading="lazy">` : '<span></span>'}<span class="names"><span class="en">${esc(e.en)}</span> · <span class="de" lang="de">${esc(e.de)}</span>${e.lit ? ` <span class="lit">“${esc(e.lit)}”</span>` : ''}<br><span class="sci">${esc(e.sci)}</span></span></a></li>`).join('')
       : `<li class="empty">Nothing in the journal under that name yet.</li>`;
     list.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
   };
-  const open = () => { const dlg = dialog(); if (!dlg || dlg.open) return; dlg.showModal(); const input = dlg.querySelector('input')!; input.value = ''; sel = 0; render(); input.focus(); };
+  const open = () => {
+    const dlg = dialog(); if (!dlg || dlg.open) return; dlg.showModal(); const input = dlg.querySelector('input')!; input.value = ''; sel = 0; render(); input.focus();
+    // The index is fetched the first time search opens, not carried by every page.
+    if (!entries) fetch(`${base()}search.json`).then((r) => r.json()).then((d: Entry[]) => { entries = d; render(); }).catch(() => {});
+  };
   document.addEventListener('click', (ev) => {
     const t = ev.target as HTMLElement; const dlg = dialog();
     if (t.closest('[data-search-open]')) open();
@@ -93,7 +109,8 @@ async function boot() {
   if (has('[data-tree]')) import('./tree').then((m) => m.initTree(reduced()));
   if (has('[data-calendar]')) import('./calendar').then((m) => m.initCalendar(reduced()));
   if (has('[data-localmap]')) import('./localmap').then((m) => m.initLocalMap(reduced()));
-  if (has('[data-index]')) import('./index-filter').then((m) => m.initIndex());
+  if (has('[data-minimap]')) import('./minimap').then((m) => m.initMinimaps());
+  if (has('[data-scroll]')) import('./scroll').then((m) => m.initScroll(reduced()));
   if (has('[data-gallery]')) import('./gallery').then((m) => m.initGallery());
 }
 document.addEventListener('astro:page-load', boot);
