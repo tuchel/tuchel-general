@@ -43,7 +43,7 @@ const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('e
               <figcaption class="label">Records by month</figcaption>
             </figure>
             <p>{s.statusNote}</p>
-            <a class="more" href={url(`species/${s.id}/`)}>Read about the {s.names.en}</a>
+            <a class="more" href={url("species/") + `#${s.id}`}>Read about the {s.names.en}</a>
           </section>
         );
       })}

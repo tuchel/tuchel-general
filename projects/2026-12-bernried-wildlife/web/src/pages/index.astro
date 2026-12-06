@@ -140,13 +140,18 @@ const count = (id: string) => regulars.filter((s) => s.habitats.includes(id as a
   @media (max-width: 700px) {
     .scene-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
     .scene-scroll::-webkit-scrollbar { display: none; }
-    .scene-box { width: calc(max(58vh, 23rem) * 16 / 9); min-width: 0; height: max(58vh, 23rem); aspect-ratio: auto; }
+    .scene-box { --plate-h: max(calc(100svh - 17.5rem), 23rem); width: calc(var(--plate-h) * 16 / 9); min-width: 0; height: var(--plate-h); aspect-ratio: auto; }
     .teaser { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .scene-title { display: none; }
     .phone-title { display: block; }
     .scene-scroll { scroll-snap-type: x proximity; overscroll-behavior-x: contain; }
     .hotspot { scroll-snap-align: center; }
-    .tag { padding: 0.4rem 0.95rem 0.48rem; }
+    .tag { padding: 0.4rem 0.95rem 0.48rem; opacity: 0; transform: translateY(6px) scale(0.96); transition: opacity 0.35s var(--ease), transform 0.35s var(--ease); pointer-events: none; }
+    :global(.hotspot.is-near) .tag, .hotspot:focus-visible .tag { opacity: 1; transform: none; pointer-events: auto; }
+    .hotspot { min-width: 2.75rem; min-height: 2.75rem; justify-content: flex-end; }
+    .phone-title { padding: 0.7rem var(--gutter) 0.6rem; }
+    .phone-title h1 { font-size: clamp(2rem, 9.5vw, 2.6rem); margin: 0.1rem 0 0; }
+    .phone-title .sub { display: none; }
     .pin { width: 1rem; height: 1rem; }
     .swipe span { display: inline-block; animation: nudge 2.6s var(--ease) infinite; }
     .swipe span:first-child { animation-direction: reverse; }

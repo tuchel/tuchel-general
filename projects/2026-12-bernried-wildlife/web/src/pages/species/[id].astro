@@ -213,11 +213,11 @@ const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('e
   .sp-text h2.label { margin-bottom: 0.6rem; }
   .sp-text p { font-size: 1.1rem; }
   .sp-text .lead { font-size: 1.24rem; line-height: 1.5; }
-  .sp-text .lead::first-letter { font-family: var(--display); font-size: 3.5em; float: left; line-height: 0.82; padding: 0.06em 0.09em 0 0; color: var(--rust-deep); font-weight: 500; }
+  .sp-text .lead::first-letter { font-family: var(--display); font-size: 3.5em; float: left; line-height: 0.82; padding: 0 0.09em 0 0; margin-top: -0.02em; color: var(--rust-deep); font-weight: 500; }
   .fact { position: relative; max-width: var(--measure); margin: 2.2rem 0; padding: 1.3rem 1.5rem 1.3rem 4.2rem; background: color-mix(in srgb, var(--paper-light) 75%, transparent); border-block: 1px solid var(--rule); }
   .fact svg { position: absolute; left: 1.1rem; top: 1.2rem; width: 2.2rem; color: var(--rust); }
   .fact p { margin: 0; font-family: var(--display); font-size: 1.32rem; line-height: 1.38; font-style: italic; }
-  .measures { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem 1.5rem; margin: 0; max-width: var(--measure); }
+  .measures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; margin: 0; max-width: var(--measure); }
   .measures dt { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); }
   .measures dd { margin: 0.1rem 0 0; font-family: var(--display); font-size: 1.45rem; font-weight: 500; line-height: 1.15; }
   .measures small { display: block; font-family: var(--body); font-size: 0.72rem; color: var(--ink-soft); letter-spacing: 0.02em; }
@@ -259,6 +259,13 @@ const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('e
   .lightbox { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; overflow: visible; }
   .lightbox::backdrop { background: rgba(30, 24, 16, 0.86); }
   .lightbox img { max-width: 94vw; max-height: 92vh; border: 0.6rem solid var(--paper-light); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); }
+  @media (max-width: 700px) {
+    .lightbox[open] { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; background: #1e1810; overflow: auto; display: grid; place-items: center; overscroll-behavior: contain; }
+    .lightbox img { max-width: 100vw; max-height: 100dvh; border: 0; box-shadow: none; cursor: zoom-in; }
+    .lightbox.is-zoomed { place-items: start; }
+    .lightbox.is-zoomed img { max-width: none; max-height: none; width: 260vw; cursor: zoom-out; }
+    .lightbox button { position: fixed !important; right: 0.4rem !important; top: 0.4rem !important; z-index: 1; background: rgba(30, 24, 16, 0.6) !important; border-radius: 50% !important; width: 2.75rem; height: 2.75rem; }
+  }
   .lightbox button { position: absolute; right: -0.4rem; top: -2.6rem; font-size: 2rem; line-height: 1; background: none; border: 0; color: var(--paper-light); cursor: pointer; padding: 0.3rem 0.6rem; }
 
   @media (max-width: 900px) {

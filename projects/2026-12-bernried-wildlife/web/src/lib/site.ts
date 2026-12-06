@@ -25,12 +25,15 @@ const media = mediaJson as unknown as Record<string, { photos: Photo[]; plate: P
 const occ = occJson as unknown as Record<string, Occurrence>;
 export const occMeta = (occJson as any)._meta as { snapshot: string; years: string; source: string };
 
+/** Typewriter quotes in the content files become curly ones on the page. */
+const curly = <T,>(v: T): T => (typeof v === 'string' ? v.replace(/"([^"]+)"/g, '“$1”') : Array.isArray(v) ? v.map(curly) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, curly(x)])) : v) as T;
+
 let cache: Species[] | undefined;
 export async function allSpecies(): Promise<Species[]> {
   if (cache) return cache;
   const entries = await getCollection('species');
   cache = entries
-    .map((e) => ({ id: e.id, ...e.data, photos: media[e.id]?.photos ?? [], plate: media[e.id]?.plate ?? null, audio: media[e.id]?.audio ?? null, occ: occ[e.id] }))
+    .map((e) => ({ id: e.id, ...curly(e.data), photos: media[e.id]?.photos ?? [], plate: media[e.id]?.plate ?? null, audio: media[e.id]?.audio ?? null, occ: occ[e.id] }))
     .sort((a, b) => a.names.en.localeCompare(b.names.en));
   return cache;
 }

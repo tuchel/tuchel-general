@@ -39,6 +39,14 @@ export function initScene(reduced: boolean) {
   // On small screens the plate is wider than the screen; start the visitor in the middle of it.
   const scroller = wrap.querySelector<HTMLElement>('.scene-scroll');
   if (scroller && scroller.scrollWidth > scroller.clientWidth) scroller.scrollLeft = (scroller.scrollWidth - scroller.clientWidth) * 0.56;
+  // On a phone the labels would cover the drawing, so only the pin nearest the middle of the screen shows its label.
+  const spots = Array.from(wrap.querySelectorAll<HTMLElement>('.hotspot'));
+  const near = () => {
+    if (!scroller) return; const mid = scroller.scrollLeft + scroller.clientWidth / 2; let best: HTMLElement | null = null, d = Infinity;
+    for (const h of spots) { const x = h.offsetLeft; if (Math.abs(x - mid) < d) { d = Math.abs(x - mid); best = h; } }
+    spots.forEach((h) => h.classList.toggle('is-near', h === best));
+  };
+  near(); scroller?.addEventListener('scroll', near, { passive: true });
   wrap.classList.add('is-live'); // lifts the pre-script hold on the layers (see index.astro)
   if (reduced) { wrap.classList.add('is-in'); return; }
 
@@ -86,7 +94,7 @@ export function initScene(reduced: boolean) {
     gsap.delayedCall(4, dive);
 
     // The kite circles over the meadow.
-    gsap.to('.kite', { motionPath: { path: 'M1040 222 C1090 192 1170 204 1164 238 C1156 272 1070 268 1034 248 C1006 232 1014 230 1040 222', autoRotate: false }, duration: 32, ease: 'none', repeat: -1 });
+    gsap.to('.kite', { motionPath: { path: 'M1150 222 C1185 196 1240 204 1236 234 C1230 262 1170 260 1144 246 C1124 234 1130 230 1150 222', autoRotate: false }, duration: 32, ease: 'none', repeat: -1 });
     gsap.to('.kite use', { rotation: 9, transformOrigin: '50% 50%', duration: 4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
 
     // A gull crosses now and then, wings beating slowly.

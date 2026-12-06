@@ -53,7 +53,7 @@ const notes = [
         <ul class="also-list">
           {brief.map((s) => (
             <li data-brief data-present={s.phenology.present.join(' ')} data-passage={s.phenology.passage.join(' ')} data-peak={s.phenology.peak.join(' ')}>
-              <a href={url(`species/${s.id}/`)}><span class="en">{s.names.en}</span> <span class="de" lang="de">{s.names.de}</span></a>
+              <a href={url("species/") + `#${s.id}`}><span class="en">{s.names.en}</span> <span class="de" lang="de">{s.names.de}</span></a>
             </li>
           ))}
         </ul>

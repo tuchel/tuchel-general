@@ -34,7 +34,7 @@ const bySpot = Object.fromEntries(spots.map((p) => [p.id, species.filter((s) => 
           <ul class="birds">
             {bySpot[p.id].map(({ s, note }) => (
               <li data-bird={s.id}>
-                <a href={url(`species/${s.id}/`)}>
+                <a href={url("species/") + `#${s.id}`}>
                   {s.photos[0] && <img src={src(s.photos[0], 350)} alt="" width="64" height="48" loading="lazy" />}
                   <span><b>{s.names.en}</b> <i lang="de">{s.names.de}</i><br /><small>{note}</small></span>
                 </a>
