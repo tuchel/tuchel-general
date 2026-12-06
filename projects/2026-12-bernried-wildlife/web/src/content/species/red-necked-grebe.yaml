@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: Red-necked Grebe
+  de: Rothalstaucher
+  deLiteral: red-necked diver
+  dePronunciation: ROHT-hals-tow-kher
+  scientific: Podiceps grisegena
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Podicipediformes
+  family: Podicipedidae
+  familyCommon: Grebes
+  genus: Podiceps
+habitats: [lake]
+status: winter
+statusNote: A winter visitor from October to April in small numbers.
+size:
+  lengthCm: [40, 50]
+  wingspanCm: [77, 85]
+phenology:
+  present: [1, 2, 3, 4, 9, 10, 11, 12]
+  peak: [11, 12, 1, 2]
+  breeding: []
+  voice: []
+  passage: [3, 4, 10]
+text:
+  recognise: Smaller and stockier than the great crested grebe, with a thicker neck, a shorter, yellow-based dark bill and a dusky grey neck in winter. Pale cheeks curve up behind the eye. In spring the neck is brick-red and the cheeks pale grey.
+  find: On the open lake in winter, usually singly among the great crested grebes. Look for the yellow at the base of the bill and the darker, thicker neck.
+  fact: Like all grebes, red-necked grebes eat their own feathers and feed them to their chicks. The feather balls in the stomach may protect the gut from sharp fish bones and help form pellets.
+voiceNote: Silent in winter.
+spots:
+  - place: steg
+    note: Among the great crested grebes off the jetty.
+  - place: seeshaupt
+    note: Open water at the south end.
+sources:
+  - title: "Wikipedia: Red-necked grebe"
+    url: https://en.wikipedia.org/wiki/Red-necked_grebe
+  - title: "GBIF: Podiceps grisegena, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2482051

@@ -1,0 +1,44 @@
+group: bird
+names:
+  en: Eurasian Teal
+  de: Krickente
+  deLiteral: krick duck
+  deNote: "The name copies the drake's call."
+  dePronunciation: KRIK-en-teh
+  scientific: Anas crecca
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Anseriformes
+  family: Anatidae
+  familyCommon: Ducks, geese and swans
+  genus: Anas
+habitats: [reed, lake]
+status: winter
+statusNote: Present from September to April in small numbers.
+size:
+  lengthCm: [34, 38]
+  wingspanCm: [58, 64]
+phenology:
+  present: [1, 2, 3, 4, 8, 9, 10, 11, 12]
+  peak: [10, 11, 12]
+  breeding: []
+  voice: []
+  passage: [3, 4, 9, 10]
+text:
+  recognise: The smallest duck here. The male has a chestnut head with a green band edged in cream, a grey body, a white stripe along the side and a yellow triangle under the tail. Females are speckled brown with a green wing patch.
+  find: In shallow water at the reed edges of the Karpfenwinkel, Seeshaupt bay and the Nußberger Weiher. Teal are shy and fly off fast, twisting like waders.
+  fact: "Teal spring almost vertically off the water, an escape that earned them the collective name 'a spring of teal'. The German name copies the male's call."
+voiceNote: "The male gives a ringing, high \"krick-krick\"; the female a nasal quack."
+spots:
+  - place: karpfenwinkel
+    note: Shallows at the edge of the reed bay.
+  - place: nussberger
+    note: The pond in autumn and winter.
+  - place: seeshaupt
+    note: Reed edges at the south end.
+sources:
+  - title: "Wikipedia: Eurasian teal"
+    url: https://en.wikipedia.org/wiki/Eurasian_teal
+  - title: "GBIF: Anas crecca, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/8214667

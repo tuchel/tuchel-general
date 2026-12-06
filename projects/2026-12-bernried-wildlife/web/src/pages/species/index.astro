@@ -1,21 +1,27 @@
 ---
 import Base from '../../layouts/Base.astro';
 import SpeciesCard from '../../components/SpeciesCard.astro';
-import { allSpecies } from '../../lib/site';
+import { allSpecies, isFull } from '../../lib/site';
 import { habitats } from '../../data/habitats';
 const species = await allSpecies();
+const regulars = species.filter(isFull).length;
 ---
 <Base title="All species" description="Index of the birds around Bernried am Starnberger See: English, German and scientific names, by habitat and family." current="species">
   <header class="page-head wrap">
     <span class="label">The index</span>
     <h1>{species.length} birds of the shore</h1>
-    <p class="lede">Every species in the journal. Filter by habitat, or type a name in English, German or Latin.</p>
+    <p class="lede">Every species recorded regularly around Bernried, plus the rarer and passing birds. Filter by habitat, or type a name in English, German or Latin.</p>
   </header>
   <div class="wrap" data-index>
     <div class="tools">
       <ul class="chips" aria-label="Filter by habitat">
         <li><button class="chip" type="button" data-habitat="" aria-pressed="true">All</button></li>
         {habitats.map((h) => <li><button class="chip" type="button" data-habitat={h.id} aria-pressed="false">{h.name.replace(/^The /, '')}</button></li>)}
+      </ul>
+      <ul class="chips" role="group" aria-label="Filter by how often it is seen">
+        <li><button class="chip" type="button" data-tier="" aria-pressed="true">All {species.length}</button></li>
+        <li><button class="chip" type="button" data-tier="full" aria-pressed="false">Regulars {regulars}</button></li>
+        <li><button class="chip" type="button" data-tier="brief" aria-pressed="false">Rarer and passing {species.length - regulars}</button></li>
       </ul>
       <label class="filter"><span class="visually-hidden">Filter by name</span><input type="search" placeholder="Filter by name…" autocomplete="off" spellcheck="false" /></label>
       <label class="sort"><span class="label">Order</span>

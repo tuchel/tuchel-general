@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import LocalMap from '../components/LocalMap.astro';
 import { allSpecies, url, src } from '../lib/site';
 import { spots } from '../data/places';
-const species = await allSpecies();
+const species = (await allSpecies()).filter((s) => s.spots.length > 0);
 const bySpot = Object.fromEntries(spots.map((p) => [p.id, species.filter((s) => s.spots.some((x) => x.place === p.id)).map((s) => ({ s, note: s.spots.find((x) => x.place === p.id)!.note }))]));
 ---
 <Base title="Local map" description="A hand-drawn map of Bernried and the western shore of the Starnberger See with twelve places to watch birds, from the Karpfenwinkel reed beds to the Osterseen." current="map">

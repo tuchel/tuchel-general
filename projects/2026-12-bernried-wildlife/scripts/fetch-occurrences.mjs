@@ -10,7 +10,7 @@ const { PbfReader } = requireWeb('pbf');
 
 const Z = 7, SQUARE = 128, EXTENT = 4096;
 const YEARS = '2000,2026';
-const BERNRIED = { lat: 47.86787, lon: 11.29318, radiusKm: 8 };
+const BERNRIED = { lat: 47.86787, lon: 11.29318, radiusKm: 12 };
 const geo = await readJson(path.join(WEB, 'src/data/geo.json'));
 const ring = geo.bavaria[0][0];
 const inBavaria = (x, y) => {
@@ -38,6 +38,18 @@ const monthCounts = (facets) => {
 const summaryFile = path.join(WEB, 'src/data/occurrence-summary.json');
 const summary = await readJson(summaryFile, {});
 const only = process.argv[2];
+// LOCAL_ONLY=1 refreshes just the records near Bernried (one request per species), keeping the Bavaria grids.
+if (process.env.LOCAL_ONLY) {
+  for (const sp of await loadSpecies()) {
+    const s = summary[sp.id]; if (!s || (only && sp.id !== only)) continue;
+    const loc = await getJson(`https://api.gbif.org/v1/occurrence/search?taxonKey=${s.gbifKey}&geoDistance=${BERNRIED.lat},${BERNRIED.lon},${BERNRIED.radiusKm}km&year=${YEARS}&facet=month&facetLimit=12&limit=0`);
+    s.local = { records: loc.count, byMonth: monthCounts(loc.facets), radiusKm: BERNRIED.radiusKm };
+    console.log(sp.id.padEnd(28), String(loc.count).padStart(6), 'local');
+  }
+  summary._meta = { ...summary._meta, centre: BERNRIED };
+  await writeJson(summaryFile, summary);
+  process.exit(0);
+}
 for (const sp of await loadSpecies()) {
   if (only && sp.id !== only) continue;
   if (summary[sp.id] && !process.env.REFRESH) continue;

@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Carrion Crow
+  de: Rabenkrähe
+  deLiteral: raven crow
+  dePronunciation: RAH-ben-kray-eh
+  scientific: Corvus corone
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Corvidae
+  familyCommon: Crows and jays
+  genus: Corvus
+habitats: [meadow, lake, park]
+status: resident
+statusNote: Common all year; winter flocks roost together.
+size:
+  lengthCm: [44, 51]
+  wingspanCm: [84, 100]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [3, 4, 5, 6]
+  voice: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  passage: []
+text:
+  recognise: All black, glossed blue-violet in sunshine, with a stout black bill and feathered nostrils at its base. It walks with a steady, deliberate stride and flies on even, unhurried beats. Smaller than a raven, with a square-ended tail.
+  find: "Everywhere: on the meadows, along the shore picking over the tideline, and on the jetty railings waiting for crumbs. Pairs hold territories all year; non-breeders gather in flocks on the fields."
+  fact: Germany is where two crows meet. West of a narrow band along the Elbe live all-black carrion crows; east of it, grey-and-black hooded crows. Where they meet they interbreed, yet the line has barely moved in a century, held in place by differences in a handful of genes.
+voiceNote: "A hard, rolling \"kraah\", usually three or four times in a row."
+spots:
+  - place: bahnhof
+    note: Pairs and flocks on the meadows and fields.
+  - place: steg
+    note: Patrols the shore and jetty for scraps.
+  - place: karpfenwinkel
+    note: Searches the litter meadows and reed edge.
+sources:
+  - title: "Wikipedia: Carrion crow"
+    url: https://en.wikipedia.org/wiki/Carrion_crow
+  - title: "GBIF: Corvus corone, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/9409796

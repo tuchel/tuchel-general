@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: Red Crossbill
+  de: Fichtenkreuzschnabel
+  deLiteral: spruce cross-bill
+  dePronunciation: FIKH-ten-kroits-shnah-bel
+  scientific: Loxia curvirostra
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Fringillidae
+  familyCommon: Finches
+  genus: Loxia
+habitats: [forest]
+status: resident
+statusNote: Present all year in spruce woods, in numbers that rise and fall with the cone crop.
+size:
+  lengthCm: [16, 17]
+  wingspanCm: [27, 30]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [1, 2, 3, 4, 5, 6]
+  voice: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  passage: []
+text:
+  recognise: A stocky, big-headed finch with crossed bill tips. Males are brick-red, females olive-green, young birds streaked grey-brown. Flocks feed quietly among cones and call loudly as they fly off.
+  find: In the spruce woods along the Seeseiten shore and near the Filz, often first noticed by the hard calls of a flock flying over. They drink often and come down to puddles and the shore.
+  fact: Crossbills can breed at any time of year when spruce seed is plentiful, even in midwinter snow. The crossed bill tips lever cone scales apart so the tongue can scoop out the seed.
+voiceNote: "A hard, metallic \"kip kip kip\" in flight."
+spots:
+  - place: seeseiten
+    note: Spruce stands on the forest slopes.
+  - place: filz
+    note: Spruce edges around the bog.
+sources:
+  - title: "Wikipedia: Red crossbill"
+    url: https://en.wikipedia.org/wiki/Red_crossbill
+  - title: "GBIF: Loxia curvirostra, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/9629160

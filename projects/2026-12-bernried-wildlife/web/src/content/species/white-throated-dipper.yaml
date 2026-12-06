@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: White-throated Dipper
+  de: Wasseramsel
+  deLiteral: water blackbird
+  dePronunciation: VAS-er-am-zel
+  scientific: Cinclus cinclus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Cinclidae
+  familyCommon: Dippers
+  genus: Cinclus
+habitats: [lake, forest]
+status: resident
+statusNote: Present all year on streams; most often seen at the lake from October to March.
+size:
+  lengthCm: [17, 20]
+  wingspanCm: [25, 30]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [10, 11, 12, 1]
+  breeding: [3, 4, 5, 6]
+  voice: [10, 11, 12, 1, 2, 3, 4]
+  passage: []
+text:
+  recognise: A dumpy, short-tailed, dark brown bird with a gleaming white throat and breast, bobbing on a stone in a stream. It flies low and fast along the water and walks straight into it.
+  find: On fast streams entering the lake and along the stony shore in winter. Watch any stream mouth in the Seeseiten woods for a bird bobbing on a rock.
+  fact: The dipper is the only songbird that hunts underwater. It walks along the bed of a stream against the current, using its wings to stay down, and picks insect larvae from under stones.
+voiceNote: "A sharp \"zit\" in flight; a rich, rippling song, even in winter."
+spots:
+  - place: seeseiten
+    note: Stream mouths along the forest shore.
+  - place: kloster
+    note: Stony stretches of the village shore in winter.
+sources:
+  - title: "Wikipedia: White-throated dipper"
+    url: https://en.wikipedia.org/wiki/White-throated_dipper
+  - title: "GBIF: Cinclus cinclus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2495093

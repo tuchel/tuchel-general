@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Common Snipe
+  de: Bekassine
+  deNote: "From French bécassine, \"little woodcock\"."
+  dePronunciation: beh-ka-SEE-neh
+  scientific: Gallinago gallinago
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Charadriiformes
+  family: Scolopacidae
+  familyCommon: Sandpipers and snipes
+  genus: Gallinago
+habitats: [reed, meadow]
+status: passage
+statusNote: A scarce passage migrant and winter visitor, all months but most in autumn.
+size:
+  lengthCm: [25, 27]
+  wingspanCm: [44, 47]
+phenology:
+  present: [1, 3, 4, 5, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [1, 3, 4, 5, 7, 8, 9, 10, 11, 12]
+text:
+  note: A cryptic, striped brown wader with a very long, straight bill, probing in wet mud at the edges of the reeds. It bursts up at your feet and zigzags away with a harsh call. Displaying males make a bleating sound with their tail feathers in dives.
+sources:
+  - title: "Wikipedia: Common snipe"
+    url: https://en.wikipedia.org/wiki/Common_snipe
+  - title: "GBIF: Gallinago gallinago, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2481819

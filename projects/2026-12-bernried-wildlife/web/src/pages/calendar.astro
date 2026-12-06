@@ -1,9 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import SpeciesCard from '../components/SpeciesCard.astro';
-import { allSpecies } from '../lib/site';
+import { allSpecies, isFull, url } from '../lib/site';
 import { MONTHS, MONTHS_SHORT, MONTHS_DE } from '../data/habitats';
-const species = await allSpecies();
+const all = await allSpecies();
+const species = all.filter(isFull);
+const brief = all.filter((s) => !isFull(s));
 const notes = [
   'The lake is at its fullest. Rafts of tufted ducks, pochards and coots lie offshore, goldeneyes begin to display and loons fish far out. In the bare park the first great tits and nuthatches are already singing, and woodpeckers drum on mild mornings.',
   'The winter ducks are still here and starting to pair. Tawny owls call at dusk, woodpeckers drum in earnest, and the first red kites are back over the meadows.',
@@ -45,6 +47,17 @@ const notes = [
         {species.map((s) => <li><SpeciesCard species={s} /></li>)}
       </ul>
       <p class="none aside" hidden>Nothing to report under this heading this month.</p>
+      <section class="also" data-also>
+        <div class="section-head"><h2>Rarer birds possible this month</h2><span class="label"><b data-also-n></b> species</span></div>
+        <p class="aside">Scarcer visitors and birds on passage that have been recorded around Bernried in this month. Most need luck, patience or a telescope.</p>
+        <ul class="also-list">
+          {brief.map((s) => (
+            <li data-brief data-present={s.phenology.present.join(' ')} data-passage={s.phenology.passage.join(' ')} data-peak={s.phenology.peak.join(' ')}>
+              <a href={url(`species/${s.id}/`)}><span class="en">{s.names.en}</span> <span class="de" lang="de">{s.names.de}</span></a>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   </div>
 </Base>
@@ -67,5 +80,13 @@ const notes = [
   .chip b { font-weight: 500; margin-left: 0.25rem; }
   .away-line { margin: 0; text-transform: none; letter-spacing: 0.02em; font-size: 0.88rem; font-style: italic; }
   .none { text-align: center; padding: 3rem 0; }
+  .also { margin-top: clamp(3rem, 7vw, 5rem); }
+  .also .aside { margin: 0 0 1.4rem; max-width: 40rem; }
+  .also-list { list-style: none; margin: 0; padding: 0; columns: 15rem auto; column-gap: 2rem; }
+  .also-list li { break-inside: avoid; padding: 0.35rem 0; border-bottom: 1px solid color-mix(in srgb, var(--rule) 45%, transparent); }
+  .also-list a { text-decoration: none; color: inherit; display: flex; flex-wrap: wrap; gap: 0 0.6rem; align-items: baseline; }
+  .also-list .en { font-family: var(--display); font-size: 1.15rem; }
+  .also-list .de { font-family: var(--display); color: var(--rust-deep); font-weight: 600; font-size: 0.98rem; }
+  .also-list a:hover .en { color: var(--rust-deep); }
   @media (max-width: 640px) { .months { grid-template-columns: repeat(6, 1fr); } .month:nth-child(6) { border-right: 0; } .month:nth-child(-n + 6) { border-bottom: 1px solid color-mix(in srgb, var(--rule) 50%, transparent); } .month i { height: 1.6rem; } }
 </style>

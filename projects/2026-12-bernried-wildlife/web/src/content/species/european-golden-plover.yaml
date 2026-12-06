@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: European Golden Plover
+  de: Goldregenpfeifer
+  deLiteral: golden rain piper
+  dePronunciation: GOLT-ray-gen-pfy-fer
+  scientific: Pluvialis apricaria
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Charadriiformes
+  family: Charadriidae
+  familyCommon: Plovers and lapwings
+  genus: Pluvialis
+habitats: [meadow]
+status: passage
+statusNote: A rare passage migrant in March and in autumn.
+size:
+  lengthCm: [26, 29]
+  wingspanCm: [67, 76]
+phenology:
+  present: [3, 9, 10]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [3, 9, 10]
+text:
+  note: A plump plover spangled with gold above, with a black face and belly in spring. Northern breeders cross Central Europe in flocks, and the occasional bird or small group rests on the ploughed fields.
+sources:
+  - title: "Wikipedia: European golden plover"
+    url: https://en.wikipedia.org/wiki/European_golden_plover
+  - title: "GBIF: Pluvialis apricaria, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2480332

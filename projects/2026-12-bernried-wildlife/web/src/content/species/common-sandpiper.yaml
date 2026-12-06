@@ -1,0 +1,35 @@
+group: bird
+tier: brief
+names:
+  en: Common Sandpiper
+  de: Flussuferläufer
+  deLiteral: river-bank runner
+  dePronunciation: FLOOS-oo-fer-loy-fer
+  scientific: Actitis hypoleucos
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Charadriiformes
+  family: Scolopacidae
+  familyCommon: Sandpipers and snipes
+  genus: Actitis
+habitats: [lake]
+status: passage
+statusNote: A passage migrant, mostly from April to September.
+size:
+  lengthCm: [18, 20]
+  wingspanCm: [32, 35]
+phenology:
+  present: [3, 5, 6, 7, 8, 9, 10, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [3, 5, 6, 7, 8, 9, 10, 12]
+text:
+  note: A small, brown-and-white wader that bobs its rear end constantly and flies low over the water on stiff, flickering wings, calling. On passage it feeds along the stony shore, boat ramps and jetties.
+voiceNote: "A high, piping \"hee-dee-dee\" as it flies off."
+sources:
+  - title: "Wikipedia: Common sandpiper"
+    url: https://en.wikipedia.org/wiki/Common_sandpiper
+  - title: "GBIF: Actitis hypoleucos, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2481800

@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: Gadwall
+  de: Schnatterente
+  deLiteral: chattering duck
+  dePronunciation: SHNAT-er-en-teh
+  scientific: Mareca strepera
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Anseriformes
+  family: Anatidae
+  familyCommon: Ducks, geese and swans
+  genus: Mareca
+habitats: [lake, reed]
+status: winter
+statusNote: Present from October to April; a few pairs may stay into spring.
+size:
+  lengthCm: [46, 56]
+  wingspanCm: [84, 95]
+phenology:
+  present: [1, 2, 3, 4, 5, 9, 10, 11, 12]
+  peak: [11, 12, 1]
+  breeding: []
+  voice: []
+  passage: [3, 10]
+text:
+  recognise: A subtle dabbling duck, a little smaller than a mallard. The male is finely vermiculated grey with a black rear end and a white square in the wing; the female is like a female mallard but with an orange-edged bill and a white wing patch.
+  find: In the sheltered bays and reed edges at the Karpfenwinkel and Seeshaupt, dabbling at the surface, often among coots, whose disturbance brings up plants it can steal.
+  fact: "Gadwalls often steal food from coots and diving ducks, snatching water plants as they surface. The German name means 'chattering duck', for the female's quacking."
+voiceNote: "The male gives a short, croaking \"arp\"; the female a mallard-like quack."
+spots:
+  - place: karpfenwinkel
+    note: Sheltered water at the edge of the reeds.
+  - place: seeshaupt
+    note: Bays and shallows at the south end.
+sources:
+  - title: "Wikipedia: Gadwall"
+    url: https://en.wikipedia.org/wiki/Gadwall
+  - title: "GBIF: Mareca strepera, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/9362027

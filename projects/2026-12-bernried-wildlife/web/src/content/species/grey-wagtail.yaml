@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: Grey Wagtail
+  de: Gebirgsstelze
+  deLiteral: mountain stilt
+  dePronunciation: geh-BEERKS-shtel-tseh
+  scientific: Motacilla cinerea
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Motacillidae
+  familyCommon: Wagtails and pipits
+  genus: Motacilla
+habitats: [lake, forest]
+status: resident
+statusNote: Present all year along streams and the shore, most visible in autumn.
+size:
+  lengthCm: [17, 20]
+  wingspanCm: [25, 27]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [9, 10]
+  breeding: [4, 5, 6, 7]
+  voice: [3, 4, 5, 6, 7]
+  passage: [9, 10]
+text:
+  recognise: "The longest-tailed wagtail: blue-grey above, lemon-yellow under the tail and on the rump, with pale legs. Breeding males have a black throat. The tail bobs constantly, and it flies in long, deep undulations."
+  find: Along fast streams entering the lake, at weirs and boathouses, and on the shore in autumn and winter. Look where water tumbles over stones in the woods along the Seeseiten shore.
+  fact: "Despite its English name, the grey wagtail's most striking colour is yellow. The German name, 'mountain stilt', is more honest about its home: fast, clear streams with stones to stand on."
+voiceNote: "A sharp, metallic \"tsik\" or \"tsitsit\", higher than the white wagtail's."
+spots:
+  - place: seeseiten
+    note: Streams entering the lake through the woods.
+  - place: kloster
+    note: Boathouses and walls along the village shore.
+sources:
+  - title: "Wikipedia: Grey wagtail"
+    url: https://en.wikipedia.org/wiki/Grey_wagtail
+  - title: "GBIF: Motacilla cinerea, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2490310

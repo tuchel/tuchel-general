@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: Common Gull
+  de: Sturmmöwe
+  deLiteral: storm gull
+  dePronunciation: SHTOORM-mö-veh
+  scientific: Larus canus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Charadriiformes
+  family: Laridae
+  familyCommon: Gulls and terns
+  genus: Larus
+habitats: [lake, meadow]
+status: winter
+statusNote: A winter visitor from November to March.
+size:
+  lengthCm: [40, 42]
+  wingspanCm: [110, 125]
+phenology:
+  present: [1, 2, 3, 4, 10, 11, 12]
+  peak: [12, 1, 2]
+  breeding: []
+  voice: []
+  passage: [11, 3]
+text:
+  recognise: A medium-sized gull, between black-headed and yellow-legged, with a round head, a gentle dark eye and a thin yellow-green bill. Mid-grey back, black wingtips with big white spots, and in winter a dusky-streaked head.
+  find: On the lake and resting on the jetty, buoys and meadows in winter, often with black-headed gulls. It also follows tractors in the fields.
+  fact: "Despite its name, it is not the commonest gull in most of Europe. The German name, 'storm gull', is no more accurate: it is found inland as much as on stormy coasts."
+voiceNote: "A high, mewing \"kee-ya\", higher than larger gulls."
+spots:
+  - place: steg
+    note: Rests on the jetty and buoys in winter.
+  - place: bahnhof
+    note: Follows ploughs on the fields.
+sources:
+  - title: "Wikipedia: Common gull"
+    url: https://en.wikipedia.org/wiki/Common_gull
+  - title: "GBIF: Larus canus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/7982160

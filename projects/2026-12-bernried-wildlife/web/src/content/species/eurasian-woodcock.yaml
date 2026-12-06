@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Eurasian Woodcock
+  de: Waldschnepfe
+  deLiteral: forest snipe
+  dePronunciation: VALT-shnep-feh
+  scientific: Scolopax rusticola
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Charadriiformes
+  family: Scolopacidae
+  familyCommon: Sandpipers and snipes
+  genus: Scolopax
+habitats: [forest]
+status: resident
+statusNote: A secretive bird of damp woods, most often noticed in March to May.
+size:
+  lengthCm: [33, 38]
+  wingspanCm: [55, 65]
+phenology:
+  present: [3, 4, 5]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A plump, leaf-patterned wader with a long bill and eyes set far back, letting it see almost all round. It hides on the woodland floor by day; at dusk in spring the males fly slow display circuits over the treetops, croaking and squeaking.
+sources:
+  - title: "Wikipedia: Eurasian woodcock"
+    url: https://en.wikipedia.org/wiki/Eurasian_woodcock
+  - title: "GBIF: Scolopax rusticola, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2481700

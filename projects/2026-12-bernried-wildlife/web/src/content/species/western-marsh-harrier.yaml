@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Western Marsh Harrier
+  de: Rohrweihe
+  deLiteral: reed harrier
+  dePronunciation: ROHR-vy-eh
+  scientific: Circus aeruginosus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Accipitriformes
+  family: Accipitridae
+  familyCommon: Hawks, kites and eagles
+  genus: Circus
+habitats: [reed, meadow]
+status: passage
+statusNote: A passage migrant from March to September.
+size:
+  lengthCm: [43, 55]
+  wingspanCm: [115, 140]
+phenology:
+  present: [3, 4, 5, 6, 8, 9, 10]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [3, 4, 5, 6, 8, 9, 10]
+text:
+  note: A large harrier that quarters low over reeds and meadows with wings held in a shallow V. Males are tricoloured brown, grey and black; females dark brown with a cream crown and throat. Seen hunting over the Karpfenwinkel and the Osterseen on passage.
+sources:
+  - title: "Wikipedia: Western marsh harrier"
+    url: https://en.wikipedia.org/wiki/Western_marsh_harrier
+  - title: "GBIF: Circus aeruginosus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2480482

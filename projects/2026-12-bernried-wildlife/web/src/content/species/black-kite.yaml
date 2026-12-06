@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Black Kite
+  de: Schwarzmilan
+  deLiteral: black kite
+  dePronunciation: SHVARTS-mee-lahn
+  scientific: Milvus migrans
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Accipitriformes
+  family: Accipitridae
+  familyCommon: Hawks, kites and eagles
+  genus: Milvus
+habitats: [lake, meadow]
+status: summer
+statusNote: A summer visitor from March to August; often hunts over the lake.
+size:
+  lengthCm: [48, 58]
+  wingspanCm: [130, 155]
+phenology:
+  present: [3, 4, 5, 6, 7, 8, 9]
+  peak: [4, 5, 6]
+  breeding: [4, 5, 6, 7]
+  voice: [3, 4, 5, 6, 7]
+  passage: [3, 4, 8, 9]
+text:
+  recognise: "A dark brown kite with long, angled wings and a long tail with only a shallow fork, flatter than the red kite's. In flight it twists the tail constantly to steer. Darker and duller than the red kite."
+  find: Over the lake and the shore meadows from March to August, gliding low over the water to snatch dead or dying fish from the surface, and over freshly mown meadows.
+  fact: Black kites often nest near water and follow fires, ploughs and mowers for prey. In Australia they have been seen picking up burning sticks and dropping them to spread grass fires that flush prey.
+voiceNote: "A whinnying, gull-like \"pee-errr\"."
+spots:
+  - place: steg
+    note: Glides low over the lake for fish.
+  - place: seeshaupt
+    note: Over the shore and shallows at the south end.
+  - place: bahnhof
+    note: Over newly mown meadows.
+sources:
+  - title: "Wikipedia: Black kite"
+    url: https://en.wikipedia.org/wiki/Black_kite
+  - title: "GBIF: Milvus migrans, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5229167

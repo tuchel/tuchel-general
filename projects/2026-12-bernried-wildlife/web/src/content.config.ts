@@ -11,6 +11,11 @@ const months = z.array(month).default([]);
  * phenology rings can be relabelled, e.g. "in leaf", "flowering", "fruiting").
  */
 export const speciesSchema = z.object({
+  /**
+   * `full`: a regular local bird with the complete page (three texts, places, recording, gallery).
+   * `brief`: a scarcer or passing species with a short field note, one photograph and the data views.
+   */
+  tier: z.enum(['full', 'brief']).default('full'),
   group: z.enum(['bird', 'mammal', 'amphibian', 'reptile', 'fish', 'insect', 'plant', 'fungus']).default('bird'),
   names: z.object({
     en: z.string().min(2),
@@ -29,7 +34,7 @@ export const speciesSchema = z.object({
     genus: z.string(),
   }),
   habitats: z.array(z.enum(['lake', 'reed', 'park', 'forest', 'meadow', 'moor'])).min(1),
-  status: z.enum(['resident', 'summer', 'winter', 'passage']),
+  status: z.enum(['resident', 'summer', 'winter', 'passage', 'vagrant']),
   statusNote: z.string(),
   size: z.object({
     lengthCm: z.tuple([z.number(), z.number()]),
@@ -44,12 +49,14 @@ export const speciesSchema = z.object({
     labels: z.object({ breeding: z.string(), voice: z.string(), passage: z.string() }).partial().optional(),
   }),
   text: z.object({
-    recognise: z.string().min(80),
-    find: z.string().min(80),
-    fact: z.string().min(60),
+    recognise: z.string().min(80).optional(),
+    find: z.string().min(80).optional(),
+    fact: z.string().min(60).optional(),
+    /** The single field note of a brief entry: what it is, and when and where it turns up. */
+    note: z.string().min(80).optional(),
   }),
   voiceNote: z.string().optional(),
-  spots: z.array(z.object({ place: z.string(), note: z.string().min(10) })).min(1),
+  spots: z.array(z.object({ place: z.string(), note: z.string().min(10) })).default([]),
   sources: z.array(z.object({ title: z.string(), url: z.string().url() })).min(2),
   media: z.object({
     /**
@@ -64,6 +71,16 @@ export const speciesSchema = z.object({
       sourcePhoto: z.object({ author: z.string().min(2), licence: z.string().min(2), source: z.string().url() }).optional(),
     })).default([]),
   }).default({ commissioned: [] }),
+}).superRefine((s, ctx) => {
+  const need = (ok: unknown, path: (string | number)[], message: string) => { if (!ok) ctx.addIssue({ code: 'custom', path, message }); };
+  if (s.tier === 'full') {
+    need(s.text.recognise, ['text', 'recognise'], 'full entries need text.recognise');
+    need(s.text.find, ['text', 'find'], 'full entries need text.find');
+    need(s.text.fact, ['text', 'fact'], 'full entries need text.fact');
+    need(s.spots.length, ['spots'], 'full entries need at least one local spot');
+  } else {
+    need(s.text.note, ['text', 'note'], 'brief entries need text.note');
+  }
 });
 
 export type SpeciesData = z.infer<typeof speciesSchema>;

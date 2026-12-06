@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: Common Moorhen
+  de: Teichhuhn
+  deLiteral: pond hen
+  dePronunciation: TIKE-hoon
+  scientific: Gallinula chloropus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Gruiformes
+  family: Rallidae
+  familyCommon: Rails and coots
+  genus: Gallinula
+habitats: [reed, lake]
+status: resident
+statusNote: Present all year; more easily seen in winter.
+size:
+  lengthCm: [27, 31]
+  wingspanCm: [50, 55]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [11, 12, 1]
+  breeding: [4, 5, 6, 7, 8]
+  voice: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  passage: []
+text:
+  recognise: Dark slate-grey and brown with a red bill tipped yellow, a red forehead shield and a white line along the side. The tail flicks constantly, showing white underneath. Green legs with long, unwebbed toes.
+  find: At the reed edges, ditches and small ponds such as the Nußberger Weiher, swimming with a jerky nodding of the head. It slips into the reeds at the first disturbance.
+  fact: Young moorhens from an early brood often stay to help their parents feed the next brood of chicks, a form of cooperation unusual among birds.
+voiceNote: "A loud, gurgling \"kurrrk\" and a sharp \"kik\"."
+spots:
+  - place: nussberger
+    note: Reed edges of the pond.
+  - place: karpfenwinkel
+    note: Sheltered water at the edge of the reed bay.
+sources:
+  - title: "Wikipedia: Common moorhen"
+    url: https://en.wikipedia.org/wiki/Common_moorhen
+  - title: "GBIF: Gallinula chloropus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5228199

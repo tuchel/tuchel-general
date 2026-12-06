@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Northern Pintail
+  de: Spießente
+  deLiteral: spear duck
+  dePronunciation: SHPEES-en-teh
+  scientific: Anas acuta
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Anseriformes
+  family: Anatidae
+  familyCommon: Ducks, geese and swans
+  genus: Anas
+habitats: [lake, reed]
+status: winter
+statusNote: A scarce visitor from October to March.
+size:
+  lengthCm: [51, 66]
+  wingspanCm: [80, 95]
+phenology:
+  present: [1, 2, 3, 9, 10, 11]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: An elegant, long-necked dabbling duck. The male has a chocolate-brown head, a white stripe up the neck and long, pointed central tail feathers; the female is slim, grey-brown and long-tailed. A few rest in the sheltered bays in late autumn and winter.
+sources:
+  - title: "Wikipedia: Northern pintail"
+    url: https://en.wikipedia.org/wiki/Northern_pintail
+  - title: "GBIF: Anas acuta, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2498112

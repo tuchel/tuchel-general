@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Ruddy Shelduck
+  de: Rostgans
+  deLiteral: rust goose
+  dePronunciation: ROST-gans
+  scientific: Tadorna ferruginea
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Anseriformes
+  family: Anatidae
+  familyCommon: Ducks, geese and swans
+  genus: Tadorna
+habitats: [lake, meadow]
+status: vagrant
+statusNote: A rare visitor, most often in spring.
+size:
+  lengthCm: [58, 70]
+  wingspanCm: [110, 135]
+phenology:
+  present: [1, 2, 3, 4, 5, 7, 11]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: An orange-chestnut duck with a paler, buff head and black-and-white wings. Wild birds breed from Turkey to China; those seen in Bavaria mostly come from a free-flying population that began with escapes in Switzerland and southern Germany.
+sources:
+  - title: "Wikipedia: Ruddy shelduck"
+    url: https://en.wikipedia.org/wiki/Ruddy_shelduck
+  - title: "GBIF: Tadorna ferruginea, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2498015

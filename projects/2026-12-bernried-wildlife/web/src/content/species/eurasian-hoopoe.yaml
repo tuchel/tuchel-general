@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Eurasian Hoopoe
+  de: Wiedehopf
+  deNote: "Like the English, the name copies its \"hoop-hoop-hoop\" call."
+  dePronunciation: VEE-deh-hopf
+  scientific: Upupa epops
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Bucerotiformes
+  family: Upupidae
+  familyCommon: Hoopoes
+  genus: Upupa
+habitats: [meadow]
+status: vagrant
+statusNote: A rare passage migrant in spring and autumn.
+size:
+  lengthCm: [25, 29]
+  wingspanCm: [44, 48]
+phenology:
+  present: [3, 4, 9]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: "Unmistakable: pinkish-buff with a long, fan-shaped crest tipped black, a long, curved bill and bold black-and-white wings that make it look like a giant butterfly in flight. It breeds in warm, dry country and is a rare guest here on migration."
+sources:
+  - title: "Wikipedia: Common hoopoe"
+    url: https://en.wikipedia.org/wiki/Common_hoopoe
+  - title: "GBIF: Upupa epops, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2498415

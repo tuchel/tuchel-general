@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Northern Lapwing
+  de: Kiebitz
+  deNote: "Like the English \"peewit\", the name copies its call."
+  dePronunciation: KEE-bits
+  scientific: Vanellus vanellus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Charadriiformes
+  family: Charadriidae
+  familyCommon: Plovers and lapwings
+  genus: Vanellus
+habitats: [meadow]
+status: passage
+statusNote: A scarce passage migrant and occasional breeder, February to July.
+size:
+  lengthCm: [28, 31]
+  wingspanCm: [82, 87]
+phenology:
+  present: [2, 3, 4, 5, 6, 7, 8, 11]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [2, 3, 4, 5, 6, 7, 8, 11]
+text:
+  note: A black-and-white plover with a long, wispy crest, a green-glossed back and broad, rounded wings that flicker in flight. Once common on wet meadows, it has declined steeply in Bavaria; small groups rest on the fields in early spring.
+sources:
+  - title: "Wikipedia: Northern lapwing"
+    url: https://en.wikipedia.org/wiki/Northern_lapwing
+  - title: "GBIF: Vanellus vanellus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2480242

@@ -17,7 +17,7 @@ const all = await allSpecies();
 const t = s.taxonomy;
 const rel = (o: Species) => (o.taxonomy.genus === t.genus ? 0 : o.taxonomy.family === t.family ? 1 : o.taxonomy.order === t.order ? 2 : 3);
 const relLabel = ['Same genus', 'Same family', 'Same order'];
-const relatives = all.filter((o) => o.id !== s.id && rel(o) < 3).sort((a, b) => rel(a) - rel(b) || a.names.en.localeCompare(b.names.en)).slice(0, 4);
+const relatives = all.filter((o) => o.id !== s.id && rel(o) < 3).sort((a, b) => rel(a) - rel(b) || Number(b.tier === 'full') - Number(a.tier === 'full') || a.names.en.localeCompare(b.names.en)).slice(0, 4);
 const hero = s.photos[0];
 const gallery = s.photos.slice(1);
 const fmt = (n: number) => n.toLocaleString('en-US');
@@ -56,18 +56,28 @@ const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('e
 
     <div class="sp-body wrap">
       <div class="sp-text">
-        <section>
-          <h2 class="label">How to recognize it</h2>
-          <p class="lead">{s.text.recognise}</p>
-        </section>
-        <section>
-          <h2 class="label">Where and when near Bernried</h2>
-          <p>{s.text.find}</p>
-        </section>
-        <aside class="fact reveal">
-          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30C14 26 18 18 30 8C28 20 22 28 12 31M8 30l-3 5M14 24l6 1M19 18l6 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          <p>{s.text.fact}</p>
-        </aside>
+        {s.tier === 'full' ? (
+          <>
+            <section>
+              <h2 class="label">How to recognize it</h2>
+              <p class="lead">{s.text.recognise}</p>
+            </section>
+            <section>
+              <h2 class="label">Where and when near Bernried</h2>
+              <p>{s.text.find}</p>
+            </section>
+            <aside class="fact reveal">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30C14 26 18 18 30 8C28 20 22 28 12 31M8 30l-3 5M14 24l6 1M19 18l6 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <p>{s.text.fact}</p>
+            </aside>
+          </>
+        ) : (
+          <section>
+            <h2 class="label">Field note</h2>
+            <p class="lead">{s.text.note}</p>
+            {s.voiceNote && <p class="voice-line"><span class="label">Voice</span> {s.voiceNote}</p>}
+          </section>
+        )}
         <dl class="measures">
           <div><dt>Length</dt><dd>{range(s.size.lengthCm)} cm</dd></div>
           {s.size.wingspanCm && <div><dt>Wingspan</dt><dd>{range(s.size.wingspanCm)} cm</dd></div>}
@@ -87,7 +97,7 @@ const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('e
         <AudioPlayer species={s} />
       </section>
     )}
-    {!s.audio && s.voiceNote && (
+    {!s.audio && s.voiceNote && s.tier === 'full' && (
       <section class="wrap section voice">
         <div class="section-head"><h2>Voice</h2><p class="aside">{s.voiceNote}</p></div>
       </section>
@@ -126,7 +136,7 @@ const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('e
       </section>
     )}
 
-    <section class="wrap section">
+    {s.spots.length > 0 && <section class="wrap section">
       <div class="section-head"><h2>Where to look</h2><a class="more" href={url('map/') + `?species=${s.id}`}>Open the local map</a></div>
       <div class="where">
         <div class="plate-frame mapframe"><LocalMap highlight={s.spots.map((x) => x.place)} id="sp-lm" /></div>
@@ -142,7 +152,7 @@ const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('e
           })}
         </ol>
       </div>
-    </section>
+    </section>}
 
     <section class="wrap section">
       <div class="section-head"><h2>Across Bavaria</h2><a class="more" href={url('bavaria/') + `?species=${s.id}`}>Compare species on the Bavaria map</a></div>
@@ -208,6 +218,8 @@ const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('e
   .measures dt { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); }
   .measures dd { margin: 0.1rem 0 0; font-family: var(--display); font-size: 1.45rem; font-weight: 500; line-height: 1.15; }
   .measures small { display: block; font-family: var(--body); font-size: 0.72rem; color: var(--ink-soft); letter-spacing: 0.02em; }
+  .voice-line { font-size: 1rem !important; color: var(--ink-soft); }
+  .voice-line .label { margin-right: 0.5rem; }
   .sp-wheel { position: sticky; top: 1.5rem; }
   .sp-wheel h2 { text-align: center; margin-bottom: 0.8rem; }
 

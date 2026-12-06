@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: Slavonian Grebe
+  de: Ohrentaucher
+  deLiteral: eared diver
+  dePronunciation: OH-ren-tow-kher
+  scientific: Podiceps auritus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Podicipediformes
+  family: Podicipedidae
+  familyCommon: Grebes
+  genus: Podiceps
+habitats: [lake]
+status: winter
+statusNote: A winter visitor from November to March in small numbers.
+size:
+  lengthCm: [31, 38]
+  wingspanCm: [59, 65]
+phenology:
+  present: [1, 2, 3, 4, 10, 11, 12]
+  peak: [12, 1, 2]
+  breeding: []
+  voice: []
+  passage: [3, 11]
+text:
+  recognise: "Like a black-necked grebe but with a flat crown, a straight bill with a pale tip and clean white cheeks sharply cut off from the black cap. In spring it has golden 'ear' tufts and a chestnut neck."
+  find: On the open lake in winter, often singly or in twos among the other grebes and diving ducks. A few turn up most winters.
+  fact: In North America it is called the horned grebe for the golden tufts of breeding plumage. Its German name calls them ears.
+voiceNote: Silent in winter.
+spots:
+  - place: steg
+    note: Scan the open water from the jetty.
+  - place: stheinrich
+    note: The shallow bay on the east shore.
+sources:
+  - title: "Wikipedia: Horned grebe"
+    url: https://en.wikipedia.org/wiki/Horned_grebe
+  - title: "GBIF: Podiceps auritus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2482059

@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: Common Swift
+  de: Mauersegler
+  deLiteral: wall sailor
+  dePronunciation: MOW-er-zay-gler
+  scientific: Apus apus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Apodiformes
+  family: Apodidae
+  familyCommon: Swifts
+  genus: Apus
+habitats: [lake, park]
+status: summer
+statusNote: Present from late April to early August; one of the shortest stays of any migrant.
+size:
+  lengthCm: [16, 17]
+  wingspanCm: [40, 44]
+phenology:
+  present: [4, 5, 6, 7, 8]
+  peak: [5, 6, 7]
+  breeding: [5, 6, 7]
+  voice: [5, 6, 7]
+  passage: [4, 8]
+text:
+  recognise: "Sooty-brown, looking black against the sky, with long, sickle-shaped wings, a short forked tail and a pale throat. Not a swallow: it never perches on wires and almost never lands except at its nest."
+  find: Screaming parties race around the church and village roofs on summer evenings, and hundreds feed low over the lake before storms. They leave suddenly at the start of August.
+  fact: Swifts eat, drink, gather nest material and even sleep on the wing. Data loggers on swifts in Sweden showed some birds stayed airborne for ten months without once landing.
+voiceNote: "A shrill, screaming \"srrriiih\", often in chorus."
+spots:
+  - place: kloster
+    note: Screams around the village roofs and church.
+  - place: steg
+    note: Feeds low over the lake, especially before storms.
+sources:
+  - title: "Wikipedia: Common swift"
+    url: https://en.wikipedia.org/wiki/Common_swift
+  - title: "GBIF: Apus apus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5228676

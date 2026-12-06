@@ -1,0 +1,44 @@
+group: bird
+names:
+  en: Stock Dove
+  de: Hohltaube
+  deLiteral: hollow dove
+  deNote: "The \"hollow\" is the tree hole it nests in."
+  dePronunciation: HOLE-tow-beh
+  scientific: Columba oenas
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Columbiformes
+  family: Columbidae
+  familyCommon: Pigeons and doves
+  genus: Columba
+habitats: [forest, park, meadow]
+status: summer
+statusNote: Present from late February to November in small numbers; occasionally in winter.
+size:
+  lengthCm: [32, 34]
+  wingspanCm: [63, 69]
+phenology:
+  present: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  peak: [3, 4, 10]
+  breeding: [4, 5, 6, 7, 8]
+  voice: [3, 4, 5, 6, 7]
+  passage: [3, 10]
+text:
+  recognise: Smaller and neater than the wood pigeon, blue-grey all over with a green gloss on the neck, a dark eye and no white anywhere. In flight the wings show a pale grey centre framed by a dark rim, and two short black bars near the body.
+  find: In old beech and oak woods with big trees, at the Seeseiten shore and in the park, feeding on the meadows nearby. The deep, monotonous call is easy to overlook; listen for it in March and April, when pairs are taking nest holes.
+  fact: The stock dove is the only European pigeon that regularly nests in tree holes, and most of the holes it uses are old black woodpecker cavities. Where the woodpecker drills, the dove follows.
+voiceNote: "A deep, hollow, two-part \"oo-ue\", repeated in a slow series that rises a little toward the end."
+spots:
+  - place: seeseiten
+    note: Old beeches with woodpecker holes along the forest shore.
+  - place: park
+    note: Big old trees in the park; feeds on the open grass.
+  - place: bahnhof
+    note: Small groups feed with wood pigeons on the fields.
+sources:
+  - title: "Wikipedia: Stock dove"
+    url: https://en.wikipedia.org/wiki/Stock_dove
+  - title: "GBIF: Columba oenas, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2495471

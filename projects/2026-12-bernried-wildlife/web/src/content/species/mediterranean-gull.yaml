@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Mediterranean Gull
+  de: Schwarzkopfmöwe
+  deLiteral: black-head gull
+  dePronunciation: SHVARTS-kopf-mö-veh
+  scientific: Ichthyaetus melanocephalus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Charadriiformes
+  family: Laridae
+  familyCommon: Gulls and terns
+  genus: Ichthyaetus
+habitats: [lake]
+status: passage
+statusNote: A rare visitor, recorded in most months, usually among black-headed gulls.
+size:
+  lengthCm: [36, 38]
+  wingspanCm: [94, 102]
+phenology:
+  present: [1, 2, 3, 4, 5, 7, 8, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [1, 2, 3, 4, 5, 7, 8, 11, 12]
+text:
+  note: Like a sturdier black-headed gull with a thick red bill and pure white wingtips. In summer the hood is jet black, not brown, and reaches down the nape. Look for one among the black-headed gulls on the jetty railings and buoys.
+sources:
+  - title: "Wikipedia: Mediterranean gull"
+    url: https://en.wikipedia.org/wiki/Mediterranean_gull
+  - title: "GBIF: Ichthyaetus melanocephalus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/8151548

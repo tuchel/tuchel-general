@@ -1,0 +1,42 @@
+group: bird
+names:
+  en: Common House Martin
+  de: Mehlschwalbe
+  deLiteral: flour swallow
+  deNote: "\"Flour\" for the white underparts and rump."
+  dePronunciation: MAIL-shvahl-beh
+  scientific: Delichon urbicum
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Hirundinidae
+  familyCommon: Swallows and martins
+  genus: Delichon
+habitats: [lake, park]
+status: summer
+statusNote: Present from April to September; nests under the eaves of houses.
+size:
+  lengthCm: [13, 15]
+  wingspanCm: [26, 29]
+phenology:
+  present: [4, 5, 6, 7, 8, 9]
+  peak: [5, 8, 9]
+  breeding: [5, 6, 7, 8]
+  voice: [4, 5, 6, 7, 8, 9]
+  passage: [4, 9]
+text:
+  recognise: A compact, blue-black and white swallow with a bright white rump, a short forked tail and feathered white feet. It flies with more gliding and fluttering than the barn swallow, often high.
+  find: Over the lake and village from April to September. Mud nests sit under eaves and balconies in the village; before migrating, birds line up on wires and gather over the water.
+  fact: "A house martin's nest is built from up to a thousand beakfuls of mud, carried one by one. Pairs often come back to repair and reuse the same nest the next year."
+voiceNote: "A dry, rippling \"prrit\", and a chirruping, twittering song."
+spots:
+  - place: kloster
+    note: Nests under the eaves in the village.
+  - place: steg
+    note: Hunts insects over the water.
+sources:
+  - title: "Wikipedia: Western house martin"
+    url: https://en.wikipedia.org/wiki/Western_house_martin
+  - title: "GBIF: Delichon urbicum, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2489214

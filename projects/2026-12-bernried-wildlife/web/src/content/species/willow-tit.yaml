@@ -1,0 +1,42 @@
+group: bird
+names:
+  en: Willow Tit
+  de: Weidenmeise
+  deLiteral: willow tit
+  deNote: "It is also called Mönchsmeise, \"monk tit\", for the dark cap."
+  dePronunciation: VY-den-my-zeh
+  scientific: Poecile montanus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Paridae
+  familyCommon: Tits
+  genus: Poecile
+habitats: [forest, reed]
+status: resident
+statusNote: Resident all year in damp woods and the bogs around Bernried.
+size:
+  lengthCm: [11.5, 12.5]
+  wingspanCm: [17, 20.5]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [4, 5, 6]
+  voice: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  passage: []
+text:
+  recognise: Very like the marsh tit, with a duller, sooty black cap, a larger bib, a bull-necked look and a pale panel on the closed wing. Separating the two by sight is hard; by voice it is easy.
+  find: In wet birch, alder and willow woodland around the Filz and the Osterseen. It digs its own nest hole in soft, rotten wood.
+  fact: Unlike most tits, which take over holes made by others, the willow tit excavates its own, chipping out soft dead wood like a small woodpecker. It needs standing dead birch and alder to breed.
+voiceNote: "A nasal, drawn-out \"eez-dääh-dääh-dääh\"; the song is a sad, whistled \"tyu-tyu-tyu\"."
+spots:
+  - place: filz
+    note: Birch and pine around the raised bog.
+  - place: osterseen
+    note: Damp woodland between the moor lakes.
+sources:
+  - title: "Wikipedia: Willow tit"
+    url: https://en.wikipedia.org/wiki/Willow_tit
+  - title: "GBIF: Poecile montanus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2487866

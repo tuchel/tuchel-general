@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: European Herring Gull
+  de: Silbermöwe
+  deLiteral: silver gull
+  dePronunciation: ZIL-ber-mö-veh
+  scientific: Larus argentatus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Charadriiformes
+  family: Laridae
+  familyCommon: Gulls and terns
+  genus: Larus
+habitats: [lake]
+status: winter
+statusNote: An occasional winter visitor from October to March.
+size:
+  lengthCm: [55, 64]
+  wingspanCm: [130, 158]
+phenology:
+  present: [1, 2, 4, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: The classic big seaside gull, with pink legs, a pale grey back and black wingtips. Inland it is outnumbered by the yellow-legged gull, which has yellow legs and a darker back, and most herring gulls here are young, mottled brown birds resting on the lake in late autumn and winter.
+sources:
+  - title: "Wikipedia: European herring gull"
+    url: https://en.wikipedia.org/wiki/European_herring_gull
+  - title: "GBIF: Larus argentatus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2481139

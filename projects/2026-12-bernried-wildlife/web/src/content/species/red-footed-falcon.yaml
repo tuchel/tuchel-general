@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Red-footed Falcon
+  de: Rotfußfalke
+  deLiteral: red-foot falcon
+  dePronunciation: ROHT-foos-fal-keh
+  scientific: Falco vespertinus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Falconiformes
+  family: Falconidae
+  familyCommon: Falcons
+  genus: Falco
+habitats: [meadow]
+status: passage
+statusNote: A rare passage migrant in May and September.
+size:
+  lengthCm: [28, 31]
+  wingspanCm: [65, 76]
+phenology:
+  present: [4, 5, 9]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [4, 5, 9]
+text:
+  note: A small, kestrel-like falcon that hunts insects. The male is slate-grey with rusty-red trousers and undertail and red legs; the female has an orange crown and underparts. It breeds in eastern Europe and occasionally hunts over the meadows on passage.
+sources:
+  - title: "Wikipedia: Red-footed falcon"
+    url: https://en.wikipedia.org/wiki/Red-footed_falcon
+  - title: "GBIF: Falco vespertinus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2481062

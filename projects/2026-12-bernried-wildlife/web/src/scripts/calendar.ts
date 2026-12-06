@@ -36,6 +36,16 @@ export function initCalendar(_reduced: boolean) {
       const line = root.querySelector<HTMLElement>('[data-away-line]');
       if (line) line.textContent = away.length ? `Away this month: ${away.sort().join(', ')}.` : 'Every species in the journal can be found this month.';
       const none = root.querySelector<HTMLElement>('.none'); if (none) none.hidden = shown > 0;
+      const also = root.querySelector<HTMLElement>('[data-also]');
+      if (also) {
+        let n = 0;
+        also.querySelectorAll<HTMLElement>('[data-brief]').forEach((li) => {
+          const ok = has(li, 'present', month) && (mode === 'present' || has(li, mode, month));
+          li.hidden = !ok; if (ok) n++;
+        });
+        also.hidden = n === 0;
+        const nEl = also.querySelector<HTMLElement>('[data-also-n]'); if (nEl) nEl.textContent = String(n);
+      }
     };
     // bar heights: how many species are present each month
     root.querySelectorAll<HTMLButtonElement>('.month').forEach((b) => {

@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: Common Firecrest
+  de: Sommergoldhähnchen
+  deLiteral: little summer gold-cockerel
+  dePronunciation: ZOM-er-golt-hayn-khen
+  scientific: Regulus ignicapilla
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Regulidae
+  familyCommon: Kinglets
+  genus: Regulus
+habitats: [forest, park]
+status: summer
+statusNote: Present from March to October; a few stay through mild winters.
+size:
+  lengthCm: [9, 10]
+  wingspanCm: [13, 16]
+phenology:
+  present: [3, 4, 5, 6, 7, 8, 9, 10, 11]
+  peak: [4, 5]
+  breeding: [5, 6, 7]
+  voice: [3, 4, 5, 6, 7]
+  passage: [3, 4, 9, 10]
+text:
+  recognise: "As tiny as the goldcrest but brighter: a bold white stripe over the eye and a black line through it, bronze-gold shoulders and a fiery orange crown in the male. Greener and cleaner-looking than the goldcrest."
+  find: "In spruce and mixed woods along the Seeseiten shore and in the park's conifers, often lower down and in more broadleaved trees than the goldcrest. The song is the best clue."
+  fact: "The firecrest and goldcrest, Europe's smallest birds at about five grams, look almost identical and often live side by side. The firecrest is the one that migrates south for winter, which the German name, 'summer goldcrest', records."
+voiceNote: "A rising series of thin \"zi-zi-zi-zizizi\" notes, without the goldcrest's flourish."
+spots:
+  - place: seeseiten
+    note: Spruce and mixed woods on the forest slopes.
+  - place: park
+    note: Conifers in the park.
+sources:
+  - title: "Wikipedia: Common firecrest"
+    url: https://en.wikipedia.org/wiki/Common_firecrest
+  - title: "GBIF: Regulus ignicapilla, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/6093527

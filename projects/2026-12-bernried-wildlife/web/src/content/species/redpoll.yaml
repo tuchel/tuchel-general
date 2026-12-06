@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Redpoll
+  de: Birkenzeisig
+  deLiteral: birch siskin
+  dePronunciation: BIR-ken-tsy-zikh
+  scientific: Acanthis flammea
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Fringillidae
+  familyCommon: Finches
+  genus: Acanthis
+habitats: [forest, park]
+status: winter
+statusNote: A scarce visitor, mostly from October to January.
+size:
+  lengthCm: [11.5, 14]
+  wingspanCm: [20, 25]
+phenology:
+  present: [1, 10, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A small, streaky grey-brown finch with a red forehead, a little black bib and two pale wing bars; males have a pink breast. Flocks feed in birches and alders, hanging like siskins, and pass over with buzzing, rattling calls.
+sources:
+  - title: "Wikipedia: Redpoll"
+    url: https://en.wikipedia.org/wiki/Redpoll
+  - title: "GBIF: Acanthis flammea, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5231630

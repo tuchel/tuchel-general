@@ -1,0 +1,35 @@
+group: bird
+tier: brief
+names:
+  en: Lesser Black-backed Gull
+  de: Heringsmöwe
+  deLiteral: herring gull
+  deNote: Not the bird English calls herring gull, which in German is the Silbermöwe.
+  dePronunciation: HAIR-ings-mö-veh
+  scientific: Larus fuscus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Charadriiformes
+  family: Laridae
+  familyCommon: Gulls and terns
+  genus: Larus
+habitats: [lake]
+status: passage
+statusNote: An occasional passage migrant, mostly from October to December.
+size:
+  lengthCm: [52, 64]
+  wingspanCm: [124, 150]
+phenology:
+  present: [1, 9, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [1, 9, 10, 11, 12]
+text:
+  note: A slim, long-winged gull with a slate-grey to blackish back and bright yellow legs. Most breed around the North Sea and Baltic and migrate across Europe to Spain and North Africa; a few rest on the lake among the yellow-legged and black-headed gulls in autumn.
+sources:
+  - title: "Wikipedia: Lesser black-backed gull"
+    url: https://en.wikipedia.org/wiki/Lesser_black-backed_gull
+  - title: "GBIF: Larus fuscus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2481174

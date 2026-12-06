@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: Hawfinch
+  de: Kernbeißer
+  deLiteral: kernel biter
+  dePronunciation: KAIRN-by-ser
+  scientific: Coccothraustes coccothraustes
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Fringillidae
+  familyCommon: Finches
+  genus: Coccothraustes
+habitats: [park, forest]
+status: resident
+statusNote: Resident all year but shy; most often noticed from October to January.
+size:
+  lengthCm: [16.5, 18]
+  wingspanCm: [29, 33]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [10, 11, 12, 1]
+  breeding: [4, 5, 6, 7]
+  voice: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  passage: []
+text:
+  recognise: A big, bull-necked finch with a huge conical bill, steel-blue in spring and horn-coloured in winter. Warm orange-brown head, grey nape, black bib and broad white wing patches that flash in flight. The tail is short.
+  find: "High in the hornbeams, beeches and cherry trees of the park and the Höhenried grounds. Listen for the sharp 'tzik' call; birds often perch at the very top of a tall tree before dropping into cover."
+  fact: "A hawfinch's bill and jaw muscles can crack cherry and olive stones. Measurements suggest it can apply a force of more than 30 kilograms, enormous for a bird of 55 grams."
+voiceNote: "A sharp, explosive \"tzik\", like a robin's but harder."
+spots:
+  - place: park
+    note: Hornbeams and beeches in the old park.
+  - place: buchheim
+    note: Tall trees in the Höhenried grounds.
+sources:
+  - title: "Wikipedia: Hawfinch"
+    url: https://en.wikipedia.org/wiki/Hawfinch
+  - title: "GBIF: Coccothraustes coccothraustes, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2494329

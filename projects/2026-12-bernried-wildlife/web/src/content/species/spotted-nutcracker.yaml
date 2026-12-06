@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Spotted Nutcracker
+  de: Tannenhäher
+  deLiteral: fir jay
+  dePronunciation: TAN-en-hay-er
+  scientific: Nucifraga caryocatactes
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Corvidae
+  familyCommon: Crows and jays
+  genus: Nucifraga
+habitats: [forest]
+status: resident
+statusNote: A scarce resident of the conifer woods, more often seen in autumn.
+size:
+  lengthCm: [32, 38]
+  wingspanCm: [49, 53]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 9, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A jay-sized, chocolate-brown crow densely spotted with white, with a white undertail and a strong dagger bill. In autumn it carries hazelnuts and conifer seeds in a pouch under the tongue and buries thousands of them, finding most again under the snow.
+sources:
+  - title: "Wikipedia: Northern nutcracker"
+    url: https://en.wikipedia.org/wiki/Northern_nutcracker
+  - title: "GBIF: Nucifraga caryocatactes, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2482613

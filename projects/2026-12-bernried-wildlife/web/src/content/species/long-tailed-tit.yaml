@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Long-tailed Tit
+  de: Schwanzmeise
+  deLiteral: tail tit
+  dePronunciation: SHVANTS-my-zeh
+  scientific: Aegithalos caudatus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Aegithalidae
+  familyCommon: Long-tailed tits
+  genus: Aegithalos
+habitats: [park, reed, forest]
+status: resident
+statusNote: Resident all year; family flocks roam from summer to early spring.
+size:
+  lengthCm: [13, 15]
+  wingspanCm: [16, 19]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [3, 4, 5, 6]
+  voice: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  passage: []
+text:
+  recognise: A tiny round body with a tail longer than the rest of the bird. Black, white and pink, with a stubby bill. The birds of eastern and northern Europe have pure white heads; ours often show a dark stripe over the eye.
+  find: Flocks of ten to twenty move through the park, willows and reed-bed edges in a constant chatter, crossing gaps one by one in a stream. In spring, look for the domed nest in a bramble or a fork of a tree.
+  fact: "A long-tailed tit's nest is a domed ball of moss bound with spider silk, camouflaged with lichen and lined with well over a thousand feathers. In winter, flocks huddle in a row on a branch at night to save heat."
+voiceNote: "A thin \"see-see-see\" and a dry, rolling \"tsirrp\"."
+spots:
+  - place: park
+    note: Flocks move through the trees and shrubs.
+  - place: karpfenwinkel
+    note: Willows and reed edges.
+  - place: kloster
+    note: Gardens in winter.
+sources:
+  - title: "Wikipedia: Long-tailed tit"
+    url: https://en.wikipedia.org/wiki/Long-tailed_tit
+  - title: "GBIF: Aegithalos caudatus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2495000

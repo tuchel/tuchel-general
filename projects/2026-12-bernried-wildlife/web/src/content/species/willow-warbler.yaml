@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Willow Warbler
+  de: Fitis
+  deNote: "The name copies its \"fitis\" call."
+  dePronunciation: FIT-is
+  scientific: Phylloscopus trochilus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Phylloscopidae
+  familyCommon: Leaf warblers
+  genus: Phylloscopus
+habitats: [reed, forest]
+status: summer
+statusNote: Present from April to September; a few pairs breed, more pass through.
+size:
+  lengthCm: [11, 12.5]
+  wingspanCm: [17, 22]
+phenology:
+  present: [4, 5, 6, 7, 8, 9]
+  peak: [4, 5, 8, 9]
+  breeding: [5, 6, 7]
+  voice: [4, 5, 6, 7]
+  passage: [4, 8, 9]
+text:
+  recognise: Almost identical to the chiffchaff but a little sleeker, with a longer wing, a stronger yellow tinge in young birds, a clearer eye stripe and usually pale, flesh-coloured legs. It rarely dips its tail.
+  find: In birch and willow scrub around the Filz, the Karpfenwinkel and the Osterseen. Listen for the song in April and May; on migration birds pass through any willows and bushes.
+  fact: A willow warbler weighing less than ten grams flies from northern Europe to Africa south of the Sahara and back each year. For the birds that breed in Scandinavia, that is a round trip of more than 10,000 kilometres.
+voiceNote: "A sweet, descending cadence of soft whistles that fades away at the end; a two-note \"hoo-eet\" call."
+spots:
+  - place: filz
+    note: Birch scrub around the bog.
+  - place: karpfenwinkel
+    note: Willows at the edge of the reed bay.
+  - place: osterseen
+    note: Scrub around the moor lakes.
+sources:
+  - title: "Wikipedia: Willow warbler"
+    url: https://en.wikipedia.org/wiki/Willow_warbler
+  - title: "GBIF: Phylloscopus trochilus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2493052

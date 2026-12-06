@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: Fieldfare
+  de: Wacholderdrossel
+  deLiteral: juniper thrush
+  dePronunciation: vah-KHOL-der-dros-el
+  scientific: Turdus pilaris
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Turdidae
+  familyCommon: Thrushes
+  genus: Turdus
+habitats: [meadow, park]
+status: resident
+statusNote: Present all year; local breeders are joined by large northern flocks from October to March.
+size:
+  lengthCm: [24, 27]
+  wingspanCm: [39, 42]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [10, 11, 12, 1, 2, 3]
+  breeding: [4, 5, 6, 7]
+  voice: [3, 4, 5, 6]
+  passage: [3, 10, 11]
+text:
+  recognise: A big, colourful thrush with a blue-grey head and rump, a chestnut back, a black tail and a rusty-yellow breast with dark spots. In flight it shows white underwings. It is noisy and sociable.
+  find: On the meadows by the station and in fruit trees, often in loose flocks. A few pairs breed in colonies in tall trees; in winter flocks strip berry bushes and orchards.
+  fact: Fieldfares nest in colonies and defend them together. When a crow or jay comes too close, the adults dive at it and bombard it with droppings, which can foul its feathers so badly it struggles to fly.
+voiceNote: "A harsh, chuckling \"chak-chak-chak\", especially in flight."
+spots:
+  - place: bahnhof
+    note: Flocks on the meadows and in roadside trees.
+  - place: kloster
+    note: Fruit trees and berry bushes in winter.
+sources:
+  - title: "Wikipedia: Fieldfare"
+    url: https://en.wikipedia.org/wiki/Fieldfare
+  - title: "GBIF: Turdus pilaris, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2490737

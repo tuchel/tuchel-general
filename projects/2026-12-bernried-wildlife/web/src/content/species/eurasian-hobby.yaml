@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Eurasian Hobby
+  de: Baumfalke
+  deLiteral: tree falcon
+  dePronunciation: BOWM-fal-keh
+  scientific: Falco subbuteo
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Falconiformes
+  family: Falconidae
+  familyCommon: Falcons
+  genus: Falco
+habitats: [lake, meadow]
+status: summer
+statusNote: A summer visitor from April to September.
+size:
+  lengthCm: [29, 35]
+  wingspanCm: [70, 84]
+phenology:
+  present: [4, 5, 6, 7, 8, 9, 10]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: "A slim, swift-like falcon with long, pointed wings, a dark moustache, a streaked breast and rusty 'trousers'. It catches dragonflies over the lake and reed beds and eats them in flight, and can catch swallows and swifts."
+sources:
+  - title: "Wikipedia: Eurasian hobby"
+    url: https://en.wikipedia.org/wiki/Eurasian_hobby
+  - title: "GBIF: Falco subbuteo, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2481035

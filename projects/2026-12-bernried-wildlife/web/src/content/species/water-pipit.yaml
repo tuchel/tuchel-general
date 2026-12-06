@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Water Pipit
+  de: Bergpieper
+  deLiteral: mountain piper
+  dePronunciation: BAIRK-pee-per
+  scientific: Anthus spinoletta
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Motacillidae
+  familyCommon: Wagtails and pipits
+  genus: Anthus
+habitats: [meadow, lake]
+status: winter
+statusNote: A winter visitor from October to April.
+size:
+  lengthCm: [15, 17]
+  wingspanCm: [23, 28]
+phenology:
+  present: [1, 2, 3, 4, 9, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: "A pipit with dark legs, a grey-brown back and a whitish eye stripe. It breeds high in the Alps and comes down to the lakes and wet meadows in winter, feeding along the water's edge and on flooded fields."
+sources:
+  - title: "Wikipedia: Water pipit"
+    url: https://en.wikipedia.org/wiki/Water_pipit
+  - title: "GBIF: Anthus spinoletta, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2490255

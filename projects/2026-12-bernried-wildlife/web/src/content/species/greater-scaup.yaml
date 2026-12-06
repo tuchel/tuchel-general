@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: Greater Scaup
+  de: Bergente
+  deLiteral: mountain duck
+  dePronunciation: BAIRK-en-teh
+  scientific: Aythya marila
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Anseriformes
+  family: Anatidae
+  familyCommon: Ducks, geese and swans
+  genus: Aythya
+habitats: [lake]
+status: winter
+statusNote: A winter visitor from November to March, usually among tufted duck flocks.
+size:
+  lengthCm: [42, 51]
+  wingspanCm: [71, 80]
+phenology:
+  present: [1, 2, 3, 10, 11, 12]
+  peak: [12, 1, 2]
+  breeding: []
+  voice: []
+  passage: [11, 3]
+text:
+  recognise: A larger, heavier relative of the tufted duck without the tuft. The male has a green-glossed black head, a pale grey back finely barred and white flanks; the female is brown with a broad white blaze around the bill base.
+  find: Among the tufted ducks and pochards on the open lake in winter. Look for the pale grey back among the black-backed tufted drakes.
+  fact: "Despite the German name, 'mountain duck', the scaup breeds on tundra pools and northern lakes. In winter most gather in large rafts on the Baltic and North Sea; only a few come inland to the big Alpine lakes."
+voiceNote: Silent in winter.
+spots:
+  - place: steg
+    note: With the tufted ducks off the jetty.
+  - place: seeshaupt
+    note: Open water at the south end.
+sources:
+  - title: "Wikipedia: Greater scaup"
+    url: https://en.wikipedia.org/wiki/Greater_scaup
+  - title: "GBIF: Aythya marila, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2498265

@@ -1,0 +1,35 @@
+group: bird
+tier: brief
+names:
+  en: Green Sandpiper
+  de: Waldwasserläufer
+  deLiteral: forest water runner
+  dePronunciation: VALT-vas-er-loy-fer
+  scientific: Tringa ochropus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Charadriiformes
+  family: Scolopacidae
+  familyCommon: Sandpipers and snipes
+  genus: Tringa
+habitats: [lake, reed]
+status: passage
+statusNote: A scarce passage migrant.
+size:
+  lengthCm: [21, 24]
+  wingspanCm: [57, 61]
+phenology:
+  present: [1, 4, 8]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [1, 4, 8]
+text:
+  note: A dark, almost black-backed sandpiper with a brilliant white rump, conspicuous as it flies off with a loud call. It feeds at ditches and pond edges and nests in old thrush nests in northern forests.
+voiceNote: "A ringing \"tluee-weet-weet\" when flushed."
+sources:
+  - title: "Wikipedia: Green sandpiper"
+    url: https://en.wikipedia.org/wiki/Green_sandpiper
+  - title: "GBIF: Tringa ochropus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2481728

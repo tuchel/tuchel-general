@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: Meadow Pipit
+  de: Wiesenpieper
+  deLiteral: meadow piper
+  dePronunciation: VEE-zen-pee-per
+  scientific: Anthus pratensis
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Motacillidae
+  familyCommon: Wagtails and pipits
+  genus: Anthus
+habitats: [meadow]
+status: passage
+statusNote: A passage migrant in March-April and September-October; a few winter on wet meadows.
+size:
+  lengthCm: [14.5, 15]
+  wingspanCm: [22, 25]
+phenology:
+  present: [1, 2, 3, 4, 9, 10, 11, 12]
+  peak: [3, 4, 9, 10]
+  breeding: []
+  voice: []
+  passage: [3, 4, 9, 10]
+text:
+  recognise: A small, streaky olive-brown bird with a thin bill, pinkish legs and white outer tail feathers. It walks in grass, flicking its tail, and flies up with a thin call and a jerky, uncertain flight.
+  find: On the meadows near the station and the litter meadows of the Karpfenwinkel during migration, often in small loose flocks that flush from the grass at your feet.
+  fact: Meadow pipits are among the most common hosts of the cuckoo in northern and upland Europe. In southern Bavaria the species now breeds only in a few moors and wet meadows, so most birds seen here are passing through.
+voiceNote: "A thin, squeaky \"ist ist ist\" when flushed."
+spots:
+  - place: bahnhof
+    note: Flocks on the meadows during migration.
+  - place: karpfenwinkel
+    note: Litter meadows beside the reed bay.
+sources:
+  - title: "Wikipedia: Meadow pipit"
+    url: https://en.wikipedia.org/wiki/Meadow_pipit
+  - title: "GBIF: Anthus pratensis, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2490266

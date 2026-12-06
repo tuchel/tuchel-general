@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Rosy Starling
+  de: Rosenstar
+  deLiteral: rose starling
+  dePronunciation: ROH-zen-shtar
+  scientific: Pastor roseus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Sturnidae
+  familyCommon: Starlings
+  genus: Pastor
+habitats: [meadow, park]
+status: vagrant
+statusNote: A rare vagrant; several were recorded in May and June 2024.
+size:
+  lengthCm: [19, 22]
+  wingspanCm: [37, 40]
+phenology:
+  present: [5, 6]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A starling with a pink body and a glossy black head, wings and tail, the male with a shaggy crest. It breeds on the steppes from the Black Sea to Central Asia and in some years spreads far west in late spring; 2024 was such a year, and birds reached the Bernried area in May.
+sources:
+  - title: "Wikipedia: Rosy starling"
+    url: https://en.wikipedia.org/wiki/Rosy_starling
+  - title: "GBIF: Pastor roseus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5845386

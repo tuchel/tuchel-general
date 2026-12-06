@@ -1,0 +1,42 @@
+group: bird
+names:
+  en: Red-throated Loon
+  de: Sterntaucher
+  deLiteral: star diver
+  deNote: "The \"stars\" are the white speckles on its winter back."
+  dePronunciation: SHTAIRN-tow-kher
+  scientific: Gavia stellata
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Gaviiformes
+  family: Gaviidae
+  familyCommon: Loons
+  genus: Gavia
+habitats: [lake]
+status: winter
+statusNote: A scarce winter visitor from November to March.
+size:
+  lengthCm: [53, 69]
+  wingspanCm: [106, 116]
+phenology:
+  present: [1, 2, 3, 4, 10, 11, 12]
+  peak: [12, 1]
+  breeding: []
+  voice: []
+  passage: [11, 3]
+text:
+  recognise: The smallest loon, slim with a thin, upturned bill held tilted upward. In winter it is pale grey above, finely speckled with white, and white on the face and neck, looking paler than the other loons.
+  find: On the open lake in winter, usually singly. Watch for the uptilted bill and the pale, speckled back among the black-throated loons and grebes.
+  fact: Red-throated loons are the only loons that can take off from land, and they need much less water to get airborne than their relatives, so they can nest on tiny tundra pools.
+voiceNote: Silent in winter.
+spots:
+  - place: steg
+    note: Open water off the jetty.
+  - place: seeshaupt
+    note: The south end of the lake.
+sources:
+  - title: "Wikipedia: Red-throated loon"
+    url: https://en.wikipedia.org/wiki/Red-throated_loon
+  - title: "GBIF: Gavia stellata, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2481958

@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Peregrine Falcon
+  de: Wanderfalke
+  deLiteral: wandering falcon
+  dePronunciation: VAN-der-fal-keh
+  scientific: Falco peregrinus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Falconiformes
+  family: Falconidae
+  familyCommon: Falcons
+  genus: Falco
+habitats: [lake, meadow]
+status: resident
+statusNote: Seen in small numbers in every season.
+size:
+  lengthCm: [38, 51]
+  wingspanCm: [84, 120]
+phenology:
+  present: [1, 2, 3, 5, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A powerful falcon with a broad black moustache, a slate-grey back and finely barred underparts. It hunts pigeons, ducks and gulls over the lake in fast stoops. Once nearly wiped out by pesticides, it has recovered and nests on cliffs and tall buildings in Bavaria.
+sources:
+  - title: "Wikipedia: Peregrine falcon"
+    url: https://en.wikipedia.org/wiki/Peregrine_falcon
+  - title: "GBIF: Falco peregrinus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2481047

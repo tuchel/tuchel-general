@@ -1,0 +1,33 @@
+group: bird
+tier: brief
+names:
+  en: Common Shelduck
+  de: Brandgans
+  dePronunciation: BRANT-gans
+  scientific: Tadorna tadorna
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Anseriformes
+  family: Anatidae
+  familyCommon: Ducks, geese and swans
+  genus: Tadorna
+habitats: [lake]
+status: winter
+statusNote: A scarce visitor, mostly from November to March.
+size:
+  lengthCm: [58, 67]
+  wingspanCm: [110, 133]
+phenology:
+  present: [1, 2, 3, 5, 7, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: "A big, boldly patterned duck: white with a dark green head, a chestnut band around the breast, black shoulders and a red bill, the male with a knob at its base. A bird of coastal mudflats, it turns up on the lake now and then in winter, usually singly."
+sources:
+  - title: "Wikipedia: Common shelduck"
+    url: https://en.wikipedia.org/wiki/Common_shelduck
+  - title: "GBIF: Tadorna tadorna, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2498009

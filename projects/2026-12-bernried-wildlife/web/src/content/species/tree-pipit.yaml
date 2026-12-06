@@ -1,0 +1,35 @@
+group: bird
+tier: brief
+names:
+  en: Tree Pipit
+  de: Baumpieper
+  deLiteral: tree piper
+  dePronunciation: BOWM-pee-per
+  scientific: Anthus trivialis
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Motacillidae
+  familyCommon: Wagtails and pipits
+  genus: Anthus
+habitats: [forest, meadow]
+status: passage
+statusNote: A passage migrant and scarce breeder from April to September.
+size:
+  lengthCm: [14, 15.5]
+  wingspanCm: [25, 27]
+phenology:
+  present: [4, 5, 6, 7, 8, 9, 10]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [4, 5, 6, 7, 8, 9, 10]
+text:
+  note: A warm, streaky pipit, cleaner and buffer on the breast than the meadow pipit. Males sing in a parachuting song flight from a treetop at the edge of clearings and bogs; migrants pass over in spring and in August and September.
+voiceNote: "A hoarse \"teez\" in flight; the song ends in a slow, falling \"seea-seea-seea\" as the bird parachutes down."
+sources:
+  - title: "Wikipedia: Tree pipit"
+    url: https://en.wikipedia.org/wiki/Tree_pipit
+  - title: "GBIF: Anthus trivialis, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2490246

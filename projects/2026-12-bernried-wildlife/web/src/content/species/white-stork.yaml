@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: White Stork
+  de: Weißstorch
+  deLiteral: white stork
+  dePronunciation: VICE-shtorkh
+  scientific: Ciconia ciconia
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Ciconiiformes
+  family: Ciconiidae
+  familyCommon: Storks
+  genus: Ciconia
+habitats: [meadow]
+status: summer
+statusNote: Seen from March to September, mostly passing birds and foragers from nearby nests.
+size:
+  lengthCm: [100, 115]
+  wingspanCm: [155, 165]
+phenology:
+  present: [2, 3, 4, 5, 6, 7, 8, 9, 10]
+  peak: [4, 5, 8]
+  breeding: []
+  voice: []
+  passage: [3, 4, 8, 9]
+text:
+  recognise: Huge, white, with black flight feathers, a long red bill and long red legs. It soars on broad, flat wings with the neck stretched out, and walks slowly through the grass.
+  find: Over and on the wet meadows and freshly mown fields in spring and summer, hunting voles, frogs and insects. Migrating flocks circle on thermals in August.
+  fact: White storks have no true voice. Instead they clatter their bills loudly at the nest, throwing the head back over the back, a greeting between partners.
+voiceNote: Almost silent; loud bill-clattering at the nest.
+spots:
+  - place: bahnhof
+    note: Forages on the meadows and mown fields.
+  - place: karpfenwinkel
+    note: Litter meadows beside the reed bay.
+sources:
+  - title: "Wikipedia: White stork"
+    url: https://en.wikipedia.org/wiki/White_stork
+  - title: "GBIF: Ciconia ciconia, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2481912

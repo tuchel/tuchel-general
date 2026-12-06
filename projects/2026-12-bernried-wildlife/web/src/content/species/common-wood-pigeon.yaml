@@ -1,0 +1,44 @@
+group: bird
+names:
+  en: Common Wood Pigeon
+  de: Ringeltaube
+  deLiteral: ring dove
+  deNote: "Named for the white \"ring\" on the side of the neck."
+  dePronunciation: RING-el-tow-beh
+  scientific: Columba palumbus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Columbiformes
+  family: Columbidae
+  familyCommon: Pigeons and doves
+  genus: Columba
+habitats: [park, meadow, forest]
+status: resident
+statusNote: Common from March to October; fewer stay for the winter, and large flocks pass through in October.
+size:
+  lengthCm: [40, 42]
+  wingspanCm: [68, 77]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [3, 4, 5, 10]
+  breeding: [4, 5, 6, 7, 8, 9]
+  voice: [3, 4, 5, 6, 7, 8, 9]
+  passage: [3, 10]
+text:
+  recognise: "Europe's largest pigeon: blue-grey, with a pinkish breast, a white patch on each side of the neck and a broad white bar across the wing that shows at once in flight. The tail is long and the head small for the body."
+  find: On the meadows by the station, in the park and along the edges of the woods. In spring males climb steeply, clap their wings once or twice at the top and glide down in a shallow curve; in October, look up for long, loose flocks moving south-west.
+  fact: Pigeons feed their young on milk. Both parents produce a rich, curd-like secretion in the crop, and the squabs live on it alone for their first days. Very few birds do anything like it.
+voiceNote: "A soft, husky five-note coo, \"coo-COO-coo, coo-coo\", repeated a few times and ending abruptly; a loud clatter of wings on take-off."
+spots:
+  - place: bahnhof
+    note: Feeds on the open meadows and fields.
+  - place: park
+    note: Coos from the tall oaks and beeches in spring and summer.
+  - place: kloster
+    note: Common in the gardens around the village.
+sources:
+  - title: "Wikipedia: Common wood pigeon"
+    url: https://en.wikipedia.org/wiki/Common_wood_pigeon
+  - title: "GBIF: Columba palumbus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2495455

@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Marsh Warbler
+  de: Sumpfrohrsänger
+  deLiteral: marsh reed singer
+  dePronunciation: ZUMPF-rohr-zeng-er
+  scientific: Acrocephalus palustris
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Acrocephalidae
+  familyCommon: Reed warblers
+  genus: Acrocephalus
+habitats: [reed, meadow]
+status: summer
+statusNote: A summer visitor from late May to August.
+size:
+  lengthCm: [13, 14]
+  wingspanCm: [18, 21]
+phenology:
+  present: [5, 6, 7]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: "Almost identical to the reed warbler but greener, with pale legs. It lives in tall herbs, nettles and meadowsweet rather than pure reed. Its song is one of the great feats of mimicry: each male copies dozens of European and African birds."
+sources:
+  - title: "Wikipedia: Marsh warbler"
+    url: https://en.wikipedia.org/wiki/Marsh_warbler
+  - title: "GBIF: Acrocephalus palustris, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2493136

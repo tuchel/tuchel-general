@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Common Grasshopper Warbler
+  de: Feldschwirl
+  deLiteral: field whirrer
+  dePronunciation: FELT-shvirl
+  scientific: Locustella naevia
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Locustellidae
+  familyCommon: Grassbirds
+  genus: Locustella
+habitats: [meadow, reed]
+status: summer
+statusNote: A scarce summer visitor from April to June.
+size:
+  lengthCm: [12.5, 13.5]
+  wingspanCm: [15, 19]
+phenology:
+  present: [4, 5, 6]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A skulking, streaky olive-brown warbler, rarely seen. Its song is a long, high, mechanical reeling like a fishing reel or a grasshopper, which can go on for minutes and seems to come from everywhere as the bird turns its head.
+sources:
+  - title: "Wikipedia: Common grasshopper warbler"
+    url: https://en.wikipedia.org/wiki/Common_grasshopper_warbler
+  - title: "GBIF: Locustella naevia, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2493548

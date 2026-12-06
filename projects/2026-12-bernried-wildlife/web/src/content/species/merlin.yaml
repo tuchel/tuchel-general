@@ -1,0 +1,33 @@
+group: bird
+tier: brief
+names:
+  en: Merlin
+  de: Merlin
+  dePronunciation: MAIR-leen
+  scientific: Falco columbarius
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Falconiformes
+  family: Falconidae
+  familyCommon: Falcons
+  genus: Falco
+habitats: [meadow]
+status: passage
+statusNote: A scarce passage migrant and winter visitor, mostly in October.
+size:
+  lengthCm: [24, 32]
+  wingspanCm: [50, 62]
+phenology:
+  present: [3, 10, 11]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [3, 10, 11]
+text:
+  note: "Europe's smallest falcon, compact and fast, flying low over open fields after pipits and larks. Males are blue-grey above, females brown. It breeds in Scandinavia and is seen here mainly on autumn passage."
+sources:
+  - title: "Wikipedia: Merlin (bird)"
+    url: https://en.wikipedia.org/wiki/Merlin_(bird)
+  - title: "GBIF: Falco columbarius, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/9813242

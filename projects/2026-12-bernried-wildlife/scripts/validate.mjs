@@ -53,11 +53,15 @@ for (const s of species) {
   }
 
   // text
-  for (const [k, min] of [['recognise', 80], ['find', 80], ['fact', 60]]) if ((s.text?.[k] ?? '').trim().length < min) e(`text.${k} missing or too short`);
+  const tier = s.tier ?? 'full';
+  if (!['full', 'brief'].includes(tier)) e(`unknown tier "${tier}"`);
+  const texts = tier === 'full' ? [['recognise', 80], ['find', 80], ['fact', 60]] : [['note', 80]];
+  for (const [k, min] of texts) if ((s.text?.[k] ?? '').trim().length < min) e(`text.${k} missing or too short`);
   if (!s.statusNote?.trim()) e('statusNote missing');
+  if (!s.size?.lengthCm) e('size.lengthCm missing');
 
-  // local spots
-  if (!s.spots?.length) e('no local spots');
+  // local spots (full entries only)
+  if (tier === 'full' && !s.spots?.length) e('no local spots');
   for (const sp of s.spots ?? []) {
     if (!spotIds.has(sp.place)) e(`spot "${sp.place}" is not a known place`);
     if (!(sp.note ?? '').trim()) e(`spot "${sp.place}" has no note`);
@@ -83,7 +87,7 @@ for (const s of species) {
     await checkCredit(id, 'recording', m.audio);
     if (!(await exists(m.audio.file))) e(`audio file missing: ${m.audio.file}`);
     if (!(await exists(m.audio.sonogram))) e(`sonogram missing: ${m.audio.sonogram}`);
-  } else warnings.push(`${id}: no recording`);
+  } else if (tier === 'full') warnings.push(`${id}: no recording`);
   for (const [i, c] of (s.media?.commissioned ?? []).entries()) {
     if (!c.author?.trim() || !c.licence?.trim()) e(`commissioned plate ${i + 1} lacks author or license`);
   }
@@ -108,4 +112,5 @@ if (errors.length) {
   process.exit(1);
 }
 const count = (k) => species.filter((s) => media[s.id]?.[k] && (!Array.isArray(media[s.id][k]) || media[s.id][k].length)).length;
-console.log(`Content check passed: ${species.length} species, ${species.reduce((n, s) => n + media[s.id].photos.length, 0)} photos, ${count('plate')} plates, ${count('audio')} recordings.`);
+const nFull = species.filter((s) => (s.tier ?? 'full') === 'full').length;
+console.log(`Content check passed: ${species.length} species (${nFull} full, ${species.length - nFull} brief), ${species.reduce((n, s) => n + media[s.id].photos.length, 0)} photos, ${count('plate')} plates, ${count('audio')} recordings.`);

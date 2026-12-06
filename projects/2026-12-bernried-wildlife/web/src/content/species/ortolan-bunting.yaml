@@ -1,0 +1,33 @@
+group: bird
+tier: brief
+names:
+  en: Ortolan Bunting
+  de: Ortolan
+  dePronunciation: or-toh-LAHN
+  scientific: Emberiza hortulana
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Emberizidae
+  familyCommon: Buntings
+  genus: Emberiza
+habitats: [meadow]
+status: passage
+statusNote: A rare passage migrant in late summer.
+size:
+  lengthCm: [15, 16.5]
+  wingspanCm: [23, 29]
+phenology:
+  present: [8, 9, 10]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [8, 9, 10]
+text:
+  note: "A bunting with a grey-green head, a yellow throat and moustache, a pale eye ring and a pinkish bill. Once common in Bavaria's farmland, it is now very rare as a breeder, and birds pass through only occasionally in August and September."
+sources:
+  - title: "Wikipedia: Ortolan bunting"
+    url: https://en.wikipedia.org/wiki/Ortolan_bunting
+  - title: "GBIF: Emberiza hortulana, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2491482

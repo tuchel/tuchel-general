@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Common Starling
+  de: Star
+  deLiteral: starling
+  dePronunciation: SHTAR
+  scientific: Sturnus vulgaris
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Sturnidae
+  familyCommon: Starlings
+  genus: Sturnus
+habitats: [meadow, park]
+status: summer
+statusNote: Present from February to November; a few stay through mild winters.
+size:
+  lengthCm: [19, 22]
+  wingspanCm: [37, 42]
+phenology:
+  present: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  peak: [3, 4, 5, 10]
+  breeding: [4, 5, 6]
+  voice: [2, 3, 4, 5, 6, 9, 10]
+  passage: [3, 10]
+text:
+  recognise: Short-tailed and pointed-winged, glossed purple and green in spring with a yellow bill. After the moult in autumn it is covered in white spots that wear away over the winter. In flight it looks like a little four-pointed star.
+  find: On the meadows, walking in a purposeful line and probing the turf. It nests in tree holes and boxes in the park and village; in late summer and autumn, flocks gather on the fields and in the reeds to roost.
+  fact: "Starlings are superb mimics. A male's song threads together clicks, whistles and the calls of other birds, buzzards, orioles and curlews among them, and Mozart kept a pet starling that sang a phrase of his piano concerto."
+voiceNote: "A rambling song of whistles, clicks, rattles and imitations, often with wings flapping; a grating \"schaahr\" call."
+spots:
+  - place: bahnhof
+    note: Flocks probe the meadows from spring to autumn.
+  - place: park
+    note: Nests in old trees and sings from the treetops.
+  - place: karpfenwinkel
+    note: Autumn flocks roost in the reed bed.
+sources:
+  - title: "Wikipedia: Common starling"
+    url: https://en.wikipedia.org/wiki/Common_starling
+  - title: "GBIF: Sturnus vulgaris, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/9809229

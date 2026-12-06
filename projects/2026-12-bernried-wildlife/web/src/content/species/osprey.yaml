@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Osprey
+  de: Fischadler
+  deLiteral: fish eagle
+  dePronunciation: FISH-ahd-ler
+  scientific: Pandion haliaetus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Accipitriformes
+  family: Pandionidae
+  familyCommon: Osprey
+  genus: Pandion
+habitats: [lake]
+status: passage
+statusNote: A passage migrant in spring and in August and September.
+size:
+  lengthCm: [50, 66]
+  wingspanCm: [127, 174]
+phenology:
+  present: [3, 4, 7, 9, 10]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [3, 4, 7, 9, 10]
+text:
+  note: A large, long-winged fish hawk, brown above and white below with a dark band through the eye and a kink in the wing. It hovers over the lake and plunges feet first to catch fish. Birds stop over on the way to and from Africa.
+sources:
+  - title: "Wikipedia: Osprey"
+    url: https://en.wikipedia.org/wiki/Osprey
+  - title: "GBIF: Pandion haliaetus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2480726

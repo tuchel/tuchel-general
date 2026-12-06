@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Eurasian Sparrowhawk
+  de: Sperber
+  deNote: "From Old High German sparwāri, \"sparrow eagle\"."
+  dePronunciation: SHPAIR-ber
+  scientific: Accipiter nisus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Accipitriformes
+  family: Accipitridae
+  familyCommon: Hawks, kites and eagles
+  genus: Accipiter
+habitats: [park, forest, meadow]
+status: resident
+statusNote: Resident all year; most often seen from September to March, when northern birds join ours.
+size:
+  lengthCm: [28, 38]
+  wingspanCm: [56, 78]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [9, 10, 11, 12, 1, 2, 3]
+  breeding: [4, 5, 6, 7]
+  voice: [3, 4, 5, 6]
+  passage: [3, 9, 10]
+text:
+  recognise: A small, short-winged hawk with a long, square-tipped tail and long yellow legs. Males are slate-blue above with rusty-barred underparts; females, a quarter larger, are grey-brown with fine dark barring and a pale stripe over the eye.
+  find: Dashing low along hedges and through gardens to surprise small birds, or circling high on spring mornings with a few quick flaps and a glide. A sudden silence at the feeder often means one is close.
+  fact: "The female sparrowhawk can weigh almost twice as much as the male. The pair hunt different prey: he takes tits and finches, she thrushes and pigeons, so they do not compete."
+voiceNote: "A rapid, chattering \"kew-kew-kew\" near the nest; otherwise silent."
+spots:
+  - place: kloster
+    note: Hunts through the village gardens.
+  - place: park
+    note: Hunts along woodland edges and the park.
+  - place: bahnhof
+    note: Low along hedges near the station.
+sources:
+  - title: "Wikipedia: Eurasian sparrowhawk"
+    url: https://en.wikipedia.org/wiki/Eurasian_sparrowhawk
+  - title: "GBIF: Accipiter nisus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2480637

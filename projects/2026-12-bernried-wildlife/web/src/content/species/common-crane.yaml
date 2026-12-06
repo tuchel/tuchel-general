@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Common Crane
+  de: Kranich
+  dePronunciation: KRAH-nikh
+  scientific: Grus grus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Gruiformes
+  family: Gruidae
+  familyCommon: Cranes
+  genus: Grus
+habitats: [meadow]
+status: passage
+statusNote: A passage migrant, mostly in October and November.
+size:
+  lengthCm: [96, 119]
+  wingspanCm: [180, 222]
+phenology:
+  present: [1, 2, 3, 5, 9, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [1, 2, 3, 5, 9, 10, 11, 12]
+text:
+  note: "A tall grey bird with a black-and-white neck, a red crown and a bushy 'tail' of drooping wing feathers. Migrating flocks fly in long lines and Vs, calling loudly; in autumn they increasingly cross southern Bavaria, and some rest on the fields."
+voiceNote: "A loud, trumpeting \"krooh\", carrying for kilometres."
+sources:
+  - title: "Wikipedia: Common crane"
+    url: https://en.wikipedia.org/wiki/Common_crane
+  - title: "GBIF: Grus grus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2474950

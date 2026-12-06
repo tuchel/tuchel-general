@@ -1,0 +1,35 @@
+group: bird
+tier: brief
+names:
+  en: Great Reed Warbler
+  de: Drosselrohrsänger
+  deLiteral: thrush reed singer
+  dePronunciation: DROS-el-rohr-zeng-er
+  scientific: Acrocephalus arundinaceus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Acrocephalidae
+  familyCommon: Reed warblers
+  genus: Acrocephalus
+habitats: [reed]
+status: passage
+statusNote: A rare summer visitor and passage migrant, April to June.
+size:
+  lengthCm: [16, 20]
+  wingspanCm: [24, 29]
+phenology:
+  present: [4, 5, 6]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [4, 5, 6]
+text:
+  note: Thrush-sized, like a giant reed warbler with a heavy bill and a pale stripe over the eye. Its loud, croaking, frog-like song comes from tall reeds over water. It has declined in Bavaria and now turns up only occasionally.
+voiceNote: "A loud, grating \"karra-karra-kreet-kreet-gurk\"."
+sources:
+  - title: "Wikipedia: Great reed warbler"
+    url: https://en.wikipedia.org/wiki/Great_reed_warbler
+  - title: "GBIF: Acrocephalus arundinaceus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2493128

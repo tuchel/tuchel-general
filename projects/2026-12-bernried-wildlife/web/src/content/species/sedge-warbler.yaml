@@ -1,0 +1,33 @@
+group: bird
+tier: brief
+names:
+  en: Sedge Warbler
+  de: Schilfrohrsänger
+  dePronunciation: SHILF-rohr-zeng-er
+  scientific: Acrocephalus schoenobaenus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Acrocephalidae
+  familyCommon: Reed warblers
+  genus: Acrocephalus
+habitats: [reed]
+status: passage
+statusNote: A scarce passage migrant and summer visitor in May and June.
+size:
+  lengthCm: [11.5, 13]
+  wingspanCm: [17, 21]
+phenology:
+  present: [5, 6]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [5, 6]
+text:
+  note: A streaky reed warbler with a bold cream stripe over the eye and a streaked back. It sings an excited, chattering song from reed tops and in short song flights, at the edges of reed beds with bushes and sedge.
+sources:
+  - title: "Wikipedia: Sedge warbler"
+    url: https://en.wikipedia.org/wiki/Sedge_warbler
+  - title: "GBIF: Acrocephalus schoenobaenus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2493129

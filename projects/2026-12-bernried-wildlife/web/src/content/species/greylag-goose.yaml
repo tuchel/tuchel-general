@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Greylag Goose
+  de: Graugans
+  deLiteral: grey goose
+  dePronunciation: GROW-gans
+  scientific: Anser anser
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Anseriformes
+  family: Anatidae
+  familyCommon: Ducks, geese and swans
+  genus: Anser
+habitats: [lake, meadow, reed]
+status: resident
+statusNote: Present all year; numbers rise in late winter and spring.
+size:
+  lengthCm: [74, 84]
+  wingspanCm: [149, 168]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [2, 3, 4]
+  breeding: [3, 4, 5, 6]
+  voice: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  passage: []
+text:
+  recognise: A large, heavy grey-brown goose with a thick orange bill, pink legs and a pale forewing that shows clearly in flight. The neck is thick and the belly pale, with a few dark spots on older birds.
+  find: On the shore, the meadows and the quieter bays, grazing in family groups. Pairs nest at the reed edges in spring and lead goslings along the shore in May and June.
+  fact: "The greylag is the wild ancestor of most European farmyard geese. It was also Konrad Lorenz's subject for imprinting: goslings follow the first moving thing they see, and his famous goslings followed him."
+voiceNote: "A loud, cackling \"aahng-ahng-ahng\", like a farmyard goose."
+spots:
+  - place: karpfenwinkel
+    note: Nests and grazes at the edges of the reed bay.
+  - place: seeshaupt
+    note: Families on the shore and meadows at the south end.
+  - place: bahnhof
+    note: Grazes on the meadows in spring.
+sources:
+  - title: "Wikipedia: Greylag goose"
+    url: https://en.wikipedia.org/wiki/Greylag_goose
+  - title: "GBIF: Anser anser, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2498036

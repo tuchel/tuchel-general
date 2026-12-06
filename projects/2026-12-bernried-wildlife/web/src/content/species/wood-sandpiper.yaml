@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Wood Sandpiper
+  de: Bruchwasserläufer
+  deLiteral: marsh water runner
+  dePronunciation: BROOKH-vas-er-loy-fer
+  scientific: Tringa glareola
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Charadriiformes
+  family: Scolopacidae
+  familyCommon: Sandpipers and snipes
+  genus: Tringa
+habitats: [reed]
+status: passage
+statusNote: A rare passage migrant in summer.
+size:
+  lengthCm: [19, 21]
+  wingspanCm: [56, 57]
+phenology:
+  present: [5, 7, 8]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [5, 7, 8]
+text:
+  note: A slender, speckled sandpiper with a pale eye stripe, yellowish legs and a white rump. It passes from northern bogs to Africa and stops at shallow, muddy pools and flooded meadows.
+sources:
+  - title: "Wikipedia: Wood sandpiper"
+    url: https://en.wikipedia.org/wiki/Wood_sandpiper
+  - title: "GBIF: Tringa glareola, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2481713

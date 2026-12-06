@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Great Grey Shrike
+  de: Raubwürger
+  deLiteral: robber strangler
+  dePronunciation: ROWB-vür-ger
+  scientific: Lanius excubitor
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Laniidae
+  familyCommon: Shrikes
+  genus: Lanius
+habitats: [meadow]
+status: winter
+statusNote: A scarce winter visitor from October to April.
+size:
+  lengthCm: [24, 26]
+  wingspanCm: [30, 36]
+phenology:
+  present: [1, 2, 3, 4, 5, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A thrush-sized, pale grey, black and white bird with a black mask and a long tail, perched upright on the very top of a bush or pole. It hunts voles and small birds over open country and keeps a larder of prey impaled on thorns.
+sources:
+  - title: "Wikipedia: Great grey shrike"
+    url: https://en.wikipedia.org/wiki/Great_grey_shrike
+  - title: "GBIF: Lanius excubitor, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/9444556

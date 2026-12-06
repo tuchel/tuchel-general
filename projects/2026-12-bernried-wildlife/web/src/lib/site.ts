@@ -46,7 +46,10 @@ export const STATUS_LABEL: Record<SpeciesData['status'], string> = {
   summer: 'Summer visitor',
   winter: 'Winter visitor',
   passage: 'Passage migrant',
+  vagrant: 'Rare visitor',
 };
+
+export const isFull = (s: { tier: SpeciesData['tier'] }) => s.tier === 'full';
 
 /** What a species is doing in a given month (1-12), most notable first. */
 export function monthActivity(s: SpeciesData, m: number) {

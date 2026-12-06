@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: European Serin
+  de: Girlitz
+  deNote: The name copies its jingling song.
+  dePronunciation: GEER-lits
+  scientific: Serinus serinus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Fringillidae
+  familyCommon: Finches
+  genus: Serinus
+habitats: [park]
+status: summer
+statusNote: A scarce summer visitor from April to October.
+size:
+  lengthCm: [11, 12]
+  wingspanCm: [18, 20]
+phenology:
+  present: [1, 3, 4, 5, 6, 7, 9, 10, 11]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A tiny, streaky yellow-green finch with a stubby bill and a bright yellow rump. Males sing a fast, jingling, glassy song from treetops and wires in gardens and around the station.
+sources:
+  - title: "Wikipedia: European serin"
+    url: https://en.wikipedia.org/wiki/European_serin
+  - title: "GBIF: Serinus serinus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2494200

@@ -1,0 +1,33 @@
+group: bird
+tier: brief
+names:
+  en: Northern Goshawk
+  de: Habicht
+  dePronunciation: HAH-bikht
+  scientific: Accipiter gentilis
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Accipitriformes
+  family: Accipitridae
+  familyCommon: Hawks, kites and eagles
+  genus: Accipiter
+habitats: [forest]
+status: resident
+statusNote: A scarce resident of the larger woods.
+size:
+  lengthCm: [46, 63]
+  wingspanCm: [89, 122]
+phenology:
+  present: [5, 6, 10]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A big, powerful hawk, like a sparrowhawk scaled up to buzzard size, with a white eyebrow, a fierce orange eye and a heavy chest. It hunts pigeons, crows and squirrels in woods and at their edges, and is more often glimpsed than watched.
+sources:
+  - title: "Wikipedia: Northern goshawk"
+    url: https://en.wikipedia.org/wiki/Northern_goshawk
+  - title: "GBIF: Accipiter gentilis, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2480589

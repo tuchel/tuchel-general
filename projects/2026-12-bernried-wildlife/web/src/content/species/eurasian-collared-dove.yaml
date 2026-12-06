@@ -1,0 +1,42 @@
+group: bird
+names:
+  en: Eurasian Collared Dove
+  de: Türkentaube
+  deLiteral: Turkish dove
+  deNote: It reached Central Europe from the Balkans, then part of the Ottoman world.
+  dePronunciation: TÜR-ken-tow-beh
+  scientific: Streptopelia decaocto
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Columbiformes
+  family: Columbidae
+  familyCommon: Pigeons and doves
+  genus: Streptopelia
+habitats: [park]
+status: resident
+statusNote: Resident around houses and farms all year; never far from people.
+size:
+  lengthCm: [31, 33]
+  wingspanCm: [47, 55]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [3, 4, 5, 6, 7, 8, 9]
+  voice: [2, 3, 4, 5, 6, 7, 8, 9]
+  passage: []
+text:
+  recognise: A slim, pale sandy-grey dove with a narrow black half-collar edged in white on the back of the neck and a dark red eye. The long tail shows broad white corners from below. Lighter and longer-tailed than any pigeon.
+  find: Around houses, farmyards and gardens in the village rather than out in the countryside, often on roof ridges, aerials and wires. It nests almost all year in good conditions, so its cooing carries even on a mild winter day.
+  fact: Around 1930 the collared dove was a bird of the Balkans. By 1956 it was breeding in Britain, having crossed Europe in one of the fastest spreads of any bird, without help from people. The German name remembers where it came from.
+voiceNote: "A three-note \"coo-COOO-coo\" with the stress in the middle, repeated tirelessly; a nasal \"kwurr\" when landing."
+spots:
+  - place: kloster
+    note: Roofs, aerials and gardens in the village.
+  - place: bahnhof
+    note: Farmyards and houses near the station.
+sources:
+  - title: "Wikipedia: Eurasian collared dove"
+    url: https://en.wikipedia.org/wiki/Eurasian_collared_dove
+  - title: "GBIF: Streptopelia decaocto, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2495696

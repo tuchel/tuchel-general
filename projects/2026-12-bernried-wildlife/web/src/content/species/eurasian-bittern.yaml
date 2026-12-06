@@ -1,0 +1,33 @@
+group: bird
+tier: brief
+names:
+  en: Eurasian Bittern
+  de: Rohrdommel
+  dePronunciation: ROHR-dom-el
+  scientific: Botaurus stellaris
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Pelecaniformes
+  family: Ardeidae
+  familyCommon: Herons
+  genus: Botaurus
+habitats: [reed]
+status: winter
+statusNote: A rare winter visitor to the reed beds.
+size:
+  lengthCm: [69, 81]
+  wingspanCm: [100, 130]
+phenology:
+  present: [1, 2, 3, 6, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A heavy, golden-brown heron streaked like dry reeds. When alarmed it freezes with its bill pointing skyward and sways with the stems. Its booming song, heard from far off in spring, belongs to larger reed beds than those here.
+sources:
+  - title: "Wikipedia: Eurasian bittern"
+    url: https://en.wikipedia.org/wiki/Eurasian_bittern
+  - title: "GBIF: Botaurus stellaris, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2480910

@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: Little Gull
+  de: Zwergmöwe
+  deLiteral: dwarf gull
+  dePronunciation: TSVAIRK-mö-veh
+  scientific: Hydrocoloeus minutus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Charadriiformes
+  family: Laridae
+  familyCommon: Gulls and terns
+  genus: Hydrocoloeus
+habitats: [lake]
+status: passage
+statusNote: A passage migrant, mostly in October and November; a few in spring.
+size:
+  lengthCm: [25, 30]
+  wingspanCm: [70, 78]
+phenology:
+  present: [3, 4, 5, 9, 10, 11, 12]
+  peak: [10, 11]
+  breeding: []
+  voice: []
+  passage: [4, 5, 10, 11]
+text:
+  recognise: The smallest gull in the world, tern-like in its flight. Adults are pale grey with rounded, all-pale wingtips and dark underwings. Young birds have a black W pattern across the upper wings.
+  find: Over the open lake in autumn, picking insects and small fish from the surface in buoyant, dipping flight like a tern, often a long way out.
+  fact: Little gulls breed in the marshes of eastern Europe and Siberia. In autumn they move across Central Europe, and large inland lakes serve as resting places on the way.
+voiceNote: "A short, nasal \"kek-kek\"."
+spots:
+  - place: steg
+    note: Over open water off the jetty in autumn.
+  - place: seeshaupt
+    note: Feeding over the south end of the lake.
+sources:
+  - title: "Wikipedia: Little gull"
+    url: https://en.wikipedia.org/wiki/Little_gull
+  - title: "GBIF: Hydrocoloeus minutus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/6065841

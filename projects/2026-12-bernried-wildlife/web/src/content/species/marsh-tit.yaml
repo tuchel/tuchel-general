@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: Marsh Tit
+  de: Sumpfmeise
+  deLiteral: marsh tit
+  dePronunciation: ZUMPF-my-zeh
+  scientific: Poecile palustris
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Paridae
+  familyCommon: Tits
+  genus: Poecile
+habitats: [park, forest]
+status: resident
+statusNote: Resident all year in old deciduous woods; pairs stay on territory year-round.
+size:
+  lengthCm: [11.5, 12]
+  wingspanCm: [18, 19]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [4, 5, 6]
+  voice: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  passage: []
+text:
+  recognise: A neat brown-grey tit with a glossy black cap, a small black chin, pale cheeks and no wing bar. Almost identical to the willow tit; the call is the surest difference.
+  find: In the old oaks and beeches of the park and the Höhenried grounds, often with the winter tit flocks. Despite its name it does not need a marsh.
+  fact: Marsh tits pair for life and defend the same territory all year. Like coal tits they store food, and they remember where for days.
+voiceNote: "An explosive, sneezing \"pitchoo\", often followed by a scolding \"dee-dee-dee\"."
+spots:
+  - place: park
+    note: Old deciduous trees in the park.
+  - place: buchheim
+    note: Mature trees in the Höhenried grounds.
+sources:
+  - title: "Wikipedia: Marsh tit"
+    url: https://en.wikipedia.org/wiki/Marsh_tit
+  - title: "GBIF: Poecile palustris, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2487843

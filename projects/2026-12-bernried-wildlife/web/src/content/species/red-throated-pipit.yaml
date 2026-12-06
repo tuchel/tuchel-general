@@ -1,0 +1,35 @@
+group: bird
+tier: brief
+names:
+  en: Red-throated Pipit
+  de: Rotkehlpieper
+  deLiteral: red-throat piper
+  dePronunciation: ROHT-kail-pee-per
+  scientific: Anthus cervinus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Motacillidae
+  familyCommon: Wagtails and pipits
+  genus: Anthus
+habitats: [meadow]
+status: passage
+statusNote: A scarce passage migrant, mostly in late September and October.
+size:
+  lengthCm: [14, 15]
+  wingspanCm: [25, 27]
+phenology:
+  present: [5, 9, 10]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [5, 9, 10]
+text:
+  note: A boldly streaked pipit with a brick-red throat and face in spring and a heavily striped back in autumn. It breeds on the Arctic tundra and passes Central Europe on the way to Africa, best found by its call as it flies over wet meadows.
+voiceNote: "A thin, drawn-out, explosive \"pseeeh\"."
+sources:
+  - title: "Wikipedia: Red-throated pipit"
+    url: https://en.wikipedia.org/wiki/Red-throated_pipit
+  - title: "GBIF: Anthus cervinus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2490283

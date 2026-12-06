@@ -6,7 +6,8 @@ void transition; // keeps selection.transition() in the bundle
 interface Node { name: string; rank: string; common?: string; id?: string; de?: string; en?: string; img?: string; children?: Node[] }
 type P = HierarchyPointNode<Node>;
 
-const R = 380; // radius of the species ring
+const MIN_R = 380; // smallest radius of the species ring
+const LEAF_GAP = 31; // px between neighbouring medallions on the ring
 const RING: Record<string, number> = { class: 0, order: 0.42, family: 0.66, genus: 0.84, species: 1 };
 const SVGNS = 'http://www.w3.org/2000/svg';
 
@@ -19,7 +20,11 @@ export function initTree(reduced: boolean) {
   const captionIdle = caption?.innerHTML ?? '';
 
   const root = hierarchy(data);
-  cluster<Node>().size([Math.PI * 2, R]).separation((a, b) => (a.parent === b.parent ? 1 : a.parent?.parent === b.parent?.parent ? 1.25 : a.parent?.parent?.parent === b.parent?.parent?.parent ? 1.6 : 3))(root);
+  cluster<Node>().size([Math.PI * 2, 1]).separation((a, b) => (a.parent === b.parent ? 1 : a.parent?.parent === b.parent?.parent ? 1.25 : a.parent?.parent?.parent === b.parent?.parent?.parent ? 1.6 : 3))(root);
+  // The ring grows with the number of species so medallions never overlap.
+  const angles = root.leaves().map((l) => (l as P).x).sort((a, b) => a - b);
+  const minGap = Math.min(...angles.slice(1).map((a, i) => a - angles[i]));
+  const R = Math.max(MIN_R, Math.ceil(LEAF_GAP / minGap));
   const nodes = root.descendants() as P[];
   nodes.forEach((n) => { n.y = R * (RING[n.data.rank] ?? 1); n.x += 0.06; });
   const xy = (n: { x: number; y: number }) => [Math.sin(n.x) * n.y, -Math.cos(n.x) * n.y];
@@ -108,7 +113,7 @@ export function initTree(reduced: boolean) {
   const size = () => host.getBoundingClientRect();
   const extent = R + 178;
   const fit = () => { const r = size(); const k = Math.min(r.width, r.height - 30) / (extent * 2); return zoomIdentity.translate(r.width / 2, (r.height - 30) / 2 + 4).scale(k); };
-  const z: ZoomBehavior<SVGSVGElement, unknown> = zoom<SVGSVGElement, unknown>().scaleExtent([0.25, 5]).on('zoom', (ev) => {
+  const z: ZoomBehavior<SVGSVGElement, unknown> = zoom<SVGSVGElement, unknown>().scaleExtent([0.15, 5]).on('zoom', (ev) => {
     view.attr('transform', ev.transform.toString());
     host.classList.toggle('is-close', ev.transform.k >= 1.25);
     host.classList.toggle('is-far', ev.transform.k < 0.62);
@@ -119,7 +124,7 @@ export function initTree(reduced: boolean) {
   const focusOn = (d: P, k = 1.7) => { const r = size(); const [x, y] = xy({ x: d.x, y: d.y * 0.86 }); go(zoomIdentity.translate(r.width / 2 - x * k, (r.height - 30) / 2 - y * k).scale(k)); };
 
   // Phones open closer in, on the heart of the tree; wide screens show all of it.
-  const start = () => { const f = fit(); if (f.k >= 0.55) return f; const r = size(); const k = 0.62; return zoomIdentity.translate(r.width / 2, (r.height - 30) / 2).scale(k); };
+  const start = () => { const f = fit(); if (size().width >= 700) return f; const r = size(); const k = 0.62; return zoomIdentity.translate(r.width / 2, (r.height - 30) / 2).scale(k); };
   svg.call(z.transform as any, start());
 
   document.querySelectorAll<HTMLButtonElement>('[data-tree-zoom]').forEach((b) => b.addEventListener('click', () => (reduced ? svg.call(z.scaleBy as any, Number(b.dataset.treeZoom)) : svg.transition().duration(350).call(z.scaleBy as any, Number(b.dataset.treeZoom)))));

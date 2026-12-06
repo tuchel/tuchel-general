@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Dunlin
+  de: Alpenstrandläufer
+  deLiteral: alpine beach runner
+  dePronunciation: AL-pen-shtrant-loy-fer
+  scientific: Calidris alpina
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Charadriiformes
+  family: Scolopacidae
+  familyCommon: Sandpipers and snipes
+  genus: Calidris
+habitats: [lake]
+status: passage
+statusNote: A rare passage migrant, mostly in autumn.
+size:
+  lengthCm: [16, 22]
+  wingspanCm: [33, 40]
+phenology:
+  present: [8, 10, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [8, 10, 12]
+text:
+  note: A small, busy wader with a slightly down-curved bill. In spring it has a black belly patch; in autumn and winter it is plain grey-brown above and white below. Occasional birds feed on muddy margins when the lake level is low.
+sources:
+  - title: "Wikipedia: Dunlin"
+    url: https://en.wikipedia.org/wiki/Dunlin
+  - title: "GBIF: Calidris alpina, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2481759

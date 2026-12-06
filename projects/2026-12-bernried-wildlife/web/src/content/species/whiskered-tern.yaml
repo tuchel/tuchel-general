@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Whiskered Tern
+  de: Weißbart-Seeschwalbe
+  deLiteral: white-beard sea swallow
+  dePronunciation: VICE-bart-zay-shvahl-beh
+  scientific: Chlidonias hybrida
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Charadriiformes
+  family: Laridae
+  familyCommon: Gulls and terns
+  genus: Chlidonias
+habitats: [lake]
+status: passage
+statusNote: A rare passage migrant in spring and summer.
+size:
+  lengthCm: [23, 29]
+  wingspanCm: [64, 70]
+phenology:
+  present: [4, 5, 7]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [4, 5, 7]
+text:
+  note: "A marsh tern with a black cap, dark grey underparts and a white cheek stripe, the 'whisker', between the two. Like the black tern it dips to the surface for food. It breeds in eastern and southern Europe and is a rare guest over the lake in May and June."
+sources:
+  - title: "Wikipedia: Whiskered tern"
+    url: https://en.wikipedia.org/wiki/Whiskered_tern
+  - title: "GBIF: Chlidonias hybrida, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2481121

@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: Great Northern Loon
+  de: Eistaucher
+  deLiteral: ice diver
+  dePronunciation: ICE-tow-kher
+  scientific: Gavia immer
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Gaviiformes
+  family: Gaviidae
+  familyCommon: Loons
+  genus: Gavia
+habitats: [lake]
+status: winter
+statusNote: A scarce but regular winter visitor from November to April.
+size:
+  lengthCm: [73, 88]
+  wingspanCm: [122, 148]
+phenology:
+  present: [1, 2, 3, 4, 10, 11, 12]
+  peak: [12, 1, 2]
+  breeding: []
+  voice: []
+  passage: [11, 4]
+text:
+  recognise: A big, heavy loon, the size of a cormorant, with a thick dagger bill, a steep forehead and a blocky head. In winter it is dark above and white below, with a dark half-collar on the neck and a pale ring around the eye.
+  find: Far out on the lake in winter, among the much commoner black-throated loons. It looks larger and thicker-necked, with a heavier bill. A telescope from the jetty or from the Seeshaupt shore is needed.
+  fact: Loons have solid, heavy bones, unlike most birds, which helps them dive. Great northern loons can reach depths of 60 metres and stay under for more than a minute.
+voiceNote: Silent in winter; the famous wailing call belongs to its northern breeding lakes.
+spots:
+  - place: steg
+    note: Scan the open lake from the jetty.
+  - place: seeshaupt
+    note: Open water off the south end.
+sources:
+  - title: "Wikipedia: Common loon"
+    url: https://en.wikipedia.org/wiki/Common_loon
+  - title: "GBIF: Gavia immer, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2481962

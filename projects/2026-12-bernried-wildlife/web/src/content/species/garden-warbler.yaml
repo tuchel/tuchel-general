@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: Garden Warbler
+  de: Gartengrasmücke
+  deNote: "Grasmücke has nothing to do with gnats (Mücken): it comes from Old High German words for \"grey\" and \"slip through\"."
+  dePronunciation: GAR-ten-grahs-mü-keh
+  scientific: Sylvia borin
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Sylviidae
+  familyCommon: Sylviid warblers
+  genus: Sylvia
+habitats: [forest, park]
+status: summer
+statusNote: Present from late April to September.
+size:
+  lengthCm: [13, 14.5]
+  wingspanCm: [20, 24.5]
+phenology:
+  present: [4, 5, 6, 7, 8, 9]
+  peak: [5]
+  breeding: [5, 6, 7]
+  voice: [5, 6, 7]
+  passage: [4, 8, 9]
+text:
+  recognise: "Famously featureless: plain grey-brown above, buff-white below, with a round head, a short stubby bill and a gentle face. No stripes, no bars. A blackcap without the cap."
+  find: In dense, scrubby woodland edges, clearings and overgrown hedges, especially near the Seeseiten shore. It skulks; the long, even song from inside a bush is the best clue.
+  fact: Before migrating, garden warblers almost double their weight on berries and fruit, then fly to Africa, crossing the Sahara in a few long flights.
+voiceNote: "A long, even, rich warble, flowing and fast, without the blackcap's loud ending."
+spots:
+  - place: seeseiten
+    note: Scrub and clearings along the forest shore.
+  - place: park
+    note: Dense undergrowth in the park.
+sources:
+  - title: "Wikipedia: Garden warbler"
+    url: https://en.wikipedia.org/wiki/Garden_warbler
+  - title: "GBIF: Sylvia borin, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2492942

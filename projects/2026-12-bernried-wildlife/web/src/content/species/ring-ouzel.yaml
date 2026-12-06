@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Ring Ouzel
+  de: Ringdrossel
+  deLiteral: ring thrush
+  dePronunciation: RING-dros-el
+  scientific: Turdus torquatus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Turdidae
+  familyCommon: Thrushes
+  genus: Turdus
+habitats: [meadow]
+status: passage
+statusNote: A scarce passage migrant in October.
+size:
+  lengthCm: [23, 26]
+  wingspanCm: [38, 42]
+phenology:
+  present: [10]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [10]
+text:
+  note: Like a blackbird with a white crescent across the breast and pale edges to the wing feathers. It breeds in the Alps above the tree line and appears in the lowlands only on passage, mostly in October, on meadows and in berry bushes.
+sources:
+  - title: "Wikipedia: Ring ouzel"
+    url: https://en.wikipedia.org/wiki/Ring_ouzel
+  - title: "GBIF: Turdus torquatus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/7865305

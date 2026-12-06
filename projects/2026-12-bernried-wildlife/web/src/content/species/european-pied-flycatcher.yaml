@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: European Pied Flycatcher
+  de: Trauerschnäpper
+  deLiteral: mourning snapper
+  dePronunciation: TROW-er-shnep-er
+  scientific: Ficedula hypoleuca
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Muscicapidae
+  familyCommon: Chats and flycatchers
+  genus: Ficedula
+habitats: [park, forest]
+status: passage
+statusNote: A passage migrant in April-May and August-September; a few breed.
+size:
+  lengthCm: [12, 13.5]
+  wingspanCm: [21, 24]
+phenology:
+  present: [4, 5, 6, 8, 9, 10]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [4, 5, 6, 8, 9, 10]
+text:
+  note: A small, active flycatcher. Spring males are black and white with a white patch on the forehead and the wing; females and autumn birds are brown with the same white wing patch. It nests in tree holes and nest boxes in old deciduous woods.
+sources:
+  - title: "Wikipedia: European pied flycatcher"
+    url: https://en.wikipedia.org/wiki/European_pied_flycatcher
+  - title: "GBIF: Ficedula hypoleuca, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2492606

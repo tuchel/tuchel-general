@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Greater White-fronted Goose
+  de: Blässgans
+  deLiteral: blaze goose
+  dePronunciation: BLESS-gans
+  scientific: Anser albifrons
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Anseriformes
+  family: Anatidae
+  familyCommon: Ducks, geese and swans
+  genus: Anser
+habitats: [meadow, lake]
+status: winter
+statusNote: An occasional winter visitor, mostly from December to February.
+size:
+  lengthCm: [64, 78]
+  wingspanCm: [130, 165]
+phenology:
+  present: [1, 2, 3, 5, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A grey-brown goose with a white blaze around the base of a pink bill and bold black bars across the belly of adults. Arctic breeders that winter in large flocks in northern Germany and the Netherlands; a few reach the Bavarian lakes in cold winters, often with greylags.
+sources:
+  - title: "Wikipedia: Greater white-fronted goose"
+    url: https://en.wikipedia.org/wiki/Greater_white-fronted_goose
+  - title: "GBIF: Anser albifrons, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2498017
