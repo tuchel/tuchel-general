@@ -44,7 +44,7 @@ function initSearch() {
   let entries: Entry[] | null = null; let sel = 0, shown: Entry[] = [];
   const render = () => {
     const dlg = dialog(); if (!dlg) return;
-    entries ??= JSON.parse(document.getElementById('search-index')?.textContent || '[]') as Entry[];
+    if (!entries) return;
     const input = dlg.querySelector('input')!, list = dlg.querySelector('ul')!;
     const q = norm(input.value.trim());
     const scored = entries.map((e) => {
@@ -65,7 +65,11 @@ function initSearch() {
       : `<li class="empty">Nothing in the journal under that name yet.</li>`;
     list.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
   };
-  const open = () => { const dlg = dialog(); if (!dlg || dlg.open) return; dlg.showModal(); const input = dlg.querySelector('input')!; input.value = ''; sel = 0; render(); input.focus(); };
+  const open = () => {
+    const dlg = dialog(); if (!dlg || dlg.open) return; dlg.showModal(); const input = dlg.querySelector('input')!; input.value = ''; sel = 0; render(); input.focus();
+    // The index is fetched the first time search opens, not carried by every page.
+    if (!entries) fetch(`${base()}search.json`).then((r) => r.json()).then((d: Entry[]) => { entries = d; render(); }).catch(() => {});
+  };
   document.addEventListener('click', (ev) => {
     const t = ev.target as HTMLElement; const dlg = dialog();
     if (t.closest('[data-search-open]')) open();
