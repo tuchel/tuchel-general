@@ -47,6 +47,35 @@ export function initScene(reduced: boolean) {
     spots.forEach((h) => h.classList.toggle('is-near', h === best));
   };
   near(); scroller?.addEventListener('scroll', near, { passive: true });
+  // The birds on the plate answer back: a press makes the bird move, plays its call and raises its name with a way in.
+  const react: Record<string, () => void> = {};
+  const castEl = wrap.querySelector<HTMLElement>('[data-cast]'), card = wrap.querySelector<HTMLElement>('[data-bird-card]'), box = wrap.querySelector<HTMLElement>('.scene-box');
+  if (castEl && card && box) {
+    const cast: { sel: string; id: string; en: string; de: string; audio: string }[] = JSON.parse(castEl.dataset.cast || '[]');
+    const voice = new Audio(); let hide = 0;
+    const off = () => { voice.pause(); card.classList.remove('is-up'); };
+    document.addEventListener('astro:before-swap', off, { once: true });
+    const call = (c: (typeof cast)[number], el: SVGGraphicsElement) => {
+      react[c.sel]?.();
+      const r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+      card.querySelector('[data-bird-en]')!.textContent = c.en; card.querySelector('[data-bird-de]')!.textContent = c.de;
+      card.querySelector<HTMLAnchorElement>('[data-bird-link]')!.href = `${document.body.dataset.base ?? '/'}species/#${c.id}`;
+      card.hidden = false;
+      card.style.left = `${Math.min(Math.max(r.left + r.width / 2 - b.left, 90), b.width - 90)}px`; card.style.top = `${Math.max(r.top - b.top, 70)}px`;
+      requestAnimationFrame(() => card.classList.add('is-up'));
+      if (c.audio) { voice.src = c.audio; voice.currentTime = 0; voice.play().catch(() => {}); }
+      clearTimeout(hide); hide = window.setTimeout(() => card.classList.remove('is-up'), 9000);
+    };
+    for (const c of cast) {
+      const el = svg.querySelector<SVGGraphicsElement>(c.sel); if (!el) continue;
+      const bb = el.getBBox(), hit = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      hit.setAttribute('x', String(bb.x - 10)); hit.setAttribute('y', String(bb.y - 10)); hit.setAttribute('width', String(bb.width + 20)); hit.setAttribute('height', String(bb.height + 20)); hit.setAttribute('fill', 'transparent');
+      el.appendChild(hit); el.style.cursor = 'pointer'; el.style.pointerEvents = 'all';
+      el.addEventListener('click', (ev) => { ev.stopPropagation(); call(c, el); });
+      castEl.querySelector(`[data-bird-btn="${c.sel}"]`)?.addEventListener('click', () => call(c, el));
+    }
+    wrap.addEventListener('click', (ev) => { if (!(ev.target as HTMLElement).closest('[data-bird-card]')) off(); });
+  }
   wrap.classList.add('is-live'); // lifts the pre-script hold on the layers (see index.astro)
   if (reduced) { wrap.classList.add('is-in'); return; }
 
@@ -83,8 +112,10 @@ export function initScene(reduced: boolean) {
     const grebe = svg.querySelector<SVGGElement>('.grebe')!, body = grebe.querySelector('.grebe-body')!, rings = grebe.querySelectorAll('.ring');
     const places = [[470, 640], [560, 600], [420, 690], [650, 640], [520, 660]]; let gi = 0;
     const ripple = (targets: NodeListOf<Element> | Element[]) => gsap.fromTo(targets, { attr: { rx: 6, ry: 1.2 }, opacity: 0.9 }, { attr: { rx: 46, ry: 7 }, opacity: 0, duration: 2.2, ease: 'power1.out', stagger: 0.45 });
-    const dive = () => {
-      const tl = gsap.timeline({ onComplete: () => gsap.delayedCall(5 + Math.random() * 6, dive) });
+    let diving = false;
+    const dive = (once = false) => {
+      if (diving) { if (!once) gsap.delayedCall(6, dive); return; } diving = true;
+      const tl = gsap.timeline({ onComplete: () => { diving = false; if (!once) gsap.delayedCall(5 + Math.random() * 6, dive); } });
       tl.to(body, { rotation: 28, y: 10, opacity: 0, duration: 0.55, ease: 'power2.in', transformOrigin: '50% 50%' })
         .add(() => { ripple(rings); }, '<0.25')
         .add(() => { gi = (gi + 1 + Math.floor(Math.random() * 3)) % places.length; gsap.set(grebe, { x: places[gi][0], y: places[gi][1] }); }, '+=3.4')
@@ -112,8 +143,10 @@ export function initScene(reduced: boolean) {
     // The kingfisher: mostly still, a bob of the head, and once in a while a dive.
     const kf = svg.querySelector<SVGGElement>('.kingfisher')!, splash = svg.querySelectorAll('.splash .ring');
     gsap.to(kf, { y: '-=1.6', duration: 0.25, ease: 'power1.inOut', yoyo: true, repeat: -1, repeatDelay: 2.4 });
-    const plunge = () => {
-      const tl = gsap.timeline({ onComplete: () => gsap.delayedCall(16 + Math.random() * 14, plunge) });
+    let plunging = false;
+    const plunge = (once = false) => {
+      if (plunging) { if (!once) gsap.delayedCall(12, plunge); return; } plunging = true;
+      const tl = gsap.timeline({ onComplete: () => { plunging = false; if (!once) gsap.delayedCall(16 + Math.random() * 14, plunge); } });
       tl.to(kf, { x: 700, y: 846, rotation: 70, duration: 0.42, ease: 'power2.in', transformOrigin: '50% 50%' })
         .set(kf, { opacity: 0 })
         .add(() => { ripple(splash as any); })
@@ -126,6 +159,18 @@ export function initScene(reduced: boolean) {
     gsap.to('.woodpecker', { y: '-=46', duration: 7, ease: 'steps(9)', yoyo: true, repeat: -1, repeatDelay: 3 });
     // The heron shifts its weight.
     gsap.to('.heron', { rotation: -2.5, transformOrigin: '40% 100%', duration: 5, ease: 'sine.inOut', yoyo: true, repeat: -1, repeatDelay: 4 });
+
+    // What each bird does when pressed.
+    const hop = (sel: string, vars: gsap.TweenVars) => () => gsap.to(sel, { ...vars, yoyo: true, repeat: 1, overwrite: 'auto' });
+    react['.kingfisher'] = () => plunge(true);
+    react['.grebe'] = () => dive(true);
+    react['.heron'] = hop('.heron', { rotation: -9, duration: 0.5, ease: 'power2.out', transformOrigin: '40% 100%' });
+    react['.swan-a'] = hop('.swan-a use', { rotation: -7, y: -5, duration: 0.6, ease: 'sine.inOut', transformOrigin: '50% 100%' });
+    react['.swan-b'] = hop('.swan-b use', { rotation: -7, y: -4, duration: 0.6, ease: 'sine.inOut', transformOrigin: '50% 100%' });
+    react['.woodpecker'] = () => gsap.fromTo('.woodpecker use', { x: 0 }, { x: -2.2, duration: 0.035, ease: 'none', yoyo: true, repeat: 23 });
+    react['.kite'] = hop('.kite use', { scale: 1.5, rotation: -18, duration: 0.9, ease: 'sine.inOut', transformOrigin: '50% 50%' });
+    react['.post-gull'] = hop('.post-gull', { y: '-=9', rotation: -8, duration: 0.3, ease: 'power2.out', transformOrigin: '50% 100%' });
+    react['.raft'] = hop('.raft', { y: -3, duration: 0.25, ease: 'sine.inOut' });
 
     // Parallax: layers shift with the pointer, the near ones most.
     const setters = layers.map((l) => ({ d: Number(l.dataset.depth) || 0, x: gsap.quickTo(l, 'x', { duration: 1.4, ease: 'power3.out' }), y: gsap.quickTo(l, 'y', { duration: 1.4, ease: 'power3.out' }) }));
