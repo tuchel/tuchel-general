@@ -81,24 +81,35 @@ const count = (id: string) => species.filter((s) => s.habitats.includes(id as an
 
 <style>
   .scene { position: relative; border-bottom: 1px solid var(--rule); background: #efe4cb; overflow: hidden; }
-  .scene-box { position: relative; width: min(100vw, calc((100vh - 4.6rem) * 16 / 9)); min-width: min(100vw, 60rem); aspect-ratio: 16 / 9; margin-inline: auto; overflow: hidden; }
+  .scene-box { position: relative; width: min(100vw, calc((100vh - 4.6rem) * 16 / 9)); min-width: min(100vw, 60rem); aspect-ratio: 16 / 9; margin-inline: auto; overflow: hidden; container-type: inline-size; --fade: min(7rem, max(0px, (100vw - (100vh - 4.6rem) * 16 / 9) / 2)); }
+  /* Until the plate's script arrives the layers wait unseen, so the plate assembles once instead of
+     showing finished, vanishing and assembling. If the script never arrives they appear on their own. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not(.no-js)) .scene:not(.is-live) :global([data-depth]) { opacity: 0; animation: scene-late 0.8s 5s forwards; }
+  }
+  @keyframes scene-late { to { opacity: 1; } }
+  /* Where the window is wider than the plate, its edges dissolve into the paper. */
+  .scene-box::before, .scene-box::after { content: ''; position: absolute; top: 0; bottom: 0; width: var(--fade); z-index: 1; pointer-events: none; }
+  .scene-box::before { left: 0; background: linear-gradient(90deg, #efe4cb, transparent); }
+  .scene-box::after { right: 0; background: linear-gradient(270deg, #efe4cb, transparent); }
   .scene-title { position: absolute; left: 50%; top: 5.2%; transform: translateX(-50%); width: min(44%, 36rem); text-align: center; pointer-events: none; }
-  .scene-title h1 { font-size: clamp(2.6rem, 6.2vw, 5.6rem); margin: 0.3rem 0 0.4rem; letter-spacing: -0.01em; }
-  .scene-title .sub { font-family: var(--display); font-style: italic; font-size: clamp(0.95rem, 1.45vw, 1.3rem); line-height: 1.3; color: var(--ink-soft); margin: 0; text-shadow: 0 0 6px #f3e9d2, 0 0 6px #f3e9d2, 0 0 12px #f3e9d2; }
+  .scene-title h1 { font-size: clamp(2.6rem, 6.2cqw, 5.6rem); white-space: nowrap; margin: 0.3rem 0 0.4rem; letter-spacing: -0.01em; }
+  .scene-title .sub { font-family: var(--display); font-style: italic; font-size: clamp(0.95rem, 1.45cqw, 1.3rem); line-height: 1.3; color: var(--ink-soft); margin: 0; text-shadow: 0 0 6px #f3e9d2, 0 0 6px #f3e9d2, 0 0 12px #f3e9d2; }
   .scene-title > * { opacity: 0; transform: translateY(8px); transition: opacity 1.4s var(--ease) 0.5s, transform 1.4s var(--ease) 0.5s; }
   .scene-title h1 { transition-delay: 0.7s; }
   .scene-title .sub { transition-delay: 1s; }
   :global(.scene.is-in) .scene-title > *, :global(.no-js) .scene-title > * { opacity: 1; transform: none; }
 
-  .hotspot { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 0.35rem; text-decoration: none; color: var(--ink); opacity: 0; transition: opacity 0.9s var(--ease) calc(1.5s + var(--i) * 0.16s); }
+  @container (max-width: 1000px) { .scene-title { width: 66%; top: 3.5%; } .scene-title .cta { display: none; } }
+  .hotspot { position: absolute; z-index: 2; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 0.35rem; text-decoration: none; color: var(--ink); opacity: 0; transition: opacity 0.9s var(--ease) calc(1.5s + var(--i) * 0.16s); }
   :global(.scene.is-in) .hotspot, :global(.no-js) .hotspot { opacity: 1; }
   .pin { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--rust-deep); border: 2px solid var(--paper-light); box-shadow: 0 0 0 1px var(--ink); position: relative; order: 2; }
   .pin::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 1px solid var(--rust-deep); animation: pulse 3.4s var(--ease) infinite; animation-delay: calc(var(--i) * 0.6s); }
   @keyframes nudge { 0%, 60%, 100% { transform: none; } 30% { transform: translateX(5px); } }
   @keyframes pulse { 0% { transform: scale(1); opacity: 0.9; } 70%, 100% { transform: scale(3.2); opacity: 0; } }
   .tag { order: 1; background: color-mix(in srgb, var(--paper-light) 92%, transparent); border: 1px solid rgba(43, 36, 28, 0.55); padding: 0.26rem 0.85rem 0.34rem; margin-bottom: 0.2rem; text-align: center; line-height: 1.12; box-shadow: 0 0 0 3px color-mix(in srgb, var(--paper-light) 92%, transparent), 0 0 0 4px rgba(43, 36, 28, 0.55), 3px 6px 10px -3px rgba(43, 36, 28, 0.45); transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background 0.2s; white-space: nowrap; }
-  .tag b { display: block; font-family: var(--display); font-size: clamp(0.95rem, 1.35vw, 1.3rem); font-weight: 600; }
-  .tag i { display: block; font-family: var(--display); font-size: clamp(0.8rem, 1vw, 1rem); color: var(--rust-deep); font-weight: 500; }
+  .tag b { display: block; font-family: var(--display); font-size: clamp(0.95rem, 1.35cqw, 1.3rem); font-weight: 600; }
+  .tag i { display: block; font-family: var(--display); font-size: clamp(0.8rem, 1cqw, 1rem); color: var(--rust-deep); font-weight: 500; }
   .hotspot:hover .tag, .hotspot:focus-visible .tag { transform: translateY(-3px); box-shadow: 0 0 0 3px var(--paper-light), 0 0 0 4px var(--rust-deep), 4px 12px 16px -5px rgba(43, 36, 28, 0.5); background: var(--paper-light); }
   .phone-title { display: none; text-align: center; padding: 1.5rem var(--gutter) 1.1rem; background: var(--paper); border-bottom: 1px solid var(--rule); }
   .phone-title h1 { font-size: clamp(2.7rem, 13vw, 3.6rem); margin: 0.35rem 0 0.45rem; letter-spacing: -0.01em; }

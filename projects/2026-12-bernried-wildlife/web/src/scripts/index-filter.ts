@@ -9,7 +9,9 @@ export function initIndex() {
   const none = root.querySelector<HTMLElement>('.none')!;
   const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-habitat]'));
   const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  let habitat = new URLSearchParams(location.search).get('habitat') ?? '';
+  const asked = new URLSearchParams(location.search);
+  let habitat = asked.get('habitat') ?? '';
+  if (asked.get('q')) input.value = asked.get('q')!;
   const apply = () => {
     const q = norm(input.value.trim()); let n = 0;
     for (const li of items) {
@@ -18,6 +20,8 @@ export function initIndex() {
       li.hidden = !ok; if (ok) n++;
     }
     count.textContent = String(n); none.hidden = n > 0;
+    const params = new URLSearchParams(); if (habitat) params.set('habitat', habitat); if (input.value.trim()) params.set('q', input.value.trim());
+    history.replaceState(history.state, '', params.toString() ? `?${params}` : location.pathname);
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.habitat === habitat)));
   };
   const sort = () => {

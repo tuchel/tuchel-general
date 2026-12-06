@@ -49,7 +49,7 @@ const pageTurn = {
   <body data-base={url()}>
     <a class="visually-hidden" href="#main">Skip to content</a>
     <header class="site-head" transition:persist="head">
-      <a class="wordmark" href={url()} aria-label="Bernried Field Journal, home">
+      <a class="wordmark" href={url()}>
         <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="24" cy="24" r="22" stroke-width="1" />
           <circle cx="24" cy="24" r="19.5" stroke-width="0.5" />
@@ -63,7 +63,7 @@ const pageTurn = {
       </a>
       <nav class="site-nav" aria-label="Main">
         {nav.map(([id, label, href, short, icon]) => (
-          <a href={href} data-nav={id}>
+          <a href={href} data-nav={id} aria-label={label}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon} />
             <span class="full">{label}</span><span class="short" aria-hidden="true">{short}</span>
           </a>

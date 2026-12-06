@@ -3,7 +3,7 @@ import { url, type Species } from '../lib/site';
 interface Props { species: Species }
 const { species: s } = Astro.props;
 const a = s.audio!;
-const mmss = (t: number) => `0:${String(Math.round(t)).padStart(2, '0')}`;
+const mmss = (t: number) => `${Math.floor(Math.round(t) / 60)}:${String(Math.round(t) % 60).padStart(2, '0')}`;
 ---
 <div class="player" data-audio data-src={url(a.file)} data-duration={a.duration}>
   <button class="play" type="button" aria-label={`Play the voice of the ${s.names.en}`}>

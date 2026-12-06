@@ -82,7 +82,14 @@ async function boot() {
   if (has('[data-scene]')) import('./scene').then((m) => m.initScene(reduced()));
   if (has('[data-audio]')) import('./audio').then((m) => m.initAudio(reduced()));
   if (has('[data-wheel]')) import('./wheel').then((m) => m.initWheels(reduced()));
-  if (has('[data-bavaria-map]')) import('./bavaria').then((m) => m.initBavaria(reduced()));
+  if (has('[data-bavaria-map]')) {
+    // MapLibre is the heaviest script on the site. On a species page the map sits far down the page,
+    // so it loads only as the visitor approaches it.
+    const start = () => import('./bavaria').then((m) => m.initBavaria(reduced()));
+    const el = document.querySelector<HTMLElement>('[data-bavaria-map]')!;
+    if (has('[data-bavaria-picker]') || !('IntersectionObserver' in window)) start();
+    else { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: '900px 0px' }); io.observe(el); }
+  }
   if (has('[data-tree]')) import('./tree').then((m) => m.initTree(reduced()));
   if (has('[data-calendar]')) import('./calendar').then((m) => m.initCalendar(reduced()));
   if (has('[data-localmap]')) import('./localmap').then((m) => m.initLocalMap(reduced()));
