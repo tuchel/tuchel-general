@@ -18,11 +18,12 @@ Version 2: 192 bird species (103 full pages, 89 brief entries), 5 habitats, 12 l
 | --- | --- |
 | Lakeshore plate (animated SVG, GSAP) with habitat hotspots | Done |
 | Habitat chapters | Done (lake, reed bed, park and old trees, forest, meadow and farmland) |
+| Birds scroll (`species/`) | One page with all 192 birds, one spread each: photographs, text, recording, year ribbon, drawn Bavaria map. Orders: season, habitat, family, size, name. Overview grid, listen-as-you-scroll (off until switched on), link per bird (`species/#<id>`) |
 | Species pages | 103 full pages, each with 3 photographs and, for 101 of them, a recording; 14 also carry a plate from Naumann's *Naturgeschichte der Vögel Mitteleuropas* |
 | Brief entries | 89 rarer and passing species: names, a field note, one photograph, year wheel, Bavaria map and relatives. Listed separately on the calendar and habitat pages |
 | Year wheel and month calendar | Done; the calendar opens on the visitor's current month |
 | Local map | Hand-styled SVG; shorelines, reserve outlines and coordinates from OpenStreetMap |
-| Bavaria map | MapLibre with bundled geometry and GBIF occurrence grids; no tiles, no runtime API calls |
+| Bavaria map | Comparison page: MapLibre with bundled geometry and GBIF occurrence grids; no tiles, no runtime API calls. Per-bird maps: SVG outline with dots drawn on a canvas from the same grids |
 | Family tree | Radial D3 tree with zoom and pan, plus the same tree as a list |
 | Search | Header dialog on every page; English, German and scientific names |
 | Credits | Generated from the media manifest |

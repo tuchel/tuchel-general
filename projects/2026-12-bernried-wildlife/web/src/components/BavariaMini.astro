@@ -1,0 +1,18 @@
+---
+/** A small drawn map of Bavaria. The occurrence dots are laid on in the browser as the map comes into view. */
+import { BAV_H } from '../lib/bavproj';
+interface Props { id: string; name: string; records: number }
+const { id, name, records } = Astro.props;
+const vb = `-3 -3 206 ${(BAV_H + 6).toFixed(1)}`;
+---
+<div class="bavmini" data-minimap data-species={id} role="img" aria-label={`Bavaria: ${records.toLocaleString('en-US')} records of the ${name} since 2000`} style={`aspect-ratio:206/${(BAV_H + 6).toFixed(1)}`}>
+  <svg viewBox={vb} aria-hidden="true"><use href="#bav-map" /></svg>
+  <canvas aria-hidden="true"></canvas>
+  <svg viewBox={vb} aria-hidden="true"><use href="#bav-home" /></svg>
+</div>
+<style>
+  .bavmini { position: relative; width: 100%; }
+  .bavmini > * { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .bavmini canvas { opacity: 0; transition: opacity 0.9s var(--ease); }
+  :global(.bavmini.is-drawn) canvas { opacity: 1; }
+</style>

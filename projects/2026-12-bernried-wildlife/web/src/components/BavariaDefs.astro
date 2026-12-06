@@ -1,0 +1,36 @@
+---
+/** The outline of Bavaria, its lakes and larger rivers, drawn once per page; every small map refers to it. */
+import geo from '../data/geo.json';
+import places from '../../../data/places.json';
+import { BAV_H, project } from '../lib/bavproj';
+const g = geo as any;
+const f = (n: number) => n.toFixed(1);
+const path = (pts: number[][], close = false) => {
+  let last = ''; const out: string[] = [];
+  for (const [lon, lat] of pts) { const [x, y] = project(lon, lat); const s = `${f(x)} ${f(y)}`; if (s !== last) out.push(s); last = s; }
+  return 'M' + out.join('L') + (close ? 'Z' : '');
+};
+const outline = path(g.bavaria[0][0], true);
+const rivers = g.rivers.map((r: any) => path(r.line)).join('');
+const lakes = g.lakes.map((l: any) => path(l.ring, true)).join('');
+const [hx, hy] = project((places as any).bernried.lon, (places as any).bernried.lat);
+---
+<svg class="bav-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="bav-clip"><path d={outline} /></clipPath>
+    <symbol id="bav-map" viewBox={`-3 -3 206 ${f(BAV_H + 6)}`}>
+      <path d={outline} fill="#f8f2e2" stroke="#2b241c" stroke-width="0.9" stroke-linejoin="round" />
+      <g clip-path="url(#bav-clip)">
+        <path d={rivers} fill="none" stroke="#5d8088" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+        <path d={lakes} fill="#a9c3c1" stroke="#48686e" stroke-width="0.3" />
+      </g>
+    </symbol>
+    <symbol id="bav-home" viewBox={`-3 -3 206 ${f(BAV_H + 6)}`}>
+      <circle cx={f(hx)} cy={f(hy)} r="4.2" fill="none" stroke="#2b241c" stroke-width="0.8" />
+      <circle cx={f(hx)} cy={f(hy)} r="1.1" fill="#2b241c" />
+    </symbol>
+  </defs>
+</svg>
+<style>
+  .bav-defs { position: absolute; }
+</style>

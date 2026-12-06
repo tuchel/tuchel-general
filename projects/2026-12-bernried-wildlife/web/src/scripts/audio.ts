@@ -36,7 +36,7 @@ export function initAudio(_reduced: boolean) {
     };
     const toggle = () => {
       const a = ensure();
-      if (a.paused) { if (current && current.audio !== a) current.audio.pause(); current = { audio: a, root }; a.play().catch(() => {}); } else a.pause();
+      if (a.paused) { if (current && current.audio !== a) current.audio.pause(); current = { audio: a, root }; document.dispatchEvent(new CustomEvent('voice:play')); a.play().catch(() => {}); } else a.pause();
     };
     const seek = (f: number) => { const a = ensure(); const d = isFinite(a.duration) && a.duration > 0 ? a.duration : duration; a.currentTime = Math.max(0, Math.min(d - 0.05, f * d)); root.classList.add('is-started'); paint(); };
     btn.addEventListener('click', toggle);
@@ -49,5 +49,7 @@ export function initAudio(_reduced: boolean) {
     });
   });
 }
+/** Silence whichever recording is playing (used when another source of sound takes over). */
+export function stopVoices() { current?.audio.pause(); }
 // Stop sound when the page turns.
 document.addEventListener('astro:before-swap', () => { current?.audio.pause(); current = null; });
