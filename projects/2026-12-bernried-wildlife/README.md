@@ -8,17 +8,18 @@ Live at <https://tuchel.github.io/tuchel-general/bernried/>.
 
 A place-first portal for curious locals and visitors, with enough depth for keen birders. The visitor starts on an illustrated lakeshore plate and wanders in by habitat. Every species page gives the English, German and scientific names (with the literal meaning and pronunciation of the German name), photographs, a historical plate where one exists, a recording with a sonogram that fills as it plays, a year wheel, the local places to look, a Bavaria distribution map, and the nearest relatives.
 
-Birds are the first product. The content schema and navigation already accommodate mammals, amphibians, reptiles, fish, insects, plants and fungi.
+Birds are the first product: 103 regular species around Bernried, each with the full page, and 89 rarer and passing species with a shorter entry. The list comes from GBIF records within 12 km of Bernried since 2000 (`notes/species-list.md`). The content schema and navigation already accommodate mammals, amphibians, reptiles, fish, insects, plants and fungi.
 
 ## Status
 
-Version 1 is complete: 40 bird species, 5 habitats, 12 local places.
+Version 2: 192 bird species (103 full pages, 89 brief entries), 5 habitats, 12 local places.
 
 | Part | State |
 | --- | --- |
 | Lakeshore plate (animated SVG, GSAP) with habitat hotspots | Done |
 | Habitat chapters | Done (lake, reed bed, park and old trees, forest, meadow and farmland) |
-| Species pages | 40, each with 3 photographs and a recording; 14 also carry a plate from Naumann's *Naturgeschichte der Vögel Mitteleuropas* |
+| Species pages | 103 full pages, each with 3 photographs and, for 101 of them, a recording; 14 also carry a plate from Naumann's *Naturgeschichte der Vögel Mitteleuropas* |
+| Brief entries | 89 rarer and passing species: names, a field note, one photograph, year wheel, Bavaria map and relatives. Listed separately on the calendar and habitat pages |
 | Year wheel and month calendar | Done; the calendar opens on the visitor's current month |
 | Local map | Hand-styled SVG; shorelines, reserve outlines and coordinates from OpenStreetMap |
 | Bavaria map | MapLibre with bundled geometry and GBIF occurrence grids; no tiles, no runtime API calls |
@@ -61,11 +62,12 @@ All outside data is fetched ahead of time by scripts and committed; the built si
 | Script | What it writes | Source |
 | --- | --- | --- |
 | `scripts/fetch-geo.mjs` | `web/src/data/geo.json`, `data/places.json` | Bavaria and neighboring outlines (BKG via deutschlandGeoJSON), Natural Earth rivers and lakes, Nominatim (OpenStreetMap) for every named place |
-| `scripts/fetch-occurrences.mjs` | `web/src/data/occurrence-summary.json`, `web/public/data/occ/<id>.json` | GBIF: density grid over Bavaria, records per month for Bavaria and within 8 km of Bernried, 2000 onward. Set `REFRESH=1` to refetch existing species |
+| `scripts/fetch-occurrences.mjs` | `web/src/data/occurrence-summary.json`, `web/public/data/occ/<id>.json` | GBIF: density grid over Bavaria, records per month for Bavaria and within 12 km of Bernried, 2000 onward. Set `REFRESH=1` to refetch existing species, `LOCAL_ONLY=1` to refresh only the local counts |
 | `scripts/find-candidates.mjs` | `.cache/candidates.json` (not committed) | Lists candidate plates and recordings on Wikimedia Commons for review |
 | `scripts/fetch-media.mjs [photos\|plates\|audio\|all] [speciesId]` | `web/public/media/`, `web/src/data/media.json` | Photographs from iNaturalist; plates and recordings from Wikimedia Commons as pinned in `data/media-hints.json`; iNaturalist sounds where Commons has none |
 | `scripts/render-plates.mjs` | `web/public/plates/` | Habitat details of the lakeshore plate, rendered from a fresh build with Playwright |
 | `scripts/make-texture.mjs` | `web/public/tex/paper.webp` | Paper grain |
+| `scripts/local-species.mjs [minRecords]` | nothing; prints a table | Every bird species with GBIF records within 12 km of Bernried since 2000, and its tier in the journal |
 | `scripts/validate.mjs` | nothing; exits non-zero on a problem | |
 
 Recordings: when the environment variable `XENO_CANTO_KEY` holds a xeno-canto API v3 key, `fetch-media.mjs` asks xeno-canto first (quality A, recorded in Germany, CC BY, BY-SA, BY-NC or BY-NC-SA) and falls back to Commons and iNaturalist. Without the key it uses Commons and iNaturalist only; that is how the current 40 recordings were chosen. Never commit the key.
@@ -74,7 +76,7 @@ Licenses accepted: CC0, public domain, CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA. N
 
 ## Adding a species
 
-1. Add `web/src/content/species/<id>.yaml` following an existing file. The schema is in `web/src/content.config.ts`. `group` takes `bird`, `mammal`, `amphibian`, `reptile`, `fish`, `insect`, `plant` or `fungus`; for plants, `phenology.labels` renames the wheel's rings (for example flowering and fruiting).
+1. Add `web/src/content/species/<id>.yaml` following an existing file. `tier: full` (the default) needs the three texts (`recognise`, `find`, `fact`) and at least one local spot; `tier: brief` needs only `text.note`, gets one photograph and no recording. The schema is in `web/src/content.config.ts`. `group` takes `bird`, `mammal`, `amphibian`, `reptile`, `fish`, `insect`, `plant` or `fungus`; for plants, `phenology.labels` renames the wheel's rings (for example flowering and fruiting).
 2. Run `node scripts/fetch-occurrences.mjs <id>` and `node scripts/fetch-media.mjs all <id>`.
 3. Look at the photographs. Exclude a poor one by adding its iNaturalist photo id to `skipPhotos` in `data/media-hints.json`, pin a plate or recording there by Commons file name, and re-run the media script.
 4. `npm run build`.
@@ -83,11 +85,11 @@ A commissioned or photo-derived illustrated plate goes in the species file under
 
 ## Media budget
 
-About 26 MB committed under `web/public`: photographs in WebP at 1400, 700 and 350 px; plates at 1200 and 600 px; mono MP3 clips of up to 18 seconds at 72 kbit/s, under 170 KB each.
+About 70 MB committed under `web/public`: photographs in WebP at 1400, 700 and 350 px; plates at 1200 and 600 px; mono MP3 clips of up to 18 seconds at 72 kbit/s, under 170 KB each.
 
 ## Open questions
 
-- Local claims rest on GBIF records within 8 km of Bernried, the Starnberger See Important Bird Area account and general references listed on each species page. A review by someone who birds this shore would catch errors those sources cannot.
+- Local claims rest on GBIF records within 12 km of Bernried, the Starnberger See Important Bird Area account and general references listed on each species page. A review by someone who birds this shore would catch errors those sources cannot.
 - The Commons recordings are mostly from elsewhere in Europe. With a xeno-canto key, recordings made in Bavaria can replace them.
 - 26 species have no historical plate yet. Naumann plates exist for most of them, but often on sheets shared with other species, which need cropping and a check of which figure is which.
 - German is present as names, meanings and pronunciation; the prose is English only.

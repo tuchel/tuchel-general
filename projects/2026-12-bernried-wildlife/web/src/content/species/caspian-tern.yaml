@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Caspian Tern
+  de: Raubseeschwalbe
+  deLiteral: robber sea swallow
+  dePronunciation: ROWB-zay-shvahl-beh
+  scientific: Hydroprogne caspia
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Charadriiformes
+  family: Laridae
+  familyCommon: Gulls and terns
+  genus: Hydroprogne
+habitats: [lake]
+status: passage
+statusNote: A rare passage migrant in late summer.
+size:
+  lengthCm: [47, 54]
+  wingspanCm: [130, 145]
+phenology:
+  present: [7, 8, 9]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [7, 8, 9]
+text:
+  note: "The world's largest tern, gull-sized, with a massive blood-red bill tipped dark and a heavy, slow flight. Birds from the Baltic pass over Central Europe in August and September on the way to Africa and occasionally rest or fish on the lake."
+sources:
+  - title: "Wikipedia: Caspian tern"
+    url: https://en.wikipedia.org/wiki/Caspian_tern
+  - title: "GBIF: Hydroprogne caspia, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2481236

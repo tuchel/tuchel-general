@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: Dunnock
+  de: Heckenbraunelle
+  deLiteral: hedge brownie
+  dePronunciation: HEK-en-brow-nel-eh
+  scientific: Prunella modularis
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Prunellidae
+  familyCommon: Accentors
+  genus: Prunella
+habitats: [park, forest]
+status: summer
+statusNote: Present from March to October; a few winter in sheltered gardens.
+size:
+  lengthCm: [13, 14.5]
+  wingspanCm: [19, 21]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [3, 4, 10]
+  breeding: [4, 5, 6, 7]
+  voice: [3, 4, 5, 6, 7]
+  passage: [3, 10]
+text:
+  recognise: "Sparrow-like at a glance but with a thin, pointed bill: a slate-grey head and breast, a streaky brown back and flanks and a quiet, creeping walk under bushes, flicking its wings."
+  find: Under hedges and shrubs in the park, gardens and young woodland. Males sing from the top of a bush or a spruce in spring; in October many pass through on migration.
+  fact: "Dunnocks have one of the most complicated love lives of any bird: females often mate with two males, who then both help feed the chicks, each roughly in proportion to how often he mated with her."
+voiceNote: "A fast, flat, squeaky warble; a thin, piping \"tseep\"."
+spots:
+  - place: park
+    note: Hedges and shrubs in the park.
+  - place: kloster
+    note: Garden hedges in the village.
+sources:
+  - title: "Wikipedia: Dunnock"
+    url: https://en.wikipedia.org/wiki/Dunnock
+  - title: "GBIF: Prunella modularis, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5231763

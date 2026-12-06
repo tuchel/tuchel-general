@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Caspian Gull
+  de: Steppenmöwe
+  deLiteral: steppe gull
+  dePronunciation: SHTEP-en-mö-veh
+  scientific: Larus cachinnans
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Charadriiformes
+  family: Laridae
+  familyCommon: Gulls and terns
+  genus: Larus
+habitats: [lake]
+status: winter
+statusNote: A scarce winter visitor from October to March among the yellow-legged gulls.
+size:
+  lengthCm: [56, 68]
+  wingspanCm: [137, 155]
+phenology:
+  present: [1, 2, 3, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A large, long-legged gull with a small, pear-shaped white head, a long thin bill and a dark, beady eye. Adults are a shade paler grey than yellow-legged gulls. It comes from the steppe lakes of eastern Europe and is picked out among the gulls on the jetty and buoys in winter with patience and a telescope.
+sources:
+  - title: "Wikipedia: Caspian gull"
+    url: https://en.wikipedia.org/wiki/Caspian_gull
+  - title: "GBIF: Larus cachinnans, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2481181

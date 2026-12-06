@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Little Egret
+  de: Seidenreiher
+  deLiteral: silk heron
+  dePronunciation: ZY-den-ry-er
+  scientific: Egretta garzetta
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Pelecaniformes
+  family: Ardeidae
+  familyCommon: Herons
+  genus: Egretta
+habitats: [reed, lake]
+status: passage
+statusNote: A rare visitor in spring and late summer.
+size:
+  lengthCm: [55, 65]
+  wingspanCm: [88, 106]
+phenology:
+  present: [4, 8]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [4, 8]
+text:
+  note: A small, slim white heron with a black bill, black legs and bright yellow feet. In breeding plumage it grows long, silky plumes on the back. Much smaller than the great egret, which is far commoner here.
+sources:
+  - title: "Wikipedia: Little egret"
+    url: https://en.wikipedia.org/wiki/Little_egret
+  - title: "GBIF: Egretta garzetta, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2480876

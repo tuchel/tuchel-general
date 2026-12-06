@@ -1,0 +1,35 @@
+group: bird
+tier: brief
+names:
+  en: Eurasian Curlew
+  de: Großer Brachvogel
+  deLiteral: great fallow bird
+  dePronunciation: GROH-ser BRAKH-foh-gel
+  scientific: Numenius arquata
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Charadriiformes
+  family: Scolopacidae
+  familyCommon: Sandpipers and snipes
+  genus: Numenius
+habitats: [meadow]
+status: passage
+statusNote: A scarce passage migrant from April to November.
+size:
+  lengthCm: [50, 60]
+  wingspanCm: [80, 100]
+phenology:
+  present: [4, 5, 6, 7, 8, 10, 11]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [4, 5, 6, 7, 8, 10, 11]
+text:
+  note: "A large, streaky brown wader with a very long, down-curved bill. Its rising, bubbling song once rang over Bavaria's wet meadows, where it is now a rare breeder; birds on passage sometimes rest on fields near the lake."
+voiceNote: "A loud, rising \"cour-li\"; the song is a long, bubbling trill."
+sources:
+  - title: "Wikipedia: Eurasian curlew"
+    url: https://en.wikipedia.org/wiki/Eurasian_curlew
+  - title: "GBIF: Numenius arquata, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2481792

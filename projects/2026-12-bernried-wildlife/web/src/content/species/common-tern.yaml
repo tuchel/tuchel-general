@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: Common Tern
+  de: Flussseeschwalbe
+  deLiteral: river sea swallow
+  dePronunciation: FLOOS-zay-shvahl-beh
+  scientific: Sterna hirundo
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Charadriiformes
+  family: Laridae
+  familyCommon: Gulls and terns
+  genus: Sterna
+habitats: [lake]
+status: summer
+statusNote: A summer visitor from April to August, fishing over the lake.
+size:
+  lengthCm: [31, 35]
+  wingspanCm: [77, 98]
+phenology:
+  present: [4, 5, 6, 7, 8, 9]
+  peak: [5, 7]
+  breeding: [5, 6, 7]
+  voice: [4, 5, 6, 7, 8]
+  passage: [4, 8, 9]
+text:
+  recognise: A slender, buoyant, pale grey and white bird with a black cap, a red bill with a black tip, short red legs and a long forked tail. It hovers over the water and plunges in headfirst for small fish.
+  find: Over the lake from April to August, fishing along the shore and off the jetty. Watch for birds hovering, then folding their wings and plunging in.
+  fact: "Most common terns from Central Europe winter on the coasts of West Africa. A few go much farther: one ringed at its nest in Sweden was found five months later on Stewart Island, New Zealand, about 25,000 kilometres away."
+voiceNote: "A harsh, rasping \"kree-arr\" and a quick \"kik-kik-kik\"."
+spots:
+  - place: steg
+    note: Fishes along the shore and off the jetty.
+  - place: seeshaupt
+    note: Over the shallows at the south end.
+sources:
+  - title: "Wikipedia: Common tern"
+    url: https://en.wikipedia.org/wiki/Common_tern
+  - title: "GBIF: Sterna hirundo, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/9367409

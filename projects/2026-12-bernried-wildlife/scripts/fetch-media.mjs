@@ -56,10 +56,11 @@ async function photos(sp) {
     .filter((p) => LICENCES[p.license_code] && /inaturalist-open-data/.test(p.url ?? '') && p.original_dimensions);
   const skip = new Set(h.skipPhotos ?? []);
   const pinned = (h.photos ?? []).map((id) => cands.find((p) => p.id === id)).filter(Boolean);
-  const picked = [...pinned];
+  const want = (sp.tier ?? 'full') === 'full' ? 3 : 1;
+  const picked = [...pinned].slice(0, want);
   const fill = (list) => {
     for (const p of list) {
-      if (picked.length >= 3) break;
+      if (picked.length >= want) break;
       if (picked.some((q) => q.id === p.id) || skip.has(p.id)) continue;
       const { width, height } = p.original_dimensions;
       if (Math.min(width, height) < 600) continue;
@@ -68,7 +69,7 @@ async function photos(sp) {
     }
   };
   fill(cands);
-  if (picked.length < 3) { // thin curation: top up with well-liked research-grade observations from Europe
+  if (picked.length < want) { // thin curation: top up with well-liked research-grade observations from Europe
     const obs = await getJson(`https://api.inaturalist.org/v1/observations?taxon_id=${hit.id}&photo_license=${INAT_OK}&quality_grade=research&photos=true&captive=false&place_id=97391&order_by=votes&per_page=40`);
     fill(obs.results.map((o) => o.photos[0]).filter((p) => p && LICENCES[p.license_code] && p.original_dimensions));
   }
@@ -236,8 +237,9 @@ for (const sp of await loadSpecies()) {
   const m = (manifest[sp.id] ??= { photos: [], plate: null, audio: null });
   try {
     if ((stage === 'photos' || stage === 'all') && (only || !m.photos.length)) m.photos = await photos(sp);
-    if ((stage === 'plates' || stage === 'all') && (only || !m.plate)) m.plate = await plate(sp);
-    if ((stage === 'audio' || stage === 'all') && (only || !m.audio)) m.audio = await audio(sp);
+    const full = (sp.tier ?? 'full') === 'full'; // brief entries carry one photograph only
+    if (full && (stage === 'plates' || stage === 'all') && (only || !m.plate)) m.plate = await plate(sp);
+    if (full && (stage === 'audio' || stage === 'all') && (only || !m.audio)) m.audio = await audio(sp);
   } catch (err) { console.error('FAILED', sp.id, err.message); }
   await writeJson(manifestFile, manifest);
   console.log(sp.id.padEnd(28), 'photos', m.photos.length, '| plate', m.plate ? 'yes' : '-', '| audio', m.audio ? `${m.audio.duration}s` : '-');

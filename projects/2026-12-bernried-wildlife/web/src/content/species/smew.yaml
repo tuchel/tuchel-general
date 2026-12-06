@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Smew
+  de: Zwergsäger
+  deLiteral: dwarf sawbill
+  dePronunciation: TSVAIRK-zay-ger
+  scientific: Mergellus albellus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Anseriformes
+  family: Anatidae
+  familyCommon: Ducks, geese and swans
+  genus: Mergellus
+habitats: [lake]
+status: winter
+statusNote: A scarce winter visitor, mostly in December and January.
+size:
+  lengthCm: [38, 44]
+  wingspanCm: [55, 69]
+phenology:
+  present: [1, 2, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A small diving duck. The drake is brilliant white with fine black lines, a black mask and a little crest; females, called redheads, are grey with a chestnut cap and white cheeks. Look in sheltered bays when hard frost closes smaller waters.
+sources:
+  - title: "Wikipedia: Smew"
+    url: https://en.wikipedia.org/wiki/Smew
+  - title: "GBIF: Mergellus albellus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2498285

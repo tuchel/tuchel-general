@@ -1,0 +1,35 @@
+group: bird
+tier: brief
+names:
+  en: Eurasian Wigeon
+  de: Pfeifente
+  deLiteral: whistling duck
+  dePronunciation: PFIFE-en-teh
+  scientific: Mareca penelope
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Anseriformes
+  family: Anatidae
+  familyCommon: Ducks, geese and swans
+  genus: Mareca
+habitats: [lake, meadow]
+status: winter
+statusNote: A scarce winter visitor from October to January.
+size:
+  lengthCm: [42, 50]
+  wingspanCm: [71, 80]
+phenology:
+  present: [1, 2, 9, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A round-headed dabbling duck with a short bill. The male has a chestnut head with a cream forehead, a grey body and a white wing patch; the female is warm rufous-brown. It grazes on shore meadows and gives a clear whistle.
+voiceNote: "A clear, whistled \"wheeooo\" from the male."
+sources:
+  - title: "Wikipedia: Eurasian wigeon"
+    url: https://en.wikipedia.org/wiki/Eurasian_wigeon
+  - title: "GBIF: Mareca penelope, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/8000602

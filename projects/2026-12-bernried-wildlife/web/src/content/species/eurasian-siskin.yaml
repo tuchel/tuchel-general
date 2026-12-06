@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Eurasian Siskin
+  de: Erlenzeisig
+  deLiteral: alder siskin
+  dePronunciation: AIR-len-tsy-zikh
+  scientific: Spinus spinus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Fringillidae
+  familyCommon: Finches
+  genus: Spinus
+habitats: [park, forest, reed]
+status: winter
+statusNote: Present all year in small numbers; flocks arrive from October and stay until March.
+size:
+  lengthCm: [11, 12.5]
+  wingspanCm: [20, 23]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [10, 11, 12, 1, 2, 3]
+  breeding: [4, 5, 6]
+  voice: [2, 3, 4, 5, 6]
+  passage: [10, 11, 3]
+text:
+  recognise: A tiny, forked-tailed finch, yellow-green with a black-streaked flank and a broad yellow wing bar. The male has a black cap and a small black bib; the female is greyer and more streaked. The bill is fine and pointed.
+  find: In winter, flocks hang upside down in alders along the shore and in birches, picking out seeds like tits. Look along the park shore and the edges of the Karpfenwinkel, where alders grow.
+  fact: Siskins can cling to the smallest alder and birch cones and prise out the seeds with a bill that works like tweezers. In good seed years numbers in Bavaria rise many times over.
+voiceNote: "A clear, plaintive \"tsuu-ee\" and \"tilu\"; a twittering song with a wheezing end."
+spots:
+  - place: park
+    note: Feeds in alders along the shore in winter.
+  - place: karpfenwinkel
+    note: Alder and birch edges around the reed bay.
+  - place: seeseiten
+    note: Spruce and alder on the forest shore.
+sources:
+  - title: "Wikipedia: Eurasian siskin"
+    url: https://en.wikipedia.org/wiki/Eurasian_siskin
+  - title: "GBIF: Spinus spinus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/6092830

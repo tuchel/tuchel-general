@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Sand Martin
+  de: Uferschwalbe
+  deLiteral: bank swallow
+  dePronunciation: OO-fer-shvahl-beh
+  scientific: Riparia riparia
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Hirundinidae
+  familyCommon: Swallows and martins
+  genus: Riparia
+habitats: [lake]
+status: passage
+statusNote: A passage migrant in April and May and again in August and September.
+size:
+  lengthCm: [12, 13]
+  wingspanCm: [27, 29]
+phenology:
+  present: [4, 5, 8, 9]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [4, 5, 8, 9]
+text:
+  note: The smallest European swallow, brown above and white below with a brown band across the breast. It digs nest burrows in sand banks and gravel pits; on passage it hunts over the lake with house martins and swallows.
+sources:
+  - title: "Wikipedia: Sand martin"
+    url: https://en.wikipedia.org/wiki/Sand_martin
+  - title: "GBIF: Riparia riparia, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2489160

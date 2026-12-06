@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Long-eared Owl
+  de: Waldohreule
+  deLiteral: forest ear owl
+  dePronunciation: VALT-ohr-oy-leh
+  scientific: Asio otus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Strigiformes
+  family: Strigidae
+  familyCommon: Owls
+  genus: Asio
+habitats: [forest, park]
+status: resident
+statusNote: A scarce resident; small groups roost together in winter.
+size:
+  lengthCm: [35, 37]
+  wingspanCm: [90, 100]
+phenology:
+  present: [2, 3, 5, 6, 7, 11]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A slim, buff and brown owl with long ear tufts and deep orange eyes. By day it sits upright and stretched thin against a trunk in dense conifers; in winter several may roost together in a village tree. It hunts voles over meadows at night.
+sources:
+  - title: "Wikipedia: Long-eared owl"
+    url: https://en.wikipedia.org/wiki/Long-eared_owl
+  - title: "GBIF: Asio otus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2497306

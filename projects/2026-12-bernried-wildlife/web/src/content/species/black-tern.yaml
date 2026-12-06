@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Black Tern
+  de: Trauerseeschwalbe
+  deLiteral: mourning sea swallow
+  dePronunciation: TROW-er-zay-shvahl-beh
+  scientific: Chlidonias niger
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Charadriiformes
+  family: Laridae
+  familyCommon: Gulls and terns
+  genus: Chlidonias
+habitats: [lake]
+status: passage
+statusNote: A passage migrant, mostly in May and again in late summer.
+size:
+  lengthCm: [22, 26]
+  wingspanCm: [56, 62]
+phenology:
+  present: [4, 5, 7, 8, 9]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [4, 5, 7, 8, 9]
+text:
+  note: A small marsh tern, sooty black on the head and body in spring with grey wings, dipping to pick insects off the surface rather than diving. Parties pass over the lake in May, especially after rain or with easterly winds; young birds and moulting adults, patchy black and white, pass again from July to September.
+sources:
+  - title: "Wikipedia: Black tern"
+    url: https://en.wikipedia.org/wiki/Black_tern
+  - title: "GBIF: Chlidonias niger, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2481119

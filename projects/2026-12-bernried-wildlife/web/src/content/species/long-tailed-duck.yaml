@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Long-tailed Duck
+  de: Eisente
+  deLiteral: ice duck
+  dePronunciation: ICE-en-teh
+  scientific: Clangula hyemalis
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Anseriformes
+  family: Anatidae
+  familyCommon: Ducks, geese and swans
+  genus: Clangula
+habitats: [lake]
+status: winter
+statusNote: A scarce winter visitor from November to March.
+size:
+  lengthCm: [40, 58]
+  wingspanCm: [73, 79]
+phenology:
+  present: [1, 2, 3, 4, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A small, energetic sea duck, white, brown and black in a pattern that changes through the year, the male with long, needle-thin central tail feathers. An Arctic breeder that winters at sea; one or two turn up on the lake in most winters, diving far out among the scoters and goldeneyes.
+sources:
+  - title: "Wikipedia: Long-tailed duck"
+    url: https://en.wikipedia.org/wiki/Long-tailed_duck
+  - title: "GBIF: Clangula hyemalis, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2498273

@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: European Crested Tit
+  de: Haubenmeise
+  deLiteral: hood tit
+  dePronunciation: HOW-ben-my-zeh
+  scientific: Lophophanes cristatus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Paridae
+  familyCommon: Tits
+  genus: Lophophanes
+habitats: [forest]
+status: resident
+statusNote: Resident all year in conifer woods.
+size:
+  lengthCm: [11.5, 12]
+  wingspanCm: [17, 20]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [4, 5, 6]
+  voice: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  passage: []
+text:
+  recognise: "The only tit with a crest: a pointed black-and-white speckled crest on a white face framed by a black line and collar. The body is plain brown above and buff below."
+  find: In the spruce and pine woods along the Seeseiten shore and around the Filz and the Osterseen. It often feeds low on trunks and among roots, and joins coal tits and goldcrests in mixed flocks.
+  fact: Like the willow tit, the crested tit usually digs its own nest hole in a rotten stump, or enlarges an existing one, and rarely uses a nest box. Pairs stay together in the same patch of forest for life.
+voiceNote: "A purring, bubbling trill, \"zi-zi-gürrr\"."
+spots:
+  - place: seeseiten
+    note: Spruce and pine on the forest slopes.
+  - place: filz
+    note: Pines around the raised bog.
+  - place: osterseen
+    note: Conifer woods between the moor lakes.
+sources:
+  - title: "Wikipedia: Crested tit"
+    url: https://en.wikipedia.org/wiki/Crested_tit
+  - title: "GBIF: Lophophanes cristatus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2487883

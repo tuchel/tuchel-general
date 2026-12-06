@@ -1,0 +1,40 @@
+group: bird
+names:
+  en: Eurasian Magpie
+  de: Elster
+  dePronunciation: EL-ster
+  scientific: Pica pica
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Corvidae
+  familyCommon: Crows and jays
+  genus: Pica
+habitats: [park, meadow]
+status: resident
+statusNote: Resident all year around the village and farmland.
+size:
+  lengthCm: [40, 51]
+  wingspanCm: [52, 60]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [3, 4, 5, 6]
+  voice: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  passage: []
+text:
+  recognise: Black and white with a very long, graduated tail. In good light the black turns to glossy green and blue on the wings and tail. Flight is weak-looking, with quick wingbeats and glides, the tail streaming behind.
+  find: In gardens, hedges and scattered trees around the village and the farms toward the station. The big domed nest of sticks sits high in a tree or tall hedge and is easy to find once the leaves fall.
+  fact: Magpies were the first non-mammals shown to recognize themselves in a mirror. In a 2008 study at Ruhr University Bochum, birds with a coloured mark on the throat tried to remove it after seeing it in their reflection.
+voiceNote: "A hard, rattling chatter, \"chak-chak-chak-chak\", often from several birds at once."
+spots:
+  - place: kloster
+    note: Gardens and hedges in the village.
+  - place: bahnhof
+    note: Farmyards and field hedges near the station.
+sources:
+  - title: "Wikipedia: Eurasian magpie"
+    url: https://en.wikipedia.org/wiki/Eurasian_magpie
+  - title: "GBIF: Pica pica, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5229490

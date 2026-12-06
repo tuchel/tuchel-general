@@ -1,0 +1,36 @@
+group: bird
+tier: brief
+names:
+  en: "Tengmalm's Owl"
+  de: Raufußkauz
+  deLiteral: rough-foot owl
+  deNote: For its thickly feathered feet.
+  dePronunciation: ROW-foos-kowts
+  scientific: Aegolius funereus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Strigiformes
+  family: Strigidae
+  familyCommon: Owls
+  genus: Aegolius
+habitats: [forest]
+status: resident
+statusNote: A scarce resident of old conifer forest, heard in late winter.
+size:
+  lengthCm: [22, 27]
+  wingspanCm: [50, 62]
+phenology:
+  present: [2, 3]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A small owl with a big, square head, a pale face framed in black and a look of permanent surprise. It nests in old black woodpecker holes in spruce and beech forest and is almost always found by its song on still nights in February and March.
+voiceNote: "A soft, rapid \"po-po-po-po-po\" rising a little at the end."
+sources:
+  - title: "Wikipedia: Boreal owl"
+    url: https://en.wikipedia.org/wiki/Boreal_owl
+  - title: "GBIF: Aegolius funereus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5739298

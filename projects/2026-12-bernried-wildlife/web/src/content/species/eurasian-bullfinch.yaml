@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Eurasian Bullfinch
+  de: Gimpel
+  deNote: "Also called Dompfaff, \"cathedral priest\", for the male's black cap and red robe."
+  dePronunciation: GIM-pel
+  scientific: Pyrrhula pyrrhula
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Fringillidae
+  familyCommon: Finches
+  genus: Pyrrhula
+habitats: [forest, park]
+status: resident
+statusNote: Resident all year; easier to see in winter, when northern birds join the local ones.
+size:
+  lengthCm: [14.5, 16.5]
+  wingspanCm: [22, 29]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [11, 12, 1, 2]
+  breeding: [4, 5, 6, 7, 8]
+  voice: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  passage: []
+text:
+  recognise: "A plump finch with a glossy black cap, a short, thick black bill and a pure white rump. The male's breast is a deep rose-red, the female's a soft greyish brown. In flight the white rump is the first thing you see."
+  find: Quiet and easy to miss, in thickets, woodland edges and gardens. In winter and early spring look for pairs nipping off buds in fruit trees and shrubs; the soft call often gives them away first.
+  fact: Bullfinches can learn tunes. In the 18th and 19th centuries German bird-keepers taught them folk melodies with small flutes, and trained birds were sold across Europe.
+voiceNote: "A soft, piping, melancholy \"pjü\"; the quiet song is a creaky warble."
+spots:
+  - place: seeseiten
+    note: Woodland edges and thickets along the forest shore.
+  - place: park
+    note: Shrubs and young trees in the park in winter.
+  - place: kloster
+    note: Gardens and fruit trees in early spring.
+sources:
+  - title: "Wikipedia: Eurasian bullfinch"
+    url: https://en.wikipedia.org/wiki/Eurasian_bullfinch
+  - title: "GBIF: Pyrrhula pyrrhula, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2494543

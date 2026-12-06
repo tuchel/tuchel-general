@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: Brambling
+  de: Bergfink
+  deLiteral: mountain finch
+  dePronunciation: BAIRK-fink
+  scientific: Fringilla montifringilla
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Fringillidae
+  familyCommon: Finches
+  genus: Fringilla
+habitats: [forest, park]
+status: winter
+statusNote: A winter visitor from October to March; numbers vary greatly with the beech crop.
+size:
+  lengthCm: [14, 16]
+  wingspanCm: [25, 26]
+phenology:
+  present: [10, 11, 12, 1, 2, 3, 4]
+  peak: [11, 12, 1, 2]
+  breeding: []
+  voice: []
+  passage: [10, 3, 4]
+text:
+  recognise: A chaffinch-sized finch with an orange breast and shoulders, a speckled black-and-buff head in winter and a long white rump that flashes as it flies up. Males in spring turn glossy black on the head.
+  find: Under the beeches of the park and the Seeseiten woods, feeding on fallen beechmast with chaffinches. In big mast years hundreds can gather; in others hardly any come.
+  fact: "When northern beech crops fail and Central Europe's succeed, bramblings gather here in huge numbers. Winter roosts of several million birds have been counted in Switzerland and southern Germany."
+voiceNote: "A nasal, wheezing \"zweeeh\" and a hard \"yeck\" in flight."
+spots:
+  - place: park
+    note: Under the beeches in mast years.
+  - place: seeseiten
+    note: With chaffinches in the beech woods.
+sources:
+  - title: "Wikipedia: Brambling"
+    url: https://en.wikipedia.org/wiki/Brambling
+  - title: "GBIF: Fringilla montifringilla, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2494441

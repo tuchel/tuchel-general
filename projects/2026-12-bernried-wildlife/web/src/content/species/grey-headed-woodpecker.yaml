@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: Grey-headed Woodpecker
+  de: Grauspecht
+  deLiteral: grey woodpecker
+  dePronunciation: GROW-shpekht
+  scientific: Picus canus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Piciformes
+  family: Picidae
+  familyCommon: Woodpeckers
+  genus: Picus
+habitats: [forest, park]
+status: resident
+statusNote: A scarce resident; easiest to hear from February to April.
+size:
+  lengthCm: [25, 26]
+  wingspanCm: [38, 40]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [2, 3, 4]
+  breeding: [4, 5, 6]
+  voice: [2, 3, 4, 5]
+  passage: []
+text:
+  recognise: "Like a smaller, greyer green woodpecker: green-grey body, plain grey head with a thin black line from the bill and, in males, a small red patch on the forehead. The eye is dark."
+  find: In old deciduous woods and the park with rotten trees, especially on the forest slopes along the shore. It often feeds on the ground on ants, like the green woodpecker, but keeps to cover.
+  fact: "Its song is a descending, slowing series of whistles, like the green woodpecker's laugh played sadly. Birders imitate it to find the bird, and it often comes to investigate."
+voiceNote: A clear, falling and slowing series of fluted whistles; drums in spring.
+spots:
+  - place: seeseiten
+    note: Old deciduous trees along the forest shore.
+  - place: park
+    note: Old oaks and beeches in the park.
+sources:
+  - title: "Wikipedia: Grey-headed woodpecker"
+    url: https://en.wikipedia.org/wiki/Grey-headed_woodpecker
+  - title: "GBIF: Picus canus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2478548

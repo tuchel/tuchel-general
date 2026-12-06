@@ -1,0 +1,39 @@
+group: bird
+names:
+  en: Eurasian Skylark
+  de: Feldlerche
+  deLiteral: field lark
+  dePronunciation: FELT-lair-kheh
+  scientific: Alauda arvensis
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Alaudidae
+  familyCommon: Larks
+  genus: Alauda
+habitats: [meadow]
+status: summer
+statusNote: Present from February to October in open farmland; scarce near Bernried.
+size:
+  lengthCm: [18, 19]
+  wingspanCm: [30, 36]
+phenology:
+  present: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  peak: [3, 10]
+  breeding: [4, 5, 6, 7]
+  voice: [2, 3, 4, 5, 6, 7]
+  passage: [3, 10]
+text:
+  recognise: A streaky brown bird of open fields with a short crest, a stout bill and white outer tail feathers. It hovers high in song, a speck against the sky, and drops back to the ground in silence.
+  find: Over large, open meadows and fields, away from trees and hedges. Around Bernried it is mostly seen on migration in March and October, when flocks pass over and rest on the fields.
+  fact: A singing skylark can stay aloft for more than ten minutes, rising and hovering while it sings without a pause. Its song has dozens of syllables and imitations.
+voiceNote: "A long, rapid, unbroken outpouring of trills and warbles from high above; a rolling \"prreet\" call."
+spots:
+  - place: bahnhof
+    note: Open fields and meadows on migration.
+sources:
+  - title: "Wikipedia: Eurasian skylark"
+    url: https://en.wikipedia.org/wiki/Eurasian_skylark
+  - title: "GBIF: Alauda arvensis, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/8077224

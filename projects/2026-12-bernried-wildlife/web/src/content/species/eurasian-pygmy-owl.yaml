@@ -1,0 +1,35 @@
+group: bird
+tier: brief
+names:
+  en: Eurasian Pygmy Owl
+  de: Sperlingskauz
+  deLiteral: sparrow owl
+  dePronunciation: SHPAIR-lings-kowts
+  scientific: Glaucidium passerinum
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Strigiformes
+  family: Strigidae
+  familyCommon: Owls
+  genus: Glaucidium
+habitats: [forest]
+status: resident
+statusNote: A scarce resident of the conifer woods; calls most in autumn and late winter.
+size:
+  lengthCm: [15, 19]
+  wingspanCm: [32, 39]
+phenology:
+  present: [2, 3, 4, 7, 8, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: "Europe's smallest owl, barely bigger than a sparrow, with a small round head, yellow eyes and a long tail that it flicks. It hunts by day as well as at dusk in old spruce forest and stores small birds and mice in tree holes for winter."
+voiceNote: "A soft, monotonous, whistled \"deeu\" repeated every couple of seconds; a rising scale of whistles in autumn."
+sources:
+  - title: "Wikipedia: Eurasian pygmy owl"
+    url: https://en.wikipedia.org/wiki/Eurasian_pygmy_owl
+  - title: "GBIF: Glaucidium passerinum, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5232162

@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Rough-legged Buzzard
+  de: Raufußbussard
+  deLiteral: rough-foot buzzard
+  dePronunciation: ROW-foos-boo-sart
+  scientific: Buteo lagopus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Accipitriformes
+  family: Accipitridae
+  familyCommon: Hawks, kites and eagles
+  genus: Buteo
+habitats: [meadow]
+status: winter
+statusNote: A rare winter visitor.
+size:
+  lengthCm: [50, 60]
+  wingspanCm: [120, 150]
+phenology:
+  present: [1, 2, 10, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A northern buzzard with feathered legs, a white tail with a broad dark band at the tip and dark patches at the wrists. It hovers like a kestrel over open fields. Arctic breeders reach southern Bavaria only in some winters.
+sources:
+  - title: "Wikipedia: Rough-legged buzzard"
+    url: https://en.wikipedia.org/wiki/Rough-legged_buzzard
+  - title: "GBIF: Buteo lagopus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2480524

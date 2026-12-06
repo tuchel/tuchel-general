@@ -11,6 +11,7 @@ const ph = s.phenology;
   href={url(`species/${s.id}/`)}
   data-card
   data-id={s.id}
+  data-tier={s.tier}
   data-habitats={s.habitats.join(' ')}
   data-family={s.taxonomy.familyCommon}
   data-present={ph.present.join(' ')}

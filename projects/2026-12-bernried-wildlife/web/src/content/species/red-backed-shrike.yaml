@@ -1,0 +1,35 @@
+group: bird
+tier: brief
+names:
+  en: Red-backed Shrike
+  de: Neuntöter
+  deLiteral: nine-killer
+  deNote: From an old belief that it impales nine victims before eating one.
+  dePronunciation: NOYN-tö-ter
+  scientific: Lanius collurio
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Laniidae
+  familyCommon: Shrikes
+  genus: Lanius
+habitats: [meadow]
+status: summer
+statusNote: A scarce summer visitor from May to September.
+size:
+  lengthCm: [16, 18]
+  wingspanCm: [24, 27]
+phenology:
+  present: [5, 6, 7, 8, 9]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: The male has a blue-grey head, a black mask and a chestnut back; the female is brown with fine scaling. It perches on hedges and bushes in open, insect-rich country and impales beetles, bumblebees and small lizards on thorns.
+sources:
+  - title: "Wikipedia: Red-backed shrike"
+    url: https://en.wikipedia.org/wiki/Red-backed_shrike
+  - title: "GBIF: Lanius collurio, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/7745240

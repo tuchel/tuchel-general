@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Common Cuckoo
+  de: Kuckuck
+  deNote: Like the English, the German name copies the call.
+  dePronunciation: KOO-kook
+  scientific: Cuculus canorus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Cuculiformes
+  family: Cuculidae
+  familyCommon: Cuckoos
+  genus: Cuculus
+habitats: [reed, meadow, forest]
+status: summer
+statusNote: Present from mid-April to August; adults leave early, young birds later.
+size:
+  lengthCm: [32, 34]
+  wingspanCm: [54, 60]
+phenology:
+  present: [4, 5, 6, 7, 8, 9]
+  peak: [5]
+  breeding: [5, 6, 7]
+  voice: [4, 5, 6]
+  passage: [4, 8, 9]
+text:
+  recognise: Hawk-like in flight, with pointed wings, a long tail and fast, shallow wingbeats that do not rise above the body. Grey with finely barred white underparts; some females are rufous. It perches with drooped wings.
+  find: Calling from the reed beds, the Filz and woodland edges from mid-April. In the reeds of the Karpfenwinkel its main hosts are reed warblers, whose nests it raids.
+  fact: "Female cuckoos lay their eggs in other birds' nests, and each female specializes in one host species, laying eggs that match the host's in colour. The cuckoo chick pushes the host's eggs out of the nest."
+voiceNote: "The male's famous \"cuc-koo\"; the female gives a bubbling chuckle."
+spots:
+  - place: karpfenwinkel
+    note: Calls from the reed bay and lays in reed warbler nests.
+  - place: filz
+    note: Calls across the raised bog.
+  - place: osterseen
+    note: Reeds and woodland edges around the moor lakes.
+sources:
+  - title: "Wikipedia: Common cuckoo"
+    url: https://en.wikipedia.org/wiki/Common_cuckoo
+  - title: "GBIF: Cuculus canorus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5231918

@@ -1,0 +1,39 @@
+group: bird
+names:
+  en: Rook
+  de: Saatkrähe
+  deLiteral: seed crow
+  dePronunciation: ZAHT-kray-eh
+  scientific: Corvus frugilegus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Corvidae
+  familyCommon: Crows and jays
+  genus: Corvus
+habitats: [meadow]
+status: resident
+statusNote: Seen all year; flocks from the north and east swell its numbers from October to March.
+size:
+  lengthCm: [41, 49]
+  wingspanCm: [81, 94]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [10, 11, 12, 1, 2, 3]
+  breeding: [3, 4, 5]
+  voice: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  passage: [3, 10]
+text:
+  recognise: "A crow with loose 'trousers' of feathers on the thighs, a peaked crown and a slender, pointed bill. Adults have a bare, greyish-white face at the base of the bill; young birds still have feathered faces and look like carrion crows."
+  find: In flocks on the fields and meadows from autumn to spring, usually with jackdaws. Breeding colonies, rookeries, sit in tall trees in towns rather than in the open country around Bernried.
+  fact: "Rooks feed by probing for grubs and seeds in soil, and the bare skin around the bill appears to be an adaptation for digging. It is the 'seed crow' of the German name because it follows the plough and the sowing."
+voiceNote: "A flat, hoarse \"kaah\", lower and more drawn-out than a crow's; a constant noise at the rookery."
+spots:
+  - place: bahnhof
+    note: Winter flocks on the meadows and ploughed fields.
+sources:
+  - title: "Wikipedia: Rook (bird)"
+    url: https://en.wikipedia.org/wiki/Rook_(bird)
+  - title: "GBIF: Corvus frugilegus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2482513

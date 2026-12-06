@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Barnacle Goose
+  de: Weißwangengans
+  deLiteral: white-cheek goose
+  dePronunciation: VICE-vang-en-gans
+  scientific: Branta leucopsis
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Anseriformes
+  family: Anatidae
+  familyCommon: Ducks, geese and swans
+  genus: Branta
+habitats: [lake, meadow]
+status: vagrant
+statusNote: A rare visitor; some birds come from feral flocks.
+size:
+  lengthCm: [58, 70]
+  wingspanCm: [132, 145]
+phenology:
+  present: [1, 3, 5, 7, 9, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A neat black, white and silver-grey goose with a creamy white face. Wild birds winter on the North Sea coast; birds seen in Bavaria may be wild strays or come from free-flying flocks descended from escapes.
+sources:
+  - title: "Wikipedia: Barnacle goose"
+    url: https://en.wikipedia.org/wiki/Barnacle_goose
+  - title: "GBIF: Branta leucopsis, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5232464

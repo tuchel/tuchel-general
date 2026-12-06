@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Common Chiffchaff
+  de: Zilpzalp
+  deNote: The German name, like the English, copies the song.
+  dePronunciation: TSILP-tsalp
+  scientific: Phylloscopus collybita
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Phylloscopidae
+  familyCommon: Leaf warblers
+  genus: Phylloscopus
+habitats: [park, forest, reed]
+status: summer
+statusNote: Arrives in March and stays until October; one of the first migrants back.
+size:
+  lengthCm: [10, 12]
+  wingspanCm: [15, 21]
+phenology:
+  present: [3, 4, 5, 6, 7, 8, 9, 10, 11]
+  peak: [3, 4, 9, 10]
+  breeding: [4, 5, 6, 7]
+  voice: [3, 4, 5, 6, 7, 8, 9]
+  passage: [3, 4, 9, 10]
+text:
+  recognise: A small, plain olive-brown warbler with a faint pale stripe over the eye, dark legs and a habit of dipping its tail. It is restless, flicking through the foliage after small insects. Easiest by song.
+  find: In the park, woodland edges and willow scrub around the reed bay. In late March the song is one of the first signs of spring; in September and October migrants feed in the reed edges and willows.
+  fact: Its names in English, German and Dutch (tjiftjaf) all copy the same two-note song. It is one of the few warblers that winters as near as the Mediterranean, which is why it is back so early.
+voiceNote: "A steady, unhurried \"chiff-chaff-chiff-chiff-chaff\"; a soft, rising \"hweet\" call."
+spots:
+  - place: park
+    note: Sings from the treetops from late March.
+  - place: karpfenwinkel
+    note: Willows and reed edges on migration.
+  - place: seeseiten
+    note: Woodland edges along the shore.
+sources:
+  - title: "Wikipedia: Common chiffchaff"
+    url: https://en.wikipedia.org/wiki/Common_chiffchaff
+  - title: "GBIF: Phylloscopus collybita, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2493091

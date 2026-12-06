@@ -1,0 +1,35 @@
+group: bird
+tier: brief
+names:
+  en: Bohemian Waxwing
+  de: Seidenschwanz
+  deLiteral: silk tail
+  dePronunciation: ZY-den-shvants
+  scientific: Bombycilla garrulus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Bombycillidae
+  familyCommon: Waxwings
+  genus: Bombycilla
+habitats: [park]
+status: winter
+statusNote: An irregular winter visitor; in invasion years flocks appear in town.
+size:
+  lengthCm: [18, 21]
+  wingspanCm: [32, 35]
+phenology:
+  present: [1, 3, 4, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A starling-sized, pinkish-brown bird with a swept-back crest, a black mask and throat, and wings tipped with yellow, white and waxy red. In some winters, when berries fail in the north, flocks come south and strip rowan and rose hips in gardens.
+voiceNote: "A soft, ringing trill, \"sirrrr\"."
+sources:
+  - title: "Wikipedia: Bohemian waxwing"
+    url: https://en.wikipedia.org/wiki/Bohemian_waxwing
+  - title: "GBIF: Bombycilla garrulus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2484605

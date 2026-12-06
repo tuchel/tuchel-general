@@ -1,0 +1,40 @@
+group: bird
+names:
+  en: Western Jackdaw
+  de: Dohle
+  dePronunciation: DOH-leh
+  scientific: Coloeus monedula
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Corvidae
+  familyCommon: Crows and jays
+  genus: Coloeus
+habitats: [meadow, park]
+status: resident
+statusNote: Present all year; winter flocks join rooks on the fields.
+size:
+  lengthCm: [33, 34]
+  wingspanCm: [64, 73]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [3, 10]
+  breeding: [4, 5, 6]
+  voice: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  passage: [3, 10]
+text:
+  recognise: A small, compact crow, black with a soft grey nape and a strikingly pale, silver-white eye. The bill is short. It walks briskly and often flies in tight, chattering pairs within a flock.
+  find: "On the fields near the station and over the village, usually with rooks or crows. Listen for the bright 'chak' calls overhead; spring and autumn bring extra birds on the move."
+  fact: Konrad Lorenz built much of his early work on a colony of tame jackdaws and later directed the Max Planck institute at Seewiesen, a short drive from the lake. His jackdaws showed him that pairs bond for life and that their flocks keep a clear order of rank.
+voiceNote: "A clipped, metallic \"chak\" or \"kya\", repeated in conversation within the flock."
+spots:
+  - place: bahnhof
+    note: Feeds in flocks on the meadows and fields.
+  - place: kloster
+    note: Calls over the village and the monastery roofs.
+sources:
+  - title: "Wikipedia: Western jackdaw"
+    url: https://en.wikipedia.org/wiki/Western_jackdaw
+  - title: "GBIF: Coloeus monedula, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/6100954

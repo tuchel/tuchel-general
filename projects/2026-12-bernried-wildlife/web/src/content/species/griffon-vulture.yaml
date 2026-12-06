@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Griffon Vulture
+  de: Gänsegeier
+  deLiteral: goose vulture
+  dePronunciation: GEN-zeh-gy-er
+  scientific: Gyps fulvus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Accipitriformes
+  family: Accipitridae
+  familyCommon: Hawks, kites and eagles
+  genus: Gyps
+habitats: [meadow]
+status: vagrant
+statusNote: A rare vagrant, recorded in 2012 and 2023.
+size:
+  lengthCm: [95, 110]
+  wingspanCm: [230, 265]
+phenology:
+  present: [2, 9]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A huge, pale sandy-brown vulture with a white ruff, a small pale head and dark flight feathers, soaring on long, broad, fingered wings. Young birds from Spain, France and the Balkans wander widely; many spend the summer in the Austrian Alps, and a few stray north over the Alpine foreland.
+sources:
+  - title: "Wikipedia: Griffon vulture"
+    url: https://en.wikipedia.org/wiki/Griffon_vulture
+  - title: "GBIF: Gyps fulvus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2480389

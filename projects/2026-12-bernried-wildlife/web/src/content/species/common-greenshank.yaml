@@ -1,0 +1,35 @@
+group: bird
+tier: brief
+names:
+  en: Common Greenshank
+  de: Grünschenkel
+  deLiteral: green shank
+  dePronunciation: GRÜN-shenk-el
+  scientific: Tringa nebularia
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Charadriiformes
+  family: Scolopacidae
+  familyCommon: Sandpipers and snipes
+  genus: Tringa
+habitats: [lake]
+status: passage
+statusNote: A rare passage migrant in late summer.
+size:
+  lengthCm: [30, 34]
+  wingspanCm: [68, 70]
+phenology:
+  present: [8, 9]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [8, 9]
+text:
+  note: A tall, pale grey wader with a slightly upturned bill and greenish legs. It wades in shallow water, sometimes running to chase small fish. Birds pass in August and September on the way from Scandinavia to Africa.
+voiceNote: "A ringing, triple \"tew-tew-tew\"."
+sources:
+  - title: "Wikipedia: Common greenshank"
+    url: https://en.wikipedia.org/wiki/Common_greenshank
+  - title: "GBIF: Tringa nebularia, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2481726

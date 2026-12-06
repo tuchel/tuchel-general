@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Common Whitethroat
+  de: Dorngrasmücke
+  deLiteral: thorn warbler
+  dePronunciation: DORN-grahs-mü-keh
+  scientific: Curruca communis
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Sylviidae
+  familyCommon: Sylviid warblers
+  genus: Curruca
+habitats: [meadow]
+status: passage
+statusNote: A scarce summer visitor and passage migrant, April to June.
+size:
+  lengthCm: [13, 15]
+  wingspanCm: [18.5, 23]
+phenology:
+  present: [4, 5, 6]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [4, 5, 6]
+text:
+  note: A lively warbler with a white throat, rusty wings and a grey head in males. It sings a scratchy song from hedgetops and in short song flights over thorn scrub and field edges.
+sources:
+  - title: "Wikipedia: Common whitethroat"
+    url: https://en.wikipedia.org/wiki/Common_whitethroat
+  - title: "GBIF: Curruca communis, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2492943

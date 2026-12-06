@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Common Eider
+  de: Eiderente
+  deLiteral: eider duck
+  dePronunciation: EYE-der-en-teh
+  scientific: Somateria mollissima
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Anseriformes
+  family: Anatidae
+  familyCommon: Ducks, geese and swans
+  genus: Somateria
+habitats: [lake]
+status: vagrant
+statusNote: A rare visitor, mostly young birds in autumn and winter.
+size:
+  lengthCm: [50, 71]
+  wingspanCm: [80, 108]
+phenology:
+  present: [1, 2, 3, 7, 9, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A big, heavy sea duck with a long, wedge-shaped bill that runs up into the forehead. Adult males are white above and black below; most inland birds are brown females and young males. Eiders breed on northern coasts, and a few wander to the big Alpine lakes.
+sources:
+  - title: "Wikipedia: Common eider"
+    url: https://en.wikipedia.org/wiki/Common_eider
+  - title: "GBIF: Somateria mollissima, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2498352

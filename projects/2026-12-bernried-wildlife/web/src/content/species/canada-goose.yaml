@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: Canada Goose
+  de: Kanadagans
+  deLiteral: Canada goose
+  dePronunciation: KAH-nah-dah-gans
+  scientific: Branta canadensis
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Anseriformes
+  family: Anatidae
+  familyCommon: Ducks, geese and swans
+  genus: Branta
+habitats: [lake, meadow]
+status: resident
+statusNote: Present all year; an introduced species, now breeding around the lake.
+size:
+  lengthCm: [90, 110]
+  wingspanCm: [160, 175]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [3, 4, 5, 6]
+  voice: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  passage: []
+text:
+  recognise: A big brown goose with a long black neck and head and a white chinstrap. The breast is pale and the bill and legs are black. In flight, the long neck and deep wingbeats make it look heavy.
+  find: On the shore and in the bays with greylags and mute swans, and grazing on lawns and meadows by the water.
+  fact: "Canada geese were brought to Europe from North America as ornamental birds, first to Britain in the 17th century. Germany's population grew from escapes and releases in the 20th century and is still spreading."
+voiceNote: "A deep, resonant \"ah-honk\", rising on the second syllable."
+spots:
+  - place: seeshaupt
+    note: Grazes on the shore meadows at the south end of the lake.
+  - place: steg
+    note: On the water near the jetty.
+sources:
+  - title: "Wikipedia: Canada goose"
+    url: https://en.wikipedia.org/wiki/Canada_goose
+  - title: "GBIF: Branta canadensis, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5232437

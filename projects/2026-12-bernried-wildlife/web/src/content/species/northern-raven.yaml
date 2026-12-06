@@ -1,0 +1,42 @@
+group: bird
+names:
+  en: Northern Raven
+  de: Kolkrabe
+  deLiteral: croak raven
+  deNote: "\"Kolk\" is an old imitation of its croak."
+  dePronunciation: KOLK-rah-beh
+  scientific: Corvus corax
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Corvidae
+  familyCommon: Crows and jays
+  genus: Corvus
+habitats: [forest, meadow]
+status: resident
+statusNote: Resident in small numbers all year; pairs range widely.
+size:
+  lengthCm: [54, 67]
+  wingspanCm: [115, 130]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [2, 3, 4, 5]
+  voice: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  passage: []
+text:
+  recognise: Bigger than a buzzard, all black, with a massive bill, shaggy throat feathers and a long, wedge-shaped tail in flight. It soars and tumbles, sometimes rolling onto its back in mid-air.
+  find: High over the forests and the lakeshore, most often heard before it is seen. Pairs patrol a large territory, so the same birds turn up over the Seeseiten woods, the Filz and the fields.
+  fact: "The raven is the largest songbird in the world. It shares the songbirds' complex voice box and has one of the largest vocal repertoires of any bird, from deep croaks to bell-like notes and mimicked sounds."
+voiceNote: "A deep, resonant \"krrok\" or \"klong\", quite unlike the crow; also hollow knocking and bell notes."
+spots:
+  - place: seeseiten
+    note: Flies over the forested slopes and shore.
+  - place: filz
+    note: Patrols the open bog and its edges.
+sources:
+  - title: "Wikipedia: Common raven"
+    url: https://en.wikipedia.org/wiki/Common_raven
+  - title: "GBIF: Corvus corax, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2482492

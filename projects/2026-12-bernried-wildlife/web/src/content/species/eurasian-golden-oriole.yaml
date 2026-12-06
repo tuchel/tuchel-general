@@ -1,0 +1,35 @@
+group: bird
+tier: brief
+names:
+  en: Eurasian Golden Oriole
+  de: Pirol
+  deNote: The name copies its fluting call.
+  dePronunciation: pee-ROHL
+  scientific: Oriolus oriolus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Oriolidae
+  familyCommon: Orioles
+  genus: Oriolus
+habitats: [park, forest]
+status: summer
+statusNote: A scarce summer visitor from May to August.
+size:
+  lengthCm: [22, 25]
+  wingspanCm: [44, 47]
+phenology:
+  present: [4, 5, 6, 7, 8]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: The male is brilliant golden-yellow with black wings, the female yellow-green. Despite its colours it hides high in the leafy canopy of tall deciduous trees and is far more often heard than seen.
+voiceNote: "A rich, fluting \"do-dli-o\"; a harsh, cat-like screech."
+sources:
+  - title: "Wikipedia: Eurasian golden oriole"
+    url: https://en.wikipedia.org/wiki/Eurasian_golden_oriole
+  - title: "GBIF: Oriolus oriolus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2488949

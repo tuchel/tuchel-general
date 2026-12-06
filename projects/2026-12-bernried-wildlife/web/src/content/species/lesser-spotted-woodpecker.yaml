@@ -1,0 +1,35 @@
+group: bird
+tier: brief
+names:
+  en: Lesser Spotted Woodpecker
+  de: Kleinspecht
+  deLiteral: small woodpecker
+  dePronunciation: KLINE-shpekht
+  scientific: Dryobates minor
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Piciformes
+  family: Picidae
+  familyCommon: Woodpeckers
+  genus: Dryobates
+habitats: [park, forest]
+status: resident
+statusNote: A scarce, inconspicuous resident, most noticed from January to April.
+size:
+  lengthCm: [14, 16]
+  wingspanCm: [24, 29]
+phenology:
+  present: [1, 2, 3, 4, 5, 10]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A sparrow-sized woodpecker, black and white with a barred back and no red under the tail; males have a red crown. It works the thin outer branches high in old oaks, willows and orchards and is easiest to find in early spring by its call and soft drumming.
+voiceNote: "A thin, high \"pee-pee-pee-pee\", like a weak kestrel."
+sources:
+  - title: "Wikipedia: Lesser spotted woodpecker"
+    url: https://en.wikipedia.org/wiki/Lesser_spotted_woodpecker
+  - title: "GBIF: Dryobates minor, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/9015784

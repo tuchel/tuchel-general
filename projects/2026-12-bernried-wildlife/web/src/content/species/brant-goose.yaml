@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Brant Goose
+  de: Ringelgans
+  deLiteral: ring goose
+  dePronunciation: RING-el-gans
+  scientific: Branta bernicla
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Anseriformes
+  family: Anatidae
+  familyCommon: Ducks, geese and swans
+  genus: Branta
+habitats: [lake]
+status: vagrant
+statusNote: A rare winter visitor.
+size:
+  lengthCm: [55, 62]
+  wingspanCm: [105, 117]
+phenology:
+  present: [1, 2, 3, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A small, dark sea goose with a black head and neck, a small white neck patch and a white stern. It winters on the North Sea coast; the occasional bird reaches inland lakes in winter, often staying for weeks.
+sources:
+  - title: "Wikipedia: Brant (goose)"
+    url: https://en.wikipedia.org/wiki/Brant_(goose)
+  - title: "GBIF: Branta bernicla, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5232446

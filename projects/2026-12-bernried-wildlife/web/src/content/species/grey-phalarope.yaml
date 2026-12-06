@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Grey Phalarope
+  de: Thorshühnchen
+  deLiteral: "Thor's little hen"
+  dePronunciation: TORS-hün-khen
+  scientific: Phalaropus fulicarius
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Charadriiformes
+  family: Scolopacidae
+  familyCommon: Sandpipers and snipes
+  genus: Phalaropus
+habitats: [lake]
+status: vagrant
+statusNote: A rare vagrant; one stayed on the lake in December 2020.
+size:
+  lengthCm: [20, 22]
+  wingspanCm: [40, 44]
+phenology:
+  present: [12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A small, pale grey and white wader that swims like a tiny gull and spins on the water to stir up food. It breeds in the high Arctic and winters at sea; storms occasionally carry one inland, as in December 2020, when one stayed on the lake for several days.
+sources:
+  - title: "Wikipedia: Red phalarope"
+    url: https://en.wikipedia.org/wiki/Red_phalarope
+  - title: "GBIF: Phalaropus fulicarius, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5229390

@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Eurasian Penduline Tit
+  de: Beutelmeise
+  deLiteral: pouch tit
+  dePronunciation: BOY-tel-my-zeh
+  scientific: Remiz pendulinus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Remizidae
+  familyCommon: Penduline tits
+  genus: Remiz
+habitats: [reed]
+status: passage
+statusNote: A rare passage migrant in October.
+size:
+  lengthCm: [10, 11.5]
+  wingspanCm: [16, 18]
+phenology:
+  present: [10]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [10]
+text:
+  note: A tiny, reed-loving bird with a grey head, a black bandit mask and a chestnut back. It weaves a hanging, flask-shaped nest of plant down at the tip of a willow branch. Small groups pass through reed beds in autumn, given away by a thin, falling call.
+sources:
+  - title: "Wikipedia: Eurasian penduline tit"
+    url: https://en.wikipedia.org/wiki/Eurasian_penduline_tit
+  - title: "GBIF: Remiz pendulinus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2487385

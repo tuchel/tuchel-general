@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Whinchat
+  de: Braunkehlchen
+  deLiteral: little brown throat
+  dePronunciation: BROWN-kail-khen
+  scientific: Saxicola rubetra
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Muscicapidae
+  familyCommon: Chats and flycatchers
+  genus: Saxicola
+habitats: [meadow]
+status: passage
+statusNote: A passage migrant in April-May and August-September.
+size:
+  lengthCm: [12, 14]
+  wingspanCm: [21, 24]
+phenology:
+  present: [4, 5, 6, 8, 9, 10]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [4, 5, 6, 8, 9, 10]
+text:
+  note: "A relative of the stonechat with a bold white stripe over the eye and an orange-buff breast. It perches on tall stems and fence posts in rough meadows. Once a common breeder in Bavaria's wet meadows, it is now mostly seen on passage."
+sources:
+  - title: "Wikipedia: Whinchat"
+    url: https://en.wikipedia.org/wiki/Whinchat
+  - title: "GBIF: Saxicola rubetra, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2492521

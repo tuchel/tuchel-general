@@ -1,0 +1,42 @@
+group: bird
+names:
+  en: Feral Pigeon
+  de: Straßentaube
+  deLiteral: street dove
+  deNote: "The wild form is the Felsentaube, \"rock dove\"."
+  dePronunciation: SHTRAH-sen-tow-beh
+  scientific: Columba livia
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Columbiformes
+  family: Columbidae
+  familyCommon: Pigeons and doves
+  genus: Columba
+habitats: [park]
+status: resident
+statusNote: Resident around buildings and farms all year.
+size:
+  lengthCm: [31, 34]
+  wingspanCm: [63, 70]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [2, 3, 4, 5, 6, 7, 8, 9, 10]
+  voice: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  passage: []
+text:
+  recognise: The town pigeon, in every shade from the wild blue-grey type with two black wing bars and a white rump to chequered, brown, white and pied birds. A glossy green and purple neck and a small, dark bill with a pale knob at the base.
+  find: Around the village, the station and farm buildings, sometimes in flocks on the fields. Ledges, barns and bridges stand in for the sea cliffs where its wild ancestors still breed.
+  fact: Every feral pigeon descends from domesticated rock doves, kept for meat, messages and racing for at least five thousand years. The wild rock dove still lives on Mediterranean sea cliffs; the birds on our roofs are its runaways.
+voiceNote: "A rolling, throaty \"oo-roo-coo\" from courting males, who bow, puff out the neck and turn in circles."
+spots:
+  - place: kloster
+    note: Roofs and ledges in the village.
+  - place: bahnhof
+    note: Buildings by the station and the fields beyond.
+sources:
+  - title: "Wikipedia: Feral pigeon"
+    url: https://en.wikipedia.org/wiki/Feral_pigeon
+  - title: "GBIF: Columba livia, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2495414

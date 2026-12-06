@@ -1,12 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import SpeciesCard from '../../components/SpeciesCard.astro';
-import { allSpecies, url } from '../../lib/site';
+import { allSpecies, isFull, url } from '../../lib/site';
 import { habitats, type Habitat } from '../../data/habitats';
 import { spots } from '../../data/places';
 export function getStaticPaths() { return habitats.map((h, i) => ({ params: { id: h.id }, props: { h, prev: habitats[(i - 1 + habitats.length) % habitats.length], next: habitats[(i + 1) % habitats.length] } })); }
 const { h, prev, next } = Astro.props as { h: Habitat; prev: Habitat; next: Habitat };
-const species = (await allSpecies()).filter((s) => s.habitats.includes(h.id));
+const inHabitat = (await allSpecies()).filter((s) => s.habitats.includes(h.id));
+const species = inHabitat.filter(isFull);
+const rarer = inHabitat.filter((s) => !isFull(s));
 const primary = species.filter((s) => s.habitats[0] === h.id);
 const visitors = species.filter((s) => s.habitats[0] !== h.id);
 const placeIds = new Map<string, number>();
@@ -45,6 +47,14 @@ const places = [...placeIds.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).m
       <ul class="card-grid small">{visitors.map((s) => <li class="reveal"><SpeciesCard species={s} /></li>)}</ul>
     </section>
   )}
+  {rarer.length > 0 && (
+    <section class="wrap section">
+      <div class="section-head"><h2>Rarer and passing</h2><span class="label">{rarer.length} species</span></div>
+      <ul class="rarer">
+        {rarer.map((s) => <li><a href={url(`species/${s.id}/`)}><span class="en">{s.names.en}</span> <span class="de" lang="de">{s.names.de}</span></a></li>)}
+      </ul>
+    </section>
+  )}
   <nav class="wrap pager" aria-label="Habitats">
     <a href={url(`habitats/${prev.id}/`)} rel="prev"><span class="label">Previous habitat</span><span class="en">{prev.name}</span></a>
     <a href={url(`habitats/${next.id}/`)} rel="next"><span class="label">Next habitat</span><span class="en">{next.name}</span></a>
@@ -68,6 +78,12 @@ const places = [...placeIds.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).m
   .go .n { width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--rust-deep); color: var(--paper-light); display: grid; place-items: center; font-size: 0.85rem; font-weight: 600; }
   .go a { font-family: var(--display); font-size: 1.3rem; font-weight: 500; display: block; line-height: 1.15; }
   .go span:not(.n) { color: var(--ink-soft); font-size: 0.9rem; }
+  .rarer { list-style: none; margin: 0; padding: 0; columns: 15rem auto; column-gap: 2rem; }
+  .rarer li { break-inside: avoid; padding: 0.35rem 0; border-bottom: 1px solid color-mix(in srgb, var(--rule) 45%, transparent); }
+  .rarer a { text-decoration: none; color: inherit; display: flex; flex-wrap: wrap; gap: 0 0.6rem; align-items: baseline; }
+  .rarer .en { font-family: var(--display); font-size: 1.15rem; }
+  .rarer .de { font-family: var(--display); color: var(--rust-deep); font-weight: 600; font-size: 0.98rem; }
+  .rarer a:hover .en { color: var(--rust-deep); }
   .small { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); }
   .pager { margin-top: clamp(3rem, 7vw, 5rem); display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--rule); padding-top: 1.4rem; }
   .pager a { text-decoration: none; color: inherit; display: grid; }

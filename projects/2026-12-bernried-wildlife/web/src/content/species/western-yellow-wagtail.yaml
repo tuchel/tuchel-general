@@ -1,0 +1,35 @@
+group: bird
+tier: brief
+names:
+  en: Western Yellow Wagtail
+  de: Schafstelze
+  deLiteral: sheep stilt
+  dePronunciation: SHAHF-shtel-tseh
+  scientific: Motacilla flava
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Motacillidae
+  familyCommon: Wagtails and pipits
+  genus: Motacilla
+habitats: [meadow]
+status: passage
+statusNote: A passage migrant in April and May and again in August and September.
+size:
+  lengthCm: [15, 16]
+  wingspanCm: [23, 27]
+phenology:
+  present: [3, 4, 5, 8, 9, 10]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [3, 4, 5, 8, 9, 10]
+text:
+  note: A slim wagtail with a bright yellow underside and an olive back. Males of the central European race have a blue-grey head and white eyebrow. Migrants follow cattle and feed on wet meadows, calling as they fly over.
+voiceNote: "A loud, sweet \"psweep\"."
+sources:
+  - title: "Wikipedia: Western yellow wagtail"
+    url: https://en.wikipedia.org/wiki/Western_yellow_wagtail
+  - title: "GBIF: Motacilla flava, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/9701857

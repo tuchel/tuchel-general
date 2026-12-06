@@ -1,0 +1,35 @@
+group: bird
+tier: brief
+names:
+  en: European Turtle Dove
+  de: Turteltaube
+  deNote: Turtel copies its purring song.
+  dePronunciation: TOOR-tel-tow-beh
+  scientific: Streptopelia turtur
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Columbiformes
+  family: Columbidae
+  familyCommon: Pigeons and doves
+  genus: Streptopelia
+habitats: [meadow, forest]
+status: passage
+statusNote: A rare passage migrant in May and September.
+size:
+  lengthCm: [26, 28]
+  wingspanCm: [47, 53]
+phenology:
+  present: [5, 9]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [5, 9]
+text:
+  note: A small, slim dove with a scaly orange-and-black back, a black-and-white striped neck patch and a dark tail with a white edge. Its gentle purring was once a sound of every summer hedgerow; the species has declined by around four fifths in Europe since 1980.
+voiceNote: "A soft, deep purr, \"turrrr turrrr\"."
+sources:
+  - title: "Wikipedia: European turtle dove"
+    url: https://en.wikipedia.org/wiki/European_turtle_dove
+  - title: "GBIF: Streptopelia turtur, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2495708

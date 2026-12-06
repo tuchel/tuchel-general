@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Common Linnet
+  de: Bluthänfling
+  deLiteral: blood hemp-finch
+  dePronunciation: BLOOT-hemf-ling
+  scientific: Linaria cannabina
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Fringillidae
+  familyCommon: Finches
+  genus: Linaria
+habitats: [meadow]
+status: passage
+statusNote: A passage migrant, mostly in October; scarce at other times.
+size:
+  lengthCm: [13, 14]
+  wingspanCm: [21, 25]
+phenology:
+  present: [1, 3, 4, 5, 6, 10, 11]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [1, 3, 4, 5, 6, 10, 11]
+text:
+  note: A slim brown finch with a grey head and white edges to the wings and tail. Spring males have a crimson forehead and breast. Flocks feed on weedy fields and pass over in autumn with twittering calls.
+sources:
+  - title: "Wikipedia: Common linnet"
+    url: https://en.wikipedia.org/wiki/Common_linnet
+  - title: "GBIF: Linaria cannabina, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/8104397

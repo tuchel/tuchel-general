@@ -1,0 +1,44 @@
+group: bird
+names:
+  en: White Wagtail
+  de: Bachstelze
+  deLiteral: brook stilt
+  deNote: Stelze is a stilt, from the long legs and constant bobbing.
+  dePronunciation: BAKH-shtel-tseh
+  scientific: Motacilla alba
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Motacillidae
+  familyCommon: Wagtails and pipits
+  genus: Motacilla
+habitats: [lake, meadow]
+status: summer
+statusNote: Present from March to October; a few stay through mild winters.
+size:
+  lengthCm: [16.5, 19]
+  wingspanCm: [25, 30]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [3, 4, 9, 10]
+  breeding: [4, 5, 6, 7]
+  voice: [3, 4, 5, 6, 7, 8, 9]
+  passage: [3, 4, 9, 10]
+text:
+  recognise: Slim and black, white and grey, with a long tail that pumps up and down. In summer the throat and crown are black; in winter the black shrinks to a crescent on the breast. It runs fast, stops, dashes after an insect and flies off in deep bounds.
+  find: On the jetty, the shoreline stones, boat ramps, roofs and meadows, almost always near water or buildings. In autumn small groups gather on the shore and on newly mown fields before moving south.
+  fact: Nobody has fully settled why wagtails wag. One explanation is that the pumping tail tells a hawk the bird is alert and not worth chasing; another, that it flushes insects from the grass.
+voiceNote: "A bright, two-note \"tslee-vit\" in flight; the song is a quick twitter."
+spots:
+  - place: steg
+    note: Runs along the jetty and the shore stones.
+  - place: kloster
+    note: Roofs and the village shore.
+  - place: bahnhof
+    note: Freshly mown meadows near the station.
+sources:
+  - title: "Wikipedia: White wagtail"
+    url: https://en.wikipedia.org/wiki/White_wagtail
+  - title: "GBIF: Motacilla alba, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/9687165

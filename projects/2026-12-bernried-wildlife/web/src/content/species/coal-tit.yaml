@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Coal Tit
+  de: Tannenmeise
+  deLiteral: fir tit
+  dePronunciation: TAN-en-my-zeh
+  scientific: Periparus ater
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Paridae
+  familyCommon: Tits
+  genus: Periparus
+habitats: [forest, park]
+status: resident
+statusNote: Resident all year; northern birds join in autumn in some years.
+size:
+  lengthCm: [10, 11.5]
+  wingspanCm: [17, 21]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [9, 10]
+  breeding: [4, 5, 6, 7]
+  voice: [1, 2, 3, 4, 5, 6, 9, 10]
+  passage: [9, 10]
+text:
+  recognise: "The smallest tit here: a glossy black head with white cheeks and a white patch on the nape, a grey back, two small white wing bars and buff underparts. It is quick, nervous and often hangs among conifer needles."
+  find: In spruce and fir woods along the Seeseiten shore and the Filz, and in the conifers of the park. At feeders it snatches a seed and flies off to hide it.
+  fact: Coal tits hoard thousands of seeds in autumn, tucking them under bark and among needles, and find many of them again weeks later. A light body lets them forage at the tips of conifer twigs where heavier tits cannot.
+voiceNote: "A quick, high, two-note \"wheecha-wheecha-wheecha\"; thin \"tsee\" calls."
+spots:
+  - place: seeseiten
+    note: Spruce and fir on the forest slopes.
+  - place: park
+    note: Conifers in the park.
+  - place: filz
+    note: Spruce edges around the bog.
+sources:
+  - title: "Wikipedia: Coal tit"
+    url: https://en.wikipedia.org/wiki/Coal_tit
+  - title: "GBIF: Periparus ater, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2487871

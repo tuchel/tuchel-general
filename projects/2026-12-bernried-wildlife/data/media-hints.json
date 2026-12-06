@@ -213,5 +213,152 @@
    "work": "Naturgeschichte der Vögel Mitteleuropas",
    "year": "1905"
   }
+ },
+ "black-kite": {
+  "skipPhotos": [
+   77469922
+  ],
+  "photos": [
+   158802479,
+   622754263
+  ]
+ },
+ "black-redstart": {
+  "skipPhotos": [
+   34666443,
+   168230407,
+   175707288,
+   275805799
+  ],
+  "photos": [
+   168230419
+  ]
+ },
+ "brambling": {
+  "skipPhotos": [
+   11871801
+  ],
+  "photos": [
+   43710488,
+   239036
+  ]
+ },
+ "carrion-crow": {
+  "skipPhotos": [
+   34579728
+  ],
+  "photos": [
+   451700759,
+   179108796
+  ]
+ },
+ "common-gull": {
+  "skipPhotos": [
+   32933786
+  ],
+  "photos": [
+   167424428,
+   11219296
+  ]
+ },
+ "common-house-martin": {
+  "skipPhotos": [
+   129415579
+  ],
+  "photos": [
+   323621902,
+   370662349
+  ]
+ },
+ "common-starling": {
+  "skipPhotos": [
+   356946060
+  ]
+ },
+ "eurasian-magpie": {
+  "skipPhotos": [
+   249685564,
+   270119612
+  ],
+  "photos": [
+   103446096
+  ]
+ },
+ "eurasian-skylark": {
+  "skipPhotos": [
+   31312315
+  ],
+  "photos": [
+   7408707,
+   120618187
+  ]
+ },
+ "eurasian-teal": {
+  "skipPhotos": [
+   211049430
+  ],
+  "photos": [
+   77632197,
+   353673618
+  ]
+ },
+ "eurasian-collared-dove": {
+  "skipPhotos": [
+   100117501
+  ],
+  "photos": [
+   72298521,
+   251547203
+  ]
+ },
+ "european-goldfinch": {
+  "skipPhotos": [
+   58184530
+  ],
+  "photos": [
+   446195236,
+   361935156
+  ]
+ },
+ "lesser-spotted-woodpecker": {
+  "skipPhotos": [
+   121294439,
+   468800208
+  ],
+  "photos": []
+ },
+ "little-gull": {
+  "skipPhotos": [
+   107562424
+  ],
+  "photos": [
+   126657733,
+   30948071
+  ]
+ },
+ "song-thrush": {
+  "skipPhotos": [
+   28656261,
+   29153766,
+   61267400
+  ],
+  "photos": [
+   61267397,
+   391049082
+  ]
+ },
+ "white-wagtail": {
+  "skipPhotos": [
+   422290554
+  ],
+  "photos": [
+   39786089,
+   3330790
+  ]
+ },
+ "rosy-starling": {
+  "skipPhotos": [
+   204378155
+  ]
  }
 }

@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: European Goldfinch
+  de: Stieglitz
+  deNote: "The name copies its call; it is also called Distelfink, \"thistle finch\"."
+  dePronunciation: SHTEEG-lits
+  scientific: Carduelis carduelis
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Fringillidae
+  familyCommon: Finches
+  genus: Carduelis
+habitats: [meadow, park]
+status: resident
+statusNote: Resident all year; flocks roam weedy fields and gardens in autumn and winter.
+size:
+  lengthCm: [12, 13]
+  wingspanCm: [21, 25]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [5, 6, 7, 8]
+  voice: [3, 4, 5, 6, 7, 8]
+  passage: []
+text:
+  recognise: A red face, a black-and-white head, a buff body and wide golden-yellow bars across black wings. Young birds lack the red face until autumn but already show the yellow wing bars.
+  find: On thistles, teasels and other seed heads along field edges, the station meadows and unmown corners. In winter small flocks, called charms, also visit garden feeders and alders.
+  fact: "The goldfinch's fine bill lets it pull seeds from thistles and teasels that other finches cannot reach. Its other German name, Distelfink, means 'thistle finch'."
+voiceNote: "A liquid, tinkling \"tickelitt\" and a cheerful, rippling song."
+spots:
+  - place: bahnhof
+    note: Seed heads along the meadow edges and tracks.
+  - place: kloster
+    note: Gardens and feeders in the village.
+sources:
+  - title: "Wikipedia: European goldfinch"
+    url: https://en.wikipedia.org/wiki/European_goldfinch
+  - title: "GBIF: Carduelis carduelis, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2494686

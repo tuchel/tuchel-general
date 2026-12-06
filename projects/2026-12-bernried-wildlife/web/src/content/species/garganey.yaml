@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Garganey
+  de: Knäkente
+  deNote: "The name copies the drake's rattling call."
+  dePronunciation: KNAIK-en-teh
+  scientific: Spatula querquedula
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Anseriformes
+  family: Anatidae
+  familyCommon: Ducks, geese and swans
+  genus: Spatula
+habitats: [reed]
+status: passage
+statusNote: A scarce passage migrant in March and April.
+size:
+  lengthCm: [37, 41]
+  wingspanCm: [59, 67]
+phenology:
+  present: [3, 4, 5]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [3, 4, 5]
+text:
+  note: A small dabbling duck that winters south of the Sahara. The spring male has a broad white stripe curving from the eye to the nape and pale blue-grey forewings. Watch the reed edges and flooded meadows in March and April.
+sources:
+  - title: "Wikipedia: Garganey"
+    url: https://en.wikipedia.org/wiki/Garganey
+  - title: "GBIF: Spatula querquedula, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/9274012

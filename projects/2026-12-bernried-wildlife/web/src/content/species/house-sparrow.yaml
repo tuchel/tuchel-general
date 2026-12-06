@@ -1,0 +1,42 @@
+group: bird
+names:
+  en: House Sparrow
+  de: Haussperling
+  deLiteral: house sparrow
+  deNote: Everyday German calls it simply Spatz.
+  dePronunciation: HOUSE-shper-ling
+  scientific: Passer domesticus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Passeridae
+  familyCommon: Sparrows
+  genus: Passer
+habitats: [park, meadow]
+status: resident
+statusNote: Resident all year around houses and farms.
+size:
+  lengthCm: [14, 16]
+  wingspanCm: [21, 25]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [4, 5, 6, 7, 8]
+  voice: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  passage: []
+text:
+  recognise: The male has a grey crown, chestnut sides to the head, a black bib that grows larger and darker as the season goes on and a white wing bar. The female is plain buff-brown with a pale stripe behind the eye and a streaked back.
+  find: Around houses, farms, gardens and the monastery, nesting under tiles and in gaps in walls. Small flocks chirp from hedges and dust-bathe in dry soil on warm days.
+  fact: The house sparrow has lived alongside people since farming spread across the Near East and Europe. It has even evolved a stronger bill and better starch digestion than its wild relatives, the marks of a life spent eating our grain.
+voiceNote: "A busy \"chilp\" or \"cheep\", repeated and given in chorus from hedges."
+spots:
+  - place: kloster
+    note: Hedges, roofs and gardens around the village and monastery.
+  - place: bahnhof
+    note: Farmyards near the station.
+sources:
+  - title: "Wikipedia: House sparrow"
+    url: https://en.wikipedia.org/wiki/House_sparrow
+  - title: "GBIF: Passer domesticus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5231190

@@ -2,10 +2,11 @@
 import Base from '../layouts/Base.astro';
 import Scene from '../components/Scene.astro';
 import SpeciesCard from '../components/SpeciesCard.astro';
-import { allSpecies, url } from '../lib/site';
+import { allSpecies, isFull, url } from '../lib/site';
 import { habitats } from '../data/habitats';
 const species = await allSpecies();
-const count = (id: string) => species.filter((s) => s.habitats.includes(id as any)).length;
+const regulars = species.filter(isFull);
+const count = (id: string) => regulars.filter((s) => s.habitats.includes(id as any)).length;
 ---
 <Base current="home">
   <section class="scene" aria-label="The lakeshore plate">
@@ -37,7 +38,7 @@ const count = (id: string) => species.filter((s) => s.habitats.includes(id as an
 
   <section class="narrow intro">
     <hr class="rule" />
-    <p class="lead">Bernried sits on the western shore of the Starnberger See, half an hour south of Munich, where old park oaks stand over the water and the Alps close the view to the south. This journal collects the birds of that shore: {species.length} species to begin with, each with its portrait, its voice, its calendar and the places to look for it.</p>
+    <p class="lead">Bernried sits on the western shore of the Starnberger See, half an hour south of Munich, where old park oaks stand over the water and the Alps close the view to the south. This journal collects the birds of that shore: {regulars.length} regular species, each with its portrait, its voice, its calendar and the places to look for it, and {species.length - regulars.length} rarer and passing birds in shorter notes.</p>
     <p class="aside">Every bird carries its German name too, with what the name means and how to say it, so that an <span lang="de">Eisvogel</span> is an “ice bird” before it is a kingfisher.</p>
   </section>
 
@@ -47,7 +48,7 @@ const count = (id: string) => species.filter((s) => s.habitats.includes(id as an
       <a class="more" href={url('calendar/')}>The whole year</a>
     </div>
     <ul class="card-grid teaser">
-      {species.map((s) => <li hidden><SpeciesCard species={s} /></li>)}
+      {regulars.map((s) => <li hidden><SpeciesCard species={s} /></li>)}
     </ul>
   </section>
 

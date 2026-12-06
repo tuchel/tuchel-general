@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: Eurasian Treecreeper
+  de: Waldbaumläufer
+  deLiteral: forest tree-runner
+  dePronunciation: VALT-bowm-loy-fer
+  scientific: Certhia familiaris
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Certhiidae
+  familyCommon: Treecreepers
+  genus: Certhia
+habitats: [forest]
+status: resident
+statusNote: Resident all year in mature conifer and mixed forest.
+size:
+  lengthCm: [12.5, 14]
+  wingspanCm: [17.5, 21]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [4, 5, 6]
+  voice: [2, 3, 4, 5, 6]
+  passage: []
+text:
+  recognise: "Almost identical to the short-toed treecreeper of the park: brown above, white below, creeping up tree trunks. It is whiter below, with a cleaner white eye stripe and a slightly shorter, finer bill. The song separates them best."
+  find: In the conifer and mixed forest along the Seeseiten shore and around the Filz and Osterseen, where the short-toed treecreeper of the park and gardens gives way to it.
+  fact: Two treecreepers that look almost the same live side by side in Bavaria. The forest treecreeper prefers old conifers and mountains; the short-toed prefers lowland deciduous trees, parks and gardens.
+voiceNote: "A thin, high, rippling song ending in a flourish; a thin \"srrih\"."
+spots:
+  - place: seeseiten
+    note: Old conifers and mixed forest.
+  - place: osterseen
+    note: Forest between the moor lakes.
+sources:
+  - title: "Wikipedia: Eurasian treecreeper"
+    url: https://en.wikipedia.org/wiki/Eurasian_treecreeper
+  - title: "GBIF: Certhia familiaris, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2487603

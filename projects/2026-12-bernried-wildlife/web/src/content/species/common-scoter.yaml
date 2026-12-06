@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Common Scoter
+  de: Trauerente
+  deLiteral: mourning duck
+  dePronunciation: TROW-er-en-teh
+  scientific: Melanitta nigra
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Anseriformes
+  family: Anatidae
+  familyCommon: Ducks, geese and swans
+  genus: Melanitta
+habitats: [lake]
+status: winter
+statusNote: A rare winter visitor, mostly in December.
+size:
+  lengthCm: [44, 54]
+  wingspanCm: [79, 90]
+phenology:
+  present: [1, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A dark sea duck with no white in the wing, unlike the velvet scoter. The male is all black with a yellow patch on the bill, the female brown with pale cheeks. It winters at sea and only rarely joins the velvet scoters on the lake.
+sources:
+  - title: "Wikipedia: Common scoter"
+    url: https://en.wikipedia.org/wiki/Common_scoter
+  - title: "GBIF: Melanitta nigra, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2498247

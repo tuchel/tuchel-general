@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Mistle Thrush
+  de: Misteldrossel
+  deLiteral: mistletoe thrush
+  dePronunciation: MIS-tel-dros-el
+  scientific: Turdus viscivorus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Turdidae
+  familyCommon: Thrushes
+  genus: Turdus
+habitats: [forest, park, meadow]
+status: resident
+statusNote: Present all year; most noticeable in late winter, when it sings from treetops.
+size:
+  lengthCm: [26, 29]
+  wingspanCm: [42, 47]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [1, 2, 3, 10]
+  breeding: [3, 4, 5, 6]
+  voice: [1, 2, 3, 4, 5, 10, 11, 12]
+  passage: []
+text:
+  recognise: Larger and paler than the song thrush, greyish-brown with bold round black spots scattered over white underparts. In flight it shows white underwings and pale tail corners, with a powerful, swooping flight.
+  find: On the meadows near the forest edge and the park lawns, standing upright. It sings from high treetops even in January storms, and defends berry-laden trees against all comers in winter.
+  fact: Mistle thrushes are named for the mistletoe they eat. The sticky seeds pass through the bird or are wiped off its bill onto branches, where they grow into new mistletoe plants.
+voiceNote: "A loud, wild song in short phrases, like a blackbird's but simpler; a dry, rattling call like a football rattle."
+spots:
+  - place: park
+    note: Feeds on the lawns and sings from tall trees.
+  - place: seeseiten
+    note: Forest edges with mistletoe-laden trees.
+  - place: bahnhof
+    note: Meadows at the forest edge.
+sources:
+  - title: "Wikipedia: Mistle thrush"
+    url: https://en.wikipedia.org/wiki/Mistle_thrush
+  - title: "GBIF: Turdus viscivorus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2490774

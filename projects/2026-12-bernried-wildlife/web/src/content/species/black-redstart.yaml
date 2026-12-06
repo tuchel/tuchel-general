@@ -1,0 +1,41 @@
+group: bird
+names:
+  en: Black Redstart
+  de: Hausrotschwanz
+  deLiteral: house red-tail
+  dePronunciation: HOUSE-roht-shvants
+  scientific: Phoenicurus ochruros
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Muscicapidae
+  familyCommon: Chats and flycatchers
+  genus: Phoenicurus
+habitats: [park, meadow]
+status: summer
+statusNote: Present from March to October.
+size:
+  lengthCm: [13, 14.5]
+  wingspanCm: [23, 26]
+phenology:
+  present: [3, 4, 5, 6, 7, 8, 9, 10, 11]
+  peak: [3, 4, 10]
+  breeding: [4, 5, 6, 7, 8]
+  voice: [3, 4, 5, 6, 7, 8, 9]
+  passage: [3, 10]
+text:
+  recognise: A slim robin-sized bird with a rust-red tail that it shivers constantly. Males are sooty grey-black with a white wing panel; females and young are dark grey-brown. It bobs and flicks on roofs and walls.
+  find: On roofs, gutters, barns and the monastery walls, singing from the ridge at first light, often before dawn. It took to buildings in place of the rocky slopes it once lived on.
+  fact: The black redstart is one of the first birds to sing each day, often in full darkness. Its song ends in a strange crackling sound, like crumpling paper or gravel shaken in a tin.
+voiceNote: "A short, scratchy song with a crackling middle part; a \"fist-tek-tek\" call."
+spots:
+  - place: kloster
+    note: Roofs and walls of the village and monastery.
+  - place: bahnhof
+    note: Farm buildings near the station.
+sources:
+  - title: "Wikipedia: Black redstart"
+    url: https://en.wikipedia.org/wiki/Black_redstart
+  - title: "GBIF: Phoenicurus ochruros, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5739315

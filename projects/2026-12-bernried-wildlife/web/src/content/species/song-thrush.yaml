@@ -1,0 +1,43 @@
+group: bird
+names:
+  en: Song Thrush
+  de: Singdrossel
+  deLiteral: singing thrush
+  dePronunciation: ZING-dros-el
+  scientific: Turdus philomelos
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Turdidae
+  familyCommon: Thrushes
+  genus: Turdus
+habitats: [forest, park]
+status: summer
+statusNote: Present from March to October; a few stay into winter.
+size:
+  lengthCm: [20, 23]
+  wingspanCm: [33, 36]
+phenology:
+  present: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  peak: [3, 4]
+  breeding: [4, 5, 6, 7]
+  voice: [3, 4, 5, 6, 7]
+  passage: [3, 10]
+text:
+  recognise: A neat brown thrush with small, arrow-shaped dark spots in tidy lines on a warm buff and white breast. Smaller and warmer-coloured than the mistle thrush, with orange-buff underwings in flight.
+  find: "In the park, woodland edges and gardens, from the first warm days of March. Look for an anvil: a stone surrounded by broken snail shells, where a thrush has been smashing its prey."
+  fact: The song thrush repeats each phrase two, three or four times before moving on, a habit that makes its song easy to recognize. Each male has a repertoire of more than a hundred phrases.
+voiceNote: "Loud, clear phrases each repeated several times: \"philip philip philip, cherry-dew cherry-dew\"."
+spots:
+  - place: park
+    note: Sings from tall trees in spring.
+  - place: seeseiten
+    note: Woodland edges and clearings.
+  - place: kloster
+    note: Gardens in the village.
+sources:
+  - title: "Wikipedia: Song thrush"
+    url: https://en.wikipedia.org/wiki/Song_thrush
+  - title: "GBIF: Turdus philomelos, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/7901064

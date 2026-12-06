@@ -1,0 +1,42 @@
+group: bird
+names:
+  en: Black-necked Grebe
+  de: Schwarzhalstaucher
+  deLiteral: black-necked diver
+  deNote: "Taucher means \"diver\"; in German, grebes and loons share the word."
+  dePronunciation: SHVARTS-hals-tow-kher
+  scientific: Podiceps nigricollis
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Podicipediformes
+  family: Podicipedidae
+  familyCommon: Grebes
+  genus: Podiceps
+habitats: [lake]
+status: winter
+statusNote: A regular visitor from October to April; scarce in summer.
+size:
+  lengthCm: [28, 34]
+  wingspanCm: [56, 60]
+phenology:
+  present: [1, 2, 3, 4, 8, 9, 10, 11, 12]
+  peak: [11, 12, 1]
+  breeding: []
+  voice: []
+  passage: [4, 9, 10]
+text:
+  recognise: A small grebe with a steep forehead, a peaked crown, a thin upturned bill and a red eye. In winter it is black above and white below with a smudgy grey neck and a dark cap reaching below the eye. In spring it is black with golden fans behind the eyes.
+  find: Out on the open lake off the jetty and toward Seeshaupt in winter, often in loose groups that dive in unison. A telescope helps on all but the calmest days.
+  fact: After breeding, black-necked grebes gather on a few large salt lakes to moult, and for a time cannot fly at all. At Mono Lake in California over a million may gather, feeding on brine shrimp.
+voiceNote: "Mostly silent away from breeding sites; a soft, rising \"ooeet\"."
+spots:
+  - place: steg
+    note: Scan the open water from the jetty.
+  - place: seeshaupt
+    note: Sheltered water at the south end of the lake.
+sources:
+  - title: "Wikipedia: Black-necked grebe"
+    url: https://en.wikipedia.org/wiki/Black-necked_grebe
+  - title: "GBIF: Podiceps nigricollis, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2482065

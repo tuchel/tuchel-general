@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Hen Harrier
+  de: Kornweihe
+  deLiteral: corn harrier
+  dePronunciation: KORN-vy-eh
+  scientific: Circus cyaneus
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Accipitriformes
+  family: Accipitridae
+  familyCommon: Hawks, kites and eagles
+  genus: Circus
+habitats: [meadow, reed]
+status: winter
+statusNote: A scarce winter visitor from October to March.
+size:
+  lengthCm: [43, 50]
+  wingspanCm: [97, 118]
+phenology:
+  present: [1, 2, 3, 4, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A slim harrier with a white rump. Males are pale grey with black wingtips; females and young are brown with a striped tail, called ringtails. Northern birds winter on open fields and moors and glide low and buoyantly over the ground.
+sources:
+  - title: "Wikipedia: Hen harrier"
+    url: https://en.wikipedia.org/wiki/Hen_harrier
+  - title: "GBIF: Circus cyaneus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2480487

@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: Northern Shoveler
+  de: Löffelente
+  deLiteral: spoon duck
+  dePronunciation: LÖF-el-en-teh
+  scientific: Spatula clypeata
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Anseriformes
+  family: Anatidae
+  familyCommon: Ducks, geese and swans
+  genus: Spatula
+habitats: [reed, lake]
+status: passage
+statusNote: A scarce passage migrant and winter visitor.
+size:
+  lengthCm: [44, 52]
+  wingspanCm: [73, 82]
+phenology:
+  present: [1, 3, 4, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [1, 3, 4, 10, 11, 12]
+text:
+  note: A dabbling duck with a huge spoon-shaped bill, which it sweeps through the water to sieve out food. The male has a green head, white breast and chestnut flanks. Look in sheltered bays and the reed edges at the Karpfenwinkel and Seeshaupt in spring and autumn.
+sources:
+  - title: "Wikipedia: Northern shoveler"
+    url: https://en.wikipedia.org/wiki/Northern_shoveler
+  - title: "GBIF: Spatula clypeata, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/8332393

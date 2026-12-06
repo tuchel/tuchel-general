@@ -1,0 +1,34 @@
+group: bird
+tier: brief
+names:
+  en: White-tailed Eagle
+  de: Seeadler
+  deLiteral: sea eagle
+  dePronunciation: ZAY-ahd-ler
+  scientific: Haliaeetus albicilla
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Accipitriformes
+  family: Accipitridae
+  familyCommon: Hawks, kites and eagles
+  genus: Haliaeetus
+habitats: [lake]
+status: winter
+statusNote: A rare visitor, mostly from October to March; sightings have increased in recent years.
+size:
+  lengthCm: [70, 92]
+  wingspanCm: [200, 245]
+phenology:
+  present: [3, 4, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: "Europe's largest eagle, a huge, broad-winged bird with a short, white wedge-shaped tail in adults and a massive yellow bill. Young birds are dark all over. After decades of recovery in northern and eastern Germany, wandering birds reach the Alpine lakes in winter."
+sources:
+  - title: "Wikipedia: White-tailed eagle"
+    url: https://en.wikipedia.org/wiki/White-tailed_eagle
+  - title: "GBIF: Haliaeetus albicilla, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2480449

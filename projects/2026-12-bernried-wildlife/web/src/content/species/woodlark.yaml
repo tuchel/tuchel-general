@@ -1,0 +1,35 @@
+group: bird
+tier: brief
+names:
+  en: Woodlark
+  de: Heidelerche
+  deLiteral: heath lark
+  dePronunciation: HY-deh-lair-kheh
+  scientific: Lullula arborea
+taxonomy:
+  kingdom: Animalia
+  class: Aves
+  order: Passeriformes
+  family: Alaudidae
+  familyCommon: Larks
+  genus: Lullula
+habitats: [meadow, forest]
+status: passage
+statusNote: A passage migrant, mostly in October.
+size:
+  lengthCm: [13.5, 15]
+  wingspanCm: [27, 30]
+phenology:
+  present: [3, 4, 9, 10]
+  peak: []
+  breeding: []
+  voice: []
+  passage: [3, 4, 9, 10]
+text:
+  note: A short-tailed lark with a broad pale stripe over the eye meeting on the nape and a small black-and-white mark at the bend of the wing. Small flocks pass over in October, giving soft, liquid calls, and rest on stubble and bare ground.
+voiceNote: "A soft, yodelling \"titlooeet\"; the song is a falling series of liquid \"lu-lu-lu\" notes."
+sources:
+  - title: "Wikipedia: Woodlark"
+    url: https://en.wikipedia.org/wiki/Woodlark
+  - title: "GBIF: Lullula arborea, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2490604
