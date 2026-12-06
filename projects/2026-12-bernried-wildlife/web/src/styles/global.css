@@ -41,7 +41,9 @@ html {
 }
 /* Paper: fine grain over soft mottling and stray fibres, painted into the page itself so it scrolls with the
    content, never lies over a photograph and needs no blending layer. */
-body { margin: 0; min-height: 100vh; overflow-x: hidden; background: url('../../public/tex/grain.webp') 0 0 / 200px 200px, url('../../public/tex/paper.webp') 0 0 / 1024px 1024px; }
+/* The paper colour is also set as a plain background-color: iPhone Safari (iOS 26) tints the status bar and the strip
+   around its floating address pill from the body's background-color, and shows the page through them if there is none. */
+body { margin: 0; min-height: 100vh; overflow-x: hidden; background: url('../../public/tex/grain.webp') 0 0 / 200px 200px, url('../../public/tex/paper.webp') 0 0 / 1024px 1024px var(--paper); }
 body::after {
   /* soft vignette toward the page edges */
   content: '';
@@ -151,7 +153,7 @@ em, i { font-style: italic; }
   .search-btn svg { width: 1.1rem; height: 1.1rem; }
   .search-btn kbd { display: none; }
   .search-btn .txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .site-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; align-items: stretch; padding: 0 max(0.25rem, env(safe-area-inset-left)) env(safe-area-inset-bottom) max(0.25rem, env(safe-area-inset-right)); background: color-mix(in srgb, var(--paper-light) 94%, transparent); -webkit-backdrop-filter: blur(10px) saturate(1.1); backdrop-filter: blur(10px) saturate(1.1); border-top: 1px solid var(--rule); box-shadow: 0 -1px 0 3px color-mix(in srgb, var(--paper-light) 60%, transparent), 0 -4px 0 0 color-mix(in srgb, var(--rule) 45%, transparent), 0 -14px 26px -18px rgba(70, 50, 20, 0.5); }
+  .site-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; align-items: stretch; padding: 0 max(0.25rem, env(safe-area-inset-left)) env(safe-area-inset-bottom) max(0.25rem, env(safe-area-inset-right)); background: var(--paper); border-top: 1px solid var(--rule); box-shadow: 0 -1px 0 3px color-mix(in srgb, var(--paper-light) 60%, transparent), 0 -4px 0 0 color-mix(in srgb, var(--rule) 45%, transparent), 0 -14px 26px -18px rgba(70, 50, 20, 0.5); }
   .site-nav > a, .site-nav .nav-search, .nav-more summary { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem; min-height: 3.5rem; width: 100%; background: none; border: 0; cursor: pointer; padding: 0.45rem 0 0.4rem; font-family: var(--body); font-size: 0.6rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); -webkit-tap-highlight-color: transparent; transition: color 0.25s, transform 0.25s var(--ease); }
   .site-nav > a:active, .site-nav .nav-search:active, .nav-more summary:active { transform: scale(0.94); }
   .site-nav svg { display: block; width: 1.5rem; height: 1.5rem; }
@@ -162,6 +164,13 @@ em, i { font-style: italic; }
   .site-head .search-btn { display: none; }
   .site-nav > a::after { top: 0; bottom: auto; left: 28%; right: 28%; height: 2px; transform-origin: center; }
   .site-nav a[aria-current='page'] { color: var(--rust-deep); }
+  /* Solid caps beyond both screen edges. iPhone Safari draws the page behind the status bar and around its floating
+     address pill, outside the area fixed bars are pinned to, so without these the page shows through above and below.
+     The bars are opaque for the same reason: Safari takes its edge tint from an opaque bar and ignores a see-through one. */
+  .site-nav::before { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 12rem; background: var(--paper); pointer-events: none; }
+  body::before { content: ''; position: fixed; left: 0; right: 0; top: -12rem; height: 12rem; z-index: 31; background: var(--paper); pointer-events: none; }
+  /* the vignette is a see-through layer over both edges, which would hide the bars from Safari's tint sampling */
+  body::after { display: none; }
   body { padding-bottom: calc(3.5rem + env(safe-area-inset-bottom)); }
   .site-foot { padding-bottom: 2rem; }
 }
