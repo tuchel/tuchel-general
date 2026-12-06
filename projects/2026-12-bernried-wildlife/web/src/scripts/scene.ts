@@ -6,6 +6,32 @@ gsap.registerPlugin(MotionPathPlugin);
 let ctx: gsap.Context | null = null;
 document.addEventListener('astro:before-swap', () => { ctx?.revert(); ctx = null; });
 
+const baked: string[] = [];
+document.addEventListener('astro:before-swap', () => { baked.splice(0).forEach((u) => URL.revokeObjectURL(u)); });
+async function bake(svg: SVGSVGElement) {
+  const vb = svg.viewBox.baseVal; const scale = Math.min(2, (window.devicePixelRatio || 1) * (svg.getBoundingClientRect().width / vb.width));
+  const defs = Array.from(svg.querySelectorAll('defs')).map((d) => d.outerHTML).join('');
+  const targets = Array.from(svg.querySelectorAll<SVGGraphicsElement>('[filter]')).filter((el) => !el.closest('defs') && !el.hasAttribute('transform') && !el.style.transform);
+  for (const el of targets) {
+    if (!svg.isConnected) return;
+    const b = el.getBBox(); if (!b.width || !b.height) continue;
+    const pad = /soft/.test(el.getAttribute('filter')!) ? Math.max(b.width * 0.3, 40) : 16;
+    const x = Math.floor(b.x - pad), y = Math.floor(b.y - pad), w = Math.ceil(b.width + pad * 2), h = Math.ceil(b.height + pad * 2);
+    const pw = Math.round(w * scale), ph = Math.round(h * scale); if (pw * ph > 6e6) continue; // very large washes keep their filter
+    const img = new Image(); img.decoding = 'async';
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${pw}" height="${ph}">${defs}${el.outerHTML}</svg>`);
+    await img.decode();
+    const cv = document.createElement('canvas'); cv.width = pw; cv.height = ph; cv.getContext('2d')!.drawImage(img, 0, 0, pw, ph);
+    const blob = await new Promise<Blob | null>((r) => cv.toBlob(r)); if (!blob || !el.isConnected) continue;
+    const href = URL.createObjectURL(blob); baked.push(href);
+    const pic = document.createElementNS('http://www.w3.org/2000/svg', 'image');
+    pic.setAttribute('x', String(x)); pic.setAttribute('y', String(y)); pic.setAttribute('width', String(w)); pic.setAttribute('height', String(h)); pic.setAttribute('href', href);
+    if (el.getAttribute('class')) pic.setAttribute('class', el.getAttribute('class')!);
+    await pic.decode?.().catch(() => {});
+    el.replaceWith(pic);
+  }
+}
+
 export function initScene(reduced: boolean) {
   const svg = document.querySelector<SVGSVGElement>('svg[data-scene]');
   const wrap = svg?.closest<HTMLElement>('.scene');
@@ -108,9 +134,13 @@ export function initScene(reduced: boolean) {
       setters.forEach((s) => s.x(-nx * s.d * 1100));
     };
     scroller?.addEventListener('scroll', onSwipe, { passive: true });
+    // The hand-drawn wobble is an SVG filter, and the browser redoes every filter on every animated frame. Once the plate
+    // has assembled, each filtered shape is drawn once to a picture and swapped in; the plate looks the same and costs far less.
+    const idle = (fn: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 200));
+    gsap.delayedCall(2.6, () => idle(() => { bake(svg).catch(() => { /* the filters stay; nothing is lost */ }); }));
     // Pause everything while the plate is off screen.
-    const io = new IntersectionObserver(([e]) => { gsap.globalTimeline.paused(!e.isIntersecting); }, { threshold: 0.02 });
+    const io = new IntersectionObserver(([e]) => { gsap.globalTimeline.paused(!e.isIntersecting); if (e.isIntersecting) gsap.ticker.wake(); else gsap.ticker.sleep(); }, { threshold: 0.02 });
     io.observe(wrap);
-    return () => { wrap.removeEventListener('pointermove', onMove); scroller?.removeEventListener('scroll', onSwipe); io.disconnect(); gsap.globalTimeline.paused(false); };
+    return () => { wrap.removeEventListener('pointermove', onMove); scroller?.removeEventListener('scroll', onSwipe); io.disconnect(); gsap.globalTimeline.paused(false); gsap.ticker.wake(); };
   }, svg);
 }

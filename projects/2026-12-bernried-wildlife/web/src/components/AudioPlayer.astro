@@ -40,7 +40,7 @@ const mmss = (t: number) => `${Math.floor(Math.round(t) / 60)}:${String(Math.rou
   .track { position: relative; border-left: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background:
     repeating-linear-gradient(to bottom, transparent 0, transparent calc(50% - 0.5px), color-mix(in srgb, var(--rule) 45%, transparent) calc(50% - 0.5px), color-mix(in srgb, var(--rule) 45%, transparent) 50%); overflow: hidden; }
   .track img { display: block; width: 100%; height: clamp(5.5rem, 14vw, 9rem); object-fit: fill; }
-  .ghost { opacity: 0.3; }
+  .ghost { opacity: 0.5; }
   .inked { position: absolute; inset: 0; clip-path: inset(0 100% 0 0); }
   .head { position: absolute; top: 0; bottom: 0; left: 0; width: 1.5px; background: var(--rust); opacity: 0; box-shadow: 0 0 0 0.5px rgba(165, 80, 44, 0.3); }
   :global(.player.is-started) .head { opacity: 1; }

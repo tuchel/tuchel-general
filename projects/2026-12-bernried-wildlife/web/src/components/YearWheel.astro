@@ -40,7 +40,7 @@ const summary = MONTHS.map((name, i) => {
 });
 ---
 <figure class="wheel" data-wheel data-summary={JSON.stringify(summary)}>
-  <svg viewBox="0 0 360 360" role="img" aria-label={`Year wheel for ${s.names.en}. ${summary.join('. ')}.`}>
+  <svg viewBox="0 0 360 360" role="slider" tabindex="0" aria-label={`Year wheel for ${s.names.en}: month`} aria-valuemin="1" aria-valuemax="12" aria-valuenow="1" aria-valuetext={summary[0]}>
     <circle cx={C} cy={C} r="150" fill="none" stroke="#b9a98a" stroke-width="0.8" />
     <circle cx={C} cy={C} r="54" fill="none" stroke="#b9a98a" stroke-width="0.6" />
     {rings.map((ring, ri) => (
@@ -60,11 +60,11 @@ const summary = MONTHS.map((name, i) => {
       const [x, y] = pt(164, ((i + 0.5) / 12) * TAU);
       return <text x={x.toFixed(1)} y={(y + 4).toFixed(1)} text-anchor="middle" class="m" data-m={i + 1}>{m}</text>;
     })}
-    {Array.from({ length: 12 }, (_, m) => <path class="hit" d={seg(4, 176, m, 0)} data-m={m + 1} tabindex="0" role="button" aria-label={summary[m]} />)}
+    {Array.from({ length: 12 }, (_, m) => <path class="hit" d={seg(4, 176, m, 0)} data-m={m + 1} />)}
     <g class="now" aria-hidden="true"><path d="M180 33L176 25.5h8Z" fill="#a5502c" /><circle cx="180" cy="180" r="2.500" fill="#a5502c" /></g>
   </svg>
   <figcaption>
-    <p class="readout" aria-live="polite">{summary[0]}</p>
+    <p class="readout">{summary[0]}</p>
     <ul class="legend">
       <li><i style="background:#6f7d4a;opacity:.5"></i><i style="background:#6f7d4a"></i>Present · most numerous</li>
       {rings.slice(1).map((r) => <li><i style={`background:${r.color}`}></i>{r.label}</li>)}
@@ -78,7 +78,9 @@ const summary = MONTHS.map((name, i) => {
   .m { font-family: var(--body); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; fill: var(--ink-soft); }
   .m.is-now { fill: var(--rust-deep); font-weight: 600; }
   .hit { fill: transparent; cursor: pointer; outline: none; }
-  .hit:hover, .hit:focus-visible { fill: rgba(165, 80, 44, 0.08); stroke: var(--rust); stroke-width: 0.8; }
+  .hit:hover, svg:focus-visible .hit.is-on { fill: rgba(165, 80, 44, 0.08); stroke: var(--rust); stroke-width: 0.8; }
+  svg:focus { outline: none; }
+  svg:focus-visible { outline: 2px solid var(--rust); outline-offset: 6px; border-radius: 50%; }
   .now { transform-origin: 180px 180px; transition: transform 1.2s var(--ease); }
   .ring { transform-origin: 180px 180px; }
   :global(.wheel:not(.is-in)) .ring { opacity: 0; transform: rotate(-14deg) scale(0.96); }

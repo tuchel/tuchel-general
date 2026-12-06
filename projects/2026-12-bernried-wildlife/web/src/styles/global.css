@@ -39,18 +39,9 @@ html {
   font-feature-settings: 'liga', 'kern', 'onum';
   scroll-behavior: smooth;
 }
-body { margin: 0; min-height: 100vh; overflow-x: hidden; }
-body::before {
-  /* paper grain */
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  pointer-events: none;
-  background: url('../../public/tex/paper.webp') 0 0 / 320px 320px;
-  opacity: 0.55;
-  mix-blend-mode: multiply;
-}
+/* Paper: fine grain over soft mottling and stray fibres, painted into the page itself so it scrolls with the
+   content, never lies over a photograph and needs no blending layer. */
+body { margin: 0; min-height: 100vh; overflow-x: hidden; background: url('../../public/tex/grain.webp') 0 0 / 200px 200px, url('../../public/tex/paper.webp') 0 0 / 1024px 1024px; }
 body::after {
   /* soft vignette toward the page edges */
   content: '';

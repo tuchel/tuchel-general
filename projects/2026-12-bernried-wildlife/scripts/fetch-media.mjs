@@ -163,14 +163,27 @@ async function sonogram(pcm, outFile) {
   // Per-frequency noise floor (median over time) so steady hiss and rumble drop out.
   const floor = new Float32Array(bins);
   for (let b = 0; b < bins; b++) { const col = []; for (let c = 0; c < COLS; c += 4) col.push(mag[c * bins + b]); col.sort((x, y) => x - y); floor[b] = col[Math.floor(col.length * 0.5)]; }
-  let peak = -Infinity; for (let c = 0; c < COLS; c++) for (let b = 4; b < bins; b++) peak = Math.max(peak, mag[c * bins + b] - floor[b]);
-  const range = Math.min(Math.max(peak, 18), 48);
+  // Broadband noise that comes and goes (wind, a passing car) lifts whole columns. Its level is the low end of the
+  // column medians over about three seconds, so a harsh call, which is brief, stays and a noisy stretch drops out.
+  const colMed = new Float32Array(COLS);
+  for (let c = 0; c < COLS; c++) { const col = []; for (let b = 4; b < bins; b += 2) col.push(mag[c * bins + b] - floor[b]); col.sort((x, y) => x - y); colMed[c] = col[col.length >> 1]; }
+  const W = Math.round((1.5 * COLS * SR) / pcm.length);
+  for (let c = 0; c < COLS; c++) { const win = Array.from(colMed.subarray(Math.max(0, c - W), Math.min(COLS, c + W + 1))).sort((x, y) => x - y); const off = Math.max(0, win[Math.floor(win.length * 0.2)]); for (let b = 0; b < bins; b++) mag[c * bins + b] -= off; }
+  // Level above the floor, averaged over a 3 x 3 neighbourhood so single-cell speckle drops out and calls keep their shape.
+  const lev = new Float32Array(COLS * bins);
+  for (let c = 0; c < COLS; c++) for (let b = 4; b < bins; b++) {
+    let s = 0, n = 0;
+    for (let dc = -1; dc <= 1; dc++) for (let db = -1; db <= 1; db++) { const cc = c + dc, bb = b + db; if (cc < 0 || cc >= COLS || bb < 4 || bb >= bins) continue; s += mag[cc * bins + bb] - floor[bb]; n++; }
+    lev[c * bins + b] = s / n;
+  }
+  // Scale to the loudest 0.3 % of cells, not the single loudest, so one click does not leave the whole call faint.
+  const sorted = Float32Array.from(lev).sort(); const top = Math.min(Math.max(sorted[Math.floor(sorted.length * 0.997)], 16), 60);
+  const thr = Math.max(7, top * 0.3);
   const px = Buffer.alloc(COLS * ROWS * 4);
   for (let y = 0; y < ROWS; y++) {
-    const fb = ((ROWS - 1 - y) / (ROWS - 1)) * (bins - 1); const b0 = Math.floor(fb), t = fb - b0;
+    const fb = ((ROWS - 1 - y) / (ROWS - 1)) * (bins - 1); const b0 = Math.floor(fb), b1 = Math.min(b0 + 1, bins - 1), t = fb - b0;
     for (let c = 0; c < COLS; c++) {
-      const v0 = mag[c * bins + b0] - floor[b0], v1 = mag[c * bins + Math.min(b0 + 1, bins - 1)] - floor[Math.min(b0 + 1, bins - 1)];
-      let a = ((v0 * (1 - t) + v1 * t) - 6) / (range - 6); a = Math.max(0, Math.min(1, a)); a = Math.pow(a, 0.8);
+      let a = ((lev[c * bins + b0] * (1 - t) + lev[c * bins + b1] * t) - thr) / (top - thr); a = Math.max(0, Math.min(1, a)); a = Math.pow(a, 0.6);
       if (b0 < 4) a = 0;
       const i = (y * COLS + c) * 4; px[i] = 43; px[i + 1] = 36; px[i + 2] = 28; px[i + 3] = Math.round(a * 255);
     }
@@ -240,6 +253,7 @@ for (const sp of await loadSpecies()) {
     const full = (sp.tier ?? 'full') === 'full'; // brief entries carry one photograph only
     if (full && (stage === 'plates' || stage === 'all') && (only || !m.plate)) m.plate = await plate(sp);
     if (full && (stage === 'audio' || stage === 'all') && (only || !m.audio)) m.audio = await audio(sp);
+    if (stage === 'sono' && m.audio) await sonogram(decode(path.join(MEDIA, 'audio', `${sp.id}.mp3`)), path.join(MEDIA, 'sono', `${sp.id}.webp`)); // redraw from the stored clip, no download
   } catch (err) { console.error('FAILED', sp.id, err.message); }
   await writeJson(manifestFile, manifest);
   console.log(sp.id.padEnd(28), 'photos', m.photos.length, '| plate', m.plate ? 'yes' : '-', '| audio', m.audio ? `${m.audio.duration}s` : '-');
