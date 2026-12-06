@@ -183,7 +183,7 @@ em, i { font-style: italic; }
 
 /* ---------- Plates (framed figures) ---------- */
 .plate { margin: 0; position: relative; }
-.plate-frame { position: relative; background: var(--paper-light); padding: clamp(0.5rem, 1.2vw, 0.85rem); border: 1px solid var(--rule); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 14px 30px -18px rgba(70, 50, 20, 0.45), 0 2px 5px -2px rgba(70, 50, 20, 0.25); }
+.plate-frame { position: relative; background: url('../../public/tex/grain.webp') 0 0 / 200px 200px, var(--paper-light); padding: clamp(0.5rem, 1.2vw, 0.85rem); border: 1px solid var(--rule); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 -1px 0 rgba(120, 92, 48, 0.12) inset, 0 14px 30px -18px rgba(70, 50, 20, 0.45), 0 2px 5px -2px rgba(70, 50, 20, 0.25), 0 0 0 3px rgba(255, 252, 240, 0.35); }
 .plate-frame::before { content: ''; position: absolute; inset: 4px; border: 1px solid color-mix(in srgb, var(--rule) 55%, transparent); pointer-events: none; }
 .plate-frame img, .plate-frame svg { display: block; width: 100%; }
 .plate figcaption { margin-top: 0.6rem; font-size: 0.78rem; line-height: 1.4; color: var(--ink-soft); display: flex; gap: 0.3rem 1rem; flex-wrap: wrap; justify-content: space-between; }
@@ -317,3 +317,13 @@ dialog.search .hint { padding: 0.55rem 1.3rem; border-top: 1px solid var(--rule)
 a.visually-hidden:focus { position: fixed; left: 1rem; top: 1rem; z-index: 200; width: auto; height: auto; clip-path: none; background: var(--ink); color: var(--paper-light); padding: 0.5rem 0.9rem; border-radius: 2px; }
 @media (max-width: 600px) { .bav-label.city { font-size: 0.72rem; } .bav-label.home { font-size: 0.86rem; } .bav-label.region { font-size: 0.58rem; } .bav-label.river { font-size: 0.68rem; } }
 @media (hover: none) and (pointer: coarse) { dialog.search .hint span:last-child { display: none; } dialog.search { margin-top: 5vh; } dialog.search ul { max-height: 44vh; } }
+
+/* Hear the German name: shown only where the browser has a German voice. */
+.say { display: none; vertical-align: 0.05em; margin-left: 0.3em; width: 1.5em; height: 1.5em; padding: 0.22em; border: 1px solid var(--rule); border-radius: 50%; background: none; color: var(--rust-deep); cursor: pointer; font-size: 0.62em; transition: background 0.2s, color 0.2s; }
+.say svg { display: block; width: 100%; height: 100%; }
+.say:hover, .say.is-saying { background: var(--rust-deep); color: var(--paper-light); border-color: var(--rust-deep); }
+.can-say .say { display: inline-block; }
+.scroll.is-sheet .say { display: none; }
+/* The playhead on a sonogram is a nib. */
+.player .head::before { content: ''; position: absolute; left: 50%; top: 0; width: 7px; height: 9px; transform: translateX(-50%); background: var(--rust-deep); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+::view-transition-group(bird-plate) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); }

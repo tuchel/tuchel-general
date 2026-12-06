@@ -170,7 +170,16 @@ export function initScroll(reduced: boolean) {
 
   list.addEventListener('click', (ev) => {
     const t = ev.target as HTMLElement; const a = t.closest<HTMLElement>('[data-spread]'); if (!a) return;
-    if (root.classList.contains('is-sheet')) { ev.preventDefault(); setSheet(false); setCurrent(a); writeUrl(); goTo(a, false); return; }
+    if (root.classList.contains('is-sheet')) {
+      ev.preventDefault();
+      // The small plate grows into its spread: the picture is the same element in both views, so the browser can carry it across.
+      const open = () => { setSheet(false); setCurrent(a); writeUrl(); goTo(a, false); };
+      const pic = a.querySelector<HTMLElement>('.sp-stage');
+      if (reduced || !pic || !('startViewTransition' in document)) { open(); return; }
+      pic.style.viewTransitionName = 'bird-plate';
+      (document as any).startViewTransition(open).finished.finally(() => { pic.style.viewTransitionName = ''; setCurrent(a); goTo(a, false); });
+      return;
+    }
     const b = t.closest<HTMLButtonElement>('[data-shot]');
     if (b) {
       const img = a.querySelector<HTMLImageElement>('.sp-stage img')!;

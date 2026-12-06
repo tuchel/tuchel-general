@@ -16,7 +16,7 @@ Version 2: 192 bird species (103 full pages, 89 brief entries), 5 habitats, 12 l
 
 | Part | State |
 | --- | --- |
-| Lakeshore plate (animated SVG, GSAP) with habitat hotspots | Done |
+| Lakeshore plate (animated SVG, GSAP) with habitat hotspots | Done. The drawn birds respond to a press (movement, call, name card). Sky follows the Europe/Berlin clock (dawn, day, dusk, night); winter ducks show October to March, meadow flowers April to September. `?time=night&month=6` previews other states |
 | Habitat chapters | Done (lake, reed bed, park and old trees, forest, meadow and farmland) |
 | Birds scroll (`species/`) | One page with all 192 birds, one spread each: photographs, text, recording, year ribbon, drawn Bavaria map. Orders: season, habitat, family, size, name. Overview grid, listen-as-you-scroll (off until switched on), link per bird (`species/#<id>`) |
 | Species pages | 103 full pages, each with 3 photographs and, for 101 of them, a recording; 14 also carry a plate from Naumann's *Naturgeschichte der Vögel Mitteleuropas* |
@@ -25,7 +25,8 @@ Version 2: 192 bird species (103 full pages, 89 brief entries), 5 habitats, 12 l
 | Local map | Hand-styled SVG; shorelines, reserve outlines and coordinates from OpenStreetMap |
 | Bavaria map | Comparison page: MapLibre with bundled geometry and GBIF occurrence grids; no tiles, no runtime API calls. Per-bird maps: SVG outline with dots drawn on a canvas from the same grids |
 | Family tree | Radial D3 tree with zoom and pan, plus the same tree as a list |
-| Search | Header dialog on every page; English, German and scientific names |
+| Navigation | Four chapters: Birds, Places, Search, More (This month, Bavaria compared, Family tree, Credits) |
+| Search | Dialog on every page; English, German and scientific names; index fetched from `search.json` on first use |
 | Credits | Generated from the media manifest |
 | Habitat soundscapes | Left out: no cleanly licensed recording per habitat was sourced |
 | Commissioned plates | Slot exists in the schema and on the species page; empty |
@@ -67,7 +68,8 @@ All outside data is fetched ahead of time by scripts and committed; the built si
 | `scripts/find-candidates.mjs` | `.cache/candidates.json` (not committed) | Lists candidate plates and recordings on Wikimedia Commons for review |
 | `scripts/fetch-media.mjs [photos\|plates\|audio\|all] [speciesId]` | `web/public/media/`, `web/src/data/media.json` | Photographs from iNaturalist; plates and recordings from Wikimedia Commons as pinned in `data/media-hints.json`; iNaturalist sounds where Commons has none |
 | `scripts/render-plates.mjs` | `web/public/plates/` | Habitat details of the lakeshore plate, rendered from a fresh build with Playwright |
-| `scripts/make-texture.mjs` | `web/public/tex/paper.webp` | Paper grain |
+| `scripts/make-texture.mjs` | `web/public/tex/grain.webp`, `web/public/tex/paper.webp` | Paper: a 200 px grain tile and a 1024 px tile of mottling and fibres |
+| `scripts/fetch-media.mjs sono` | `web/public/media/sono/` | Redraws every sonogram from the stored clips; no download |
 | `scripts/local-species.mjs [minRecords]` | nothing; prints a table | Every bird species with GBIF records within 12 km of Bernried since 2000, and its tier in the journal |
 | `scripts/validate.mjs` | nothing; exits non-zero on a problem | |
 

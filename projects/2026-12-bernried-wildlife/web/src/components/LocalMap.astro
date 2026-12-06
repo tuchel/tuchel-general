@@ -66,7 +66,7 @@ const villagePos: Record<string, [number, number, string]> = { bernried: [-46, -
 const nudge: Record<string, [number, number]> = { steg: [10, -7] };
 const isOn = (sid: string) => !highlight || highlight.includes(sid);
 ---
-<svg class="localmap" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Map of Bernried and the western shore of the Starnberger See, from Tutzing in the north to the Osterseen in the south, with numbered places to watch birds." data-localmap={interactive ? '' : undefined}>
+<svg class="localmap" viewBox={`0 0 ${W} ${H}`} role={interactive ? "group" : "img"} aria-label="Map of Bernried and the western shore of the Starnberger See, from Tutzing in the north to the Osterseen in the south, with numbered places to watch birds." data-localmap={interactive ? '' : undefined}>
   <defs>
     <clipPath id={`${id}-lake`}><path d={lake} /></clipPath>
     <clipPath id={`${id}-frame`}><rect x="0" y="0" width={W} height={H} /></clipPath>
