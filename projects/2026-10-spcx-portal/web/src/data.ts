@@ -48,6 +48,7 @@ export const SRC = {
   hsbcNov: { label: 'TradingView (Benzinga), analyst actions: HSBC Hold, $150, Nov 20, 2026', url: 'https://www.tradingview.com/news/tradingview:0ea8dbf3599d0:0-jefferies-initiates-coverage-of-spacex-at-buy-sets-price-target-at-210/' },
   crInit: { label: 'TIKR, China Renaissance initiates SpaceX at Buy, $194.20, Nov 5, 2026', url: 'https://www.tikr.com/blog/could-spacex-actually-climb-52-or-is-china-renaissance-totally-wrong' },
   susqInit: { label: 'CoinGape, Susquehanna initiates SpaceX at Neutral, $170, Jun 23, 2026', url: 'https://coingape.com/news/stocks/spacex-stock-gets-neutral-rating-with-170-target-as-shares-fall-below-debut-price/' },
+  teslaTalksEnd: { label: 'TipRanks, Tesla and SpaceX end merger talks in regulatory filings, Dec 7, 2026', url: 'https://www.tipranks.com/news/spacex-stock-spcx-is-falling-in-pre-market-ahead-of-797-6-million-share-unlock-on-dec-8-what-investors-must-know' },
   fccStarmind: { label: 'TechCrunch, FCC approves SpaceX plan to put AI data centers in space, Nov 25, 2026', url: 'https://techcrunch.com/2026/11/25/fcc-approves-spacex-plan-to-put-ai-data-centers-in-space/' },
   cfraNov: { label: 'Motley Fool via Mitrade, CFRA keeps Sell and $115 target, Nov 17, 2026', url: 'https://www.mitrade.com/insights/news/live-news/article-8-2258831-20261117' },
   oppInit: { label: 'Reuters via The Star, Oppenheimer launches first SpaceX coverage at Outperform, $190, Jun 11, 2026', url: 'https://www.thestar.com.my/tech/tech-news/2026/06/11/oppenheimer-launches-wall-street039s-first-coverage-of-spacex-with-bullish-outlook' },
@@ -137,6 +138,7 @@ export const EVENTS: KeyEvent[] = [
   { date: '2026-11-04', title: 'Qualcomm deal for Starlink Mobile', detail: 'Multiyear; base stations for tens of thousands of US sites from 2027.', source: SRC.qualcomm },
   { date: '2026-11-13', title: 'Starship Flight 15; first ship catch', detail: 'Reached orbit; Ship 42 caught by the tower on Nov 14, a first. Booster lost in the Gulf.', source: SRC.shipCatch },
   { date: '2026-11-25', title: 'FCC clears orbital data centers', detail: 'Conditional approval for Starmind, up to 1 million data-center satellites; first due by 2033.', source: SRC.fccStarmind },
+  { date: '2026-12-07', title: 'Tesla merger talks end', detail: 'Both companies said in filings they could not agree terms, including valuation.', source: SRC.teslaTalksEnd },
 ];
 
 /** Daily closing price, USD. Jun 12–Oct 15 from Yahoo Finance; Oct 16–20 from StockAnalysis. */
