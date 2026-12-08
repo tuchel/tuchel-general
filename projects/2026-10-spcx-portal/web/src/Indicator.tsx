@@ -47,14 +47,23 @@ const ramp = (f: number) => `color-mix(in srgb, ${c('series1')} ${Math.round(18 
 const span = Math.max(1, READINGS.length - 1);
 
 /** The what-if's price range: about a third either side of the latest close, on $5 marks. */
+/** The what-if always starts on the latest scored point, so by default its circle sits on that point. */
+const BASE = LATEST.close;
+export const RANGE = { lo: Math.floor((BASE * 0.65) / 5) * 5, hi: Math.ceil((BASE * 1.35) / 5) * 5, step: 0.25 };
+export const NEXT = nextSession(LATEST.date);
+/** NEXT's actual close, when it is posted but its FRED market data is not in yet. */
+const ACTUAL = PRICES.find((p) => p.date === NEXT && !p.intraday);
 /** The latest posted close, which can run ahead of the latest full reading while FRED catches up. */
 const LAST = [...PRICES].reverse().find((p) => !p.intraday) ?? { date: LATEST.date, close: LATEST.close };
-export const RANGE = { lo: Math.floor((LAST.close * 0.65) / 5) * 5, hi: Math.ceil((LAST.close * 1.35) / 5) * 5, step: 0.25 };
-export const NEXT = nextSession(LAST.date > LATEST.date ? LAST.date : LATEST.date);
 export type Scenario = { next: WhatIf; curve: WhatIf[]; ndx: number };
 export const curveFor = (mood: number, ndx: number) =>
   d3.range(RANGE.lo, RANGE.hi + RANGE.step / 2, RANGE.step).map((p) => whatIf(p, mood, ndx));
-const HELD_SCENARIO: Scenario = { next: whatIf(LAST.close, LATEST.mood, HELD.ndx), curve: curveFor(LATEST.mood, HELD.ndx), ndx: HELD.ndx };
+/** A flat close with mood and the Nasdaq-100 held is the latest reading itself, so the default circle sits exactly on it. */
+const nextAt = (price: number, mood: number, ndx: number): WhatIf =>
+  price === BASE && mood === LATEST.mood && ndx === HELD.ndx
+    ? { close: BASE, target: LATEST.target.rank, relative: LATEST.relative.rank, sales: LATEST.sales.rank, credit: LATEST.credit, mood: LATEST.mood, score: LATEST.score }
+    : whatIf(price, mood, ndx);
+const HELD_SCENARIO: Scenario = { next: nextAt(BASE, LATEST.mood, HELD.ndx), curve: curveFor(LATEST.mood, HELD.ndx), ndx: HELD.ndx };
 /** The price on the curve whose value is nearest `v`; ties go to the price nearest the current one. */
 const nearest = (curve: WhatIf[], f: (w: WhatIf) => number, v: number, now: number) =>
   curve.reduce((a, w) => (Math.abs(f(w) - v) + Math.abs(w.close - now) * 1e-6 < Math.abs(f(a) - v) + Math.abs(a.close - now) * 1e-6 ? w : a)).close;
@@ -389,7 +398,7 @@ function WhatIfBar({ s, price, setPrice, mood, setMood, ndxMove, setNdxMove }: {
   const at = (p: number) => `${((p - RANGE.lo) / (RANGE.hi - RANGE.lo)) * 100}%`;
   const v = verdict(s.next.score);
   const vs = side({ verdict: v } as Reading);
-  const move = price / LAST.close - 1;
+  const move = price / BASE - 1;
   const held = Math.abs(mood - LATEST.mood) < 0.05 && ndxMove === 0;
   const cuts = s.curve.flatMap((w, i) => (i && verdict(s.curve[i - 1].score).id !== verdict(w.score).id ? [{ p: w.close, label: verdict(w.score).label, up: w.score > s.curve[i - 1].score }] : []));
   const shownCuts = cuts.filter((cut, i) => i === 0 || cut.p - cuts[i - 1].p > (RANGE.hi - RANGE.lo) * 0.14);
@@ -404,15 +413,16 @@ function WhatIfBar({ s, price, setPrice, mood, setMood, ndxMove, setNdxMove }: {
             onKeyDown={(e) => { if (e.key === 'Enter') commit(); }} /></span>
         </label>
         <p className="wi-out" aria-live="polite">
-          <span className="wi-chg">{pct(move)} on {usd(LAST.close)}</span>
+          <span className="wi-chg">{pct(move)} on {usd(BASE)}, {day(LATEST.date)}</span>
           <span>reads <b className="wi-v" data-side={vs}>{n0(s.next.score)}, {v.label.toLowerCase()}</b></span>
           <span className="wi-sub">credit {n0(s.next.credit)}, mood {n0(s.next.mood)}</span>
         </p>
         <div className="wi-presets">
           {PRESETS.map((k) => {
-            const p = snap(LAST.close * (1 + k / 100));
+            const p = snap(BASE * (1 + k / 100));
             return <button key={k} type="button" aria-pressed={Math.abs(p - price) < 0.01} onClick={() => setPrice(p)}>{k === 0 ? 'Flat' : `${k > 0 ? '+' : '−'}${Math.abs(k)}%`}</button>;
           })}
+          {ACTUAL && <button type="button" className="wi-actual" aria-pressed={Math.abs(snap(ACTUAL.close) - price) < 0.01} onClick={() => setPrice(snap(ACTUAL.close))}>{day(NEXT)} actual, {usd(ACTUAL.close)}</button>}
         </div>
       </div>
       <div className="wi-ladder">
@@ -421,7 +431,7 @@ function WhatIfBar({ s, price, setPrice, mood, setMood, ndxMove, setNdxMove }: {
         </div>
         <div className="wi-track" aria-hidden="true">
           {s.curve.map((w) => <i key={w.close} data-band={verdict(w.score).id} />)}
-          <span className="wi-now" style={{ left: at(LAST.close) }} />
+          <span className="wi-now" style={{ left: at(BASE) }} />
         </div>
         <input type="range" min={RANGE.lo} max={RANGE.hi} step={RANGE.step} value={price} onChange={(e) => { setDraft(null); setPrice(+e.target.value); }}
           aria-label="Next close" aria-valuetext={`${usd(price)}, reads ${n0(s.next.score)}, ${v.label}`} />
@@ -477,12 +487,12 @@ function WhatMoves({ s }: { s: Scenario }) {
 export function TuchelPanel() {
   const r = LATEST;
   const s = side(r);
-  const [price, setPrice] = useState(LAST.close);
+  const [price, setPrice] = useState(BASE);
   const [mood, setMood] = useState(LATEST.mood);
   const [ndxMove, setNdxMove] = useState(0);
   const ndx = HELD.ndx * (1 + ndxMove / 100);
   const curve = useMemo(() => curveFor(mood, ndx), [mood, ndx]);
-  const scenario: Scenario = useMemo(() => ({ next: whatIf(price, mood, ndx), curve, ndx }), [price, mood, ndx, curve]);
+  const scenario: Scenario = useMemo(() => ({ next: nextAt(price, mood, ndx), curve, ndx }), [price, mood, ndx, curve]);
   const parts: Array<[string, string, string]> = [
     ['Price against analyst targets', `${fix(r.target.value, 2)} (${usd(r.close)} against $${r.target.median}, ${r.target.firms} firms)`, n0(r.target.rank)],
     ['SpaceX against the market', 'SPCX close ÷ Nasdaq-100 close', n0(r.relative.rank)],
