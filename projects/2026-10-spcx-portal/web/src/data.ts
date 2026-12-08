@@ -48,6 +48,8 @@ export const SRC = {
   hsbcNov: { label: 'TradingView (Benzinga), analyst actions: HSBC Hold, $150, Nov 20, 2026', url: 'https://www.tradingview.com/news/tradingview:0ea8dbf3599d0:0-jefferies-initiates-coverage-of-spacex-at-buy-sets-price-target-at-210/' },
   crInit: { label: 'TIKR, China Renaissance initiates SpaceX at Buy, $194.20, Nov 5, 2026', url: 'https://www.tikr.com/blog/could-spacex-actually-climb-52-or-is-china-renaissance-totally-wrong' },
   susqInit: { label: 'CoinGape, Susquehanna initiates SpaceX at Neutral, $170, Jun 23, 2026', url: 'https://coingape.com/news/stocks/spacex-stock-gets-neutral-rating-with-170-target-as-shares-fall-below-debut-price/' },
+  lockupEnd: { label: 'TipRanks, Why SpaceX stock is rising ahead of final 180-day lockup expiration today, Dec 8, 2026', url: 'https://www.tipranks.com/news/why-spacex-stock-spcx-is-rising-ahead-of-final-180-day-lockup-expiration-today' },
+  macquarieDec: { label: 'Quiver Quantitative, New analyst forecast: SPCX given $265 price target (Macquarie, Paul Golding), Dec 7, 2026', url: 'https://quiverquant.com/news/New+Analyst+Forecast:+$SPCX+Given+$265+Price+Target' },
   teslaTalksEnd: { label: 'TipRanks, Tesla and SpaceX end merger talks in regulatory filings, Dec 7, 2026', url: 'https://www.tipranks.com/news/spacex-stock-spcx-is-falling-in-pre-market-ahead-of-797-6-million-share-unlock-on-dec-8-what-investors-must-know' },
   fccStarmind: { label: 'TechCrunch, FCC approves SpaceX plan to put AI data centers in space, Nov 25, 2026', url: 'https://techcrunch.com/2026/11/25/fcc-approves-spacex-plan-to-put-ai-data-centers-in-space/' },
   cfraNov: { label: 'Motley Fool via Mitrade, CFRA keeps Sell and $115 target, Nov 17, 2026', url: 'https://www.mitrade.com/insights/news/live-news/article-8-2258831-20261117' },
@@ -139,6 +141,7 @@ export const EVENTS: KeyEvent[] = [
   { date: '2026-11-13', title: 'Starship Flight 15; first ship catch', detail: 'Reached orbit; Ship 42 caught by the tower on Nov 14, a first. Booster lost in the Gulf.', source: SRC.shipCatch },
   { date: '2026-11-25', title: 'FCC clears orbital data centers', detail: 'Conditional approval for Starmind, up to 1 million data-center satellites; first due by 2033.', source: SRC.fccStarmind },
   { date: '2026-12-07', title: 'Tesla merger talks end', detail: 'Both companies said in filings they could not agree terms, including valuation.', source: SRC.teslaTalksEnd },
+  { date: '2026-12-08', title: 'Last IPO lockup ends', detail: 'Up to 797.6 million shares became eligible for sale after the close; Musk stays locked until Jun 2027.', source: SRC.lockupEnd },
 ];
 
 /** Daily closing price, USD. Jun 12–Oct 15 from Yahoo Finance; Oct 16–20 from StockAnalysis. */
@@ -303,7 +306,7 @@ export const FIRMS: Firm[] = [
   { firm: 'Barclays', rating: 'Overweight', points: [pt('2026-10-20', 254, SRC.q3Moves), pt('2026-10-21', 300, SRC.q3Moves)] },
   { firm: 'Wells Fargo', rating: 'Overweight', points: [pt('2026-07-07', 230, SRC.coverageMs), pt('2026-10-20', 214, SRC.q3MovesKucoin), pt('2026-10-21', 274, SRC.q3MovesKucoin)] },
   { firm: 'Deutsche Bank', rating: 'Buy', points: [pt('2026-07-07', 255, SRC.coverage)] },
-  { firm: 'Macquarie', rating: 'Outperform', points: [pt('2026-07-07', 250, SRC.coverage)] },
+  { firm: 'Macquarie', rating: 'Outperform', points: [pt('2026-07-07', 250, SRC.coverage), pt('2026-12-07', 265, SRC.macquarieDec)] },
   { firm: 'Clear Street', rating: 'Not stated', points: [pt('2026-10-20', 217, SRC.q3Moves), pt('2026-10-21', 248, SRC.q3Moves)] },
   { firm: 'Goldman Sachs', rating: 'Buy', points: [pt('2026-07-07', 205, SRC.coverage), pt('2026-10-20', 230, SRC.gsQ3), pt('2026-10-21', 245, SRC.gsQ3)] },
   { firm: 'Citi', rating: 'Buy', points: [pt('2026-07-07', 200, SRC.coverageMs), pt('2026-10-20', 200, SRC.q3MovesKucoin), pt('2026-10-21', 240, SRC.q3MovesKucoin), pt('2026-11-16', 280, SRC.citiNov)] },
