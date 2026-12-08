@@ -1,0 +1,39 @@
+group: reptile
+names:
+  en: Sand Lizard
+  de: Zauneidechse
+  deLiteral: fence lizard
+  dePronunciation: TSOWN-eye-dekh-seh
+  scientific: Lacerta agilis
+taxonomy:
+  kingdom: Animalia
+  class: Reptilia
+  order: Squamata
+  family: Lacertidae
+  familyCommon: Wall lizards
+  genus: Lacerta
+habitats: [meadow, forest]
+status: resident
+statusNote: Active from April to September. Listed as vulnerable in Bavaria.
+size:
+  lengthCm: [16, 24]
+phenology:
+  present: [4, 5, 6, 7, 8, 9]
+  peak: [5, 6]
+  breeding: [5, 6, 8, 9]
+  voice: []
+  passage: []
+text:
+  recognise: A stocky lizard with a short head and a pattern of dark-edged pale spots along the back. In spring males have bright green flanks; females are brown.
+  find: On sunny banks, railway embankments, field edges and woodland clearings, basking on warm mornings. It darts into cover with a rustle when disturbed.
+  fact: Females bury their eggs in sandy soil, where the sun incubates them. The young hatch in August and September and are only about six centimeters long.
+spots:
+  - place: osterseen
+    note: On sunny banks and clearings around the lakes.
+  - place: filz
+    note: On warm, open ground at the bog edge.
+sources:
+  - title: "Wikipedia: Sand Lizard"
+    url: https://en.wikipedia.org/wiki/Lacerta_agilis
+  - title: "GBIF: Lacerta agilis, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/6159223

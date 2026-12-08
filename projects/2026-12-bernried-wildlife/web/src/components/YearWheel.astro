@@ -1,5 +1,5 @@
 ---
-import type { Species } from '../lib/site';
+import { yearWords, type Species } from '../lib/site';
 import { MONTHS, MONTHS_SHORT } from '../data/habitats';
 interface Props { species: Species }
 const { species: s } = Astro.props;
@@ -11,9 +11,13 @@ const seg = (r0: number, r1: number, m: number, pad = 0.012) => {
   const [x0, y0] = pt(r1, a0), [x1, y1] = pt(r1, a1), [x2, y2] = pt(r0, a1), [x3, y3] = pt(r0, a0);
   return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${r1} ${r1} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}A${r0} ${r0} 0 0 0 ${x3.toFixed(1)} ${y3.toFixed(1)}Z`;
 };
-const labels = { breeding: 'Breeding', voice: 'Song & calls', passage: 'On passage', ...(ph.labels ?? {}) };
+const w = yearWords(s.group);
+const cap = (x: string) => x[0].toUpperCase() + x.slice(1);
+const labels = s.group === 'bird'
+  ? { breeding: 'Breeding', voice: 'Song & calls', passage: 'On passage', ...(ph.labels ?? {}) }
+  : { breeding: cap(w.breeding), voice: cap(w.voice), passage: cap(w.passage), ...(ph.labels ?? {}) };
 const rings = [
-  { key: 'present', label: 'Present', r0: 118, r1: 146, color: '#6f7d4a', months: ph.present },
+  { key: 'present', label: s.group === 'bird' ? 'Present' : cap(w.present), r0: 118, r1: 146, color: '#6f7d4a', months: ph.present },
   { key: 'breeding', label: labels.breeding, r0: 98, r1: 114, color: '#a5502c', months: ph.breeding },
   { key: 'voice', label: labels.voice, r0: 78, r1: 94, color: '#b98f3e', months: ph.voice },
   { key: 'passage', label: labels.passage, r0: 58, r1: 74, color: '#48686e', months: ph.passage },
@@ -29,12 +33,12 @@ const rose = rosePts.map((p, i) => {
 }).join('') + 'Z';
 const summary = MONTHS.map((name, i) => {
   const m = i + 1; const bits: string[] = [];
-  if (!ph.present.includes(m)) bits.push('away');
+  if (!ph.present.includes(m)) bits.push(s.group === 'bird' || s.group === 'fish' ? 'away' : 'hidden away');
   else {
-    bits.push(ph.peak.includes(m) ? 'present, at its most numerous' : 'present');
+    bits.push(ph.peak.includes(m) ? `${s.group === 'bird' ? 'present' : w.present}, ${s.group === 'bird' ? 'at its most numerous' : w.peak}` : (s.group === 'bird' ? 'present' : w.present));
     if (ph.breeding.includes(m)) bits.push(labels.breeding.toLowerCase());
     if (ph.voice.includes(m)) bits.push(labels.voice === 'Song & calls' ? 'in voice' : labels.voice.toLowerCase());
-    if (ph.passage.includes(m)) bits.push('on passage');
+    if (ph.passage.includes(m)) bits.push(labels.passage.toLowerCase());
   }
   return `${name}: ${bits.join(', ')}`;
 });

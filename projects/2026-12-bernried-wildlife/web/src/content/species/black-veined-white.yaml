@@ -1,0 +1,40 @@
+group: butterfly
+names:
+  en: Black-veined White
+  de: Baumweißling
+  deLiteral: tree white
+  dePronunciation: BOWM-vice-ling
+  scientific: Aporia crataegi
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Pieridae
+  familyCommon: Whites and yellows
+  genus: Aporia
+habitats: [meadow, forest]
+status: resident
+statusNote: One generation, flying in May and June.
+size:
+  lengthCm: [2, 2.5]
+  wingspanCm: [5, 6.5]
+phenology:
+  present: [5, 6, 7]
+  peak: [6]
+  breeding: [7, 5]
+  voice: []
+  passage: []
+text:
+  recognise: A large white butterfly with bold black veins and no other markings. The wings become thinly scaled and almost translucent with age.
+  find: Along hedges and scrubby meadows with hawthorn and blackthorn, its food plants, often drinking at puddles in groups.
+  fact: It died out in Britain in the 1920s, but in Bavaria it is still widespread wherever hawthorn hedges and old orchards remain.
+spots:
+  - place: filz
+    note: Along the hedges and meadows near the bog.
+  - place: osterseen
+    note: In the meadows around the lakes.
+sources:
+  - title: "Wikipedia: Black-veined White"
+    url: https://en.wikipedia.org/wiki/Aporia_crataegi
+  - title: "GBIF: Aporia crataegi, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1920218

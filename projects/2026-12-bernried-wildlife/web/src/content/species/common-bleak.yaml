@@ -1,0 +1,32 @@
+group: fish
+tier: brief
+names:
+  en: Common Bleak
+  de: Laube
+  dePronunciation: LOW-beh
+  scientific: Alburnus alburnus
+taxonomy:
+  kingdom: Animalia
+  class: Actinopterygii
+  order: Cypriniformes
+  family: Cyprinidae
+  familyCommon: Carps and minnows
+  genus: Alburnus
+habitats: [lake]
+status: resident
+statusNote: Here all year in shoals near the surface.
+size:
+  lengthCm: [12, 20]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A small, slender, very silvery fish that lives in shoals near the surface of open water and picks up insects. Its scales were once used to make "pearl essence" for artificial pearls. In summer, shoals dimple the calm surface off the jetties.
+sources:
+  - title: "Wikipedia: Common Bleak"
+    url: https://en.wikipedia.org/wiki/Alburnus_alburnus
+  - title: "GBIF: Alburnus alburnus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2362925

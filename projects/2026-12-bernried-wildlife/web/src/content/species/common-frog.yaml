@@ -1,0 +1,42 @@
+group: amphibian
+names:
+  en: Common Frog
+  de: Grasfrosch
+  deLiteral: grass frog
+  dePronunciation: GRAHS-frosh
+  scientific: Rana temporaria
+taxonomy:
+  kingdom: Animalia
+  class: Amphibia
+  order: Anura
+  family: Ranidae
+  familyCommon: True frogs
+  genus: Rana
+habitats: [meadow, forest, reed]
+status: resident
+statusNote: Active from February or March to October; hibernates in mud at the bottom of ponds or under logs.
+size:
+  lengthCm: [7, 10]
+phenology:
+  present: [2, 3, 4, 5, 6, 7, 8, 9, 10]
+  peak: [3]
+  breeding: [3]
+  voice: [3]
+  passage: [2, 3]
+text:
+  recognise: A smooth-skinned frog, brown to olive or reddish, with a dark patch behind each eye and dark bars on its legs. Long hind legs give a powerful jump.
+  find: In ponds and ditches in March, when masses of jelly-covered spawn appear in clumps in shallow water. Through the summer it lives in damp meadows and woods far from water.
+  fact: Common frogs often spawn when ice still rims the pond. The dark eggs absorb sunlight and the jelly holds the warmth, so the clump is warmer than the water around it.
+voiceNote: A low purring croak, given in chorus at the spawning ponds.
+spots:
+  - place: filz
+    note: Spawns in the bog pools in early spring.
+  - place: osterseen
+    note: In the fens around the lakes.
+  - place: bahnhof
+    note: In the damp meadows in summer.
+sources:
+  - title: "Wikipedia: Common Frog"
+    url: https://en.wikipedia.org/wiki/Rana_temporaria
+  - title: "GBIF: Rana temporaria, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2426805

@@ -8,7 +8,7 @@ type P = HierarchyPointNode<Node>;
 
 const MIN_R = 380; // smallest radius of the species ring
 const LEAF_GAP = 31; // px between neighbouring medallions on the ring
-const RING: Record<string, number> = { class: 0, order: 0.42, family: 0.66, genus: 0.84, species: 1 };
+const RING: Record<string, number> = { kingdom: 0, class: 0.2, order: 0.44, family: 0.67, genus: 0.85, species: 1 };
 const SVGNS = 'http://www.w3.org/2000/svg';
 
 export function initTree(reduced: boolean) {
@@ -35,9 +35,9 @@ export function initTree(reduced: boolean) {
   const view = svg.append('g').attr('class', 'view');
 
   // Faint guide rings, one per rank.
-  view.append('g').attr('class', 'guides').selectAll('circle').data([RING.order, RING.family, RING.genus, RING.species]).join('circle')
+  view.append('g').attr('class', 'guides').selectAll('circle').data([RING.class, RING.order, RING.family, RING.genus, RING.species]).join('circle')
     .attr('r', (d) => d * R).attr('fill', 'none').attr('stroke', '#b9a98a').attr('stroke-width', 0.6).attr('stroke-dasharray', '1 5').attr('opacity', 0.8);
-  const rankLabels: [string, number][] = [['Order', RING.order], ['Family', RING.family], ['Genus', RING.genus]];
+  const rankLabels: [string, number][] = [['Class', RING.class], ['Order', RING.order], ['Family', RING.family], ['Genus', RING.genus]];
   view.append('g').attr('class', 'rank-labels').selectAll('text').data(rankLabels).join('text')
     .attr('x', 0).attr('y', (d) => -d[1] * R + 2.6).attr('text-anchor', 'middle').text((d) => d[0]);
 
@@ -50,27 +50,27 @@ export function initTree(reduced: boolean) {
     .attr('class', (d) => `node rank-${d.data.rank}`)
     .attr('transform', (d) => { const [x, y] = xy(d); return `translate(${x.toFixed(1)},${y.toFixed(1)})`; });
 
-  g.filter((d) => d.data.rank !== 'species').append('circle').attr('r', (d) => (d.data.rank === 'class' ? 6 : d.data.rank === 'order' ? 4 : d.data.rank === 'family' ? 3 : 2));
+  g.filter((d) => d.data.rank !== 'species').append('circle').attr('r', (d) => (d.data.rank === 'kingdom' ? 6 : d.data.rank === 'class' ? 5 : d.data.rank === 'order' ? 4 : d.data.rank === 'family' ? 3 : 2));
 
   // Inner labels sit beside their node, turned to follow the branch.
   const flip = (d: P) => d.x > Math.PI;
   const rot = (d: P) => (d.x * 180) / Math.PI - 90 + (flip(d) ? 180 : 0);
   // Orders are lettered along their spoke; families along the branch (inward when the family
   // fans out into several genera, outward otherwise); genera beside their node.
-  const inward = (d: P) => d.data.rank === 'order' || (d.data.rank === 'family' && (d.children?.length ?? 0) > 1);
-  g.filter((d) => d.data.rank === 'order' || d.data.rank === 'family').append('text')
+  const inward = (d: P) => d.data.rank === 'class' || d.data.rank === 'order' || (d.data.rank === 'family' && (d.children?.length ?? 0) > 1);
+  g.filter((d) => d.data.rank === 'class' || d.data.rank === 'order' || d.data.rank === 'family').append('text')
     .attr('class', 'inner')
     .attr('transform', (d) => `rotate(${rot(d).toFixed(1)})`)
     .attr('x', (d) => (inward(d) ? -1 : 1) * (flip(d) ? -1 : 1) * (d.data.rank === 'order' ? 9 : 8)).attr('y', 3.2)
     .attr('text-anchor', (d) => (inward(d) !== flip(d) ? 'end' : 'start'))
-    .text((d) => (d.data.rank === 'family' ? (d.data.common ?? d.data.name) : d.data.name));
+    .text((d) => (d.data.rank === 'family' || d.data.rank === 'class' ? (d.data.common ?? d.data.name) : d.data.name));
   g.filter((d) => d.data.rank === 'genus').append('text')
     .attr('class', 'inner')
     .attr('transform', (d) => `rotate(${rot(d).toFixed(1)})`)
     .attr('x', (d) => (flip(d) ? -6 : 6)).attr('y', -4.5)
     .attr('text-anchor', (d) => (flip(d) ? 'end' : 'start'))
     .text((d) => d.data.name);
-  g.filter((d) => d.data.rank === 'class').append('text').attr('class', 'root-label').attr('y', 22).attr('text-anchor', 'middle').text('Aves');
+  g.filter((d) => d.data.rank === 'kingdom').append('text').attr('class', 'root-label').attr('y', 22).attr('text-anchor', 'middle').text('Animalia');
 
   // Species: portrait medallion, English name, German name.
   const leaves = g.filter((d) => d.data.rank === 'species');
@@ -94,7 +94,7 @@ export function initTree(reduced: boolean) {
   const say = (d: P | null) => {
     if (!caption) return;
     if (!d) { caption.innerHTML = captionIdle; return; }
-    const line = d.ancestors().reverse().map((n) => (n.data.rank === 'species' ? `<i>${n.data.name}</i>` : n.data.rank === 'genus' ? `<i>${n.data.name}</i>` : n.data.name + (n.data.common && n.data.rank !== 'class' ? ` <i>(${n.data.common.toLowerCase()})</i>` : '')));
+    const line = d.ancestors().reverse().map((n) => (n.data.rank === 'species' ? `<i>${n.data.name}</i>` : n.data.rank === 'genus' ? `<i>${n.data.name}</i>` : n.data.name + (n.data.common && n.data.rank !== 'kingdom' ? ` <i>(${n.data.common.toLowerCase()})</i>` : '')));
     const tail = d.data.rank === 'species' ? ` · <b>${d.data.en} · ${d.data.de}</b>` : ` · <b>${d.leaves().length} ${d.leaves().length === 1 ? 'species' : 'species'} in the journal</b>`;
     caption.innerHTML = line.join(' › ') + tail;
   };
@@ -132,7 +132,7 @@ export function initTree(reduced: boolean) {
     const r = size(); const k = Math.min(5, r.width / (x1 - x0), (r.height - 30) / (y1 - y0));
     go(zoomIdentity.translate(r.width / 2 - ((x0 + x1) / 2) * k, (r.height - 30) / 2 - ((y0 + y1) / 2) * k).scale(k));
   };
-  g.filter((d) => d.data.rank !== 'species' && d.data.rank !== 'class').style('cursor', 'pointer').on('click', (_e, d) => { pinned = d; light(d); frame(d); });
+  g.filter((d) => d.data.rank !== 'species' && d.data.rank !== 'kingdom').style('cursor', 'pointer').on('click', (_e, d) => { pinned = d; light(d); frame(d); });
 
   document.querySelectorAll<HTMLButtonElement>('[data-tree-zoom]').forEach((b) => b.addEventListener('click', () => (reduced ? svg.call(z.scaleBy as any, Number(b.dataset.treeZoom)) : svg.transition().duration(350).call(z.scaleBy as any, Number(b.dataset.treeZoom)))));
   document.querySelector('[data-tree-reset]')?.addEventListener('click', () => { pinned = null; light(null); go(fit()); });

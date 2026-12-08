@@ -1,0 +1,40 @@
+group: butterfly
+names:
+  en: Small Tortoiseshell
+  de: Kleiner Fuchs
+  deLiteral: little fox
+  dePronunciation: KLY-ner FOOKS
+  scientific: Aglais urticae
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Nymphalidae
+  familyCommon: Brush-footed butterflies
+  genus: Aglais
+habitats: [meadow, park]
+status: resident
+statusNote: Adults hibernate and fly from March; two generations follow over the summer.
+size:
+  lengthCm: [2, 2.5]
+  wingspanCm: [4.5, 5]
+phenology:
+  present: [3, 4, 5, 6, 7, 8, 9]
+  peak: [5, 6]
+  breeding: [5, 6, 7, 8]
+  voice: []
+  passage: []
+text:
+  recognise: Orange with black and yellow blocks on the forewing leading edge and a row of blue spots around the wing edges.
+  find: In gardens, meadows and along paths, wherever nettles grow. Black spiny caterpillars cluster in webs on nettles in early summer.
+  fact: Its numbers have fallen in parts of Europe; a parasitic fly that lays eggs on nettle leaves is one suspected cause.
+spots:
+  - place: karpfenwinkel
+    note: Along the meadow edges with nettles.
+  - place: bahnhof
+    note: Along the field edges.
+sources:
+  - title: "Wikipedia: Small Tortoiseshell"
+    url: https://en.wikipedia.org/wiki/Aglais_urticae
+  - title: "GBIF: Aglais urticae, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1894840

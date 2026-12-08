@@ -1,0 +1,38 @@
+group: dragonfly
+names:
+  en: White-legged Damselfly
+  de: Blaue Federlibelle
+  deLiteral: blue feather dragonfly
+  dePronunciation: BLOW-eh FAY-der-lee-bel-eh
+  scientific: Platycnemis pennipes
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Platycnemididae
+  familyCommon: Featherlegs
+  genus: Platycnemis
+habitats: [lake, reed]
+status: resident
+statusNote: Flies from May to September.
+size:
+  lengthCm: [3.5, 3.7]
+  wingspanCm: [4.5, 5]
+phenology:
+  present: [5, 6, 7, 8, 9]
+  peak: [6, 7]
+  breeding: [6, 7]
+  voice: []
+  passage: []
+text:
+  recognise: A pale blue damselfly with broad white, feather-like hind legs, which the male dangles in display.
+  find: Along the shores and in the grassy meadows next to the lake, fluttering weakly among the stems.
+  fact: The male flutters in front of the female with his feathered legs hanging down, to show her he is one of her kind.
+spots:
+  - place: osterseen
+    note: In the meadows along the lake shores.
+sources:
+  - title: "Wikipedia: White-legged Damselfly"
+    url: https://en.wikipedia.org/wiki/Platycnemis_pennipes
+  - title: "GBIF: Platycnemis pennipes, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1423859

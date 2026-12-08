@@ -1,0 +1,40 @@
+group: butterfly
+names:
+  en: Swallowtail
+  de: Schwalbenschwanz
+  deLiteral: swallow tail
+  dePronunciation: SHVAL-ben-shvants
+  scientific: Papilio machaon
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Papilionidae
+  familyCommon: Swallowtails
+  genus: Papilio
+habitats: [meadow]
+status: resident
+statusNote: Two generations, flying in May and June and again in July and August.
+size:
+  lengthCm: [3, 3.5]
+  wingspanCm: [6.5, 8]
+phenology:
+  present: [4, 5, 6, 7, 8, 9]
+  peak: [5, 7, 8]
+  breeding: [6, 7, 8, 9]
+  voice: []
+  passage: []
+text:
+  recognise: Large and pale yellow with black veins and bands, a blue band and a red eyespot on the hindwing, and long tails.
+  find: Over flowery meadows and on sunny hilltops, where males gather. Caterpillars feed on wild carrot and garden dill and fennel.
+  fact: The green-and-black caterpillar pushes out a bright orange forked organ behind its head when threatened, releasing a sharp smell.
+spots:
+  - place: filz
+    note: Over the open meadows near the bog.
+  - place: osterseen
+    note: Over the meadows around the lakes.
+sources:
+  - title: "Wikipedia: Old World swallowtail"
+    url: https://en.wikipedia.org/wiki/Papilio_machaon
+  - title: "GBIF: Papilio machaon, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/8225376

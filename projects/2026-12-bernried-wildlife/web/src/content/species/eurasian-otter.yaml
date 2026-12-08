@@ -1,0 +1,33 @@
+group: mammal
+tier: brief
+names:
+  en: Eurasian Otter
+  de: Fischotter
+  deLiteral: fish otter
+  dePronunciation: FISH-ot-er
+  scientific: Lutra lutra
+taxonomy:
+  kingdom: Animalia
+  class: Mammalia
+  order: Carnivora
+  family: Mustelidae
+  familyCommon: Weasels, martens and otters
+  genus: Lutra
+habitats: [lake, reed]
+status: resident
+statusNote: A rare resident, returning slowly; mostly known from tracks and droppings.
+size:
+  lengthCm: [57, 95]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A long brown swimmer with a thick tapering tail, far shyer than the beaver. Wiped out across most of southern Bavaria in the last century, the otter is slowly returning from the east, and has been recorded within a few kilometers of Bernried. Spraints, droppings with fish scales, on stones by the water are the usual sign.
+sources:
+  - title: "Wikipedia: Eurasian Otter"
+    url: https://en.wikipedia.org/wiki/Lutra_lutra
+  - title: "GBIF: Lutra lutra, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2433753

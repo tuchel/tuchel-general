@@ -1,0 +1,40 @@
+group: dragonfly
+names:
+  en: Small Whiteface
+  de: Kleine Moosjungfer
+  deLiteral: little moss maiden
+  dePronunciation: KLY-neh MOHS-yoong-fer
+  scientific: Leucorrhinia dubia
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Libellulidae
+  familyCommon: Skimmers and chasers
+  genus: Leucorrhinia
+habitats: [reed]
+status: resident
+statusNote: Flies from May to July. Listed as vulnerable in Bavaria.
+size:
+  lengthCm: [3, 3.7]
+  wingspanCm: [5, 6]
+phenology:
+  present: [5, 6, 7]
+  peak: [6]
+  breeding: [6, 7]
+  voice: []
+  passage: []
+text:
+  recognise: A small black dragonfly with a bright white face. Males are spotted red along the abdomen, females yellow.
+  find: Over bog pools with floating sphagnum moss, perching on sedges and twigs at the water's edge. In June the fens around the Osterseen can hold hundreds.
+  fact: German calls dragonflies "Jungfern", maidens. The whitefaces are "moss maidens" because they breed only in pools among bog moss.
+spots:
+  - place: osterseen
+    note: Over the moss-fringed pools in the fens.
+  - place: filz
+    note: Over the bog pools.
+sources:
+  - title: "Wikipedia: Leucorrhinia dubia"
+    url: https://en.wikipedia.org/wiki/Leucorrhinia_dubia
+  - title: "GBIF: Leucorrhinia dubia, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1429207

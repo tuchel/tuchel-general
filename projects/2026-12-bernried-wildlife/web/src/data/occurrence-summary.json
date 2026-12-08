@@ -40,7 +40,7 @@
   }
  },
  "_meta": {
-  "snapshot": "2026-12-06",
+  "snapshot": "2026-12-08",
   "years": "2000,2026",
   "source": "GBIF.org occurrence search and map API",
   "centre": {
@@ -7682,6 +7682,6126 @@
     0,
     0,
     1,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "adonis-blue": {
+  "gbifKey": 7688360,
+  "gbifName": "Polyommatus bellargus (Rottemburg, 1775)",
+  "bavaria": {
+   "records": 980,
+   "byMonth": [
+    0,
+    0,
+    0,
+    11,
+    320,
+    396,
+    22,
+    148,
+    73,
+    9,
+    1,
+    0
+   ],
+   "cells": 199
+  },
+  "local": {
+   "records": 11,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    5,
+    5,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "agile-frog": {
+  "gbifKey": 2426760,
+  "gbifName": "Rana dalmatina Fitzinger, 1838",
+  "bavaria": {
+   "records": 756,
+   "byMonth": [
+    0,
+    38,
+    185,
+    121,
+    111,
+    71,
+    59,
+    69,
+    68,
+    32,
+    2,
+    0
+   ],
+   "cells": 255
+  },
+  "local": {
+   "records": 17,
+   "byMonth": [
+    0,
+    0,
+    1,
+    4,
+    2,
+    2,
+    2,
+    4,
+    2,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "alpine-char": {
+  "gbifKey": 2351259,
+  "gbifName": "Salvelinus umbla (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 14,
+   "byMonth": [
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    2,
+    0,
+    0,
+    5
+   ],
+   "cells": 8
+  },
+  "local": {
+   "records": 0,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "alpine-newt": {
+  "gbifKey": 2431783,
+  "gbifName": "Ichthyosaura alpestris (Laurenti, 1768)",
+  "bavaria": {
+   "records": 2949,
+   "byMonth": [
+    2,
+    53,
+    398,
+    708,
+    557,
+    382,
+    235,
+    176,
+    222,
+    177,
+    35,
+    4
+   ],
+   "cells": 753
+  },
+  "local": {
+   "records": 11,
+   "byMonth": [
+    0,
+    1,
+    1,
+    3,
+    1,
+    2,
+    0,
+    0,
+    2,
+    0,
+    1,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "azure-damselfly": {
+  "gbifKey": 1421964,
+  "gbifName": "Coenagrion puella (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 4420,
+   "byMonth": [
+    0,
+    0,
+    1,
+    28,
+    1416,
+    2073,
+    752,
+    143,
+    6,
+    1,
+    0,
+    0
+   ],
+   "cells": 800
+  },
+  "local": {
+   "records": 43,
+   "byMonth": [
+    0,
+    0,
+    0,
+    1,
+    9,
+    19,
+    11,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "banded-demoiselle": {
+  "gbifKey": 1427067,
+  "gbifName": "Calopteryx splendens (Harris, 1780)",
+  "bavaria": {
+   "records": 4386,
+   "byMonth": [
+    0,
+    0,
+    0,
+    2,
+    716,
+    1724,
+    1265,
+    549,
+    58,
+    2,
+    3,
+    0
+   ],
+   "cells": 724
+  },
+  "local": {
+   "records": 35,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    4,
+    10,
+    16,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "bank-vole": {
+  "gbifKey": 5706764,
+  "gbifName": "Myodes glareolus (Schreber, 1780)",
+  "bavaria": {
+   "records": 529,
+   "byMonth": [
+    14,
+    27,
+    90,
+    90,
+    81,
+    67,
+    56,
+    41,
+    26,
+    17,
+    11,
+    9
+   ],
+   "cells": 266
+  },
+  "local": {
+   "records": 4,
+   "byMonth": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "radiusKm": 12
+  }
+ },
+ "beautiful-demoiselle": {
+  "gbifKey": 1427037,
+  "gbifName": "Calopteryx virgo (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 4433,
+   "byMonth": [
+    2,
+    1,
+    2,
+    8,
+    684,
+    1682,
+    1329,
+    609,
+    47,
+    1,
+    0,
+    0
+   ],
+   "cells": 893
+  },
+  "local": {
+   "records": 65,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    29,
+    29,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "beech-marten": {
+  "gbifKey": 5218887,
+  "gbifName": "Martes foina (Erxleben, 1777)",
+  "bavaria": {
+   "records": 617,
+   "byMonth": [
+    33,
+    28,
+    63,
+    62,
+    64,
+    106,
+    53,
+    43,
+    50,
+    47,
+    32,
+    36
+   ],
+   "cells": 300
+  },
+  "local": {
+   "records": 2,
+   "byMonth": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "black-darter": {
+  "gbifKey": 1428334,
+  "gbifName": "Sympetrum danae (Sulzer, 1776)",
+  "bavaria": {
+   "records": 1135,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    33,
+    309,
+    439,
+    251,
+    97,
+    6,
+    0
+   ],
+   "cells": 176
+  },
+  "local": {
+   "records": 22,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    6,
+    6,
+    7,
+    3,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "black-tailed-skimmer": {
+  "gbifKey": 1428686,
+  "gbifName": "Orthetrum cancellatum (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 4319,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    415,
+    1670,
+    1458,
+    695,
+    77,
+    3,
+    0,
+    0
+   ],
+   "cells": 709
+  },
+  "local": {
+   "records": 155,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    6,
+    80,
+    62,
+    7,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "black-veined-white": {
+  "gbifKey": 1920218,
+  "gbifName": "Aporia crataegi (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 1848,
+   "byMonth": [
+    3,
+    1,
+    0,
+    26,
+    206,
+    1284,
+    305,
+    22,
+    1,
+    0,
+    0,
+    0
+   ],
+   "cells": 394
+  },
+  "local": {
+   "records": 40,
+   "byMonth": [
+    0,
+    0,
+    0,
+    5,
+    13,
+    21,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "blue-tailed-damselfly": {
+  "gbifKey": 1423395,
+  "gbifName": "Ischnura elegans (Vander Linden, 1820)",
+  "bavaria": {
+   "records": 4517,
+   "byMonth": [
+    0,
+    0,
+    1,
+    67,
+    852,
+    1375,
+    1192,
+    881,
+    146,
+    0,
+    0,
+    0
+   ],
+   "cells": 780
+  },
+  "local": {
+   "records": 57,
+   "byMonth": [
+    0,
+    0,
+    0,
+    3,
+    16,
+    14,
+    13,
+    7,
+    4,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "bog-fritillary": {
+  "gbifKey": 4299535,
+  "gbifName": "Boloria eunomia (Esper, 1799)",
+  "bavaria": {
+   "records": 625,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    148,
+    435,
+    40,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cells": 101
+  },
+  "local": {
+   "records": 11,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    7,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "bog-hawker": {
+  "gbifKey": 1425166,
+  "gbifName": "Aeshna subarctica Walker, 1908",
+  "bavaria": {
+   "records": 188,
+   "byMonth": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    11,
+    24,
+    55,
+    70,
+    26,
+    1,
+    0
+   ],
+   "cells": 41
+  },
+  "local": {
+   "records": 26,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    6,
+    16,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "brandts-bat": {
+  "gbifKey": 7261875,
+  "gbifName": "Myotis brandtii (Eversmann, 1845)",
+  "bavaria": {
+   "records": 9,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    2,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cells": 11
+  },
+  "local": {
+   "records": 1,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "brimstone": {
+  "gbifKey": 1920712,
+  "gbifName": "Gonepteryx rhamni (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 15042,
+   "byMonth": [
+    16,
+    505,
+    2111,
+    2605,
+    1671,
+    2035,
+    3808,
+    1628,
+    470,
+    149,
+    26,
+    18
+   ],
+   "cells": 1464
+  },
+  "local": {
+   "records": 152,
+   "byMonth": [
+    0,
+    5,
+    15,
+    21,
+    19,
+    20,
+    51,
+    16,
+    4,
+    1,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "broad-bodied-chaser": {
+  "gbifKey": 1427883,
+  "gbifName": "Libellula depressa Linnaeus, 1758",
+  "bavaria": {
+   "records": 2394,
+   "byMonth": [
+    0,
+    0,
+    1,
+    20,
+    789,
+    1141,
+    356,
+    78,
+    8,
+    0,
+    0,
+    0
+   ],
+   "cells": 713
+  },
+  "local": {
+   "records": 36,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    16,
+    15,
+    5,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "brown-hare": {
+  "gbifKey": 7952072,
+  "gbifName": "Lepus europaeus Pallas, 1778",
+  "bavaria": {
+   "records": 7594,
+   "byMonth": [
+    322,
+    456,
+    979,
+    1295,
+    1435,
+    1086,
+    827,
+    528,
+    198,
+    150,
+    104,
+    214
+   ],
+   "cells": 923
+  },
+  "local": {
+   "records": 4,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "brown-long-eared-bat": {
+  "gbifKey": 5218507,
+  "gbifName": "Plecotus auritus (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 331,
+   "byMonth": [
+    2,
+    14,
+    1,
+    10,
+    10,
+    25,
+    60,
+    98,
+    52,
+    46,
+    9,
+    2
+   ],
+   "cells": 75
+  },
+  "local": {
+   "records": 1,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "brown-rat": {
+  "gbifKey": 2439261,
+  "gbifName": "Rattus norvegicus (Berkenhout, 1769)",
+  "bavaria": {
+   "records": 504,
+   "byMonth": [
+    21,
+    28,
+    36,
+    56,
+    57,
+    48,
+    45,
+    48,
+    50,
+    56,
+    27,
+    32
+   ],
+   "cells": 201
+  },
+  "local": {
+   "records": 3,
+   "byMonth": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "brown-trout": {
+  "gbifKey": 8215487,
+  "gbifName": "Salmo trutta Linnaeus, 1758",
+  "bavaria": {
+   "records": 959,
+   "byMonth": [
+    378,
+    7,
+    34,
+    71,
+    58,
+    112,
+    78,
+    63,
+    91,
+    43,
+    14,
+    10
+   ],
+   "cells": 530
+  },
+  "local": {
+   "records": 4,
+   "byMonth": [
+    3,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "burbot": {
+  "gbifKey": 2415460,
+  "gbifName": "Lota lota (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 148,
+   "byMonth": [
+    71,
+    0,
+    2,
+    1,
+    4,
+    29,
+    12,
+    6,
+    11,
+    6,
+    5,
+    1
+   ],
+   "cells": 110
+  },
+  "local": {
+   "records": 1,
+   "byMonth": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "camberwell-beauty": {
+  "gbifKey": 5130682,
+  "gbifName": "Nymphalis antiopa (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 1564,
+   "byMonth": [
+    0,
+    7,
+    83,
+    395,
+    324,
+    168,
+    250,
+    261,
+    67,
+    6,
+    3,
+    0
+   ],
+   "cells": 400
+  },
+  "local": {
+   "records": 14,
+   "byMonth": [
+    0,
+    0,
+    0,
+    5,
+    5,
+    2,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "chequered-skipper": {
+  "gbifKey": 1947335,
+  "gbifName": "Carterocephalus palaemon (Pallas, 1771)",
+  "bavaria": {
+   "records": 2203,
+   "byMonth": [
+    0,
+    0,
+    0,
+    34,
+    1263,
+    855,
+    47,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "cells": 498
+  },
+  "local": {
+   "records": 25,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    19,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "clouded-yellow": {
+  "gbifKey": 5137612,
+  "gbifName": "Colias croceus (Geoffroy, 1785)",
+  "bavaria": {
+   "records": 1049,
+   "byMonth": [
+    0,
+    0,
+    0,
+    6,
+    18,
+    33,
+    126,
+    314,
+    279,
+    205,
+    68,
+    0
+   ],
+   "cells": 390
+  },
+  "local": {
+   "records": 10,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    3,
+    0,
+    6,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "comma": {
+  "gbifKey": 1898544,
+  "gbifName": "Polygonia c-album (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 7416,
+   "byMonth": [
+    7,
+    63,
+    919,
+    919,
+    368,
+    1049,
+    2074,
+    1118,
+    595,
+    270,
+    31,
+    3
+   ],
+   "cells": 1214
+  },
+  "local": {
+   "records": 52,
+   "byMonth": [
+    0,
+    0,
+    2,
+    4,
+    2,
+    7,
+    17,
+    10,
+    7,
+    2,
+    1,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "common-adder": {
+  "gbifKey": 5960862,
+  "gbifName": "Vipera berus (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 1096,
+   "byMonth": [
+    1,
+    8,
+    82,
+    209,
+    204,
+    137,
+    172,
+    142,
+    96,
+    40,
+    5,
+    0
+   ],
+   "cells": 228
+  },
+  "local": {
+   "records": 29,
+   "byMonth": [
+    0,
+    0,
+    2,
+    7,
+    5,
+    5,
+    5,
+    3,
+    1,
+    0,
+    1,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "common-bleak": {
+  "gbifKey": 2362925,
+  "gbifName": "Alburnus alburnus (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 331,
+   "byMonth": [
+    109,
+    0,
+    7,
+    10,
+    29,
+    31,
+    46,
+    13,
+    30,
+    36,
+    18,
+    2
+   ],
+   "cells": 183
+  },
+  "local": {
+   "records": 3,
+   "byMonth": [
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "common-blue-damselfly": {
+  "gbifKey": 5051273,
+  "gbifName": "Enallagma cyathigerum (Charpentier, 1840)",
+  "bavaria": {
+   "records": 4051,
+   "byMonth": [
+    0,
+    0,
+    0,
+    11,
+    487,
+    1358,
+    1176,
+    832,
+    166,
+    19,
+    1,
+    0
+   ],
+   "cells": 621
+  },
+  "local": {
+   "records": 73,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    4,
+    24,
+    31,
+    11,
+    3,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "common-blue": {
+  "gbifKey": 5140214,
+  "gbifName": "Polyommatus icarus (von Rottemburg, 1775)",
+  "bavaria": {
+   "records": 15325,
+   "byMonth": [
+    1,
+    1,
+    1,
+    51,
+    2684,
+    1954,
+    3832,
+    3981,
+    2530,
+    281,
+    9,
+    0
+   ],
+   "cells": 1358
+  },
+  "local": {
+   "records": 92,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    25,
+    11,
+    14,
+    18,
+    22,
+    2,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "common-bream": {
+  "gbifKey": 9809222,
+  "gbifName": "Abramis brama (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 296,
+   "byMonth": [
+    151,
+    0,
+    4,
+    4,
+    14,
+    17,
+    25,
+    7,
+    19,
+    47,
+    8,
+    0
+   ],
+   "cells": 215
+  },
+  "local": {
+   "records": 2,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "common-carp": {
+  "gbifKey": 4286975,
+  "gbifName": "Cyprinus carpio Linnaeus, 1758",
+  "bavaria": {
+   "records": 810,
+   "byMonth": [
+    186,
+    10,
+    30,
+    67,
+    96,
+    96,
+    83,
+    73,
+    60,
+    82,
+    24,
+    3
+   ],
+   "cells": 367
+  },
+  "local": {
+   "records": 5,
+   "byMonth": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "common-clubtail": {
+  "gbifKey": 5051951,
+  "gbifName": "Gomphus vulgatissimus (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 492,
+   "byMonth": [
+    0,
+    0,
+    0,
+    14,
+    238,
+    182,
+    38,
+    6,
+    4,
+    0,
+    0,
+    0
+   ],
+   "cells": 192
+  },
+  "local": {
+   "records": 10,
+   "byMonth": [
+    0,
+    0,
+    0,
+    1,
+    5,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "common-dace": {
+  "gbifKey": 4409641,
+  "gbifName": "Leuciscus leuciscus (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 395,
+   "byMonth": [
+    221,
+    0,
+    5,
+    9,
+    13,
+    17,
+    36,
+    18,
+    31,
+    22,
+    20,
+    0
+   ],
+   "cells": 287
+  },
+  "local": {
+   "records": 4,
+   "byMonth": [
+    2,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "common-darter": {
+  "gbifKey": 1428345,
+  "gbifName": "Sympetrum striolatum (Charpentier, 1840)",
+  "bavaria": {
+   "records": 2983,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    58,
+    219,
+    708,
+    1155,
+    632,
+    207,
+    3
+   ],
+   "cells": 495
+  },
+  "local": {
+   "records": 27,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    9,
+    9,
+    7,
+    1,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "common-frog": {
+  "gbifKey": 2426805,
+  "gbifName": "Rana temporaria Linnaeus, 1758",
+  "bavaria": {
+   "records": 5749,
+   "byMonth": [
+    0,
+    50,
+    1131,
+    766,
+    552,
+    631,
+    703,
+    988,
+    612,
+    269,
+    42,
+    5
+   ],
+   "cells": 1022
+  },
+  "local": {
+   "records": 31,
+   "byMonth": [
+    0,
+    0,
+    2,
+    5,
+    3,
+    7,
+    3,
+    7,
+    3,
+    1,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "common-lizard": {
+  "gbifKey": 9702100,
+  "gbifName": "Zootoca vivipara (Lichtenstein, 1823)",
+  "bavaria": {
+   "records": 2129,
+   "byMonth": [
+    1,
+    7,
+    85,
+    344,
+    302,
+    334,
+    372,
+    412,
+    232,
+    36,
+    3,
+    1
+   ],
+   "cells": 536
+  },
+  "local": {
+   "records": 12,
+   "byMonth": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    4,
+    2,
+    3,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "common-minnow": {
+  "gbifKey": 4409653,
+  "gbifName": "Phoxinus phoxinus (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 402,
+   "byMonth": [
+    132,
+    0,
+    8,
+    18,
+    28,
+    83,
+    29,
+    26,
+    51,
+    23,
+    4,
+    0
+   ],
+   "cells": 211
+  },
+  "local": {
+   "records": 2,
+   "byMonth": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "common-noctule": {
+  "gbifKey": 5218524,
+  "gbifName": "Nyctalus noctula (Schreber, 1774)",
+  "bavaria": {
+   "records": 396,
+   "byMonth": [
+    3,
+    5,
+    17,
+    39,
+    15,
+    20,
+    14,
+    30,
+    85,
+    106,
+    52,
+    5
+   ],
+   "cells": 98
+  },
+  "local": {
+   "records": 1,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "common-pipistrelle": {
+  "gbifKey": 5218465,
+  "gbifName": "Pipistrellus pipistrellus (Schreber, 1774)",
+  "bavaria": {
+   "records": 365,
+   "byMonth": [
+    7,
+    9,
+    18,
+    34,
+    28,
+    46,
+    67,
+    85,
+    34,
+    17,
+    8,
+    6
+   ],
+   "cells": 123
+  },
+  "local": {
+   "records": 1,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "common-roach": {
+  "gbifKey": 2359706,
+  "gbifName": "Rutilus rutilus (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 603,
+   "byMonth": [
+    277,
+    1,
+    7,
+    11,
+    32,
+    40,
+    63,
+    55,
+    57,
+    40,
+    17,
+    0
+   ],
+   "cells": 402
+  },
+  "local": {
+   "records": 2,
+   "byMonth": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "common-shrew": {
+  "gbifKey": 8316400,
+  "gbifName": "Sorex araneus Linnaeus, 1758",
+  "bavaria": {
+   "records": 211,
+   "byMonth": [
+    8,
+    3,
+    10,
+    14,
+    16,
+    56,
+    44,
+    29,
+    20,
+    7,
+    3,
+    1
+   ],
+   "cells": 149
+  },
+  "local": {
+   "records": 1,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "common-toad": {
+  "gbifKey": 5217160,
+  "gbifName": "Bufo bufo (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 7711,
+   "byMonth": [
+    5,
+    132,
+    1682,
+    1352,
+    597,
+    893,
+    1073,
+    1169,
+    645,
+    128,
+    30,
+    5
+   ],
+   "cells": 1195
+  },
+  "local": {
+   "records": 55,
+   "byMonth": [
+    0,
+    2,
+    2,
+    5,
+    1,
+    17,
+    13,
+    9,
+    6,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "common-winter-damsel": {
+  "gbifKey": 1424207,
+  "gbifName": "Sympecma fusca (Vander Linden, 1820)",
+  "bavaria": {
+   "records": 1579,
+   "byMonth": [
+    6,
+    18,
+    145,
+    359,
+    250,
+    66,
+    165,
+    254,
+    191,
+    94,
+    23,
+    8
+   ],
+   "cells": 380
+  },
+  "local": {
+   "records": 99,
+   "byMonth": [
+    0,
+    0,
+    2,
+    51,
+    16,
+    3,
+    6,
+    12,
+    3,
+    5,
+    1,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "cranberry-blue": {
+  "gbifKey": 5714713,
+  "gbifName": "Plebejus optilete (Knoch, 1781)",
+  "bavaria": {
+   "records": 0,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cells": 0
+  },
+  "local": {
+   "records": 0,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "dark-green-fritillary": {
+  "gbifKey": 4535447,
+  "gbifName": "Argynnis aglaja (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 174,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    46,
+    74,
+    47,
+    5,
+    0,
+    0,
+    0
+   ],
+   "cells": 87
+  },
+  "local": {
+   "records": 0,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "dark-whiteface": {
+  "gbifKey": 1429199,
+  "gbifName": "Leucorrhinia albifrons (Burmeister, 1839)",
+  "bavaria": {
+   "records": 224,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    34,
+    140,
+    48,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cells": 27
+  },
+  "local": {
+   "records": 73,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    54,
+    19,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "daubentons-bat": {
+  "gbifKey": 2432439,
+  "gbifName": "Myotis daubentonii (Kuhl, 1817)",
+  "bavaria": {
+   "records": 114,
+   "byMonth": [
+    3,
+    6,
+    4,
+    8,
+    5,
+    13,
+    16,
+    27,
+    15,
+    5,
+    4,
+    2
+   ],
+   "cells": 77
+  },
+  "local": {
+   "records": 0,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "downy-emerald": {
+  "gbifKey": 1429717,
+  "gbifName": "Cordulia aenea (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 642,
+   "byMonth": [
+    0,
+    0,
+    0,
+    75,
+    339,
+    186,
+    32,
+    6,
+    4,
+    0,
+    0,
+    0
+   ],
+   "cells": 187
+  },
+  "local": {
+   "records": 39,
+   "byMonth": [
+    0,
+    0,
+    0,
+    12,
+    14,
+    10,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "dryad": {
+  "gbifKey": 4535510,
+  "gbifName": "Minois dryas (Scopoli, 1763)",
+  "bavaria": {
+   "records": 1318,
+   "byMonth": [
+    0,
+    0,
+    0,
+    2,
+    10,
+    5,
+    757,
+    525,
+    19,
+    0,
+    0,
+    0
+   ],
+   "cells": 132
+  },
+  "local": {
+   "records": 46,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    22,
+    22,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "duke-of-burgundy": {
+  "gbifKey": 1934693,
+  "gbifName": "Hamearis lucina (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 656,
+   "byMonth": [
+    0,
+    0,
+    1,
+    51,
+    407,
+    193,
+    3,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "cells": 159
+  },
+  "local": {
+   "records": 10,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "dusky-large-blue": {
+  "gbifKey": 4535165,
+  "gbifName": "Phengaris nausithous (Bergsträsser, 1779)",
+  "bavaria": {
+   "records": 1726,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    217,
+    1187,
+    320,
+    2,
+    0,
+    0,
+    0
+   ],
+   "cells": 343
+  },
+  "local": {
+   "records": 6,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "edible-dormouse": {
+  "gbifKey": 5706486,
+  "gbifName": "Glis glis (Linnaeus, 1766)",
+  "bavaria": {
+   "records": 669,
+   "byMonth": [
+    62,
+    9,
+    8,
+    7,
+    14,
+    46,
+    100,
+    115,
+    123,
+    93,
+    73,
+    18
+   ],
+   "cells": 229
+  },
+  "local": {
+   "records": 4,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    1,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "emerald-damselfly": {
+  "gbifKey": 1424038,
+  "gbifName": "Lestes sponsa (Hansemann, 1823)",
+  "bavaria": {
+   "records": 597,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    4,
+    118,
+    237,
+    208,
+    27,
+    2,
+    1,
+    0
+   ],
+   "cells": 206
+  },
+  "local": {
+   "records": 13,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    7,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "emperor-dragonfly": {
+  "gbifKey": 5051775,
+  "gbifName": "Anax imperator Leach, 1815",
+  "bavaria": {
+   "records": 1841,
+   "byMonth": [
+    0,
+    0,
+    1,
+    0,
+    141,
+    753,
+    589,
+    300,
+    52,
+    5,
+    0,
+    0
+   ],
+   "cells": 443
+  },
+  "local": {
+   "records": 178,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    99,
+    74,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "eurasian-beaver": {
+  "gbifKey": 4409131,
+  "gbifName": "Castor fiber Linnaeus, 1758",
+  "bavaria": {
+   "records": 5778,
+   "byMonth": [
+    543,
+    579,
+    1219,
+    892,
+    502,
+    324,
+    333,
+    248,
+    171,
+    235,
+    333,
+    364
+   ],
+   "cells": 781
+  },
+  "local": {
+   "records": 22,
+   "byMonth": [
+    2,
+    2,
+    2,
+    3,
+    2,
+    1,
+    2,
+    0,
+    3,
+    2,
+    1,
+    2
+   ],
+   "radiusKm": 12
+  }
+ },
+ "eurasian-otter": {
+  "gbifKey": 2433753,
+  "gbifName": "Lutra lutra (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 113,
+   "byMonth": [
+    16,
+    19,
+    9,
+    15,
+    3,
+    6,
+    7,
+    8,
+    4,
+    15,
+    7,
+    4
+   ],
+   "cells": 80
+  },
+  "local": {
+   "records": 5,
+   "byMonth": [
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "european-badger": {
+  "gbifKey": 2433875,
+  "gbifName": "Meles meles (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 654,
+   "byMonth": [
+    17,
+    54,
+    94,
+    78,
+    57,
+    85,
+    67,
+    61,
+    59,
+    43,
+    25,
+    13
+   ],
+   "cells": 390
+  },
+  "local": {
+   "records": 9,
+   "byMonth": [
+    0,
+    0,
+    1,
+    0,
+    2,
+    2,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "european-bullhead": {
+  "gbifKey": 7807208,
+  "gbifName": "Cottus gobio Linnaeus, 1758",
+  "bavaria": {
+   "records": 424,
+   "byMonth": [
+    146,
+    2,
+    15,
+    11,
+    23,
+    39,
+    40,
+    58,
+    49,
+    21,
+    17,
+    1
+   ],
+   "cells": 246
+  },
+  "local": {
+   "records": 3,
+   "byMonth": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "european-chub": {
+  "gbifKey": 2365685,
+  "gbifName": "Squalius cephalus (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 1125,
+   "byMonth": [
+    285,
+    5,
+    50,
+    50,
+    89,
+    116,
+    137,
+    129,
+    133,
+    87,
+    41,
+    1
+   ],
+   "cells": 482
+  },
+  "local": {
+   "records": 5,
+   "byMonth": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "european-eel": {
+  "gbifKey": 5212973,
+  "gbifName": "Anguilla anguilla (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 360,
+   "byMonth": [
+    296,
+    0,
+    4,
+    3,
+    11,
+    5,
+    5,
+    9,
+    4,
+    12,
+    11,
+    0
+   ],
+   "cells": 325
+  },
+  "local": {
+   "records": 6,
+   "byMonth": [
+    4,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "european-hedgehog": {
+  "gbifKey": 5219616,
+  "gbifName": "Erinaceus europaeus Linnaeus, 1758",
+  "bavaria": {
+   "records": 9156,
+   "byMonth": [
+    26,
+    36,
+    158,
+    429,
+    1420,
+    886,
+    869,
+    781,
+    2983,
+    1117,
+    373,
+    78
+   ],
+   "cells": 1179
+  },
+  "local": {
+   "records": 58,
+   "byMonth": [
+    1,
+    0,
+    1,
+    1,
+    12,
+    1,
+    6,
+    2,
+    24,
+    6,
+    3,
+    1
+   ],
+   "radiusKm": 12
+  }
+ },
+ "european-mole": {
+  "gbifKey": 7872906,
+  "gbifName": "Talpa europaea Linnaeus, 1758",
+  "bavaria": {
+   "records": 2409,
+   "byMonth": [
+    193,
+    176,
+    195,
+    130,
+    254,
+    329,
+    281,
+    148,
+    395,
+    105,
+    89,
+    114
+   ],
+   "cells": 846
+  },
+  "local": {
+   "records": 17,
+   "byMonth": [
+    0,
+    1,
+    7,
+    1,
+    3,
+    1,
+    2,
+    0,
+    2,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "european-perch": {
+  "gbifKey": 8140485,
+  "gbifName": "Perca fluviatilis Linnaeus, 1758",
+  "bavaria": {
+   "records": 697,
+   "byMonth": [
+    215,
+    1,
+    8,
+    6,
+    29,
+    69,
+    97,
+    86,
+    86,
+    58,
+    41,
+    1
+   ],
+   "cells": 406
+  },
+  "local": {
+   "records": 13,
+   "byMonth": [
+    3,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    2,
+    3,
+    3,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "european-tree-frog": {
+  "gbifKey": 2427573,
+  "gbifName": "Hyla arborea (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 1358,
+   "byMonth": [
+    3,
+    1,
+    18,
+    216,
+    404,
+    221,
+    190,
+    135,
+    139,
+    30,
+    0,
+    1
+   ],
+   "cells": 311
+  },
+  "local": {
+   "records": 12,
+   "byMonth": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    4,
+    2,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "false-heath-fritillary": {
+  "gbifKey": 7768674,
+  "gbifName": "Melitaea diamina (Lang, 1789)",
+  "bavaria": {
+   "records": 2487,
+   "byMonth": [
+    0,
+    0,
+    0,
+    3,
+    115,
+    1693,
+    641,
+    30,
+    2,
+    2,
+    0,
+    1
+   ],
+   "cells": 310
+  },
+  "local": {
+   "records": 34,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    23,
+    10,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "four-spotted-chaser": {
+  "gbifKey": 1427915,
+  "gbifName": "Libellula quadrimaculata Linnaeus, 1758",
+  "bavaria": {
+   "records": 2512,
+   "byMonth": [
+    0,
+    0,
+    1,
+    25,
+    665,
+    1313,
+    438,
+    67,
+    3,
+    0,
+    0,
+    0
+   ],
+   "cells": 483
+  },
+  "local": {
+   "records": 304,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    34,
+    237,
+    32,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "golden-ringed-dragonfly": {
+  "gbifKey": 7936251,
+  "gbifName": "Cordulegaster boltonii (Donovan, 1807)",
+  "bavaria": {
+   "records": 497,
+   "byMonth": [
+    0,
+    0,
+    0,
+    1,
+    14,
+    146,
+    215,
+    103,
+    11,
+    0,
+    0,
+    0
+   ],
+   "cells": 211
+  },
+  "local": {
+   "records": 32,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    16,
+    16,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "grass-snake": {
+  "gbifKey": 6161347,
+  "gbifName": "Natrix natrix (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 3740,
+   "byMonth": [
+    3,
+    5,
+    27,
+    439,
+    928,
+    821,
+    573,
+    500,
+    310,
+    111,
+    17,
+    4
+   ],
+   "cells": 909
+  },
+  "local": {
+   "records": 31,
+   "byMonth": [
+    1,
+    0,
+    0,
+    6,
+    8,
+    4,
+    6,
+    2,
+    3,
+    0,
+    1,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "green-hairstreak": {
+  "gbifKey": 1932411,
+  "gbifName": "Callophrys rubi (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 1082,
+   "byMonth": [
+    0,
+    0,
+    12,
+    406,
+    487,
+    151,
+    23,
+    0,
+    2,
+    1,
+    0,
+    0
+   ],
+   "cells": 306
+  },
+  "local": {
+   "records": 9,
+   "byMonth": [
+    0,
+    0,
+    0,
+    5,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "green-veined-white": {
+  "gbifKey": 1920494,
+  "gbifName": "Pieris napi (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 11366,
+   "byMonth": [
+    1,
+    4,
+    74,
+    1378,
+    1320,
+    2331,
+    3453,
+    1978,
+    702,
+    111,
+    11,
+    3
+   ],
+   "cells": 1314
+  },
+  "local": {
+   "records": 52,
+   "byMonth": [
+    0,
+    0,
+    0,
+    4,
+    12,
+    9,
+    14,
+    8,
+    4,
+    1,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "grizzled-skipper": {
+  "gbifKey": 8109173,
+  "gbifName": "Pyrgus malvae (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 1698,
+   "byMonth": [
+    0,
+    0,
+    1,
+    300,
+    1000,
+    352,
+    24,
+    15,
+    4,
+    2,
+    0,
+    0
+   ],
+   "cells": 458
+  },
+  "local": {
+   "records": 22,
+   "byMonth": [
+    0,
+    0,
+    0,
+    3,
+    17,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "heath-fritillary": {
+  "gbifKey": 1899433,
+  "gbifName": "Melitaea athalia Wachtelweizen-Scheckenfalter",
+  "bavaria": {
+   "records": 2359,
+   "byMonth": [
+    0,
+    0,
+    1,
+    3,
+    154,
+    1455,
+    720,
+    24,
+    2,
+    0,
+    0,
+    0
+   ],
+   "cells": 380
+  },
+  "local": {
+   "records": 37,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    4,
+    25,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "high-brown-fritillary": {
+  "gbifKey": 7931431,
+  "gbifName": "Argynnis adippe Schiffermuller, 1775",
+  "bavaria": {
+   "records": 560,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    10,
+    174,
+    236,
+    121,
+    19,
+    0,
+    0,
+    0
+   ],
+   "cells": 230
+  },
+  "local": {
+   "records": 3,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "holly-blue": {
+  "gbifKey": 1925918,
+  "gbifName": "Celastrina argiolus (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 4311,
+   "byMonth": [
+    1,
+    0,
+    24,
+    382,
+    186,
+    735,
+    2353,
+    588,
+    38,
+    4,
+    0,
+    0
+   ],
+   "cells": 894
+  },
+  "local": {
+   "records": 34,
+   "byMonth": [
+    0,
+    0,
+    0,
+    1,
+    7,
+    4,
+    20,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "house-mouse": {
+  "gbifKey": 7429082,
+  "gbifName": "Mus musculus Linnaeus, 1758",
+  "bavaria": {
+   "records": 137,
+   "byMonth": [
+    15,
+    5,
+    5,
+    5,
+    2,
+    13,
+    10,
+    9,
+    25,
+    18,
+    17,
+    13
+   ],
+   "cells": 50
+  },
+  "local": {
+   "records": 1,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "keeled-skimmer": {
+  "gbifKey": 1428583,
+  "gbifName": "Orthetrum coerulescens (Fabricius, 1798)",
+  "bavaria": {
+   "records": 855,
+   "byMonth": [
+    2,
+    0,
+    1,
+    0,
+    17,
+    319,
+    291,
+    174,
+    49,
+    2,
+    0,
+    0
+   ],
+   "cells": 182
+  },
+  "local": {
+   "records": 12,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    8,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "large-heath": {
+  "gbifKey": 1911112,
+  "gbifName": "Coenonympha tullia Müller, 1764",
+  "bavaria": {
+   "records": 606,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    19,
+    331,
+    242,
+    14,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cells": 70
+  },
+  "local": {
+   "records": 9,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    5,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "large-red-damselfly": {
+  "gbifKey": 1423540,
+  "gbifName": "Pyrrhosoma nymphula (Sulzer, 1776)",
+  "bavaria": {
+   "records": 2650,
+   "byMonth": [
+    0,
+    1,
+    1,
+    202,
+    1332,
+    941,
+    143,
+    27,
+    3,
+    0,
+    0,
+    0
+   ],
+   "cells": 664
+  },
+  "local": {
+   "records": 37,
+   "byMonth": [
+    0,
+    0,
+    0,
+    3,
+    18,
+    14,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "large-skipper": {
+  "gbifKey": 1946844,
+  "gbifName": "Ochlodes sylvanus (Esper, 1777)",
+  "bavaria": {
+   "records": 7125,
+   "byMonth": [
+    0,
+    1,
+    0,
+    1,
+    122,
+    3471,
+    3202,
+    323,
+    4,
+    1,
+    0,
+    0
+   ],
+   "cells": 1061
+  },
+  "local": {
+   "records": 69,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    27,
+    38,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "large-white-faced-darter": {
+  "gbifKey": 1429194,
+  "gbifName": "Leucorrhinia pectoralis (Charpentier, 1825)",
+  "bavaria": {
+   "records": 258,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    70,
+    151,
+    37,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cells": 50
+  },
+  "local": {
+   "records": 12,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    4,
+    5,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "large-white": {
+  "gbifKey": 1920506,
+  "gbifName": "Pieris brassicae (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 4414,
+   "byMonth": [
+    1,
+    1,
+    9,
+    90,
+    179,
+    839,
+    1433,
+    1384,
+    341,
+    115,
+    18,
+    4
+   ],
+   "cells": 1092
+  },
+  "local": {
+   "records": 23,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    4,
+    13,
+    2,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "least-weasel": {
+  "gbifKey": 5218987,
+  "gbifName": "Mustela nivalis Linnaeus, 1766",
+  "bavaria": {
+   "records": 315,
+   "byMonth": [
+    6,
+    17,
+    21,
+    32,
+    23,
+    29,
+    44,
+    45,
+    45,
+    23,
+    17,
+    12
+   ],
+   "cells": 210
+  },
+  "local": {
+   "records": 2,
+   "byMonth": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "lesser-marbled-fritillary": {
+  "gbifKey": 1902749,
+  "gbifName": "Brenthis ino (von Rottemburg, 1775)",
+  "bavaria": {
+   "records": 1810,
+   "byMonth": [
+    0,
+    0,
+    0,
+    1,
+    57,
+    1284,
+    461,
+    7,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cells": 323
+  },
+  "local": {
+   "records": 33,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    28,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "lesser-purple-emperor": {
+  "gbifKey": 8138711,
+  "gbifName": "Apatura ilia (Denis & Schiffermüller) , 1775",
+  "bavaria": {
+   "records": 1644,
+   "byMonth": [
+    2,
+    0,
+    2,
+    2,
+    4,
+    948,
+    480,
+    150,
+    50,
+    1,
+    2,
+    3
+   ],
+   "cells": 540
+  },
+  "local": {
+   "records": 20,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    7,
+    13,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "map-butterfly": {
+  "gbifKey": 1902533,
+  "gbifName": "Araschnia levana (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 7722,
+   "byMonth": [
+    1,
+    1,
+    19,
+    536,
+    1037,
+    840,
+    3547,
+    1391,
+    302,
+    47,
+    1,
+    0
+   ],
+   "cells": 1270
+  },
+  "local": {
+   "records": 66,
+   "byMonth": [
+    0,
+    0,
+    0,
+    3,
+    18,
+    8,
+    27,
+    8,
+    2,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "marbled-white": {
+  "gbifKey": 7854318,
+  "gbifName": "Melanargia galathea Linnaeus, 1758",
+  "bavaria": {
+   "records": 10620,
+   "byMonth": [
+    0,
+    0,
+    0,
+    4,
+    20,
+    4777,
+    5385,
+    428,
+    5,
+    0,
+    0,
+    1
+   ],
+   "cells": 1201
+  },
+  "local": {
+   "records": 26,
+   "byMonth": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    18,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "marsh-fritillary": {
+  "gbifKey": 4535809,
+  "gbifName": "Euphydryas aurinia (Rottemburg, 1775)",
+  "bavaria": {
+   "records": 1154,
+   "byMonth": [
+    0,
+    1,
+    3,
+    35,
+    505,
+    485,
+    52,
+    16,
+    35,
+    22,
+    0,
+    0
+   ],
+   "cells": 131
+  },
+  "local": {
+   "records": 56,
+   "byMonth": [
+    0,
+    0,
+    0,
+    4,
+    31,
+    21,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "marsh-frog": {
+  "gbifKey": 2426661,
+  "gbifName": "Pelophylax ridibundus (Pallas, 1771)",
+  "bavaria": {
+   "records": 570,
+   "byMonth": [
+    0,
+    1,
+    20,
+    100,
+    154,
+    132,
+    50,
+    58,
+    42,
+    11,
+    1,
+    1
+   ],
+   "cells": 203
+  },
+  "local": {
+   "records": 3,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "mazarine-blue": {
+  "gbifKey": 5139156,
+  "gbifName": "Cyaniris semiargus (von Rottemburg, 1775)",
+  "bavaria": {
+   "records": 1522,
+   "byMonth": [
+    0,
+    0,
+    0,
+    1,
+    349,
+    493,
+    479,
+    141,
+    46,
+    12,
+    1,
+    0
+   ],
+   "cells": 371
+  },
+  "local": {
+   "records": 15,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    4,
+    3,
+    7,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "meadow-brown": {
+  "gbifKey": 5135513,
+  "gbifName": "Maniola jurtina (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 15047,
+   "byMonth": [
+    0,
+    2,
+    1,
+    7,
+    110,
+    4191,
+    7539,
+    3101,
+    96,
+    0,
+    0,
+    0
+   ],
+   "cells": 1365
+  },
+  "local": {
+   "records": 67,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    23,
+    33,
+    11,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "muskrat": {
+  "gbifKey": 5219858,
+  "gbifName": "Ondatra zibethicus (Linnaeus, 1766)",
+  "bavaria": {
+   "records": 1116,
+   "byMonth": [
+    52,
+    59,
+    184,
+    314,
+    180,
+    104,
+    74,
+    33,
+    35,
+    15,
+    24,
+    42
+   ],
+   "cells": 325
+  },
+  "local": {
+   "records": 2,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "nathusius-pipistrelle": {
+  "gbifKey": 5218471,
+  "gbifName": "Pipistrellus nathusii (Keyserling & Blasius, 1839)",
+  "bavaria": {
+   "records": 107,
+   "byMonth": [
+    1,
+    2,
+    3,
+    6,
+    2,
+    10,
+    17,
+    38,
+    23,
+    1,
+    1,
+    2
+   ],
+   "cells": 35
+  },
+  "local": {
+   "records": 1,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "northern-pike": {
+  "gbifKey": 2346633,
+  "gbifName": "Esox lucius Linnaeus, 1758",
+  "bavaria": {
+   "records": 685,
+   "byMonth": [
+    202,
+    10,
+    31,
+    40,
+    61,
+    68,
+    61,
+    64,
+    47,
+    42,
+    37,
+    22
+   ],
+   "cells": 359
+  },
+  "local": {
+   "records": 9,
+   "byMonth": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    2,
+    2,
+    0,
+    1,
+    0,
+    1
+   ],
+   "radiusKm": 12
+  }
+ },
+ "orange-tip": {
+  "gbifKey": 1919712,
+  "gbifName": "Anthocharis cardamines (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 5117,
+   "byMonth": [
+    2,
+    2,
+    102,
+    2587,
+    2022,
+    360,
+    28,
+    12,
+    0,
+    2,
+    0,
+    0
+   ],
+   "cells": 959
+  },
+  "local": {
+   "records": 27,
+   "byMonth": [
+    0,
+    0,
+    0,
+    5,
+    20,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "painted-lady": {
+  "gbifKey": 4299368,
+  "gbifName": "Vanessa cardui (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 9944,
+   "byMonth": [
+    1,
+    1,
+    4,
+    118,
+    1121,
+    3397,
+    3229,
+    1401,
+    468,
+    189,
+    15,
+    0
+   ],
+   "cells": 1347
+  },
+  "local": {
+   "records": 82,
+   "byMonth": [
+    0,
+    0,
+    0,
+    1,
+    13,
+    22,
+    35,
+    10,
+    0,
+    1,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "pale-clouded-yellow": {
+  "gbifKey": 5137706,
+  "gbifName": "Colias hyale (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 3688,
+   "byMonth": [
+    0,
+    0,
+    0,
+    70,
+    441,
+    359,
+    693,
+    969,
+    953,
+    184,
+    19,
+    0
+   ],
+   "cells": 665
+  },
+  "local": {
+   "records": 8,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    4,
+    2,
+    1,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "peacock-butterfly": {
+  "gbifKey": 4535827,
+  "gbifName": "Aglais io (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 21767,
+   "byMonth": [
+    31,
+    125,
+    1517,
+    3761,
+    1266,
+    2701,
+    5710,
+    3127,
+    2656,
+    717,
+    101,
+    55
+   ],
+   "cells": 1585
+  },
+  "local": {
+   "records": 148,
+   "byMonth": [
+    0,
+    0,
+    5,
+    26,
+    10,
+    10,
+    41,
+    18,
+    32,
+    4,
+    2,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "pearl-bordered-fritillary": {
+  "gbifKey": 5772893,
+  "gbifName": "Boloria euphrosyne (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 1672,
+   "byMonth": [
+    0,
+    0,
+    0,
+    30,
+    564,
+    920,
+    154,
+    3,
+    1,
+    0,
+    0,
+    0
+   ],
+   "cells": 242
+  },
+  "local": {
+   "records": 20,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    14,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "pool-frog": {
+  "gbifKey": 2426654,
+  "gbifName": "Pelophylax lessonae (Camerano, 1882)",
+  "bavaria": {
+   "records": 1486,
+   "byMonth": [
+    1,
+    0,
+    51,
+    266,
+    385,
+    319,
+    136,
+    170,
+    111,
+    42,
+    5,
+    0
+   ],
+   "cells": 345
+  },
+  "local": {
+   "records": 2,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "purple-emperor": {
+  "gbifKey": 5131910,
+  "gbifName": "Apatura iris (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 1216,
+   "byMonth": [
+    1,
+    5,
+    1,
+    12,
+    14,
+    611,
+    492,
+    51,
+    4,
+    11,
+    4,
+    10
+   ],
+   "cells": 530
+  },
+  "local": {
+   "records": 16,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    11,
+    5,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "pygmy-damselfly": {
+  "gbifKey": 1423114,
+  "gbifName": "Nehalennia speciosa (Charpentier, 1840)",
+  "bavaria": {
+   "records": 184,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    12,
+    89,
+    82,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cells": 35
+  },
+  "local": {
+   "records": 34,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    20,
+    11,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "rainbow-trout": {
+  "gbifKey": 5204019,
+  "gbifName": "Oncorhynchus mykiss (Walbaum, 1792)",
+  "bavaria": {
+   "records": 458,
+   "byMonth": [
+    278,
+    7,
+    14,
+    19,
+    25,
+    22,
+    33,
+    18,
+    16,
+    19,
+    4,
+    3
+   ],
+   "cells": 331
+  },
+  "local": {
+   "records": 3,
+   "byMonth": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "red-admiral": {
+  "gbifKey": 1898286,
+  "gbifName": "Vanessa atalanta (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 14942,
+   "byMonth": [
+    22,
+    128,
+    434,
+    411,
+    488,
+    1771,
+    3665,
+    3410,
+    2616,
+    1653,
+    321,
+    23
+   ],
+   "cells": 1491
+  },
+  "local": {
+   "records": 111,
+   "byMonth": [
+    0,
+    0,
+    4,
+    5,
+    4,
+    10,
+    31,
+    22,
+    23,
+    9,
+    3,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "red-eyed-damselfly": {
+  "gbifKey": 1423018,
+  "gbifName": "Erythromma najas (Hansemann, 1823)",
+  "bavaria": {
+   "records": 513,
+   "byMonth": [
+    0,
+    0,
+    0,
+    2,
+    208,
+    194,
+    69,
+    35,
+    4,
+    0,
+    0,
+    0
+   ],
+   "cells": 152
+  },
+  "local": {
+   "records": 10,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    6,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "red-fox": {
+  "gbifKey": 5219243,
+  "gbifName": "Vulpes vulpes (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 2618,
+   "byMonth": [
+    246,
+    185,
+    160,
+    241,
+    345,
+    377,
+    267,
+    204,
+    150,
+    141,
+    121,
+    181
+   ],
+   "cells": 776
+  },
+  "local": {
+   "records": 17,
+   "byMonth": [
+    1,
+    1,
+    1,
+    2,
+    7,
+    2,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "red-squirrel": {
+  "gbifKey": 8211070,
+  "gbifName": "Sciurus vulgaris Linnaeus, 1758",
+  "bavaria": {
+   "records": 10086,
+   "byMonth": [
+    714,
+    926,
+    1215,
+    1253,
+    901,
+    797,
+    656,
+    757,
+    847,
+    768,
+    647,
+    605
+   ],
+   "cells": 951
+  },
+  "local": {
+   "records": 59,
+   "byMonth": [
+    3,
+    6,
+    5,
+    5,
+    4,
+    5,
+    11,
+    3,
+    3,
+    7,
+    3,
+    4
+   ],
+   "radiusKm": 12
+  }
+ },
+ "ringlet": {
+  "gbifKey": 1896841,
+  "gbifName": "Aphantopus hyperantus (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 6729,
+   "byMonth": [
+    0,
+    0,
+    0,
+    1,
+    13,
+    1742,
+    4650,
+    320,
+    3,
+    0,
+    0,
+    0
+   ],
+   "cells": 1080
+  },
+  "local": {
+   "records": 59,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    27,
+    32,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "roe-deer": {
+  "gbifKey": 5220126,
+  "gbifName": "Capreolus capreolus (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 11903,
+   "byMonth": [
+    866,
+    961,
+    1480,
+    1579,
+    1404,
+    1136,
+    1089,
+    828,
+    639,
+    677,
+    549,
+    695
+   ],
+   "cells": 1234
+  },
+  "local": {
+   "records": 24,
+   "byMonth": [
+    3,
+    2,
+    3,
+    3,
+    2,
+    2,
+    5,
+    1,
+    1,
+    1,
+    1,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "rudd": {
+  "gbifKey": 2362635,
+  "gbifName": "Scardinius erythrophthalmus (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 482,
+   "byMonth": [
+    118,
+    2,
+    16,
+    38,
+    52,
+    52,
+    51,
+    65,
+    59,
+    21,
+    7,
+    1
+   ],
+   "cells": 262
+  },
+  "local": {
+   "records": 8,
+   "byMonth": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    4,
+    1,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "ruddy-darter": {
+  "gbifKey": 1428217,
+  "gbifName": "Sympetrum sanguineum (Müller, 1764)",
+  "bavaria": {
+   "records": 2704,
+   "byMonth": [
+    3,
+    0,
+    0,
+    0,
+    5,
+    218,
+    774,
+    1041,
+    584,
+    72,
+    6,
+    1
+   ],
+   "cells": 543
+  },
+  "local": {
+   "records": 14,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    3,
+    4,
+    5,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "sand-lizard": {
+  "gbifKey": 6159223,
+  "gbifName": "Lacerta agilis Linnaeus, 1758",
+  "bavaria": {
+   "records": 7444,
+   "byMonth": [
+    3,
+    14,
+    280,
+    1314,
+    1603,
+    1272,
+    1059,
+    1143,
+    680,
+    64,
+    8,
+    2
+   ],
+   "cells": 1103
+  },
+  "local": {
+   "records": 59,
+   "byMonth": [
+    0,
+    0,
+    0,
+    10,
+    11,
+    7,
+    10,
+    9,
+    10,
+    1,
+    1,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "scarce-chaser": {
+  "gbifKey": 1427936,
+  "gbifName": "Libellula fulva Müller, 1764",
+  "bavaria": {
+   "records": 798,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    254,
+    422,
+    116,
+    6,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cells": 189
+  },
+  "local": {
+   "records": 48,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    10,
+    27,
+    11,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "scarce-large-blue": {
+  "gbifKey": 4535172,
+  "gbifName": "Phengaris teleius (Virgstrassir, 1779)",
+  "bavaria": {
+   "records": 593,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    7,
+    197,
+    345,
+    43,
+    1,
+    0,
+    0,
+    0
+   ],
+   "cells": 120
+  },
+  "local": {
+   "records": 14,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    6,
+    6,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "scarlet-darter": {
+  "gbifKey": 1427721,
+  "gbifName": "Crocothemis erythraea (Brullé, 1832)",
+  "bavaria": {
+   "records": 1104,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    49,
+    359,
+    492,
+    165,
+    37,
+    2,
+    0,
+    0
+   ],
+   "cells": 238
+  },
+  "local": {
+   "records": 8,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "scotch-argus": {
+  "gbifKey": 5135191,
+  "gbifName": "Erebia aethiops Esper, 1777",
+  "bavaria": {
+   "records": 3331,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    6,
+    30,
+    1288,
+    1830,
+    176,
+    1,
+    0,
+    0
+   ],
+   "cells": 212
+  },
+  "local": {
+   "records": 12,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    7,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "siberian-winter-damsel": {
+  "gbifKey": 1424202,
+  "gbifName": "Sympecma paedisca (Brauer, 1877)",
+  "bavaria": {
+   "records": 507,
+   "byMonth": [
+    6,
+    10,
+    44,
+    111,
+    50,
+    28,
+    48,
+    42,
+    46,
+    70,
+    32,
+    20
+   ],
+   "cells": 37
+  },
+  "local": {
+   "records": 17,
+   "byMonth": [
+    0,
+    1,
+    0,
+    10,
+    0,
+    0,
+    1,
+    0,
+    4,
+    0,
+    1,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "silver-studded-blue": {
+  "gbifKey": 5138561,
+  "gbifName": "Plebejus argus (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 2093,
+   "byMonth": [
+    0,
+    1,
+    0,
+    3,
+    130,
+    902,
+    766,
+    265,
+    24,
+    2,
+    0,
+    0
+   ],
+   "cells": 301
+  },
+  "local": {
+   "records": 58,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    10,
+    47,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "silver-washed-fritillary": {
+  "gbifKey": 1909398,
+  "gbifName": "Argynnis paphia (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 12976,
+   "byMonth": [
+    0,
+    0,
+    0,
+    1,
+    19,
+    1216,
+    6334,
+    4892,
+    511,
+    3,
+    0,
+    0
+   ],
+   "cells": 1260
+  },
+  "local": {
+   "records": 134,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    11,
+    75,
+    48,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "slow-worm": {
+  "gbifKey": 2468095,
+  "gbifName": "Anguis fragilis Linnaeus, 1758",
+  "bavaria": {
+   "records": 5036,
+   "byMonth": [
+    4,
+    11,
+    98,
+    404,
+    1477,
+    838,
+    706,
+    746,
+    556,
+    183,
+    8,
+    4
+   ],
+   "cells": 1134
+  },
+  "local": {
+   "records": 32,
+   "byMonth": [
+    0,
+    1,
+    0,
+    7,
+    9,
+    4,
+    2,
+    4,
+    5,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "small-copper": {
+  "gbifKey": 1929697,
+  "gbifName": "Lycaena phlaeas (Linnaeus, 1761)",
+  "bavaria": {
+   "records": 5306,
+   "byMonth": [
+    0,
+    0,
+    2,
+    319,
+    698,
+    464,
+    1091,
+    1191,
+    1144,
+    371,
+    26,
+    0
+   ],
+   "cells": 979
+  },
+  "local": {
+   "records": 9,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    2,
+    0,
+    2,
+    1,
+    1,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "small-heath": {
+  "gbifKey": 1911461,
+  "gbifName": "Coenonympha pamphilus (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 9901,
+   "byMonth": [
+    0,
+    0,
+    0,
+    313,
+    2581,
+    2087,
+    1854,
+    2373,
+    661,
+    31,
+    0,
+    1
+   ],
+   "cells": 1153
+  },
+  "local": {
+   "records": 31,
+   "byMonth": [
+    0,
+    0,
+    0,
+    1,
+    15,
+    4,
+    5,
+    4,
+    2,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "small-pearl-bordered-fritillary": {
+  "gbifKey": 1912325,
+  "gbifName": "Boloria selene (Denis & Schiffermüller) , 1775",
+  "bavaria": {
+   "records": 838,
+   "byMonth": [
+    0,
+    0,
+    0,
+    2,
+    118,
+    313,
+    181,
+    206,
+    17,
+    1,
+    0,
+    0
+   ],
+   "cells": 207
+  },
+  "local": {
+   "records": 22,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    7,
+    4,
+    9,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "small-pincertail": {
+  "gbifKey": 1426293,
+  "gbifName": "Onychogomphus forcipatus (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 1116,
+   "byMonth": [
+    0,
+    0,
+    0,
+    1,
+    11,
+    353,
+    478,
+    242,
+    21,
+    0,
+    3,
+    0
+   ],
+   "cells": 316
+  },
+  "local": {
+   "records": 23,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    7,
+    11,
+    4,
+    1,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "small-tortoiseshell": {
+  "gbifKey": 1894840,
+  "gbifName": "Aglais urticae (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 12729,
+   "byMonth": [
+    2,
+    249,
+    1421,
+    997,
+    1656,
+    4625,
+    1959,
+    1567,
+    162,
+    72,
+    17,
+    2
+   ],
+   "cells": 1419
+  },
+  "local": {
+   "records": 105,
+   "byMonth": [
+    0,
+    4,
+    14,
+    7,
+    25,
+    35,
+    13,
+    7,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "small-white": {
+  "gbifKey": 1920496,
+  "gbifName": "Pieris rapae (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 12369,
+   "byMonth": [
+    5,
+    3,
+    88,
+    456,
+    397,
+    2564,
+    3542,
+    3196,
+    1595,
+    472,
+    47,
+    4
+   ],
+   "cells": 1360
+  },
+  "local": {
+   "records": 58,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    7,
+    21,
+    20,
+    7,
+    1,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "small-whiteface": {
+  "gbifKey": 1429207,
+  "gbifName": "Leucorrhinia dubia (Vander Linden, 1825)",
+  "bavaria": {
+   "records": 1722,
+   "byMonth": [
+    0,
+    0,
+    0,
+    3,
+    86,
+    1183,
+    411,
+    30,
+    7,
+    2,
+    0,
+    0
+   ],
+   "cells": 89
+  },
+  "local": {
+   "records": 1289,
+   "byMonth": [
+    0,
+    0,
+    0,
+    1,
+    18,
+    1018,
+    252,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "smooth-newt": {
+  "gbifKey": 5218405,
+  "gbifName": "Lissotriton vulgaris (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 1098,
+   "byMonth": [
+    0,
+    43,
+    259,
+    284,
+    215,
+    124,
+    48,
+    43,
+    42,
+    32,
+    6,
+    2
+   ],
+   "cells": 424
+  },
+  "local": {
+   "records": 2,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "sooty-copper": {
+  "gbifKey": 5882898,
+  "gbifName": "Lycaena tityrus (Poda, 1761)",
+  "bavaria": {
+   "records": 1492,
+   "byMonth": [
+    0,
+    0,
+    0,
+    27,
+    319,
+    161,
+    581,
+    311,
+    85,
+    8,
+    0,
+    0
+   ],
+   "cells": 254
+  },
+  "local": {
+   "records": 8,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "southern-hawker": {
+  "gbifKey": 1425240,
+  "gbifName": "Aeshna cyanea (Müller, 1764)",
+  "bavaria": {
+   "records": 4266,
+   "byMonth": [
+    1,
+    0,
+    1,
+    0,
+    17,
+    202,
+    662,
+    2056,
+    954,
+    328,
+    44,
+    1
+   ],
+   "cells": 1083
+  },
+  "local": {
+   "records": 36,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    7,
+    16,
+    5,
+    6,
+    1,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "southern-skimmer": {
+  "gbifKey": 1428715,
+  "gbifName": "Orthetrum brunneum (Fonscolombe, 1837)",
+  "bavaria": {
+   "records": 610,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    5,
+    229,
+    249,
+    115,
+    11,
+    0,
+    0,
+    0
+   ],
+   "cells": 207
+  },
+  "local": {
+   "records": 16,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    7,
+    6,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "southern-small-white": {
+  "gbifKey": 1920491,
+  "gbifName": "Pieris mannii (Mayer, 1851)",
+  "bavaria": {
+   "records": 1756,
+   "byMonth": [
+    2,
+    5,
+    10,
+    84,
+    137,
+    423,
+    504,
+    302,
+    203,
+    71,
+    15,
+    0
+   ],
+   "cells": 538
+  },
+  "local": {
+   "records": 21,
+   "byMonth": [
+    0,
+    0,
+    0,
+    1,
+    2,
+    5,
+    4,
+    5,
+    3,
+    1,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "spearhead-bluet": {
+  "gbifKey": 1422001,
+  "gbifName": "Coenagrion hastulatum (Charpentier, 1825)",
+  "bavaria": {
+   "records": 201,
+   "byMonth": [
+    0,
+    0,
+    0,
+    17,
+    49,
+    93,
+    29,
+    13,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cells": 58
+  },
+  "local": {
+   "records": 14,
+   "byMonth": [
+    0,
+    0,
+    0,
+    3,
+    4,
+    5,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "speckled-wood": {
+  "gbifKey": 8049830,
+  "gbifName": "Pararge aegeria (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 5300,
+   "byMonth": [
+    0,
+    0,
+    22,
+    711,
+    1245,
+    794,
+    1096,
+    1034,
+    360,
+    36,
+    1,
+    1
+   ],
+   "cells": 974
+  },
+  "local": {
+   "records": 39,
+   "byMonth": [
+    0,
+    0,
+    0,
+    2,
+    24,
+    3,
+    6,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "starnberg-whitefish": {
+  "gbifKey": 2350997,
+  "gbifName": "Coregonus renke (Schrank, 1783)",
+  "bavaria": {
+   "records": 10,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    10
+   ],
+   "cells": 1
+  },
+  "local": {
+   "records": 10,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    10
+   ],
+   "radiusKm": 12
+  }
+ },
+ "stoat": {
+  "gbifKey": 5219019,
+  "gbifName": "Mustela erminea Linnaeus, 1758",
+  "bavaria": {
+   "records": 609,
+   "byMonth": [
+    40,
+    70,
+    88,
+    74,
+    45,
+    38,
+    48,
+    67,
+    52,
+    28,
+    26,
+    32
+   ],
+   "cells": 302
+  },
+  "local": {
+   "records": 13,
+   "byMonth": [
+    1,
+    1,
+    2,
+    0,
+    0,
+    0,
+    2,
+    0,
+    3,
+    0,
+    2,
+    2
+   ],
+   "radiusKm": 12
+  }
+ },
+ "stone-loach": {
+  "gbifKey": 5204862,
+  "gbifName": "Barbatula barbatula (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 606,
+   "byMonth": [
+    245,
+    0,
+    5,
+    26,
+    18,
+    112,
+    42,
+    38,
+    70,
+    39,
+    9,
+    0
+   ],
+   "cells": 345
+  },
+  "local": {
+   "records": 3,
+   "byMonth": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "swallowtail": {
+  "gbifKey": 8225376,
+  "gbifName": "Papilio machaon Linnaeus, 1758",
+  "bavaria": {
+   "records": 6131,
+   "byMonth": [
+    0,
+    0,
+    1,
+    408,
+    890,
+    895,
+    1883,
+    1635,
+    372,
+    41,
+    6,
+    0
+   ],
+   "cells": 1132
+  },
+  "local": {
+   "records": 53,
+   "byMonth": [
+    0,
+    0,
+    0,
+    5,
+    7,
+    4,
+    17,
+    13,
+    6,
+    1,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "tench": {
+  "gbifKey": 2362524,
+  "gbifName": "Tinca tinca (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 298,
+   "byMonth": [
+    197,
+    0,
+    8,
+    2,
+    12,
+    20,
+    17,
+    6,
+    6,
+    15,
+    15,
+    0
+   ],
+   "cells": 248
+  },
+  "local": {
+   "records": 2,
+   "byMonth": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "three-spined-stickleback": {
+  "gbifKey": 4286327,
+  "gbifName": "Gasterosteus aculeatus Linnaeus, 1758",
+  "bavaria": {
+   "records": 325,
+   "byMonth": [
+    95,
+    1,
+    5,
+    30,
+    31,
+    49,
+    19,
+    26,
+    44,
+    18,
+    5,
+    2
+   ],
+   "cells": 191
+  },
+  "local": {
+   "records": 1,
+   "byMonth": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "vagrant-darter": {
+  "gbifKey": 1428311,
+  "gbifName": "Sympetrum vulgatum (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 1328,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    37,
+    227,
+    501,
+    392,
+    148,
+    22,
+    1
+   ],
+   "cells": 378
+  },
+  "local": {
+   "records": 17,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    3,
+    4,
+    8,
+    1,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "variable-damselfly": {
+  "gbifKey": 1421980,
+  "gbifName": "Coenagrion pulchellum (Vander Linden, 1825)",
+  "bavaria": {
+   "records": 581,
+   "byMonth": [
+    0,
+    0,
+    0,
+    13,
+    271,
+    256,
+    38,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "cells": 118
+  },
+  "local": {
+   "records": 33,
+   "byMonth": [
+    0,
+    0,
+    0,
+    4,
+    13,
+    14,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "wels-catfish": {
+  "gbifKey": 2337607,
+  "gbifName": "Silurus glanis Linnaeus, 1758",
+  "bavaria": {
+   "records": 111,
+   "byMonth": [
+    19,
+    1,
+    4,
+    4,
+    6,
+    32,
+    14,
+    8,
+    8,
+    13,
+    2,
+    0
+   ],
+   "cells": 74
+  },
+  "local": {
+   "records": 1,
+   "byMonth": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "western-clubtail": {
+  "gbifKey": 5051947,
+  "gbifName": "Gomphus pulchellus Selys, 1840",
+  "bavaria": {
+   "records": 449,
+   "byMonth": [
+    0,
+    0,
+    0,
+    3,
+    150,
+    249,
+    45,
+    1,
+    0,
+    1,
+    0,
+    0
+   ],
+   "cells": 180
+  },
+  "local": {
+   "records": 17,
+   "byMonth": [
+    0,
+    0,
+    0,
+    1,
+    8,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "whiskered-bat": {
+  "gbifKey": 9754263,
+  "gbifName": "Myotis mystacinus (Kuhl, 1817)",
+  "bavaria": {
+   "records": 86,
+   "byMonth": [
+    3,
+    3,
+    1,
+    4,
+    4,
+    22,
+    15,
+    24,
+    3,
+    1,
+    1,
+    1
+   ],
+   "cells": 60
+  },
+  "local": {
+   "records": 1,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "white-bream": {
+  "gbifKey": 2359471,
+  "gbifName": "Blicca bjoerkna (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 145,
+   "byMonth": [
+    83,
+    0,
+    2,
+    1,
+    17,
+    12,
+    14,
+    2,
+    7,
+    5,
+    1,
+    1
+   ],
+   "cells": 104
+  },
+  "local": {
+   "records": 2,
+   "byMonth": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "white-legged-damselfly": {
+  "gbifKey": 1423859,
+  "gbifName": "Platycnemis pennipes (Pallas, 1771)",
+  "bavaria": {
+   "records": 5811,
+   "byMonth": [
+    0,
+    0,
+    0,
+    11,
+    887,
+    2018,
+    1811,
+    957,
+    86,
+    1,
+    0,
+    2
+   ],
+   "cells": 900
+  },
+  "local": {
+   "records": 69,
+   "byMonth": [
+    0,
+    0,
+    0,
+    1,
+    15,
+    24,
+    20,
+    5,
+    4,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "willow-emerald-damselfly": {
+  "gbifKey": 5865098,
+  "gbifName": "Chalcolestes viridis (Vander Linden, 1825)",
+  "bavaria": {
+   "records": 1479,
+   "byMonth": [
+    3,
+    0,
+    1,
+    1,
+    7,
+    100,
+    183,
+    525,
+    511,
+    134,
+    13,
+    0
+   ],
+   "cells": 392
+  },
+  "local": {
+   "records": 8,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    5,
+    1,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "wood-mouse": {
+  "gbifKey": 2437760,
+  "gbifName": "Apodemus sylvaticus (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 454,
+   "byMonth": [
+    35,
+    32,
+    48,
+    43,
+    41,
+    44,
+    29,
+    46,
+    37,
+    30,
+    32,
+    37
+   ],
+   "cells": 172
+  },
+  "local": {
+   "records": 2,
+   "byMonth": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "yellow-bellied-toad": {
+  "gbifKey": 2423435,
+  "gbifName": "Bombina variegata (Linnaeus, 1758)",
+  "bavaria": {
+   "records": 2201,
+   "byMonth": [
+    0,
+    0,
+    14,
+    144,
+    552,
+    547,
+    436,
+    290,
+    204,
+    13,
+    1,
+    0
+   ],
+   "cells": 363
+  },
+  "local": {
+   "records": 23,
+   "byMonth": [
+    0,
+    0,
+    0,
+    2,
+    3,
+    9,
+    3,
+    4,
+    2,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "yellow-necked-mouse": {
+  "gbifKey": 2437756,
+  "gbifName": "Apodemus flavicollis (Melchior, 1834)",
+  "bavaria": {
+   "records": 199,
+   "byMonth": [
+    13,
+    17,
+    17,
+    16,
+    11,
+    15,
+    25,
+    23,
+    19,
+    17,
+    8,
+    18
+   ],
+   "cells": 122
+  },
+  "local": {
+   "records": 1,
+   "byMonth": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "radiusKm": 12
+  }
+ },
+ "yellow-spotted-emerald": {
+  "gbifKey": 1429969,
+  "gbifName": "Somatochlora flavomaculata (Vander Linden, 1825)",
+  "bavaria": {
+   "records": 302,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    8,
+    89,
+    130,
+    62,
+    11,
+    2,
+    0,
+    0
+   ],
+   "cells": 98
+  },
+  "local": {
+   "records": 11,
+   "byMonth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    6,
+    1,
+    0,
     0,
     0,
     0

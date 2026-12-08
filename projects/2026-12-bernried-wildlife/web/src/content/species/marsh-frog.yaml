@@ -1,0 +1,33 @@
+group: amphibian
+tier: brief
+names:
+  en: Marsh Frog
+  de: Seefrosch
+  deLiteral: lake frog
+  dePronunciation: ZAY-frosh
+  scientific: Pelophylax ridibundus
+taxonomy:
+  kingdom: Animalia
+  class: Amphibia
+  order: Anura
+  family: Ranidae
+  familyCommon: True frogs
+  genus: Pelophylax
+habitats: [lake, reed]
+status: resident
+statusNote: Active from April to October in open water.
+size:
+  lengthCm: [8, 15]
+phenology:
+  present: [4, 5, 6, 7, 8, 9, 10]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: The largest green frog in Bavaria, olive to brown with dark spots, living in and beside open water all summer. Males call with grey vocal sacs from the corners of the mouth, a loud laughing chatter. Green frogs are hard to identify and are often recorded only as a group.
+sources:
+  - title: "Wikipedia: Marsh Frog"
+    url: https://en.wikipedia.org/wiki/Pelophylax_ridibundus
+  - title: "GBIF: Pelophylax ridibundus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2426661

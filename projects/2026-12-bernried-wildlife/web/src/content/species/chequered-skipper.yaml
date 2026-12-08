@@ -1,0 +1,34 @@
+group: butterfly
+tier: brief
+names:
+  en: Chequered Skipper
+  de: Gelbwürfeliger Dickkopffalter
+  deLiteral: yellow-checked thick-head butterfly
+  dePronunciation: GELP-vuer-fe-li-ger DIK-kopf-fal-ter
+  scientific: Carterocephalus palaemon
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Hesperiidae
+  familyCommon: Skippers
+  genus: Carterocephalus
+habitats: [forest, meadow]
+status: resident
+statusNote: One generation, flying in May and June.
+size:
+  lengthCm: [1.2, 1.4]
+  wingspanCm: [2.5, 3]
+phenology:
+  present: [5, 6]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A tiny, dark brown skipper chequered with golden-yellow spots. It flies in May along sunny, grassy rides in damp woodland and bog edges, often resting on bugle and other low flowers.
+sources:
+  - title: "Wikipedia: Chequered Skipper"
+    url: https://en.wikipedia.org/wiki/Carterocephalus_palaemon
+  - title: "GBIF: Carterocephalus palaemon, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1947335

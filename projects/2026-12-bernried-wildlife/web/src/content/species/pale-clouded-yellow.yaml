@@ -1,0 +1,35 @@
+group: butterfly
+tier: brief
+names:
+  en: Pale Clouded Yellow
+  de: Goldene Acht
+  deLiteral: golden eight
+  deNote: Named for the figure-of-eight spot on the hindwing underside.
+  dePronunciation: GOL-de-neh AKHT
+  scientific: Colias hyale
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Pieridae
+  familyCommon: Whites and yellows
+  genus: Colias
+habitats: [meadow]
+status: resident
+statusNote: Two generations, from May to September.
+size:
+  lengthCm: [1.8, 2]
+  wingspanCm: [4, 5]
+phenology:
+  present: [5, 7, 8, 9]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A pale lemon-yellow butterfly with black tips to the forewings, flying fast over clover and alfalfa fields in two generations from May to September. A doubled silver spot on the hindwing underside looks like an "8".
+sources:
+  - title: "Wikipedia: Pale Clouded Yellow"
+    url: https://en.wikipedia.org/wiki/Colias_hyale
+  - title: "GBIF: Colias hyale, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5137706

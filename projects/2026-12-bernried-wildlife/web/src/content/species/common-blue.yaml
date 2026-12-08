@@ -1,0 +1,42 @@
+group: butterfly
+names:
+  en: Common Blue
+  de: Hauhechel-Bläuling
+  deLiteral: restharrow blue
+  dePronunciation: HOW-hekh-el BLOY-ling
+  scientific: Polyommatus icarus
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Lycaenidae
+  familyCommon: Gossamer-winged butterflies
+  genus: Polyommatus
+habitats: [meadow]
+status: resident
+statusNote: Two to three generations, flying from May to September.
+size:
+  lengthCm: [1.2, 1.5]
+  wingspanCm: [2.5, 3.5]
+phenology:
+  present: [5, 6, 7, 8, 9]
+  peak: [5, 8, 9]
+  breeding: [6, 7, 8]
+  voice: []
+  passage: []
+text:
+  recognise: Males are bright violet-blue above with a thin white fringe; females brown with orange spots. The underside is grey-brown with black-ringed dots and orange marks.
+  find: In flowery meadows and along sunny banks, resting on grass heads in the evening.
+  fact: Its caterpillars are tended by ants, which drink a sugary liquid they produce and in return guard them from predators.
+spots:
+  - place: karpfenwinkel
+    note: On the litter meadows.
+  - place: osterseen
+    note: In the meadows around the lakes.
+  - place: buchheim
+    note: On the lawns and meadows of the park.
+sources:
+  - title: "Wikipedia: Common Blue"
+    url: https://en.wikipedia.org/wiki/Polyommatus_icarus
+  - title: "GBIF: Polyommatus icarus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5140214

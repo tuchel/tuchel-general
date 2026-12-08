@@ -1,0 +1,33 @@
+group: fish
+tier: brief
+names:
+  en: Stone Loach
+  de: Bachschmerle
+  deLiteral: brook loach
+  dePronunciation: BAKH-shmer-leh
+  scientific: Barbatula barbatula
+taxonomy:
+  kingdom: Animalia
+  class: Actinopterygii
+  order: Cypriniformes
+  family: Nemacheilidae
+  familyCommon: Stone loaches
+  genus: Barbatula
+habitats: [lake]
+status: resident
+statusNote: Here all year in clear streams.
+size:
+  lengthCm: [8, 12]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A small, slender, mottled bottom-dweller with six barbels around its mouth. It hides under stones in clear streams by day and feeds at night on insect larvae.
+sources:
+  - title: "Wikipedia: Stone Loach"
+    url: https://en.wikipedia.org/wiki/Barbatula_barbatula
+  - title: "GBIF: Barbatula barbatula, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5204862

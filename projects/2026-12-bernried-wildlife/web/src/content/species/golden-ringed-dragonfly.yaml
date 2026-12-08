@@ -1,0 +1,40 @@
+group: dragonfly
+names:
+  en: Golden-ringed Dragonfly
+  de: Zweigestreifte Quelljungfer
+  deLiteral: two-striped spring maiden
+  dePronunciation: TSVY-geh-shtrife-teh KVEL-yoong-fer
+  scientific: Cordulegaster boltonii
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Cordulegastridae
+  familyCommon: Goldenrings
+  genus: Cordulegaster
+habitats: [forest]
+status: resident
+statusNote: Flies in June and July. On the Bavarian early-warning list.
+size:
+  lengthCm: [7.5, 8.5]
+  wingspanCm: [9.5, 10.5]
+phenology:
+  present: [6, 7, 8]
+  peak: [7]
+  breeding: [6, 7]
+  voice: []
+  passage: []
+text:
+  recognise: A very large black dragonfly with narrow yellow rings along its long abdomen and bright green eyes.
+  find: Flying low and steadily up and down small woodland streams and spring runs, the female plunging her abdomen into the sandy streambed to lay.
+  fact: Its larvae live buried in the sand of streams for up to five years before they emerge.
+spots:
+  - place: seeseiten
+    note: Along the woodland streams.
+  - place: filz
+    note: Along the forest brooks.
+sources:
+  - title: "Wikipedia: Golden-ringed Dragonfly"
+    url: https://en.wikipedia.org/wiki/Cordulegaster_boltonii
+  - title: "GBIF: Cordulegaster boltonii, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/7936251

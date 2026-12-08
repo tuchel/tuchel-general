@@ -1,0 +1,34 @@
+group: mammal
+tier: brief
+origin: introduced
+names:
+  en: Muskrat
+  de: Bisamratte
+  deLiteral: musk rat
+  dePronunciation: BEE-zahm-rat-eh
+  scientific: Ondatra zibethicus
+taxonomy:
+  kingdom: Animalia
+  class: Mammalia
+  order: Rodentia
+  family: Cricetidae
+  familyCommon: Voles and muskrats
+  genus: Ondatra
+habitats: [reed, lake]
+status: resident
+statusNote: An introduced species of reedy shores and ditches.
+size:
+  lengthCm: [24, 40]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A North American rodent released near Prague in 1905 for its fur, and now spread across Central Europe. Smaller than a beaver, with a flattened, rat-like tail that it sculls from side to side as it swims. It digs burrows into banks among the reeds.
+sources:
+  - title: "Wikipedia: Muskrat"
+    url: https://en.wikipedia.org/wiki/Ondatra_zibethicus
+  - title: "GBIF: Ondatra zibethicus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5219858

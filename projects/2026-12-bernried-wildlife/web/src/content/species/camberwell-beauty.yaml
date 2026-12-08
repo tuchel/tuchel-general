@@ -1,0 +1,38 @@
+group: butterfly
+names:
+  en: Camberwell Beauty
+  de: Trauermantel
+  deLiteral: mourning cloak
+  dePronunciation: TROW-er-man-tel
+  scientific: Nymphalis antiopa
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Nymphalidae
+  familyCommon: Brush-footed butterflies
+  genus: Nymphalis
+habitats: [forest, park]
+status: resident
+statusNote: Adults hibernate and fly in spring; the new generation emerges in July. Listed as vulnerable in Bavaria.
+size:
+  lengthCm: [3, 3.5]
+  wingspanCm: [6, 7.5]
+phenology:
+  present: [3, 4, 5, 6, 7, 8, 9]
+  peak: [4, 5]
+  breeding: [5, 6]
+  voice: []
+  passage: []
+text:
+  recognise: Large and deep maroon-brown, with a cream border to all four wings and a row of blue spots inside it.
+  find: Along sunny woodland edges with birch and willow in early spring, and on fallen fruit in late summer.
+  fact: Adults can live for ten to eleven months, one of the longest lifespans of any European butterfly.
+spots:
+  - place: osterseen
+    note: Along the sunny woodland edges in spring.
+sources:
+  - title: "Wikipedia: Nymphalis antiopa"
+    url: https://en.wikipedia.org/wiki/Nymphalis_antiopa
+  - title: "GBIF: Nymphalis antiopa, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5130682

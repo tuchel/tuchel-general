@@ -1,0 +1,34 @@
+group: butterfly
+tier: brief
+names:
+  en: Green Hairstreak
+  de: Grüner Zipfelfalter
+  deLiteral: green tip butterfly
+  dePronunciation: GRUE-ner TSIP-fel-fal-ter
+  scientific: Callophrys rubi
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Lycaenidae
+  familyCommon: Gossamer-winged butterflies
+  genus: Callophrys
+habitats: [meadow, forest]
+status: resident
+statusNote: One generation, flying in April and May.
+size:
+  lengthCm: [1.1, 1.3]
+  wingspanCm: [2.5, 3]
+phenology:
+  present: [4, 5, 6]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A small spring butterfly that always perches with wings closed, showing an underside of brilliant metallic green. The green is made by the microscopic structure of the scales, not by pigment. It flies in April and May along scrubby edges and bogs.
+sources:
+  - title: "Wikipedia: Green Hairstreak"
+    url: https://en.wikipedia.org/wiki/Callophrys_rubi
+  - title: "GBIF: Callophrys rubi, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1932411

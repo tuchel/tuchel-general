@@ -1,0 +1,42 @@
+group: butterfly
+names:
+  en: Silver-washed Fritillary
+  de: Kaisermantel
+  deLiteral: emperor's cloak
+  dePronunciation: KY-zer-man-tel
+  scientific: Argynnis paphia
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Nymphalidae
+  familyCommon: Brush-footed butterflies
+  genus: Argynnis
+habitats: [forest]
+status: resident
+statusNote: One generation, flying from late June to August.
+size:
+  lengthCm: [2.5, 3]
+  wingspanCm: [5.5, 6.5]
+phenology:
+  present: [6, 7, 8]
+  peak: [7]
+  breeding: []
+  voice: []
+  passage: []
+text:
+  recognise: Large, orange with black spots and bars; males have dark scent stripes along the veins of the forewing. The hindwing underside is greenish with silvery streaks.
+  find: Along sunny forest tracks and clearings in July, feeding on bramble and thistle flowers. It glides powerfully between the trees.
+  fact: Females lay their eggs on tree bark near violets. The caterpillars hatch, overwinter without eating, and only in spring climb down to find the violets.
+spots:
+  - place: osterseen
+    note: On bramble flowers along the woodland paths.
+  - place: karpfenwinkel
+    note: Along the woodland edges behind the reserve.
+  - place: filz
+    note: Along the forest tracks.
+sources:
+  - title: "Wikipedia: Silver-washed Fritillary"
+    url: https://en.wikipedia.org/wiki/Argynnis_paphia
+  - title: "GBIF: Argynnis paphia, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1909398

@@ -1,0 +1,38 @@
+group: mammal
+names:
+  en: European Badger
+  de: Dachs
+  dePronunciation: DAHKS
+  scientific: Meles meles
+taxonomy:
+  kingdom: Animalia
+  class: Mammalia
+  order: Carnivora
+  family: Mustelidae
+  familyCommon: Weasels, martens and otters
+  genus: Meles
+habitats: [forest, meadow]
+status: resident
+statusNote: Here all year. Less active in winter but does not truly hibernate.
+size:
+  lengthCm: [60, 90]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [5, 6, 7, 8]
+  breeding: [2, 3]
+  voice: []
+  passage: []
+text:
+  recognise: A heavy, grey, low-slung animal with a striking black-and-white striped face. Walks with a rolling shuffle and digs constantly.
+  find: In the woods west of the village, where setts are dug into slopes with big spoil heaps at the entrances. Out after dark; trails and snuffled-up turf are easier to find than the animal.
+  fact: A badger sett can be used for a century or more, by generation after generation, and grows to many entrances and hundreds of meters of tunnel.
+spots:
+  - place: karpfenwinkel
+    note: Trails in the woods behind the reserve.
+  - place: nussberger
+    note: In the woods around the pond.
+sources:
+  - title: "Wikipedia: European Badger"
+    url: https://en.wikipedia.org/wiki/Meles_meles
+  - title: "GBIF: Meles meles, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2433875

@@ -1,0 +1,38 @@
+group: fish
+names:
+  en: European Eel
+  de: Aal
+  dePronunciation: AHL
+  scientific: Anguilla anguilla
+taxonomy:
+  kingdom: Animalia
+  class: Actinopterygii
+  order: Anguilliformes
+  family: Anguillidae
+  familyCommon: Freshwater eels
+  genus: Anguilla
+habitats: [lake, reed]
+status: resident
+statusNote: Here all year, mostly from stocking. Listed as vulnerable in Bavaria and critically endangered worldwide.
+size:
+  lengthCm: [40, 100]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [6, 7, 8]
+  breeding: []
+  voice: []
+  passage: []
+text:
+  recognise: A long, snake-like fish with a continuous fin around the tail, small gill openings and slimy skin. Yellow-brown with a pale belly while growing, it turns silvery when it is ready to leave.
+  find: Hidden in mud and stones by day and hunting at night in the shallows. Seldom seen except by anglers.
+  fact: Every European eel is born in the Sargasso Sea in the Atlantic. Eels in this lake are mostly stocked young fish, because the way back to the sea is long and blocked by weirs and turbines.
+spots:
+  - place: karpfenwinkel
+    note: Hunts at night in the shallow bay.
+  - place: kloster
+    note: Under the boathouses and stones of the village shore.
+sources:
+  - title: "Wikipedia: European Eel"
+    url: https://en.wikipedia.org/wiki/Anguilla_anguilla
+  - title: "GBIF: Anguilla anguilla, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5212973

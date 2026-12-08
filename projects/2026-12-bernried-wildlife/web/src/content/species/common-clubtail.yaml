@@ -1,0 +1,34 @@
+group: dragonfly
+tier: brief
+names:
+  en: Common Clubtail
+  de: Gemeine Keiljungfer
+  deLiteral: common wedge maiden
+  dePronunciation: geh-MY-neh KILE-yoong-fer
+  scientific: Gomphus vulgatissimus
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Gomphidae
+  familyCommon: Clubtails
+  genus: Gomphus
+habitats: [lake]
+status: resident
+statusNote: Flies from May to July.
+size:
+  lengthCm: [4.5, 5]
+  wingspanCm: [6, 7]
+phenology:
+  present: [4, 5, 6]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A black-and-yellow dragonfly with widely separated eyes and a clubbed tip to the abdomen. It breeds in rivers and the clean, sandy shores of lakes, and emerges in late spring, resting on sunny leaves away from the water. On the Bavarian early-warning list.
+sources:
+  - title: "Wikipedia: Common Clubtail"
+    url: https://en.wikipedia.org/wiki/Gomphus_vulgatissimus
+  - title: "GBIF: Gomphus vulgatissimus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5051951

@@ -1,0 +1,38 @@
+group: butterfly
+names:
+  en: Map
+  de: Landkärtchen
+  deLiteral: little map
+  dePronunciation: LANT-kairt-khen
+  scientific: Araschnia levana
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Nymphalidae
+  familyCommon: Brush-footed butterflies
+  genus: Araschnia
+habitats: [forest, park]
+status: resident
+statusNote: "Two generations: an orange spring form in April and May, and a black-and-white summer form in July and August."
+size:
+  lengthCm: [1.5, 2]
+  wingspanCm: [3, 4]
+phenology:
+  present: [4, 5, 6, 7, 8, 9]
+  peak: [5, 7]
+  breeding: [5, 6, 7, 8]
+  voice: []
+  passage: []
+text:
+  recognise: The spring generation is orange with black spots; the summer generation is black with a white band, like a small white admiral. Both have a fine map-like network of lines on the underside.
+  find: Along damp, nettle-lined woodland edges and paths. Females lay little towers of eggs stacked under nettle leaves.
+  fact: Day length experienced by the caterpillar decides which of the two strikingly different forms it becomes. Carl Linnaeus described them as two separate species.
+spots:
+  - place: osterseen
+    note: Along nettle-lined paths around the lakes.
+sources:
+  - title: "Wikipedia: Araschnia levana"
+    url: https://en.wikipedia.org/wiki/Araschnia_levana
+  - title: "GBIF: Araschnia levana, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1902533

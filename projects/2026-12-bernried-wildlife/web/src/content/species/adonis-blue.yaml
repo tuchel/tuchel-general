@@ -1,0 +1,34 @@
+group: butterfly
+tier: brief
+names:
+  en: Adonis Blue
+  de: Himmelblauer Bläuling
+  deLiteral: sky-blue blue
+  dePronunciation: HIM-el-blow-er BLOY-ling
+  scientific: Polyommatus bellargus
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Lycaenidae
+  familyCommon: Gossamer-winged butterflies
+  genus: Polyommatus
+habitats: [meadow]
+status: resident
+statusNote: Two generations. Listed as vulnerable in Bavaria.
+size:
+  lengthCm: [1.2, 1.5]
+  wingspanCm: [2.8, 3.4]
+phenology:
+  present: [5, 6, 8]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: The male is a startling, electric sky-blue with a white fringe crossed by black lines. It needs short, warm grassland with horseshoe vetch and flies in two generations, in May and June and again in August.
+sources:
+  - title: "Wikipedia: Adonis Blue"
+    url: https://en.wikipedia.org/wiki/Polyommatus_bellargus
+  - title: "GBIF: Polyommatus bellargus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1925233

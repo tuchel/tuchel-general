@@ -1,0 +1,33 @@
+group: fish
+tier: brief
+names:
+  en: European Bullhead
+  de: Koppe
+  deNote: Also called Groppe.
+  dePronunciation: KOP-eh
+  scientific: Cottus gobio
+taxonomy:
+  kingdom: Animalia
+  class: Actinopterygii
+  order: Perciformes
+  family: Cottidae
+  familyCommon: Sculpins
+  genus: Cottus
+habitats: [lake]
+status: resident
+statusNote: Here all year in cold, clear water.
+size:
+  lengthCm: [10, 15]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A small, big-headed, mottled brown fish that hides under stones in cold, clear streams and on stony lake shores. It has no swim bladder and hops along the bottom. The male guards the eggs under a stone.
+sources:
+  - title: "Wikipedia: European Bullhead"
+    url: https://en.wikipedia.org/wiki/Cottus_gobio
+  - title: "GBIF: Cottus gobio, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/7807208

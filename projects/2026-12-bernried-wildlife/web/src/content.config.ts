@@ -16,7 +16,14 @@ export const speciesSchema = z.object({
    * `brief`: a scarcer or passing species with a short field note, one photograph and the data views.
    */
   tier: z.enum(['full', 'brief']).default('full'),
-  group: z.enum(['bird', 'mammal', 'amphibian', 'reptile', 'fish', 'insect', 'plant', 'fungus']).default('bird'),
+  group: z.enum(['bird', 'mammal', 'amphibian', 'reptile', 'fish', 'butterfly', 'dragonfly', 'insect', 'plant', 'fungus']).default('bird'),
+  /** `introduced`: brought here by people and now living wild. */
+  origin: z.enum(['native', 'introduced']).default('native'),
+  /**
+   * How likely a visitor is to meet it around Bernried, from 1 (everywhere) to 5 (rare). Normally worked out at
+   * build time (lib/site.ts); set it here only where records plainly understate a species, such as bats and shrews.
+   */
+  commonness: z.number().int().min(1).max(5).optional(),
   names: z.object({
     en: z.string().min(2),
     de: z.string().min(2),

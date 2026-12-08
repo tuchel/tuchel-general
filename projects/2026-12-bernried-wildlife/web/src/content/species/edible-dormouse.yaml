@@ -1,0 +1,41 @@
+group: mammal
+names:
+  en: Edible Dormouse
+  de: Siebenschläfer
+  deLiteral: seven sleeper
+  deNote: Named for its sleep of about seven months, and for the legend of the Seven Sleepers of Ephesus.
+  dePronunciation: ZEE-ben-shlay-fer
+  scientific: Glis glis
+taxonomy:
+  kingdom: Animalia
+  class: Mammalia
+  order: Rodentia
+  family: Gliridae
+  familyCommon: Dormice
+  genus: Glis
+habitats: [forest, park]
+status: resident
+statusNote: Active from about May to September; hibernates underground for the rest of the year.
+size:
+  lengthCm: [13, 19]
+phenology:
+  present: [5, 6, 7, 8, 9]
+  peak: [7, 8]
+  breeding: [7, 8]
+  voice: []
+  passage: []
+text:
+  recognise: A small grey squirrel-like animal with a bushy tail, large black eyes ringed darker, and white underparts. Strictly nocturnal.
+  find: "In old beech woods and around buildings at the forest edge, often heard rather than seen: dormice squeak and rustle in attics and nest boxes on summer nights."
+  fact: The Romans fattened dormice in clay jars and served them as a delicacy, which gave the species its English name.
+voiceNote: Chirps, squeaks and a churring noise on summer nights.
+spots:
+  - place: seeseiten
+    note: In the beech woods above the shore.
+  - place: park
+    note: In old trees and nest boxes.
+sources:
+  - title: "Wikipedia: Edible Dormouse"
+    url: https://en.wikipedia.org/wiki/Glis_glis
+  - title: "GBIF: Glis glis, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5706486

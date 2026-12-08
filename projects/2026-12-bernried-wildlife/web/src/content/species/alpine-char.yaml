@@ -1,0 +1,38 @@
+group: fish
+commonness: 4
+names:
+  en: Alpine Char
+  de: Seesaibling
+  deLiteral: lake char
+  dePronunciation: ZAY-zibe-ling
+  scientific: Salvelinus umbla
+taxonomy:
+  kingdom: Animalia
+  class: Actinopterygii
+  order: Salmoniformes
+  family: Salmonidae
+  familyCommon: Salmon, trout and whitefish
+  genus: Salvelinus
+habitats: [lake]
+status: resident
+statusNote: Here all year in cold, deep water. Spawns in late autumn and winter.
+size:
+  lengthCm: [25, 50]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [11, 12, 1]
+  voice: []
+  passage: []
+text:
+  recognise: A trout-like fish with small pale spots on a darker back and, in spawning males, a bright orange-red belly. The leading edges of the lower fins are white.
+  find: Never seen from the shore; it lives in the cold, deep water of the lake, below the summer warm layer. It is caught by the lake's fishermen and served in local restaurants.
+  fact: The char is a relic of the Ice Age. It survives in Alpine-foreland lakes like this one only because their deep water stays cold all year.
+spots:
+  - place: steg
+    note: Lives far out and deep, beyond the jetty.
+sources:
+  - title: "Wikipedia: Alpine char"
+    url: https://en.wikipedia.org/wiki/Salvelinus_umbla
+  - title: "GBIF: Salvelinus umbla, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2351259

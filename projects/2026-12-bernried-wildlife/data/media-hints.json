@@ -360,5 +360,544 @@
   "skipPhotos": [
    204378155
   ]
+ },
+ "adonis-blue": {
+  "audio": false
+ },
+ "alpine-char": {
+  "audio": false,
+  "photoTaxon": "Salvelinus alpinus"
+ },
+ "azure-damselfly": {
+  "audio": false
+ },
+ "banded-demoiselle": {
+  "audio": false
+ },
+ "bank-vole": {
+  "audio": false,
+  "photoTaxon": "Clethrionomys glareolus"
+ },
+ "beautiful-demoiselle": {
+  "audio": false
+ },
+ "beech-marten": {
+  "audio": false
+ },
+ "black-darter": {
+  "audio": false
+ },
+ "black-tailed-skimmer": {
+  "audio": false
+ },
+ "black-veined-white": {
+  "audio": false
+ },
+ "blue-tailed-damselfly": {
+  "audio": false
+ },
+ "bog-fritillary": {
+  "audio": false
+ },
+ "bog-hawker": {
+  "audio": false
+ },
+ "brandts-bat": {
+  "audio": false
+ },
+ "brimstone": {
+  "audio": false,
+  "skipPhotos": [
+   8040990,
+   435158718
+  ]
+ },
+ "broad-bodied-chaser": {
+  "audio": false
+ },
+ "brown-hare": {
+  "audio": false
+ },
+ "brown-long-eared-bat": {
+  "audio": false
+ },
+ "brown-rat": {
+  "audio": false
+ },
+ "brown-trout": {
+  "audio": false
+ },
+ "burbot": {
+  "audio": false
+ },
+ "camberwell-beauty": {
+  "audio": false
+ },
+ "chequered-skipper": {
+  "audio": false
+ },
+ "clouded-yellow": {
+  "audio": false,
+  "photoTaxon": "Colias crocea"
+ },
+ "comma": {
+  "audio": false,
+  "skipPhotos": [
+   35221318,
+   64020226,
+   120763084
+  ]
+ },
+ "common-adder": {
+  "audio": false
+ },
+ "common-bleak": {
+  "audio": false
+ },
+ "common-blue-damselfly": {
+  "audio": false
+ },
+ "common-blue": {
+  "audio": false
+ },
+ "common-bream": {
+  "audio": false
+ },
+ "common-carp": {
+  "audio": false
+ },
+ "common-clubtail": {
+  "audio": false
+ },
+ "common-dace": {
+  "audio": false
+ },
+ "common-darter": {
+  "audio": false
+ },
+ "common-lizard": {
+  "audio": false
+ },
+ "common-minnow": {
+  "audio": false
+ },
+ "common-noctule": {
+  "audio": false
+ },
+ "common-pipistrelle": {
+  "audio": false
+ },
+ "common-roach": {
+  "audio": false
+ },
+ "common-shrew": {
+  "audio": false
+ },
+ "common-winter-damsel": {
+  "audio": false
+ },
+ "cranberry-blue": {
+  "audio": false,
+  "photoTaxon": "Agriades optilete"
+ },
+ "dark-green-fritillary": {
+  "audio": false,
+  "skipPhotos": [
+   141283944
+  ]
+ },
+ "dark-whiteface": {
+  "audio": false
+ },
+ "daubentons-bat": {
+  "audio": false,
+  "skipPhotos": [
+   5408930,
+   38576723
+  ]
+ },
+ "downy-emerald": {
+  "audio": false,
+  "skipPhotos": [
+   77367466
+  ]
+ },
+ "dryad": {
+  "audio": false,
+  "skipPhotos": [
+   530161878
+  ]
+ },
+ "duke-of-burgundy": {
+  "audio": false
+ },
+ "dusky-large-blue": {
+  "audio": false
+ },
+ "emerald-damselfly": {
+  "audio": false
+ },
+ "emperor-dragonfly": {
+  "audio": false
+ },
+ "eurasian-beaver": {
+  "audio": false
+ },
+ "eurasian-otter": {
+  "audio": false
+ },
+ "european-badger": {
+  "audio": false,
+  "skipPhotos": [
+   63821049,
+   107716982
+  ]
+ },
+ "european-bullhead": {
+  "audio": false
+ },
+ "european-chub": {
+  "audio": false
+ },
+ "european-eel": {
+  "audio": false
+ },
+ "european-hedgehog": {
+  "audio": false
+ },
+ "european-mole": {
+  "audio": false
+ },
+ "european-perch": {
+  "audio": false
+ },
+ "false-heath-fritillary": {
+  "audio": false
+ },
+ "four-spotted-chaser": {
+  "audio": false
+ },
+ "golden-ringed-dragonfly": {
+  "audio": false,
+  "skipPhotos": [
+   466172761
+  ]
+ },
+ "grass-snake": {
+  "audio": false
+ },
+ "green-hairstreak": {
+  "audio": false,
+  "skipPhotos": [
+   74332451,
+   173179846
+  ]
+ },
+ "green-veined-white": {
+  "audio": false
+ },
+ "grizzled-skipper": {
+  "audio": false
+ },
+ "heath-fritillary": {
+  "audio": false,
+  "skipPhotos": [
+   376251480
+  ]
+ },
+ "high-brown-fritillary": {
+  "audio": false
+ },
+ "holly-blue": {
+  "audio": false,
+  "skipPhotos": [
+   352993753,
+   352997526
+  ]
+ },
+ "house-mouse": {
+  "audio": false,
+  "skipPhotos": [
+   451428449
+  ]
+ },
+ "keeled-skimmer": {
+  "audio": false
+ },
+ "large-heath": {
+  "audio": false
+ },
+ "large-red-damselfly": {
+  "audio": false
+ },
+ "large-skipper": {
+  "audio": false,
+  "skipPhotos": [
+   251800384
+  ]
+ },
+ "large-white-faced-darter": {
+  "audio": false
+ },
+ "large-white": {
+  "audio": false,
+  "skipPhotos": [
+   35202500,
+   70396721,
+   703693439
+  ]
+ },
+ "least-weasel": {
+  "audio": false
+ },
+ "lesser-marbled-fritillary": {
+  "audio": false,
+  "skipPhotos": [
+   30597151
+  ]
+ },
+ "lesser-purple-emperor": {
+  "audio": false
+ },
+ "map-butterfly": {
+  "audio": false,
+  "skipPhotos": [
+   12472735,
+   263667624,
+   263667763
+  ]
+ },
+ "marbled-white": {
+  "audio": false
+ },
+ "marsh-fritillary": {
+  "audio": false,
+  "skipPhotos": [
+   307361191,
+   307361213
+  ]
+ },
+ "mazarine-blue": {
+  "audio": false
+ },
+ "meadow-brown": {
+  "audio": false,
+  "skipPhotos": [
+   179098891
+  ]
+ },
+ "muskrat": {
+  "audio": false
+ },
+ "nathusius-pipistrelle": {
+  "audio": false
+ },
+ "northern-pike": {
+  "audio": false
+ },
+ "orange-tip": {
+  "audio": false
+ },
+ "painted-lady": {
+  "audio": false,
+  "skipPhotos": [
+   3347095
+  ]
+ },
+ "pale-clouded-yellow": {
+  "audio": false
+ },
+ "peacock-butterfly": {
+  "audio": false,
+  "skipPhotos": [
+   48770179,
+   735540251
+  ]
+ },
+ "pearl-bordered-fritillary": {
+  "audio": false
+ },
+ "purple-emperor": {
+  "audio": false
+ },
+ "pygmy-damselfly": {
+  "audio": false
+ },
+ "rainbow-trout": {
+  "audio": false
+ },
+ "red-admiral": {
+  "audio": false,
+  "skipPhotos": [
+   104322796,
+   231548119
+  ]
+ },
+ "red-eyed-damselfly": {
+  "audio": false
+ },
+ "red-squirrel": {
+  "audio": false
+ },
+ "ringlet": {
+  "audio": false,
+  "skipPhotos": [
+   169849317
+  ]
+ },
+ "rudd": {
+  "audio": false
+ },
+ "ruddy-darter": {
+  "audio": false
+ },
+ "sand-lizard": {
+  "audio": false
+ },
+ "scarce-chaser": {
+  "audio": false
+ },
+ "scarce-large-blue": {
+  "audio": false,
+  "skipPhotos": [
+   626624966
+  ]
+ },
+ "scarlet-darter": {
+  "audio": false
+ },
+ "scotch-argus": {
+  "audio": false
+ },
+ "siberian-winter-damsel": {
+  "audio": false
+ },
+ "silver-studded-blue": {
+  "audio": false
+ },
+ "silver-washed-fritillary": {
+  "audio": false
+ },
+ "slow-worm": {
+  "audio": false
+ },
+ "small-copper": {
+  "audio": false
+ },
+ "small-heath": {
+  "audio": false,
+  "skipPhotos": [
+   252787338,
+   252787368
+  ]
+ },
+ "small-pearl-bordered-fritillary": {
+  "audio": false
+ },
+ "small-pincertail": {
+  "audio": false
+ },
+ "small-tortoiseshell": {
+  "audio": false,
+  "skipPhotos": [
+   2704260,
+   59155042
+  ]
+ },
+ "small-white": {
+  "audio": false,
+  "skipPhotos": [
+   463675527,
+   578838395
+  ]
+ },
+ "small-whiteface": {
+  "audio": false
+ },
+ "sooty-copper": {
+  "audio": false
+ },
+ "southern-hawker": {
+  "audio": false
+ },
+ "southern-skimmer": {
+  "audio": false
+ },
+ "southern-small-white": {
+  "audio": false
+ },
+ "spearhead-bluet": {
+  "audio": false
+ },
+ "speckled-wood": {
+  "audio": false,
+  "skipPhotos": [
+   174263908,
+   182445779
+  ]
+ },
+ "starnberg-whitefish": {
+  "audio": false,
+  "photoTaxon": "Coregonus lavaretus",
+  "skipPhotos": [
+   172465222,
+   197733815
+  ]
+ },
+ "stoat": {
+  "audio": false
+ },
+ "stone-loach": {
+  "audio": false
+ },
+ "swallowtail": {
+  "audio": false
+ },
+ "tench": {
+  "audio": false,
+  "skipPhotos": [
+   215684155
+  ]
+ },
+ "three-spined-stickleback": {
+  "audio": false
+ },
+ "vagrant-darter": {
+  "audio": false
+ },
+ "variable-damselfly": {
+  "audio": false
+ },
+ "wels-catfish": {
+  "audio": false
+ },
+ "western-clubtail": {
+  "audio": false
+ },
+ "whiskered-bat": {
+  "audio": false
+ },
+ "white-bream": {
+  "audio": false
+ },
+ "white-legged-damselfly": {
+  "audio": false
+ },
+ "willow-emerald-damselfly": {
+  "audio": false
+ },
+ "wood-mouse": {
+  "audio": false
+ },
+ "yellow-necked-mouse": {
+  "audio": false
+ },
+ "yellow-spotted-emerald": {
+  "audio": false
+ },
+ "european-tree-frog": {
+  "skipPhotos": [
+   29757169
+  ]
  }
 }

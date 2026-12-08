@@ -1,0 +1,39 @@
+group: fish
+names:
+  en: Common Bream
+  de: Brachse
+  deNote: Also called Brasse or Blei.
+  dePronunciation: BRAK-seh
+  scientific: Abramis brama
+taxonomy:
+  kingdom: Animalia
+  class: Actinopterygii
+  order: Cypriniformes
+  family: Cyprinidae
+  familyCommon: Carps and minnows
+  genus: Abramis
+habitats: [lake]
+status: resident
+statusNote: Here all year. Spawns in May and June in shallow, weedy water.
+size:
+  lengthCm: [30, 60]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [5, 6]
+  breeding: [5, 6]
+  voice: []
+  passage: []
+text:
+  recognise: A deep-bodied, flattened fish, bronze-grey in adults and silvery in young, with a small protrusible mouth and a long anal fin.
+  find: In shoals over soft bottoms in the deeper water. At spawning time in May and June they splash noisily in the shallow, weedy bays.
+  fact: Feeding bream stir up the mud as they suck up worms and larvae, and a cloud of muddy water can give away a shoal.
+spots:
+  - place: seeshaupt
+    note: Over the soft bottom of the southern bay.
+  - place: karpfenwinkel
+    note: Spawns in the shallow bay.
+sources:
+  - title: "Wikipedia: Common Bream"
+    url: https://en.wikipedia.org/wiki/Abramis_brama
+  - title: "GBIF: Abramis brama, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/9809222

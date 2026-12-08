@@ -1,0 +1,40 @@
+group: butterfly
+names:
+  en: Lesser Marbled Fritillary
+  de: Mädesüß-Perlmuttfalter
+  deLiteral: meadowsweet mother-of-pearl butterfly
+  dePronunciation: MAY-de-zuess PERL-moot-fal-ter
+  scientific: Brenthis ino
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Nymphalidae
+  familyCommon: Brush-footed butterflies
+  genus: Brenthis
+habitats: [meadow, reed]
+status: resident
+statusNote: One generation, flying in June and July.
+size:
+  lengthCm: [1.6, 1.8]
+  wingspanCm: [3.2, 4]
+phenology:
+  present: [6, 7]
+  peak: [6]
+  breeding: []
+  voice: []
+  passage: []
+text:
+  recognise: Orange with black spots and lines; the hindwing underside is marbled yellow, brown and violet.
+  find: In damp meadows and fens with meadowsweet, its food plant, flying low over the tall flowers.
+  fact: German fritillaries are called "mother-of-pearl butterflies" after the silvery sheen on the underside of many of them.
+spots:
+  - place: filz
+    note: Over meadowsweet in the wet meadows near the bog.
+  - place: osterseen
+    note: In the fens.
+sources:
+  - title: "Wikipedia: Lesser Marbled Fritillary"
+    url: https://en.wikipedia.org/wiki/Brenthis_ino
+  - title: "GBIF: Brenthis ino, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1902749

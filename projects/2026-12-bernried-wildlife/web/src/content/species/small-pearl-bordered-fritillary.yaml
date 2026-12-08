@@ -1,0 +1,34 @@
+group: butterfly
+tier: brief
+names:
+  en: Small Pearl-bordered Fritillary
+  de: Braunfleckiger Perlmuttfalter
+  deLiteral: brown-spotted mother-of-pearl butterfly
+  dePronunciation: BROWN-flek-i-ger PERL-moot-fal-ter
+  scientific: Boloria selene
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Nymphalidae
+  familyCommon: Brush-footed butterflies
+  genus: Boloria
+habitats: [meadow, reed]
+status: resident
+statusNote: Listed as vulnerable in Bavaria.
+size:
+  lengthCm: [1.5, 1.8]
+  wingspanCm: [3, 4]
+phenology:
+  present: [5, 6, 7, 8]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A small orange fritillary of damp meadows, fens and bog edges, where violets grow. The hindwing underside has a row of silver pearls along the edge and a black-centred spot in the middle. Two generations fly here, in May and June and in August.
+sources:
+  - title: "Wikipedia: Small Pearl-bordered Fritillary"
+    url: https://en.wikipedia.org/wiki/Boloria_selene
+  - title: "GBIF: Boloria selene, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1912325

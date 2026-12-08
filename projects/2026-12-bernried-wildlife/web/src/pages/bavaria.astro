@@ -7,11 +7,11 @@ const species = await allSpecies();
 const fmt = (n: number) => n.toLocaleString('en-US');
 const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
-<Base title="Bavaria map" description="Where each bird of the Bernried shore has been recorded across Bavaria, drawn from GBIF occurrence data." current="bavaria">
+<Base title="Bavaria map" description="Where each animal of the Bernried shore has been recorded across Bavaria, drawn from GBIF occurrence data." current="bavaria">
   <header class="page-head wrap">
     <span class="label">The wider country</span>
     <h1>Across Bavaria</h1>
-    <p class="lede">Where the birds of the Bernried shore have been recorded across the state since 2000. Water birds trace the rivers and lakes; forest and garden birds fill the map.</p>
+    <p class="lede">Where the animals of the Bernried shore have been recorded across the state since 2000. Water birds, fish and dragonflies trace the rivers and lakes; forest and garden species fill the map; rarer butterflies cling to the Alps and the Jura.</p>
   </header>
   <div class="wrap bv">
     <div class="bv-map">

@@ -1,0 +1,34 @@
+group: mammal
+tier: brief
+names:
+  en: Nathusius's Pipistrelle
+  de: Rauhautfledermaus
+  deLiteral: rough-skin bat
+  dePronunciation: ROW-howt-flay-der-mows
+  scientific: Pipistrellus nathusii
+taxonomy:
+  kingdom: Animalia
+  class: Mammalia
+  order: Chiroptera
+  family: Vespertilionidae
+  familyCommon: Vesper bats
+  genus: Pipistrellus
+habitats: [lake, forest]
+status: passage
+statusNote: Mainly on passage, in spring and late summer.
+size:
+  lengthCm: [4.5, 5.5]
+  wingspanCm: [22, 25]
+phenology:
+  present: [4, 5, 6, 7, 8, 9, 10]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A small bat a little larger than the common pipistrelle, with longer fur. It is a long-distance migrant, flying from the Baltic to southern Europe, and hunts low over lakes and along wooded shores in spring and late summer.
+sources:
+  - title: "Wikipedia: Nathusius's Pipistrelle"
+    url: https://en.wikipedia.org/wiki/Pipistrellus_nathusii
+  - title: "GBIF: Pipistrellus nathusii, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5218471

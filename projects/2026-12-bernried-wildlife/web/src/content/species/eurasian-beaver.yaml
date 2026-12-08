@@ -1,0 +1,39 @@
+group: mammal
+names:
+  en: Eurasian Beaver
+  de: Biber
+  dePronunciation: BEE-ber
+  scientific: Castor fiber
+taxonomy:
+  kingdom: Animalia
+  class: Mammalia
+  order: Rodentia
+  family: Castoridae
+  familyCommon: Beavers
+  genus: Castor
+habitats: [lake, reed]
+status: resident
+statusNote: Here all year and active through the winter, feeding on bark from stores beside its lodge.
+size:
+  lengthCm: [80, 100]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [3, 4, 10, 11]
+  breeding: [5, 6]
+  voice: []
+  passage: []
+text:
+  recognise: A large brown rodent swimming low with only head and back showing, leaving a long V-shaped wake. On land, the broad, flat, scaly tail is unmistakable. Gnawed tree stumps cut to a point are the commonest sign.
+  find: Along quiet shores, streams and the Osterseen at dusk. Look for gnawed willows and aspens and for slides where beavers leave the water.
+  fact: Hunted out of Bavaria by 1867, the beaver was brought back from 1966 onward. Today Bavaria has more than 20,000, and they are back on almost every lake and river.
+voiceNote: A loud slap of the tail on the water when alarmed.
+spots:
+  - place: osterseen
+    note: Lodges and gnawed trees along the lake chain.
+  - place: seeseiten
+    note: Gnawed trees along the wooded shore.
+sources:
+  - title: "Wikipedia: Eurasian Beaver"
+    url: https://en.wikipedia.org/wiki/Castor_fiber
+  - title: "GBIF: Castor fiber, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/4409131

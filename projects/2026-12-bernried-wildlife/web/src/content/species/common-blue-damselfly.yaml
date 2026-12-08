@@ -1,0 +1,41 @@
+group: dragonfly
+names:
+  en: Common Blue Damselfly
+  de: Gemeine Becherjungfer
+  deLiteral: common cup maiden
+  deNote: Named for a cup-shaped black mark near the base of the male's abdomen.
+  dePronunciation: geh-MY-neh BEKH-er-yoong-fer
+  scientific: Enallagma cyathigerum
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Coenagrionidae
+  familyCommon: Pond damselflies
+  genus: Enallagma
+habitats: [lake, reed]
+status: resident
+statusNote: Flies from May to September.
+size:
+  lengthCm: [2.9, 3.6]
+  wingspanCm: [3.5, 4.5]
+phenology:
+  present: [5, 6, 7, 8, 9]
+  peak: [6, 7]
+  breeding: [6, 7, 8]
+  voice: []
+  passage: []
+text:
+  recognise: A bright sky-blue damselfly ringed with black. The male has a black, cup-shaped spot on the second segment of the abdomen.
+  find: In great numbers over open lakes and ponds, often far out over the water and resting on floating leaves.
+  fact: Females may climb down a plant stem and stay underwater for half an hour while they lay their eggs.
+spots:
+  - place: steg
+    note: Flies far out over the open water.
+  - place: karpfenwinkel
+    note: Over the bay.
+sources:
+  - title: "Wikipedia: Common Blue Damselfly"
+    url: https://en.wikipedia.org/wiki/Enallagma_cyathigerum
+  - title: "GBIF: Enallagma cyathigerum, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5051273

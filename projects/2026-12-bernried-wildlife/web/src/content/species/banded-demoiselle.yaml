@@ -1,0 +1,38 @@
+group: dragonfly
+names:
+  en: Banded Demoiselle
+  de: Gebänderte Prachtlibelle
+  deLiteral: banded splendid dragonfly
+  dePronunciation: geh-BEN-der-teh PRAKHT-lee-bel-eh
+  scientific: Calopteryx splendens
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Calopterygidae
+  familyCommon: Demoiselles
+  genus: Calopteryx
+habitats: [reed, meadow]
+status: resident
+statusNote: Flies from May to August.
+size:
+  lengthCm: [4.5, 4.8]
+  wingspanCm: [6, 7]
+phenology:
+  present: [5, 6, 7, 8]
+  peak: [6, 7]
+  breeding: [6, 7]
+  voice: []
+  passage: []
+text:
+  recognise: The male is metallic blue with a broad dark blue band across each wing; the female is metallic green with pale greenish wings.
+  find: Along slow, sunny streams and ditches with tall plants along the bank, males dancing in groups over the water.
+  fact: Males perform a courtship flight in front of a chosen spot and invite the female to lay her eggs there.
+spots:
+  - place: osterseen
+    note: Along the outflow streams.
+sources:
+  - title: "Wikipedia: Banded Demoiselle"
+    url: https://en.wikipedia.org/wiki/Calopteryx_splendens
+  - title: "GBIF: Calopteryx splendens, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1427067

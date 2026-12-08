@@ -1,0 +1,34 @@
+group: dragonfly
+tier: brief
+names:
+  en: Siberian Winter Damsel
+  de: Sibirische Winterlibelle
+  deLiteral: Siberian winter dragonfly
+  dePronunciation: zee-BEE-ri-sheh VIN-ter-lee-bel-eh
+  scientific: Sympecma paedisca
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Lestidae
+  familyCommon: Spreadwings
+  genus: Sympecma
+habitats: [reed, meadow]
+status: resident
+statusNote: Adults emerge in late summer, overwinter and breed in spring.
+size:
+  lengthCm: [3.5, 4]
+  wingspanCm: [4.5, 5.5]
+phenology:
+  present: [2, 4, 7, 9, 11]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A rare relative of the common winter damsel that also spends the winter as an adult, hidden in dry grass. In Germany it is found almost only in the Alpine foreland, and the fens and litter meadows around these lakes are among its places. Listed as endangered in Bavaria.
+sources:
+  - title: "Wikipedia: Siberian Winter Damsel"
+    url: https://en.wikipedia.org/wiki/Sympecma_paedisca
+  - title: "GBIF: Sympecma paedisca, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1424202

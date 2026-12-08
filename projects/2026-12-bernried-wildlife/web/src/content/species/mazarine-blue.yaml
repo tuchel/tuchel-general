@@ -1,0 +1,34 @@
+group: butterfly
+tier: brief
+names:
+  en: Mazarine Blue
+  de: Rotklee-Bläuling
+  deLiteral: red clover blue
+  dePronunciation: ROHT-klay BLOY-ling
+  scientific: Cyaniris semiargus
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Lycaenidae
+  familyCommon: Gossamer-winged butterflies
+  genus: Cyaniris
+habitats: [meadow]
+status: resident
+statusNote: One to two generations, from May to August.
+size:
+  lengthCm: [1.3, 1.5]
+  wingspanCm: [2.8, 3.4]
+phenology:
+  present: [5, 6, 7, 8]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: The male is a deep, dark violet-blue; the underside is plain grey-brown with a row of small black spots and no orange. It lives in flowery meadows with red clover, its food plant. On the Bavarian early-warning list.
+sources:
+  - title: "Wikipedia: Mazarine Blue"
+    url: https://en.wikipedia.org/wiki/Cyaniris_semiargus
+  - title: "GBIF: Cyaniris semiargus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5139156

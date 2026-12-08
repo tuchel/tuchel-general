@@ -7,11 +7,11 @@ import { habitats } from '../data/habitats';
 const species = (await allSpecies()).filter((s) => s.spots.length > 0);
 const bySpot = Object.fromEntries(spots.map((p) => [p.id, species.filter((s) => s.spots.some((x) => x.place === p.id)).map((s) => ({ s, note: s.spots.find((x) => x.place === p.id)!.note }))]));
 ---
-<Base title="Local map" description="A hand-drawn map of Bernried and the western shore of the Starnberger See with twelve places to watch birds, from the Karpfenwinkel reed beds to the Osterseen." current="map">
+<Base title="Local map" description="A hand-drawn map of Bernried and the western shore of the Starnberger See with twelve places to watch wildlife, from the Karpfenwinkel reed beds to the Osterseen." current="map">
   <header class="page-head wrap">
     <span class="label">The local map</span>
     <h1>Bernried &amp; the western shore</h1>
-    <p class="lede">Twelve places within a short walk, bike ride or train stop of the village. Choose a place to see its birds, or a bird to see its places.</p>
+    <p class="lede">Twelve places within a short walk, bike ride or train stop of the village. Choose a place to see its animals, or an animal to see its places.</p>
   </header>
   <nav class="wrap hab-row" aria-label="Habitats">
     <span class="label">Five habitats</span>
@@ -23,8 +23,8 @@ const bySpot = Object.fromEntries(spots.map((p) => [p.id, species.filter((s) => 
       <p class="credit">Shorelines, reserve boundaries and positions from <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors (ODbL). Tree symbols are decorative, and the railway is drawn schematically between its stations.</p>
     </div>
     <div class="lm-side">
-      <label class="pick"><span class="label">Find a bird</span>
-        <select data-species-pick><option value="">All birds</option>{species.map((s) => <option value={s.id} data-spots={s.spots.map((x) => x.place).join(' ')}>{s.names.en} · {s.names.de}</option>)}</select>
+      <label class="pick"><span class="label">Find an animal</span>
+        <select data-species-pick><option value="">All animals</option>{species.map((s) => <option value={s.id} data-spots={s.spots.map((x) => x.place).join(' ')}>{s.names.en} · {s.names.de}</option>)}</select>
       </label>
       <p class="hint aside" data-hint>Select a numbered place on the map.</p>
       {spots.map((p) => (
@@ -35,7 +35,7 @@ const bySpot = Object.fromEntries(spots.map((p) => [p.id, species.filter((s) => 
           <p>{p.blurb}</p>
           <p class="access">{p.access}</p>
           <p class="coords label">{p.lat.toFixed(4)}° N, {p.lon.toFixed(4)}° E · <a href={`https://www.openstreetmap.org/${p.osm}`} rel="noopener">OpenStreetMap</a></p>
-          <h3 class="label">Birds to look for here</h3>
+          <h3 class="label">Animals to look for here</h3>
           <ul class="birds">
             {bySpot[p.id].map(({ s, note }) => (
               <li data-bird={s.id}>

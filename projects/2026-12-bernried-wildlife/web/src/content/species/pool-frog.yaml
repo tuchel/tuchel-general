@@ -1,0 +1,33 @@
+group: amphibian
+tier: brief
+names:
+  en: Pool Frog
+  de: Kleiner Wasserfrosch
+  deLiteral: little water frog
+  dePronunciation: KLY-ner VAS-er-frosh
+  scientific: Pelophylax lessonae
+taxonomy:
+  kingdom: Animalia
+  class: Amphibia
+  order: Anura
+  family: Ranidae
+  familyCommon: True frogs
+  genus: Pelophylax
+habitats: [reed]
+status: resident
+statusNote: Active from April to September in bog pools and fens.
+size:
+  lengthCm: [4.5, 8]
+phenology:
+  present: [4, 5, 6, 7, 8, 9]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: The smallest of the green frogs, bright green with a pale stripe down the back, living in boggy pools and fens. It mates with the marsh frog to produce the hybrid edible frog, the commonest green frog in Bavaria.
+sources:
+  - title: "Wikipedia: Pool Frog"
+    url: https://en.wikipedia.org/wiki/Pelophylax_lessonae
+  - title: "GBIF: Pelophylax lessonae, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2426654

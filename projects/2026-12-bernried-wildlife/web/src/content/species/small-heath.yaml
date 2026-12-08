@@ -1,0 +1,38 @@
+group: butterfly
+names:
+  en: Small Heath
+  de: Kleines Wiesenvögelchen
+  deLiteral: little meadow bird
+  dePronunciation: KLY-nes VEE-zen-fer-gel-khen
+  scientific: Coenonympha pamphilus
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Nymphalidae
+  familyCommon: Brush-footed butterflies
+  genus: Coenonympha
+habitats: [meadow]
+status: resident
+statusNote: Two generations, flying from May to September.
+size:
+  lengthCm: [1.2, 1.5]
+  wingspanCm: [2.5, 3.3]
+phenology:
+  present: [5, 6, 7, 8, 9]
+  peak: [5, 8]
+  breeding: [6, 7, 8]
+  voice: []
+  passage: []
+text:
+  recognise: A small orange-buff butterfly that always rests with closed wings, showing a small eyespot near the forewing tip.
+  find: In short grassy meadows and along tracks, flying low and settling often. On the wing from May to September in two or three broods.
+  fact: Called a "little meadow bird" in German, it flies close to the grass and drops into it at the slightest cloud.
+spots:
+  - place: karpfenwinkel
+    note: On the litter meadows.
+sources:
+  - title: "Wikipedia: Small Heath"
+    url: https://en.wikipedia.org/wiki/Coenonympha_pamphilus
+  - title: "GBIF: Coenonympha pamphilus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1911461

@@ -1,0 +1,40 @@
+group: dragonfly
+names:
+  en: Common Darter
+  de: Große Heidelibelle
+  deLiteral: great heath dragonfly
+  dePronunciation: GROH-seh HY-deh-lee-bel-eh
+  scientific: Sympetrum striolatum
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Libellulidae
+  familyCommon: Skimmers and chasers
+  genus: Sympetrum
+habitats: [meadow, reed]
+status: resident
+statusNote: Flies from July to November.
+size:
+  lengthCm: [3.5, 4.4]
+  wingspanCm: [5.5, 6]
+phenology:
+  present: [7, 8, 9, 10, 11]
+  peak: [9]
+  breeding: [8, 9, 10]
+  voice: []
+  passage: []
+text:
+  recognise: A small dragonfly, the male orange-red and the female yellow-brown, with pale stripes down the legs.
+  find: On sunny days in late summer and autumn, basking on fences, paths, stones and posts near water.
+  fact: It flies late into the year and may be seen on mild November days, warming up on sunny stones.
+spots:
+  - place: seeshaupt
+    note: On posts and boats by the southern bay in autumn.
+  - place: karpfenwinkel
+    note: On fence posts by the meadows in autumn.
+sources:
+  - title: "Wikipedia: Common Darter"
+    url: https://en.wikipedia.org/wiki/Sympetrum_striolatum
+  - title: "GBIF: Sympetrum striolatum, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1428345

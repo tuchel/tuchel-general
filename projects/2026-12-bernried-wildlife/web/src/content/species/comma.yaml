@@ -1,0 +1,40 @@
+group: butterfly
+names:
+  en: Comma
+  de: C-Falter
+  deLiteral: C butterfly
+  dePronunciation: TSAY-fal-ter
+  scientific: Polygonia c-album
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Nymphalidae
+  familyCommon: Brush-footed butterflies
+  genus: Polygonia
+habitats: [forest, park]
+status: resident
+statusNote: Adults hibernate and fly from March; two summer generations follow.
+size:
+  lengthCm: [2, 2.5]
+  wingspanCm: [4.5, 5]
+phenology:
+  present: [3, 4, 5, 6, 7, 8, 9, 10]
+  peak: [7, 8, 9]
+  breeding: [5, 6, 7, 8]
+  voice: []
+  passage: []
+text:
+  recognise: Orange-brown with ragged, deeply scalloped wing edges. A small white "C" on the dark hindwing underside gives the name.
+  find: Along woodland edges and in gardens, often basking on leaves. In autumn it feeds on blackberries and fallen fruit.
+  fact: Folded up, the ragged dark wings look exactly like a withered leaf, the perfect cover while it hibernates in the open.
+spots:
+  - place: osterseen
+    note: Along the woodland edges around the lakes.
+  - place: karpfenwinkel
+    note: On brambles along the shore path.
+sources:
+  - title: "Wikipedia: Polygonia c-album"
+    url: https://en.wikipedia.org/wiki/Polygonia_c-album
+  - title: "GBIF: Polygonia c-album, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1898544

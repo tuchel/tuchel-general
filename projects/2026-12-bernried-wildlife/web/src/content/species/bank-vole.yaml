@@ -1,0 +1,34 @@
+group: mammal
+tier: brief
+commonness: 3
+names:
+  en: Bank Vole
+  de: Rötelmaus
+  deLiteral: reddish mouse
+  dePronunciation: RER-tel-mows
+  scientific: Myodes glareolus
+taxonomy:
+  kingdom: Animalia
+  class: Mammalia
+  order: Rodentia
+  family: Cricetidae
+  familyCommon: Voles and muskrats
+  genus: Myodes
+habitats: [forest, park]
+status: resident
+statusNote: Here all year and one of the commonest woodland mammals.
+size:
+  lengthCm: [8, 12]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A small, blunt-nosed vole with a chestnut back, small ears and a short tail. It lives in woodland and hedges, climbs well and feeds on seeds, fruit and fungi. Often seen darting between tree roots or under a garden hedge.
+sources:
+  - title: "Wikipedia: Bank Vole"
+    url: https://en.wikipedia.org/wiki/Myodes_glareolus
+  - title: "GBIF: Myodes glareolus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5706764

@@ -1,0 +1,40 @@
+group: butterfly
+names:
+  en: False Heath Fritillary
+  de: Baldrian-Scheckenfalter
+  deLiteral: valerian checkered butterfly
+  dePronunciation: BAL-dree-ahn SHEK-en-fal-ter
+  scientific: Melitaea diamina
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Nymphalidae
+  familyCommon: Brush-footed butterflies
+  genus: Melitaea
+habitats: [meadow, reed]
+status: resident
+statusNote: One generation, flying in June and July. Listed as vulnerable in Bavaria.
+size:
+  lengthCm: [1.5, 1.8]
+  wingspanCm: [3, 4]
+phenology:
+  present: [5, 6, 7]
+  peak: [6]
+  breeding: [5]
+  voice: []
+  passage: []
+text:
+  recognise: Darker than the heath fritillary, with much black on the upperside and small orange cells. The underside has a row of cream spots with dark dots.
+  find: In wet meadows and fens where marsh valerian grows, its food plant. Look in June on the litter meadows around the Osterseen.
+  fact: Like many butterflies of wet meadows, it depends on meadows that are mown once a year, late, as litter meadows traditionally were.
+spots:
+  - place: filz
+    note: In the wet meadows near the bog.
+  - place: osterseen
+    note: In the fens around the lakes.
+sources:
+  - title: "Wikipedia: False Heath Fritillary"
+    url: https://en.wikipedia.org/wiki/Melitaea_diamina
+  - title: "GBIF: Melitaea diamina, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/7768674

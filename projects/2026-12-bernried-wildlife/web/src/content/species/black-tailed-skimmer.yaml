@@ -1,0 +1,40 @@
+group: dragonfly
+names:
+  en: Black-tailed Skimmer
+  de: Großer Blaupfeil
+  deLiteral: great blue arrow
+  dePronunciation: GROH-ser BLOW-pfile
+  scientific: Orthetrum cancellatum
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Libellulidae
+  familyCommon: Skimmers and chasers
+  genus: Orthetrum
+habitats: [lake, reed]
+status: resident
+statusNote: Flies from May to August.
+size:
+  lengthCm: [4.4, 5]
+  wingspanCm: [7.5, 8.5]
+phenology:
+  present: [5, 6, 7, 8]
+  peak: [6, 7]
+  breeding: [6, 7, 8]
+  voice: []
+  passage: []
+text:
+  recognise: The male has a powder-blue abdomen with a black tip; females and young males are yellow with black markings.
+  find: On bare, sunny ground beside the water, on jetties, stones and gravel paths, flying low over the shallows.
+  fact: Males basking on warm stones and boards along the shore warm up faster than on vegetation, which lets them chase rivals sooner.
+spots:
+  - place: osterseen
+    note: Basks on paths and boardwalks by the lakes.
+  - place: nussberger
+    note: Along the pond edges.
+sources:
+  - title: "Wikipedia: Black-tailed Skimmer"
+    url: https://en.wikipedia.org/wiki/Orthetrum_cancellatum
+  - title: "GBIF: Orthetrum cancellatum, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1428686

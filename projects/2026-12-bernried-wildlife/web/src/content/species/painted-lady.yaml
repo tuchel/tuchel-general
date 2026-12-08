@@ -1,0 +1,40 @@
+group: butterfly
+names:
+  en: Painted Lady
+  de: Distelfalter
+  deLiteral: thistle butterfly
+  dePronunciation: DIS-tel-fal-ter
+  scientific: Vanessa cardui
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Nymphalidae
+  familyCommon: Brush-footed butterflies
+  genus: Vanessa
+habitats: [meadow]
+status: summer
+statusNote: A migrant that arrives from the south in May and June, breeds, and its offspring fly south in autumn. Numbers vary hugely from year to year.
+size:
+  lengthCm: [2.5, 3]
+  wingspanCm: [5, 6]
+phenology:
+  present: [4, 5, 6, 7, 8, 9, 10]
+  peak: [6, 7]
+  breeding: [6, 7, 8]
+  voice: []
+  passage: [5, 6, 9]
+text:
+  recognise: Orange-pink with black patches and white spots on the black wing tips. The underside is marbled grey and brown with small eyespots.
+  find: In open meadows and on thistles, especially in good migration years, when it can be the most common butterfly in the fields.
+  fact: Painted ladies make a yearly round trip of up to 15,000 kilometers between tropical Africa and northern Europe, over about six generations.
+spots:
+  - place: karpfenwinkel
+    note: Over the open meadows.
+  - place: filz
+    note: On thistles in the meadows near the bog.
+sources:
+  - title: "Wikipedia: Painted Lady"
+    url: https://en.wikipedia.org/wiki/Vanessa_cardui
+  - title: "GBIF: Vanessa cardui, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/4299368

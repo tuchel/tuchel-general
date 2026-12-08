@@ -1,5 +1,5 @@
 ---
-import { url, src, srcset, type Species } from '../lib/site';
+import { url, src, srcset, yearWords, type Species } from '../lib/site';
 interface Props { species: Species; eager?: boolean; note?: string }
 const { species: s, eager = false, note } = Astro.props;
 const p = s.photos[0];
@@ -11,6 +11,8 @@ const ph = s.phenology;
   data-card
   data-id={s.id}
   data-tier={s.tier}
+  data-group={s.group}
+  data-words={JSON.stringify(yearWords(s.group))}
   data-habitats={s.habitats.join(' ')}
   data-family={s.taxonomy.familyCommon}
   data-present={ph.present.join(' ')}

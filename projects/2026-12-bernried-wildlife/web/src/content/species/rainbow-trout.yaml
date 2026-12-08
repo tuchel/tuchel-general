@@ -1,0 +1,34 @@
+group: fish
+tier: brief
+origin: introduced
+names:
+  en: Rainbow Trout
+  de: Regenbogenforelle
+  deLiteral: rainbow trout
+  dePronunciation: RAY-gen-boh-gen-for-el-eh
+  scientific: Oncorhynchus mykiss
+taxonomy:
+  kingdom: Animalia
+  class: Actinopterygii
+  order: Salmoniformes
+  family: Salmonidae
+  familyCommon: Salmon, trout and whitefish
+  genus: Oncorhynchus
+habitats: [lake]
+status: resident
+statusNote: An introduced species from fish farms and stocking.
+size:
+  lengthCm: [25, 60]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: Brought from North America in the late 19th century and bred in fish farms. It has a pink stripe along its side and small black spots all over, including the tail. Escapes and stocked fish turn up in streams around the lake.
+sources:
+  - title: "Wikipedia: Rainbow Trout"
+    url: https://en.wikipedia.org/wiki/Oncorhynchus_mykiss
+  - title: "GBIF: Oncorhynchus mykiss, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5204019

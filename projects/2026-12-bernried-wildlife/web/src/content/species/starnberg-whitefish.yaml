@@ -1,0 +1,43 @@
+group: fish
+names:
+  en: Starnberg Whitefish
+  de: Renke
+  deNote: Also called Würmseerenke, after the lake's old name, the Würmsee.
+  dePronunciation: RENG-keh
+  scientific: Coregonus renke
+taxonomy:
+  kingdom: Animalia
+  class: Actinopterygii
+  order: Salmoniformes
+  family: Salmonidae
+  familyCommon: Salmon, trout and whitefish
+  genus: Coregonus
+habitats: [lake]
+status: resident
+statusNote: Here all year in open water. Spawns in late November and early December.
+size:
+  lengthCm: [25, 45]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [11, 12]
+  breeding: [11, 12]
+  voice: []
+  passage: []
+text:
+  recognise: A slim, silvery fish with large scales, a small head and mouth, and a small fleshy adipose fin on the back near the tail, a mark of the salmon family. It lives in shoals in open water and feeds on plankton. The photographs show close relatives from other Alpine lakes, which look almost the same.
+  find: Rarely seen alive; it lives in the open, deep water. It is the main catch of the lake's fishermen and appears on menus around the lake, smoked or fried.
+  fact: In 1425 Duke Wilhelm of Bavaria sent Starnberg whitefish to King Sigismund in Pressburg, packed in boxes of sand. In 1784 a historian called them among the tastiest fish in all Germany.
+spots:
+  - place: steg
+    note: Fished from the open water beyond the jetty.
+  - place: seeshaupt
+    note: The fishermen's boats set their nets off the southern end of the lake.
+sources:
+  - title: "Wikipedia: Coregonus renke"
+    url: https://en.wikipedia.org/wiki/Coregonus_renke
+  - title: "GBIF: Coregonus renke, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2350997
+  - title: "Seeshaupt: Die Fischerei (local history of fishing on the lake)"
+    url: https://www.seeshaupt.de/fileadmin/Gemeinde_Seeshaupt/Dateien/Archiv/Die-Fischerei.pdf
+  - title: "LfL Institut für Fischerei: Hydroakustische Erfassung des Fischbestandes im Starnberger See (2018)"
+    url: https://www.lfl.bayern.de/mam/cms07/ifi/dateien/hydroakustik_starnberger_see.pdf

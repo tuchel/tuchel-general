@@ -1,0 +1,41 @@
+group: butterfly
+names:
+  en: Speckled Wood
+  de: Waldbrettspiel
+  deLiteral: forest board game
+  deNote: The pattern is meant to look like a game board.
+  dePronunciation: VALT-bret-shpeel
+  scientific: Pararge aegeria
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Nymphalidae
+  familyCommon: Brush-footed butterflies
+  genus: Pararge
+habitats: [forest, park]
+status: resident
+statusNote: Two to three generations, flying from April to September.
+size:
+  lengthCm: [1.8, 2.2]
+  wingspanCm: [3.5, 4.5]
+phenology:
+  present: [4, 5, 6, 7, 8, 9]
+  peak: [5, 8]
+  breeding: [5, 6, 7, 8, 9]
+  voice: []
+  passage: []
+text:
+  recognise: Dark brown with cream spots and small eyespots, like dappled light on the forest floor.
+  find: In sunny patches on woodland paths. Males defend a sunbeam and spiral up together when another male arrives.
+  fact: When two males fight over a sunspot, the owner almost always wins; the contest is a spiralling flight rather than real combat.
+spots:
+  - place: osterseen
+    note: In sunny patches on the woodland paths.
+  - place: karpfenwinkel
+    note: Along the shaded shore path.
+sources:
+  - title: "Wikipedia: Speckled Wood"
+    url: https://en.wikipedia.org/wiki/Pararge_aegeria
+  - title: "GBIF: Pararge aegeria, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/8049830

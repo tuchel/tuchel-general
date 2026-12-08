@@ -1,0 +1,39 @@
+group: fish
+names:
+  en: European Perch
+  de: Flussbarsch
+  deLiteral: river perch
+  dePronunciation: FLOOS-barsh
+  scientific: Perca fluviatilis
+taxonomy:
+  kingdom: Animalia
+  class: Actinopterygii
+  order: Perciformes
+  family: Percidae
+  familyCommon: Perches
+  genus: Perca
+habitats: [lake, reed]
+status: resident
+statusNote: Here all year. Spawns in April and May along the shallow margins.
+size:
+  lengthCm: [15, 40]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [6, 7, 8, 9]
+  breeding: [4, 5]
+  voice: []
+  passage: []
+text:
+  recognise: Greenish with five to nine dark vertical bars, red-orange lower fins and a spiny first dorsal fin with a black spot at its rear. Young perch swim in shoals.
+  find: Shoals of small perch hang in the clear water under the steamer jetty and boathouses in summer. They are one of the fish most often caught by anglers on the lake.
+  fact: Perch lay their eggs in long lacy ribbons, up to a meter or more, draped over sunken branches and plants.
+spots:
+  - place: osterseen
+    note: In the clear moor lakes.
+  - place: steg
+    note: Shoals under the jetty in summer.
+sources:
+  - title: "Wikipedia: European Perch"
+    url: https://en.wikipedia.org/wiki/Perca_fluviatilis
+  - title: "GBIF: Perca fluviatilis, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/8140485

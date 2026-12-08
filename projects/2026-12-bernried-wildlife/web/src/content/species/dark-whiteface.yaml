@@ -1,0 +1,38 @@
+group: dragonfly
+names:
+  en: Dark Whiteface
+  de: Östliche Moosjungfer
+  deLiteral: eastern moss maiden
+  dePronunciation: ERST-li-kheh MOHS-yoong-fer
+  scientific: Leucorrhinia albifrons
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Libellulidae
+  familyCommon: Skimmers and chasers
+  genus: Leucorrhinia
+habitats: [reed]
+status: resident
+statusNote: Flies in June and July. Critically endangered in Bavaria.
+size:
+  lengthCm: [3.2, 3.9]
+  wingspanCm: [5.5, 6.5]
+phenology:
+  present: [6, 7]
+  peak: [6]
+  breeding: [6, 7]
+  voice: []
+  passage: []
+text:
+  recognise: A small dark dragonfly with a white face; the male's abdomen is dusted pale blue at the base, with white appendages at the tip.
+  find: Only at clear, nutrient-poor moor lakes with floating plants and sedge, such as the Osterseen.
+  fact: Extremely rare in Bavaria, it is still found at a handful of clear moor lakes, the Osterseen among them.
+spots:
+  - place: osterseen
+    note: Over the clear moor lakes in June.
+sources:
+  - title: "Wikipedia: Dark Whiteface"
+    url: https://en.wikipedia.org/wiki/Leucorrhinia_albifrons
+  - title: "GBIF: Leucorrhinia albifrons, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1429199

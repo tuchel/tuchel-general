@@ -255,3 +255,195 @@ Species with 1 or 2 records are not in the journal. Most are single sightings th
 
 238 species with at least 1 record(s); 192 in the journal.
 ```
+
+## Other animals
+
+Same source and radius, queried by class or order: mammals, amphibians, reptiles (Squamata and Testudines), ray-finned fish (by order, since the class does not match in the GBIF backbone), butterflies (Papilionoidea and Hesperiidae) and dragonflies (Odonata). Records under-report quiet, nocturnal and underwater animals, so the rules differ from the birds:
+
+- Butterflies and dragonflies: a full page for the regularly recorded species with a clear local flight season; a brief entry for scarcer ones and for rarities of the fens.
+- Mammals, amphibians, reptiles and fish: everything with 3 or more records, plus a few species that are certainly present but rarely reported (Daubenton's bat, alpine char, burbot, the lake's whitefish), checked against the Bavarian Red Lists and the fisheries sources listed on their pages.
+- Introduced species that live wild here are included and marked: brown rat, muskrat, rainbow trout. Common carp counts as native.
+- Left out: moths (about 800 local species), and most species with only one or two records.
+
+**Mammals (27)**
+
+```
+    59  Sciurus vulgaris                 full  red-squirrel
+    58  Erinaceus europaeus              full  european-hedgehog
+    24  Capreolus capreolus              full  roe-deer
+    22  Castor fiber                     full  eurasian-beaver
+    17  Talpa europaea                   full  european-mole
+    17  Vulpes vulpes                    full  red-fox
+    13  Mustela erminea                  full  stoat
+     9  Meles meles                      full  european-badger
+     5  Lutra lutra                      brief eurasian-otter
+     4  Myodes glareolus                 brief bank-vole  (band 3 set by hand)
+     4  Lepus europaeus                  full  brown-hare
+     4  Glis glis                        full  edible-dormouse
+     3  Rattus norvegicus                brief brown-rat  (introduced)
+     2  Martes foina                     full  beech-marten
+     2  Mustela nivalis                  brief least-weasel
+     2  Ondatra zibethicus               brief muskrat  (introduced)
+     2  Apodemus sylvaticus              full  wood-mouse
+     1  Myotis brandtii                  brief brandts-bat
+     1  Plecotus auritus                 brief brown-long-eared-bat
+     1  Nyctalus noctula                 full  common-noctule
+     1  Pipistrellus pipistrellus        full  common-pipistrelle
+     1  Sorex araneus                    brief common-shrew  (band 3 set by hand)
+     1  Mus musculus                     brief house-mouse
+     1  Pipistrellus nathusii            brief nathusius-pipistrelle
+     1  Myotis mystacinus                brief whiskered-bat
+     1  Apodemus flavicollis             brief yellow-necked-mouse  (band 3 set by hand)
+     0  Myotis daubentonii               full  daubentons-bat  (band 3 set by hand)
+```
+
+**Amphibians (9)**
+
+```
+    55  Bufo bufo                        full  common-toad
+    31  Rana temporaria                  full  common-frog
+    23  Bombina variegata                full  yellow-bellied-toad
+    17  Rana dalmatina                   full  agile-frog
+    12  Hyla arborea                     full  european-tree-frog
+    11  Ichthyosaura alpestris           full  alpine-newt
+     3  Pelophylax ridibundus            brief marsh-frog
+     2  Pelophylax lessonae              brief pool-frog
+     2  Lissotriton vulgaris             brief smooth-newt
+```
+
+**Reptiles (5)**
+
+```
+    59  Lacerta agilis                   full  sand-lizard
+    32  Anguis fragilis                  full  slow-worm
+    31  Natrix natrix                    full  grass-snake
+    29  Vipera berus                     full  common-adder
+    12  Zootoca vivipara                 full  common-lizard
+```
+
+**Fish (22)**
+
+```
+    13  Perca fluviatilis                full  european-perch
+    10  Coregonus renke                  full  starnberg-whitefish
+     9  Esox lucius                      full  northern-pike
+     8  Scardinius erythrophthalmus      full  rudd
+     6  Anguilla anguilla                full  european-eel
+     5  Cyprinus carpio                  full  common-carp
+     5  Squalius cephalus                full  european-chub
+     4  Salmo trutta                     full  brown-trout
+     4  Leuciscus leuciscus              brief common-dace
+     3  Alburnus alburnus                brief common-bleak
+     3  Cottus gobio                     brief european-bullhead
+     3  Oncorhynchus mykiss              brief rainbow-trout  (introduced)
+     3  Barbatula barbatula              brief stone-loach
+     2  Abramis brama                    full  common-bream
+     2  Phoxinus phoxinus                brief common-minnow
+     2  Rutilus rutilus                  full  common-roach
+     2  Tinca tinca                      full  tench
+     2  Blicca bjoerkna                  brief white-bream
+     1  Lota lota                        full  burbot
+     1  Gasterosteus aculeatus           brief three-spined-stickleback
+     1  Silurus glanis                   full  wels-catfish
+     0  Salvelinus umbla                 full  alpine-char  (band 4 set by hand)
+```
+
+**Butterflies (52)**
+
+```
+   152  Gonepteryx rhamni                full  brimstone
+   148  Aglais io                        full  peacock-butterfly
+   134  Argynnis paphia                  full  silver-washed-fritillary
+   111  Vanessa atalanta                 full  red-admiral
+   105  Aglais urticae                   full  small-tortoiseshell
+    92  Polyommatus icarus               full  common-blue
+    82  Vanessa cardui                   full  painted-lady
+    69  Ochlodes sylvanus                full  large-skipper
+    67  Maniola jurtina                  full  meadow-brown
+    66  Araschnia levana                 full  map-butterfly
+    59  Aphantopus hyperantus            full  ringlet
+    58  Plebejus argus                   brief silver-studded-blue
+    58  Pieris rapae                     full  small-white
+    56  Euphydryas aurinia               full  marsh-fritillary
+    53  Papilio machaon                  full  swallowtail
+    52  Polygonia c-album                full  comma
+    52  Pieris napi                      full  green-veined-white
+    46  Minois dryas                     full  dryad
+    40  Aporia crataegi                  full  black-veined-white
+    39  Pararge aegeria                  full  speckled-wood
+    37  Melitaea athalia                 full  heath-fritillary
+    34  Melitaea diamina                 full  false-heath-fritillary
+    34  Celastrina argiolus              full  holly-blue
+    33  Brenthis ino                     full  lesser-marbled-fritillary
+    31  Coenonympha pamphilus            full  small-heath
+    27  Anthocharis cardamines           full  orange-tip
+    26  Melanargia galathea              full  marbled-white
+    25  Carterocephalus palaemon         brief chequered-skipper
+    23  Pieris brassicae                 full  large-white
+    22  Pyrgus malvae                    brief grizzled-skipper
+    22  Boloria selene                   brief small-pearl-bordered-fritillary
+    21  Pieris mannii                    brief southern-small-white
+    20  Apatura ilia                     brief lesser-purple-emperor
+    20  Boloria euphrosyne               brief pearl-bordered-fritillary
+    16  Apatura iris                     full  purple-emperor
+    15  Cyaniris semiargus               brief mazarine-blue
+    14  Nymphalis antiopa                full  camberwell-beauty
+    14  Phengaris teleius                full  scarce-large-blue
+    12  Erebia aethiops                  brief scotch-argus
+    11  Polyommatus bellargus            brief adonis-blue
+    11  Boloria eunomia                  brief bog-fritillary
+    10  Colias croceus                   brief clouded-yellow
+    10  Hamearis lucina                  brief duke-of-burgundy
+     9  Callophrys rubi                  brief green-hairstreak
+     9  Coenonympha tullia               brief large-heath
+     9  Lycaena phlaeas                  brief small-copper
+     8  Colias hyale                     brief pale-clouded-yellow
+     8  Lycaena tityrus                  brief sooty-copper
+     6  Phengaris nausithous             brief dusky-large-blue
+     3  Argynnis adippe                  brief high-brown-fritillary
+     0  Plebejus optilete                brief cranberry-blue
+     0  Argynnis aglaja                  brief dark-green-fritillary
+```
+
+**Dragonflies and damselflies (38)**
+
+```
+  1289  Leucorrhinia dubia               full  small-whiteface
+   304  Libellula quadrimaculata         full  four-spotted-chaser
+   178  Anax imperator                   full  emperor-dragonfly
+   155  Orthetrum cancellatum            full  black-tailed-skimmer
+    99  Sympecma fusca                   full  common-winter-damsel
+    73  Enallagma cyathigerum            full  common-blue-damselfly
+    73  Leucorrhinia albifrons           full  dark-whiteface
+    69  Platycnemis pennipes             full  white-legged-damselfly
+    65  Calopteryx virgo                 full  beautiful-demoiselle
+    57  Ischnura elegans                 full  blue-tailed-damselfly
+    48  Libellula fulva                  full  scarce-chaser
+    43  Coenagrion puella                full  azure-damselfly
+    39  Cordulia aenea                   full  downy-emerald
+    37  Pyrrhosoma nymphula              full  large-red-damselfly
+    36  Libellula depressa               full  broad-bodied-chaser
+    36  Aeshna cyanea                    full  southern-hawker
+    35  Calopteryx splendens             full  banded-demoiselle
+    34  Nehalennia speciosa              full  pygmy-damselfly
+    33  Coenagrion pulchellum            brief variable-damselfly
+    32  Cordulegaster boltonii           full  golden-ringed-dragonfly
+    27  Sympetrum striolatum             full  common-darter
+    26  Aeshna subarctica                brief bog-hawker
+    23  Onychogomphus forcipatus         brief small-pincertail
+    22  Sympetrum danae                  brief black-darter
+    17  Sympecma paedisca                brief siberian-winter-damsel
+    17  Sympetrum vulgatum               brief vagrant-darter
+    17  Gomphus pulchellus               brief western-clubtail
+    16  Orthetrum brunneum               brief southern-skimmer
+    14  Sympetrum sanguineum             brief ruddy-darter
+    14  Coenagrion hastulatum            brief spearhead-bluet
+    13  Lestes sponsa                    brief emerald-damselfly
+    12  Orthetrum coerulescens           brief keeled-skimmer
+    12  Leucorrhinia pectoralis          brief large-white-faced-darter
+    11  Somatochlora flavomaculata       brief yellow-spotted-emerald
+    10  Gomphus vulgatissimus            brief common-clubtail
+    10  Erythromma najas                 brief red-eyed-damselfly
+     8  Crocothemis erythraea            brief scarlet-darter
+     8  Chalcolestes viridis             brief willow-emerald-damselfly
+```

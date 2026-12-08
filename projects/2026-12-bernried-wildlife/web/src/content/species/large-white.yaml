@@ -1,0 +1,40 @@
+group: butterfly
+names:
+  en: Large White
+  de: Großer Kohlweißling
+  deLiteral: great cabbage white
+  dePronunciation: GROH-ser KOHL-vice-ling
+  scientific: Pieris brassicae
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Pieridae
+  familyCommon: Whites and yellows
+  genus: Pieris
+habitats: [meadow, park]
+status: resident
+statusNote: Two generations, flying from May to September. Some are migrants.
+size:
+  lengthCm: [2.3, 2.5]
+  wingspanCm: [5, 6.5]
+phenology:
+  present: [5, 6, 7, 8, 9]
+  peak: [8]
+  breeding: [6, 7, 8, 9]
+  voice: []
+  passage: []
+text:
+  recognise: Larger than the small white, with broad black wing tips that extend down the outer edge. Females have two black spots.
+  find: In gardens and vegetable plots, often around cabbages and nasturtiums. Numbers swell in late summer, when migrants from the south join the local broods.
+  fact: Its yellow-and-black caterpillars store mustard oils from their food plants, which makes them taste foul to birds.
+spots:
+  - place: kloster
+    note: In gardens and vegetable plots.
+  - place: bahnhof
+    note: Along the field edges.
+sources:
+  - title: "Wikipedia: Large White"
+    url: https://en.wikipedia.org/wiki/Pieris_brassicae
+  - title: "GBIF: Pieris brassicae, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1920506

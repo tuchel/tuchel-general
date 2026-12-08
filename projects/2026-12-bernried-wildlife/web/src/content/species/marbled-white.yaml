@@ -1,0 +1,38 @@
+group: butterfly
+names:
+  en: Marbled White
+  de: Schachbrett
+  deLiteral: chessboard
+  dePronunciation: SHAKH-bret
+  scientific: Melanargia galathea
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Nymphalidae
+  familyCommon: Brush-footed butterflies
+  genus: Melanargia
+habitats: [meadow]
+status: resident
+statusNote: One generation, flying in June and July.
+size:
+  lengthCm: [2, 2.3]
+  wingspanCm: [4, 5]
+phenology:
+  present: [6, 7, 8]
+  peak: [7]
+  breeding: [8]
+  voice: []
+  passage: []
+text:
+  recognise: A black-and-white checkered pattern on all four wings; despite its looks it belongs to the browns, not the whites.
+  find: In flowery, unimproved meadows and on sunny banks in July, drinking from purple knapweed and scabious.
+  fact: Females scatter their eggs in flight over grassland, without placing them on a food plant.
+spots:
+  - place: filz
+    note: In the flowery meadows near the bog.
+sources:
+  - title: "Wikipedia: Marbled White"
+    url: https://en.wikipedia.org/wiki/Melanargia_galathea
+  - title: "GBIF: Melanargia galathea, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/7854318

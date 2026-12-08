@@ -1,0 +1,38 @@
+group: dragonfly
+names:
+  en: Pygmy Damselfly
+  de: Zwerglibelle
+  deLiteral: dwarf dragonfly
+  dePronunciation: TSVERK-lee-bel-eh
+  scientific: Nehalennia speciosa
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Coenagrionidae
+  familyCommon: Pond damselflies
+  genus: Nehalennia
+habitats: [reed]
+status: resident
+statusNote: Flies in June and July. Critically endangered in Bavaria.
+size:
+  lengthCm: [2.4, 2.6]
+  wingspanCm: [2.5, 3]
+phenology:
+  present: [5, 6, 7]
+  peak: [6]
+  breeding: [6, 7]
+  voice: []
+  passage: []
+text:
+  recognise: "Europe's smallest dragonfly: a tiny, metallic green damselfly with a little blue at the tip of the abdomen, barely thicker than a pine needle."
+  find: Only in fens and bog pools with shallow, sedge-filled water, keeping low among the sedge stems where it is easily overlooked.
+  fact: It has vanished from most of Germany; the fens of the Alpine foreland, including those around the Osterseen, are among its last places.
+spots:
+  - place: osterseen
+    note: Among the sedges in the fens.
+sources:
+  - title: "Wikipedia: Pygmy Damselfly"
+    url: https://en.wikipedia.org/wiki/Nehalennia_speciosa
+  - title: "GBIF: Nehalennia speciosa, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1423114

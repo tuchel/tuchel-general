@@ -1,0 +1,39 @@
+group: amphibian
+names:
+  en: Alpine Newt
+  de: Bergmolch
+  deLiteral: mountain newt
+  dePronunciation: BAIRK-molkh
+  scientific: Ichthyosaura alpestris
+taxonomy:
+  kingdom: Animalia
+  class: Amphibia
+  order: Caudata
+  family: Salamandridae
+  familyCommon: Salamanders and newts
+  genus: Ichthyosaura
+habitats: [forest, park]
+status: resident
+statusNote: Active from March to October; in ponds from spring to early summer, then on land.
+size:
+  lengthCm: [8, 12]
+phenology:
+  present: [3, 4, 5, 6, 7, 8, 9, 10]
+  peak: [4, 5]
+  breeding: [4, 5, 6]
+  voice: []
+  passage: [3, 4]
+text:
+  recognise: Dark grey-blue above and plain bright orange below, without spots. In spring the male grows a low, black-and-yellow crest and shimmering blue flanks.
+  find: In woodland ponds and even garden ponds from April to June, rising to the surface to breathe. Each egg is wrapped singly in a folded leaf of a water plant.
+  fact: Despite its name the alpine newt is common in the lowlands too. In some cold mountain lakes the larvae never change and breed as adults while keeping their gills.
+spots:
+  - place: karpfenwinkel
+    note: In pools and ditches behind the reserve.
+  - place: osterseen
+    note: In the ponds around the lakes.
+sources:
+  - title: "Wikipedia: Alpine Newt"
+    url: https://en.wikipedia.org/wiki/Ichthyosaura_alpestris
+  - title: "GBIF: Ichthyosaura alpestris, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2431783

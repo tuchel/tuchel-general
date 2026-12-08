@@ -1,0 +1,40 @@
+group: butterfly
+names:
+  en: Small White
+  de: Kleiner Kohlweißling
+  deLiteral: little cabbage white
+  dePronunciation: KLY-ner KOHL-vice-ling
+  scientific: Pieris rapae
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Pieridae
+  familyCommon: Whites and yellows
+  genus: Pieris
+habitats: [meadow, park]
+status: resident
+statusNote: Two to three generations, flying from April to October.
+size:
+  lengthCm: [1.8, 2]
+  wingspanCm: [4, 5]
+phenology:
+  present: [4, 5, 6, 7, 8, 9, 10]
+  peak: [7, 8]
+  breeding: [5, 6, 7, 8, 9]
+  voice: []
+  passage: []
+text:
+  recognise: White with grey-black wing tips and one or two black spots on the forewing. The hindwing underside is plain pale yellow.
+  find: "Almost everywhere: gardens, meadows and field edges. Its green caterpillars feed on cabbages and wild crucifers."
+  fact: Introduced accidentally to North America in the 1860s, it is now one of the most widespread butterflies on Earth.
+spots:
+  - place: karpfenwinkel
+    note: Along the meadows north of the village.
+  - place: kloster
+    note: In gardens and vegetable plots.
+sources:
+  - title: "Wikipedia: Small White"
+    url: https://en.wikipedia.org/wiki/Pieris_rapae
+  - title: "GBIF: Pieris rapae, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1920496

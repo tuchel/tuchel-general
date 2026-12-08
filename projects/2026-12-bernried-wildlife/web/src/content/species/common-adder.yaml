@@ -1,0 +1,38 @@
+group: reptile
+names:
+  en: Common Adder
+  de: Kreuzotter
+  deLiteral: cross viper
+  deNote: Named for the dark zigzag along its back, which can look like a chain of crosses.
+  dePronunciation: KROITS-ot-er
+  scientific: Vipera berus
+taxonomy:
+  kingdom: Animalia
+  class: Reptilia
+  order: Squamata
+  family: Viperidae
+  familyCommon: Vipers
+  genus: Vipera
+habitats: [meadow, forest]
+status: resident
+statusNote: Active from March to October. Listed as endangered in Bavaria. Venomous but shy.
+size:
+  lengthCm: [50, 70]
+phenology:
+  present: [3, 4, 5, 6, 7, 8, 9, 10]
+  peak: [4, 5]
+  breeding: [8, 9]
+  voice: []
+  passage: []
+text:
+  recognise: A stout snake with a dark zigzag stripe down the back, on grey in males and brown in females; some are entirely black. Vertical pupils and a red-brown eye.
+  find: In the bogs and moors, in the sunny fens around the Osterseen. It basks on warm mornings in spring and slips away quietly when it feels footsteps.
+  fact: Adders bite only when trodden on or handled, and a bite is rarely serious for a healthy adult, though it needs a doctor. Their young are born live in late summer.
+spots:
+  - place: osterseen
+    note: Basks in the fens and bogs around the lakes.
+sources:
+  - title: "Wikipedia: Common Adder"
+    url: https://en.wikipedia.org/wiki/Vipera_berus
+  - title: "GBIF: Vipera berus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5960862

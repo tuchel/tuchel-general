@@ -47,9 +47,15 @@ async function variants(srcFile, outBase, widths, quality = 74) {
 // ---------------------------------------------------------------- photos
 async function photos(sp) {
   const h = hints[sp.id] ?? {};
-  const taxa = await getJson(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(sp.names.scientific)}&rank=species&per_page=5`);
-  const hit = taxa.results.find((t) => t.name === sp.names.scientific) ?? taxa.results[0];
-  if (!hit) throw new Error(`no iNaturalist taxon for ${sp.id}`);
+  // `photoTaxon` borrows photographs from a close relative when iNaturalist has none of the species itself.
+  const name = h.photoTaxon ?? sp.names.scientific;
+  const taxa = await getJson(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(name)}&rank=species&per_page=5`);
+  let hit = taxa.results.find((t) => t.name === name);
+  if (!hit) { // the plain search ranks some names poorly (Glis glis returns plants); autocomplete matches names exactly
+    const ac = await getJson(`https://api.inaturalist.org/v1/taxa/autocomplete?q=${encodeURIComponent(name)}&per_page=10`);
+    hit = ac.results.find((t) => t.name === name);
+  }
+  if (!hit) throw new Error(`no iNaturalist taxon named ${name} for ${sp.id}`);
   // The taxon's curated photos are chosen by the community as representative portraits.
   const taxon = (await getJson(`https://api.inaturalist.org/v1/taxa/${hit.id}`)).results[0];
   const cands = (taxon.taxon_photos ?? []).map((tp) => tp.photo)
@@ -258,5 +264,6 @@ for (const sp of await loadSpecies()) {
   await writeJson(manifestFile, manifest);
   console.log(sp.id.padEnd(28), 'photos', m.photos.length, '| plate', m.plate ? 'yes' : '-', '| audio', m.audio ? `${m.audio.duration}s` : '-');
 }
-for (const id of Object.keys(manifest)) if (!(await loadSpecies()).some((s) => s.id === id)) delete manifest[id];
+const known = new Set((await loadSpecies()).map((s) => s.id));
+for (const id of Object.keys(manifest)) if (!known.has(id)) delete manifest[id];
 await writeJson(manifestFile, manifest);

@@ -1,0 +1,37 @@
+group: fish
+names:
+  en: Burbot
+  de: Rutte
+  deNote: Also called Quappe or Trüsche in other parts of Germany.
+  dePronunciation: ROO-teh
+  scientific: Lota lota
+taxonomy:
+  kingdom: Animalia
+  class: Actinopterygii
+  order: Gadiformes
+  family: Lotidae
+  familyCommon: Burbots
+  genus: Lota
+habitats: [lake]
+status: resident
+statusNote: Here all year in deep water. Spawns in midwinter, under the cold water at the lake bottom.
+size:
+  lengthCm: [30, 60]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [12, 1, 2]
+  voice: []
+  passage: []
+text:
+  recognise: "The only freshwater member of the cod family: a long, mottled brown fish with one barbel on the chin, two dorsal fins and a long anal fin."
+  find: In deep, cold water on the lake bed, active at night. It is caught by fishermen in winter.
+  fact: Burbot spawn in the depths of winter, when the water is coldest. Young burbot hide under stones in the shallows.
+spots:
+  - place: steg
+    note: On the cold lake bed beyond the jetty.
+sources:
+  - title: "Wikipedia: Burbot"
+    url: https://en.wikipedia.org/wiki/Lota_lota
+  - title: "GBIF: Lota lota, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2415460

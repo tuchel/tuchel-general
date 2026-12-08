@@ -1,0 +1,33 @@
+group: fish
+tier: brief
+names:
+  en: Three-spined Stickleback
+  de: Dreistachliger Stichling
+  deLiteral: three-spined stickleback
+  dePronunciation: DRY-shtakh-li-ger SHTIKH-ling
+  scientific: Gasterosteus aculeatus
+taxonomy:
+  kingdom: Animalia
+  class: Actinopterygii
+  order: Gasterosteiformes
+  family: Gasterosteidae
+  familyCommon: Sticklebacks
+  genus: Gasterosteus
+habitats: [reed]
+status: resident
+statusNote: Here all year in quiet water.
+size:
+  lengthCm: [4, 8]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A tiny fish with three sharp spines on its back. In spring the male turns red below and blue-eyed, builds a nest of plant fibres and fans the eggs. A classic of animal behaviour studies, it lives in ponds, ditches and quiet lake margins.
+sources:
+  - title: "Wikipedia: Three-spined Stickleback"
+    url: https://en.wikipedia.org/wiki/Gasterosteus_aculeatus
+  - title: "GBIF: Gasterosteus aculeatus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/4286327
