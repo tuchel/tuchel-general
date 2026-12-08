@@ -1,0 +1,40 @@
+group: dragonfly
+names:
+  en: Azure Damselfly
+  de: Hufeisen-Azurjungfer
+  deLiteral: horseshoe azure maiden
+  dePronunciation: HOOF-eye-zen ah-TSOOR-yoong-fer
+  scientific: Coenagrion puella
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Coenagrionidae
+  familyCommon: Pond damselflies
+  genus: Coenagrion
+habitats: [reed, meadow]
+status: resident
+statusNote: Flies from May to August.
+size:
+  lengthCm: [3.3, 3.5]
+  wingspanCm: [4, 4.5]
+phenology:
+  present: [5, 6, 7, 8]
+  peak: [6]
+  breeding: [6, 7]
+  voice: []
+  passage: []
+text:
+  recognise: A sky-blue damselfly with black rings; the male has a black U-shaped "horseshoe" mark near the base of the abdomen.
+  find: Around ponds and garden pools with plenty of plants, often in tandem pairs laying eggs on floating leaves.
+  fact: The pair stays joined while the female lays, the male holding her by the neck to guard her from rivals.
+spots:
+  - place: nussberger
+    note: Around the pond.
+  - place: osterseen
+    note: Around the ponds near the lakes.
+sources:
+  - title: "Wikipedia: Azure Damselfly"
+    url: https://en.wikipedia.org/wiki/Coenagrion_puella
+  - title: "GBIF: Coenagrion puella, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1421964

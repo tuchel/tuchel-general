@@ -1,0 +1,38 @@
+group: fish
+names:
+  en: Common Carp
+  de: Karpfen
+  dePronunciation: KAR-pfen
+  scientific: Cyprinus carpio
+taxonomy:
+  kingdom: Animalia
+  class: Actinopterygii
+  order: Cypriniformes
+  family: Cyprinidae
+  familyCommon: Carps and minnows
+  genus: Cyprinus
+habitats: [reed, lake]
+status: resident
+statusNote: Here all year, mostly from stocking. Wild carp are rare in Bavaria.
+size:
+  lengthCm: [35, 100]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [6, 7, 8]
+  breeding: [5, 6]
+  voice: []
+  passage: []
+text:
+  recognise: A heavy, golden-bronze fish with two barbels on each side of its mouth and a long dorsal fin. Mirror carp have only a few huge scales.
+  find: Wallowing and sucking at the surface in warm, reedy bays on summer evenings. The Karpfenwinkel, "carp corner", north of Bernried is named after them.
+  fact: Monasteries spread carp ponds across Bavaria in the Middle Ages, to have fish for the many fasting days. Bavaria is still one of Germany's biggest carp producers.
+spots:
+  - place: karpfenwinkel
+    note: The bay is named after them.
+  - place: nussberger
+    note: In the warm pond.
+sources:
+  - title: "Wikipedia: Common Carp"
+    url: https://en.wikipedia.org/wiki/Cyprinus_carpio
+  - title: "GBIF: Cyprinus carpio, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/4286975

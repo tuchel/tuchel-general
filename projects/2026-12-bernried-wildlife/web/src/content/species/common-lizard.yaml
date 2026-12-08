@@ -1,0 +1,37 @@
+group: reptile
+names:
+  en: Common Lizard
+  de: Waldeidechse
+  deLiteral: forest lizard
+  dePronunciation: VALT-eye-dekh-seh
+  scientific: Zootoca vivipara
+taxonomy:
+  kingdom: Animalia
+  class: Reptilia
+  order: Squamata
+  family: Lacertidae
+  familyCommon: Wall lizards
+  genus: Zootoca
+habitats: [forest, meadow]
+status: resident
+statusNote: Active from March to October. Listed as vulnerable in Bavaria.
+size:
+  lengthCm: [10, 18]
+phenology:
+  present: [3, 4, 5, 6, 7, 8, 9, 10]
+  peak: [5, 6]
+  breeding: [7, 8]
+  voice: []
+  passage: []
+text:
+  recognise: A small, slim brown lizard, often with a dark stripe down the back and pale lines along the sides. Smaller and more slender than the sand lizard.
+  find: On logs, tree stumps and boardwalks at the edges of bogs and woodland clearings, basking in the morning sun.
+  fact: It is the only lizard in Bavaria that gives birth to live young, which lets it live in cool bogs and high mountains where eggs would not develop.
+spots:
+  - place: osterseen
+    note: On logs and boardwalks in the fens.
+sources:
+  - title: "Wikipedia: Common Lizard"
+    url: https://en.wikipedia.org/wiki/Zootoca_vivipara
+  - title: "GBIF: Zootoca vivipara, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/9702100

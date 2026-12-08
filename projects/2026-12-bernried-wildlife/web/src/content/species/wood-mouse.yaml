@@ -1,0 +1,39 @@
+group: mammal
+names:
+  en: Wood Mouse
+  de: Waldmaus
+  deLiteral: forest mouse
+  dePronunciation: VALT-mows
+  scientific: Apodemus sylvaticus
+taxonomy:
+  kingdom: Animalia
+  class: Mammalia
+  order: Rodentia
+  family: Muridae
+  familyCommon: Old World mice and rats
+  genus: Apodemus
+habitats: [forest, park, meadow]
+status: resident
+statusNote: Here all year and active through the winter.
+size:
+  lengthCm: [8, 11]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [9, 10, 11]
+  breeding: [3, 4, 5, 6, 7, 8, 9, 10]
+  voice: []
+  passage: []
+text:
+  recognise: A brown mouse with large eyes, big ears and a tail as long as its body. Jumps rather than scurries.
+  find: Rarely seen, though it is one of the commonest mammals in the woods. Gnawed hazelnuts with a neat round hole and tooth marks on the rim are its sign.
+  fact: Wood mice sometimes mark their path with leaves or twigs as they explore, then use them as landmarks to find their way back.
+spots:
+  - place: seeseiten
+    note: In the woods above the shore.
+  - place: park
+    note: Under the hedges and old trees.
+sources:
+  - title: "Wikipedia: Wood Mouse"
+    url: https://en.wikipedia.org/wiki/Apodemus_sylvaticus
+  - title: "GBIF: Apodemus sylvaticus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2437760

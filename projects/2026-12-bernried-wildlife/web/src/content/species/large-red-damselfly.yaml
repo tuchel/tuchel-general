@@ -1,0 +1,40 @@
+group: dragonfly
+names:
+  en: Large Red Damselfly
+  de: Frühe Adonislibelle
+  deLiteral: early Adonis dragonfly
+  dePronunciation: FRUE-eh ah-DOH-nis-lee-bel-eh
+  scientific: Pyrrhosoma nymphula
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Coenagrionidae
+  familyCommon: Pond damselflies
+  genus: Pyrrhosoma
+habitats: [reed, forest]
+status: resident
+statusNote: Flies from April to July.
+size:
+  lengthCm: [3.3, 3.6]
+  wingspanCm: [4.5, 5]
+phenology:
+  present: [4, 5, 6, 7]
+  peak: [5]
+  breeding: [5, 6]
+  voice: []
+  passage: []
+text:
+  recognise: A red damselfly with black legs and black markings at the end of the abdomen. Males are mostly red; females come in redder and darker forms.
+  find: At ponds, ditches and bog pools in spring, often the first damselfly seen after the winter damsels. Look at the Osterseen and in the ditches of the fens from late April.
+  fact: Its larvae take two years to grow, living among the plants at the bottom of the pond.
+spots:
+  - place: osterseen
+    note: In the fens in spring.
+  - place: karpfenwinkel
+    note: Around the pools behind the reserve.
+sources:
+  - title: "Wikipedia: Large Red Damselfly"
+    url: https://en.wikipedia.org/wiki/Pyrrhosoma_nymphula
+  - title: "GBIF: Pyrrhosoma nymphula, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1423540

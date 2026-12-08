@@ -8861,5 +8861,6179 @@
   ],
   "plate": null,
   "audio": null
+ },
+ "adonis-blue": {
+  "photos": [
+   {
+    "file": "media/photos/adonis-blue-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Pavel Gorbunov",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/161656298",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 161656298
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "agile-frog": {
+  "photos": [
+   {
+    "file": "media/photos/agile-frog-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1034,
+    "author": "Alexandre Roux",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/397671283",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 397671283
+   },
+   {
+    "file": "media/photos/agile-frog-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Martin Grimm",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/5014000",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 5014000
+   },
+   {
+    "file": "media/photos/agile-frog-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 997,
+    "author": "Laurent Lebois",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/42846",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 42846
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/agile-frog.mp3",
+   "sonogram": "media/sono/agile-frog.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "John",
+   "licence": "CC BY-NC 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "source": "https://www.inaturalist.org/observations/41295018",
+   "sourceName": "iNaturalist",
+   "excerpt": true
+  }
+ },
+ "alpine-char": {
+  "photos": [
+   {
+    "file": "media/photos/alpine-char-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "oblio1953",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/570698345",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 570698345
+   },
+   {
+    "file": "media/photos/alpine-char-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Jerry Schoen",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/455095719",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 455095719
+   },
+   {
+    "file": "media/photos/alpine-char-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 890,
+    "author": "Brent Guinn",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/111218621",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 111218621
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "alpine-newt": {
+  "photos": [
+   {
+    "file": "media/photos/alpine-newt-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1181,
+    "height": 886,
+    "author": "Roberto Ghiglia",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/57073255",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 57073255
+   },
+   {
+    "file": "media/photos/alpine-newt-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 982,
+    "author": "Stefano Tito",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/3035642",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 3035642
+   },
+   {
+    "file": "media/photos/alpine-newt-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 800,
+    "height": 600,
+    "author": "Paolo Mazzei",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/30401531",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 30401531
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "azure-damselfly": {
+  "photos": [
+   {
+    "file": "media/photos/azure-damselfly-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 934,
+    "author": "Nadja Baumgartner",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/78975556",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 78975556
+   },
+   {
+    "file": "media/photos/azure-damselfly-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Philip Mark Osso",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/12351518",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 12351518
+   },
+   {
+    "file": "media/photos/azure-damselfly-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1120,
+    "author": "Frank Sengpiel",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/132950381",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 132950381
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "banded-demoiselle": {
+  "photos": [
+   {
+    "file": "media/photos/banded-demoiselle-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 865,
+    "author": "bsteer",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/351222487",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 351222487
+   },
+   {
+    "file": "media/photos/banded-demoiselle-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Raúl MT",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/492316955",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 492316955
+   },
+   {
+    "file": "media/photos/banded-demoiselle-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1041,
+    "author": "Andy Gooden",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/39295466",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 39295466
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "bank-vole": {
+  "photos": [
+   {
+    "file": "media/photos/bank-vole-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1186,
+    "height": 791,
+    "author": "Bird Explorers",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/13472563",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 13472563
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "beautiful-demoiselle": {
+  "photos": [
+   {
+    "file": "media/photos/beautiful-demoiselle-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1280,
+    "height": 974,
+    "author": "rober025",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/138053890",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 138053890
+   },
+   {
+    "file": "media/photos/beautiful-demoiselle-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Naka Kavourinou",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/295833877",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 295833877
+   },
+   {
+    "file": "media/photos/beautiful-demoiselle-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 970,
+    "author": "Gilles San Martin",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/535600149",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 535600149
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "beech-marten": {
+  "photos": [
+   {
+    "file": "media/photos/beech-marten-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 913,
+    "author": "janconl",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/161528563",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 161528563
+   },
+   {
+    "file": "media/photos/beech-marten-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 927,
+    "author": "M.zlinko",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/2935232",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 2935232
+   },
+   {
+    "file": "media/photos/beech-marten-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1356,
+    "height": 904,
+    "author": "Богданович Светлана",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/72187064",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 72187064
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "black-darter": {
+  "photos": [
+   {
+    "file": "media/photos/black-darter-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1200,
+    "height": 800,
+    "author": "Cameron Eckert",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/28296436",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 28296436
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "black-tailed-skimmer": {
+  "photos": [
+   {
+    "file": "media/photos/black-tailed-skimmer-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Felix Riegel",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/107352800",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 107352800
+   },
+   {
+    "file": "media/photos/black-tailed-skimmer-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "osoandino",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/48155379",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 48155379
+   },
+   {
+    "file": "media/photos/black-tailed-skimmer-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "frankielee91",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/92933023",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 92933023
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "black-veined-white": {
+  "photos": [
+   {
+    "file": "media/photos/black-veined-white-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1063,
+    "author": "Luca Boscain",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/53555884",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 53555884
+   },
+   {
+    "file": "media/photos/black-veined-white-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 790,
+    "author": "Aah-Yeah",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/573733",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 573733
+   },
+   {
+    "file": "media/photos/black-veined-white-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 933,
+    "height": 1400,
+    "author": "qflieger",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/44538391",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 44538391
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "blue-tailed-damselfly": {
+  "photos": [
+   {
+    "file": "media/photos/blue-tailed-damselfly-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 900,
+    "height": 600,
+    "author": "Jiri Hodecek",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/67913859",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 67913859
+   },
+   {
+    "file": "media/photos/blue-tailed-damselfly-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1120,
+    "author": "davidenesti",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/207995518",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 207995518
+   },
+   {
+    "file": "media/photos/blue-tailed-damselfly-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1120,
+    "author": "davidenesti",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/207995681",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 207995681
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "bog-fritillary": {
+  "photos": [
+   {
+    "file": "media/photos/bog-fritillary-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1083,
+    "author": "Bryan Pfeiffer",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/267084994",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 267084994
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "bog-hawker": {
+  "photos": [
+   {
+    "file": "media/photos/bog-hawker-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1000,
+    "author": "Denis Doucet",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/2011808",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 2011808
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "brandts-bat": {
+  "photos": [
+   {
+    "file": "media/photos/brandts-bat-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 937,
+    "author": "Gilles San Martin",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/73907",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 73907
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "brimstone": {
+  "photos": [
+   {
+    "file": "media/photos/brimstone-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 969,
+    "author": "bsteer",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/182420325",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 182420325
+   },
+   {
+    "file": "media/photos/brimstone-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1200,
+    "height": 900,
+    "author": "Ina Siebert",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/4282323",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 4282323
+   },
+   {
+    "file": "media/photos/brimstone-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1200,
+    "height": 800,
+    "author": "svenweyerphotography",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/1958676",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 1958676
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "broad-bodied-chaser": {
+  "photos": [
+   {
+    "file": "media/photos/broad-bodied-chaser-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1024,
+    "height": 680,
+    "author": "Thomas Bresson",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/16473",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 16473
+   },
+   {
+    "file": "media/photos/broad-bodied-chaser-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1054,
+    "height": 1248,
+    "author": "Alexandre Dulaunoy",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/10387",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 10387
+   },
+   {
+    "file": "media/photos/broad-bodied-chaser-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1316,
+    "author": "Max Westby",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/10390",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 10390
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "brown-hare": {
+  "photos": [
+   {
+    "file": "media/photos/brown-hare-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 900,
+    "height": 614,
+    "author": "Paul Cools",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/1843520",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 1843520
+   },
+   {
+    "file": "media/photos/brown-hare-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Kurilin M S",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/139291871",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 139291871
+   },
+   {
+    "file": "media/photos/brown-hare-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1120,
+    "author": "Ian",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/190281175",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 190281175
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "brown-long-eared-bat": {
+  "photos": [
+   {
+    "file": "media/photos/brown-long-eared-bat-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Martin Grimm",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/4050832",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 4050832
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "brown-rat": {
+  "photos": [
+   {
+    "file": "media/photos/brown-rat-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1057,
+    "author": "Вадим Синюхин",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/614470240",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 614470240
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "brown-trout": {
+  "photos": [
+   {
+    "file": "media/photos/brown-trout-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "kirk gardner",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/34847723",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 34847723
+   },
+   {
+    "file": "media/photos/brown-trout-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 930,
+    "author": "Alexei Poletaev",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/392839638",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 392839638
+   },
+   {
+    "file": "media/photos/brown-trout-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1348,
+    "author": "kary",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/534502266",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 534502266
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "burbot": {
+  "photos": [
+   {
+    "file": "media/photos/burbot-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "cedo12",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/189028180",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 189028180
+   },
+   {
+    "file": "media/photos/burbot-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Tom Kirschey",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/63470257",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 63470257
+   },
+   {
+    "file": "media/photos/burbot-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "dexternienhaus",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/36823359",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 36823359
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "camberwell-beauty": {
+  "photos": [
+   {
+    "file": "media/photos/camberwell-beauty-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Susan Elliott",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/115665910",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 115665910
+   },
+   {
+    "file": "media/photos/camberwell-beauty-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1026,
+    "author": "Faby Galleta",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/182054151",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 182054151
+   },
+   {
+    "file": "media/photos/camberwell-beauty-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Manuel Raab",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/716540837",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 716540837
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "chequered-skipper": {
+  "photos": [
+   {
+    "file": "media/photos/chequered-skipper-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Kutushev Radik",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/59956743",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 59956743
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "clouded-yellow": {
+  "photos": [
+   {
+    "file": "media/photos/clouded-yellow-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 978,
+    "author": "wvclarke",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/400679901",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 400679901
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "comma": {
+  "photos": [
+   {
+    "file": "media/photos/comma-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 991,
+    "author": "Ramunė Vakarė",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/155133827",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 155133827
+   },
+   {
+    "file": "media/photos/comma-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 788,
+    "author": "William K",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/709838247",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 709838247
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "common-adder": {
+  "photos": [
+   {
+    "file": "media/photos/common-adder-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 872,
+    "author": "Gert Jan Verspui",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/205805402",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 205805402
+   },
+   {
+    "file": "media/photos/common-adder-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Roberto Ghiglia",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/248075659",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 248075659
+   },
+   {
+    "file": "media/photos/common-adder-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "giocox",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/437041532",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 437041532
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "common-bleak": {
+  "photos": [
+   {
+    "file": "media/photos/common-bleak-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 930,
+    "author": "United Nations Development Programme in Europe and CIS",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/425095556",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 425095556
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "common-blue-damselfly": {
+  "photos": [
+   {
+    "file": "media/photos/common-blue-damselfly-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 934,
+    "author": "frankielee91",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/427065574",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 427065574
+   },
+   {
+    "file": "media/photos/common-blue-damselfly-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Diego González Dopico",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/383652098",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 383652098
+   },
+   {
+    "file": "media/photos/common-blue-damselfly-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 930,
+    "author": "Dmitry Ivanov",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/60703239",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 60703239
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "common-blue": {
+  "photos": [
+   {
+    "file": "media/photos/common-blue-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Bryan Pfeiffer",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/155404600",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 155404600
+   },
+   {
+    "file": "media/photos/common-blue-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1400,
+    "author": "Gitte Langgaard Jensen",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/44315094",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 44315094
+   },
+   {
+    "file": "media/photos/common-blue-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1066,
+    "height": 1400,
+    "author": "L Bet Crooks T",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/144149763",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 144149763
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "common-bream": {
+  "photos": [
+   {
+    "file": "media/photos/common-bream-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Hubert Szczygieł",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/66844683",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 66844683
+   },
+   {
+    "file": "media/photos/common-bream-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "garethwilson",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/48876820",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 48876820
+   },
+   {
+    "file": "media/photos/common-bream-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1148,
+    "author": "mikkel65",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/53593042",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 53593042
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "common-carp": {
+  "photos": [
+   {
+    "file": "media/photos/common-carp-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1139,
+    "author": "lonnyholmes",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/2754663",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 2754663
+   },
+   {
+    "file": "media/photos/common-carp-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Austin D West",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/301455802",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 301455802
+   },
+   {
+    "file": "media/photos/common-carp-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 788,
+    "author": "Juan Francisco Tapia",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/170495431",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 170495431
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "common-clubtail": {
+  "photos": [
+   {
+    "file": "media/photos/common-clubtail-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "elbebiber",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/173754482",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 173754482
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "common-dace": {
+  "photos": [
+   {
+    "file": "media/photos/common-dace-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Serge M. Appolonov",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/28713661",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 28713661
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "common-darter": {
+  "photos": [
+   {
+    "file": "media/photos/common-darter-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 840,
+    "author": "Frank Sengpiel",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/49426670",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 49426670
+   },
+   {
+    "file": "media/photos/common-darter-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Christian Sørensen",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/555255985",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 555255985
+   },
+   {
+    "file": "media/photos/common-darter-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 800,
+    "height": 737,
+    "author": "Florin Feneru",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/49711364",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 49711364
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "common-frog": {
+  "photos": [
+   {
+    "file": "media/photos/common-frog-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "floris_heemskerk",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/326272813",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 326272813
+   },
+   {
+    "file": "media/photos/common-frog-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1038,
+    "author": "H. Krisp",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/54599133",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 54599133
+   },
+   {
+    "file": "media/photos/common-frog-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Татьяна Химера",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/631865303",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 631865303
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/common-frog.mp3",
+   "sonogram": "media/sono/common-frog.webp",
+   "duration": 14.54,
+   "maxHz": 11000,
+   "author": "petersc",
+   "licence": "CC BY-NC 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "source": "https://www.inaturalist.org/observations/268026297",
+   "sourceName": "iNaturalist",
+   "excerpt": true
+  }
+ },
+ "common-lizard": {
+  "photos": [
+   {
+    "file": "media/photos/common-lizard-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 932,
+    "author": "Philip Mark Osso",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/17702906",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 17702906
+   },
+   {
+    "file": "media/photos/common-lizard-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1214,
+    "author": "Desy Allen",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/21003708",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 21003708
+   },
+   {
+    "file": "media/photos/common-lizard-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1102,
+    "height": 1103,
+    "author": "Valentin Hamon",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/48574371",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 48574371
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "common-minnow": {
+  "photos": [
+   {
+    "file": "media/photos/common-minnow-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Axel Gosseries",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/485615917",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 485615917
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "common-noctule": {
+  "photos": [
+   {
+    "file": "media/photos/common-noctule-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1200,
+    "height": 734,
+    "author": "Jan Svetlik",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/236308",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 236308
+   },
+   {
+    "file": "media/photos/common-noctule-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1200,
+    "height": 751,
+    "author": "Jan Svetlik",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/236316",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 236316
+   },
+   {
+    "file": "media/photos/common-noctule-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1024,
+    "height": 683,
+    "author": "Viktor Stepanov",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/87252398",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 87252398
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "common-pipistrelle": {
+  "photos": [
+   {
+    "file": "media/photos/common-pipistrelle-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 934,
+    "author": "J P",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/424753519",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 424753519
+   },
+   {
+    "file": "media/photos/common-pipistrelle-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1400,
+    "author": "lemaignanphilippe",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/33285090",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 33285090
+   },
+   {
+    "file": "media/photos/common-pipistrelle-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Manuel Ruedi",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/93810747",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 93810747
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "common-roach": {
+  "photos": [
+   {
+    "file": "media/photos/common-roach-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 932,
+    "author": "Jörg Freyhof",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/363198204",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 363198204
+   },
+   {
+    "file": "media/photos/common-roach-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1280,
+    "height": 853,
+    "author": "Francois Libert",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/330390014",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 330390014
+   },
+   {
+    "file": "media/photos/common-roach-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1200,
+    "height": 779,
+    "author": "Ernesto Cavallini",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/337135150",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 337135150
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "common-shrew": {
+  "photos": [
+   {
+    "file": "media/photos/common-shrew-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1164,
+    "author": "Graham Clarkson",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/33510115",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 33510115
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "common-toad": {
+  "photos": [
+   {
+    "file": "media/photos/common-toad-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Manuel Raab",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/410732465",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 410732465
+   },
+   {
+    "file": "media/photos/common-toad-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1400,
+    "author": "Jakob Fahr",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/3291595",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 3291595
+   },
+   {
+    "file": "media/photos/common-toad-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 937,
+    "author": "Karol Tabarelli de Fatis",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/63953415",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 63953415
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/common-toad.mp3",
+   "sonogram": "media/sono/common-toad.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Aleksey Levashkin",
+   "licence": "CC BY-NC 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "source": "https://www.inaturalist.org/observations/137728950",
+   "sourceName": "iNaturalist",
+   "excerpt": true
+  }
+ },
+ "common-winter-damsel": {
+  "photos": [
+   {
+    "file": "media/photos/common-winter-damsel-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Rinaldo R",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/3301456",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 3301456
+   },
+   {
+    "file": "media/photos/common-winter-damsel-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 991,
+    "author": "Ramunė Vakarė",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/149655045",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 149655045
+   },
+   {
+    "file": "media/photos/common-winter-damsel-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1050,
+    "height": 1400,
+    "author": "helger",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/148759138",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 148759138
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "cranberry-blue": {
+  "photos": [
+   {
+    "file": "media/photos/cranberry-blue-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 930,
+    "author": "id78",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/341475358",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 341475358
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "dark-green-fritillary": {
+  "photos": [
+   {
+    "file": "media/photos/dark-green-fritillary-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1133,
+    "author": "Jean Guérin",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/921293",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 921293
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "dark-whiteface": {
+  "photos": [
+   {
+    "file": "media/photos/dark-whiteface-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 934,
+    "author": "Christoph Moning",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/60433549",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 60433549
+   },
+   {
+    "file": "media/photos/dark-whiteface-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "purperlibel",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/5889939",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 5889939
+   },
+   {
+    "file": "media/photos/dark-whiteface-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1000,
+    "height": 667,
+    "author": "Erland Refling Nielsen",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/4818628",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 4818628
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "daubentons-bat": {
+  "photos": [
+   {
+    "file": "media/photos/daubentons-bat-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1000,
+    "height": 750,
+    "author": "iNaturalist contributor",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://www.inaturalist.org/photos/318566897",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 318566897
+   },
+   {
+    "file": "media/photos/daubentons-bat-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Arno Beidts",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/46536430",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 46536430
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "downy-emerald": {
+  "photos": [
+   {
+    "file": "media/photos/downy-emerald-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1029,
+    "author": "Ewa Rauner-Bułczyńska",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/379868787",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 379868787
+   },
+   {
+    "file": "media/photos/downy-emerald-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Felix Riegel",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/77367475",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 77367475
+   },
+   {
+    "file": "media/photos/downy-emerald-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "mcamcamca",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/917038",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 917038
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "dryad": {
+  "photos": [
+   {
+    "file": "media/photos/dryad-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Felix Riegel",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/418550055",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 418550055
+   },
+   {
+    "file": "media/photos/dryad-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "This Photo was taken by Böhringer Friedrich.",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/5403845",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 5403845
+   },
+   {
+    "file": "media/photos/dryad-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1000,
+    "author": "Marcello Consolo",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/2202542",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 2202542
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "duke-of-burgundy": {
+  "photos": [
+   {
+    "file": "media/photos/duke-of-burgundy-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1048,
+    "author": "Felix Riegel",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/47516967",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 47516967
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "dusky-large-blue": {
+  "photos": [
+   {
+    "file": "media/photos/dusky-large-blue-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 934,
+    "author": "Christoph Moning",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/60475500",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 60475500
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "edible-dormouse": {
+  "photos": [
+   {
+    "file": "media/photos/edible-dormouse-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 934,
+    "author": "Martin Grimm",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/4627877",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 4627877
+   },
+   {
+    "file": "media/photos/edible-dormouse-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 982,
+    "author": "Gianmaria Marchese",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/58278201",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 58278201
+   },
+   {
+    "file": "media/photos/edible-dormouse-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1050,
+    "height": 1400,
+    "author": "sergiog110",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/12419103",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 12419103
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/edible-dormouse.mp3",
+   "sonogram": "media/sono/edible-dormouse.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "zorille",
+   "licence": "CC BY-NC 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "source": "https://www.inaturalist.org/observations/93500282",
+   "sourceName": "iNaturalist",
+   "excerpt": true
+  }
+ },
+ "emerald-damselfly": {
+  "photos": [
+   {
+    "file": "media/photos/emerald-damselfly-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1200,
+    "height": 800,
+    "author": "Lukas Thiess",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/606987155",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 606987155
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "emperor-dragonfly": {
+  "photos": [
+   {
+    "file": "media/photos/emperor-dragonfly-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Ludivine Lamare",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/205761223",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 205761223
+   },
+   {
+    "file": "media/photos/emperor-dragonfly-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1300,
+    "height": 912,
+    "author": "Alain Roujas",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/201497583",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 201497583
+   },
+   {
+    "file": "media/photos/emperor-dragonfly-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1400,
+    "author": "Владимир Онишко",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/59392817",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 59392817
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "eurasian-beaver": {
+  "photos": [
+   {
+    "file": "media/photos/eurasian-beaver-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "jamesbot",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/262862372",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 262862372
+   },
+   {
+    "file": "media/photos/eurasian-beaver-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1400,
+    "author": "Jakob Fahr",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/8704074",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 8704074
+   },
+   {
+    "file": "media/photos/eurasian-beaver-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Manuel Raab",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/272809454",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 272809454
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "eurasian-otter": {
+  "photos": [
+   {
+    "file": "media/photos/eurasian-otter-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1200,
+    "height": 800,
+    "author": "Tomi Tirkkonen",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/100389336",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 100389336
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "european-badger": {
+  "photos": [
+   {
+    "file": "media/photos/european-badger-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "caroline legg",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/172054371",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 172054371
+   },
+   {
+    "file": "media/photos/european-badger-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Erik Eckstein",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/473853110",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 473853110
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "european-bullhead": {
+  "photos": [
+   {
+    "file": "media/photos/european-bullhead-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Julien Renoult",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/48297610",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 48297610
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "european-chub": {
+  "photos": [
+   {
+    "file": "media/photos/european-chub-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 813,
+    "author": "Brian Gratwicke",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/4222770",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 4222770
+   },
+   {
+    "file": "media/photos/european-chub-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Emőke Dénes",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/251708287",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 251708287
+   },
+   {
+    "file": "media/photos/european-chub-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1049,
+    "author": "Emőke Dénes",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/251708279",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 251708279
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "european-eel": {
+  "photos": [
+   {
+    "file": "media/photos/european-eel-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Mattia",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/21512695",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 21512695
+   },
+   {
+    "file": "media/photos/european-eel-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Anne Holz",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/712567454",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 712567454
+   },
+   {
+    "file": "media/photos/european-eel-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Frédéric ANDRE",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/263878760",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 263878760
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "european-hedgehog": {
+  "photos": [
+   {
+    "file": "media/photos/european-hedgehog-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1084,
+    "author": "Michael Gäbler",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/132296376",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 132296376
+   },
+   {
+    "file": "media/photos/european-hedgehog-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 803,
+    "author": "Caiden",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/604670731",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 604670731
+   },
+   {
+    "file": "media/photos/european-hedgehog-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 927,
+    "author": "Codrin Bucur",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/123442290",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 123442290
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "european-mole": {
+  "photos": [
+   {
+    "file": "media/photos/european-mole-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Bogdan V. Kryzhatyuk",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/79276172",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 79276172
+   },
+   {
+    "file": "media/photos/european-mole-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 839,
+    "author": "vadonleso.hu",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/358786412",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 358786412
+   },
+   {
+    "file": "media/photos/european-mole-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1250,
+    "height": 938,
+    "author": "HermannFalkner/sokol",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/1460362",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 1460362
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "european-perch": {
+  "photos": [
+   {
+    "file": "media/photos/european-perch-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 932,
+    "author": "Gilles San Martin",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/194421912",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 194421912
+   },
+   {
+    "file": "media/photos/european-perch-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Sascha Schulz",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/5408380",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 5408380
+   },
+   {
+    "file": "media/photos/european-perch-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Sascha Schulz",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/5408407",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 5408407
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "european-tree-frog": {
+  "photos": [
+   {
+    "file": "media/photos/european-tree-frog-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "carnifex",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/28399935",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 28399935
+   },
+   {
+    "file": "media/photos/european-tree-frog-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1135,
+    "author": "Jakob Fahr",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/40678230",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 40678230
+   },
+   {
+    "file": "media/photos/european-tree-frog-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Manuel Raab",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/483785185",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 483785185
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/european-tree-frog.mp3",
+   "sonogram": "media/sono/european-tree-frog.webp",
+   "duration": 9.66,
+   "maxHz": 11000,
+   "author": "Stamatis Kalogiannis",
+   "licence": "CC BY-NC 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "source": "https://www.inaturalist.org/observations/254517550",
+   "sourceName": "iNaturalist",
+   "excerpt": true
+  }
+ },
+ "false-heath-fritillary": {
+  "photos": [
+   {
+    "file": "media/photos/false-heath-fritillary-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 934,
+    "author": "Christoph Moning",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/60476967",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 60476967
+   },
+   {
+    "file": "media/photos/false-heath-fritillary-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Felix Riegel",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/452038536",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 452038536
+   },
+   {
+    "file": "media/photos/false-heath-fritillary-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1400,
+    "author": "Petra Urbanek",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/398961659",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 398961659
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "four-spotted-chaser": {
+  "photos": [
+   {
+    "file": "media/photos/four-spotted-chaser-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Susan Elliott",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/2003511",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 2003511
+   },
+   {
+    "file": "media/photos/four-spotted-chaser-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Dragonfyre",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/311965748",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 311965748
+   },
+   {
+    "file": "media/photos/four-spotted-chaser-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 934,
+    "author": "David Kaposi",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/12025737",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 12025737
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "golden-ringed-dragonfly": {
+  "photos": [
+   {
+    "file": "media/photos/golden-ringed-dragonfly-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 997,
+    "author": "Axel Gosseries",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/296470053",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 296470053
+   },
+   {
+    "file": "media/photos/golden-ringed-dragonfly-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1096,
+    "height": 1393,
+    "author": "Steve",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/46826",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 46826
+   },
+   {
+    "file": "media/photos/golden-ringed-dragonfly-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1090,
+    "author": "Anxos Romeo Barreiro",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/49846011",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 49846011
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "grass-snake": {
+  "photos": [
+   {
+    "file": "media/photos/grass-snake-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 993,
+    "author": "Andreas Eichler",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/349334990",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 349334990
+   },
+   {
+    "file": "media/photos/grass-snake-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 901,
+    "author": "Andreas Eichler",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/422665152",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 422665152
+   },
+   {
+    "file": "media/photos/grass-snake-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 787,
+    "author": "Gökçe Coşkun",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/87688606",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 87688606
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "green-hairstreak": {
+  "photos": [
+   {
+    "file": "media/photos/green-hairstreak-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1024,
+    "height": 768,
+    "author": "Paolo Mazzei",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/249654394",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 249654394
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "green-veined-white": {
+  "photos": [
+   {
+    "file": "media/photos/green-veined-white-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "joaoferreira",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/44956101",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 44956101
+   },
+   {
+    "file": "media/photos/green-veined-white-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 930,
+    "author": "qflieger",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/29182627",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 29182627
+   },
+   {
+    "file": "media/photos/green-veined-white-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1049,
+    "author": "Kai Löhr",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/68282347",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 68282347
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "grizzled-skipper": {
+  "photos": [
+   {
+    "file": "media/photos/grizzled-skipper-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1200,
+    "height": 800,
+    "author": "Walwyn",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/232523",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 232523
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "heath-fritillary": {
+  "photos": [
+   {
+    "file": "media/photos/heath-fritillary-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Mehmet Çelik",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/402288313",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 402288313
+   },
+   {
+    "file": "media/photos/heath-fritillary-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1050,
+    "height": 1400,
+    "author": "SteveM4560",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/406058324",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 406058324
+   },
+   {
+    "file": "media/photos/heath-fritillary-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "lastovka",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/254614572",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 254614572
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "high-brown-fritillary": {
+  "photos": [
+   {
+    "file": "media/photos/high-brown-fritillary-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Felix Riegel",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/455507886",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 455507886
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "holly-blue": {
+  "photos": [
+   {
+    "file": "media/photos/holly-blue-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1049,
+    "author": "iNaturalist contributor",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://www.inaturalist.org/photos/45733891",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 45733891
+   },
+   {
+    "file": "media/photos/holly-blue-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 788,
+    "author": "cassi saari",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/11612500",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 11612500
+   },
+   {
+    "file": "media/photos/holly-blue-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 934,
+    "author": "Lioneska",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/151497759",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 151497759
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "house-mouse": {
+  "photos": [
+   {
+    "file": "media/photos/house-mouse-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Ty Smith",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/451428522",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 451428522
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "keeled-skimmer": {
+  "photos": [
+   {
+    "file": "media/photos/keeled-skimmer-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "David Barros Cardona",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/607989461",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 607989461
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "large-heath": {
+  "photos": [
+   {
+    "file": "media/photos/large-heath-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Андрей Татаринов",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/31178470",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 31178470
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "large-red-damselfly": {
+  "photos": [
+   {
+    "file": "media/photos/large-red-damselfly-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "rguinness",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/128448193",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 128448193
+   },
+   {
+    "file": "media/photos/large-red-damselfly-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1080,
+    "height": 1350,
+    "author": "paulf84",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/134901628",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 134901628
+   },
+   {
+    "file": "media/photos/large-red-damselfly-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 934,
+    "author": "frankielee91",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/384663833",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 384663833
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "large-skipper": {
+  "photos": [
+   {
+    "file": "media/photos/large-skipper-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 988,
+    "author": "Marcello Consolo",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/632897",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 632897
+   },
+   {
+    "file": "media/photos/large-skipper-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "lastovka",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/251249069",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 251249069
+   },
+   {
+    "file": "media/photos/large-skipper-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1024,
+    "height": 768,
+    "author": "SteveM4560",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/244499836",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 244499836
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "large-white-faced-darter": {
+  "photos": [
+   {
+    "file": "media/photos/large-white-faced-darter-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1056,
+    "author": "marcel-silvius",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/74055709",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 74055709
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "large-white": {
+  "photos": [
+   {
+    "file": "media/photos/large-white-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "boromir",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/20630385",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 20630385
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "least-weasel": {
+  "photos": [
+   {
+    "file": "media/photos/least-weasel-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 753,
+    "author": "alexander_semenov",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/359966114",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 359966114
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "lesser-marbled-fritillary": {
+  "photos": [
+   {
+    "file": "media/photos/lesser-marbled-fritillary-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Nikolai Vladimirov",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/12309966",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 12309966
+   },
+   {
+    "file": "media/photos/lesser-marbled-fritillary-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1151,
+    "height": 921,
+    "author": "Fyodor Pudovikov",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/394447828",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 394447828
+   },
+   {
+    "file": "media/photos/lesser-marbled-fritillary-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Vladimir Bryukhov",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/173837185",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 173837185
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "lesser-purple-emperor": {
+  "photos": [
+   {
+    "file": "media/photos/lesser-purple-emperor-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1200,
+    "height": 900,
+    "author": "Ferran Turmo Gort",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/2108439",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 2108439
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "map-butterfly": {
+  "photos": [
+   {
+    "file": "media/photos/map-butterfly-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 991,
+    "author": "Ramunė Vakarė",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/217942861",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 217942861
+   },
+   {
+    "file": "media/photos/map-butterfly-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "adinie",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/252003141",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 252003141
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "marbled-white": {
+  "photos": [
+   {
+    "file": "media/photos/marbled-white-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1141,
+    "author": "Jon Mortin",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/520808",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 520808
+   },
+   {
+    "file": "media/photos/marbled-white-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Jean-Michel HAROUY",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/358978378",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 358978378
+   },
+   {
+    "file": "media/photos/marbled-white-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1240,
+    "author": "Manuel Raab",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/393843755",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 393843755
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "marsh-fritillary": {
+  "photos": [
+   {
+    "file": "media/photos/marsh-fritillary-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 958,
+    "author": "Hans Böckler",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/77374757",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 77374757
+   },
+   {
+    "file": "media/photos/marsh-fritillary-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 900,
+    "height": 606,
+    "author": "Paul Cools",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/1939246",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 1939246
+   },
+   {
+    "file": "media/photos/marsh-fritillary-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 754,
+    "height": 633,
+    "author": "Giuseppe Cagnetta",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/129762047",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 129762047
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "marsh-frog": {
+  "photos": [
+   {
+    "file": "media/photos/marsh-frog-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Ioana Mita",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/11067279",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 11067279
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "mazarine-blue": {
+  "photos": [
+   {
+    "file": "media/photos/mazarine-blue-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "purperlibel",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/9680962",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 9680962
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "meadow-brown": {
+  "photos": [
+   {
+    "file": "media/photos/meadow-brown-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1200,
+    "height": 900,
+    "author": "Ferran Turmo Gort",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/3803184",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 3803184
+   },
+   {
+    "file": "media/photos/meadow-brown-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1186,
+    "author": "gailhampshire",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/3803186",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 3803186
+   },
+   {
+    "file": "media/photos/meadow-brown-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1067,
+    "height": 800,
+    "author": "adinie",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/183617536",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 183617536
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "muskrat": {
+  "photos": [
+   {
+    "file": "media/photos/muskrat-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 934,
+    "author": "earnoodles",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/256161131",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 256161131
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "nathusius-pipistrelle": {
+  "photos": [
+   {
+    "file": "media/photos/nathusius-pipistrelle-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Yuzefovich Alexander",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/527742346",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 527742346
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "northern-pike": {
+  "photos": [
+   {
+    "file": "media/photos/northern-pike-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Frédéric ANDRE",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/720194889",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 720194889
+   },
+   {
+    "file": "media/photos/northern-pike-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1000,
+    "height": 667,
+    "author": "Dirk Godlinski",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/52509343",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 52509343
+   },
+   {
+    "file": "media/photos/northern-pike-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Pierre Corbrion",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/438176193",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 438176193
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "orange-tip": {
+  "photos": [
+   {
+    "file": "media/photos/orange-tip-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1200,
+    "height": 801,
+    "author": "Felipe Hidalgo",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/118125338",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 118125338
+   },
+   {
+    "file": "media/photos/orange-tip-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1051,
+    "author": "Chuangzao",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/386324236",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 386324236
+   },
+   {
+    "file": "media/photos/orange-tip-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1050,
+    "height": 1400,
+    "author": "iNaturalist contributor",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://www.inaturalist.org/photos/71468161",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 71468161
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "painted-lady": {
+  "photos": [
+   {
+    "file": "media/photos/painted-lady-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1319,
+    "height": 954,
+    "author": "roy pilcher",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/9506438",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 9506438
+   },
+   {
+    "file": "media/photos/painted-lady-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1174,
+    "height": 1400,
+    "author": "Steven Mlodinow",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/3015965",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 3015965
+   },
+   {
+    "file": "media/photos/painted-lady-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1152,
+    "author": "Eric Hough",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/67123407",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 67123407
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "pale-clouded-yellow": {
+  "photos": [
+   {
+    "file": "media/photos/pale-clouded-yellow-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 923,
+    "author": "Cordula Bernert",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/32496207",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 32496207
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "peacock-butterfly": {
+  "photos": [
+   {
+    "file": "media/photos/peacock-butterfly-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1212,
+    "author": "S. Rae",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/4710619",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 4710619
+   },
+   {
+    "file": "media/photos/peacock-butterfly-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1200,
+    "height": 1200,
+    "author": "Ouwesok",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/4710621",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 4710621
+   },
+   {
+    "file": "media/photos/peacock-butterfly-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Robbin D. Knapp",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/6939319",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 6939319
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "pearl-bordered-fritillary": {
+  "photos": [
+   {
+    "file": "media/photos/pearl-bordered-fritillary-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Chris Cooper",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/4002502",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 4002502
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "pool-frog": {
+  "photos": [
+   {
+    "file": "media/photos/pool-frog-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 935,
+    "author": "Dmitry Kulakov",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/53523328",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 53523328
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "purple-emperor": {
+  "photos": [
+   {
+    "file": "media/photos/purple-emperor-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1033,
+    "author": "Luca Boscain",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/309298602",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 309298602
+   },
+   {
+    "file": "media/photos/purple-emperor-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 936,
+    "author": "Gilles San Martin",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/931516",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 931516
+   },
+   {
+    "file": "media/photos/purple-emperor-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1280,
+    "height": 853,
+    "author": "Dominik Hofer",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/931513",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 931513
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "pygmy-damselfly": {
+  "photos": [
+   {
+    "file": "media/photos/pygmy-damselfly-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1200,
+    "height": 899,
+    "author": "Vladimir Bryukhov",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/56022048",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 56022048
+   },
+   {
+    "file": "media/photos/pygmy-damselfly-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Herbert Stadelmann",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/347763030",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 347763030
+   },
+   {
+    "file": "media/photos/pygmy-damselfly-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 788,
+    "author": "eugenekir",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/387919279",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 387919279
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "rainbow-trout": {
+  "photos": [
+   {
+    "file": "media/photos/rainbow-trout-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Vince Golder",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/425305836",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 425305836
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "red-admiral": {
+  "photos": [
+   {
+    "file": "media/photos/red-admiral-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1045,
+    "author": "Gilles San Martin",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/53928483",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 53928483
+   },
+   {
+    "file": "media/photos/red-admiral-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1295,
+    "height": 1400,
+    "author": "Shirley Zundell",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/376647594",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 376647594
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "red-eyed-damselfly": {
+  "photos": [
+   {
+    "file": "media/photos/red-eyed-damselfly-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 992,
+    "author": "Ramunė Vakarė",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/199596006",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 199596006
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "red-fox": {
+  "photos": [
+   {
+    "file": "media/photos/red-fox-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 932,
+    "author": "Joanne Muis Redwood",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/6568074",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 6568074
+   },
+   {
+    "file": "media/photos/red-fox-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 931,
+    "author": "James Logan",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/212643682",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 212643682
+   },
+   {
+    "file": "media/photos/red-fox-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1326,
+    "author": "morganfbs",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/15458580",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 15458580
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/red-fox.mp3",
+   "sonogram": "media/sono/red-fox.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Misha Zitser",
+   "licence": "CC BY-NC 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "source": "https://www.inaturalist.org/observations/338375241",
+   "sourceName": "iNaturalist",
+   "excerpt": true
+  }
+ },
+ "red-squirrel": {
+  "photos": [
+   {
+    "file": "media/photos/red-squirrel-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Rhododendrites",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/462357539",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 462357539
+   },
+   {
+    "file": "media/photos/red-squirrel-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1234,
+    "author": "hedera.baltica",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/462357532",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 462357532
+   },
+   {
+    "file": "media/photos/red-squirrel-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Blondinrikard Fröberg",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/178305326",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 178305326
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "ringlet": {
+  "photos": [
+   {
+    "file": "media/photos/ringlet-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 948,
+    "author": "Didier",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/20396",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 20396
+   },
+   {
+    "file": "media/photos/ringlet-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Felix Riegel",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/65036374",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 65036374
+   },
+   {
+    "file": "media/photos/ringlet-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1001,
+    "author": "robinwhistles",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/217722153",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 217722153
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "roe-deer": {
+  "photos": [
+   {
+    "file": "media/photos/roe-deer-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 814,
+    "author": "romanvrbicek",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/148547129",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 148547129
+   },
+   {
+    "file": "media/photos/roe-deer-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Felipe Hidalgo",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/172458795",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 172458795
+   },
+   {
+    "file": "media/photos/roe-deer-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Lioneska",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/90957396",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 90957396
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/roe-deer.mp3",
+   "sonogram": "media/sono/roe-deer.webp",
+   "duration": 9.33,
+   "maxHz": 11000,
+   "author": "roxane",
+   "licence": "CC BY-NC 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "source": "https://www.inaturalist.org/observations/235173470",
+   "sourceName": "iNaturalist",
+   "excerpt": true
+  }
+ },
+ "rudd": {
+  "photos": [
+   {
+    "file": "media/photos/rudd-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Iidkk",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/351728711",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 351728711
+   },
+   {
+    "file": "media/photos/rudd-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Hubert Szczygieł",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/66844672",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 66844672
+   },
+   {
+    "file": "media/photos/rudd-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Emőke Dénes",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/187382879",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 187382879
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "ruddy-darter": {
+  "photos": [
+   {
+    "file": "media/photos/ruddy-darter-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1103,
+    "author": "Hennadii Tarasenko",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/148342913",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 148342913
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "sand-lizard": {
+  "photos": [
+   {
+    "file": "media/photos/sand-lizard-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "klausalix",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/343743366",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 343743366
+   },
+   {
+    "file": "media/photos/sand-lizard-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "frankielee91",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/41766254",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 41766254
+   },
+   {
+    "file": "media/photos/sand-lizard-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Andrzej Oleksa",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/75511707",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 75511707
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "scarce-chaser": {
+  "photos": [
+   {
+    "file": "media/photos/scarce-chaser-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 800,
+    "height": 638,
+    "author": "iNaturalist contributor",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://www.inaturalist.org/photos/26051021",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 26051021
+   },
+   {
+    "file": "media/photos/scarce-chaser-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 900,
+    "height": 600,
+    "author": "elisabraz",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/59997493",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 59997493
+   },
+   {
+    "file": "media/photos/scarce-chaser-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Mauro Doffria",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/41248070",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 41248070
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "scarce-large-blue": {
+  "photos": [
+   {
+    "file": "media/photos/scarce-large-blue-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 876,
+    "author": "Christoph Moning",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/60476930",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 60476930
+   },
+   {
+    "file": "media/photos/scarce-large-blue-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 991,
+    "height": 1400,
+    "author": "Ramunė Vakarė",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/181519876",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 181519876
+   },
+   {
+    "file": "media/photos/scarce-large-blue-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Daniel Buczkiewicz",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/709600056",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 709600056
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "scarlet-darter": {
+  "photos": [
+   {
+    "file": "media/photos/scarlet-darter-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Erland Refling Nielsen",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/539212346",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 539212346
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "scotch-argus": {
+  "photos": [
+   {
+    "file": "media/photos/scotch-argus-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1000,
+    "author": "Marcello Consolo",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/477034",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 477034
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "siberian-winter-damsel": {
+  "photos": [
+   {
+    "file": "media/photos/siberian-winter-damsel-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 940,
+    "author": "Ewa Rauner-Bułczyńska",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/115287523",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 115287523
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "silver-studded-blue": {
+  "photos": [
+   {
+    "file": "media/photos/silver-studded-blue-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Joey Bom",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/247677773",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 247677773
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "silver-washed-fritillary": {
+  "photos": [
+   {
+    "file": "media/photos/silver-washed-fritillary-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "frahome",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/108029619",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 108029619
+   },
+   {
+    "file": "media/photos/silver-washed-fritillary-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Mikael Nyman",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/90444620",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 90444620
+   },
+   {
+    "file": "media/photos/silver-washed-fritillary-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 934,
+    "author": "lucianoarp",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/109232125",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 109232125
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "slow-worm": {
+  "photos": [
+   {
+    "file": "media/photos/slow-worm-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "royc614",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/85497911",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 85497911
+   },
+   {
+    "file": "media/photos/slow-worm-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1073,
+    "author": "Shreybae",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/399111939",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 399111939
+   },
+   {
+    "file": "media/photos/slow-worm-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1367,
+    "height": 1400,
+    "author": "Shreybae",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/399112141",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 399112141
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "small-copper": {
+  "photos": [
+   {
+    "file": "media/photos/small-copper-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1024,
+    "height": 683,
+    "author": "scarabaeus_58",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/9450",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 9450
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "small-heath": {
+  "photos": [
+   {
+    "file": "media/photos/small-heath-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1041,
+    "author": "Michael Bierbaumer",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/288879133",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 288879133
+   },
+   {
+    "file": "media/photos/small-heath-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Felix Riegel",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/435693436",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 435693436
+   },
+   {
+    "file": "media/photos/small-heath-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1327,
+    "author": "Kostas Zontanos",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/11650094",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 11650094
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "small-pearl-bordered-fritillary": {
+  "photos": [
+   {
+    "file": "media/photos/small-pearl-bordered-fritillary-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Jani Vastamäki",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/392532337",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 392532337
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "small-pincertail": {
+  "photos": [
+   {
+    "file": "media/photos/small-pincertail-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 900,
+    "height": 675,
+    "author": "Alenka Mihoric",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/126761045",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 126761045
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "small-tortoiseshell": {
+  "photos": [
+   {
+    "file": "media/photos/small-tortoiseshell-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1049,
+    "author": "Jörg Hempel",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/460765",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 460765
+   },
+   {
+    "file": "media/photos/small-tortoiseshell-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1237,
+    "author": "Thomas Bresson",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/1013218",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 1013218
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "small-white": {
+  "photos": [
+   {
+    "file": "media/photos/small-white-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 896,
+    "author": "Liu JimFood",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/28420401",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 28420401
+   },
+   {
+    "file": "media/photos/small-white-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1024,
+    "height": 768,
+    "author": "Ryszard",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/360944059",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 360944059
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "small-whiteface": {
+  "photos": [
+   {
+    "file": "media/photos/small-whiteface-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1049,
+    "author": "Gilles San Martin",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/399996717",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 399996717
+   },
+   {
+    "file": "media/photos/small-whiteface-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Mirko Tomasi",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/78519360",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 78519360
+   },
+   {
+    "file": "media/photos/small-whiteface-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1400,
+    "author": "Jakob Neuenschwander",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/523317523",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 523317523
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "smooth-newt": {
+  "photos": [
+   {
+    "file": "media/photos/smooth-newt-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1214,
+    "height": 809,
+    "author": "Vit Lukas",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/125432817",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 125432817
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "sooty-copper": {
+  "photos": [
+   {
+    "file": "media/photos/sooty-copper-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1024,
+    "height": 683,
+    "author": "Jose Delgar",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/339026",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 339026
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "southern-hawker": {
+  "photos": [
+   {
+    "file": "media/photos/southern-hawker-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1019,
+    "author": "Mateusz Sowiński",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/246998696",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 246998696
+   },
+   {
+    "file": "media/photos/southern-hawker-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 933,
+    "height": 1400,
+    "author": "Erland Refling Nielsen",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/243801941",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 243801941
+   },
+   {
+    "file": "media/photos/southern-hawker-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1050,
+    "height": 1400,
+    "author": "tontonyoshi",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/214442686",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 214442686
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "southern-skimmer": {
+  "photos": [
+   {
+    "file": "media/photos/southern-skimmer-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Dragonfyre",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/303770177",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 303770177
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "southern-small-white": {
+  "photos": [
+   {
+    "file": "media/photos/southern-small-white-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1000,
+    "author": "Marcello Consolo",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/1147781",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 1147781
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "spearhead-bluet": {
+  "photos": [
+   {
+    "file": "media/photos/spearhead-bluet-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1000,
+    "height": 667,
+    "author": "Erland Refling Nielsen",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/122239011",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 122239011
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "speckled-wood": {
+  "photos": [
+   {
+    "file": "media/photos/speckled-wood-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Katja Schulz",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/139070",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 139070
+   },
+   {
+    "file": "media/photos/speckled-wood-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 987,
+    "author": "Michael Bierbaumer",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/493397355",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 493397355
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "starnberg-whitefish": {
+  "photos": [
+   {
+    "file": "media/photos/starnberg-whitefish-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 932,
+    "author": "Thomas Menut",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/269516751",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 269516751
+   },
+   {
+    "file": "media/photos/starnberg-whitefish-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 508,
+    "author": "mikkel65",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/112154426",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 112154426
+   },
+   {
+    "file": "media/photos/starnberg-whitefish-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 919,
+    "author": "Thomas Menut",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/269516773",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 269516773
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "stoat": {
+  "photos": [
+   {
+    "file": "media/photos/stoat-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 934,
+    "author": "あるたるふ",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/629743085",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 629743085
+   },
+   {
+    "file": "media/photos/stoat-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 934,
+    "author": "Manuel Raab",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/716539016",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 716539016
+   },
+   {
+    "file": "media/photos/stoat-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Diego González Dopico",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/489011335",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 489011335
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "stone-loach": {
+  "photos": [
+   {
+    "file": "media/photos/stone-loach-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1024,
+    "height": 683,
+    "author": "Ilya Burylov",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/238072903",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 238072903
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "swallowtail": {
+  "photos": [
+   {
+    "file": "media/photos/swallowtail-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Martin Grimm",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/84864834",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 84864834
+   },
+   {
+    "file": "media/photos/swallowtail-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1000,
+    "author": "Marcello Consolo",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/1317606",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 1317606
+   },
+   {
+    "file": "media/photos/swallowtail-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "qflieger",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/44539948",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 44539948
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "tench": {
+  "photos": [
+   {
+    "file": "media/photos/tench-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Manuel Raab",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/215013779",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 215013779
+   },
+   {
+    "file": "media/photos/tench-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 788,
+    "author": "Bradley Rasmussen",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/15103391",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 15103391
+   },
+   {
+    "file": "media/photos/tench-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Manuel Raab",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/215013747",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 215013747
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "three-spined-stickleback": {
+  "photos": [
+   {
+    "file": "media/photos/three-spined-stickleback-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1200,
+    "height": 800,
+    "author": "Riccardo Novaga",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/244775846",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 244775846
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "vagrant-darter": {
+  "photos": [
+   {
+    "file": "media/photos/vagrant-darter-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 934,
+    "author": "Jörg Hempel",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://www.inaturalist.org/photos/215742",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 215742
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "variable-damselfly": {
+  "photos": [
+   {
+    "file": "media/photos/variable-damselfly-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1000,
+    "height": 667,
+    "author": "Erland Refling Nielsen",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/5570600",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 5570600
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "wels-catfish": {
+  "photos": [
+   {
+    "file": "media/photos/wels-catfish-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 788,
+    "author": "Manuel Raab",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/215559806",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 215559806
+   },
+   {
+    "file": "media/photos/wels-catfish-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "cleeb",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/102955453",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 102955453
+   },
+   {
+    "file": "media/photos/wels-catfish-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 954,
+    "author": "Lupoli Roland",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/33001707",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 33001707
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "western-clubtail": {
+  "photos": [
+   {
+    "file": "media/photos/western-clubtail-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1200,
+    "height": 800,
+    "author": "Nicolas HELITAS",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/346522282",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 346522282
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "whiskered-bat": {
+  "photos": [
+   {
+    "file": "media/photos/whiskered-bat-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Sylvain Eichhorn",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://www.inaturalist.org/photos/536697842",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 536697842
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "white-bream": {
+  "photos": [
+   {
+    "file": "media/photos/white-bream-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 776,
+    "author": "Jörg Freyhof",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/398150962",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 398150962
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "white-legged-damselfly": {
+  "photos": [
+   {
+    "file": "media/photos/white-legged-damselfly-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1050,
+    "author": "Matthieu Gauvain",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/60541411",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 60541411
+   },
+   {
+    "file": "media/photos/white-legged-damselfly-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 881,
+    "author": "redhat",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/8550065",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 8550065
+   },
+   {
+    "file": "media/photos/white-legged-damselfly-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 1334,
+    "author": "Mishanook",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/47456765",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 47456765
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "willow-emerald-damselfly": {
+  "photos": [
+   {
+    "file": "media/photos/willow-emerald-damselfly-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Leo and Davide Berton",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/34125084",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 34125084
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "wood-mouse": {
+  "photos": [
+   {
+    "file": "media/photos/wood-mouse-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "naturpel",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/12424244",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 12424244
+   },
+   {
+    "file": "media/photos/wood-mouse-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1003,
+    "height": 1319,
+    "author": "Tom",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/590320226",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 590320226
+   },
+   {
+    "file": "media/photos/wood-mouse-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1080,
+    "height": 720,
+    "author": "tandri",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/273137774",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 273137774
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "yellow-bellied-toad": {
+  "photos": [
+   {
+    "file": "media/photos/yellow-bellied-toad-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Manuel Raab",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/401577730",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 401577730
+   },
+   {
+    "file": "media/photos/yellow-bellied-toad-2",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 800,
+    "height": 600,
+    "author": "Paolo Mazzei",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/43905242",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 43905242
+   },
+   {
+    "file": "media/photos/yellow-bellied-toad-3",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1000,
+    "height": 670,
+    "author": "Guillaume Labeyrie",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/241091396",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 241091396
+   }
+  ],
+  "plate": null,
+  "audio": {
+   "file": "media/audio/yellow-bellied-toad.mp3",
+   "sonogram": "media/sono/yellow-bellied-toad.webp",
+   "duration": 18,
+   "maxHz": 11000,
+   "author": "Jakob Fahr",
+   "licence": "CC BY-NC 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "source": "https://www.inaturalist.org/observations/128865596",
+   "sourceName": "iNaturalist",
+   "excerpt": true
+  }
+ },
+ "yellow-necked-mouse": {
+  "photos": [
+   {
+    "file": "media/photos/yellow-necked-mouse-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1400,
+    "height": 933,
+    "author": "Martin Grimm",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/5014026",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 5014026
+   }
+  ],
+  "plate": null,
+  "audio": null
+ },
+ "yellow-spotted-emerald": {
+  "photos": [
+   {
+    "file": "media/photos/yellow-spotted-emerald-1",
+    "widths": [
+     350,
+     700,
+     1400
+    ],
+    "width": 1200,
+    "height": 800,
+    "author": "Lukas Thiess",
+    "licence": "CC BY-NC 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://www.inaturalist.org/photos/606987173",
+    "sourceName": "iNaturalist",
+    "inatPhotoId": 606987173
+   }
+  ],
+  "plate": null,
+  "audio": null
  }
 }

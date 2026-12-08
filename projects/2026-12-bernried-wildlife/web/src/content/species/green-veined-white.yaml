@@ -1,0 +1,40 @@
+group: butterfly
+names:
+  en: Green-veined White
+  de: Grünaderweißling
+  deLiteral: green-vein white
+  dePronunciation: GRUEN-ah-der-vice-ling
+  scientific: Pieris napi
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Pieridae
+  familyCommon: Whites and yellows
+  genus: Pieris
+habitats: [meadow, forest]
+status: resident
+statusNote: Two to three generations, flying from April to September.
+size:
+  lengthCm: [1.8, 2]
+  wingspanCm: [3.5, 4.5]
+phenology:
+  present: [4, 5, 6, 7, 8, 9]
+  peak: [5, 7]
+  breeding: [5, 6, 7, 8]
+  voice: []
+  passage: []
+text:
+  recognise: Like the small white above, but the underside of the hindwing has its veins lined with grey-green scales.
+  find: In damp meadows, along streams and woodland edges, more than in gardens. Common from April to September in the park and on the meadows south of the village.
+  fact: Males scent the air with a lemon-like perfume from special wing scales during courtship.
+spots:
+  - place: osterseen
+    note: In the damp meadows around the lakes.
+  - place: seeshaupt
+    note: Along the meadows by the southern bay.
+sources:
+  - title: "Wikipedia: Green-veined White"
+    url: https://en.wikipedia.org/wiki/Pieris_napi
+  - title: "GBIF: Pieris napi, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1920494

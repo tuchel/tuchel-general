@@ -1,0 +1,38 @@
+group: fish
+names:
+  en: Wels Catfish
+  de: Wels
+  dePronunciation: VELS
+  scientific: Silurus glanis
+taxonomy:
+  kingdom: Animalia
+  class: Actinopterygii
+  order: Siluriformes
+  family: Siluridae
+  familyCommon: Sheatfishes
+  genus: Silurus
+habitats: [lake, reed]
+status: resident
+statusNote: Here all year. Spawns in early summer in warm, weedy shallows.
+size:
+  lengthCm: [80, 250]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [6, 7, 8]
+  breeding: [5, 6]
+  voice: []
+  passage: []
+text:
+  recognise: A huge, scaleless fish with a broad flat head, tiny eyes, a wide mouth with two long barbels above and four short ones below, and a long anal fin.
+  find: In warm, shallow bays in summer, mostly at night. It is very rarely seen, though large fish are caught in the lake now and then.
+  fact: The wels is Europe's largest freshwater fish and can exceed two meters. Warmer summers suit it, and it is becoming more common in Bavarian lakes.
+spots:
+  - place: karpfenwinkel
+    note: In the warm shallow bay on summer nights.
+  - place: seeshaupt
+    note: In the shallows of the southern bay.
+sources:
+  - title: "Wikipedia: Wels Catfish"
+    url: https://en.wikipedia.org/wiki/Silurus_glanis
+  - title: "GBIF: Silurus glanis, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2337607

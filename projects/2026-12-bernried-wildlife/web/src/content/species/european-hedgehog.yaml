@@ -1,0 +1,39 @@
+group: mammal
+names:
+  en: European Hedgehog
+  de: Igel
+  dePronunciation: EE-gel
+  scientific: Erinaceus europaeus
+taxonomy:
+  kingdom: Animalia
+  class: Mammalia
+  order: Erinaceomorpha
+  family: Erinaceidae
+  familyCommon: Hedgehogs
+  genus: Erinaceus
+habitats: [park, meadow]
+status: resident
+statusNote: Active from April to October; hibernates through the winter in a nest of leaves.
+size:
+  lengthCm: [20, 30]
+phenology:
+  present: [4, 5, 6, 7, 8, 9, 10]
+  peak: [5, 9]
+  breeding: [6, 7, 8, 9]
+  voice: []
+  passage: []
+text:
+  recognise: A round brown animal covered in about 6,000 spines, with a pointed snout and small dark eyes. It rolls into a ball when alarmed. Snuffles and snorts loudly as it hunts.
+  find: In village gardens, hedges and the edges of the park, out after dusk. September is a good month, when young hedgehogs are out feeding hard before winter.
+  fact: The Bavarian Red List now puts the hedgehog on its early-warning list. Gardens with a gap in the fence, a leaf pile and no slug pellets help it more than anything else.
+voiceNote: Snuffling, snorting and, from courting pairs, a loud puffing.
+spots:
+  - place: karpfenwinkel
+    note: Along the hedges and meadow edges north of the village.
+  - place: kloster
+    note: Hunts in the village gardens after dark.
+sources:
+  - title: "Wikipedia: European Hedgehog"
+    url: https://en.wikipedia.org/wiki/Erinaceus_europaeus
+  - title: "GBIF: Erinaceus europaeus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5219616

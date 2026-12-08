@@ -1,0 +1,33 @@
+group: mammal
+tier: brief
+names:
+  en: House Mouse
+  de: Hausmaus
+  deLiteral: house mouse
+  dePronunciation: HOWS-mows
+  scientific: Mus musculus
+taxonomy:
+  kingdom: Animalia
+  class: Mammalia
+  order: Rodentia
+  family: Muridae
+  familyCommon: Old World mice and rats
+  genus: Mus
+habitats: [meadow]
+status: resident
+statusNote: Here all year in and around buildings.
+size:
+  lengthCm: [7, 10]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: Grey-brown, with a long scaly tail and a musty smell. It lives almost only in and around buildings, farms and barns, and follows people wherever they settle. In Bavaria it is less common than it once was on farms.
+sources:
+  - title: "Wikipedia: House Mouse"
+    url: https://en.wikipedia.org/wiki/Mus_musculus
+  - title: "GBIF: Mus musculus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/7429082

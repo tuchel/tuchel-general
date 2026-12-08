@@ -1,0 +1,40 @@
+group: dragonfly
+names:
+  en: Emperor Dragonfly
+  de: Große Königslibelle
+  deLiteral: great king dragonfly
+  dePronunciation: GROH-seh KER-nikhs-lee-bel-eh
+  scientific: Anax imperator
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Aeshnidae
+  familyCommon: Hawkers and emperors
+  genus: Anax
+habitats: [lake, reed]
+status: resident
+statusNote: Flies from June to August.
+size:
+  lengthCm: [6.6, 8.4]
+  wingspanCm: [9.5, 11]
+phenology:
+  present: [5, 6, 7, 8]
+  peak: [6, 7]
+  breeding: [6, 7, 8]
+  voice: []
+  passage: []
+text:
+  recognise: "One of the largest dragonflies in Europe: an apple-green thorax and a sky-blue abdomen (green in females) with a black line down the back."
+  find: Patrolling tirelessly over ponds and sheltered bays at head height, rarely settling. It even eats its prey in flight.
+  fact: An emperor can fly at over 30 kilometers per hour and catches insects as large as butterflies and other dragonflies.
+spots:
+  - place: osterseen
+    note: Patrols over the moor lakes.
+  - place: nussberger
+    note: Patrols over the pond.
+sources:
+  - title: "Wikipedia: Emperor (dragonfly)"
+    url: https://en.wikipedia.org/wiki/Anax_imperator
+  - title: "GBIF: Anax imperator, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5051775

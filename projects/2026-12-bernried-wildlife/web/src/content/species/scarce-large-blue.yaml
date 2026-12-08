@@ -1,0 +1,40 @@
+group: butterfly
+names:
+  en: Scarce Large Blue
+  de: Heller Wiesenknopf-Ameisenbläuling
+  deLiteral: pale burnet ant blue
+  dePronunciation: HEL-er VEE-zen-knopf AH-mize-en-BLOY-ling
+  scientific: Phengaris teleius
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Lycaenidae
+  familyCommon: Gossamer-winged butterflies
+  genus: Phengaris
+habitats: [meadow, reed]
+status: resident
+statusNote: One generation, flying in July. Listed as endangered in Bavaria.
+size:
+  lengthCm: [1.6, 1.8]
+  wingspanCm: [3.2, 3.8]
+phenology:
+  present: [6, 7, 8]
+  peak: [7]
+  breeding: [7, 8]
+  voice: []
+  passage: []
+text:
+  recognise: Pale silvery blue above with a row of black dots and a dark border. The underside is pale grey-brown with black spots.
+  find: Only in wet meadows with great burnet, where the dark red flower heads are its nursery. Mowing dates decide whether a colony survives.
+  fact: Its caterpillar starts on great burnet flower heads, then drops off and fools a red ant into carrying it into its nest, where it eats the ant grubs.
+spots:
+  - place: filz
+    note: In the wet meadows with great burnet.
+  - place: osterseen
+    note: In the fen meadows.
+sources:
+  - title: "Wikipedia: Scarce Large Blue"
+    url: https://en.wikipedia.org/wiki/Phengaris_teleius
+  - title: "GBIF: Phengaris teleius, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/4535172

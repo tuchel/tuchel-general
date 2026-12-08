@@ -1,0 +1,41 @@
+group: mammal
+names:
+  en: Red Squirrel
+  de: Eichhörnchen
+  deNote: Bavarians often say Oachkatzl, "oak cat"; the standard German name is older than its look suggests and has nothing certain to do with oaks.
+  dePronunciation: EYE-sh-hern-shen
+  scientific: Sciurus vulgaris
+taxonomy:
+  kingdom: Animalia
+  class: Mammalia
+  order: Rodentia
+  family: Sciuridae
+  familyCommon: Squirrels
+  genus: Sciurus
+habitats: [park, forest]
+status: resident
+statusNote: Here all year. It does not hibernate, but stays in its nest through the coldest days.
+size:
+  lengthCm: [18, 25]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [9, 10]
+  breeding: [3, 4, 5, 6, 7, 8]
+  voice: []
+  passage: []
+text:
+  recognise: Fox-red to almost black above, always white below, with a long bushy tail and ear tufts that are longest in winter. Around Bernried dark brown animals are as common as bright red ones.
+  find: In the old trees of the Bernrieder Park and the Höhenried estate, and in any conifer wood. Autumn is the easy season, when squirrels cross lawns and paths burying nuts and cones.
+  fact: A squirrel buries thousands of nuts and seeds each autumn and finds most of them again by memory and smell. The ones it forgets are how many oaks and hazels get planted.
+spots:
+  - place: buchheim
+    note: Common in the old park trees around the museum.
+  - place: park
+    note: Runs through the veteran oaks and beeches.
+  - place: karpfenwinkel
+    note: In the trees along the shore path to the reserve.
+sources:
+  - title: "Wikipedia: Red Squirrel"
+    url: https://en.wikipedia.org/wiki/Sciurus_vulgaris
+  - title: "GBIF: Sciurus vulgaris, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/8211070

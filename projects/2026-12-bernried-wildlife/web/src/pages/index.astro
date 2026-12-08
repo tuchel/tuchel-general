@@ -2,13 +2,15 @@
 import Base from '../layouts/Base.astro';
 import Scene from '../components/Scene.astro';
 import SpeciesCard from '../components/SpeciesCard.astro';
-import { allSpecies, isFull, url } from '../lib/site';
+import { allSpecies, isFull, url, GROUPS, countLabel } from '../lib/site';
 import { habitats } from '../data/habitats';
 const species = await allSpecies();
 const regulars = species.filter(isFull);
 // The birds drawn on the plate, and the journal entry each one opens.
 const cast = ([['.kingfisher', 'common-kingfisher'], ['.heron', 'grey-heron'], ['.swan-a', 'mute-swan'], ['.swan-b', 'mute-swan'], ['.grebe', 'great-crested-grebe'], ['.woodpecker', 'great-spotted-woodpecker'], ['.kite', 'red-kite'], ['.post-gull', 'black-headed-gull'], ['.raft', 'tufted-duck']] as const)
   .map(([sel, id]) => { const b = species.find((x) => x.id === id); return b && { sel, id, en: b.names.en, de: b.names.de, audio: b.audio ? url(b.audio.file) : '' }; }).filter(Boolean);
+const groups = GROUPS.map((g) => ({ ...g, n: species.filter((s) => s.group === g.id).length })).filter((g) => g.n);
+const list = (xs: string[]) => xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
 const count = (id: string) => regulars.filter((s) => s.habitats.includes(id as any)).length;
 ---
 <Base current="home">
@@ -16,7 +18,7 @@ const count = (id: string) => regulars.filter((s) => s.habitats.includes(id as a
     <div class="phone-title">
       <p class="label">Plate I · Bernried am Starnberger See</p>
       <h1>The Lakeshore</h1>
-      <p class="sub">A field journal of the birds between reed and oak, lake and Alps.</p>
+      <p class="sub">A field journal of the wildlife between reed and oak, lake and Alps.</p>
     </div>
     <div class="scene-scroll">
       <div class="scene-box">
@@ -26,7 +28,7 @@ const count = (id: string) => regulars.filter((s) => s.habitats.includes(id as a
         <div class="scene-title">
           <p class="label">Plate I · Bernried am Starnberger See</p>
           <h1>The Lakeshore</h1>
-          <p class="sub">A field journal of the birds between reed and oak, lake and Alps.<span class="cta"><br />Choose a place on the plate and wander in.</span></p>
+          <p class="sub">A field journal of the wildlife between reed and oak, lake and Alps.<span class="cta"><br />Choose a place on the plate and wander in.</span></p>
         </div>
         <div class="bird-card" data-bird-card hidden>
           <a data-bird-link href={url('species/')}><b data-bird-en></b><i lang="de" data-bird-de></i><span class="label">Open its entry</span></a>
@@ -47,12 +49,15 @@ const count = (id: string) => regulars.filter((s) => s.habitats.includes(id as a
     <p class="swipe label" aria-hidden="true"><span>←</span> Swipe to wander the plate <span>→</span></p>
   </section>
 
-  <p class="wrap intro">The birds of Bernried's shore on the Starnberger See: {regulars.length} regular species and {species.length - regulars.length} rarer visitors, each with its German name, its voice and its calendar. <a href={url('species/')}>Leaf through all {species.length}</a></p>
+  <p class="wrap intro">The animals of Bernried's shore on the Starnberger See: {list(groups.map((g) => countLabel(g.n, g.id)))}, each with its German name, its year and its places. <a href={url('species/')}>Leaf through all {species.length}</a></p>
+  <nav class="wrap groups" aria-label="Animal groups">
+    {groups.map((g) => <a href={url('species/') + `?group=${g.id}&order=common`}><b>{g.label}</b><i lang="de">{g.de}</i><span class="label">{g.n}</span></a>)}
+  </nav>
 
   <section class="wrap section" data-calendar data-teaser>
     <div class="section-head">
       <h2>Around <span data-month-name>this month</span></h2>
-      <a class="more" href={url('species/')}>All birds, in season order</a>
+      <a class="more" href={url('species/')}>All animals, in season order</a>
     </div>
     <ul class="card-grid teaser">
       {regulars.map((s) => <li hidden><SpeciesCard species={s} /></li>)}
@@ -77,8 +82,8 @@ const count = (id: string) => regulars.filter((s) => s.habitats.includes(id as a
         <div>
           <span class="label">Also in the journal</span>
           <ul>
-            <li><a href={url('species/')}>All {species.length} species</a><span>The full index, by name, family or habitat.</span></li>
-            <li><a href={url('bavaria/')}>Bavaria map</a><span>Where each bird has been recorded across the state.</span></li>
+            <li><a href={url('species/') + '?order=common'}>All {species.length} species</a><span>The full journal, from the commonest to the rarest.</span></li>
+            <li><a href={url('bavaria/')}>Bavaria map</a><span>Where each animal has been recorded across the state.</span></li>
             <li><a href={url('tree/')}>Family tree</a><span>Who is related to whom, from order down to species.</span></li>
           </ul>
         </div>
@@ -88,6 +93,12 @@ const count = (id: string) => regulars.filter((s) => s.habitats.includes(id as a
 </Base>
 
 <style>
+  .groups { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 0.6rem; margin-top: 0.2rem; margin-bottom: 0.6rem; }
+  .groups a { display: inline-flex; align-items: baseline; gap: 0.45rem; padding: 0.3rem 0.85rem 0.35rem; border: 1px solid var(--rule); border-radius: 999px; text-decoration: none; color: var(--ink); background: color-mix(in srgb, var(--paper-light) 60%, transparent); transition: border-color 0.2s, background 0.2s; }
+  .groups a:hover { border-color: var(--rust-deep); background: var(--paper-light); }
+  .groups b { font-family: var(--display); font-weight: 600; font-size: 1.05rem; }
+  .groups i { font-family: var(--display); color: var(--rust-deep); font-size: 0.95rem; }
+  .groups .label { font-size: 0.6rem; }
   .scene { position: relative; border-bottom: 1px solid var(--rule); background: #efe4cb; overflow: hidden; }
   .scene-box { position: relative; width: min(100vw, calc((100vh - 4.6rem) * 16 / 9)); min-width: min(100vw, 60rem); aspect-ratio: 16 / 9; margin-inline: auto; overflow: hidden; container-type: inline-size; --fade: min(7rem, max(0px, (100vw - (100vh - 4.6rem) * 16 / 9) / 2)); }
   /* Until the plate's script arrives the layers wait unseen, so the plate assembles once instead of

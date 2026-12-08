@@ -1,27 +1,29 @@
 ---
 import Base from '../layouts/Base.astro';
 import SpeciesCard from '../components/SpeciesCard.astro';
-import { allSpecies, isFull, url } from '../lib/site';
+import { allSpecies, isFull, url, GROUPS } from '../lib/site';
 import { MONTHS, MONTHS_SHORT, MONTHS_DE } from '../data/habitats';
 const all = await allSpecies();
 const species = all.filter(isFull);
 const brief = all.filter((s) => !isFull(s));
+const groups = GROUPS.filter((g) => all.some((s) => s.group === g.id));
 const notes = [
-  'The lake is at its fullest. Rafts of tufted ducks, pochards and coots lie offshore, goldeneyes begin to display and loons fish far out. In the bare park the first great tits and nuthatches are already singing, and woodpeckers drum on mild mornings.',
-  'The winter ducks are still here and starting to pair. Tawny owls call at dusk, woodpeckers drum in earnest, and the first red kites are back over the meadows.',
-  'The turn of the year. Winter visitors thin out week by week while chaffinches, robins and blackbirds reach full song. Reed buntings return to the reed beds, and the first blackcaps arrive at the end of the month.',
-  'Swallows arrive, grebes dance and swans build. The last loons and goldeneyes leave for the north, and at dawn every resident songbird is singing at once.',
-  'The peak of song. Reed warblers chatter from the reed beds and blackcaps from every thicket; there are nests in every hedge, hole and reed clump.',
-  'The month of young birds: striped grebe chicks riding on backs, cygnets, strings of ducklings. Kites and buzzards hunt over the first mown meadows. Song begins to fade toward the end of the month.',
-  'High summer is quiet. Yellowhammers still sing through the heat, swallows hunt low over the meadows, and the lake belongs to families of grebes, swans and coots.',
-  'The quietest month for song. Swallows line the wires before leaving, reed warblers slip away south, and the first autumn migrants pass through.',
-  'A month of departures. Swallows and warblers leave, jays begin ferrying acorns across the park, and the first great egrets appear in the meadows.',
-  'The lake fills again. Diving ducks and cormorants build up, the first loons arrive, and kingfishers move to the lakeshore. Robins sing their thin autumn song and tawny owls start calling.',
-  'Winter numbers build into the thousands. Loons, goldeneyes and goosanders are out on open water, great egrets stand in the fields, and goldcrests travel with the tit flocks.',
-  'Midwinter, and the lake\'s great gathering. Scan from the jetty on a calm, grey morning. In the bare oaks, nuthatches, treecreepers and woodpeckers are easier to see than at any other time.',
+  'The lake is at its fullest. Rafts of tufted ducks, pochards and coots lie offshore, goldeneyes begin to display and loons fish far out. In the bare park the first great tits and nuthatches are already singing, and woodpeckers drum on mild mornings. Beyond the birds the shore is asleep: frogs lie in the mud of the ponds, bats hang in cellars, and the tracks in the snow belong to foxes, roe deer and beavers.',
+  'The winter ducks are still here and starting to pair. Tawny owls call at dusk, woodpeckers drum in earnest, and the first red kites are back over the meadows. On the first mild days a brimstone may already be flying, foxes scream in the night, and the first frogs start for the ponds.',
+  'The turn of the year. Winter visitors thin out week by week while chaffinches, robins and blackbirds reach full song. Reed buntings return to the reed beds, and the first blackcaps arrive at the end of the month. On wet, mild nights toads and frogs walk to the ponds to spawn, and brimstones, peacocks and small tortoiseshells wake from hibernation.',
+  'Swallows arrive, grebes dance and swans build. The last loons and goldeneyes leave for the north, and at dawn every resident songbird is singing at once. Adders and sand lizards bask in the fens, orange-tips fly over cuckooflower, and the first damselflies, the winter damsels, pair over the water.',
+  'The peak of song. Reed warblers chatter from the reed beds and blackcaps from every thicket; there are nests in every hedge, hole and reed clump. Tree frogs call from warm ponds at dusk, marsh fritillaries fly in the wet meadows, and roe deer give birth in the long grass.',
+  'The month of young birds: striped grebe chicks riding on backs, cygnets, strings of ducklings. Kites and buzzards hunt over the first mown meadows. Song begins to fade toward the end of the month. The dragonfly month: whitefaces and chasers emerge in their thousands at the Osterseen, and fritillaries and ringlets fill the litter meadows.',
+  'High summer is quiet. Yellowhammers still sing through the heat, swallows hunt low over the meadows, and the lake belongs to families of grebes, swans and coots. Butterflies peak: silver-washed fritillaries on the brambles, purple emperors around the oaks, dryads in the fens. Roe deer rut along the woodland edges.',
+  'The quietest month for song. Swallows line the wires before leaving, reed warblers slip away south, and the first autumn migrants pass through. Young sand lizards and slow worms appear, hawkers patrol the forest paths, and bats feed hard over the lake at dusk.',
+  'A month of departures. Swallows and warblers leave, jays begin ferrying acorns across the park, and the first great egrets appear in the meadows. Hedgehogs feed hard before winter, squirrels bury nuts, and common darters bask on warm posts and jetties.',
+  'The lake fills again. Diving ducks and cormorants build up, the first loons arrive, and kingfishers move to the lakeshore. Robins sing their thin autumn song and tawny owls start calling. Red admirals feed on ivy and fallen fruit, and the last dragonflies of the year warm up on sunny stones; toads and newts look for winter shelter.',
+  'Winter numbers build into the thousands. Loons, goldeneyes and goosanders are out on open water, great egrets stand in the fields, and goldcrests travel with the tit flocks. Bats and dormice are hibernating. Out on the lake the whitefish gather to spawn, and the fishermen collect their eggs to raise young fish.',
+  'Midwinter, and the lake\'s great gathering. Scan from the jetty on a calm, grey morning. In the bare oaks, nuthatches, treecreepers and woodpeckers are easier to see than at any other time. Whitefish and char spawn in the cold deep water, and the beavers, awake all winter, feed on bark stored beside their lodges.',
+
 ];
 ---
-<Base title="What's around this month" description="A month-by-month calendar of the birds around Bernried am Starnberger See: who is present, singing, breeding or passing through." current="calendar">
+<Base title="What's around this month" description="A month-by-month calendar of the animals around Bernried am Starnberger See: who is about, calling, breeding or on the move." current="calendar">
   <div data-calendar>
     <header class="page-head wrap">
       <span class="label">The calendar</span>
@@ -32,27 +34,31 @@ const notes = [
       <div class="months" role="tablist" aria-label="Month">
         {MONTHS.map((m, i) => <button type="button" role="tab" class="month" data-month={i + 1} aria-selected="false" aria-label={m}><span>{MONTHS_SHORT[i]}</span><i data-bar style="--h:0"></i></button>)}
       </div>
-      <p class="bar-key label">Bar height: species singing or calling that month</p>
+      <p class="bar-key label">Bar height: species about that month</p>
       {notes.map((n, i) => <p class="note narrow" data-note={i + 1} hidden>{n}</p>)}
       <div class="tools">
         <ul class="chips" aria-label="Show">
           <li><button class="chip" type="button" data-mode="present" aria-pressed="true">Here now <b data-n="present"></b></button></li>
-          <li><button class="chip" type="button" data-mode="voice" aria-pressed="false">In voice <b data-n="voice"></b></button></li>
-          <li><button class="chip" type="button" data-mode="breeding" aria-pressed="false">Breeding <b data-n="breeding"></b></button></li>
-          <li><button class="chip" type="button" data-mode="passage" aria-pressed="false">On passage <b data-n="passage"></b></button></li>
+          <li><button class="chip" type="button" data-mode="voice" aria-pressed="false">Calling <b data-n="voice"></b></button></li>
+          <li><button class="chip" type="button" data-mode="breeding" aria-pressed="false">Breeding, young, spawning <b data-n="breeding"></b></button></li>
+          <li><button class="chip" type="button" data-mode="passage" aria-pressed="false">On the move <b data-n="passage"></b></button></li>
         </ul>
         <p class="label away-line" data-away-line></p>
       </div>
+      <ul class="chips groups" aria-label="Animal group">
+        <li><button class="chip" type="button" data-pick-group="" aria-pressed="true">All</button></li>
+        {groups.map((g) => <li><button class="chip" type="button" data-pick-group={g.id} aria-pressed="false">{g.label}</button></li>)}
+      </ul>
       <ul class="card-grid">
         {species.map((s) => <li><SpeciesCard species={s} /></li>)}
       </ul>
       <p class="none aside" hidden>Nothing to report under this heading this month.</p>
       <section class="also" data-also>
-        <div class="section-head"><h2>Rarer birds possible this month</h2><span class="label"><b data-also-n></b> species</span></div>
-        <p class="aside">Scarcer visitors and birds on passage that have been recorded around Bernried in this month. Most need luck, patience or a telescope.</p>
+        <div class="section-head"><h2>Rarer animals possible this month</h2><span class="label"><b data-also-n></b> species</span></div>
+        <p class="aside">Scarcer residents, visitors and migrants that have been recorded around Bernried in this month. Most need luck, patience or a telescope.</p>
         <ul class="also-list">
           {brief.map((s) => (
-            <li data-brief data-present={s.phenology.present.join(' ')} data-passage={s.phenology.passage.join(' ')} data-peak={s.phenology.peak.join(' ')}>
+            <li data-brief data-group={s.group} data-present={s.phenology.present.join(' ')} data-passage={s.phenology.passage.join(' ')} data-peak={s.phenology.peak.join(' ')}>
               <a href={url("species/") + `#${s.id}`}><span class="en">{s.names.en}</span> <span class="de" lang="de">{s.names.de}</span></a>
             </li>
           ))}
@@ -78,6 +84,8 @@ const notes = [
   .note { font-family: var(--display); font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.4; text-align: center; margin: 2rem auto 0.5rem; font-style: italic; }
   .tools { display: flex; flex-wrap: wrap; gap: 0.8rem 2rem; justify-content: space-between; align-items: center; margin: 2rem 0 1.8rem; }
   .chip b { font-weight: 500; margin-left: 0.25rem; }
+  .groups { margin: -0.8rem 0 1.6rem; }
+  .groups .chip { font-size: 0.66rem; }
   .away-line { margin: 0; text-transform: none; letter-spacing: 0.02em; font-size: 0.88rem; font-style: italic; }
   .none { text-align: center; padding: 3rem 0; }
   .also { margin-top: clamp(3rem, 7vw, 5rem); }

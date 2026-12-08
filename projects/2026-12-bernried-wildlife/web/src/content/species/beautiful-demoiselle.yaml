@@ -1,0 +1,40 @@
+group: dragonfly
+names:
+  en: Beautiful Demoiselle
+  de: Blauflügel-Prachtlibelle
+  deLiteral: blue-wing splendid dragonfly
+  dePronunciation: BLOW-flue-gel PRAKHT-lee-bel-eh
+  scientific: Calopteryx virgo
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Calopterygidae
+  familyCommon: Demoiselles
+  genus: Calopteryx
+habitats: [forest, reed]
+status: resident
+statusNote: Flies from May to August.
+size:
+  lengthCm: [4.5, 5]
+  wingspanCm: [6, 7]
+phenology:
+  present: [5, 6, 7, 8]
+  peak: [6, 7]
+  breeding: [6, 7]
+  voice: []
+  passage: []
+text:
+  recognise: A metallic blue-green damselfly whose male has deep blue-brown wings that flicker like a butterfly's. Females have smoky brown wings.
+  find: Along clear, cool, shaded streams that run through woods, perching on leaves overhanging the water.
+  fact: It needs clean, oxygen-rich streams, and its return to a stream is a sign that the water is improving.
+spots:
+  - place: osterseen
+    note: Along the outflow streams.
+  - place: seeseiten
+    note: Along the woodland streams that run to the lake.
+sources:
+  - title: "Wikipedia: Beautiful Demoiselle"
+    url: https://en.wikipedia.org/wiki/Calopteryx_virgo
+  - title: "GBIF: Calopteryx virgo, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1427037

@@ -1,0 +1,40 @@
+group: mammal
+names:
+  en: European Mole
+  de: Maulwurf
+  deLiteral: mouth thrower (by folk etymology)
+  deNote: The name really comes from an old word for earth heap, "mold-thrower"; later speakers heard "Maul", mouth, in it.
+  dePronunciation: MOWL-voorf
+  scientific: Talpa europaea
+taxonomy:
+  kingdom: Animalia
+  class: Mammalia
+  order: Soricomorpha
+  family: Talpidae
+  familyCommon: Moles
+  genus: Talpa
+habitats: [meadow, park]
+status: resident
+statusNote: Here all year and active day and night through the winter, underground.
+size:
+  lengthCm: [11, 16]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [3, 4, 10, 11]
+  breeding: [4, 5, 6]
+  voice: []
+  passage: []
+text:
+  recognise: "Rarely seen: a velvety black cylinder with huge pink spade-like forefeet and a naked pink snout. Its molehills are the sign everyone knows."
+  find: Look for fresh molehills in meadows and park lawns, especially in spring and autumn when the ground is soft.
+  fact: "A mole's tunnels are a trap: earthworms fall in, and the mole patrols to collect them. It stores spare worms alive in a larder after biting their heads to stop them crawling off."
+spots:
+  - place: bahnhof
+    note: Molehills dot the meadows.
+  - place: park
+    note: Molehills on the park meadows.
+sources:
+  - title: "Wikipedia: European Mole"
+    url: https://en.wikipedia.org/wiki/Talpa_europaea
+  - title: "GBIF: Talpa europaea, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/7872906

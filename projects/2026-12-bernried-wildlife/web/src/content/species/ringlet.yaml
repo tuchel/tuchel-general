@@ -1,0 +1,41 @@
+group: butterfly
+names:
+  en: Ringlet
+  de: Brauner Waldvogel
+  deLiteral: brown forest bird
+  deNote: Also called Schornsteinfeger, "chimney sweep", for its sooty colour.
+  dePronunciation: BROW-ner VALT-foh-gel
+  scientific: Aphantopus hyperantus
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Nymphalidae
+  familyCommon: Brush-footed butterflies
+  genus: Aphantopus
+habitats: [meadow, forest]
+status: resident
+statusNote: One generation, flying in June and July.
+size:
+  lengthCm: [1.8, 2.2]
+  wingspanCm: [3.5, 4.2]
+phenology:
+  present: [6, 7, 8]
+  peak: [7]
+  breeding: [8]
+  voice: []
+  passage: []
+text:
+  recognise: Velvety dark brown above. The underside shows rows of small yellow-ringed eyespots, the "ringlets".
+  find: In damp grassy rides and woodland edges, flying slowly even in light rain. Common in July along the forest paths inland of the village.
+  fact: Its dark wings warm up quickly, letting it fly in cool, cloudy weather when other butterflies stay put.
+spots:
+  - place: osterseen
+    note: In grassy rides around the lakes.
+  - place: filz
+    note: Along the forest edges by the bog.
+sources:
+  - title: "Wikipedia: Ringlet"
+    url: https://en.wikipedia.org/wiki/Aphantopus_hyperantus
+  - title: "GBIF: Aphantopus hyperantus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1896841

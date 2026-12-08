@@ -1,12 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import SpeciesCard from '../../components/SpeciesCard.astro';
-import { allSpecies, isFull, url } from '../../lib/site';
+import { allSpecies, isFull, url, GROUPS } from '../../lib/site';
 import { habitats, type Habitat } from '../../data/habitats';
 import { spots } from '../../data/places';
 export function getStaticPaths() { return habitats.map((h, i) => ({ params: { id: h.id }, props: { h, prev: habitats[(i - 1 + habitats.length) % habitats.length], next: habitats[(i + 1) % habitats.length] } })); }
 const { h, prev, next } = Astro.props as { h: Habitat; prev: Habitat; next: Habitat };
-const inHabitat = (await allSpecies()).filter((s) => s.habitats.includes(h.id));
+const gi = (g: string) => GROUPS.findIndex((x) => x.id === g);
+const inHabitat = (await allSpecies()).filter((s) => s.habitats.includes(h.id)).sort((a, b) => gi(a.group) - gi(b.group));
 const species = inHabitat.filter(isFull);
 const rarer = inHabitat.filter((s) => !isFull(s));
 const primary = species.filter((s) => s.habitats[0] === h.id);
@@ -15,7 +16,7 @@ const placeIds = new Map<string, number>();
 for (const s of primary) for (const sp of s.spots) placeIds.set(sp.place, (placeIds.get(sp.place) ?? 0) + 1);
 const places = [...placeIds.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id]) => spots.find((s) => s.id === id)!);
 ---
-<Base title={`${h.name} (${h.de})`} description={`${h.name}: ${h.tagline}. The birds of this habitat around Bernried am Starnberger See.`} current="habitats">
+<Base title={`${h.name} (${h.de})`} description={`${h.name}: ${h.tagline}. The wildlife of this habitat around Bernried am Starnberger See.`} current="habitats">
   <header class="hab-head wrap">
     <div>
       <p class="label">Plate {h.plate} · Habitat</p>

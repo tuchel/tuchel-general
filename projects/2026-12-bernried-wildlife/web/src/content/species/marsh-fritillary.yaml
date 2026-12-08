@@ -1,0 +1,40 @@
+group: butterfly
+names:
+  en: Marsh Fritillary
+  de: Goldener Scheckenfalter
+  deLiteral: golden checkered butterfly
+  dePronunciation: GOL-de-ner SHEK-en-fal-ter
+  scientific: Euphydryas aurinia
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Nymphalidae
+  familyCommon: Brush-footed butterflies
+  genus: Euphydryas
+habitats: [meadow, reed]
+status: resident
+statusNote: One generation, flying in May and June. Listed as endangered in Bavaria.
+size:
+  lengthCm: [1.5, 2]
+  wingspanCm: [3, 4.5]
+phenology:
+  present: [5, 6]
+  peak: [5, 6]
+  breeding: []
+  voice: []
+  passage: []
+text:
+  recognise: A checkerboard of orange, cream and brown, with a row of black dots on the hindwing. Duller and slower than other fritillaries.
+  find: In wet litter meadows and fens with devil's-bit scabious, its food plant. The wet meadows around the Bernrieder Filz and the Osterseen are among its places.
+  fact: The caterpillars live together in a silk web on devil's-bit scabious and overwinter in it. It is protected across the European Union.
+spots:
+  - place: filz
+    note: In the wet meadows around the bog.
+  - place: osterseen
+    note: In the fen meadows.
+sources:
+  - title: "Wikipedia: Marsh Fritillary"
+    url: https://en.wikipedia.org/wiki/Euphydryas_aurinia
+  - title: "GBIF: Euphydryas aurinia, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/4535809

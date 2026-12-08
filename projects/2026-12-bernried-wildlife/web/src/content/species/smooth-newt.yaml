@@ -1,0 +1,33 @@
+group: amphibian
+tier: brief
+names:
+  en: Smooth Newt
+  de: Teichmolch
+  deLiteral: pond newt
+  dePronunciation: TIKE-molkh
+  scientific: Lissotriton vulgaris
+taxonomy:
+  kingdom: Animalia
+  class: Amphibia
+  order: Caudata
+  family: Salamandridae
+  familyCommon: Salamanders and newts
+  genus: Lissotriton
+habitats: [meadow, park]
+status: resident
+statusNote: Active from March to October.
+size:
+  lengthCm: [7, 11]
+phenology:
+  present: [3, 4, 5, 6, 7, 8, 9, 10]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A small brown newt with an orange, black-spotted belly. In spring the male has a wavy crest along his back and tail. It breeds in sunny ponds and spends the rest of the year hidden under logs and stones nearby.
+sources:
+  - title: "Wikipedia: Smooth Newt"
+    url: https://en.wikipedia.org/wiki/Lissotriton_vulgaris
+  - title: "GBIF: Lissotriton vulgaris, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5218405

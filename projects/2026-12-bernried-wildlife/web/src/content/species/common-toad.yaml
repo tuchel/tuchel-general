@@ -1,0 +1,40 @@
+group: amphibian
+names:
+  en: Common Toad
+  de: Erdkröte
+  deLiteral: earth toad
+  dePronunciation: AIRT-krer-teh
+  scientific: Bufo bufo
+taxonomy:
+  kingdom: Animalia
+  class: Amphibia
+  order: Anura
+  family: Bufonidae
+  familyCommon: True toads
+  genus: Bufo
+habitats: [lake, forest, park]
+status: resident
+statusNote: Active from March to October; hibernates on land, often in woods well away from water.
+size:
+  lengthCm: [8, 13]
+phenology:
+  present: [3, 4, 5, 6, 7, 8, 9, 10]
+  peak: [3, 4]
+  breeding: [3, 4]
+  voice: [3, 4]
+  passage: [3, 4]
+text:
+  recognise: A squat, warty, brown toad with coppery eyes and horizontal pupils. It walks rather than hops. Females are much larger than males, which often ride on their backs to the pond.
+  find: On mild, wet nights in March and April, when toads walk in great numbers from the woods to the lake and ponds where they were born. Long strings of black eggs are laid among reeds and plants.
+  fact: Toads return to the same water to breed year after year, crossing roads on the way. Volunteers across Bavaria put up fences each spring and carry tens of thousands of toads across in buckets.
+voiceNote: Males give a soft, rapid "oak-oak-oak", mostly to ward off other males.
+spots:
+  - place: karpfenwinkel
+    note: Spawns along the reedy shore in spring.
+  - place: osterseen
+    note: Breeds in the moor lakes.
+sources:
+  - title: "Wikipedia: Common Toad"
+    url: https://en.wikipedia.org/wiki/Bufo_bufo
+  - title: "GBIF: Bufo bufo, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5217160

@@ -1,0 +1,40 @@
+group: mammal
+names:
+  en: Red Fox
+  de: Rotfuchs
+  deLiteral: red fox
+  dePronunciation: ROHT-fooks
+  scientific: Vulpes vulpes
+taxonomy:
+  kingdom: Animalia
+  class: Mammalia
+  order: Carnivora
+  family: Canidae
+  familyCommon: Dogs and foxes
+  genus: Vulpes
+habitats: [forest, meadow, park]
+status: resident
+statusNote: Here all year. Cubs are born in March and April and leave the den in early summer.
+size:
+  lengthCm: [60, 90]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [5, 6]
+  breeding: [3, 4, 5, 6]
+  voice: [12, 1, 2]
+  passage: []
+text:
+  recognise: Orange-red above with a white throat, black-backed ears, black "stockings" and a long bushy tail usually tipped white. Trots with a light, straight-line gait.
+  find: Anywhere, but most easily at dawn on the meadows west of the village, hunting mice with a high pounce. In May and June cubs play outside their dens at the woodland edge.
+  fact: A hunting fox listens for mice under grass or snow and leaps high to land on them from above. Studies suggest it jumps most successfully when facing roughly north-east.
+voiceNote: Eerie screams and a triple bark on winter nights, the mating season.
+spots:
+  - place: bahnhof
+    note: Hunts mice in the meadows at dawn and dusk.
+  - place: osterseen
+    note: Along the fens and meadows around the lakes.
+sources:
+  - title: "Wikipedia: Red Fox"
+    url: https://en.wikipedia.org/wiki/Vulpes_vulpes
+  - title: "GBIF: Vulpes vulpes, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5219243

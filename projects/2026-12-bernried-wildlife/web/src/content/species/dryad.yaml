@@ -1,0 +1,41 @@
+group: butterfly
+names:
+  en: Dryad
+  de: Blaukernauge
+  deLiteral: blue-pupil eye
+  deNote: Also called Blauäugiger Waldportier, "blue-eyed forest porter".
+  dePronunciation: BLOW-kairn-ow-geh
+  scientific: Minois dryas
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Nymphalidae
+  familyCommon: Brush-footed butterflies
+  genus: Minois
+habitats: [meadow, reed]
+status: resident
+statusNote: One generation, flying in July and August. Listed as vulnerable in Bavaria.
+size:
+  lengthCm: [2, 2.5]
+  wingspanCm: [5, 6]
+phenology:
+  present: [7, 8, 9]
+  peak: [7, 8]
+  breeding: [9]
+  voice: []
+  passage: []
+text:
+  recognise: Dark brown, with two black eyespots on the forewing, each with a bright blue pupil.
+  find: In wet litter meadows and fens that are cut only once, in autumn. The litter meadows around the Bernrieder Filz and the Osterseen are typical.
+  fact: The dryad's main strongholds in Germany are the fens and litter meadows of the Alpine foreland, which makes the meadows around these lakes important for it.
+spots:
+  - place: filz
+    note: In the litter meadows around the bog.
+  - place: osterseen
+    note: In the fens around the lakes.
+sources:
+  - title: "Wikipedia: Minois dryas"
+    url: https://en.wikipedia.org/wiki/Minois_dryas
+  - title: "GBIF: Minois dryas, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/4535510

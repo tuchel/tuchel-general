@@ -1,0 +1,42 @@
+group: dragonfly
+names:
+  en: Four-spotted Chaser
+  de: Vierfleck
+  deLiteral: four-spot
+  dePronunciation: FEER-flek
+  scientific: Libellula quadrimaculata
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Libellulidae
+  familyCommon: Skimmers and chasers
+  genus: Libellula
+habitats: [reed, lake]
+status: resident
+statusNote: Flies from May to August.
+size:
+  lengthCm: [4, 4.8]
+  wingspanCm: [7, 8]
+phenology:
+  present: [5, 6, 7, 8]
+  peak: [6]
+  breeding: [6, 7]
+  voice: []
+  passage: []
+text:
+  recognise: A robust, olive-brown dragonfly with a dark spot in the middle of the leading edge of each of its four wings, and a tapering, black-tipped abdomen.
+  find: At ponds, fens and bog pools, where males perch on a reed tip and dart out after rivals, returning to the same perch again and again.
+  fact: In some years it gathers in huge swarms and migrates, and swarms of millions have been recorded crossing parts of Europe.
+spots:
+  - place: osterseen
+    note: Patrols the fens and pools.
+  - place: filz
+    note: Over the bog pools.
+  - place: nussberger
+    note: Around the pond.
+sources:
+  - title: "Wikipedia: Four-spotted Chaser"
+    url: https://en.wikipedia.org/wiki/Libellula_quadrimaculata
+  - title: "GBIF: Libellula quadrimaculata, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1427915

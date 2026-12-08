@@ -1,0 +1,40 @@
+group: dragonfly
+names:
+  en: Broad-bodied Chaser
+  de: Plattbauch
+  deLiteral: flat belly
+  dePronunciation: PLAT-bowkh
+  scientific: Libellula depressa
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Libellulidae
+  familyCommon: Skimmers and chasers
+  genus: Libellula
+habitats: [meadow, reed]
+status: resident
+statusNote: Flies from May to July.
+size:
+  lengthCm: [3.9, 4.8]
+  wingspanCm: [7, 8]
+phenology:
+  present: [5, 6, 7]
+  peak: [5, 6]
+  breeding: [5, 6]
+  voice: []
+  passage: []
+text:
+  recognise: A broad, flattened abdomen, powder-blue in males and golden brown with yellow side spots in females. Dark patches at the wing bases.
+  find: At new ponds, puddles and garden pools; it is one of the first dragonflies to settle a fresh pond.
+  fact: It can colonise a newly dug garden pond in its first summer.
+spots:
+  - place: osterseen
+    note: At new pools near the lakes.
+  - place: karpfenwinkel
+    note: Around the pools behind the reserve.
+sources:
+  - title: "Wikipedia: Broad-bodied Chaser"
+    url: https://en.wikipedia.org/wiki/Libellula_depressa
+  - title: "GBIF: Libellula depressa, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1427883

@@ -1,0 +1,34 @@
+group: butterfly
+tier: brief
+names:
+  en: Scotch Argus
+  de: Graubindiger Mohrenfalter
+  deLiteral: grey-banded ringlet
+  dePronunciation: GROW-bin-di-ger MOH-ren-fal-ter
+  scientific: Erebia aethiops
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Nymphalidae
+  familyCommon: Brush-footed butterflies
+  genus: Erebia
+habitats: [forest, meadow]
+status: resident
+statusNote: One generation, flying in July and August.
+size:
+  lengthCm: [2, 2.3]
+  wingspanCm: [4, 4.5]
+phenology:
+  present: [7, 8]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A dark brown butterfly with a rusty band holding small white-pupilled eyespots. A late-summer species of grassy woodland edges and clearings, it flies in sunshine and drops into the grass the moment a cloud passes. Listed as vulnerable in Bavaria.
+sources:
+  - title: "Wikipedia: Scotch Argus"
+    url: https://en.wikipedia.org/wiki/Erebia_aethiops
+  - title: "GBIF: Erebia aethiops, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5135191

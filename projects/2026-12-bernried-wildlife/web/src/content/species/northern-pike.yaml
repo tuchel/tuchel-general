@@ -1,0 +1,38 @@
+group: fish
+names:
+  en: Northern Pike
+  de: Hecht
+  dePronunciation: HEKHT
+  scientific: Esox lucius
+taxonomy:
+  kingdom: Animalia
+  class: Actinopterygii
+  order: Esociformes
+  family: Esocidae
+  familyCommon: Pikes
+  genus: Esox
+habitats: [reed, lake]
+status: resident
+statusNote: Here all year. Spawns in flooded shallows and reeds in March and April.
+size:
+  lengthCm: [40, 130]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [3, 4, 5, 6]
+  breeding: [3, 4]
+  voice: []
+  passage: []
+text:
+  recognise: A long, olive-green predator with pale spots, a flat duck-bill snout full of teeth, and its dorsal fin set far back near the tail.
+  find: Waiting motionless at the edge of reed beds and weed in the shallows, ready to strike. From a jetty on a calm, bright day, a still pike may be spotted lying just below the surface.
+  fact: Large pike take ducklings, frogs and even other pike. A female can lay over 100,000 eggs among flooded plants in early spring.
+spots:
+  - place: karpfenwinkel
+    note: Lies in wait along the reed edge.
+  - place: osterseen
+    note: In the weedy margins of the moor lakes.
+sources:
+  - title: "Wikipedia: Northern Pike"
+    url: https://en.wikipedia.org/wiki/Esox_lucius
+  - title: "GBIF: Esox lucius, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2346633

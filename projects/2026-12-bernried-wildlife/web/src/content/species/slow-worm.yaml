@@ -1,0 +1,40 @@
+group: reptile
+names:
+  en: Slow Worm
+  de: Blindschleiche
+  deLiteral: blind creeper
+  deNote: Despite its name, the slow worm can see well.
+  dePronunciation: BLINT-shly-kheh
+  scientific: Anguis fragilis
+taxonomy:
+  kingdom: Animalia
+  class: Reptilia
+  order: Squamata
+  family: Anguidae
+  familyCommon: Glass lizards
+  genus: Anguis
+habitats: [forest, meadow, park]
+status: resident
+statusNote: Active from April to October; hibernates underground, sometimes many together.
+size:
+  lengthCm: [30, 45]
+phenology:
+  present: [4, 5, 6, 7, 8, 9, 10]
+  peak: [5, 6]
+  breeding: [8, 9]
+  voice: []
+  passage: []
+text:
+  recognise: A legless lizard, smooth and shiny like polished bronze, with a small head. Unlike a snake it blinks its eyes and can shed its tail.
+  find: Under logs, stones and sheets of metal at the edges of woods and gardens, and crossing paths after rain. Often found in compost heaps.
+  fact: Slow worms give birth to live young in late summer, which hatch from a thin membrane right after laying. Some have lived more than 50 years in captivity.
+spots:
+  - place: karpfenwinkel
+    note: On the paths behind the reserve after rain.
+  - place: osterseen
+    note: Along the paths around the lakes.
+sources:
+  - title: "Wikipedia: Slow Worm"
+    url: https://en.wikipedia.org/wiki/Anguis_fragilis
+  - title: "GBIF: Anguis fragilis, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2468095

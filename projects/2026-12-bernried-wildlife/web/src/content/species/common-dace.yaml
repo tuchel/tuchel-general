@@ -1,0 +1,32 @@
+group: fish
+tier: brief
+names:
+  en: Common Dace
+  de: Hasel
+  dePronunciation: HAH-zel
+  scientific: Leuciscus leuciscus
+taxonomy:
+  kingdom: Animalia
+  class: Actinopterygii
+  order: Cypriniformes
+  family: Cyprinidae
+  familyCommon: Carps and minnows
+  genus: Leuciscus
+habitats: [lake]
+status: resident
+statusNote: Here all year in streams and inflows.
+size:
+  lengthCm: [15, 30]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A slim, silvery fish of clear, flowing water, like a small chub with a concave anal fin and a yellowish eye. Small shoals swim near the surface where streams enter the lake.
+sources:
+  - title: "Wikipedia: Common Dace"
+    url: https://en.wikipedia.org/wiki/Leuciscus_leuciscus
+  - title: "GBIF: Leuciscus leuciscus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/4409641

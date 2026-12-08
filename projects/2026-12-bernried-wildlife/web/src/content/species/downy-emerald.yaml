@@ -1,0 +1,42 @@
+group: dragonfly
+names:
+  en: Downy Emerald
+  de: Falkenlibelle
+  deLiteral: falcon dragonfly
+  dePronunciation: FAL-ken-lee-bel-eh
+  scientific: Cordulia aenea
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Corduliidae
+  familyCommon: Emeralds
+  genus: Cordulia
+habitats: [lake, forest]
+status: resident
+statusNote: Flies from April to July.
+size:
+  lengthCm: [4.7, 5.5]
+  wingspanCm: [6.5, 7]
+phenology:
+  present: [4, 5, 6, 7]
+  peak: [5]
+  breeding: [5, 6]
+  voice: []
+  passage: []
+text:
+  recognise: A medium dragonfly with a hairy bronze thorax, a dark metallic green abdomen and bright green eyes.
+  find: Patrolling low along wooded lake shores and ponds in May, hovering and turning, rarely settling.
+  fact: It hovers like a falcon over its beat, which gave its German name.
+spots:
+  - place: filz
+    note: Over the forest ponds near the bog.
+  - place: nussberger
+    note: Over the pond in May.
+  - place: osterseen
+    note: Over the moor lakes.
+sources:
+  - title: "Wikipedia: Downy Emerald"
+    url: https://en.wikipedia.org/wiki/Cordulia_aenea
+  - title: "GBIF: Cordulia aenea, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1429717

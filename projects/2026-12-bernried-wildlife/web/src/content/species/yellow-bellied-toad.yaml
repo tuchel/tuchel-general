@@ -1,0 +1,39 @@
+group: amphibian
+names:
+  en: Yellow-bellied Toad
+  de: Gelbbauchunke
+  deLiteral: yellow-belly toad
+  deNote: Unke
+  dePronunciation: GELP-bowkh-oon-keh
+  scientific: Bombina variegata
+taxonomy:
+  kingdom: Animalia
+  class: Amphibia
+  order: Anura
+  family: Bombinatoridae
+  familyCommon: Fire-bellied toads
+  genus: Bombina
+habitats: [forest, meadow]
+status: resident
+statusNote: Active from April to September. Listed as endangered in Bavaria.
+size:
+  lengthCm: [4, 5.5]
+phenology:
+  present: [4, 5, 6, 7, 8, 9]
+  peak: [5, 6, 7]
+  breeding: [5, 6, 7, 8]
+  voice: [5, 6, 7]
+  passage: []
+text:
+  recognise: A small, flat, grey-brown toad with heart-shaped pupils, warty above and bright yellow with grey-black blotches below. Threatened, it arches its back and flips up its limbs to flash the yellow.
+  find: In puddles in forest tracks, wheel ruts and shallow pools that dry out in summer. Its spawning pools are often barely bigger than a bathtub.
+  fact: Shallow temporary puddles have no fish or dragonfly larvae, so tadpoles are safer there. Bavaria holds a large share of Germany's yellow-bellied toads, and forestry crews now leave wheel ruts for them.
+voiceNote: A soft, melancholy "uh... uh... uh", carrying from puddles on warm evenings.
+spots:
+  - place: karpfenwinkel
+    note: In puddles and wet hollows behind the reserve.
+sources:
+  - title: "Wikipedia: Yellow-bellied Toad"
+    url: https://en.wikipedia.org/wiki/Bombina_variegata
+  - title: "GBIF: Bombina variegata, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2423435

@@ -1,0 +1,40 @@
+group: amphibian
+names:
+  en: Agile Frog
+  de: Springfrosch
+  deLiteral: jumping frog
+  dePronunciation: SHPRING-frosh
+  scientific: Rana dalmatina
+taxonomy:
+  kingdom: Animalia
+  class: Amphibia
+  order: Anura
+  family: Ranidae
+  familyCommon: True frogs
+  genus: Rana
+habitats: [forest, park]
+status: resident
+statusNote: Active from February to October. On the Bavarian early-warning list.
+size:
+  lengthCm: [6, 9]
+phenology:
+  present: [2, 3, 4, 5, 6, 7, 8, 9, 10]
+  peak: [3]
+  breeding: [3]
+  voice: [3]
+  passage: [2, 3]
+text:
+  recognise: A slender, pale brown frog with very long hind legs that reach well past the snout when stretched forward. Smoother and paler than the common frog, with a smaller dark patch behind the eye.
+  find: In light deciduous woods with sunny ponds. It is one of the earliest spawners, often in February or March; single egg clumps are fixed to twigs below the surface.
+  fact: An agile frog can leap up to two meters, more than twenty times its own length.
+voiceNote: A quiet, rapid "wog-wog-wog", often called from under water and easily missed.
+spots:
+  - place: osterseen
+    note: In the light woods and pools around the lakes.
+  - place: nussberger
+    note: In the pond and the woods around it.
+sources:
+  - title: "Wikipedia: Agile Frog"
+    url: https://en.wikipedia.org/wiki/Rana_dalmatina
+  - title: "GBIF: Rana dalmatina, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2426760

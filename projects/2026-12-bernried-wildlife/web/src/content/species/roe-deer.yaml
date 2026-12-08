@@ -1,0 +1,39 @@
+group: mammal
+names:
+  en: Roe Deer
+  de: Reh
+  dePronunciation: RAY
+  scientific: Capreolus capreolus
+taxonomy:
+  kingdom: Animalia
+  class: Mammalia
+  order: Artiodactyla
+  family: Cervidae
+  familyCommon: Deer
+  genus: Capreolus
+habitats: [forest, meadow]
+status: resident
+statusNote: Here all year. Does give birth in May and June; the rut is in July and August.
+size:
+  lengthCm: [95, 135]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [4, 5, 10, 11]
+  breeding: [5, 6]
+  voice: [7, 8]
+  passage: []
+text:
+  recognise: A small, slender deer, red-brown in summer and grey-brown in winter, with a white rump patch and no visible tail. Bucks carry short antlers with up to three points, shed each autumn.
+  find: At the edges of woods and in the meadows west of the railway, mostly at dawn and dusk. In winter small groups feed out in the open fields.
+  fact: A roe fawn lies alone and motionless in tall grass for its first weeks while its mother feeds nearby. Many are killed by mowers each May, and farmers now search meadows with drones before cutting.
+voiceNote: A hoarse, barking "bö" when alarmed, often repeated as it bounds off.
+spots:
+  - place: bahnhof
+    note: Feeds in the meadows and fields at dusk.
+  - place: buchheim
+    note: In the fields and woods around Höhenried.
+sources:
+  - title: "Wikipedia: Roe Deer"
+    url: https://en.wikipedia.org/wiki/Capreolus_capreolus
+  - title: "GBIF: Capreolus capreolus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5220126

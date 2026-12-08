@@ -1,0 +1,40 @@
+group: butterfly
+names:
+  en: Orange-tip
+  de: Aurorafalter
+  deLiteral: dawn butterfly
+  dePronunciation: ow-ROH-rah-fal-ter
+  scientific: Anthocharis cardamines
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Pieridae
+  familyCommon: Whites and yellows
+  genus: Anthocharis
+habitats: [meadow, forest]
+status: resident
+statusNote: One generation, flying in April and May.
+size:
+  lengthCm: [1.6, 1.8]
+  wingspanCm: [3.5, 4.5]
+phenology:
+  present: [4, 5, 6]
+  peak: [4, 5]
+  breeding: [5, 6]
+  voice: []
+  passage: []
+text:
+  recognise: White, the males with bright orange tips to the forewings. Both sexes have a mossy green-marbled hindwing underside.
+  find: In damp meadows and along woodland edges in spring, where cuckooflower and garlic mustard grow.
+  fact: Its caterpillars eat each other if two hatch on the same plant, so females check for eggs before laying and leave a scent mark.
+spots:
+  - place: karpfenwinkel
+    note: Over cuckooflower in the wet meadows.
+  - place: bahnhof
+    note: Along the field edges in spring.
+sources:
+  - title: "Wikipedia: Orange-tip"
+    url: https://en.wikipedia.org/wiki/Anthocharis_cardamines
+  - title: "GBIF: Anthocharis cardamines, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1919712

@@ -1,0 +1,32 @@
+group: fish
+tier: brief
+names:
+  en: White Bream
+  de: Güster
+  dePronunciation: GUES-ter
+  scientific: Blicca bjoerkna
+taxonomy:
+  kingdom: Animalia
+  class: Actinopterygii
+  order: Cypriniformes
+  family: Cyprinidae
+  familyCommon: Carps and minnows
+  genus: Blicca
+habitats: [lake, reed]
+status: resident
+statusNote: Here all year. On the Bavarian early-warning list.
+size:
+  lengthCm: [15, 30]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: Smaller than the common bream and easily confused with it, but more silvery, with reddish pectoral and pelvic fins and a larger eye. It lives in shoals in weedy, slow water.
+sources:
+  - title: "Wikipedia: White Bream"
+    url: https://en.wikipedia.org/wiki/Blicca_bjoerkna
+  - title: "GBIF: Blicca bjoerkna, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2359471

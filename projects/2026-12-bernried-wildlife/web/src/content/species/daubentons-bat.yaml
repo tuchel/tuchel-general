@@ -1,0 +1,42 @@
+group: mammal
+commonness: 3
+names:
+  en: Daubenton's Bat
+  de: Wasserfledermaus
+  deLiteral: water bat
+  dePronunciation: VAS-er-flay-der-mows
+  scientific: Myotis daubentonii
+taxonomy:
+  kingdom: Animalia
+  class: Mammalia
+  order: Chiroptera
+  family: Vespertilionidae
+  familyCommon: Vesper bats
+  genus: Myotis
+habitats: [lake, reed]
+status: resident
+statusNote: Active from April to October; hibernates in cellars and caves. Rarely reported here, but the lake suits it well.
+size:
+  lengthCm: [4.5, 5.5]
+  wingspanCm: [24, 27]
+phenology:
+  present: [4, 5, 6, 7, 8, 9, 10]
+  peak: [6, 7, 8]
+  breeding: [6, 7]
+  voice: []
+  passage: []
+text:
+  recognise: "A medium-small bat with brown fur, pale below, and large feet. Its habit is the giveaway: it flies low and level just above calm water, trawling insects off the surface."
+  find: Over sheltered calm water at dusk, such as the harbors, the jetty and quiet bays. A torch beam across the water may catch them skimming.
+  fact: It gaffs insects from the water with its big feet or its tail membrane, then eats them in flight.
+voiceNote: Echolocation above human hearing; in a detector, rapid dry clicks.
+spots:
+  - place: steg
+    note: Skims the calm water near the jetty at dusk.
+  - place: karpfenwinkel
+    note: Over the sheltered bay.
+sources:
+  - title: "Wikipedia: Daubenton's Bat"
+    url: https://en.wikipedia.org/wiki/Myotis_daubentonii
+  - title: "GBIF: Myotis daubentonii, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2432439

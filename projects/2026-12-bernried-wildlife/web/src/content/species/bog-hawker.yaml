@@ -1,0 +1,34 @@
+group: dragonfly
+tier: brief
+names:
+  en: Bog Hawker
+  de: Hochmoor-Mosaikjungfer
+  deLiteral: raised-bog mosaic maiden
+  dePronunciation: HOKH-mohr mo-ZA-eek-yoong-fer
+  scientific: Aeshna subarctica
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Aeshnidae
+  familyCommon: Hawkers and emperors
+  genus: Aeshna
+habitats: [reed]
+status: resident
+statusNote: Flies from July to September.
+size:
+  lengthCm: [6.5, 7.5]
+  wingspanCm: [9, 10]
+phenology:
+  present: [6, 7, 8]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A large, dark hawker of raised bogs, which breeds only in floating sphagnum moss in bog pools. A relic of colder times, it is listed as endangered in Bavaria, and the bogs around Bernried are among its places.
+sources:
+  - title: "Wikipedia: Bog Hawker"
+    url: https://en.wikipedia.org/wiki/Aeshna_subarctica
+  - title: "GBIF: Aeshna subarctica, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1425166

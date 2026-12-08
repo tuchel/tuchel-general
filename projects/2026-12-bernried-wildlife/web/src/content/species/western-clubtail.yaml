@@ -1,0 +1,34 @@
+group: dragonfly
+tier: brief
+names:
+  en: Western Clubtail
+  de: Westliche Keiljungfer
+  deLiteral: western wedge maiden
+  dePronunciation: VEST-li-kheh KILE-yoong-fer
+  scientific: Gomphus pulchellus
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Gomphidae
+  familyCommon: Clubtails
+  genus: Gomphus
+habitats: [lake]
+status: resident
+statusNote: Flies in May and June.
+size:
+  lengthCm: [4.5, 5]
+  wingspanCm: [6, 7]
+phenology:
+  present: [4, 5, 6]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A pale yellow-green and black clubtail with widely separated eyes. It breeds in lakes and quarry ponds with sandy or gravelly shores, and rests on the ground or on low plants along the shore in May and June.
+sources:
+  - title: "Wikipedia: Western Clubtail"
+    url: https://en.wikipedia.org/wiki/Gomphus_pulchellus
+  - title: "GBIF: Gomphus pulchellus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5051947

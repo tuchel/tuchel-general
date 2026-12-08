@@ -1,0 +1,34 @@
+group: dragonfly
+tier: brief
+names:
+  en: Keeled Skimmer
+  de: Kleiner Blaupfeil
+  deLiteral: little blue arrow
+  dePronunciation: KLY-ner BLOW-pfile
+  scientific: Orthetrum coerulescens
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Libellulidae
+  familyCommon: Skimmers and chasers
+  genus: Orthetrum
+habitats: [reed, meadow]
+status: resident
+statusNote: Flies from June to August.
+size:
+  lengthCm: [3.6, 4.4]
+  wingspanCm: [5.5, 6]
+phenology:
+  present: [6, 7, 8]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A slender blue skimmer of fens, seepages and small runnels in wet meadows. The male's abdomen is powder-blue, the female's golden brown. Listed as vulnerable in Bavaria.
+sources:
+  - title: "Wikipedia: Keeled Skimmer"
+    url: https://en.wikipedia.org/wiki/Orthetrum_coerulescens
+  - title: "GBIF: Orthetrum coerulescens, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1428583

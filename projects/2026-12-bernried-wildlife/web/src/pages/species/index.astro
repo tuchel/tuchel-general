@@ -2,19 +2,22 @@
 import Base from '../../layouts/Base.astro';
 import Spread from '../../components/Spread.astro';
 import BavariaDefs from '../../components/BavariaDefs.astro';
-import { allSpecies, isFull, url } from '../../lib/site';
+import { allSpecies, isFull, url, GROUPS, BANDS } from '../../lib/site';
 import { habitats } from '../../data/habitats';
 const species = await allSpecies();
 const regulars = species.filter(isFull).length;
+const groups = GROUPS.map((g) => ({ ...g, n: species.filter((s) => s.group === g.id).length })).filter((g) => g.n);
+const groupInfo = Object.fromEntries(groups.map((g) => [g.id, { label: g.label, de: g.de, one: g.one, many: g.many }]));
+const bandInfo = BANDS.map((b) => ({ n: b.n, label: b.label, short: b.short, note: b.note }));
 const habitatInfo = habitats.map((h) => ({ id: h.id, name: h.name, de: h.de, short: h.name.replace(/^The /, '').replace(/ &.*/, ''), img: url(`plates/habitat-${h.id}-1400.webp`) }));
 ---
-<Base title="The birds" description="Every bird of the Bernried shore on one page: picture, voice, year and map for each, in English, German and Latin." current="species">
+<Base title="The animals" description="Every animal of the Bernried shore on one page, from birds and bats to frogs, fish, butterflies and dragonflies: picture, voice, year and map for each, in English, German and Latin." current="species">
   <BavariaDefs />
-  <div class="scroll" data-scroll data-habitat-info={JSON.stringify(habitatInfo)}>
+  <div class="scroll" data-scroll data-habitat-info={JSON.stringify(habitatInfo)} data-group-info={JSON.stringify(groupInfo)} data-band-info={JSON.stringify(bandInfo)}>
     <header class="sc-head wrap">
-      <h1><span class="label">The journal</span> {species.length} birds of the shore</h1>
+      <h1><span class="label">The journal</span> {species.length} animals of the shore</h1>
       <p class="sc-key label" aria-hidden="true">
-        <span><i class="k-p"></i>here</span><span><i class="k-k"></i>most numerous</span><span><i class="k-b"></i>breeding</span><span><i class="k-v"></i>in voice</span><span><i class="k-s"></i>on passage</span>
+        <span><i class="k-p"></i>here</span><span><i class="k-k"></i>peak</span><span><i class="k-b"></i>breeding</span><span><i class="k-v"></i>in voice</span><span><i class="k-s"></i>on the move</span>
       </p>
     </header>
 
@@ -25,11 +28,19 @@ const habitatInfo = habitats.map((h) => ({ id: h.id, name: h.name, de: h.de, sho
           <label><span class="visually-hidden">Order</span>
             <select data-order>
               <option value="now">Around now</option>
+              <option value="common">Common to rare</option>
+              <option value="group">By group</option>
               <option value="habitat">By habitat</option>
               <option value="family">By family</option>
               <option value="size">By size</option>
               <option value="name">A to Z</option>
               <option value="de">A bis Z (German)</option>
+            </select>
+          </label>
+          <label><span class="visually-hidden">Animal group</span>
+            <select data-group>
+              <option value="">All animals</option>
+              {groups.map((g) => <option value={g.id}>{g.label}</option>)}
             </select>
           </label>
           <label><span class="visually-hidden">Habitat</span>
@@ -46,8 +57,8 @@ const habitatInfo = habitats.map((h) => ({ id: h.id, name: h.name, de: h.de, sho
             </select>
           </label>
           <label class="sc-q"><span class="visually-hidden">Filter by name</span><input type="search" data-q placeholder="Name…" autocomplete="off" spellcheck="false" /></label>
-          <button class="chip" type="button" data-listen aria-pressed="false" title="Each bird's call plays as you reach it"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M2 6.200v3.600M5 4v8M8 2v12M11 4.500v7M14 6.500v3" /></svg> Listen</button>
-          <button class="chip" type="button" data-view aria-pressed="false" title="Show every bird as a small plate">Overview</button>
+          <button class="chip" type="button" data-listen aria-pressed="false" title="Each animal's call plays as you reach it"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M2 6.200v3.600M5 4v8M8 2v12M11 4.500v7M14 6.500v3" /></svg> Listen</button>
+          <button class="chip" type="button" data-view aria-pressed="false" title="Show every animal as a small plate">Overview</button>
         </div>
       </div>
       <nav class="sc-rail" data-rail aria-label="Jump to a part of the journal"></nav>
@@ -56,7 +67,7 @@ const habitatInfo = habitats.map((h) => ({ id: h.id, name: h.name, de: h.de, sho
     <div class="spreads wrap" data-spreads>
       {species.map((s, i) => <Spread species={s} eager={i < 2} />)}
     </div>
-    <p class="none aside wrap" data-none hidden>No bird in the journal matches that. Try a shorter name.</p>
+    <p class="none aside wrap" data-none hidden>Nothing in the journal matches that. Try a shorter name or another group.</p>
   </div>
 </Base>
 
@@ -79,7 +90,7 @@ const habitatInfo = habitats.map((h) => ({ id: h.id, name: h.name, de: h.de, sho
   .sc-now-name { font-family: var(--display); font-size: 1.25rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
   .sc-now-name i { font-style: normal; color: var(--rust-deep); }
   .sc-tools { display: flex; align-items: center; gap: 0.45rem; flex: none; }
-  .sc-tools select, .sc-q input { font: inherit; font-family: var(--display); font-size: 1rem; color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 0.16rem 0.6rem; max-width: 7.2rem; height: 1.95rem; }
+  .sc-tools select, .sc-q input { font: inherit; font-family: var(--display); font-size: 1rem; color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 0.16rem 0.6rem; max-width: 8.6rem; height: 1.95rem; }
   .sc-q input { width: 5.6rem; }
   .sc-q input::placeholder { font-style: italic; color: var(--ink-faint); }
   .sc-tools .chip { display: inline-flex; align-items: center; gap: 0.35rem; height: 1.95rem; padding-block: 0; }
@@ -103,7 +114,7 @@ const habitatInfo = habitats.map((h) => ({ id: h.id, name: h.name, de: h.de, sho
   .sc-group.has-plate > * { position: relative; }
 
   .spread { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(1.2rem, 3vw, 2.6rem); align-items: start; padding: 1.6rem 0 1.8rem; border-bottom: 1px solid color-mix(in srgb, var(--rule) 60%, transparent); content-visibility: auto; contain-intrinsic-size: auto 46rem; }
-  .spread[hidden] { display: none; }
+  .spread[hidden] { display: none !important; }
   .sp-stage { position: relative; aspect-ratio: 4 / 3; background: var(--paper-shade); overflow: hidden; }
   .sp-stage img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 0.35s var(--ease); }
   .sp-stage img.fit-cover { object-fit: cover; }
@@ -125,6 +136,15 @@ const habitatInfo = habitats.map((h) => ({ id: h.id, name: h.name, de: h.de, sho
   .sp-de { margin: 0.25rem 0 0; font-size: 1.35rem; line-height: 1.2; }
   .sp-de .lit { font-size: 0.9em; }
   .sp-names .sci { margin: 0.1rem 0 0; font-size: 1.1rem; color: var(--ink-soft); }
+  .sp-marks { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.9rem; margin: 0.4rem 0 0; font-size: 0.6rem; }
+  .sp-band { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--ink-soft); white-space: nowrap; }
+  .sp-band i { font-style: normal; letter-spacing: 0.08em; font-size: 0.55rem; color: var(--rust-deep); }
+  .sp-band i b { font-weight: inherit; color: color-mix(in srgb, var(--ink-faint) 45%, transparent); }
+  .sp-rl { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--ink-soft); text-decoration: none; white-space: nowrap; }
+  .sp-rl span { display: inline-block; font-weight: 600; letter-spacing: 0.06em; color: var(--paper-light); background: var(--rust-deep); border-radius: 2px; padding: 0.08rem 0.35rem; }
+  .sp-rl.rl-V span, .sp-rl.rl-G span, .sp-rl.rl-R span { background: transparent; color: var(--rust-deep); box-shadow: inset 0 0 0 1px var(--rust-deep); }
+  .sp-rl:hover { color: var(--ink); }
+  .scroll.is-sheet .sp-marks { display: none; }
   .sp-status { margin-left: 0.6rem; font-style: normal; font-size: 0.62rem; border: 1px solid var(--rule); border-radius: 999px; padding: 0.1rem 0.55rem; white-space: nowrap; }
   .sp-text { margin: 0.8rem 0 0; font-size: 1.04rem; line-height: 1.45; }
   .sp-find { margin: 0.45rem 0 0; font-size: 0.95rem; line-height: 1.42; color: var(--ink-soft); }

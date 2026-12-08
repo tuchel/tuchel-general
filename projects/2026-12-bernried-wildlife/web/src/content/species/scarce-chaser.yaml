@@ -1,0 +1,40 @@
+group: dragonfly
+names:
+  en: Scarce Chaser
+  de: Spitzenfleck
+  deLiteral: tip spot
+  dePronunciation: SHPIT-sen-flek
+  scientific: Libellula fulva
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Libellulidae
+  familyCommon: Skimmers and chasers
+  genus: Libellula
+habitats: [reed, lake]
+status: resident
+statusNote: Flies from May to July. On the Bavarian early-warning list.
+size:
+  lengthCm: [4.2, 4.5]
+  wingspanCm: [7, 7.5]
+phenology:
+  present: [5, 6, 7]
+  peak: [6]
+  breeding: [6]
+  voice: []
+  passage: []
+text:
+  recognise: Males have a powder-blue abdomen with a black tip and dark patches at the wing bases; females are orange-brown with dark wing tips.
+  find: Along reedy lake shores and slow water, perching on reed stems. The sheltered reed shores of the lake and the Osterseen are good places.
+  fact: Very rare across most of Bavaria, it is recorded every year along the reed shores around Bernried.
+spots:
+  - place: osterseen
+    note: Along the reedy shores.
+  - place: seeshaupt
+    note: Along the reeds of the southern bay.
+sources:
+  - title: "Wikipedia: Scarce Chaser"
+    url: https://en.wikipedia.org/wiki/Libellula_fulva
+  - title: "GBIF: Libellula fulva, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1427936

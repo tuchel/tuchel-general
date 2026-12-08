@@ -1,6 +1,6 @@
 # Bernried Field Journal
 
-An illustrated, bilingual guide to the birds around Bernried am Starnberger See and across Bavaria.
+An illustrated, bilingual guide to the wildlife around Bernried am Starnberger See and across Bavaria: birds, mammals, amphibians and reptiles, fish, butterflies and dragonflies.
 
 Live at <https://tuchel.github.io/tuchel-general/bernried/>.
 
@@ -12,20 +12,20 @@ Birds are the first product: 103 regular species around Bernried, each with the 
 
 ## Status
 
-Version 2: 192 bird species (103 full pages, 89 brief entries), 5 habitats, 12 local places.
+Version 3: 345 species (193 full pages, 152 brief entries), 5 habitats, 12 local places. By group: 192 birds, 27 mammals, 9 amphibians, 5 reptiles, 22 fish, 52 butterflies, 38 dragonflies and damselflies.
 
 | Part | State |
 | --- | --- |
 | Lakeshore plate (animated SVG, GSAP) with habitat hotspots | Done. The drawn birds respond to a press (movement, call, name card). Sky follows the Europe/Berlin clock (dawn, day, dusk, night); winter ducks show October to March, meadow flowers April to September. `?time=night&month=6` previews other states |
 | Habitat chapters | Done (lake, reed bed, park and old trees, forest, meadow and farmland) |
-| Birds scroll (`species/`) | One page with all 192 birds, one spread each: photographs, text, recording, year ribbon, drawn Bavaria map. Orders: season, habitat, family, size, name. Overview grid, listen-as-you-scroll (off until switched on), link per bird (`species/#<id>`) |
-| Species pages | 103 full pages, each with 3 photographs and, for 101 of them, a recording; 14 also carry a plate from Naumann's *Naturgeschichte der Vögel Mitteleuropas* |
-| Brief entries | 89 rarer and passing species: names, a field note, one photograph, year wheel, Bavaria map and relatives. Listed separately on the calendar and habitat pages |
+| Animals scroll (`species/`) | One page with all 345 animals, one spread each: photographs, text, recording where there is one, year ribbon, drawn Bavaria map, commonness band and Bavarian Red List badge. Filter by group (`?group=fish`). Orders: season, common to rare, group, habitat, family, size, name. Overview grid, listen-as-you-scroll (off until switched on), link per animal (`species/#<id>`) |
+| Species pages | 193 full pages; the 103 birds have each with 3 photographs and, for 101 of them, a recording; 14 also carry a plate from Naumann's *Naturgeschichte der Vögel Mitteleuropas* |
+| Brief entries | 152 rarer and passing species: names, a field note, one photograph, year wheel, Bavaria map and relatives. Listed separately on the calendar and habitat pages |
 | Year wheel and month calendar | Done; the calendar opens on the visitor's current month |
 | Local map | Hand-styled SVG; shorelines, reserve outlines and coordinates from OpenStreetMap |
 | Bavaria map | Comparison page: MapLibre with bundled geometry and GBIF occurrence grids; no tiles, no runtime API calls. Per-bird maps: SVG outline with dots drawn on a canvas from the same grids |
-| Family tree | Radial D3 tree with zoom and pan, plus the same tree as a list |
-| Navigation | Four chapters: Birds, Places, Search, More (This month, Bavaria compared, Family tree, Credits) |
+| Family tree | Radial D3 tree from class to species with zoom and pan, plus the same tree as a list |
+| Navigation | Four chapters: Animals, Places, Search, More (This month, Bavaria compared, Family tree, Credits) |
 | Search | Dialog on every page; English, German and scientific names; index fetched from `search.json` on first use |
 | Credits | Generated from the media manifest |
 | Habitat soundscapes | Left out: no cleanly licensed recording per habitat was sourced |
@@ -70,6 +70,7 @@ All outside data is fetched ahead of time by scripts and committed; the built si
 | `scripts/render-plates.mjs` | `web/public/plates/` | Habitat details of the lakeshore plate, rendered from a fresh build with Playwright |
 | `scripts/make-texture.mjs` | `web/public/tex/grain.webp`, `web/public/tex/paper.webp` | Paper: a 200 px grain tile and a 1024 px tile of mottling and fibres |
 | `scripts/fetch-media.mjs sono` | `web/public/media/sono/` | Redraws every sonogram from the stored clips; no download |
+| `scripts/fetch-standing.mjs` | `data/standing.json` | Bavarian Red Lists (LfU 2016 to 2021 xlsx): category and Bavaria-wide abundance per species |
 | `scripts/local-species.mjs [minRecords]` | nothing; prints a table | Every bird species with GBIF records within 12 km of Bernried since 2000, and its tier in the journal |
 | `scripts/validate.mjs` | nothing; exits non-zero on a problem | |
 
@@ -79,7 +80,7 @@ Licenses accepted: CC0, public domain, CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA. N
 
 ## Adding a species
 
-1. Add `web/src/content/species/<id>.yaml` following an existing file. `tier: full` (the default) needs the three texts (`recognise`, `find`, `fact`) and at least one local spot; `tier: brief` needs only `text.note`, gets one photograph and no recording. The schema is in `web/src/content.config.ts`. `group` takes `bird`, `mammal`, `amphibian`, `reptile`, `fish`, `insect`, `plant` or `fungus`; for plants, `phenology.labels` renames the wheel's rings (for example flowering and fruiting).
+1. Add `web/src/content/species/<id>.yaml` following an existing file. `tier: full` (the default) needs the three texts (`recognise`, `find`, `fact`) and at least one local spot; `tier: brief` needs only `text.note`, gets one photograph and no recording. The schema is in `web/src/content.config.ts`. `group` takes `bird`, `mammal`, `amphibian`, `reptile`, `fish`, `butterfly`, `dragonfly`, `insect`, `plant` or `fungus`. `origin: introduced` marks an introduced species; `commonness` (1 everywhere to 5 rare) overrides the computed band where local records under-report an animal; for plants, `phenology.labels` renames the wheel's rings (for example flowering and fruiting).
 2. Run `node scripts/fetch-occurrences.mjs <id>` and `node scripts/fetch-media.mjs all <id>`.
 3. Look at the photographs. Exclude a poor one by adding its iNaturalist photo id to `skipPhotos` in `data/media-hints.json`, pin a plate or recording there by Commons file name, and re-run the media script.
 4. `npm run build`.
@@ -96,4 +97,6 @@ About 70 MB committed under `web/public`: photographs in WebP at 1400, 700 and 3
 - The Commons recordings are mostly from elsewhere in Europe. With a xeno-canto key, recordings made in Bavaria can replace them.
 - 26 species have no historical plate yet. Naumann plates exist for most of them, but often on sheets shared with other species, which need cropping and a check of which figure is which.
 - German is present as names, meanings and pronunciation; the prose is English only.
-- Next groups to add: mammals and dragonflies fit the lakeshore habitats without new navigation.
+- Commonness bands: each animal's local GBIF records are ranked within its own group and averaged with the Red List's Bavaria-wide abundance; brief entries are at least band 4. Records under-report bats, small mammals and fish, so a few bands are set by hand in the species files.
+- Most non-bird animals have no recording. Amphibians, red fox, roe deer and edible dormouse do.
+- Next groups: grasshoppers and crickets, then plants. Moths are left out: about 800 species are recorded locally.

@@ -1,0 +1,38 @@
+group: fish
+names:
+  en: Tench
+  de: Schleie
+  dePronunciation: SHLY-eh
+  scientific: Tinca tinca
+taxonomy:
+  kingdom: Animalia
+  class: Actinopterygii
+  order: Cypriniformes
+  family: Cyprinidae
+  familyCommon: Carps and minnows
+  genus: Tinca
+habitats: [reed]
+status: resident
+statusNote: Here all year in warm, weedy water.
+size:
+  lengthCm: [20, 50]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [6, 7, 8]
+  breeding: [6, 7]
+  voice: []
+  passage: []
+text:
+  recognise: A chunky olive-green fish with tiny scales in thick slime, small red eyes, rounded fins and a short barbel at each corner of the mouth.
+  find: In warm, muddy, weedy ponds and reedy bays, often betrayed by streams of tiny bubbles rising as it feeds on the bottom.
+  fact: Tench slime was once thought to heal other fish, earning it the nickname "doctor fish".
+spots:
+  - place: nussberger
+    note: In the warm, weedy pond.
+  - place: osterseen
+    note: In the weedy moor lakes.
+sources:
+  - title: "Wikipedia: Tench"
+    url: https://en.wikipedia.org/wiki/Tinca_tinca
+  - title: "GBIF: Tinca tinca, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2362524

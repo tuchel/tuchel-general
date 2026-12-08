@@ -1,0 +1,40 @@
+group: butterfly
+names:
+  en: Holly Blue
+  de: Faulbaum-Bläuling
+  deLiteral: alder buckthorn blue
+  dePronunciation: FOWL-bowm BLOY-ling
+  scientific: Celastrina argiolus
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Lycaenidae
+  familyCommon: Gossamer-winged butterflies
+  genus: Celastrina
+habitats: [park, forest]
+status: resident
+statusNote: Two generations, flying in April and May and again in July and August.
+size:
+  lengthCm: [1.2, 1.5]
+  wingspanCm: [2.5, 3.5]
+phenology:
+  present: [4, 5, 6, 7, 8]
+  peak: [5, 7]
+  breeding: [5, 6, 7, 8]
+  voice: []
+  passage: []
+text:
+  recognise: Pale sky-blue above; the underside is silvery blue-white with tiny black dots. It flies high, around bushes and trees, unlike most blues.
+  find: In gardens and along hedges and woodland edges, fluttering around shrubs and ivy.
+  fact: Its numbers rise and fall over several years, driven by a parasitic wasp that lays its eggs only in holly blue caterpillars.
+spots:
+  - place: kloster
+    note: In the village gardens.
+  - place: seeshaupt
+    note: In gardens along the southern bay.
+sources:
+  - title: "Wikipedia: Holly Blue"
+    url: https://en.wikipedia.org/wiki/Celastrina_argiolus
+  - title: "GBIF: Celastrina argiolus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1925918

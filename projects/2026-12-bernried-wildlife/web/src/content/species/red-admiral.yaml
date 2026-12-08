@@ -1,0 +1,39 @@
+group: butterfly
+names:
+  en: Red Admiral
+  de: Admiral
+  dePronunciation: at-mee-RAHL
+  scientific: Vanessa atalanta
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Nymphalidae
+  familyCommon: Brush-footed butterflies
+  genus: Vanessa
+habitats: [park, meadow, forest]
+status: summer
+statusNote: A migrant from the south, arriving from April; breeds here and many fly south again in autumn. A few now overwinter.
+size:
+  lengthCm: [2.5, 3]
+  wingspanCm: [5, 6.5]
+phenology:
+  present: [3, 4, 5, 6, 7, 8, 9, 10, 11]
+  peak: [7, 8, 9]
+  breeding: [6, 7, 8]
+  voice: []
+  passage: [5, 9, 10]
+text:
+  recognise: Black wings with a bright red band across the forewing and along the hindwing edge, and white spots near the tip.
+  find: In gardens and orchards in late summer and autumn, drinking from fallen plums and pears and from ivy flowers.
+  fact: Radar studies show red admirals flying south in autumn at height, using the sun as a compass. Milder winters now let some survive north of the Alps.
+spots:
+  - place: kloster
+    note: In gardens and orchards in autumn.
+  - place: park
+    note: On ivy and fallen fruit.
+sources:
+  - title: "Wikipedia: Red Admiral"
+    url: https://en.wikipedia.org/wiki/Vanessa_atalanta
+  - title: "GBIF: Vanessa atalanta, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1898286

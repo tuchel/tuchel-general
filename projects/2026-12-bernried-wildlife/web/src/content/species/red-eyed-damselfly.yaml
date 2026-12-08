@@ -1,0 +1,34 @@
+group: dragonfly
+tier: brief
+names:
+  en: Red-eyed Damselfly
+  de: Großes Granatauge
+  deLiteral: great garnet eye
+  dePronunciation: GROH-ses gra-NAHT-ow-geh
+  scientific: Erythromma najas
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Coenagrionidae
+  familyCommon: Pond damselflies
+  genus: Erythromma
+habitats: [lake, reed]
+status: resident
+statusNote: Flies from May to August.
+size:
+  lengthCm: [3, 3.6]
+  wingspanCm: [4, 4.5]
+phenology:
+  present: [5, 6, 7, 8]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A dark damselfly with bright red eyes and a blue tip to the abdomen. Males sit on floating water-lily leaves out on the water, chasing each other from leaf to leaf.
+sources:
+  - title: "Wikipedia: Red-eyed Damselfly"
+    url: https://en.wikipedia.org/wiki/Erythromma_najas
+  - title: "GBIF: Erythromma najas, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1423018

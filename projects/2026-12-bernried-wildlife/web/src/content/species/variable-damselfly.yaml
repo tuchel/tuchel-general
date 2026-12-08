@@ -1,0 +1,35 @@
+group: dragonfly
+tier: brief
+names:
+  en: Variable Damselfly
+  de: Fledermaus-Azurjungfer
+  deLiteral: bat azure maiden
+  deNote: Named for a black mark on the male that looks like a bat in flight.
+  dePronunciation: FLAY-der-mows ah-TSOOR-yoong-fer
+  scientific: Coenagrion pulchellum
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Coenagrionidae
+  familyCommon: Pond damselflies
+  genus: Coenagrion
+habitats: [reed]
+status: resident
+statusNote: Flies from May to July.
+size:
+  lengthCm: [3, 3.5]
+  wingspanCm: [4, 4.5]
+phenology:
+  present: [4, 5, 6, 7]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A blue-and-black damselfly very like the azure damselfly, but with more black and a mark on the second abdominal segment shaped like a little bat or a goblet. It lives in fens and reedy, plant-rich water. Listed as vulnerable in Bavaria.
+sources:
+  - title: "Wikipedia: Variable Damselfly"
+    url: https://en.wikipedia.org/wiki/Coenagrion_pulchellum
+  - title: "GBIF: Coenagrion pulchellum, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1421980

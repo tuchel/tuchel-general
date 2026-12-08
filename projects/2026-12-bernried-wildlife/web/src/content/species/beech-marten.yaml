@@ -1,0 +1,39 @@
+group: mammal
+names:
+  en: Beech Marten
+  de: Steinmarder
+  deLiteral: stone marten
+  dePronunciation: SHTINE-mar-der
+  scientific: Martes foina
+taxonomy:
+  kingdom: Animalia
+  class: Mammalia
+  order: Carnivora
+  family: Mustelidae
+  familyCommon: Weasels, martens and otters
+  genus: Martes
+habitats: [park, meadow]
+status: resident
+statusNote: Here all year. Mostly nocturnal.
+size:
+  lengthCm: [40, 54]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [6, 7]
+  breeding: [3, 4]
+  voice: []
+  passage: []
+text:
+  recognise: A cat-sized, long-bodied brown animal with a bushy tail and a white, forked bib on the throat. Moves with a bounding run.
+  find: Around villages and farm buildings, where it lives in barns and attics. Footprints in snow and droppings on garden walls are more often seen than the animal.
+  fact: In Germany beech martens are notorious for chewing ignition cables and hoses in parked cars, perhaps because they smell another marten's scent there.
+spots:
+  - place: kloster
+    note: Around the village buildings at night.
+  - place: karpfenwinkel
+    note: Along the shore path north of the village.
+sources:
+  - title: "Wikipedia: Beech Marten"
+    url: https://en.wikipedia.org/wiki/Martes_foina
+  - title: "GBIF: Martes foina, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5218887

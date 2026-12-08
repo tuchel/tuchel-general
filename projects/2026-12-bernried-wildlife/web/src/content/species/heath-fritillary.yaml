@@ -1,0 +1,40 @@
+group: butterfly
+names:
+  en: Heath Fritillary
+  de: Wachtelweizen-Scheckenfalter
+  deLiteral: cow-wheat checkered butterfly
+  dePronunciation: VAKH-tel-vy-tsen SHEK-en-fal-ter
+  scientific: Melitaea athalia
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Nymphalidae
+  familyCommon: Brush-footed butterflies
+  genus: Melitaea
+habitats: [forest, meadow]
+status: resident
+statusNote: One generation, flying in June and July. Listed as vulnerable in Bavaria.
+size:
+  lengthCm: [1.5, 1.8]
+  wingspanCm: [3, 4]
+phenology:
+  present: [5, 6, 7]
+  peak: [6]
+  breeding: [5]
+  voice: []
+  passage: []
+text:
+  recognise: Dark brown above with a fine checkerboard of orange-brown cells. The hindwing underside has bands of cream and orange.
+  find: In woodland clearings and bog edges where cow-wheat and plantains grow, flying low in the sun.
+  fact: Its caterpillars feed on cow-wheat, a plant that is half-parasitic on the roots of grasses and trees.
+spots:
+  - place: filz
+    note: In the clearings around the bog.
+  - place: osterseen
+    note: Along the fen edges.
+sources:
+  - title: "Wikipedia: Heath Fritillary"
+    url: https://en.wikipedia.org/wiki/Melitaea_athalia
+  - title: "GBIF: Melitaea athalia, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1899433

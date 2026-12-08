@@ -1,0 +1,40 @@
+group: fish
+names:
+  en: Rudd
+  de: Rotfeder
+  deLiteral: red feather
+  deNote: Feder
+  dePronunciation: ROHT-fay-der
+  scientific: Scardinius erythrophthalmus
+taxonomy:
+  kingdom: Animalia
+  class: Actinopterygii
+  order: Cypriniformes
+  family: Cyprinidae
+  familyCommon: Carps and minnows
+  genus: Scardinius
+habitats: [reed]
+status: resident
+statusNote: Here all year in weedy shallows.
+size:
+  lengthCm: [15, 35]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [6, 7, 8, 9]
+  breeding: [5, 6]
+  voice: []
+  passage: []
+text:
+  recognise: Like a roach but more golden, with bright blood-red fins and an upturned mouth. The dorsal fin starts behind the pelvic fins.
+  find: Near the surface among reeds and water lilies on warm days, picking insects off the surface.
+  fact: Rudd and roach often hybridize. The position of the dorsal fin is the surest way to tell them apart.
+spots:
+  - place: karpfenwinkel
+    note: Among the reeds near the surface.
+  - place: osterseen
+    note: In the weedy lakes and among water lilies.
+sources:
+  - title: "Wikipedia: Rudd"
+    url: https://en.wikipedia.org/wiki/Scardinius_erythrophthalmus
+  - title: "GBIF: Scardinius erythrophthalmus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2362635

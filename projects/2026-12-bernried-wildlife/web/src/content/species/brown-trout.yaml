@@ -1,0 +1,39 @@
+group: fish
+names:
+  en: Brown Trout
+  de: Forelle
+  deNote: The lake form, the Seeforelle, grows far larger than brook trout.
+  dePronunciation: for-EL-eh
+  scientific: Salmo trutta
+taxonomy:
+  kingdom: Animalia
+  class: Actinopterygii
+  order: Salmoniformes
+  family: Salmonidae
+  familyCommon: Salmon, trout and whitefish
+  genus: Salmo
+habitats: [lake]
+status: resident
+statusNote: Here all year. The lake form runs up inflowing streams to spawn in autumn.
+size:
+  lengthCm: [25, 90]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: [10, 11, 12]
+  voice: []
+  passage: []
+text:
+  recognise: A streamlined fish with black and often red spots ringed paler, and a small adipose fin. Lake trout are silvery with mostly black, x-shaped spots; brook trout are golden-brown and red-spotted.
+  find: Lake trout hunt small fish in open water and are rarely seen. Brook trout live in the cold streams that flow into the lake and the Osterseen.
+  fact: Lake trout are the same species as brook trout. Fish that move into big lakes find more food and grow huge, sometimes over 10 kilograms.
+spots:
+  - place: steg
+    note: Lake trout hunt in the open water.
+  - place: osterseen
+    note: In the streams and outflows of the lake chain.
+sources:
+  - title: "Wikipedia: Brown trout"
+    url: https://en.wikipedia.org/wiki/Salmo_trutta
+  - title: "GBIF: Salmo trutta, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/8215487

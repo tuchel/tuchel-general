@@ -24,33 +24,58 @@ const ORDER_NOTE: Record<string, string> = {
   Piciformes: 'Woodpeckers and allies',
   Falconiformes: 'Falcons',
   Passeriformes: 'Perching birds',
+  Eulipotyphla: 'Hedgehogs, moles and shrews',
+  Erinaceomorpha: 'Hedgehogs',
+  Soricomorpha: 'Shrews and moles',
+  Chiroptera: 'Bats',
+  Lagomorpha: 'Hares and rabbits',
+  Rodentia: 'Rodents',
+  Carnivora: 'Carnivores',
+  Artiodactyla: 'Even-toed hoofed mammals',
+  Anura: 'Frogs and toads',
+  Caudata: 'Salamanders and newts',
+  Squamata: 'Lizards and snakes',
+  Anguilliformes: 'Eels',
+  Salmoniformes: 'Salmon, trout and whitefish',
+  Esociformes: 'Pikes',
+  Cypriniformes: 'Carps and loaches',
+  Siluriformes: 'Catfishes',
+  Gadiformes: 'Cods and burbots',
+  Perciformes: 'Perches and allies',
+  Gasterosteiformes: 'Sticklebacks',
+  Lepidoptera: 'Butterflies and moths',
+  Odonata: 'Dragonflies and damselflies',
 };
+const CLASS_NOTE: Record<string, string> = { Aves: 'Birds', Mammalia: 'Mammals', Amphibia: 'Amphibians', Reptilia: 'Reptiles', Actinopterygii: 'Ray-finned fish', Insecta: 'Insects' };
+const CLASS_SEQ = Object.keys(CLASS_NOTE);
 const ORDER_SEQ = Object.keys(ORDER_NOTE);
 const rank = (o: string) => { const i = ORDER_SEQ.indexOf(o); return i < 0 ? 99 : i; };
 
 interface Node { name: string; rank: string; common?: string; id?: string; de?: string; en?: string; img?: string; children?: Node[] }
-const root: Node = { name: 'Aves', rank: 'class', common: 'Birds', children: [] };
+const root: Node = { name: 'Animalia', rank: 'kingdom', common: 'Animals', children: [] };
 const child = (parent: Node, name: string, rankName: string, common?: string) => {
   parent.children ??= [];
   let n = parent.children.find((c) => c.name === name);
   if (!n) { n = { name, rank: rankName, common, children: [] }; parent.children.push(n); }
   return n;
 };
-for (const s of [...species].sort((a, b) => rank(a.taxonomy.order) - rank(b.taxonomy.order) || a.taxonomy.family.localeCompare(b.taxonomy.family) || a.names.scientific.localeCompare(b.names.scientific))) {
-  const o = child(root, s.taxonomy.order, 'order', ORDER_NOTE[s.taxonomy.order]);
+for (const s of [...species].sort((a, b) => CLASS_SEQ.indexOf(a.taxonomy.class) - CLASS_SEQ.indexOf(b.taxonomy.class) || rank(a.taxonomy.order) - rank(b.taxonomy.order) || a.taxonomy.family.localeCompare(b.taxonomy.family) || a.names.scientific.localeCompare(b.names.scientific))) {
+  const c = child(root, s.taxonomy.class, 'class', CLASS_NOTE[s.taxonomy.class]);
+  const o = child(c, s.taxonomy.order, 'order', ORDER_NOTE[s.taxonomy.order]);
   const f = child(o, s.taxonomy.family, 'family', s.taxonomy.familyCommon);
   const g = child(f, s.taxonomy.genus, 'genus');
   g.children!.push({ name: s.names.scientific, rank: 'species', id: s.id, en: s.names.en, de: s.names.de, img: s.photos[0] ? src(s.photos[0], 350) : undefined });
 }
-const orders = root.children!;
+const classes = root.children!;
+const orders = classes.flatMap((c) => c.children!);
 const nFamilies = orders.reduce((n, o) => n + o.children!.length, 0);
 const nGenera = orders.reduce((n, o) => n + o.children!.reduce((m, f) => m + f.children!.length, 0), 0);
 ---
-<Base title="Family tree" description="An interactive family tree of the birds around Bernried am Starnberger See: orders, families, genera and species, with zoom and pan." current="tree">
+<Base title="Family tree" description="An interactive family tree of the animals around Bernried am Starnberger See: classes, orders, families, genera and species, with zoom and pan." current="tree">
   <header class="page-head wrap">
     <span class="label">The family tree</span>
     <h1>Who is related to whom</h1>
-    <p class="lede">The {species.length} birds of the journal belong to {orders.length} orders, {nFamilies} families and {nGenera} genera. Follow a branch outward from the center: order, family, genus, species.</p>
+    <p class="lede">The {species.length} animals of the journal belong to {classes.length} classes, {orders.length} orders, {nFamilies} families and {nGenera} genera. Follow a branch outward from the center: class, order, family, genus, species.</p>
   </header>
   <div class="wrap">
     <figure class="plate tree-plate">
@@ -63,9 +88,9 @@ const nGenera = orders.reduce((n, o) => n + o.children!.reduce((m, f) => m + f.c
           <button type="button" class="chip" data-tree-zoom="0.667" aria-label="Zoom out">−</button>
           <button type="button" class="chip" data-tree-reset>Whole tree</button>
         </div>
-        <p class="tree-caption" data-tree-caption aria-live="polite"><span class="label"><span class="wide">Drag to move · scroll or pinch to zoom · select a bird to open its page</span><span class="narrow-only">Drag · pinch to zoom · tap a bird</span></span></p>
+        <p class="tree-caption" data-tree-caption aria-live="polite"><span class="label"><span class="wide">Drag to move · scroll or pinch to zoom · select an animal to open its entry</span><span class="narrow-only">Drag · pinch to zoom · tap an animal</span></span></p>
       </div>
-      <figcaption><span class="cap">Classification of the birds in this journal</span><span class="credit">Orders and families follow the IOC World Bird List.</span></figcaption>
+      <figcaption><span class="cap">Classification of the animals in this journal</span><span class="credit">Birds follow the IOC World Bird List; other animals the GBIF Backbone Taxonomy.</span></figcaption>
     </figure>
   </div>
 

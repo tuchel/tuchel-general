@@ -1,0 +1,40 @@
+group: dragonfly
+names:
+  en: Blue-tailed Damselfly
+  de: Große Pechlibelle
+  deLiteral: great pitch dragonfly
+  dePronunciation: GROH-seh PEKH-lee-bel-eh
+  scientific: Ischnura elegans
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Coenagrionidae
+  familyCommon: Pond damselflies
+  genus: Ischnura
+habitats: [reed, lake]
+status: resident
+statusNote: Flies from May to September.
+size:
+  lengthCm: [3, 3.4]
+  wingspanCm: [3.5, 4]
+phenology:
+  present: [4, 5, 6, 7, 8, 9]
+  peak: [6, 7]
+  breeding: [6, 7, 8]
+  voice: []
+  passage: []
+text:
+  recognise: A black damselfly with a bright blue segment near the tip of the abdomen, like a tail light. Females come in several colour forms.
+  find: In the vegetation at the edge of almost any pond, ditch or shore, including slightly dirty water.
+  fact: Females come in up to five different colour forms, some looking like males; this may spare them unwanted attention from males.
+spots:
+  - place: osterseen
+    note: Among the plants at the lake edges.
+  - place: karpfenwinkel
+    note: In the reeds.
+sources:
+  - title: "Wikipedia: Blue-tailed Damselfly"
+    url: https://en.wikipedia.org/wiki/Ischnura_elegans
+  - title: "GBIF: Ischnura elegans, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1423395

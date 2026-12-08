@@ -1,0 +1,35 @@
+group: butterfly
+tier: brief
+names:
+  en: Clouded Yellow
+  de: Postillon
+  deLiteral: postilion
+  deNote: Named for the yellow livery of the old mail-coach drivers.
+  dePronunciation: pos-tee-LYOHN
+  scientific: Colias croceus
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Pieridae
+  familyCommon: Whites and yellows
+  genus: Colias
+habitats: [meadow]
+status: summer
+statusNote: A migrant, arriving in summer in variable numbers.
+size:
+  lengthCm: [2, 2.3]
+  wingspanCm: [4.5, 5.5]
+phenology:
+  present: [7, 8, 10]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A deep orange-yellow butterfly with broad black wing borders, which migrates north from the Mediterranean in summer and breeds here in good years, but cannot survive the winter. Fast and restless, it crosses meadows and clover fields in late summer and autumn.
+sources:
+  - title: "Wikipedia: Clouded Yellow"
+    url: https://en.wikipedia.org/wiki/Colias_croceus
+  - title: "GBIF: Colias croceus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5137612

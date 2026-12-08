@@ -1,0 +1,34 @@
+group: dragonfly
+tier: brief
+names:
+  en: Yellow-spotted Emerald
+  de: Gefleckte Smaragdlibelle
+  deLiteral: spotted emerald dragonfly
+  dePronunciation: geh-FLEK-teh smah-RAHKT-lee-bel-eh
+  scientific: Somatochlora flavomaculata
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Corduliidae
+  familyCommon: Emeralds
+  genus: Somatochlora
+habitats: [reed, meadow]
+status: resident
+statusNote: Flies from June to August.
+size:
+  lengthCm: [5, 5.5]
+  wingspanCm: [6.5, 7.5]
+phenology:
+  present: [6, 7, 8]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A dark metallic green dragonfly with yellow spots along the sides of the abdomen. It patrols low over fens and wet meadows rather than open water, and breeds in shallow, sedge-filled pools. Listed as vulnerable in Bavaria.
+sources:
+  - title: "Wikipedia: Yellow-spotted Emerald"
+    url: https://en.wikipedia.org/wiki/Somatochlora_flavomaculata
+  - title: "GBIF: Somatochlora flavomaculata, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1429969

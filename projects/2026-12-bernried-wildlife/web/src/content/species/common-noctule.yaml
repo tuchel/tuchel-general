@@ -1,0 +1,41 @@
+group: mammal
+names:
+  en: Common Noctule
+  de: Großer Abendsegler
+  deLiteral: great evening sailor
+  dePronunciation: GROHS-er AH-bent-zayg-ler
+  scientific: Nyctalus noctula
+taxonomy:
+  kingdom: Animalia
+  class: Mammalia
+  order: Chiroptera
+  family: Vespertilionidae
+  familyCommon: Vesper bats
+  genus: Nyctalus
+habitats: [lake, forest, park]
+status: resident
+statusNote: Seen from March to November; many migrate between Bavaria and their nursery areas in northeastern Europe.
+size:
+  lengthCm: [6, 8.5]
+  wingspanCm: [32, 40]
+phenology:
+  present: [3, 4, 5, 6, 7, 8, 9, 10, 11]
+  peak: [4, 9, 10]
+  breeding: []
+  voice: []
+  passage: [4, 9, 10]
+text:
+  recognise: A large bat with long, narrow wings and golden-brown fur. Flies high and fast in the early evening, often before sunset, with steep dives after insects.
+  find: High over the lake and the park trees at sunset, especially in spring and autumn. It roosts in old woodpecker holes in tall trees.
+  fact: "Noctules migrate like birds: rings show some fly more than 1,000 km between summer and winter homes."
+voiceNote: Some of its loud social calls are audible to people as high, piercing chirps from old trees.
+spots:
+  - place: steg
+    note: High over the open water at sunset.
+  - place: park
+    note: Around the veteran trees at dusk.
+sources:
+  - title: "Wikipedia: Common Noctule"
+    url: https://en.wikipedia.org/wiki/Nyctalus_noctula
+  - title: "GBIF: Nyctalus noctula, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5218524

@@ -1,0 +1,37 @@
+group: mammal
+names:
+  en: Brown Hare
+  de: Feldhase
+  deLiteral: field hare
+  dePronunciation: FELT-hah-zeh
+  scientific: Lepus europaeus
+taxonomy:
+  kingdom: Animalia
+  class: Mammalia
+  order: Lagomorpha
+  family: Leporidae
+  familyCommon: Hares and rabbits
+  genus: Lepus
+habitats: [meadow]
+status: resident
+statusNote: Here all year. Young are born from March to September.
+size:
+  lengthCm: [48, 68]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [3, 4]
+  breeding: [3, 4, 5, 6, 7, 8, 9]
+  voice: []
+  passage: []
+text:
+  recognise: Larger and longer-legged than a rabbit, tawny brown with long black-tipped ears. It runs fast and zig-zags when chased, and lies flat in a shallow scrape in the open.
+  find: In the open fields and meadows west of the railway, best in March when hares chase and "box" in the open.
+  fact: Boxing hares are usually a female fending off a male who is pressing her too soon, not two rival males as once thought.
+spots:
+  - place: bahnhof
+    note: In the fields and meadows west of the station.
+sources:
+  - title: "Wikipedia: Brown Hare"
+    url: https://en.wikipedia.org/wiki/Lepus_europaeus
+  - title: "GBIF: Lepus europaeus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/7952072

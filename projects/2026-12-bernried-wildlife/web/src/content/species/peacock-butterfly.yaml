@@ -1,0 +1,42 @@
+group: butterfly
+names:
+  en: Peacock
+  de: Tagpfauenauge
+  deLiteral: day peacock's eye
+  dePronunciation: TAHK-pfow-en-ow-geh
+  scientific: Aglais io
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Nymphalidae
+  familyCommon: Brush-footed butterflies
+  genus: Aglais
+habitats: [meadow, park, forest]
+status: resident
+statusNote: Here all year. Adults hibernate in sheds and hollow trees and fly from March; a new generation emerges in July.
+size:
+  lengthCm: [2.5, 3]
+  wingspanCm: [5, 6]
+phenology:
+  present: [3, 4, 5, 6, 7, 8, 9, 10]
+  peak: [4, 7, 8]
+  breeding: [5, 6, 7]
+  voice: []
+  passage: []
+text:
+  recognise: Rich red wings with a large blue-and-yellow eyespot on each, and dark, almost black undersides like a dead leaf.
+  find: On flowers in gardens and meadow edges, especially buddleia, thistles and knapweed in late summer. Caterpillars live in black, spiny clusters on nettles.
+  fact: Disturbed in its winter hiding place, a peacock flashes its eyespots and rubs its wings together to make a hissing sound that deters mice.
+spots:
+  - place: karpfenwinkel
+    note: On flowers along the meadows.
+  - place: kloster
+    note: In the village gardens.
+  - place: osterseen
+    note: Along the paths around the lakes.
+sources:
+  - title: "Wikipedia: Aglais io"
+    url: https://en.wikipedia.org/wiki/Aglais_io
+  - title: "GBIF: Aglais io, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/4535827

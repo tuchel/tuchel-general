@@ -1,0 +1,42 @@
+group: dragonfly
+names:
+  en: Southern Hawker
+  de: Blaugrüne Mosaikjungfer
+  deLiteral: blue-green mosaic maiden
+  dePronunciation: BLOW-grue-neh mo-ZA-eek-yoong-fer
+  scientific: Aeshna cyanea
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Aeshnidae
+  familyCommon: Hawkers and emperors
+  genus: Aeshna
+habitats: [forest, park]
+status: resident
+statusNote: Flies from June to October.
+size:
+  lengthCm: [6.7, 7.6]
+  wingspanCm: [9.5, 11]
+phenology:
+  present: [6, 7, 8, 9, 10]
+  peak: [8, 9]
+  breeding: [8, 9]
+  voice: []
+  passage: []
+text:
+  recognise: A large dragonfly with a mosaic of apple-green spots on a black abdomen; the last segments carry blue bands in males.
+  find: Along woodland paths and in gardens, often far from water, hawking at head height. It is curious and will fly up to look at people.
+  fact: It breeds in small woodland ponds and garden ponds, and one of the latest-flying dragonflies, it can be seen into October.
+spots:
+  - place: seeseiten
+    note: Hawks along the forest path.
+  - place: park
+    note: Along the woodland edges.
+  - place: kloster
+    note: Visits garden ponds.
+sources:
+  - title: "Wikipedia: Southern Hawker"
+    url: https://en.wikipedia.org/wiki/Aeshna_cyanea
+  - title: "GBIF: Aeshna cyanea, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1425240

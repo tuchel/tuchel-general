@@ -1,0 +1,42 @@
+group: butterfly
+names:
+  en: Brimstone
+  de: Zitronenfalter
+  deLiteral: lemon butterfly
+  dePronunciation: tsee-TROH-nen-fal-ter
+  scientific: Gonepteryx rhamni
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Pieridae
+  familyCommon: Whites and yellows
+  genus: Gonepteryx
+habitats: [forest, park, meadow]
+status: resident
+statusNote: Adults live up to a year. They emerge in July, sleep through winter in the open and fly again from the first warm days of spring.
+size:
+  lengthCm: [2.5, 3]
+  wingspanCm: [5, 6]
+phenology:
+  present: [2, 3, 4, 5, 6, 7, 8, 9, 10]
+  peak: [3, 4, 7]
+  breeding: [5, 6]
+  voice: []
+  passage: []
+text:
+  recognise: Leaf-shaped wings with a pointed tip and a small orange dot on each; males sulphur-yellow, females pale greenish white. It always rests with its wings closed.
+  find: Often the first butterfly of the year, flying along woodland edges on sunny days in March. Females lay on buckthorn and alder buckthorn.
+  fact: A brimstone overwinters as an adult, perched among ivy or brambles. Natural antifreeze in its body lets it survive frost down to about minus 20 °C.
+spots:
+  - place: osterseen
+    note: Along the woodland edges around the lakes in spring.
+  - place: karpfenwinkel
+    note: Over the litter meadows.
+  - place: filz
+    note: Along the forest edges by the bog.
+sources:
+  - title: "Wikipedia: Brimstone"
+    url: https://en.wikipedia.org/wiki/Gonepteryx_rhamni
+  - title: "GBIF: Gonepteryx rhamni, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1920712

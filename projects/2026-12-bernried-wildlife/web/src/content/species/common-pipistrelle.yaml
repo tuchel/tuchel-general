@@ -1,0 +1,41 @@
+group: mammal
+names:
+  en: Common Pipistrelle
+  de: Zwergfledermaus
+  deLiteral: dwarf bat
+  dePronunciation: TSVERK-flay-der-mows
+  scientific: Pipistrellus pipistrellus
+taxonomy:
+  kingdom: Animalia
+  class: Mammalia
+  order: Chiroptera
+  family: Vespertilionidae
+  familyCommon: Vesper bats
+  genus: Pipistrellus
+habitats: [park, lake]
+status: resident
+statusNote: Active from March to October; hibernates in buildings and crevices.
+size:
+  lengthCm: [3.5, 5]
+  wingspanCm: [18, 24]
+phenology:
+  present: [3, 4, 5, 6, 7, 8, 9, 10]
+  peak: [6, 7, 8]
+  breeding: [6, 7]
+  voice: []
+  passage: []
+text:
+  recognise: The smallest bat in Bavaria, about as heavy as a sugar cube. In flight it is a tiny, fast, jinking bat that loops around street lamps and garden edges.
+  find: Around the village and the monastery at dusk from spring to autumn, flying along hedges, trees and the shore. A bat detector picks up its calls at around 45 kHz.
+  fact: One pipistrelle can catch several hundred midges and mosquitoes a night.
+voiceNote: Its echolocation is too high to hear; a bat detector renders it as fast wet clicks.
+spots:
+  - place: kloster
+    note: Hunts around the old trees and buildings at dusk.
+  - place: steg
+    note: Over the water near the shore.
+sources:
+  - title: "Wikipedia: Common Pipistrelle"
+    url: https://en.wikipedia.org/wiki/Pipistrellus_pipistrellus
+  - title: "GBIF: Pipistrellus pipistrellus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5218465

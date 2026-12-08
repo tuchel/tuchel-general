@@ -1,0 +1,34 @@
+group: butterfly
+tier: brief
+names:
+  en: Dusky Large Blue
+  de: Dunkler Wiesenknopf-Ameisenbläuling
+  deLiteral: dark burnet ant blue
+  dePronunciation: DOON-kler VEE-zen-knopf AH-mize-en-BLOY-ling
+  scientific: Phengaris nausithous
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Lycaenidae
+  familyCommon: Gossamer-winged butterflies
+  genus: Phengaris
+habitats: [meadow, reed]
+status: resident
+statusNote: One generation, flying in July and August.
+size:
+  lengthCm: [1.6, 1.8]
+  wingspanCm: [3, 3.6]
+phenology:
+  present: [7, 8]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: Dark brown below and dusky blue above, it spends almost all its adult life on the dark red flower heads of great burnet in wet meadows. Like its pale cousin, its caterpillars finish growing inside red ant nests. Protected across the European Union.
+sources:
+  - title: "Wikipedia: Dusky Large Blue"
+    url: https://en.wikipedia.org/wiki/Phengaris_nausithous
+  - title: "GBIF: Phengaris nausithous, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1922343

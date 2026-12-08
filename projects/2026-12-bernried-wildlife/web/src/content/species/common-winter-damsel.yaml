@@ -1,0 +1,42 @@
+group: dragonfly
+names:
+  en: Common Winter Damsel
+  de: Gemeine Winterlibelle
+  deLiteral: common winter dragonfly
+  dePronunciation: geh-MY-neh VIN-ter-lee-bel-eh
+  scientific: Sympecma fusca
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Lestidae
+  familyCommon: Spreadwings
+  genus: Sympecma
+habitats: [reed, meadow]
+status: resident
+statusNote: Adults emerge in late summer, overwinter, and breed in April and May.
+size:
+  lengthCm: [3.4, 3.9]
+  wingspanCm: [4.5, 5.5]
+phenology:
+  present: [3, 4, 5, 8, 9, 10]
+  peak: [4]
+  breeding: [4, 5]
+  voice: []
+  passage: []
+text:
+  recognise: A slim, sandy-brown damselfly with bronze markings and dark spots on the wings, folded together over its back at rest.
+  find: In the reeds and litter meadows around the Osterseen and the bays. In April it is the first damselfly of the year, mating over the water.
+  fact: It is one of only three European dragonflies that spend the winter as adults, hidden among dry grass and heather.
+spots:
+  - place: osterseen
+    note: Around the fens in early spring.
+  - place: filz
+    note: In the meadows near the bog.
+  - place: nussberger
+    note: Around the pond.
+sources:
+  - title: "Wikipedia: Sympecma fusca"
+    url: https://en.wikipedia.org/wiki/Sympecma_fusca
+  - title: "GBIF: Sympecma fusca, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1424207

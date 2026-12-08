@@ -1,0 +1,40 @@
+group: amphibian
+names:
+  en: European Tree Frog
+  de: Laubfrosch
+  deLiteral: leaf frog
+  dePronunciation: LOWP-frosh
+  scientific: Hyla arborea
+taxonomy:
+  kingdom: Animalia
+  class: Amphibia
+  order: Anura
+  family: Hylidae
+  familyCommon: Tree frogs
+  genus: Hyla
+habitats: [reed, meadow]
+status: resident
+statusNote: Active from April to September. Listed as endangered in Bavaria.
+size:
+  lengthCm: [3.5, 5]
+phenology:
+  present: [4, 5, 6, 7, 8, 9]
+  peak: [5, 6]
+  breeding: [5, 6]
+  voice: [4, 5, 6]
+  passage: []
+text:
+  recognise: A small, shiny, leaf-green frog with a dark stripe from the eye along the flank and sticky pads on its toes. It climbs reeds and bushes and suns itself on leaves.
+  find: "Heard more than seen: on warm May and June evenings males call in a loud chorus from sunny ponds with reeds and bushes. In summer it sits in brambles and shrubs nearby."
+  fact: The tree frog was once kept in a jar with a little ladder as a weather forecaster; climbing up was meant to mean fine weather. In German a weatherman is still nicknamed a "Laubfrosch".
+voiceNote: A loud, fast "ep-ep-ep-ep", one of the loudest calls of any European frog.
+spots:
+  - place: nussberger
+    note: May call from the pond in early summer.
+  - place: osterseen
+    note: Calls from the fens and ponds around the lakes.
+sources:
+  - title: "Wikipedia: European Tree Frog"
+    url: https://en.wikipedia.org/wiki/Hyla_arborea
+  - title: "GBIF: Hyla arborea, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2427573

@@ -1,0 +1,34 @@
+group: mammal
+tier: brief
+commonness: 3
+names:
+  en: Yellow-necked Mouse
+  de: Gelbhalsmaus
+  deLiteral: yellow-neck mouse
+  dePronunciation: GELP-hals-mows
+  scientific: Apodemus flavicollis
+taxonomy:
+  kingdom: Animalia
+  class: Mammalia
+  order: Rodentia
+  family: Muridae
+  familyCommon: Old World mice and rats
+  genus: Apodemus
+habitats: [forest]
+status: resident
+statusNote: Here all year and common in the woods, but rarely reported.
+size:
+  lengthCm: [9, 13]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A larger relative of the wood mouse, with a band of yellow across the chest between its forelegs. It is a strong climber and lives in old beech and oak woods, where it often comes into houses and cabins in autumn.
+sources:
+  - title: "Wikipedia: Yellow-necked Mouse"
+    url: https://en.wikipedia.org/wiki/Apodemus_flavicollis
+  - title: "GBIF: Apodemus flavicollis, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2437756

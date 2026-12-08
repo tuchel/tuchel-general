@@ -1,5 +1,5 @@
-// The continuous scroll: every bird on one page. This orders and filters the spreads, keeps the running
-// head and the address in step with the bird on screen, builds the thumb index, and plays calls on request.
+// The continuous scroll: every animal on one page. This orders and filters the spreads, keeps the running
+// head and the address in step with the animal on screen, builds the thumb index, and plays calls on request.
 import { stopVoices } from './audio';
 
 interface HabitatInfo { id: string; name: string; de: string; short: string; img: string }
@@ -18,11 +18,16 @@ export function initScroll(reduced: boolean) {
   const orderSel = root.querySelector<HTMLSelectElement>('[data-order]')!;
   const habitatSel = root.querySelector<HTMLSelectElement>('[data-habitat]')!;
   const tierSel = root.querySelector<HTMLSelectElement>('[data-tier]')!;
+  const groupSel = root.querySelector<HTMLSelectElement>('[data-group]')!;
   const q = root.querySelector<HTMLInputElement>('[data-q]')!;
   const listenBtn = root.querySelector<HTMLButtonElement>('[data-listen]')!;
   const viewBtn = root.querySelector<HTMLButtonElement>('[data-view]')!;
   const nowFam = root.querySelector<HTMLElement>('[data-now-fam]')!, nowName = root.querySelector<HTMLElement>('[data-now-name]')!, nowPos = root.querySelector<HTMLElement>('[data-now-pos]')!;
   const habitats: HabitatInfo[] = JSON.parse(root.dataset.habitatInfo || '[]');
+  const groupInfo: Record<string, { label: string; de: string; one: string; many: string }> = JSON.parse(root.dataset.groupInfo || '{}');
+  const groupIds = Object.keys(groupInfo);
+  const bands: { n: number; label: string; short: string; note: string }[] = JSON.parse(root.dataset.bandInfo || '[]');
+  const noun = (n: number) => { const g = groupInfo[groupSel.value]; return g ? (n === 1 ? g.one : g.many) : n === 1 ? 'animal' : 'animals'; };
   const month = new Date().getMonth() + 1;
   const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const has = (el: HTMLElement, key: string, m: number) => (el.dataset[key] ?? '').split(' ').includes(String(m));
@@ -43,6 +48,9 @@ export function initScroll(reduced: boolean) {
   const byName = (a: HTMLElement, b: HTMLElement) => a.dataset.name!.localeCompare(b.dataset.name!);
   const orders: Record<string, { sort: (a: HTMLElement, b: HTMLElement) => number; group: (a: HTMLElement) => Group }> = {
     now: { sort: (a, b) => nowRank(a) - nowRank(b) || byName(a, b), group: (a) => nowGroups[nowRank(a)] },
+    // Common to rare: the band first, then the animals that are about this month, so each band opens with what can be seen now.
+    common: { sort: (a, b) => Number(a.dataset.band) - Number(b.dataset.band) || nowRank(a) - nowRank(b) || byName(a, b), group: (a) => { const b = bands[Number(a.dataset.band) - 1]; return { key: `c${b.n}`, label: `${b.label}: ${b.note.toLowerCase()}`, short: b.short }; } },
+    group: { sort: (a, b) => groupIds.indexOf(a.dataset.group!) - groupIds.indexOf(b.dataset.group!) || Number(a.dataset.band) - Number(b.dataset.band) || byName(a, b), group: (a) => { const g = groupInfo[a.dataset.group!]; return { key: a.dataset.group!, label: g.label, short: g.label, de: g.de }; } },
     habitat: {
       sort: (a, b) => habitats.findIndex((h) => h.id === habitatOf(a)) - habitats.findIndex((h) => h.id === habitatOf(b)) || byName(a, b),
       group: (a) => { const h = habitats.find((x) => x.id === habitatOf(a)); return h ? { key: h.id, label: h.name, short: h.short, de: h.de, img: h.img } : { key: 'other', label: 'Elsewhere', short: 'Other' }; },
@@ -57,6 +65,7 @@ export function initScroll(reduced: boolean) {
   const params = () => {
     const p = new URLSearchParams();
     if (orderSel.value !== 'now') p.set('order', orderSel.value);
+    if (groupSel.value) p.set('group', groupSel.value);
     if (habitatSel.value) p.set('habitat', habitatSel.value);
     if (tierSel.value) p.set('tier', tierSel.value);
     if (q.value.trim()) p.set('q', q.value.trim());
@@ -71,7 +80,7 @@ export function initScroll(reduced: boolean) {
     list.querySelectorAll('.sc-group').forEach((g) => g.remove());
     shown = [];
     for (const a of all) {
-      const ok = (!habitatSel.value || a.dataset.habitats!.split(' ').includes(habitatSel.value)) && (!tierSel.value || a.dataset.tier === tierSel.value) && (!needle || norm(a.dataset.search!).includes(needle));
+      const ok = (!groupSel.value || a.dataset.group === groupSel.value) && (!habitatSel.value || a.dataset.habitats!.split(' ').includes(habitatSel.value)) && (!tierSel.value || a.dataset.tier === tierSel.value) && (!needle || norm(a.dataset.search!).includes(needle));
       a.hidden = !ok; if (ok) shown.push(a);
     }
     shown.sort(o.sort);
@@ -92,7 +101,7 @@ export function initScroll(reduced: boolean) {
       frag.appendChild(a);
     });
     list.appendChild(frag);
-    groups.forEach(({ first, n }) => (first.querySelector('small')!.textContent = `${n} bird${n === 1 ? '' : 's'}`));
+    groups.forEach(({ first, n }) => (first.querySelector('small')!.textContent = `${n} ${noun(n)}`));
     none.hidden = shown.length > 0;
     rail.innerHTML = groups.length > 1 ? groups.map(({ g }) => `<button type="button" data-jump="${g.key}" title="${g.label}">${g.short}</button>`).join('') : '';
     rail.hidden = groups.length < 2;
@@ -166,6 +175,7 @@ export function initScroll(reduced: boolean) {
   const rearrange = (keep = true) => { const at = keep ? current : null; arrange(); if (at && !at.hidden && window.scrollY > 40) goTo(at, false); else { window.scrollTo({ top: Math.min(window.scrollY, root.offsetTop), behavior: 'instant' }); setCurrent(shown[0] ?? null); } writeUrl(); };
   orderSel.addEventListener('change', () => { arrange(); current = null; writeUrl(); window.scrollTo({ top: Math.min(window.scrollY, root.offsetTop), behavior: 'auto' }); if (shown[0]) setCurrent(shown[0]); }, { signal });
   habitatSel.addEventListener('change', () => rearrange(), { signal });
+  groupSel.addEventListener('change', () => rearrange(false), { signal });
   tierSel.addEventListener('change', () => rearrange(), { signal });
   q.addEventListener('input', () => rearrange(false), { signal });
   rail.addEventListener('click', (ev) => { const b = (ev.target as HTMLElement).closest<HTMLElement>('[data-jump]'); const h = b && list.querySelector<HTMLElement>(`.sc-group[data-group="${CSS.escape(b.dataset.jump!)}"]`); if (h) goTo(h); }, { signal });
@@ -210,6 +220,7 @@ export function initScroll(reduced: boolean) {
   // ---- first arrangement, from the address ----------------------------------------------------
   const asked = new URLSearchParams(location.search);
   if (asked.get('order') && orders[asked.get('order')!]) orderSel.value = asked.get('order')!;
+  if (asked.get('group') && groupInfo[asked.get('group')!]) groupSel.value = asked.get('group')!;
   if (asked.get('habitat') && habitatSel.querySelector(`option[value="${CSS.escape(asked.get('habitat')!)}"]`)) habitatSel.value = asked.get('habitat')!;
   if (asked.get('tier')) tierSel.value = asked.get('tier')!;
   if (asked.get('q')) q.value = asked.get('q')!;
@@ -221,7 +232,7 @@ export function initScroll(reduced: boolean) {
   const toHash = () => {
     const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
     if (!target?.matches('[data-spread]')) return false;
-    if (target.hidden) { habitatSel.value = ''; tierSel.value = ''; q.value = ''; arrange(); }
+    if (target.hidden) { groupSel.value = ''; habitatSel.value = ''; tierSel.value = ''; q.value = ''; arrange(); }
     setSheet(false); setCurrent(target); goTo(target, false);
     return true;
   };

@@ -1,0 +1,39 @@
+group: fish
+names:
+  en: European Chub
+  de: Aitel
+  deNote: Aitel is the Bavarian and Austrian name; elsewhere it is called Döbel.
+  dePronunciation: EYE-tel
+  scientific: Squalius cephalus
+taxonomy:
+  kingdom: Animalia
+  class: Actinopterygii
+  order: Cypriniformes
+  family: Cyprinidae
+  familyCommon: Carps and minnows
+  genus: Squalius
+habitats: [lake]
+status: resident
+statusNote: Here all year. Spawns in May and June over gravel.
+size:
+  lengthCm: [30, 60]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [5, 6, 7, 8]
+  breeding: [5, 6]
+  voice: []
+  passage: []
+text:
+  recognise: A thick, rounded silvery fish with a broad blunt head, large dark-edged scales and a convex anal fin that is red-orange.
+  find: Near jetties, inflows and along the shore, often cruising near the surface in small groups.
+  fact: Chub eat almost anything, from insects to berries that fall into the water and even small frogs and fish.
+spots:
+  - place: steg
+    note: Cruises near the surface around the jetty.
+  - place: kloster
+    note: Along the village shore.
+sources:
+  - title: "Wikipedia: European Chub"
+    url: https://en.wikipedia.org/wiki/Squalius_cephalus
+  - title: "GBIF: Squalius cephalus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/2365685

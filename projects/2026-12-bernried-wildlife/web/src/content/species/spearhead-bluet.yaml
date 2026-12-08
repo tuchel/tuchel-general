@@ -1,0 +1,34 @@
+group: dragonfly
+tier: brief
+names:
+  en: Spearhead Bluet
+  de: Speer-Azurjungfer
+  deLiteral: spear azure maiden
+  dePronunciation: SHPAIR ah-TSOOR-yoong-fer
+  scientific: Coenagrion hastulatum
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Coenagrionidae
+  familyCommon: Pond damselflies
+  genus: Coenagrion
+habitats: [reed]
+status: resident
+statusNote: Flies from April to July.
+size:
+  lengthCm: [3, 3.3]
+  wingspanCm: [3.5, 4]
+phenology:
+  present: [4, 5, 6, 7]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A blue damselfly of fens and bog pools, with a spear-shaped black mark on the second abdominal segment of the male. It is a species of cool climates, scattered in Bavaria in the Alpine foreland and the uplands. Listed as vulnerable in Bavaria.
+sources:
+  - title: "Wikipedia: Coenagrion hastulatum"
+    url: https://en.wikipedia.org/wiki/Coenagrion_hastulatum
+  - title: "GBIF: Coenagrion hastulatum, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1422001

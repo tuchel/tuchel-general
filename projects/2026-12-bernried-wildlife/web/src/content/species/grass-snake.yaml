@@ -1,0 +1,39 @@
+group: reptile
+names:
+  en: Grass Snake
+  de: Ringelnatter
+  deLiteral: ringed snake
+  dePronunciation: RING-el-nat-er
+  scientific: Natrix natrix
+taxonomy:
+  kingdom: Animalia
+  class: Reptilia
+  order: Squamata
+  family: Colubridae
+  familyCommon: Colubrid snakes
+  genus: Natrix
+habitats: [lake, reed, meadow]
+status: resident
+statusNote: Active from April to October. Listed as vulnerable in Bavaria. Harmless.
+size:
+  lengthCm: [70, 120]
+phenology:
+  present: [4, 5, 6, 7, 8, 9, 10]
+  peak: [5, 6]
+  breeding: [6, 7, 8, 9]
+  voice: []
+  passage: []
+text:
+  recognise: A large olive-grey snake with a yellow or white collar behind the head, bordered black. Round pupils. Harmless to people; if handled it plays dead or gives off a foul smell.
+  find: Swimming across sheltered bays and ponds with only its head showing, or basking at the edge of reeds. It hunts frogs, toads and fish.
+  fact: Grass snakes lay their eggs in rotting vegetation, where the heat of decay incubates them. Compost and manure heaps are favourite nests.
+spots:
+  - place: karpfenwinkel
+    note: Swims along the reedy shore.
+  - place: osterseen
+    note: Hunts frogs in the fens around the lakes.
+sources:
+  - title: "Wikipedia: Grass Snake"
+    url: https://en.wikipedia.org/wiki/Natrix_natrix
+  - title: "GBIF: Natrix natrix, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/6161347

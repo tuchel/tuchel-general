@@ -1,0 +1,32 @@
+group: fish
+tier: brief
+names:
+  en: Common Minnow
+  de: Elritze
+  dePronunciation: EL-rit-seh
+  scientific: Phoxinus phoxinus
+taxonomy:
+  kingdom: Animalia
+  class: Actinopterygii
+  order: Cypriniformes
+  family: Cyprinidae
+  familyCommon: Carps and minnows
+  genus: Phoxinus
+habitats: [lake]
+status: resident
+statusNote: Here all year in clear, cool water. On the Bavarian early-warning list.
+size:
+  lengthCm: [6, 12]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A tiny, shoaling fish of clear, cool water, olive with dark blotches. Breeding males in spring have a red belly and black throat. Shoals dart in the shallows of stony shores and streams.
+sources:
+  - title: "Wikipedia: Common Minnow"
+    url: https://en.wikipedia.org/wiki/Phoxinus_phoxinus
+  - title: "GBIF: Phoxinus phoxinus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/4409653

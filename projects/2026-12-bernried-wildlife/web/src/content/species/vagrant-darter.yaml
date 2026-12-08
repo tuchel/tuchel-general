@@ -1,0 +1,34 @@
+group: dragonfly
+tier: brief
+names:
+  en: Vagrant Darter
+  de: Gemeine Heidelibelle
+  deLiteral: common heath dragonfly
+  dePronunciation: geh-MY-neh HY-deh-lee-bel-eh
+  scientific: Sympetrum vulgatum
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Libellulidae
+  familyCommon: Skimmers and chasers
+  genus: Sympetrum
+habitats: [meadow, reed]
+status: resident
+statusNote: Flies from July to October.
+size:
+  lengthCm: [3.5, 4]
+  wingspanCm: [5.5, 6]
+phenology:
+  present: [6, 7, 8, 9, 10]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A small red dragonfly of late summer and autumn, very like the common darter but with a black line that runs down the sides of the face. It is one of the commonest dragonflies of ponds in Bavaria, despite its English name.
+sources:
+  - title: "Wikipedia: Vagrant Darter"
+    url: https://en.wikipedia.org/wiki/Sympetrum_vulgatum
+  - title: "GBIF: Sympetrum vulgatum, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/1428311

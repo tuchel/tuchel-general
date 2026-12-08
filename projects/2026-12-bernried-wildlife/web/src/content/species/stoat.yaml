@@ -1,0 +1,38 @@
+group: mammal
+names:
+  en: Stoat
+  de: Hermelin
+  dePronunciation: her-meh-LEEN
+  scientific: Mustela erminea
+taxonomy:
+  kingdom: Animalia
+  class: Mammalia
+  order: Carnivora
+  family: Mustelidae
+  familyCommon: Weasels, martens and otters
+  genus: Mustela
+habitats: [meadow, forest]
+status: resident
+statusNote: Here all year. Some turn white in winter, but at this altitude many stay brown.
+size:
+  lengthCm: [22, 32]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: [7, 8, 9]
+  breeding: [4, 5]
+  voice: []
+  passage: []
+text:
+  recognise: Slim and long-bodied, chestnut above and cream below, with a black tip to the tail in every season. In winter it may be all white except that black tail tip, the ermine of royal robes.
+  find: Along hedges, stone piles and field edges in the meadows, where it hunts voles. It bounds across tracks in an arched gallop and stands up to look around.
+  fact: The stoat's mating is in early summer, but the embryo waits for nearly ten months before it starts to grow, so the young are born the following spring.
+spots:
+  - place: karpfenwinkel
+    note: Hunts voles along the litter meadows.
+  - place: park
+    note: Along the meadow edges in the park.
+sources:
+  - title: "Wikipedia: Stoat"
+    url: https://en.wikipedia.org/wiki/Mustela_erminea
+  - title: "GBIF: Mustela erminea, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5219019

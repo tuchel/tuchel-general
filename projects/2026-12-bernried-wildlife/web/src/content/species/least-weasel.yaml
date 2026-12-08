@@ -1,0 +1,33 @@
+group: mammal
+tier: brief
+names:
+  en: Least Weasel
+  de: Mauswiesel
+  deLiteral: mouse weasel
+  dePronunciation: MOWS-vee-zel
+  scientific: Mustela nivalis
+taxonomy:
+  kingdom: Animalia
+  class: Mammalia
+  order: Carnivora
+  family: Mustelidae
+  familyCommon: Weasels, martens and otters
+  genus: Mustela
+habitats: [meadow]
+status: resident
+statusNote: Here all year, but seldom reported.
+size:
+  lengthCm: [11, 26]
+phenology:
+  present: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: The smallest carnivore in the world, little bigger than the voles it hunts down inside their own runs. Brown above and white below like a stoat, but smaller and with no black tip to its short tail. Seen in a flash crossing a track in the meadows.
+sources:
+  - title: "Wikipedia: Least Weasel"
+    url: https://en.wikipedia.org/wiki/Mustela_nivalis
+  - title: "GBIF: Mustela nivalis, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5218987

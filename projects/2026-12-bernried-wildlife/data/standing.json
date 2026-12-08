@@ -1,0 +1,2072 @@
+{
+ "_meta": {
+  "source": "Bayerisches Landesamt für Umwelt, Rote Listen gefährdeter Tiere Bayerns",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/index.htm",
+  "fetched": "2026-12-08"
+ },
+ "adonis-blue": {
+  "category": "3",
+  "abundance": "s",
+  "de": "Himmelblauer Bläuling",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "agile-frog": {
+  "category": "V",
+  "abundance": "s",
+  "de": "Springfrosch",
+  "list": "Rote Liste Bayern: Amphibien und Reptilien (2019)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_amp_rept2019_tabelle.xlsx"
+ },
+ "alpine-char": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Seesaibling",
+  "list": "Rote Liste Bayern: Fische und Rundmäuler (2021)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_fische_rundmaeuler.xlsx"
+ },
+ "alpine-newt": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Bergmolch",
+  "list": "Rote Liste Bayern: Amphibien und Reptilien (2019)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_amp_rept2019_tabelle.xlsx"
+ },
+ "azure-damselfly": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Hufeisen-Azurjungfer",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "banded-demoiselle": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Gebänderte Prachtlibelle",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "bank-vole": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Rötelmaus",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "barn-swallow": {
+  "category": "V",
+  "abundance": "h",
+  "de": "Rauchschwalbe*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "barnacle-goose": {
+  "category": "t",
+  "abundance": "nb",
+  "de": "Weißwangengans",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "beautiful-demoiselle": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Blauflügel Prachtlibelle",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "beech-marten": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Steinmarder",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "black-darter": {
+  "category": "V",
+  "abundance": "mh",
+  "de": "Schwarze Heidelibelle",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "black-kite": {
+  "category": "*",
+  "abundance": "s",
+  "de": "Schwarzmilan",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "black-necked-grebe": {
+  "category": "2",
+  "abundance": "ss",
+  "de": "Schwarzhals-taucher*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "black-redstart": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Hausrotschwanz",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "black-stork": {
+  "category": "*",
+  "abundance": "ss",
+  "de": "Schwarzstorch",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "black-tailed-skimmer": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Großer Blaupfeil",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "black-tern": {
+  "category": "0",
+  "abundance": "ex",
+  "de": "Trauerseeschwalbe",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "black-veined-white": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Baumweißling",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "black-woodpecker": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Schwarzspecht",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "blue-tailed-damselfly": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Große Pechlibelle",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "bog-fritillary": {
+  "category": "2",
+  "abundance": "s",
+  "de": "Randring-Perlmuttfalter",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "bog-hawker": {
+  "category": "2",
+  "abundance": "ss",
+  "de": "Hochmoor-Mosaikjungfer",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "boreal-owl": {
+  "category": "*",
+  "abundance": "s",
+  "de": "Raufußkauz",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "brandts-bat": {
+  "category": "2",
+  "abundance": "ss",
+  "de": "Brandtfledermaus",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "brimstone": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Zitronenfalter",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "broad-bodied-chaser": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Plattbauch",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "brown-hare": {
+  "category": "V",
+  "abundance": "h",
+  "de": "Feldhase",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "brown-long-eared-bat": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Braunes Langohr",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "brown-rat": {
+  "category": "♦",
+  "abundance": "nb",
+  "de": "Wanderratte",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "brown-trout": {
+  "category": "V",
+  "abundance": "h",
+  "de": "Forelle",
+  "list": "Rote Liste Bayern: Fische und Rundmäuler (2021)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_fische_rundmaeuler.xlsx"
+ },
+ "burbot": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Rutte",
+  "list": "Rote Liste Bayern: Fische und Rundmäuler (2021)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_fische_rundmaeuler.xlsx"
+ },
+ "camberwell-beauty": {
+  "category": "3",
+  "abundance": "s",
+  "de": "Trauermantel",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "canada-goose": {
+  "category": "t",
+  "abundance": "nb",
+  "de": "Kanadagans",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "carrion-crow": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Rabenkrähe",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "chequered-skipper": {
+  "category": "V",
+  "abundance": "mh",
+  "de": "Gelbwürfeliger Dickkopffalter",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "clouded-yellow": {
+  "category": "♦",
+  "abundance": "nb",
+  "de": "Postillon",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "comma": {
+  "category": "*",
+  "abundance": "h",
+  "de": "C-Falter",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "common-adder": {
+  "category": "2",
+  "abundance": "s",
+  "de": "Kreuzotter",
+  "list": "Rote Liste Bayern: Amphibien und Reptilien (2019)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_amp_rept2019_tabelle.xlsx"
+ },
+ "common-blackbird": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Amsel",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "common-bleak": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Laube",
+  "list": "Rote Liste Bayern: Fische und Rundmäuler (2021)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_fische_rundmaeuler.xlsx"
+ },
+ "common-blue-damselfly": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Gemeine-Becherjungfer",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "common-blue": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Hauhechel-Bläuling",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "common-bream": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Brachse",
+  "list": "Rote Liste Bayern: Fische und Rundmäuler (2021)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_fische_rundmaeuler.xlsx"
+ },
+ "common-buzzard": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Mäusebussard",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "common-carp": {
+  "category": "V",
+  "abundance": "s",
+  "de": "Karpfen",
+  "list": "Rote Liste Bayern: Fische und Rundmäuler (2021)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_fische_rundmaeuler.xlsx"
+ },
+ "common-chaffinch": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Buchfink",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "common-chiffchaff": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Zilpzalp",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "common-clubtail": {
+  "category": "V",
+  "abundance": "s",
+  "de": "Gemeine Keiljungfer",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "common-crane": {
+  "category": "1",
+  "abundance": "es",
+  "de": "Kranich*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "common-cuckoo": {
+  "category": "V",
+  "abundance": "mh",
+  "de": "Kuckuck",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "common-dace": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Hasel",
+  "list": "Rote Liste Bayern: Fische und Rundmäuler (2021)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_fische_rundmaeuler.xlsx"
+ },
+ "common-darter": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Große Heidelibelle",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "common-eider": {
+  "category": "t",
+  "abundance": "nb",
+  "de": "Eiderente",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "common-firecrest": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Sommergold-hähnchen",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "common-frog": {
+  "category": "V",
+  "abundance": "sh",
+  "de": "Grasfrosch",
+  "list": "Rote Liste Bayern: Amphibien und Reptilien (2019)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_amp_rept2019_tabelle.xlsx"
+ },
+ "common-goldeneye": {
+  "category": "*",
+  "abundance": "ss",
+  "de": "Schellente",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "common-grasshopper-warbler": {
+  "category": "V",
+  "abundance": "mh",
+  "de": "Feldschwirl*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "common-greenshank": {
+  "category": "t",
+  "abundance": "nb",
+  "de": "Grünschenkel*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "common-gull": {
+  "category": "R",
+  "abundance": "es",
+  "de": "Sturmmöwe",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "common-house-martin": {
+  "category": "3",
+  "abundance": "h",
+  "de": "Mehlschwalbe*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "common-kestrel": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Turmfalke",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "common-kingfisher": {
+  "category": "3",
+  "abundance": "s",
+  "de": "Eisvogel",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "common-lizard": {
+  "category": "3",
+  "abundance": "mh",
+  "de": "Wald-, Bergeidechse",
+  "list": "Rote Liste Bayern: Amphibien und Reptilien (2019)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_amp_rept2019_tabelle.xlsx"
+ },
+ "common-minnow": {
+  "category": "V",
+  "abundance": "mh",
+  "de": "Elritze",
+  "list": "Rote Liste Bayern: Fische und Rundmäuler (2021)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_fische_rundmaeuler.xlsx"
+ },
+ "common-moorhen": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Teichhuhn",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "common-noctule": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Großer Abendsegler",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "common-pipistrelle": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Zwergfledermaus",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "common-pochard": {
+  "category": "*",
+  "abundance": "s",
+  "de": "Tafelente",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "common-quail": {
+  "category": "3",
+  "abundance": "mh",
+  "de": "Wachtel*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "common-redstart": {
+  "category": "3",
+  "abundance": "mh",
+  "de": "Gartenrotschwanz",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "common-roach": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Rotauge",
+  "list": "Rote Liste Bayern: Fische und Rundmäuler (2021)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_fische_rundmaeuler.xlsx"
+ },
+ "common-sandpiper": {
+  "category": "1",
+  "abundance": "ss",
+  "de": "Flussuferläufer*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "common-shelduck": {
+  "category": "R",
+  "abundance": "es",
+  "de": "Brandgans",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "common-shrew": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Waldspitzmaus",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "common-snipe": {
+  "category": "1",
+  "abundance": "s",
+  "de": "Bekassine*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "common-starling": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Star",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "common-swift": {
+  "category": "3",
+  "abundance": "h",
+  "de": "Mauersegler*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "common-tern": {
+  "category": "3",
+  "abundance": "s",
+  "de": "Flussseeschwalbe*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "common-toad": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Erdkröte",
+  "list": "Rote Liste Bayern: Amphibien und Reptilien (2019)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_amp_rept2019_tabelle.xlsx"
+ },
+ "common-winter-damsel": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Gemeine Winterlibelle",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "common-wood-pigeon": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Ringeltaube",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "cranberry-blue": {
+  "category": "2",
+  "abundance": "ss",
+  "de": "Hochmoorbläuling",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "dark-green-fritillary": {
+  "category": "V",
+  "abundance": "mh",
+  "de": "Großer Perlmuttfalter",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "dark-whiteface": {
+  "category": "1",
+  "abundance": "es",
+  "de": "Östliche Moosjungfer",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "daubentons-bat": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Wasserfledermaus",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "downy-emerald": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Falkenlibelle",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "dryad": {
+  "category": "3",
+  "abundance": "s",
+  "de": "Blaukernauge",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "duke-of-burgundy": {
+  "category": "2",
+  "abundance": "s",
+  "de": "Schlüsselblumen-Würfelfalter",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "dunnock": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Heckenbraunelle",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "dusky-large-blue": {
+  "category": "V",
+  "abundance": "mh",
+  "de": "Dunkler Wiesenknopf-Ameisenbläuling",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "edible-dormouse": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Siebenschläfer",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "egyptian-goose": {
+  "category": "t",
+  "abundance": "nb",
+  "de": "Nilgans",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "emerald-damselfly": {
+  "category": "V",
+  "abundance": "h",
+  "de": "Gemeine Binsenjungfer",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "emperor-dragonfly": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Große Königslibelle",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "eurasian-beaver": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Biber",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "eurasian-bittern": {
+  "category": "1",
+  "abundance": "es",
+  "de": "Rohrdommel",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "eurasian-blackcap": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Mönchsgrasmücke",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "eurasian-bullfinch": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Gimpel",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "eurasian-collared-dove": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Türkentaube",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "eurasian-coot": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Blässhuhn",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "eurasian-curlew": {
+  "category": "1",
+  "abundance": "s",
+  "de": "Großer Brachvogel*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "eurasian-golden-oriole": {
+  "category": "V",
+  "abundance": "mh",
+  "de": "Pirol",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "eurasian-hobby": {
+  "category": "*",
+  "abundance": "s",
+  "de": "Baumfalke",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "eurasian-hoopoe": {
+  "category": "1",
+  "abundance": "es",
+  "de": "Wiedehopf*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "eurasian-jay": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Eichelhäher",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "eurasian-magpie": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Elster",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "eurasian-nuthatch": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Kleiber",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "eurasian-otter": {
+  "category": "3",
+  "abundance": "s",
+  "de": "Fischotter",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "eurasian-penduline-tit": {
+  "category": "V",
+  "abundance": "s",
+  "de": "Beutelmeise*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "eurasian-pygmy-owl": {
+  "category": "*",
+  "abundance": "s",
+  "de": "Sperlingskauz",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "eurasian-skylark": {
+  "category": "3",
+  "abundance": "h",
+  "de": "Feldlerche*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "eurasian-sparrowhawk": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Sperber",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "eurasian-teal": {
+  "category": "3",
+  "abundance": "s",
+  "de": "Krickente",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "eurasian-tree-sparrow": {
+  "category": "V",
+  "abundance": "sh",
+  "de": "Feldsperling",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "eurasian-treecreeper": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Waldbaumläufer",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "eurasian-woodcock": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Waldschnepfe",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "eurasian-wren": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Zaunkönig",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "european-badger": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Dachs",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "european-bullhead": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Koppe",
+  "list": "Rote Liste Bayern: Fische und Rundmäuler (2021)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_fische_rundmaeuler.xlsx"
+ },
+ "european-chub": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Aitel",
+  "list": "Rote Liste Bayern: Fische und Rundmäuler (2021)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_fische_rundmaeuler.xlsx"
+ },
+ "european-eel": {
+  "category": "3",
+  "abundance": "s",
+  "de": "Aal",
+  "list": "Rote Liste Bayern: Fische und Rundmäuler (2021)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_fische_rundmaeuler.xlsx"
+ },
+ "european-goldfinch": {
+  "category": "V",
+  "abundance": "h",
+  "de": "Stieglitz",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "european-hedgehog": {
+  "category": "V",
+  "abundance": "h",
+  "de": "Braunbrustigel",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "european-honey-buzzard": {
+  "category": "V",
+  "abundance": "s",
+  "de": "Wespenbussard*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "european-mole": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Maulwurf",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "european-perch": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Flussbarsch",
+  "list": "Rote Liste Bayern: Fische und Rundmäuler (2021)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_fische_rundmaeuler.xlsx"
+ },
+ "european-pied-flycatcher": {
+  "category": "V",
+  "abundance": "mh",
+  "de": "Trauerschnäpper",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "european-robin": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Rotkehlchen",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "european-serin": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Girlitz",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "european-stonechat": {
+  "category": "V",
+  "abundance": "s",
+  "de": "Schwarzkehlchen",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "european-tree-frog": {
+  "category": "2",
+  "abundance": "mh",
+  "de": "Laubfrosch",
+  "list": "Rote Liste Bayern: Amphibien und Reptilien (2019)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_amp_rept2019_tabelle.xlsx"
+ },
+ "european-turtle-dove": {
+  "category": "2",
+  "abundance": "mh",
+  "de": "Turteltaube*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "false-heath-fritillary": {
+  "category": "3",
+  "abundance": "mh",
+  "de": "Baldrian-Scheckenfalter",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "feral-pigeon": {
+  "category": "t",
+  "abundance": "nb",
+  "de": "Straßentaube",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "ferruginous-duck": {
+  "category": "0",
+  "abundance": "ex",
+  "de": "Moorente*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "fieldfare": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Wacholderdrossel",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "four-spotted-chaser": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Vierfleck",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "garden-warbler": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Gartengrasmücke",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "goldcrest": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Wintergold-hähnchen",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "golden-ringed-dragonfly": {
+  "category": "V",
+  "abundance": "mh",
+  "de": "Zweigestreifte Quelljungfer",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "goosander": {
+  "category": "*",
+  "abundance": "s",
+  "de": "Gänsesäger",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "grass-snake": {
+  "category": "3",
+  "abundance": "mh",
+  "de": "Ringelnatter",
+  "list": "Rote Liste Bayern: Amphibien und Reptilien (2019)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_amp_rept2019_tabelle.xlsx"
+ },
+ "great-cormorant": {
+  "category": "*",
+  "abundance": "s",
+  "de": "Kormoran",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "great-crested-grebe": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Haubentaucher",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "great-grey-shrike": {
+  "category": "1",
+  "abundance": "ss",
+  "de": "Raubwürger",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "great-reed-warbler": {
+  "category": "3",
+  "abundance": "s",
+  "de": "Drosselrohrsänger",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "great-spotted-woodpecker": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Buntspecht",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "great-tit": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Kohlmeise",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "green-hairstreak": {
+  "category": "V",
+  "abundance": "mh",
+  "de": "Grüner Zipfelfalter",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "green-sandpiper": {
+  "category": "R",
+  "abundance": "es",
+  "de": "Waldwasserläufer",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "green-veined-white": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Grünaderweißling",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "green-woodpecker": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Grünspecht",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "grey-headed-woodpecker": {
+  "category": "3",
+  "abundance": "mh",
+  "de": "Grauspecht",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "grey-heron": {
+  "category": "V",
+  "abundance": "s",
+  "de": "Graureiher*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "grey-wagtail": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Gebirgsstelze",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "greylag-goose": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Graugans",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "grizzled-skipper": {
+  "category": "V",
+  "abundance": "mh",
+  "de": "Kleiner Würfel-Dickkopffalter",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "hawfinch": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Kernbeißer",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "heath-fritillary": {
+  "category": "3",
+  "abundance": "mh",
+  "de": "Wachtelweizen-Scheckenfalter",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "hen-harrier": {
+  "category": "0",
+  "abundance": "ex",
+  "de": "Kornweihe*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "high-brown-fritillary": {
+  "category": "V",
+  "abundance": "mh",
+  "de": "Feuriger Perlmuttfalter",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "holly-blue": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Faulbaum-Bläuling",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "house-mouse": {
+  "category": "V",
+  "abundance": "h",
+  "de": "Östliche Hausmaus",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "house-sparrow": {
+  "category": "V",
+  "abundance": "sh",
+  "de": "Haussperling",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "icterine-warbler": {
+  "category": "3",
+  "abundance": "mh",
+  "de": "Gelbspötter",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "keeled-skimmer": {
+  "category": "3",
+  "abundance": "s",
+  "de": "Kleiner Blaupfeil",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "large-heath": {
+  "category": "2",
+  "abundance": "s",
+  "de": "Großes Wiesenvögelchen",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "large-red-damselfly": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Frühe Adonislibelle",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "large-skipper": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Rostfarbener Dickkopffalter",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "large-white-faced-darter": {
+  "category": "2",
+  "abundance": "ss",
+  "de": "Große Moosjungfer",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "large-white": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Großer Kohlweißling",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "least-weasel": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Mauswiesel",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "lesser-marbled-fritillary": {
+  "category": "V",
+  "abundance": "mh",
+  "de": "Mädesüß-Perlmuttfalter",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "lesser-purple-emperor": {
+  "category": "V",
+  "abundance": "s",
+  "de": "Kleiner Schillerfalter",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "lesser-spotted-woodpecker": {
+  "category": "V",
+  "abundance": "mh",
+  "de": "Kleinspecht",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "little-egret": {
+  "category": "t",
+  "abundance": "nb",
+  "de": "Seidenreiher",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "little-grebe": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Zwergtaucher",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "long-eared-owl": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Waldohreule*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "long-tailed-tit": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Schwanzmeise",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "mallard": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Stockente",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "map-butterfly": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Landkärtchen",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "marbled-white": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Schachbrett",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "marsh-fritillary": {
+  "category": "2",
+  "abundance": "s",
+  "de": "Goldener Scheckenfalter",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "marsh-frog": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Seefrosch",
+  "list": "Rote Liste Bayern: Amphibien und Reptilien (2019)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_amp_rept2019_tabelle.xlsx"
+ },
+ "marsh-warbler": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Sumpfrohrsänger",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "mazarine-blue": {
+  "category": "V",
+  "abundance": "mh",
+  "de": "Rotklee-Bläuling",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "meadow-brown": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Großes Ochsenauge",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "meadow-pipit": {
+  "category": "1",
+  "abundance": "s",
+  "de": "Wiesenpieper*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "mistle-thrush": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Misteldrossel",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "muskrat": {
+  "category": "♦",
+  "abundance": "nb",
+  "de": "Bisam",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "mute-swan": {
+  "category": "*",
+  "abundance": "s",
+  "de": "Höckerschwan",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "nathusius-pipistrelle": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Rauhautfledermaus",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "northern-goshawk": {
+  "category": "V",
+  "abundance": "mh",
+  "de": "Habicht",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "northern-lapwing": {
+  "category": "2",
+  "abundance": "mh",
+  "de": "Kiebitz*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "northern-pike": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Hecht",
+  "list": "Rote Liste Bayern: Fische und Rundmäuler (2021)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_fische_rundmaeuler.xlsx"
+ },
+ "northern-pintail": {
+  "category": "t",
+  "abundance": "nb",
+  "de": "Spießente",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "northern-raven": {
+  "category": "*",
+  "abundance": "s",
+  "de": "Kolkrabe",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "northern-wheatear": {
+  "category": "1",
+  "abundance": "ss",
+  "de": "Steinschmätzer*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "orange-tip": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Aurorafalter",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "ortolan-bunting": {
+  "category": "1",
+  "abundance": "s",
+  "de": "Ortolan*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "osprey": {
+  "category": "1",
+  "abundance": "es",
+  "de": "Fischadler*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "painted-lady": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Distelfalter",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "pale-clouded-yellow": {
+  "category": "G",
+  "abundance": "mh",
+  "de": "Goldene Acht",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "peacock-butterfly": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Tagpfauenauge",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "pearl-bordered-fritillary": {
+  "category": "2",
+  "abundance": "s",
+  "de": "Frühlings-Perlmuttfalter",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "peregrine-falcon": {
+  "category": "*",
+  "abundance": "s",
+  "de": "Wanderfalke",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "pool-frog": {
+  "category": "3",
+  "abundance": "s",
+  "de": "Kleiner Wasserfrosch",
+  "list": "Rote Liste Bayern: Amphibien und Reptilien (2019)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_amp_rept2019_tabelle.xlsx"
+ },
+ "purple-emperor": {
+  "category": "V",
+  "abundance": "s",
+  "de": "Großer Schillerfalter",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "pygmy-damselfly": {
+  "category": "1",
+  "abundance": "ss",
+  "de": "Zwerglibelle",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "rainbow-trout": {
+  "category": "♦",
+  "abundance": "nb",
+  "de": "Regenbogenforelle",
+  "list": "Rote Liste Bayern: Fische und Rundmäuler (2021)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_fische_rundmaeuler.xlsx"
+ },
+ "red-admiral": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Admiral",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "red-backed-shrike": {
+  "category": "V",
+  "abundance": "mh",
+  "de": "Neuntöter",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "red-crested-pochard": {
+  "category": "*",
+  "abundance": "s",
+  "de": "Kolbenente",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "red-crossbill": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Fichtenkreuz-schnabel",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "red-eyed-damselfly": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Großes Grantauge",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "red-fox": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Fuchs",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "red-kite": {
+  "category": "V",
+  "abundance": "s",
+  "de": "Rotmilan*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "red-squirrel": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Eichhörnchen",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "redwing": {
+  "category": "t",
+  "abundance": "nb",
+  "de": "Rotdrossel",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "reed-bunting": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Rohrammer",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "reed-warbler": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Teichrohrsänger",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "ring-ouzel": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Ringdrossel*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "ringlet": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Brauner Waldvogel",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "roe-deer": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Reh",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "rook": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Saatkrähe",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "rudd": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Rotfeder",
+  "list": "Rote Liste Bayern: Fische und Rundmäuler (2021)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_fische_rundmaeuler.xlsx"
+ },
+ "ruddy-darter": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Blutrote Heidelibelle",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "ruddy-shelduck": {
+  "category": "t",
+  "abundance": "nb",
+  "de": "Rostgans",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "sand-lizard": {
+  "category": "3",
+  "abundance": "mh",
+  "de": "Zauneidechse",
+  "list": "Rote Liste Bayern: Amphibien und Reptilien (2019)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_amp_rept2019_tabelle.xlsx"
+ },
+ "sand-martin": {
+  "category": "V",
+  "abundance": "mh",
+  "de": "Uferschwalbe",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "scarce-chaser": {
+  "category": "V",
+  "abundance": "ss",
+  "de": "Spitzenfleck",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "scarce-large-blue": {
+  "category": "2",
+  "abundance": "s",
+  "de": "Heller Wiesenknopf-Ameisenbläuling",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "scarlet-darter": {
+  "category": "*",
+  "abundance": "s",
+  "de": "Feuerlibelle",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "scotch-argus": {
+  "category": "3",
+  "abundance": "s",
+  "de": "Graubindiger Mohrenfalter",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "sedge-warbler": {
+  "category": "*",
+  "abundance": "s",
+  "de": "Schilfrohrsänger",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "short-toed-treecreeper": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Gartenbaumläufer*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "siberian-winter-damsel": {
+  "category": "2",
+  "abundance": "ss",
+  "de": "Sibirische Winterlibelle",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "silver-studded-blue": {
+  "category": "V",
+  "abundance": "s",
+  "de": "Argus-Bläuling",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "silver-washed-fritillary": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Kaisermantel",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "slow-worm": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Westliche Blindschleiche",
+  "list": "Rote Liste Bayern: Amphibien und Reptilien (2019)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_amp_rept2019_tabelle.xlsx"
+ },
+ "small-copper": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Kleiner Feuerfalter",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "small-heath": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Kleines Wiesenvögelchen",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "small-pearl-bordered-fritillary": {
+  "category": "3",
+  "abundance": "mh",
+  "de": "Braunfleckiger Perlmuttfalter",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "small-pincertail": {
+  "category": "V",
+  "abundance": "s",
+  "de": "Kleine Zangenlibelle",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "small-tortoiseshell": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Kleiner Fuchs",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "small-white": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Kleiner Kohlweißling",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "small-whiteface": {
+  "category": "3",
+  "abundance": "s",
+  "de": "Kleine Moosjungfer",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "smooth-newt": {
+  "category": "V",
+  "abundance": "h",
+  "de": "Teichmolch",
+  "list": "Rote Liste Bayern: Amphibien und Reptilien (2019)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_amp_rept2019_tabelle.xlsx"
+ },
+ "song-thrush": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Singdrossel",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "sooty-copper": {
+  "category": "2",
+  "abundance": "s",
+  "de": "Brauner Feuerfalter",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "southern-hawker": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Blaugrüne Mosaikjungfer",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "southern-skimmer": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Südlicher Blaupfeil",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "southern-small-white": {
+  "category": "*",
+  "abundance": "ss",
+  "de": "Karstweißling",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "spearhead-bluet": {
+  "category": "3",
+  "abundance": "mh",
+  "de": "Speer-Azurjungfer",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "speckled-wood": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Waldbrettspiel",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "spotted-flycatcher": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Grauschnäpper",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "spotted-nutcracker": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Tannenhäher",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "stoat": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Hermelin",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "stock-dove": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Hohltaube*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "stone-loach": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Bachschmerle",
+  "list": "Rote Liste Bayern: Fische und Rundmäuler (2021)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_fische_rundmaeuler.xlsx"
+ },
+ "swallowtail": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Schwalbenschwanz",
+  "list": "Rote Liste Bayern: Tagfalter (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_tagfalter_bayern_gesamt.xlsx"
+ },
+ "tawny-owl": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Waldkauz",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "tawny-pipit": {
+  "category": "0",
+  "abundance": "ex",
+  "de": "Brachpieper",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "tench": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Schleie",
+  "list": "Rote Liste Bayern: Fische und Rundmäuler (2021)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_fische_rundmaeuler.xlsx"
+ },
+ "three-spined-stickleback": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Dreistachliger Stichling",
+  "list": "Rote Liste Bayern: Fische und Rundmäuler (2021)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_fische_rundmaeuler.xlsx"
+ },
+ "tree-pipit": {
+  "category": "2",
+  "abundance": "mh",
+  "de": "Baumpieper*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "tufted-duck": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Reiherente",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "vagrant-darter": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Gemeine Heidelibelle",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "variable-damselfly": {
+  "category": "3",
+  "abundance": "s",
+  "de": "Fledermaus-Azurjungfer",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "water-pipit": {
+  "category": "*",
+  "abundance": "s",
+  "de": "Bergpieper",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "water-rail": {
+  "category": "3",
+  "abundance": "s",
+  "de": "Wasserralle",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "wels-catfish": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Wels",
+  "list": "Rote Liste Bayern: Fische und Rundmäuler (2021)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_fische_rundmaeuler.xlsx"
+ },
+ "western-clubtail": {
+  "category": "*",
+  "abundance": "s",
+  "de": "Westliche Keiljungfer",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "western-jackdaw": {
+  "category": "V",
+  "abundance": "mh",
+  "de": "Dohle",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "western-marsh-harrier": {
+  "category": "*",
+  "abundance": "s",
+  "de": "Rohrweihe",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "western-yellow-wagtail": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Wiesenschafstelze",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "whinchat": {
+  "category": "1",
+  "abundance": "s",
+  "de": "Braunkehlchen*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "whiskered-bat": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Kleine Bartfledermaus",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "whiskered-tern": {
+  "category": "t",
+  "abundance": "nb",
+  "de": "Weißbart-Seeschwalbe",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "white-bream": {
+  "category": "V",
+  "abundance": "mh",
+  "de": "Güster",
+  "list": "Rote Liste Bayern: Fische und Rundmäuler (2021)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_fische_rundmaeuler.xlsx"
+ },
+ "white-legged-damselfly": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Blaue Federlibelle",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "white-stork": {
+  "category": "*",
+  "abundance": "s",
+  "de": "Weißstorch",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "white-tailed-eagle": {
+  "category": "R",
+  "abundance": "es",
+  "de": "Seeadler*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "white-throated-dipper": {
+  "category": "*",
+  "abundance": "mh",
+  "de": "Wasseramsel",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "white-wagtail": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Bachstelze",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "willow-emerald-damselfly": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Westliche Weidenjungfer",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "willow-warbler": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Fitis",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "wood-mouse": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Waldmaus",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "woodlark": {
+  "category": "2",
+  "abundance": "s",
+  "de": "Heidelerche*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "yellow-bellied-toad": {
+  "category": "2",
+  "abundance": "mh",
+  "de": "Gelbbauchunke",
+  "list": "Rote Liste Bayern: Amphibien und Reptilien (2019)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_amp_rept2019_tabelle.xlsx"
+ },
+ "yellow-legged-gull": {
+  "category": "*",
+  "abundance": "ss",
+  "de": "Mittelmeermöwe*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ },
+ "yellow-necked-mouse": {
+  "category": "*",
+  "abundance": "h",
+  "de": "Gelbhalsmaus",
+  "list": "Rote Liste Bayern: Säugetiere (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_saeugetiere_bayern_gesamt.xlsx"
+ },
+ "yellow-spotted-emerald": {
+  "category": "3",
+  "abundance": "s",
+  "de": "Gefleckte Smaragdlibelle",
+  "list": "Rote Liste Bayern: Libellen (2017)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_libellen_bayern_gesamt.xlsx"
+ },
+ "yellowhammer": {
+  "category": "*",
+  "abundance": "sh",
+  "de": "Goldammer*",
+  "list": "Rote Liste Bayern: Brutvögel (2016)",
+  "url": "https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/doc/rl_brutvoegel_bayern_gesamt.xlsx"
+ }
+}

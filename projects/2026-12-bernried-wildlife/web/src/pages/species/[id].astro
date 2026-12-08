@@ -6,7 +6,7 @@ import AudioPlayer from '../../components/AudioPlayer.astro';
 import LocalMap from '../../components/LocalMap.astro';
 import BavariaMini from '../../components/BavariaMini.astro';
 import BavariaDefs from '../../components/BavariaDefs.astro';
-import { allSpecies, url, src, srcset, STATUS_LABEL, occMeta, type Species } from '../../lib/site';
+import { allSpecies, url, src, srcset, statusLabel, redList, BANDS, occMeta, type Species } from '../../lib/site';
 import { habitatById } from '../../data/habitats';
 import { spotById } from '../../data/places';
 
@@ -17,6 +17,7 @@ export async function getStaticPaths() {
 const { s, prev, next } = Astro.props as { s: Species; prev: Species; next: Species };
 const all = await allSpecies();
 const t = s.taxonomy;
+const rl = redList(s);
 const rel = (o: Species) => (o.taxonomy.genus === t.genus ? 0 : o.taxonomy.family === t.family ? 1 : o.taxonomy.order === t.order ? 2 : 3);
 const relLabel = ['Same genus', 'Same family', 'Same order'];
 const relatives = all.filter((o) => o.id !== s.id && rel(o) < 3).sort((a, b) => rel(a) - rel(b) || Number(b.tier === 'full') - Number(a.tier === 'full') || a.names.en.localeCompare(b.names.en)).slice(0, 4);
@@ -42,7 +43,9 @@ const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('e
         {s.names.deNote && <p class="de-note">{s.names.deNote}</p>}
         <p class="sci big">{s.names.scientific}</p>
         <ul class="chips facts">
-          <li class="chip is-on">{STATUS_LABEL[s.status]}</li>
+          <li class="chip is-on">{statusLabel(s)}</li>
+          <li class="chip">{BANDS[s.band - 1].label}</li>
+          {rl && <li><a class="chip" href={s.standing!.url} rel="noopener" title={`Rote Liste Bayern: ${rl.de}`}>RL {rl.cat} · {rl.label}</a></li>}
           {s.habitats.map((h) => <li><a class="chip" href={url(`habitats/${h}/`)}>{habitatById[h].name.replace(/^The /, '')}</a></li>)}
         </ul>
         <p class="status-note">{s.statusNote}</p>
@@ -82,7 +85,7 @@ const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('e
           </section>
         )}
         <dl class="measures">
-          <div><dt>Length</dt><dd>{range(s.size.lengthCm)} cm</dd></div>
+          {!(s.group === 'butterfly' && s.size.wingspanCm) && <div><dt>Length</dt><dd>{range(s.size.lengthCm)} cm</dd></div>}
           {s.size.wingspanCm && <div><dt>Wingspan</dt><dd>{range(s.size.wingspanCm)} cm</dd></div>}
           <div><dt>Family</dt><dd><span lang="la">{t.family}</span></dd></div>
           <div><dt>Records near Bernried</dt><dd>{fmt(s.occ.local.records)} <small>within {s.occ.local.radiusKm} km, GBIF</small></dd></div>

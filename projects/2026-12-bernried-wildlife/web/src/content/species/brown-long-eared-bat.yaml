@@ -1,0 +1,34 @@
+group: mammal
+tier: brief
+names:
+  en: Brown Long-eared Bat
+  de: Braunes Langohr
+  deLiteral: brown long-ear
+  dePronunciation: BROW-nes LUNG-ohr
+  scientific: Plecotus auritus
+taxonomy:
+  kingdom: Animalia
+  class: Mammalia
+  order: Chiroptera
+  family: Vespertilionidae
+  familyCommon: Vesper bats
+  genus: Plecotus
+habitats: [park, forest]
+status: resident
+statusNote: Here all year; hibernates from November to March.
+size:
+  lengthCm: [4, 5]
+  wingspanCm: [24, 28]
+phenology:
+  present: [4, 5, 6, 7, 8, 9, 10]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: Its ears are nearly as long as its body; at rest it folds them back under its wings. A slow, fluttering bat that picks moths and spiders off leaves, it roosts in church attics and tree holes, and is quiet enough to be easily missed.
+sources:
+  - title: "Wikipedia: Brown Long-eared Bat"
+    url: https://en.wikipedia.org/wiki/Plecotus_auritus
+  - title: "GBIF: Plecotus auritus, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5218507

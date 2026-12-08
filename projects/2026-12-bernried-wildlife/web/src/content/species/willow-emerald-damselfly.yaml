@@ -1,0 +1,34 @@
+group: dragonfly
+tier: brief
+names:
+  en: Willow Emerald Damselfly
+  de: Westliche Weidenjungfer
+  deLiteral: western willow maiden
+  dePronunciation: VEST-li-kheh VY-den-yoong-fer
+  scientific: Chalcolestes viridis
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Odonata
+  family: Lestidae
+  familyCommon: Spreadwings
+  genus: Chalcolestes
+habitats: [reed, forest]
+status: resident
+statusNote: Flies from July to October.
+size:
+  lengthCm: [3.9, 4.8]
+  wingspanCm: [4.5, 5.5]
+phenology:
+  present: [7, 8, 9, 10]
+  peak: []
+  breeding: []
+  voice: []
+  passage: []
+text:
+  note: A large, metallic green damselfly of late summer that perches with wings half open on branches overhanging ponds. Females cut slits into the bark of willow and alder twigs above the water to lay their eggs, leaving rows of scars.
+sources:
+  - title: "Wikipedia: Willow Emerald Damselfly"
+    url: https://en.wikipedia.org/wiki/Chalcolestes_viridis
+  - title: "GBIF: Chalcolestes viridis, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5865098

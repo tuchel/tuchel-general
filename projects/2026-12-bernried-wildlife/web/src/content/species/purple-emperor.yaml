@@ -1,0 +1,40 @@
+group: butterfly
+names:
+  en: Purple Emperor
+  de: Großer Schillerfalter
+  deLiteral: great shimmer butterfly
+  dePronunciation: GROH-ser SHIL-er-fal-ter
+  scientific: Apatura iris
+taxonomy:
+  kingdom: Animalia
+  class: Insecta
+  order: Lepidoptera
+  family: Nymphalidae
+  familyCommon: Brush-footed butterflies
+  genus: Apatura
+habitats: [forest]
+status: resident
+statusNote: One generation, flying in late June and July.
+size:
+  lengthCm: [3, 3.5]
+  wingspanCm: [6, 7.5]
+phenology:
+  present: [6, 7, 8]
+  peak: [7]
+  breeding: [8, 6]
+  voice: []
+  passage: []
+text:
+  recognise: Large and dark brown with white bands. At the right angle the male's wings flash an intense purple.
+  find: Around the tops of oaks along woodland rides. Males come down in the morning to drink from puddles, dung and even sweaty hands.
+  fact: "The purple is not a pigment: microscopic ridges on the wing scales reflect blue-violet light only from certain angles."
+spots:
+  - place: karpfenwinkel
+    note: Around the tall trees behind the reserve.
+  - place: filz
+    note: Along the forest rides in July.
+sources:
+  - title: "Wikipedia: Purple Emperor"
+    url: https://en.wikipedia.org/wiki/Apatura_iris
+  - title: "GBIF: Apatura iris, occurrence records for Bavaria and the Bernried area"
+    url: https://www.gbif.org/species/5131910
