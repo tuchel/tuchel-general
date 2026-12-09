@@ -144,7 +144,9 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
   for(const [x,n] of [[east-1,4],[edges[2]+.45,5]] as const)for(let i=0;i<n;i++)box(run,x,niche+i*.035,z+.02,.24-i%2*.02,.033,.19,books[(i*3+Math.round(x*7))%books.length]);
   for(let i=0;i<11;i++)box(run,edges[1]+.08+i*.042,niche,z+.04,.035,.2+(i*7%5)*.012,.16,books[i%books.length]);
   round(run,edges[0]+.35,niche,z,.12,.06,m.charcoal);mesh(run,new T.ConeGeometry(.11,.17,20),red,edges[0]+.35,niche+.145,z);}
- g=place(ground,872,238);g.name='kitchen-breakfast-table';table(g,1.6,.87);chair(g,.35,.8);chair(g,1.12,0,Math.PI/2);
+ g=place(ground,872,238);g.name='kitchen-breakfast-table';
+ // An oak top on one black pedestal with a cross foot (owner photograph from the garden door, Dec 2026).
+ box(g,0,.71,0,1.6,.04,.87,worktop);round(g,0,.04,0,.05,.67,m.charcoal);box(g,0,.66,0,.5,.05,.05,m.charcoal);box(g,0,.66,0,.05,.05,.5,m.charcoal);for(const r of [0,Math.PI/2])box(g,0,0,0,r?.06:.7,.04,r?.7:.06,m.charcoal);chair(g,.35,.8);chair(g,1.12,0,Math.PI/2);
  // The breakfast corner's built-in bench (owner photograph from the garden door, Dec 2026): one solid pine L pressed into
  // the north-west corner, its long leg under the window from the west wall to past the east curtain, its short leg down
  // the west wall to just past the table. Boxed bases to the floor, a seat board with a lip, plank backs up to the sill,
