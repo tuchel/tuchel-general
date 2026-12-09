@@ -48,6 +48,7 @@ export const SRC = {
   hsbcNov: { label: 'TradingView (Benzinga), analyst actions: HSBC Hold, $150, Nov 20, 2026', url: 'https://www.tradingview.com/news/tradingview:0ea8dbf3599d0:0-jefferies-initiates-coverage-of-spacex-at-buy-sets-price-target-at-210/' },
   crInit: { label: 'TIKR, China Renaissance initiates SpaceX at Buy, $194.20, Nov 5, 2026', url: 'https://www.tikr.com/blog/could-spacex-actually-climb-52-or-is-china-renaissance-totally-wrong' },
   susqInit: { label: 'CoinGape, Susquehanna initiates SpaceX at Neutral, $170, Jun 23, 2026', url: 'https://coingape.com/news/stocks/spacex-stock-gets-neutral-rating-with-170-target-as-shares-fall-below-debut-price/' },
+  bnpInit: { label: 'MarketBeat, SpaceX stock picked up by analysts at BNP Paribas Exane (Underperform, $100), Dec 9, 2026', url: 'https://www.marketbeat.com/instant-alerts/analyst-spacex-nasdaq-spcx-stock-picked-up-by-analysts-at-bnp-paribas-exane-2026-12-09/' },
   lockupEnd: { label: 'TipRanks, Why SpaceX stock is rising ahead of final 180-day lockup expiration today, Dec 8, 2026', url: 'https://www.tipranks.com/news/why-spacex-stock-spcx-is-rising-ahead-of-final-180-day-lockup-expiration-today' },
   macquarieDec: { label: 'Quiver Quantitative, New analyst forecast: SPCX given $265 price target (Macquarie, Paul Golding), Dec 7, 2026', url: 'https://quiverquant.com/news/New+Analyst+Forecast:+$SPCX+Given+$265+Price+Target' },
   teslaTalksEnd: { label: 'TipRanks, Tesla and SpaceX end merger talks in regulatory filings, Dec 7, 2026', url: 'https://www.tipranks.com/news/spacex-stock-spcx-is-falling-in-pre-market-ahead-of-797-6-million-share-unlock-on-dec-8-what-investors-must-know' },
@@ -331,6 +332,7 @@ export const FIRMS: Firm[] = [
   { firm: 'Argus', rating: 'Buy', points: [pt('2026-08-07', 160, SRC.argusAug)] },
   { firm: 'China Renaissance', rating: 'Buy', points: [pt('2026-11-05', 194.2, SRC.crInit)] },
   { firm: 'HSBC', rating: 'Hold', points: [pt('2026-11-20', 150, SRC.hsbcNov)] },
+  { firm: 'BNP Paribas Exane', rating: 'Underperform', points: [pt('2026-12-09', 100, SRC.bnpInit)] },
   { firm: 'Jefferies', rating: 'Buy', points: [pt('2026-11-23', 210, SRC.jefferiesInit, { horizon: '2027-11-23' }), pt('2026-12-01', 210, SRC.jefferiesDec)] },
 ];
 
