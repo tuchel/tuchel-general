@@ -110,7 +110,13 @@ assert.equal(crosses(point(966,480),point(966,445),[ground]).length,0,'kitchen t
 assert.equal(crosses(point(1015,480),point(1015,445),[ground]).length,0,'Flur to hall doorway open');
 assert.equal(crosses(point(1016,370),point(1016,405),[ground]).length,0,'bedroom to Flur doorway open');
 assert(crosses(point(1037,370),point(1037,405),[ground]).length>0,'bedroom closed to the Flur beside its doorway');
-assert.equal(crosses(point(864,480),point(864,440),[ground]).length,0,'pantry door clear of the tall units');
+// The kitchen's tall-cabinet wall runs from the west façade to the hall doorway, floor to ceiling, and its pantry bay
+// is a hidden door: nothing but the passable leaf stands between the kitchen and the walk-in pantry.
+{const run=new T.Box3().setFromObject(model.root.getObjectByName('kitchen-tall-wall')),[jamb]=p(952,0);
+ assert(Math.abs(run.min.x-(-6+.345))<.02&&Math.abs(run.max.x-jamb)<.02,`tall cabinets span façade to doorway (${run.min.x.toFixed(2)}–${run.max.x.toFixed(2)})`);
+ assert(Math.abs(run.max.y-2.79)<.01,'tall cabinets reach the ceiling');
+ assert(model.root.getObjectByName('kitchen-pantry-door'),'hidden pantry door present');
+ for(const x of [838,850,862])assert.equal(crosses(point(x,480),point(x,430),[ground]).filter(h=>!h.object.userData.passable).length,0,`walk-in pantry reached through the hidden door at ${x}`);}
 assert.equal(crosses(point(1151,375),point(1151,420),[ground]).length,0,'bath reached through the glazed double doors');
 assert(crosses(point(1195,375),point(1195,405),[ground]).length>0,'pier between the bath doors and the east wall');
 assert.equal(crosses(point(1121,400),point(1121,420),[ground]).length,0,'shower entered from the bath');
