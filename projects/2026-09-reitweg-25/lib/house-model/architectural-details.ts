@@ -59,7 +59,8 @@ export function architecturalDetails(ground:T.Group,ceilings:T.Group){
  // In the kitchen: the same black cylinders in a row over the island and another between it and the range; two brass
  // pendants with bare bulbs over the breakfast table; linen curtains tied back either side of its window (owner
  // photographs of the kitchen).
- for(const [x,z] of [[-3.93,-6.4],[-3.93,-5.33],[-3.93,-4.26],[-2.55,-7.1],[-2.55,-5.9],[-2.55,-4.7]]){
+ // A third row of four runs across the room in front of the tall-cabinet wall (owner photograph from the island, Dec 2026).
+ for(const [x,z] of [[-3.93,-6.4],[-3.93,-5.33],[-3.93,-4.26],[-2.55,-7.1],[-2.55,-5.9],[-2.55,-4.7],[-5,-3.2],[-4,-3.2],[-3,-3.2],[-2,-3.2]]){
   const fixture=new T.Mesh(new T.CylinderGeometry(.07,.07,.15,16),dark);fixture.position.set(x,2.715,z);fixture.name='kitchen-downlight';ceilings.add(fixture);
   const disc=new T.Mesh(new T.CircleGeometry(.058,16),emit);disc.rotation.x=Math.PI/2;disc.position.set(x,2.639,z);ceilings.add(disc);lamps.push(disc);
  }
