@@ -198,12 +198,15 @@ export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,mater
  const middle=(lo:number[],hi:number[])=>(Math.min(...lo)+Math.max(...hi))/2,K_PX=(x:number,z:number)=>[334+(x/PLAN_SCALE+1012-807)/.53,275+(z/PLAN_SCALE+529.5-182)/.53];
  const armMiddle=K_PX((WG_WEST+HOUSE_WEST)/2,(WG_NORTH+WG_SOUTH)/2);
  const shift=[armMiddle[0]-middle(diningSet.map(o=>o.x),diningSet.map(o=>o.x+o.w)),armMiddle[1]-middle(diningSet.map(o=>o.y),diningSet.map(o=>o.y+o.d))];
+ // The cooker run and the pantry stand on the plan's east line (x 620): set back to the kitchen's east wall (inner face
+ // x 961.75), the stone top's back edge against the plaster, so no gap shows behind them.
+ const EAST_FACE=p(965,0)[0]-.09;
  for(const item of objects){
   if(item.kind==='chair'&&item.x>300&&item.y>600)continue;
   // The two breakfast stools stand where the approved plan keeps the north wall: only the Large Panes version opens it.
   const breakfast=item.kind==='chair'&&item.x>300&&item.y<333;
   const o=item.kind==='island'?{...item,d:142}:diningSet.includes(item)?{...item,x:item.x+shift[0],y:item.y+shift[1]}:item;
-  const [x,z]=kitchenPoint(o.x+o.w/2,o.y+o.d/2),g=place(breakfast?groups.wideGlass:kitchen,x,z,0,FLOOR),w=o.w*K,d=o.d*K;g.name='garden-kitchen-'+o.kind.replaceAll(' ','-');
+  const [x0,z]=kitchenPoint(o.x+o.w/2,o.y+o.d/2),x=o.x+o.w===620?EAST_FACE-.002-(o.w*K+(o.kind==='pantry'?0:.045))/2:x0,g=place(breakfast?groups.wideGlass:kitchen,x,z,0,FLOOR),w=o.w*K,d=o.d*K;g.name='garden-kitchen-'+o.kind.replaceAll(' ','-');
   if(o.kind==='table'){table(g,w,d);continue;}
   if(o.kind==='chair'){const stool=item.x>300;chair(g,0,0,stool?(item.y<333?Math.PI:0):item.x<155?-Math.PI/2:item.x>225?Math.PI/2:item.y<320?Math.PI:0,stool);continue;}
   const h=o.kind==='pantry'?2.25:.9;box(g,0,0,0,w,h,d,o.kind==='pantry'?m.oak:o.kind==='cooker'||o.kind==='second oven'?m.metal:m.sage);
