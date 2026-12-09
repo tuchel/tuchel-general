@@ -86,8 +86,46 @@ export function furnishHouse(ground:T.Group,upper:T.Group,basement:T.Group,mater
  for(const x of [-1.87,-.33]){const shelves=group(g,x,.935,.15);shelves.name='kitchen-open-shelves';for(const d of [-.19,.19])box(shelves,d,0,0,.02,.9,.3,m.sage);box(shelves,0,0,.145,.38,.9,.01,m.sage);for(const y of [.3,.6])box(shelves,0,y,0,.38,.02,.3,m.sage);}
  // Glossy olive zellige between the shelf units up to the hood; a floating oak shelf over the counter's north end (D546F362).
  box(g,-1.1,.94,.29,1.13,.9,.02,zellige);box(g,.75,1.48,.17,1.4,.04,.26,m.oak);
- // Tall units either side of the pantry door, which stays clear.
- cabinets(place(ground,917,450),1.8,2.2,m.sage,false);cabinets(place(ground,841,450),.55,2.2,m.sage,false);
+ // The tall-cabinet wall (owner photograph from the island, Dec 2026): one sage run, floor to ceiling, from the west
+ // façade's inner face to the hall doorway's jamb. Five panelled bays over a plinth, west to east 0.70, 0.97, 0.66,
+ // 0.97 and 0.69 m: the second from the west is the walk-in pantry's hidden door (the plan's door, build-model.ts),
+ // split low down like the fourth, which is a door over a drawer front. Across the top an open shelf strip in three
+ // bays (the three eastern bays share one), lit by LED strips under its top.
+ {const run=group(ground,0,.16,0);run.name='kitchen-tall-wall';
+  const west=-6+.12+.225,east=p(952,0)[0],back=p(0,464)[1]-.09,depth=.62,front=back-depth;
+  const H=2.79-.16,plinth=.09,doorTop=2.19,niche=2.22,top=H-.04;
+  const groove=material('#c4c7b3','#929a7d'),led=new T.MeshStandardMaterial({color:'#fff1d6',emissive:'#ffd9a0',emissiveIntensity:0});led.userData.lamp=true;
+  const widths=[.70,.97,.66,.97],edges=[west];for(const w of widths)edges.push(edges[edges.length-1]+w);edges.push(east);
+  /** A framed door or drawer front with vertical tongue-and-groove boards, its face on the run's front. */
+  const leaf=(g:T.Group,x0:number,x1:number,y0:number,y1:number)=>{const w=x1-x0-.006,h=y1-y0-.006,x=(x0+x1)/2,y=y0+.003,z=front+.012,s=.075;
+   box(g,x,y,z,w,h,.024,m.sage);for(const dx of [-w/2+s/2,w/2-s/2])box(g,x+dx,y,z-.016,s,h,.008,m.sage);
+   box(g,x,y+h-s,z-.016,w-2*s,s,.008,m.sage);box(g,x,y,z-.016,w-2*s,s*1.2,.008,m.sage);
+   const inner=w-2*s,n=Math.max(2,Math.round(inner/.075));for(let i=1;i<n;i++)box(g,x-inner/2+inner*i/n,y+s*1.2,z-.0125,.007,h-s*2.2,.002,groove);};
+  const knob=(g:T.Group,x:number,y:number)=>{rod(g,[x,y,front-.004],[x,y,front-.03],.012,m.charcoal);mesh(g,ball,m.charcoal,x,y,front-.034,.017,.017,.012);};
+  // Carcass sides at the ends and between the bays, full depth; those that also divide the shelf strip run to the top.
+  edges.forEach((x,i)=>box(run,Math.min(Math.max(x,west+.01),east-.01),0,(front+back)/2,.02,i<3||i===5?H:doorTop,depth,m.sage));
+  // Behind every door but the pantry's, the units' body; a recessed plinth under the doors.
+  edges.slice(0,-1).forEach((x0,i)=>{const x1=edges[i+1];if(i===1)return;box(run,(x0+x1)/2,plinth,(front+.03+back)/2,x1-x0-.02,doorTop-plinth,back-front-.03,m.sage);box(run,(x0+x1)/2,0,(front+.05+back)/2,x1-x0-.02,plinth,back-front-.05,m.sage);});
+  edges.slice(0,-1).forEach((x0,i)=>{const x1=edges[i+1];
+   if(i===1){// The pantry's door: one leaf, its false split and plinth with it, clear to walk through.
+    const door=group(run,0,0,0);door.name='kitchen-pantry-door';box(door,(x0+x1)/2,0,front+.04,x1-x0-.03,plinth,.02,m.sage);leaf(door,x0,x1,plinth,.8);leaf(door,x0,x1,.8,doorTop);box(door,(x0+x1)/2,.797,front-.0015,x1-x0,.006,.002,groove);knob(door,x1-.05,1.01);passable(door);return;}
+   if(i===3){leaf(run,x0,x1,plinth,.8);leaf(run,x0,x1,.8,doorTop);knob(run,(x0+x1)/2,.71);knob(run,x1-.05,1.01);return;}
+   leaf(run,x0,x1,plinth,doorTop);knob(run,i===4?x0+.05:x1-.05,1.01);});
+  // Shadow lines between the doors, at the false splits and under the shelf.
+  for(const x of edges.slice(1,-1))box(run,x,plinth,front-.0015,.008,doorTop-plinth,.002,groove);
+  box(run,(edges[3]+edges[4])/2,.797,front-.0015,edges[4]-edges[3],.006,.002,groove);
+  box(run,(west+east)/2,doorTop-.004,front-.0015,east-west,.006,.002,groove);
+  // The shelf strip: a deep shelf over the doors, a top rail to the ceiling, a back, and dividers into three bays.
+  box(run,(west+east)/2,doorTop,(front+back)/2,east-west,niche-doorTop,depth,m.sage);box(run,(west+east)/2,top,(front+back)/2,east-west,H-top,depth,m.sage);
+  box(run,(west+east)/2,niche,back-.01,east-west,top-niche,.02,m.sage);
+  for(const [x0,x1] of [[edges[0],edges[1]],[edges[1],edges[2]],[edges[2],east]])box(run,(x0+x1)/2,top-.012,front+.05,x1-x0-.06,.008,.014,led);
+  // On the shelves, as photographed: cast-iron pots, a tagine, cookbooks lying and standing.
+  const yellow=material('#ead79a','#e2b929',.4),red=material('#d6a59c','#b8322a',.4),books=[m.rust,m.navy,m.cream,coral,m.leaf,m.pink,m.brass,m.white];
+  const z=(front+back)/2,pot=(x:number,r:number,h:number,mat:T.Material)=>{round(run,x,niche,z,r,h,mat);round(run,x,niche+h,z,r*.92,.025,mat);round(run,x,niche+h+.025,z,.025,.02,m.charcoal);};
+  pot(east-.45,.15,.13,yellow);pot(edges[2]-.2,.1,.09,yellow);
+  for(const [x,n] of [[east-1,4],[edges[2]+.45,5]] as const)for(let i=0;i<n;i++)box(run,x,niche+i*.035,z+.02,.24-i%2*.02,.033,.19,books[(i*3+Math.round(x*7))%books.length]);
+  for(let i=0;i<11;i++)box(run,edges[1]+.08+i*.042,niche,z+.04,.035,.2+(i*7%5)*.012,.16,books[i%books.length]);
+  round(run,edges[0]+.35,niche,z,.12,.06,m.charcoal);mesh(run,new T.ConeGeometry(.11,.17,20),red,edges[0]+.35,niche+.145,z);}
  g=place(ground,872,238);g.name='kitchen-breakfast-table';table(g,1.6,.87);bench(g,0,-.81,2.05,Math.PI);bench(g,-1.04,-.28,1.5,-Math.PI/2);chair(g,.35,.8);chair(g,1.12,0,Math.PI/2);
  // Long outdoor table on the kitchen terrace, with room to pass the sliding leaf.
  g=place(ground,747,345,Math.PI/2);g.name='kitchen-terrace-table';table(g,2.85,.88,.75,m.outdoorWood);for(const z of [-.78,.78]){box(g,0,.4,z,2.7,.05,.34,m.outdoorWood);for(const x of [-1.15,1.15])box(g,x,0,z,.06,.4,.28,m.outdoorWood);}
