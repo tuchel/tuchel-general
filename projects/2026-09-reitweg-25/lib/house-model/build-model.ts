@@ -74,25 +74,30 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  const outline=(mesh:T.Mesh)=>{const edge=new T.LineSegments(new T.EdgesGeometry(mesh.geometry,24),lineMat);mesh.add(edge);edges.push(edge);};
  const planBox=(parent:T.Group,x1:number,z1:number,x2:number,z2:number,h:number,y:number,mat:T.Material,region?:Region)=>{const a=p(x1,z1),b=p(x2,z2);return box(parent,(a[0]+b[0])/2,y,(a[1]+b[1])/2,b[0]-a[0],h,b[1]-a[1],mat,region)};
  const wall=(parent:T.Group,x1:number,z1:number,x2:number,z2:number,height=2.67,y=.12,mat:T.Material=m.plaster)=>{const a=p(x1,z1),b=p(x2,z2);const w=segment(parent,[a[0],y,a[1]],[b[0],y,b[1]],.18,mat);const len=Math.hypot(b[0]-a[0],b[1]-a[1]);w.scale.set(len,height,.18);w.rotation.set(0,-Math.atan2(b[1]-a[1],b[0]-a[0]),0);w.position.set((a[0]+b[0])/2,y+height/2,(a[1]+b[1])/2);w.userData.base=y;w.userData.height=height;cutWalls.push(w);return w;};
- const stairs=(parent:T.Group,x:number,z:number,w:number,depth:number,y=0,rise=2.9,railTo=z-depth/2)=>{for(let i=0;i<16;i++)box(parent,x,y+i*rise/16,z+depth/2-i*depth/16,w,rise/16,depth/16,m.floor);segment(parent,[x+w/2,y+1,z+depth/2],[x+w/2,y+1+rise*(z+depth/2-railTo)/depth,railTo],.035,m.dark);};
- // Open timber treads and slender steelwork, visible from the hall and gallery.
+ // The hall's steelwork (owner photographs of the stairs, December 2026): flat black top rails over thin round bars about
+ // 11 cm apart, and flat steel plate stringers. `pitched` lays a bar along a line in a north-south plane (the stairs run
+ // north-south); `bar` stands one round baluster.
+ const pitched=(parent:T.Group,x:number,zA:number,yA:number,zB:number,yB:number,w:number,h:number,mat:T.Material)=>{const a=new T.Vector3(x,yA,zA),b=new T.Vector3(x,yB,zB),mesh=add(boxGeo,mat,parent);mesh.position.copy(a.clone().add(b).multiplyScalar(.5));mesh.scale.set(w,h,a.distanceTo(b));mesh.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),b.sub(a).normalize());return mesh;};
+ const bar=(parent:T.Group,x:number,y:number,z:number,h:number)=>{const mesh=add(cylinderGeo,m.dark,parent);mesh.scale.set(.007,h,.007);mesh.position.set(x,y+h/2,z);return mesh;};
+ const BAR_GAP=.11;
+ // The flight up: thick oak treads with open risers between two flat steel stringers, hard against the hall's west wall.
+ // The open east side has a raked guard that levels off at the top into the gallery rail; the wall side has no handrail.
  const mainStair=(parent:T.Group)=>{
   const g=new T.Group();g.name='main-open-timber-stair';parent.add(g);
-  const [x,z]=p(927,533.5),width=1.12,depth=151*12/434,rise=2.95,base=.12,count=16;
-  for(let i=0;i<count;i++)box(g,x,base+(i+1)*rise/count-.055,z+depth/2-(i+.5)*depth/count,width,.055,depth/count+.035,m.wood);
-  for(const side of [-1,1]){
-   const sx=x+side*(width/2-.04);
-   segment(g,[sx,base+.09,z+depth/2],[sx,base+rise-.06,z-depth/2],.075,m.dark);
-   segment(g,[sx,base+1.04,z+depth/2],[sx,base+rise+.97,z-depth/2],.032,m.dark);
-   // The west side runs along the wall: a wall handrail only; balusters on the open east side.
-   if(side>0)for(let i=0;i<=count;i++)box(g,sx,base+i*rise/count,z+depth/2-i*depth/count,.022,1.01,.022,m.dark);
-  }
+  const [x,z]=p(927,533.5),width=1.12,depth=151*12/434,rise=2.95,base=.12,count=16,run=depth/count,step=rise/count,foot=z+depth/2,head=z-depth/2,top=foot-(count-1)*run;
+  // The treads' nosing line, and the guard's top rail on it: level at the gallery rail's height once it gets there.
+  const nose=(at:number)=>base+step+(foot-at)*step/run,rail=(at:number)=>Math.min(nose(at)+.92,4.08),knee=foot-(4.08-.92-base-step)*run/step;
+  for(let i=0;i<count;i++)box(g,x,base+(i+1)*step-.07,foot-(i+.5)*run,width-.03,.07,run+.04,m.wood);
+  for(const side of [-1,1])pitched(g,x+side*(width/2-.007),foot,nose(foot)-.12,top,nose(top)-.12,.016,.3,m.dark);
+  const gx=x+width/2+.012;
+  pitched(g,gx,foot+.02,rail(foot+.02),knee,4.08,.05,.012,m.dark);pitched(g,gx,knee,4.08,head,4.08,.05,.012,m.dark);
+  const n=Math.round((foot-head)/BAR_GAP);for(let i=0;i<=n;i++){const at=foot-.03-(foot-head-.06)*i/n,low=Math.min(nose(at),3.07)-.05;bar(g,gx,low,at,rail(at)-.006-low);}
   return g;
  };
  const galleryRail=(parent:T.Group,x1:number,z1:number,x2:number,z2:number)=>{
   const a=p(x1,z1),b=p(x2,z2),length=Math.hypot(b[0]-a[0],b[1]-a[1]);
-  segment(parent,[a[0],4.08,a[1]],[b[0],4.08,b[1]],.035,m.dark);
-  const count=Math.ceil(length/.15);for(let i=0;i<=count;i++)box(parent,a[0]+(b[0]-a[0])*i/count,3.07,a[1]+(b[1]-a[1])*i/count,.022,1.01,.022,m.dark);
+  box(parent,(a[0]+b[0])/2,4.074,(a[1]+b[1])/2,length+.05,.012,.05,m.dark).rotation.y=-Math.atan2(b[1]-a[1],b[0]-a[0]);
+  const count=Math.ceil(length/BAR_GAP);for(let i=0;i<=count;i++)bar(parent,a[0]+(b[0]-a[0])*i/count,3.07,a[1]+(b[1]-a[1])*i/count,1.004);
  };
  const rectFloor=(parent:T.Group,x1:number,z1:number,x2:number,z2:number,y:number,mat=m.floor)=>planBox(parent,x1,z1,x2,z2,.15,y-.03,mat);
  // Lot is registered against the main-house footprint on the grounds overview.
@@ -130,10 +135,24 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  around(795,182,1229,877,(x1,z1,x2,z2)=>rectFloor(ground,x1,z1,x2,z2,0));
  for(const [x1,z1,x2,z2] of [[795,182,970,464],[814,464,1050,669],[1037,388,1229,669]])around(x1,z1,x2,z2,(a,b,c,d)=>planBox(ground,a,b,c,d,.02,.122,m.tile));
  {const stairwell=new T.Group();stairwell.name='basement-stairwell';ground.add(stairwell);
-  // The basement's own flight shows through the opening (the basement is drawn in every view); a steel rail runs along
-  // the open hall side, clear of the entry at the top.
-  const [,gz1]=p(0,492),[,gz2]=p(0,607),[gx]=p(948.5,0),rail=(y:number,h:number)=>box(stairwell,gx,y,(gz1+gz2)/2,.04,h,gz2-gz1,m.dark);
-  rail(1.1,.045);rail(.2,.03);for(let z=gz1;z<=gz2+1e-6;z+=(gz2-gz1)/Math.round((gz2-gz1)/.12))box(stairwell,gx,.12,z,.022,1,.022,m.dark);}
+  // The basement's own flight shows through the opening (the basement is drawn in every view). Along the open hall side,
+  // from the landing south, a guard of round bars on a steel edge strip under a level flat top rail, and inside it a
+  // raked handrail for the first steps down; the landing itself is entered from the hall.
+  const [,gz1]=p(0,503),[,gz2]=p(0,607),[edge]=p(946,0),gx=edge+.03,floor=.142,run=(p(0,612)[1]-gz1)/12,step=(floor+2.3)/14;
+  box(stairwell,gx,floor,(gz1+gz2)/2,.05,.006,gz2-gz1,m.dark);
+  box(stairwell,gx,floor+.97,(gz1+gz2)/2,.05,.012,gz2-gz1+.03,m.dark);
+  const n=Math.round((gz2-gz1)/BAR_GAP);for(let i=0;i<=n;i++)bar(stairwell,gx,floor,gz1+.01+(gz2-gz1-.02)*i/n,.97);
+  const from=gz1+.1,high=floor+.92,low=floor+.08;pitched(stairwell,gx-.02,from,high,from+(high-low)*run/step,low,.012,.04,m.dark);
+  // The opening's edges are plastered: a deep white band on the open sides, down past the slab like a beam, and a
+  // strip under the kitchen wall behind the landing.
+  const [wx,nz]=p(906,467.25),[,sz]=p(0,607);
+  box(stairwell,edge-.006,-.33,(nz+sz)/2,.012,floor+.33,sz-nz,m.plaster);box(stairwell,(wx+edge)/2,-.33,sz-.006,edge-wx,floor+.33,.012,m.plaster);
+  box(stairwell,(wx+edge)/2,-.03,nz+.006,edge-wx,.15,.012,m.plaster);
+  // The kitchen wall's stretch over the landing has no stone skirting.
+  wall(ground,906,464,946,464).userData.noSkirting=true;}
+ // Lining the hall's west wall out to the stairs' wall side, from the basement floor to the gallery: both flights and the
+ // gallery's edge are flush with it in the photographs (the plan's wall here is thicker than the 0.18 m partition).
+ {const lining=wall(ground,901.3,467.25,901.3,609,2.82,-.03);lining.scale.z=10.1*PLAN_SCALE;lining.userData.noSkirting=true;}
  function facade(parent:T.Group,a:[number,number],b:[number,number],openings:{from:number;to:number;sill:number;head:number;kind?:'garage'|'sliding'|'passage'|'oak'|'lift'|'fixed'|'french';slides?:'from'|'to';mullion?:number;bench?:boolean}[],region:Region){
   const len=Math.hypot(b[0]-a[0],b[1]-a[1]),dx=(b[0]-a[0])/len,dz=(b[1]-a[1])/len;
   // External walls are about 0.45 m thick on the plans: the cladding face stays 0.105 m outside the traced outline and the wall grows inward.
@@ -203,7 +222,7 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  facade(ground,[kitchenEast,N],[E,N],[{from:5.48-northSplit,to:6.55-northSplit,sill:0,head:2.2}],'main');
  // The living room's two south windows (SOUTH_WINDOWS).
  capture('east',ground,()=>facade(ground,[W,S],[E,S],SOUTH_WINDOWS,'main'));
- for(const [a,b,c,d] of [[965,194,965,382],[964,386,1003,386],[1030,388,1043,388],[988,389,988,464],[814,464,850,464],[877,464,952,464],[980,464,1001,464],[1029,464,1043,464],[1043,388,1126,388],[1175,388,1218,388],[1050,388,1050,462],[1114,428,1114,462],[1050,462,1114,462],[1050,470,1050,620],[1050,653,1050,669],[1050,524,1215,524],[1037,669,1078,669],[814,669,959,669],[893,464,893,609],[893,652,893,669],[829,507,893,507],[869,559,893,559],[869,598,893,598],[829,598,833,598]])wall(ground,a,b,c,d);
+ for(const [a,b,c,d] of [[965,194,965,382],[964,386,1003,386],[1030,388,1043,388],[988,389,988,464],[814,464,850,464],[877,464,906,464],[946,464,952,464],[980,464,1001,464],[1029,464,1043,464],[1043,388,1126,388],[1175,388,1218,388],[1050,388,1050,462],[1114,428,1114,462],[1050,462,1114,462],[1050,470,1050,620],[1050,653,1050,669],[1050,524,1215,524],[1037,669,1078,669],[814,669,959,669],[893,464,893,609],[893,652,893,669],[829,507,893,507],[869,559,893,559],[869,598,893,598],[829,598,833,598]])wall(ground,a,b,c,d);
  // The walk-in pantry's west side is solid down to its wall with the WC: the thick wall drawn between it and the facade.
  wall(ground,816,466,816,505).scale.z=26*PLAN_SCALE;
  // The dining alcove opens into the sitting room between two piers, as drawn on the plan.
@@ -292,6 +311,8 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  const partitions:{walls:number[][];floor:number;roof:'main'|'guest'}[]=[{walls:upperWalls,floor:3.07,roof:'main'}];
  // Full double-height Luftraum from the upper plan, with galleries on both sides.
  for(const rail of [[958,458,958,668],[1000,466,1096,466],[1096,466,1096,668]])galleryRail(upper,...rail as [number,number,number,number]);
+ // A steel hanger rod ties the stair-side rail up to the ceiling a little south of the stair's head (owner photograph).
+ bar(upper,p(958,0)[0],4.08,p(0,505)[1],5.27-4.08).name='gallery-rail-hanger';
  // The upper-floor view keeps the real ground floor beneath, seen through the atrium.
  // The guest gallery has a real open stair atrium along its west side.
  const guestUpper=[[222,544],[397,563],[332,1221],[163,1209],[188,934],[254,932],[267,802],[200,796]].map(([x,z])=>p(x,z));
@@ -323,8 +344,19 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  }
  // Doors from the Diele into Abstell, HWR, wine room and hobby room; Abstell and HWR are separate rooms.
  for(const a of [[983,199,983,287],[1065,199,1065,322],[841,344,984,344],[984,344,984,456],[1065,352,1065,407],[1065,439,1065,497],[1065,524,1065,669],[1065,387,1220,387],[1065,462,1220,462],[841,460,995,460],[914,463,914,630],[841,669,1011,669],[1051,669,1220,669]])wall(basement,...a as [number,number,number,number],BASEMENT_WALL,-2.3);
- // Its handrail stops where the hall's rail begins, so the way from the hall onto the top step stays clear.
- q=at(946,538);stairs(basement,q[0],q[1],1.1,3.8,-2.3,2.43,p(0,492)[1]);
+ // The flight down, under the flight up and against the same wall (owner photographs, December 2026): a deep square oak
+ // landing one step below the hall in the corner of the kitchen and WC walls, entered from the hall, then twelve open oak
+ // treads between a flat steel plate on the wall and a deep one on the open side, down to the Diele. Basement sheet
+ // x 926-966 is hall x 906-946; 14 risers of 0.17 m.
+ {const flight=new T.Group();flight.name='basement-flight';basement.add(flight);
+  const [x0]=p(926,0),[x1]=p(966,0),x=(x0+x1)/2,width=x1-x0,[,north]=p(0,467.25),[,edge]=p(0,503),[,end]=p(0,612),step=(.142+2.3)/14,run=(end-edge)/12,landing=.142-step;
+  const nose=(at:number)=>landing-step-(at-edge)*step/run;
+  box(flight,x,landing-.07,(north+edge)/2,width,.07,edge-north,m.wood);
+  for(const [px,pz,w,d] of [[x,north+.006,width,.012],[x0+.006,(north+edge)/2,.012,edge-north]])box(flight,px,landing-.07,pz,w,.072,d,m.dark);
+  for(let i=1;i<=12;i++)box(flight,x,landing-i*step-.07,edge+(i-.5)*run,width-.03,.07,run+.04,m.wood);
+  pitched(flight,x0+.008,edge,nose(edge)-.1,end,nose(end)-.1,.016,.26,m.dark);
+  pitched(flight,x1+.008,edge-.03,nose(edge-.03)-.17,end,nose(end)-.17,.016,.4,m.dark);
+  wall(basement,921.8,463.25,921.8,612,BASEMENT_WALL,-2.3).scale.z=9.1*PLAN_SCALE;}
  const guestBasement=[[110,930],[353,955],[326,1226],[79,1205]];poly(guestBasement.map(([x,z])=>p(x,z)),.15,-2.45,m.stone,basement,'guest');
  guestBasement.forEach((a,i)=>{const b=guestBasement[(i+1)%4];wall(basement,a[0],a[1],b[0],b[1],BASEMENT_WALL,-2.3);});
  {q=at(262,1074);const column=add(cylinderGeo,m.plaster,basement);column.scale.set(.15,BASEMENT_WALL,.15);column.position.set(q[0],-2.3+BASEMENT_WALL/2,q[1]);column.userData.base=-2.3;column.userData.height=BASEMENT_WALL;cutWalls.push(column);}

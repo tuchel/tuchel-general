@@ -15,7 +15,7 @@ export function basementStairWell():[number,number][]{const h=WIDTH/2+.2;return 
 
 /** The hall's stairwell to the basement, beneath the open stair up (ground-plan pixels x0, z0, x1, z1): all of the
  * basement flight but its top step, which is the landing from the hall (build-model.ts). */
-export const HALL_WELL=[906,478,946,607] as const;
+export const HALL_WELL=[906,467,946,607] as const;
 export function hallStairWell():[number,number][]{const [x0,z0,x1,z1]=HALL_WELL;return [p(x0,z0),p(x1,z0),p(x1,z1),p(x0,z1)];}
 
 /** Every opening cut from the ground around and under the house (the viewer's surrounding ground, the lawn and soil). */
