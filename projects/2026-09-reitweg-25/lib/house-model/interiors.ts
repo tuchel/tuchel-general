@@ -144,7 +144,24 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
   for(const [x,n] of [[east-1,4],[edges[2]+.45,5]] as const)for(let i=0;i<n;i++)box(run,x,niche+i*.035,z+.02,.24-i%2*.02,.033,.19,books[(i*3+Math.round(x*7))%books.length]);
   for(let i=0;i<11;i++)box(run,edges[1]+.08+i*.042,niche,z+.04,.035,.2+(i*7%5)*.012,.16,books[i%books.length]);
   round(run,edges[0]+.35,niche,z,.12,.06,m.charcoal);mesh(run,new T.ConeGeometry(.11,.17,20),red,edges[0]+.35,niche+.145,z);}
- g=place(ground,872,238);g.name='kitchen-breakfast-table';table(g,1.6,.87);bench(g,0,-.81,2.05,Math.PI);bench(g,-1.04,-.28,1.5,-Math.PI/2);chair(g,.35,.8);chair(g,1.12,0,Math.PI/2);
+ g=place(ground,872,238);g.name='kitchen-breakfast-table';
+ // An oak top on one black pedestal with a cross foot (owner photograph from the garden door, Dec 2026).
+ box(g,0,.71,0,1.6,.04,.87,worktop);round(g,0,.04,0,.05,.67,m.charcoal);box(g,0,.66,0,.5,.05,.05,m.charcoal);box(g,0,.66,0,.05,.05,.5,m.charcoal);for(const r of [0,Math.PI/2])box(g,0,0,0,r?.06:.7,.04,r?.7:.06,m.charcoal);chair(g,.35,.8);chair(g,1.12,0,Math.PI/2);
+ // The breakfast corner's built-in bench (owner photograph from the garden door, Dec 2026): one solid pine L pressed into
+ // the north-west corner, its long leg under the window from the west wall to past the east curtain, its short leg down
+ // the west wall to just past the table. Boxed bases to the floor, a seat board with a lip, plank backs up to the sill,
+ // pale seat pads and loose cushions.
+ {const bench=group(ground,0,.16,0);bench.name='kitchen-corner-bench';
+  const west=-6+.345,north=-9.61+.345,east=-2.5,south=-7.3,deep=.6,back=.06,seat=.42,top=.62,pad=material('#e9e6de','#d8d4ca');
+  const leg=(x0:number,x1:number,z0:number,z1:number)=>{const x=(x0+x1)/2,z=(z0+z1)/2,w=x1-x0,d=z1-z0;box(bench,x,0,z,w,seat-.03,d,m.pine);box(bench,x,seat-.03,z,w+.02,.03,d+.02,m.pine);};
+  leg(west+back,east,north+back,north+deep);leg(west+back,west+deep,north+deep,south);
+  // Plank backs against both walls, and end boards at the open ends.
+  box(bench,(west+east)/2,0,north+back/2,east-west,top,back,m.pine);box(bench,west+back/2,0,(north+south)/2,back,top,south-north,m.pine);
+  for(let y=.12;y<top;y+=.12){box(bench,(west+east)/2,y,north+back+.001,east-west,.004,.002,m.oak);box(bench,west+back+.001,y,(north+south)/2,.002,.004,south-north,m.oak);}
+  box(bench,east-.015,0,north+deep/2,.03,seat+.02,deep,m.pine);box(bench,west+deep/2,0,south-.015,deep,seat+.02,.03,m.pine);
+  box(bench,(west+east+back)/2,seat,north+(back+deep)/2,east-west-back-.02,.05,deep-back-.04,pad,true);box(bench,west+(back+deep)/2,seat,(north+deep+south)/2,deep-back-.04,.05,south-north-deep-.02,pad,true);
+  const cushions:[number,number,number,T.Material][]=[[-5.2,north+back+.08,0,m.leaf],[-4.6,north+back+.08,0,m.pink],[-3.1,north+back+.08,0,m.rust],[-2.75,north+back+.08,0,m.pink],[west+back+.08,-8.75,Math.PI/2,m.pink],[west+back+.08,-8.2,Math.PI/2,m.sage],[west+back+.08,-7.7,Math.PI/2,m.pink]];
+  for(const [x,z,turn,mat] of cushions){const o=turn?box(bench,x,seat+.05,z,.13,.38,.42,mat,true):box(bench,x,seat+.05,z,.42,.38,.13,mat,true);if(turn)o.rotation.z=.2;else o.rotation.x=-.2;}}
  // Long outdoor table on the kitchen terrace, with room to pass the sliding leaf.
  g=place(ground,747,345,Math.PI/2);g.name='kitchen-terrace-table';table(g,2.85,.88,.75,m.outdoorWood);for(const z of [-.78,.78]){box(g,0,.4,z,2.7,.05,.34,m.outdoorWood);for(const x of [-1.15,1.15])box(g,x,0,z,.06,.4,.28,m.outdoorWood);}
  rod(g,[0,0,0],[0,2.3,0],.045,m.white);mesh(g,new T.ConeGeometry(1.4,.38,16),m.cream,0,2.2,0);
