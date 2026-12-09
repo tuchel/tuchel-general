@@ -284,7 +284,9 @@ export function furnishHouse(ground:T.Group,upper:T.Group,basement:T.Group,mater
    mesh(t,new T.CylinderGeometry(.26,.28,.5,11),stump,0,.25,0);round(t,0,.5,0,.24,.006,m.cream);
    box(t,.05,.5,-.05,.09,.07,.09,marble);rod(t,[.05,.57,-.05],[.05,1.02,-.05],.012,m.brass);
    rod(t,[.05,.98,-.05],[-.06,.98,-.05],.01,m.brass);mesh(t,ball,m.white,-.06,1.02,-.05,.045,.05,.045);
-   const disc=mesh(t,cyl,m.brass,-.06,1.02,-.11,.085,.006,.085);disc.rotation.x=Math.PI/2;}}g=place(upper,1201,768,Math.PI/2);box(g,0,.72,0,1.15,.66,.055,m.charcoal);rod(g,[0,.72,0],[0,.22,0],.04,m.charcoal);box(g,0,.18,0,.75,.025,.42,m.charcoal);
+   const disc=mesh(t,cyl,m.brass,-.06,1.02,-.11,.085,.006,.085);disc.rotation.x=Math.PI/2;}}
+ // The television on its stand, which goes when the four-poster is tried (James, 2026-12-09).
+ g=place(upper,1201,768,Math.PI/2);g.name='south-bedroom-television';g.userData.replacedBy='fourPoster';box(g,0,.72,0,1.15,.66,.055,m.charcoal);rod(g,[0,.72,0],[0,.22,0],.04,m.charcoal);box(g,0,.18,0,.75,.025,.42,m.charcoal);
  tub(place(upper,930,770));vanity(place(upper,1020,770,Math.PI/2),1.75);g=place(upper,1179,576,Math.PI/2);cabinets(g,4.8,2,m.pine,false);
  // South bathroom: a separate WC and shower occupy the strip beside the atrium.
  g=place(upper,939,697,-Math.PI/2);g.name='upper-south-wc';box(g,0,.02,0,.39,.34,.57,m.white,true);box(g,0,.35,0,.42,.07,.6,m.white,true);box(g,0,.06,.26,.43,.75,.12,m.white,true);
