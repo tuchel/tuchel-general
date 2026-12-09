@@ -76,8 +76,9 @@ export function furnishHouse(ground:T.Group,upper:T.Group,basement:T.Group,mater
  // Off-white island with the sink at the hall end (IMG_1444); sage perimeter units. One solid oak top, 4.5 cm thick,
  // with the fireclay sink's rim just proud of it (owner photographs of the kitchen).
  let g=place(ground,870,337);g.name='kitchen-island';cabinets(group(g,0,0,0,Math.PI/2),3.1,.86,m.white,false);box(g,0,.86,0,1.07,.045,3.15,worktop).name='kitchen-island-top';sink(g,0,.8,.86);
- // Range run from the north wall to the pier, cooker opposite the island; chrome trim (IMG_1448).
- g=place(ground,947,297,Math.PI/2);g.name='kitchen-range-run';cabinets(g,5.1,.88,m.sage);const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);for(const x of [-.28,.28]){box(cooker,x,.15,-.366,.5,.49,.025,m.charcoal);box(cooker,x,.58,-.4,.35,.028,.045,nickel);}box(cooker,0,.91,-.04,1.16,.035,.67,m.charcoal);for(const x of [-.33,.33])for(const z of [-.22,.15])round(cooker,x,.946,z,.115,.018,m.charcoal);for(let i=0;i<5;i++)round(group(cooker,-.43+i*.215,.77,-.37,0),0,0,0,.035,.04,nickel).rotation.x=Math.PI/2;
+ // Range run from the north wall to the pier, cooker opposite the island; chrome trim (IMG_1448). Its oak top's back edge
+ // meets the plaster of the kitchen's east wall (inner face x 961.75), the cabinets 2.5 cm off it.
+ g=place(ground,949.9,297,Math.PI/2);g.name='kitchen-range-run';cabinets(g,5.1,.88,m.sage);const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);for(const x of [-.28,.28]){box(cooker,x,.15,-.366,.5,.49,.025,m.charcoal);box(cooker,x,.58,-.4,.35,.028,.045,nickel);}box(cooker,0,.91,-.04,1.16,.035,.67,m.charcoal);for(const x of [-.33,.33])for(const z of [-.22,.15])round(cooker,x,.946,z,.115,.018,m.charcoal);for(let i=0;i<5;i++)round(group(cooker,-.43+i*.215,.77,-.37,0),0,0,0,.035,.04,nickel).rotation.x=Math.PI/2;
  // The hood: a broad sage box about 2.1 m wide and 0.7 m deep on a black band 2 m up, its front sloping back to the
  // ceiling, over open sage shelf units either side of the cooker (ground plan; owner photograph of the range).
  {const hood=group(g,0,0,0);hood.name='kitchen-hood';const side=new T.Shape([[-.3,1.96],[.42,1.96],[.12,2.63],[-.3,2.63]].map(([x,y])=>new T.Vector2(x,y)));
