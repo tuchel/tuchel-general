@@ -216,7 +216,43 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
   // Terracotta wool with a cream border and an ochre line, centred on the fireplace.
   const fire=group(living,-.055,0,7.55);fire.name='living-fireside-rug';box(fire,0,.004,0,3,.012,2.2,wool);box(fire,0,.006,0,2.76,.012,1.96,ochreWool);box(fire,0,.008,0,2.66,.012,1.86,terracotta);
  }
- g=place(ground,614,642);g.name="entry-storage-clear-of-courtyard-door";cabinets(g,4.65,2.35,m.pine,false);plant(place(ground,781,600));
+ // The entrance closet (owner photograph down the corridor, Dec 2026): one knotty spruce unit about 3.9 m long against the
+ // corridor's south wall, ending clear of the courtyard doorway. West to east: a pair of tall doors with long bar pulls,
+ // a column of four drawers, an open coat niche with a shoe shelf, a narrow column of four drawers and a single tall
+ // door; open cubbies over the drawers and the niche, under a deep top band. Module widths are read off the photo's
+ // perspective; heights, pulls and contents are estimates.
+ {const x0=-12.56,x1=-8.66,L=x1-x0,H=2.35,D=.6,kick=.07,band=2.25,shelf=1.83,f=-D/2,side=.04,div=.025;
+  const run=group(ground,(x0+x1)/2,.16,3.44-D/2);run.name='entry-storage-clear-of-courtyard-door';
+  const spruce=material('#e3d3b3','#dcb98c',.7);spruce.userData.photo='oak';const knot=material('#8a7560','#7a5230',.8);
+  const seam=material('#a99272','#7a5a36',.9),bronze=material('#6e665c','#3a2f26',.45);bronze.metalness=.6;
+  box(run,0,0,D/2-.01,L,H,.02,spruce);box(run,0,band,0,L,H-band,D,spruce);box(run,0,0,.02,L-.02,kick,D-.04,seam);
+  for(const dx of [-1,1])box(run,dx*(L/2-side/2),0,0,side,H,D,spruce);
+  const modules:[number,'pair'|'drawers'|'niche'|'door'][]=[[1.18,'pair'],[.67,'drawers'],[.78,'niche'],[.5,'drawers'],[.69,'door']];
+  // Sparse dark knots, placed by a fixed hash so they stay put between builds.
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const slab=(a:number,b:number,y0:number,y1:number)=>{box(run,(a+b)/2,y0+.002,f-.01,b-a-.006,y1-y0-.004,.02,spruce);
+   for(let k=Math.round((b-a)*(y1-y0)*3*rnd()+.4);k>0;k--){const r=.008+.01*rnd(),o=mesh(run,cyl,knot,a+.04+(b-a-.08)*rnd(),y0+.04+(y1-y0-.08)*rnd(),f-.0205,r,.002,r*1.5);o.rotation.x=Math.PI/2;}};
+  const bar=(x:number,y0:number,y1:number)=>{box(run,x,y0,f-.045,.02,y1-y0,.012,bronze);for(const y of [y0+.05,y1-.07])box(run,x,y,f-.035,.014,.02,.03,bronze);};
+  let a=-L/2+side;
+  modules.forEach(([w,kind],i)=>{const b=a+w,l=a+(i?div/2:0),r=b-(i<modules.length-1?div/2:0),cx=(l+r)/2;
+   if(i<modules.length-1)box(run,b,kick,0,div,band-kick,D,spruce);
+   if(kind==='pair'||kind==='door'){box(run,cx,kick,f+.005,r-l,band-kick,.01,seam);
+    if(kind==='pair'){slab(l,cx,kick,band);slab(cx,r,kick,band);bar(cx-.05,.28,1.38);bar(cx+.05,.28,1.38);}
+    else{slab(l,r,kick,band);bar(l+.06,.28,1.38);}}
+   else{box(run,cx,shelf-.025,0,r-l,.025,D-.02,spruce);
+    if(kind==='drawers'){box(run,cx,kick,f+.005,r-l,shelf-.025-kick,.01,seam);const h=(shelf-.025-kick)/4;
+     for(let k=0;k<4;k++){const y0=kick+k*h;slab(l,r,y0,y0+h);box(run,cx,y0+h-.075,f-.021,.11,.018,.004,m.charcoal);}}
+    else{box(run,cx,kick,0,r-l,.02,D-.02,spruce);box(run,cx,.17,0,r-l,.025,D-.04,spruce);
+     rod(run,[l,1.7,0],[r,1.7,0],.022,m.charcoal);
+     [[.14,m.navy],[.3,m.charcoal],[.46,material('#a7a58e','#55573c',.95)]].forEach(([dx,mat],k)=>{const coat=box(run,l+(dx as number),.72+k*.05,.02,.13,.94-k*.05,.44,mat as T.Material,true);coat.rotation.z=(k-1)*.04;});
+     for(const [dx,y] of [[.2,.195],[.48,.195],[.3,kick+.02]])for(const s of [-.055,.055])box(run,l+dx+s,y,-.02,.09,.09,.27,m.charcoal,true);}
+    // Odds and ends in the cubbies: a cap, a pair of trainers.
+    if(kind==='niche')mesh(run,ball,m.cream,cx-.15,shelf+.02,0,.1,.08,.11);else for(const s of [-.055,.055])box(run,cx+s,shelf,.02,.09,.08,.26,i===1?m.white:m.grey,true);}
+   a=b;});
+  // A small spruce bench against the same wall, just west of the closet.
+  const seat=group(ground,x0-.12-.55,.16,3.44-.19);seat.name='entry-closet-bench';
+  box(seat,0,.405,0,1.1,.045,.38,spruce);for(const dx of [-.53,.53])box(seat,dx,0,0,.04,.405,.38,spruce);box(seat,0,.1,.16,1.02,.06,.04,spruce);}
+ plant(place(ground,781,600));
  // A long dark elm sideboard of drawers against the dining-room wall, clear of the doorway at its south end, a large pale
  // green canvas leaning on the wall above it (owner photograph from the hall).
  {g=place(ground,1037.5,557.5,Math.PI/2);g.name='hall-sideboard';const elm=material('#8a7766','#4d3d2f',.75);
