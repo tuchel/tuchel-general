@@ -14,6 +14,10 @@ assert.equal(crosses(point(1135,653),point(1135,699),[ground]).length,0,'dining 
 assert.equal(crosses(point(214,923),point(214,964),[ground]).length,0,'yoga to wellness passage is open');
 assert.equal(crosses(point(786,360,1.2),point(802,360,1.2),[ground]).length,0,'kitchen sliding door has an open south half');
 const storage=model.root.getObjectByName('entry-storage-clear-of-courtyard-door');assert(storage);assert.equal(crosses(point(755,630),point(755,685),[storage]).length,0,'storage clears courtyard door');
+// The entrance closet as photographed (Dec 2026): about 3.9 m long, open coat niche and cubbies, a bench to its west.
+{const box=new T.Box3().setFromObject(storage),size=box.getSize(new T.Vector3());assert(size.x>3.7&&size.x<4.1,`entrance closet is about 3.9 m long (${size.x.toFixed(2)})`);
+ assert.equal(crosses([box.min.x+2.58,1.2,box.min.z-.3],[box.min.x+2.58,1.2,box.max.z-.08],[storage]).length,0,'entrance closet has an open coat niche');
+ const bench=model.root.getObjectByName('entry-closet-bench');assert(bench,'entrance bench present');const b=new T.Box3().setFromObject(bench);assert(b.max.x<box.min.x&&b.max.x>box.min.x-.5,'entrance bench stands just west of the closet');}
 assert(model.root.getObjectByName('front-door-walkway'),'front door walkway present');assert(model.root.getObjectByName('kitchen-terrace-table'),'outdoor table present');
 assert.equal(crosses(point(777,630),point(920,630),[ground]).length,0,'connector to main atrium is open through both wall planes');
 assert.equal(crosses(point(850,625),point(850,580),[ground]).length,0,'hall WC south doorway is accessible');
