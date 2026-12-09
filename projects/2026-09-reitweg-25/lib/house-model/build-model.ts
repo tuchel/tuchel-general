@@ -22,7 +22,7 @@ import {roofSkylights,guestSkylightsAdded} from './solar-layout';
 import {buildRenovations,winterGardenOutline} from './renovations';
 import {renovationState,type RenovationId,type RenovationState} from './renovation-data';
 import {planPoint as p,sitePoint as s,plotOutline,treePositions,UNSEEN_TREES,MEADOW_TREES,guestRoofFrame,GUEST_ROOF,GUEST_FRAME,UPPER_PLAN_X_OFFSET,BASEMENT_PLAN_X_OFFSET,PLAN_SCALE,type Level,type Region} from './site-data';
-import {basementStairWell,hallStairWell,HALL_WELL,buildBasementStair,buildLightWells,BASEMENT_WINDOWS} from './site-openings';
+import {basementStairWell,hallStairWell,mainBasementFootprint,MAIN_BASEMENT,HALL_WELL,buildBasementStair,buildLightWells,BASEMENT_WINDOWS} from './site-openings';
 import {passable} from './walk';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {addShaderFeature,drawsWithNodes} from './shader-features';
@@ -70,7 +70,7 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  // The basement stair runs beneath the open stair up, rising north like it (both plans): the hall floor, and the lawn and
  // soil under the house, are open over its flight, all but the top step, where it is entered from the hall.
  const well=HALL_WELL,wellPath=()=>new T.Path(hallStairWell().map(([x,z])=>new T.Vector2(x,-z)));
- const poly=(points:[number,number][],height:number,y:number,mat:T.Material,parent:T.Group,region?:Region)=>{const shape=new T.Shape(points.map(([x,z])=>new T.Vector2(x,-z)));if(mat===m.soil||mat===m.lawn)shape.holes.push(poolHole(),new T.Path(basementStairWell().map(([x,z])=>new T.Vector2(x,-z))),wellPath());const geo=new T.ExtrudeGeometry(shape,{depth:height,bevelEnabled:false});geo.rotateX(-Math.PI/2);const mesh=add(geo,mat,parent,region);mesh.position.y=y;return mesh;};
+ const poly=(points:[number,number][],height:number,y:number,mat:T.Material,parent:T.Group,region?:Region)=>{const shape=new T.Shape(points.map(([x,z])=>new T.Vector2(x,-z)));if(mat===m.soil||mat===m.lawn)shape.holes.push(poolHole(),new T.Path(basementStairWell().map(([x,z])=>new T.Vector2(x,-z))),mat===m.soil?new T.Path(mainBasementFootprint().map(([x,z])=>new T.Vector2(x,-z))):wellPath());const geo=new T.ExtrudeGeometry(shape,{depth:height,bevelEnabled:false});geo.rotateX(-Math.PI/2);const mesh=add(geo,mat,parent,region);mesh.position.y=y;return mesh;};
  const outline=(mesh:T.Mesh)=>{const edge=new T.LineSegments(new T.EdgesGeometry(mesh.geometry,24),lineMat);mesh.add(edge);edges.push(edge);};
  const planBox=(parent:T.Group,x1:number,z1:number,x2:number,z2:number,h:number,y:number,mat:T.Material,region?:Region)=>{const a=p(x1,z1),b=p(x2,z2);return box(parent,(a[0]+b[0])/2,y,(a[1]+b[1])/2,b[0]-a[0],h,b[1]-a[1],mat,region)};
  const wall=(parent:T.Group,x1:number,z1:number,x2:number,z2:number,height=2.67,y=.12,mat:T.Material=m.plaster)=>{const a=p(x1,z1),b=p(x2,z2);const w=segment(parent,[a[0],y,a[1]],[b[0],y,b[1]],.18,mat);const len=Math.hypot(b[0]-a[0],b[1]-a[1]);w.scale.set(len,height,.18);w.rotation.set(0,-Math.atan2(b[1]-a[1],b[0]-a[0]),0);w.position.set((a[0]+b[0])/2,y+height/2,(a[1]+b[1])/2);w.userData.base=y;w.userData.height=height;cutWalls.push(w);return w;};
@@ -684,6 +684,12 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  // Ground-floor ceilings over the whole footprint, open above the two stairs. They close the ground floor
  // under the upper floor in the whole-house and upper-floor views, and lift off for the ground-floor cutaway.
  const ceilings=new T.Group();ceilings.name='interior-ceilings';ground.add(ceilings);
+ // The main basement's plastered ceiling, just under the ground floor's slab (2.25 m clear), open over the hall's
+ // stairwell. The soil is cut away above the whole basement (mainBasementFootprint), so nothing hangs lower; with the
+ // ceilings it stays out of the cutaways, the basement's included.
+ {const corner=(x:number,z:number)=>{const q=p(x,z);return new T.Vector2(q[0],-q[1]);},[bx0,bz0,bx1,bz1]=MAIN_BASEMENT,[x0,z0,x1,z1]=HALL_WELL;
+  const shape=new T.Shape([corner(bx0,bz0),corner(bx1,bz0),corner(bx1,bz1),corner(bx0,bz1)]);shape.holes.push(new T.Path([corner(x0,z0),corner(x1,z0),corner(x1,z1),corner(x0,z1)]));
+  const geo=new T.ExtrudeGeometry(shape,{depth:.015,bevelEnabled:false});geo.rotateX(-Math.PI/2);const under=add(geo,m.plaster,ceilings);under.position.y=-.05;under.name='basement-ceiling';under.castShadow=false;}
  // The sauna's ceiling hides with the room ceilings in the ground-floor view.
  {const sauna=ground.getObjectByName('guest-sauna-ceiling');if(sauna){ground.updateMatrixWorld(true);ceilings.attach(sauna);}}
  const ceiling=(outline:number[][],opening:number[][])=>{const plan=(points:number[][])=>points.map(([x,z])=>{const a=p(x,z);return new T.Vector2(a[0],-a[1]);});const shape=new T.Shape(plan(outline));shape.holes.push(new T.Path(plan(opening)));const geo=new T.ExtrudeGeometry(shape,{depth:.06,bevelEnabled:false});geo.rotateX(-Math.PI/2);const mesh=add(geo,m.plaster,ceilings);mesh.position.y=2.79;return mesh;};
