@@ -219,6 +219,8 @@ export function TuchelIndicator({ mode, scenario = HELD_SCENARIO, onPrice }: { m
           // Leave room for the latest day's name when it drops below its point onto this row.
           const lx2 = mx(LATEST.credit) - 9;
           if (latestBelow && Math.abs(my(LATEST.mood) + 30 - (ty + 19)) < 16 && x > lx2 - 60 && x < lx2 + 22) continue;
+          // Keep clear of the zone names (Sell, Hold, ...) too.
+          if (zones.some((z) => { const w = z.text.length * 7 + 6; const zx0 = z.anchor === 'end' ? z.x - w : z.anchor === 'middle' ? z.x - w / 2 : z.x; return Math.abs(z.y - (ty + 19)) < 16 && x + 20 > zx0 && x - 20 < zx0 + w; })) continue;
           trackNames.push({ id: `tn${v}`, x, y: ty + 19, text: `$${v}`, anchor: 'middle', size: 11.5, fill: c('slate'), halo: c('halo') });
           lastX = x;
         }
