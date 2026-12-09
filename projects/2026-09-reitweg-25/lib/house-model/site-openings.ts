@@ -17,6 +17,11 @@ export function basementStairWell():[number,number][]{const h=WIDTH/2+.2;return 
  * basement flight but its top step, which is the landing from the hall (build-model.ts). */
 export const HALL_WELL=[906,467,946,607] as const;
 export function hallStairWell():[number,number][]{const [x0,z0,x1,z1]=HALL_WELL;return [p(x0,z0),p(x1,z0),p(x1,z1),p(x0,z1)];}
+/** The main basement's footprint (basement sheet x 835-1227 is ground x 815-1207, z 189-868): the soil under the house
+ * is cut away over it, so the basement's ceiling is the ground floor's slab, not the soil's underside 0.5 m below the
+ * lawn. It holds the hall's stairwell. */
+export const MAIN_BASEMENT=[815,189,1207,868] as const;
+export function mainBasementFootprint():[number,number][]{const [x0,z0,x1,z1]=MAIN_BASEMENT;return [p(x0,z0),p(x1,z0),p(x1,z1),p(x0,z1)];}
 
 /** Every opening cut from the ground around and under the house (the viewer's surrounding ground, the lawn and soil). */
 export const groundOpenings=()=>[basementStairWell(),hallStairWell()];
