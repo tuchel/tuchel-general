@@ -45,9 +45,11 @@ export function buildBasementStair(stone:T.Material,steel:T.Material,door:T.Mate
 }
 
 // Light wells beside the basement windows (basement plan, basement-sheet x shifted onto the ground sheet), and the windows themselves.
-export const BASEMENT_WINDOWS:{wall:'north'|'south'|'east'|'west';from:number;to:number}[]=[
+// Most are high slots; the hobby room's is a tall two-pane timber window down to a deep sill 0.32 m off the floor (owner
+// photographs, December 2026), its head `head` m up. build-model.ts draws that one's frame, sill, curtains and well.
+export const BASEMENT_WINDOWS:{wall:'north'|'south'|'east'|'west';from:number;to:number;sill?:number;head?:number}[]=[
  {wall:'north',from:1010,to:1042},{wall:'north',from:1083,to:1112},
- {wall:'south',from:1083,to:1112},{wall:'south',from:1125,to:1154},
+ {wall:'south',from:1093.5,to:1140.5,sill:.32,head:2.1},
  {wall:'west',from:271,to:298},{wall:'west',from:312,to:339},{wall:'west',from:349,to:378},{wall:'west',from:391,to:420},{wall:'west',from:512,to:543},
  {wall:'east',from:257,to:289},{wall:'east',from:395,to:424},{wall:'east',from:530,to:560},
 ];
