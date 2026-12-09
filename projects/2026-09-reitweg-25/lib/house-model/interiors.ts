@@ -13,7 +13,7 @@ export function furnishHouse(ground:T.Group,upper:T.Group,basement:T.Group,mater
  for(const [key,surface] of Object.entries({outdoorWood:'oak',oak:'oak',pine:'oak',cream:'linen',grey:'linen'}))m[key as keyof typeof m].userData.photo=surface;
  // The master bedroom rug in the photographed pink (IMG_1502).
  const rugPink=material('#e6d2d6','#dc8f9f');rugPink.userData.finish='rug';
- const nickel=material('#d5d8d6','#c3c7c6',.25);nickel.metalness=.85;const zellige=material('#aab08a','#5f6b38',.18);const clay=material('#dccdb6','#b99c7c',.95);
+ const nickel=material('#d5d8d6','#c3c7c6',.25);nickel.metalness=.85;const zellige=material('#b8afa3','#76695b',.18);const clay=material('#dccdb6','#b99c7c',.95);
  // Worktops are solid oak, without the floorboards' seams (owner photographs of the kitchen).
  const worktop=material('#c4b69f','#af8555',.8);const tile=material('#e2ddd2','#d4cbbb',.4);
  // The gallery's bistro table in its photographed coral red.
@@ -108,7 +108,7 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
   for(let i=1;i<26;i++){const x=-2.15+2.1*i/26;rod(hood,[x,1.96,-.4225],[x,2.63,-.1225],.006,groove);}
   box(hood,-1.1,1.84,-.06,2.12,.12,.74,m.charcoal);}
  for(const x of [-1.87,-.33]){const shelves=group(g,x,.935,.15);shelves.name='kitchen-open-shelves';for(const d of [-.19,.19])box(shelves,d,0,0,.02,.9,.3,m.sage);box(shelves,0,0,.145,.38,.9,.01,m.sage);for(const y of [.3,.6])box(shelves,0,y,0,.38,.02,.3,m.sage);}
- // Glossy olive zellige between the shelf units up to the hood; a floating oak shelf over the counter's north end (D546F362).
+ // Glossy taupe zellige (owner photograph from the garden door, Dec 2026) between the shelf units up to the hood; a floating oak shelf over the counter's north end (D546F362).
  box(g,-1.1,.94,.29,1.13,.9,.02,zellige);box(g,.75,1.48,.17,1.4,.04,.26,m.oak);
  // The tall-cabinet wall (owner photograph from the island, Dec 2026): one sage run, floor to ceiling, from the west
  // façade's inner face to the hall doorway's jamb. Five panelled bays over a plinth, west to east 0.70, 0.97, 0.66,
