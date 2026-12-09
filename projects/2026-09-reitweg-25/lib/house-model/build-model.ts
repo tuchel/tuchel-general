@@ -347,6 +347,17 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  }
  // Doors from the Diele into Abstell, HWR, wine room and hobby room; Abstell and HWR are separate rooms.
  for(const a of [[983,199,983,287],[1065,199,1065,322],[841,344,984,344],[984,344,984,456],[1065,352,1065,407],[1065,439,1065,497],[1065,524,1065,669],[1065,387,1220,387],[1065,462,1220,462],[841,460,995,460],[914,463,914,630],[841,669,1011,669],[1051,669,1220,669]])wall(basement,...a as [number,number,number,number],BASEMENT_WALL,-2.3);
+ // The wine cellar's door off the Diele (owner photograph, December 2026): a black steel leaf glazed in two columns of
+ // five panes, the top row tallest, filling the opening in the cellar's east wall under a plaster head; a black lock
+ // case over the north pane of the middle row.
+ {const x=914,z1=630,z2=665.7,H=2.08,y0=-2.3,f=.05/PLAN_SCALE,mid=(z1+z2)/2;
+  const pane=(za:number,zb:number,y:number,h:number,t:number,mat:T.Material)=>{const o=wall(basement,x,za,x,zb,h,y,mat);o.scale.z=t;return passable(o);};
+  wall(basement,x,628,x,669,BASEMENT_WALL-H,y0+H);
+  pane(z1,z2,y0,H,.012,glass);
+  for(const [a,b] of [[z1,z1+f],[z2-f,z2],[mid-.0125/PLAN_SCALE,mid+.0125/PLAN_SCALE]])pane(a,b,y0,H,.045,m.dark);
+  for(const [y,h] of [[0,.07],[H-.05,.05],...[.18,.365,.552,.75].map(k=>[k*H-.0125,.025])])pane(z1,z2,y0+y,h,.045,m.dark);
+  pane(z1+f,z1+f+.2/PLAN_SCALE,y0+.4*H,.33,.06,m.dark);
+  for(const d of [-1,1]){const lever=passable(box(basement,p(x,0)[0]+d*.045,y0+1.02,p(0,z1+f+.05/PLAN_SCALE)[1],.022,.022,.12,m.dark));lever.name='wine-door-lever';}}
  // The flight down, under the flight up and against the same wall (owner photographs, December 2026): a deep square oak
  // landing one step below the hall in the corner of the kitchen and WC walls, entered from the hall, then twelve open oak
  // treads between a flat steel plate on the wall and a deep one on the open side, down to the Diele. Basement sheet

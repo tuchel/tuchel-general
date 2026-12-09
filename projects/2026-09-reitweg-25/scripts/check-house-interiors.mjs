@@ -126,7 +126,7 @@ assert.equal(crosses(point(90,893,.5),point(128,893,.5),[lowerStair]).length,0,'
 assert(crosses(point(415,650),point(415,690),[ground]).length>0,'garage closed toward the loggia');
 model.setLevel('basement');model.root.updateMatrixWorld(true);
 const basement=model.root.getObjectByName('basement'),below=(x,z,y=-1.8)=>{const q=p(x,z);return [q[0]+basement.position.x,y,q[1]];};
-for(const [a,b,label] of [[[1050,423],[1080,423],'Abstell'],[[1050,510],[1080,510],'HWR'],[[900,645],[930,645],'wine room'],[[1031,655],[1031,685],'hobby room']])assert.equal(crosses(below(...a),below(...b),[basement]).length,0,label+' door open');
+for(const [a,b,label] of [[[1050,423],[1080,423],'Abstell'],[[1050,510],[1080,510],'HWR'],[[900,645],[930,645],'wine room (its glazed leaf is passable)'],[[1031,655],[1031,685],'hobby room']])assert.equal(crosses(below(...a),below(...b),[basement]).filter(h=>!h.object.userData.passable).length,0,label+' door open');
 assert(crosses(below(1142,440),below(1142,480),[basement]).length>0,'Abstell and HWR are separate rooms');
 const mainStair=model.root.getObjectByName('main-open-timber-stair');
 assert(Math.abs(below(946,538)[0]-new T.Box3().setFromObject(mainStair).getCenter(new T.Vector3()).x)<.15,'basement stair (basement sheet x 946) sits under the main stair');
