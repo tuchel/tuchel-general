@@ -13,7 +13,7 @@ export function furnishHouse(ground:T.Group,upper:T.Group,basement:T.Group,mater
  for(const [key,surface] of Object.entries({outdoorWood:'oak',oak:'oak',pine:'oak',cream:'linen',grey:'linen'}))m[key as keyof typeof m].userData.photo=surface;
  // The master bedroom rug in the photographed pink (IMG_1502).
  const rugPink=material('#e6d2d6','#dc8f9f');rugPink.userData.finish='rug';
- const nickel=material('#d5d8d6','#c3c7c6',.25);nickel.metalness=.85;const zellige=material('#aab08a','#5f6b38',.18);const clay=material('#dccdb6','#b99c7c',.95);
+ const nickel=material('#d5d8d6','#c3c7c6',.25);nickel.metalness=.85;const zellige=material('#b8afa3','#76695b',.18);const clay=material('#dccdb6','#b99c7c',.95);
  // Worktops are solid oak, without the floorboards' seams (owner photographs of the kitchen).
  const worktop=material('#c4b69f','#af8555',.8);const tile=material('#e2ddd2','#d4cbbb',.4);
  // The gallery's bistro table in its photographed coral red.
@@ -35,7 +35,7 @@ export function furnishHouse(ground:T.Group,upper:T.Group,basement:T.Group,mater
  function sofa(parent:T.Group,x:number,z:number,w:number,angle=0,mat=m.cream,arms=true){const g=group(parent,x,0,z,angle);box(g,0,.11,0,w,.28,.95,mat,true);box(g,0,.36,.39,w,.4,.2,mat,true);const n=Math.max(2,Math.round(w/.8));for(let i=0;i<n;i++)box(g,-w/2+(i+.5)*w/n,.39,-.04,w/n-.035,.12,.66,mat,true);if(arms)for(const dx of [-w/2+.08,w/2-.08])box(g,dx,.28,0,.16,.34,.96,mat,true);for(const [x,color] of [[-w*.3,m.grey],[w*.3,m.rust]] as [number,T.Material][]){const o=box(g,x,.53,.28,.34,.3,.15,color,true);o.rotation.z=x<0?-.13:.15;}return g;}
  function bench(parent:T.Group,x:number,z:number,w:number,angle=0){const g=group(parent,x,0,z,angle);box(g,0,0,0,w,.4,.66,m.oak);box(g,0,.4,-.03,w-.03,.12,.56,m.grey,true);box(g,0,.46,.28,w,.37,.09,m.pine);for(let i=0;i<Math.floor(w/.75);i++)box(g,-w/2+.4+i*.75,.52,.2,.4,.31,.13,i%2?m.pink:m.rust,true);}
  function bed(g:T.Group,w=1.8,fourPoster=false,low=false,nightstandSides=[-1,1]){const base=low?.12:.29;box(g,0,.04,0,w+.12,base,2.18,m.oak);box(g,0,base+.04,0,w,.19,2.09,m.cream,true);box(g,0,.14,-1.08,w+.1,.76,.12,fourPoster?m.oak:m.cream,true);box(g,0,base+.245,.38,w-.04,.04,1.2,low?m.rust:m.cream,true);for(const x of [-w/4,w/4])box(g,x,base+.25,-.65,w*.4,.13,.44,m.white,true);if(fourPoster){for(const x of [-w/2-.05,w/2+.05])for(const z of [-1.1,1.1])box(g,x,0,z,.085,2.05,.085,m.oak);for(const x of [-w/2-.05,w/2+.05])box(g,x,2,0,.075,.07,2.27,m.oak);for(const z of [-1.1,1.1])box(g,0,2,z,w+.18,.07,.075,m.oak);}for(const side of nightstandSides)round(g,side*(w/2+.42),0,-.73,.23,.42,m.oak);}
- function cabinets(g:T.Group,w:number,height=.88,mat=m.pine,top=true){box(g,0,0,0,w,height,.6,mat);const n=Math.round(w/.55);for(let i=0;i<n;i++){const x=-w/2+(i+.5)*w/n;box(g,x,.04,-.307,w/n-.018,height-.08,.015,mat);box(g,x+.13,height*.75,-.326,.11,.018,.025,m.brass);}if(top)box(g,0,height,0,w+.04,.055,.65,worktop);}
+ function cabinets(g:T.Group,w:number,height=.88,mat=m.pine,top=true,fronts=true){box(g,0,0,0,w,height,.6,mat);const n=Math.round(w/.55);if(fronts)for(let i=0;i<n;i++){const x=-w/2+(i+.5)*w/n;box(g,x,.04,-.307,w/n-.018,height-.08,.015,mat);box(g,x+.13,height*.75,-.326,.11,.018,.025,m.brass);}if(top)box(g,0,height,0,w+.04,.055,.65,worktop);}
  function sink(g:T.Group,x=0,z=0,y=.95){box(g,x,y,z,.5,.08,.37,m.white,true);box(g,x,y+.045,z,.39,.02,.27,m.grey,true);rod(g,[x,y,z+.22],[x,y+.31,z+.22],.024,m.charcoal);rod(g,[x,y+.31,z+.22],[x,y+.31,z+.04],.024,m.charcoal);}
  function tub(g:T.Group){const shape=new T.Shape();shape.absellipse(0,0,.43,.9,0,Math.PI*2,false,0);const hole=new T.Path();hole.absellipse(0,0,.35,.78,0,Math.PI*2,true,0);shape.holes.push(hole);const geo=new T.ExtrudeGeometry(shape,{depth:.45,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.035,bevelThickness:.035,curveSegments:32});geo.rotateX(-Math.PI/2);mesh(g,geo,m.white,0,.12,0);mesh(g,cyl,m.white,0,.12,0,.35,.05,.78);rod(g,[-.58,0,0],[-.58,.78,0],.025,m.brass);rod(g,[-.58,.78,0],[-.27,.78,0],.025,m.brass);}
  function vanity(g:T.Group,w=1.8,double=true){box(g,0,.79,0,w,.075,.52,m.oak);box(g,0,.16,0,w,.05,.46,m.oak);for(const x of [-w/2+.035,w/2-.035])for(const z of [-.22,.22])box(g,x,0,z,.03,.83,.03,m.charcoal);for(const x of double?[-w*.25,w*.25]:[0]){box(g,x,.865,0,double?.5:.45,.12,.4,m.white,true);box(g,x,.97,0,.34,.008,.26,m.grey);rod(g,[x,.89,.24],[x,1.13,.24],.018,m.brass);rod(g,[x,1.13,.24],[x,1.13,.05],.018,m.brass);}}
@@ -94,14 +94,21 @@ export function furnishHouse(ground:T.Group,upper:T.Group,basement:T.Group,mater
  box(g,0,.86,0,1.07,.045,3.15,worktop).name='kitchen-island-top';sink(g,0,.8,.86);
  // Range run from the north wall to the pier, cooker opposite the island; chrome trim (IMG_1448). Its oak top's back edge
  // meets the plaster of the kitchen's east wall (inner face x 961.75), the cabinets 2.5 cm off it.
- g=place(ground,949.9,297,Math.PI/2);g.name='kitchen-range-run';cabinets(g,5.1,.88,m.sage);const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);for(const x of [-.28,.28]){box(cooker,x,.15,-.366,.5,.49,.025,m.charcoal);box(cooker,x,.58,-.4,.35,.028,.045,nickel);}box(cooker,0,.91,-.04,1.16,.035,.67,m.charcoal);for(const x of [-.33,.33])for(const z of [-.22,.15])round(cooker,x,.946,z,.115,.018,m.charcoal);for(let i=0;i<5;i++)round(group(cooker,-.43+i*.215,.77,-.37,0),0,0,0,.035,.04,nickel).rotation.x=Math.PI/2;
+ g=place(ground,949.9,297,Math.PI/2);g.name='kitchen-range-run';
+ // Its base units in the same sage joinery (owner photograph from the garden door, Dec 2026): in each 0.55 m bay a shallow
+ // drawer over a panelled door, black knobs, under one oak top.
+ {cabinets(g,5.1,.88,m.sage,true,false);const w=5.1,n=Math.round(w/.55),front=-.324;
+  for(let i=0;i<n;i++){const x0=-w/2+w*i/n,x1=x0+w/n,x=(x0+x1)/2;leaf(g,x0,x1,.72,.88,front);knob(g,x,.8,front);leaf(g,x0,x1,.04,.72,front);knob(g,x,.62,front);}}
+const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);for(const x of [-.28,.28]){box(cooker,x,.15,-.366,.5,.49,.025,m.charcoal);box(cooker,x,.58,-.4,.35,.028,.045,nickel);}box(cooker,0,.91,-.04,1.16,.035,.67,m.charcoal);for(const x of [-.33,.33])for(const z of [-.22,.15])round(cooker,x,.946,z,.115,.018,m.charcoal);for(let i=0;i<5;i++)round(group(cooker,-.43+i*.215,.77,-.37,0),0,0,0,.035,.04,nickel).rotation.x=Math.PI/2;
  // The hood: a broad sage box about 2.1 m wide and 0.7 m deep on a black band 2 m up, its front sloping back to the
  // ceiling, over open sage shelf units either side of the cooker (ground plan; owner photograph of the range).
  {const hood=group(g,0,0,0);hood.name='kitchen-hood';const side=new T.Shape([[-.3,1.96],[.42,1.96],[.12,2.63],[-.3,2.63]].map(([x,y])=>new T.Vector2(x,y)));
   const body=new T.Mesh(new T.ExtrudeGeometry(side,{depth:2.1,bevelEnabled:false}).rotateY(Math.PI/2).translate(-2.15,0,0),m.sage);body.castShadow=true;body.receiveShadow=true;hood.add(body);
+  // Its sloping front is boarded like the joinery: vertical tongue-and-groove lines.
+  for(let i=1;i<26;i++){const x=-2.15+2.1*i/26;rod(hood,[x,1.96,-.4225],[x,2.63,-.1225],.006,groove);}
   box(hood,-1.1,1.84,-.06,2.12,.12,.74,m.charcoal);}
  for(const x of [-1.87,-.33]){const shelves=group(g,x,.935,.15);shelves.name='kitchen-open-shelves';for(const d of [-.19,.19])box(shelves,d,0,0,.02,.9,.3,m.sage);box(shelves,0,0,.145,.38,.9,.01,m.sage);for(const y of [.3,.6])box(shelves,0,y,0,.38,.02,.3,m.sage);}
- // Glossy olive zellige between the shelf units up to the hood; a floating oak shelf over the counter's north end (D546F362).
+ // Glossy taupe zellige (owner photograph from the garden door, Dec 2026) between the shelf units up to the hood; a floating oak shelf over the counter's north end (D546F362).
  box(g,-1.1,.94,.29,1.13,.9,.02,zellige);box(g,.75,1.48,.17,1.4,.04,.26,m.oak);
  // The tall-cabinet wall (owner photograph from the island, Dec 2026): one sage run, floor to ceiling, from the west
  // façade's inner face to the hall doorway's jamb. Five panelled bays over a plinth, west to east 0.70, 0.97, 0.66,
