@@ -153,8 +153,9 @@ export function groundFixtures(ground:T.Group,ceilings:T.Group){
   b.add(cylinder,m.brass,x,1.25,-1.25,.035,.012,.035,'garden-bedroom-wall-light-plate').rotation.x=Math.PI/2;
   b.add(cylinder,m.brass,x,1.25,-1.17,.007,.16,.007,'garden-bedroom-wall-light-arm').rotation.x=Math.PI/2;
   b.add(sphere,m.glow,x,1.22,-1.08,.045,.045,.045,'garden-bedroom-wall-light-bulb');}}
- // Garage: pairs of black ceiling cylinders over the bays and the storage wall (photograph of the garage, 4DBC069B).
- for(const [x,z] of [[185,605],[320,620],[180,705],[315,720]]){const [wx,wz]=p(x,z);for(const d of [-.2,.2])c.downlight(wx+d,wz,2.79,'garage-downlight');}
+ // Garage: pairs of black ceiling cylinders over the bays, the worktop wall and the passage to the entrance hall
+ // (photographs of the garage, 4DBC069B and 3903751D).
+ for(const [x,z] of [[185,605],[320,620],[180,705],[315,720],[415,616]]){const [wx,wz]=p(x,z);for(const d of [-.2,.2])c.downlight(wx+d,wz,2.79,'garage-downlight');}
  // Guest yoga room: three small black pendants hang in the corner by the garden door, over paper-globe floor lanterns
  // (owner photographs; position along the east wall to about a metre).
  {const [x,z]=p(330,800);for(const [dx,dz,y] of [[0,0,2.05],[.22,.2,2.2],[-.2,.24,2.12]])c.pendant(x+dx,z+dz,2.79,y,'black','yoga-pendant');
