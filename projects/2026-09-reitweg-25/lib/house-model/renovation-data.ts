@@ -15,11 +15,12 @@ export const renovations = [
  {id:'skylights',title:'Guest Wing Skylights',detail:'Four more roof windows in the guest wing’s west slope: two over the study and two over the bedroom, at the 1.9 m spacing of the three over the landing and shower room, and high enough up the slope to open from shoulder height.',view:'guestRoof',center:[-21,10],span:20},
  {id:'guestSuite',title:'Guest Suite Updates',detail:'Upstairs in the guest wing, the bedroom’s washbasin moves into the shower room, onto its north wall beside the toilet. Built-in wardrobes like the main house’s, spruce frames with linen panels, run 4.8 m along the bedroom’s east wall in its place. A built-in oak bench with four drawers, 2.4 m long, stands along the shower room’s wall.',view:'guestRoof',center:[-21,14],span:10},
  {id:'reformer',title:'Pilates Reformer',detail:'In the guest wing’s yoga room, a studio Pilates reformer, 2.41 × 0.70 m, along the stair wall with its head to the north, 0.6 m clear of the west and north walls and a 1.41 m walkway at its foot to the garden door. Maple frame, black upholstered carriage with headrest and shoulder blocks, five springs, padded footbar, standing platform, rope risers and loop straps. The yoga mat moves east beside it.',view:'courtyard',center:[-20.4,10.7],span:7},
+ {id:'fourPoster',title:'Four-Poster Bed',detail:'In the master bedroom, the framed Swiss stone pine bed in the low bed’s place, head to the west wall: about 1.98 × 2.20 m and 2.15 m high around a 1.80 × 2.00 m mattress, square knotty posts joined by a full top rail, solid boards round the sides and foot and an upholstered linen headboard, with a tree-stump table and brass disc lamp each side. It leaves 1.4 m to the north wall and its door, 2 m to the gable and 1.9 m to the television, and its top rail is 1 m or more below the sloping ceiling.',view:'courtyard',center:[.6,6.4],span:7},
  {id:'solar',title:'Solar & battery storage',detail:'50 panels on the main roof · 22.5 kWp, with two battery placeholders. Gas heating retained; annual electricity balance, with winter grid support.',view:'east',center:[-7,2],span:38},
 ] as const;
 export type RenovationId=typeof renovations[number]['id'];
 export type RenovationState=Record<RenovationId,boolean>;
-export const renovationState=(enabled=false):RenovationState=>({kitchen:enabled,wideGlass:enabled,catslide:enabled,east:enabled,masterWindows:enabled,alignedGable:enabled,nookWindow:enabled,nook:enabled,terrace:enabled,courtyard:enabled,front:enabled,garage:enabled,skylights:enabled,guestSuite:enabled,reformer:enabled,solar:enabled});
+export const renovationState=(enabled=false):RenovationState=>({kitchen:enabled,wideGlass:enabled,catslide:enabled,east:enabled,masterWindows:enabled,alignedGable:enabled,nookWindow:enabled,nook:enabled,terrace:enabled,courtyard:enabled,front:enabled,garage:enabled,skylights:enabled,guestSuite:enabled,reformer:enabled,fourPoster:enabled,solar:enabled});
 /** Kept in the model but not offered for now (the arrival wall is superseded by the front garage, the Zinc Roof Winter Garden by the two that follow the permit): out of the panel, and off with "All on" or when a link names them. */
 export const setAside:ReadonlySet<RenovationId>=new Set<RenovationId>(['catslide','terrace','courtyard','front','solar']);
 export const offered=renovations.filter(r=>!setAside.has(r.id));
@@ -42,11 +43,11 @@ export const toggled=(state:RenovationState,id:RenovationId):RenovationState=>{c
 /** Offered renovations switched on: all of them (with the permitted Winter Garden), or only those named (a link's `renovations` list). */
 export const offeredState=(ids?:readonly string[]):RenovationState=>versionNormal({...renovationState(),...Object.fromEntries(offered.filter(r=>ids?ids.includes(r.id):!allVersions.includes(r.id)).map(r=>[r.id,true]))});
 /** In the Changes panel's "Other Changes" tab, apart from the main list (James, 2026-12-03): the permitted Winter Garden,
- * the aligned master windows and the Pilates reformer. */
-export const otherChanges:ReadonlySet<RenovationId>=new Set<RenovationId>(['kitchen','alignedGable','reformer']);
+ * the aligned master windows and the Pilates reformer; and the four-poster bed (2026-12-09). */
+export const otherChanges:ReadonlySet<RenovationId>=new Set<RenovationId>(['kitchen','alignedGable','reformer','fourPoster']);
 export const mainChanges=offered.filter(r=>!otherChanges.has(r.id)),otherOffered=offered.filter(r=>otherChanges.has(r.id));
 /** "All on": every tile of the main list on, so the Winter Garden with Large Panes and the evenly divided gable. The
- * reformer keeps its state; the other two give way, being versions of a main tile. "Original house" still turns all off. */
+ * reformer and the four-poster keep their state; the other two give way, being versions of a main tile. "Original house" still turns all off. */
 export const allMainOn=(state:RenovationState):RenovationState=>mainChanges.reduce((s,r)=>shownOn(s,r.id)?s:toggled(s,r.id),state);
 export const renovationVisibleOn=(level:Level)=>level==='exterior'||level==='ground';
 export function renovationView(id:RenovationId):Viewpoint{return renovations.find(r=>r.id===id)!.view;}

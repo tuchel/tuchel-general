@@ -10,8 +10,8 @@ const {renovations,renovationState,offered,offeredState}=await import('../tmp/re
 // The panel offers nine renovations (two of them Winter Gardens and two of them master windows, one of each at a time) for
 // now; the zinc-roofed Winter Garden, terrace dining, fireside lounge, arrival wall (superseded by the front garage) and
 // solar stay in the model, set aside: off with "All on" and when a link names them.
-assert.deepEqual(offered.map(r=>r.id),['kitchen','wideGlass','east','masterWindows','alignedGable','nookWindow','nook','garage','skylights','guestSuite','reformer'],'offered renovations');
-assert.deepEqual(offered.map(r=>r.title),['Winter Garden · As Permitted','Winter Garden · Large Panes','Lower East Façade Glass','Master Bedroom & Bath Windows','Master Windows · Aligned Mullions','Office Nook Window Expansion','Layout Updates','Front Garage','Guest Wing Skylights','Guest Suite Updates','Pilates Reformer'],'short names in the Changes panel');
+assert.deepEqual(offered.map(r=>r.id),['kitchen','wideGlass','east','masterWindows','alignedGable','nookWindow','nook','garage','skylights','guestSuite','reformer','fourPoster'],'offered renovations');
+assert.deepEqual(offered.map(r=>r.title),['Winter Garden · As Permitted','Winter Garden · Large Panes','Lower East Façade Glass','Master Bedroom & Bath Windows','Master Windows · Aligned Mullions','Office Nook Window Expansion','Layout Updates','Front Garage','Guest Wing Skylights','Guest Suite Updates','Pilates Reformer','Four-Poster Bed'],'short names in the Changes panel');
 for(const id of ['terrace','courtyard','front','solar','catslide'])assert.equal(offeredState()[id],false,`${id} stays off with All on`);
 // The Large Panes are the Winter Garden with other glazing: a link naming them turns the Winter Garden on too, and the two
 // tiles are one at a time.
@@ -34,11 +34,11 @@ for(const id of ['terrace','courtyard','front','solar','catslide'])assert.equal(
 // Three tiles sit in the panel's "Other Changes" tab; "All on" fills the main list, so the Winter Garden gets Large Panes
 // and the gable is evenly divided, and leaves the reformer as it was.
 {const {mainChanges,otherOffered,allMainOn,shownOn}=await import('../tmp/renovation-check/renovation-data.mjs');
- assert.deepEqual(otherOffered.map(r=>r.id),['kitchen','alignedGable','reformer'],'Other Changes tab');
+ assert.deepEqual(otherOffered.map(r=>r.id),['kitchen','alignedGable','reformer','fourPoster'],'Other Changes tab');
  assert.equal(mainChanges.length+otherOffered.length,offered.length,'every offered tile is in one tab');
  const on=allMainOn(offeredState(['kitchen','alignedGable']));
  assert(mainChanges.every(r=>shownOn(on,r.id)),'All on lights every main tile');
- assert(on.kitchen&&on.wideGlass&&on.masterWindows&&!on.alignedGable&&!on.reformer,'All on: Large Panes, even gable, reformer untouched');
+ assert(on.kitchen&&on.wideGlass&&on.masterWindows&&!on.alignedGable&&!on.reformer&&!on.fourPoster,'All on: Large Panes, even gable, reformer untouched');
  assert(allMainOn(offeredState(['reformer'])).reformer,'All on keeps the reformer on');}
 assert.deepEqual(Object.entries(offeredState(['east','solar'])).filter(([,on])=>on).map(([id])=>id),['east'],'a link turns on only offered renovations');
 const realistic=process.argv.includes('--realism');
