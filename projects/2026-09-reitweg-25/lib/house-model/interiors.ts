@@ -71,11 +71,27 @@ export function furnishHouse(ground:T.Group,upper:T.Group,basement:T.Group,mater
   module(left+arm,cut,deep);module(cut,cut+middle,D);module(cut+middle,right-arm,D);
  }
  function plant(g:T.Group){round(g,0,0,0,.24,.43,m.rust);for(let i=0;i<7;i++){const a=i*2.4,x=Math.cos(a)*.35,z=Math.sin(a)*.35;rod(g,[0,.35,0],[x,1+i*.07,z],.018,m.leaf);const leaf=mesh(g,ball,m.leaf,x,1+i*.07,z,.16,.26,.08);leaf.rotation.z=a;}}
+ /** The kitchen's sage joinery (owner photographs, Dec 2026): framed doors and drawer fronts of vertical tongue-and-groove
+  * boards, small black knobs. In a group whose fronts face −z, the face's plane is z = front. */
+ const groove=material('#c4c7b3','#929a7d');
+ const leaf=(g:T.Group,x0:number,x1:number,y0:number,y1:number,front:number,mat=m.sage,lines=groove)=>{const w=x1-x0-.006,h=y1-y0-.006,x=(x0+x1)/2,y=y0+.003,z=front+.012,s=.075;
+  box(g,x,y,z,w,h,.024,mat);for(const dx of [-w/2+s/2,w/2-s/2])box(g,x+dx,y,z-.016,s,h,.008,mat);
+  box(g,x,y+h-s,z-.016,w-2*s,s,.008,mat);box(g,x,y,z-.016,w-2*s,s*1.2,.008,mat);
+  const inner=w-2*s,n=Math.max(2,Math.round(inner/.075));for(let i=1;i<n;i++)box(g,x-inner/2+inner*i/n,y+s*1.2,z-.0125,.007,h-s*2.2,.002,lines);};
+ const knob=(g:T.Group,x:number,y:number,front:number)=>{rod(g,[x,y,front-.004],[x,y,front-.03],.012,m.charcoal);mesh(g,ball,m.charcoal,x,y,front-.034,.017,.017,.012);};
  const kitchenStart=ground.children.length;
  // Ground: sage kitchen, butcher-block island, Lacanche-style range and breakfast banquette.
- // Off-white island with the sink at the hall end (IMG_1444); sage perimeter units. One solid oak top, 4.5 cm thick,
- // with the fireclay sink's rim just proud of it (owner photographs of the kitchen).
- let g=place(ground,870,337);g.name='kitchen-island';cabinets(group(g,0,0,0,Math.PI/2),3.1,.86,m.white,false);box(g,0,.86,0,1.07,.045,3.15,worktop).name='kitchen-island-top';sink(g,0,.8,.86);
+ // The island, with the sink at the hall end, in a paler mint than the sage units (owner photographs from the island and
+ // the garden door, Dec 2026): along each long side three pairs of panelled tongue-and-groove doors over a recessed
+ // plinth, black knobs near the top where each pair meets, and a panelled end at each end. One solid oak top, 4.5 cm
+ // thick, with the fireclay sink's rim just proud of it.
+ let g=place(ground,870,337);g.name='kitchen-island';
+ {const D=.95,L=3.05,H=.86,kick=.08,mint=material('#eceee6','#d3dbcd'),lines=material('#d4d8cc','#b1bba9');
+  box(g,0,0,0,D-.12,kick,L-.12,mint);box(g,0,kick,0,D-.048,H-kick,L-.048,mint);
+  for(const side of [1,-1]){const face=group(g,side*D/2,0,0,-side*Math.PI/2),n=6;
+   for(let i=0;i<n;i++){const x0=-L/2+L*i/n,x1=x0+L/n;leaf(face,x0,x1,kick,H,0,mint,lines);knob(face,i%2?x0+.04:x1-.04,H-.09,0);}}
+  for(const end of [1,-1])leaf(group(g,0,0,end*L/2,end>0?Math.PI:0),-D/2+.03,D/2-.03,kick,H,0,mint,lines);}
+ box(g,0,.86,0,1.07,.045,3.15,worktop).name='kitchen-island-top';sink(g,0,.8,.86);
  // Range run from the north wall to the pier, cooker opposite the island; chrome trim (IMG_1448). Its oak top's back edge
  // meets the plaster of the kitchen's east wall (inner face x 961.75), the cabinets 2.5 cm off it.
  g=place(ground,949.9,297,Math.PI/2);g.name='kitchen-range-run';cabinets(g,5.1,.88,m.sage);const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);for(const x of [-.28,.28]){box(cooker,x,.15,-.366,.5,.49,.025,m.charcoal);box(cooker,x,.58,-.4,.35,.028,.045,nickel);}box(cooker,0,.91,-.04,1.16,.035,.67,m.charcoal);for(const x of [-.33,.33])for(const z of [-.22,.15])round(cooker,x,.946,z,.115,.018,m.charcoal);for(let i=0;i<5;i++)round(group(cooker,-.43+i*.215,.77,-.37,0),0,0,0,.035,.04,nickel).rotation.x=Math.PI/2;
@@ -95,23 +111,17 @@ export function furnishHouse(ground:T.Group,upper:T.Group,basement:T.Group,mater
  {const run=group(ground,0,.16,0);run.name='kitchen-tall-wall';
   const west=-6+.12+.225,east=p(952,0)[0],back=p(0,464)[1]-.09,depth=.62,front=back-depth;
   const H=2.79-.16,plinth=.09,doorTop=2.19,niche=2.22,top=H-.04;
-  const groove=material('#c4c7b3','#929a7d'),led=new T.MeshStandardMaterial({color:'#fff1d6',emissive:'#ffd9a0',emissiveIntensity:0});led.userData.lamp=true;
+  const led=new T.MeshStandardMaterial({color:'#fff1d6',emissive:'#ffd9a0',emissiveIntensity:0});led.userData.lamp=true;
   const widths=[.70,.97,.66,.97],edges=[west];for(const w of widths)edges.push(edges[edges.length-1]+w);edges.push(east);
-  /** A framed door or drawer front with vertical tongue-and-groove boards, its face on the run's front. */
-  const leaf=(g:T.Group,x0:number,x1:number,y0:number,y1:number)=>{const w=x1-x0-.006,h=y1-y0-.006,x=(x0+x1)/2,y=y0+.003,z=front+.012,s=.075;
-   box(g,x,y,z,w,h,.024,m.sage);for(const dx of [-w/2+s/2,w/2-s/2])box(g,x+dx,y,z-.016,s,h,.008,m.sage);
-   box(g,x,y+h-s,z-.016,w-2*s,s,.008,m.sage);box(g,x,y,z-.016,w-2*s,s*1.2,.008,m.sage);
-   const inner=w-2*s,n=Math.max(2,Math.round(inner/.075));for(let i=1;i<n;i++)box(g,x-inner/2+inner*i/n,y+s*1.2,z-.0125,.007,h-s*2.2,.002,groove);};
-  const knob=(g:T.Group,x:number,y:number)=>{rod(g,[x,y,front-.004],[x,y,front-.03],.012,m.charcoal);mesh(g,ball,m.charcoal,x,y,front-.034,.017,.017,.012);};
   // Carcass sides at the ends and between the bays, full depth; those that also divide the shelf strip run to the top.
   edges.forEach((x,i)=>box(run,Math.min(Math.max(x,west+.01),east-.01),0,(front+back)/2,.02,i<3||i===5?H:doorTop,depth,m.sage));
   // Behind every door but the pantry's, the units' body; a recessed plinth under the doors.
   edges.slice(0,-1).forEach((x0,i)=>{const x1=edges[i+1];if(i===1)return;box(run,(x0+x1)/2,plinth,(front+.03+back)/2,x1-x0-.02,doorTop-plinth,back-front-.03,m.sage);box(run,(x0+x1)/2,0,(front+.05+back)/2,x1-x0-.02,plinth,back-front-.05,m.sage);});
   edges.slice(0,-1).forEach((x0,i)=>{const x1=edges[i+1];
    if(i===1){// The pantry's door: one leaf, its false split and plinth with it, clear to walk through.
-    const door=group(run,0,0,0);door.name='kitchen-pantry-door';box(door,(x0+x1)/2,0,front+.04,x1-x0-.03,plinth,.02,m.sage);leaf(door,x0,x1,plinth,.8);leaf(door,x0,x1,.8,doorTop);box(door,(x0+x1)/2,.797,front-.0015,x1-x0,.006,.002,groove);knob(door,x1-.05,1.01);passable(door);return;}
-   if(i===3){leaf(run,x0,x1,plinth,.8);leaf(run,x0,x1,.8,doorTop);knob(run,(x0+x1)/2,.71);knob(run,x1-.05,1.01);return;}
-   leaf(run,x0,x1,plinth,doorTop);knob(run,i===4?x0+.05:x1-.05,1.01);});
+    const door=group(run,0,0,0);door.name='kitchen-pantry-door';box(door,(x0+x1)/2,0,front+.04,x1-x0-.03,plinth,.02,m.sage);leaf(door,x0,x1,plinth,.8,front);leaf(door,x0,x1,.8,doorTop,front);box(door,(x0+x1)/2,.797,front-.0015,x1-x0,.006,.002,groove);knob(door,x1-.05,1.01,front);passable(door);return;}
+   if(i===3){leaf(run,x0,x1,plinth,.8,front);leaf(run,x0,x1,.8,doorTop,front);knob(run,(x0+x1)/2,.71,front);knob(run,x1-.05,1.01,front);return;}
+   leaf(run,x0,x1,plinth,doorTop,front);knob(run,i===4?x0+.05:x1-.05,1.01,front);});
   // Shadow lines between the doors, at the false splits and under the shelf.
   for(const x of edges.slice(1,-1))box(run,x,plinth,front-.0015,.008,doorTop-plinth,.002,groove);
   box(run,(edges[3]+edges[4])/2,.797,front-.0015,edges[4]-edges[3],.006,.002,groove);
