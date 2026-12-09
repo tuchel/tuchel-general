@@ -77,7 +77,7 @@ export function architecturalDetails(ground:T.Group,ceilings:T.Group){
  }
  box(kitchenCurtains,-3.6,2.45,-9.2,2.3,.02,.02,dark).name='kitchen-curtain-rod';
  // Low trim follows wall segments, keeping every doorway open.
- const walls:T.Mesh[]=[];ground.traverse(o=>{if(o instanceof T.Mesh&&o.userData.height>2&&o.material instanceof T.MeshStandardMaterial&&o.material.userData.timber==='#e9e4d9')walls.push(o);});
+ const walls:T.Mesh[]=[];ground.traverse(o=>{if(o instanceof T.Mesh&&o.userData.height>2&&o.material instanceof T.MeshStandardMaterial&&o.material.userData.timber==='#e9e4d9'&&!o.userData.noSkirting)walls.push(o);});
  for(const wall of walls){const trim=box(group,wall.position.x,.14,wall.position.z,wall.scale.x,.075,.2,skirting);trim.rotation.copy(wall.rotation);}
  // Fine sewn edges catch light around photographed upholstered seat cushions.
  const cushions:T.Mesh[]=[];ground.traverse(o=>{if(o instanceof T.Mesh&&o.material instanceof T.MeshStandardMaterial&&o.material.userData.photo==='linen'&&o.scale.x>.35&&o.scale.z>.3&&o.scale.y>.07&&o.scale.y<.18)cushions.push(o);});
