@@ -35,7 +35,6 @@ export function furnishHouse(ground:T.Group,upper:T.Group,basement:T.Group,mater
  function chair(parent:T.Group,x:number,z:number,angle=0,mat=m.white){const g=group(parent,x,0,z,angle);box(g,0,.43,0,.48,.06,.46,m.pine,true);for(const a of [-.2,.2])for(const b of [-.19,.19])rod(g,[a,0,b],[a*.86,.48,b*.86],.038,mat);rod(g,[-.23,.45,.2],[-.23,.86,.22],.035,mat);rod(g,[.23,.45,.2],[.23,.86,.22],.035,mat);box(g,0,.8,.22,.49,.09,.045,mat,true);rod(g,[-.18,.47,.21],[0,.79,.22],.026,mat);rod(g,[.18,.47,.21],[0,.79,.22],.026,mat);}
  function table(g:T.Group,w:number,d:number,height=.75,mat=m.oak){box(g,0,height-.07,0,w,.07,d,mat,true);for(const x of [-w/2+.12,w/2-.12])for(const z of [-d/2+.12,d/2-.12])box(g,x,0,z,.065,height-.07,.065,mat===clear?m.charcoal:mat);}
  function sofa(parent:T.Group,x:number,z:number,w:number,angle=0,mat=m.cream,arms=true){const g=group(parent,x,0,z,angle);box(g,0,.11,0,w,.28,.95,mat,true);box(g,0,.36,.39,w,.4,.2,mat,true);const n=Math.max(2,Math.round(w/.8));for(let i=0;i<n;i++)box(g,-w/2+(i+.5)*w/n,.39,-.04,w/n-.035,.12,.66,mat,true);if(arms)for(const dx of [-w/2+.08,w/2-.08])box(g,dx,.28,0,.16,.34,.96,mat,true);for(const [x,color] of [[-w*.3,m.grey],[w*.3,m.rust]] as [number,T.Material][]){const o=box(g,x,.53,.28,.34,.3,.15,color,true);o.rotation.z=x<0?-.13:.15;}return g;}
- function bench(parent:T.Group,x:number,z:number,w:number,angle=0){const g=group(parent,x,0,z,angle);box(g,0,0,0,w,.4,.66,m.oak);box(g,0,.4,-.03,w-.03,.12,.56,m.grey,true);box(g,0,.46,.28,w,.37,.09,m.pine);for(let i=0;i<Math.floor(w/.75);i++)box(g,-w/2+.4+i*.75,.52,.2,.4,.31,.13,i%2?m.pink:m.rust,true);}
  function bed(g:T.Group,w=1.8,fourPoster=false,low=false,nightstandSides=[-1,1]){const base=low?.12:.29;box(g,0,.04,0,w+.12,base,2.18,m.oak);box(g,0,base+.04,0,w,.19,2.09,m.cream,true);box(g,0,.14,-1.08,w+.1,.76,.12,fourPoster?m.oak:m.cream,true);box(g,0,base+.245,.38,w-.04,.04,1.2,low?m.rust:m.cream,true);for(const x of [-w/4,w/4])box(g,x,base+.25,-.65,w*.4,.13,.44,m.white,true);if(fourPoster){for(const x of [-w/2-.05,w/2+.05])for(const z of [-1.1,1.1])box(g,x,0,z,.085,2.05,.085,m.oak);for(const x of [-w/2-.05,w/2+.05])box(g,x,2,0,.075,.07,2.27,m.oak);for(const z of [-1.1,1.1])box(g,0,2,z,w+.18,.07,.075,m.oak);}for(const side of nightstandSides)round(g,side*(w/2+.42),0,-.73,.23,.42,m.oak);}
  function cabinets(g:T.Group,w:number,height=.88,mat=m.pine,top=true,fronts=true){box(g,0,0,0,w,height,.6,mat);const n=Math.round(w/.55);if(fronts)for(let i=0;i<n;i++){const x=-w/2+(i+.5)*w/n;box(g,x,.04,-.307,w/n-.018,height-.08,.015,mat);box(g,x+.13,height*.75,-.326,.11,.018,.025,m.brass);}if(top)box(g,0,height,0,w+.04,.055,.65,worktop);}
  function sink(g:T.Group,x=0,z=0,y=.95){box(g,x,y,z,.5,.08,.37,m.white,true);box(g,x,y+.045,z,.39,.02,.27,m.grey,true);rod(g,[x,y,z+.22],[x,y+.31,z+.22],.024,m.charcoal);rod(g,[x,y+.31,z+.22],[x,y+.31,z+.04],.024,m.charcoal);}
@@ -180,8 +179,32 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
  // the window (ground plan; photographs from the WC door): a white vessel basin, a brass spout from the tiled wall.
  g=place(ground,881,578,Math.PI/2);g.name='hall-wc-basin';box(g,0,.74,.02,1,.05,.42,m.pine);box(g,0,.3,.02,1,.03,.4,m.pine);mesh(g,ball,m.white,0,.86,0,.24,.08,.17);rod(g,[0,1.06,.23],[0,1.06,.07],.018,m.brass);box(g,0,.77,.235,1.02,.48,.012,tile);
  {const mirror=box(g,0,1.15,.225,.6,.8,.03,m.charcoal);mirror.name='hall-wc-mirror';const silver=material('#dfe3e2','#b9bfbf',.05);silver.metalness=.9;box(g,0,1.19,.205,.52,.72,.01,silver);}
- // Dining alcove: U-shaped timber banquette, three white chairs on the open side.
- g=place(ground,1132,578);g.name='dining-alcove';g.userData.replacedBy='nook';table(g,2.65,1.02);bench(g,0,-1.14,3.7,Math.PI);bench(g,-1.6,-.23,1.6,-Math.PI/2);bench(g,1.6,-.23,1.6,Math.PI/2);for(const x of [-.9,0,.9])chair(g,x,.98);
+ // Dining alcove: a built-in U banquette, three white chairs on the open side.
+ g=place(ground,1132,578);g.name='dining-alcove';g.userData.replacedBy='nook';table(g,2.65,1.02);for(const x of [-.9,0,.9])chair(g,x,.98);
+ // The banquette is built in (owner photographs from the hall door, Dec 2026): pale knotty spruce boxes pressed into
+ // the west wall (hall side), the north wall and the east façade, its west leg ending short of the hall door and its east
+ // leg short of the garden door's curtain. The seat overhangs a recessed plinth; beige linen seat and back cushions in
+ // panels, the backs straight against the plaster and topping out at the east window's sill; a solid spruce end board,
+ // taller at the back, closes each leg. World metres, set in the alcove group's frame.
+ {const bench=group(g,-g.position.x,0,-g.position.z);bench.name='dining-banquette';
+  const west=p(1050,0)[0]+.09,north=p(0,524)[1]+.09,east=6-.345,westEnd=2.1,eastEnd=2.2;
+  const D=.56,plinth=D-.1,board=.38,seat=.4,pad=.075,back=.09,top=.93,end=.045,linen=material('#e2d8c6','#bfae92');linen.userData.photo='linen';
+  const span=(x0:number,x1:number,y0:number,y1:number,z0:number,z1:number,mat:T.Material,soft=false)=>box(bench,(x0+x1)/2,y0,(z0+z1)/2,x1-x0,y1-y0,z1-z0,mat,soft);
+  // Plinths, seat boards and the end boards.
+  span(west,east,0,board,north,north+plinth,m.pine);span(west,west+plinth,0,board,north,westEnd,m.pine);span(east-plinth,east,0,board,north,eastEnd,m.pine);
+  span(west,east,board,seat,north,north+D,m.pine);span(west,west+D,board,seat,north+D,westEnd-end,m.pine);span(east-D,east,board,seat,north+D,eastEnd-end,m.pine);
+  for(const [x0,x1,z1] of [[west,west+D,westEnd],[east-D,east,eastEnd]] as const){span(x0,x1,0,seat,z1-end,z1,m.pine);const [a,b]=x0===west?[x0,x0+.14]:[x1-.14,x1];span(a,b,seat,top+.02,z1-end,z1,m.pine);}
+  // Cushion panels about a metre wide, with a finger's gap between them.
+  const panels=(from:number,to:number,size:number,put:(a:number,b:number)=>void)=>{const n=Math.max(1,Math.round((to-from)/size));for(let i=0;i<n;i++)put(from+(to-from)*i/n+.006,from+(to-from)*(i+1)/n-.006);};
+  panels(west+back,east-back,1.05,(a,b)=>span(a,b,seat,seat+pad,north+back,north+D,linen,true));
+  panels(north+D,westEnd-end,1.05,(a,b)=>span(west+back,west+D,seat,seat+pad,a,b,linen,true));
+  panels(north+D,eastEnd-end,1.05,(a,b)=>span(east-D,east-back,seat,seat+pad,a,b,linen,true));
+  panels(west+back,east-back,.82,(a,b)=>span(a,b,seat+pad,top,north,north+back,linen,true));
+  panels(north,westEnd-end,.82,(a,b)=>span(west,west+back,seat+pad,top,a,b,linen,true));
+  panels(north,eastEnd-end,.82,(a,b)=>span(east-back,east,seat+pad,top,a,b,linen,true));
+  // Loose velvet cushions in rust and pink, as photographed, leaning on the backs.
+  const lean:[number,number,number,T.Material][]=[[west+back+.08,north+.75,1,m.rust],[west+back+.08,north+1.2,1,m.pink],[2.05,north+back+.08,0,m.rust],[2.5,north+back+.08,0,m.pink],[3.75,north+back+.08,0,m.pink],[4.15,north+back+.08,0,m.rust],[east-back-.08,north+.8,-1,m.pink]];
+  for(const [x,z,side,mat] of lean){const o=side?box(bench,x,seat+pad,z,.13,.4,.43,mat,true):box(bench,x,seat+pad,z,.43,.4,.13,mat,true);if(side)o.rotation.z=.2*side;else o.rotation.x=-.2;}}
  // Living: two facing sofas, transparent coffee table and woven chair by the garden.
  g=place(ground,1020,784);
  {const west=sofa(g,-2.05,0,2.9,-Math.PI/2);west.name='living-west-sofa';west.userData.replacedBy='nook';}
@@ -217,7 +240,43 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
   // Terracotta wool with a cream border and an ochre line, centred on the fireplace.
   const fire=group(living,-.055,0,7.55);fire.name='living-fireside-rug';box(fire,0,.004,0,3,.012,2.2,wool);box(fire,0,.006,0,2.76,.012,1.96,ochreWool);box(fire,0,.008,0,2.66,.012,1.86,terracotta);
  }
- g=place(ground,614,642);g.name="entry-storage-clear-of-courtyard-door";cabinets(g,4.65,2.35,m.pine,false);plant(place(ground,781,600));
+ // The entrance closet (owner photograph down the corridor, Dec 2026): one knotty spruce unit about 3.9 m long against the
+ // corridor's south wall, ending clear of the courtyard doorway. West to east: a pair of tall doors with long bar pulls,
+ // a column of four drawers, an open coat niche with a shoe shelf, a narrow column of four drawers and a single tall
+ // door; open cubbies over the drawers and the niche, under a deep top band. Module widths are read off the photo's
+ // perspective; heights, pulls and contents are estimates.
+ {const x0=-12.56,x1=-8.66,L=x1-x0,H=2.35,D=.6,kick=.07,band=2.25,shelf=1.83,f=-D/2,side=.04,div=.025;
+  const run=group(ground,(x0+x1)/2,.16,3.44-D/2);run.name='entry-storage-clear-of-courtyard-door';
+  const spruce=material('#e3d3b3','#dcb98c',.7);spruce.userData.photo='oak';const knot=material('#8a7560','#7a5230',.8);
+  const seam=material('#a99272','#7a5a36',.9),bronze=material('#6e665c','#3a2f26',.45);bronze.metalness=.6;
+  box(run,0,0,D/2-.01,L,H,.02,spruce);box(run,0,band,0,L,H-band,D,spruce);box(run,0,0,.02,L-.02,kick,D-.04,seam);
+  for(const dx of [-1,1])box(run,dx*(L/2-side/2),0,0,side,H,D,spruce);
+  const modules:[number,'pair'|'drawers'|'niche'|'door'][]=[[1.18,'pair'],[.67,'drawers'],[.78,'niche'],[.5,'drawers'],[.69,'door']];
+  // Sparse dark knots, placed by a fixed hash so they stay put between builds.
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const slab=(a:number,b:number,y0:number,y1:number)=>{box(run,(a+b)/2,y0+.002,f-.01,b-a-.006,y1-y0-.004,.02,spruce);
+   for(let k=Math.round((b-a)*(y1-y0)*3*rnd()+.4);k>0;k--){const r=.008+.01*rnd(),o=mesh(run,cyl,knot,a+.04+(b-a-.08)*rnd(),y0+.04+(y1-y0-.08)*rnd(),f-.0205,r,.002,r*1.5);o.rotation.x=Math.PI/2;}};
+  const bar=(x:number,y0:number,y1:number)=>{box(run,x,y0,f-.045,.02,y1-y0,.012,bronze);for(const y of [y0+.05,y1-.07])box(run,x,y,f-.035,.014,.02,.03,bronze);};
+  let a=-L/2+side;
+  modules.forEach(([w,kind],i)=>{const b=a+w,l=a+(i?div/2:0),r=b-(i<modules.length-1?div/2:0),cx=(l+r)/2;
+   if(i<modules.length-1)box(run,b,kick,0,div,band-kick,D,spruce);
+   if(kind==='pair'||kind==='door'){box(run,cx,kick,f+.005,r-l,band-kick,.01,seam);
+    if(kind==='pair'){slab(l,cx,kick,band);slab(cx,r,kick,band);bar(cx-.05,.28,1.38);bar(cx+.05,.28,1.38);}
+    else{slab(l,r,kick,band);bar(l+.06,.28,1.38);}}
+   else{box(run,cx,shelf-.025,0,r-l,.025,D-.02,spruce);
+    if(kind==='drawers'){box(run,cx,kick,f+.005,r-l,shelf-.025-kick,.01,seam);const h=(shelf-.025-kick)/4;
+     for(let k=0;k<4;k++){const y0=kick+k*h;slab(l,r,y0,y0+h);box(run,cx,y0+h-.075,f-.021,.11,.018,.004,m.charcoal);}}
+    else{box(run,cx,kick,0,r-l,.02,D-.02,spruce);box(run,cx,.17,0,r-l,.025,D-.04,spruce);
+     rod(run,[l,1.7,0],[r,1.7,0],.022,m.charcoal);
+     [[.14,m.navy],[.3,m.charcoal],[.46,material('#a7a58e','#55573c',.95)]].forEach(([dx,mat],k)=>{const coat=box(run,l+(dx as number),.72+k*.05,.02,.13,.94-k*.05,.44,mat as T.Material,true);coat.rotation.z=(k-1)*.04;});
+     for(const [dx,y] of [[.2,.195],[.48,.195],[.3,kick+.02]])for(const s of [-.055,.055])box(run,l+dx+s,y,-.02,.09,.09,.27,m.charcoal,true);}
+    // Odds and ends in the cubbies: a cap, a pair of trainers.
+    if(kind==='niche')mesh(run,ball,m.cream,cx-.15,shelf+.02,0,.1,.08,.11);else for(const s of [-.055,.055])box(run,cx+s,shelf,.02,.09,.08,.26,i===1?m.white:m.grey,true);}
+   a=b;});
+  // A small spruce bench against the same wall, just west of the closet.
+  const seat=group(ground,x0-.12-.55,.16,3.44-.19);seat.name='entry-closet-bench';
+  box(seat,0,.405,0,1.1,.045,.38,spruce);for(const dx of [-.53,.53])box(seat,dx,0,0,.04,.405,.38,spruce);box(seat,0,.1,.16,1.02,.06,.04,spruce);}
+ plant(place(ground,781,600));
  // A long dark elm sideboard of drawers against the dining-room wall, clear of the doorway at its south end, a large pale
  // green canvas leaning on the wall above it (owner photograph from the hall).
  {g=place(ground,1037.5,557.5,Math.PI/2);g.name='hall-sideboard';const elm=material('#8a7766','#4d3d2f',.75);
@@ -444,5 +503,5 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
  cabinets(place(basement,902,219,Math.PI),2.3,1.7,m.white,false);
  // Heating room: network rack and a small wall-mounted gas vessel (78D1A634, 0AAC2C54).
  g=place(basement,969,300,-Math.PI/2);box(g,0,0,0,.6,1.2,.6,m.charcoal);round(place(basement,950,207),0,1.05,0,.18,.55,m.white);
- cabinets(place(basement,1142,401,Math.PI),3.5,2.1,m.pink,false);cabinets(place(basement,1199,763,Math.PI/2),3.7,2,m.white,false);
+ cabinets(place(basement,1142,401,Math.PI),3.5,2.1,m.pink,false);
 }

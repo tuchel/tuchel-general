@@ -342,11 +342,53 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  // hall's stairwell leads down into it. Walls rise to the ground floor; the basement view cuts them 1.3 m up.
  const BASEMENT_WALL=2.27;
  rectFloor(basement,835,189,1227,868,-2.45,m.stone);
+ // The hobby room's window (owner photographs, December 2026): a tall window in the south wall's light well, two equal
+ // larch-coloured casements on a deep timber sill set well back in a plastered reveal, the west casement's handle on the
+ // meeting stiles; full-length linen curtains hang open at both sides from a black rod just under the ceiling. Outside,
+ // the light well's concrete shaft rises to the grate. Pieces taller than the basement cutaway are cut with its walls.
+ // Sizes are read from the photographs: about 1.30 m wide, sill 0.32 m and head 2.10 m above the floor.
+ function tallBasementWindow(from:number,to:number,sill:number,head:number){
+  const y0=-2.3,[xa]=p(from,0),[xb]=p(to,0),[,line]=p(0,861),inner=line-.09,outer=p(0,877)[1]+.105,frame=inner+.38;
+  const cut=(o:T.Mesh,y:number,h:number)=>{o.userData.base=y;o.userData.height=h;cutWalls.push(o);return o;};
+  const part=(x1:number,x2:number,y:number,h:number,z1:number,z2:number,mat:T.Material)=>cut(box(basement,(x1+x2)/2,y,(z1+z2)/2,x2-x1,h,z2-z1,mat),y,h);
+  const yS=y0+sill,yH=y0+head;
+  // Reveal: plaster below the sill board, over the head and at both sides, from the room's face out to the façade.
+  part(xa,xb,y0,sill-.04,inner,outer,m.plaster);part(xa,xb,yH,BASEMENT_WALL-head,inner,outer,m.plaster);
+  for(const [a,b] of [[xa-.12,xa],[xb,xb+.12]])part(a,b,y0,BASEMENT_WALL,inner,outer,m.plaster);
+  // The deep sill board, proud of the wall by 3 cm, and the frame with its two casements.
+  part(xa-.02,xb+.02,yS-.04,.04,inner-.03,frame-.03,m.wood).name='hobby-window-sill';
+  const t=.07,s=.065,mid=(xa+xb)/2,fz=[frame-.035,frame+.035] as const;
+  for(const [a,b] of [[xa,xa+t],[xb-t,xb]])part(a,b,yS,head-sill,...fz,m.spruce);
+  for(const [y,h] of [[yS,t],[yH-t,t]])part(xa,xb,y,h,...fz,m.spruce);
+  for(const [a,b] of [[xa+t,mid],[mid,xb-t]]){
+   for(const [c,d] of [[a,a+s],[b-s,b]])part(c,d,yS+t,head-sill-2*t,fz[0]-.012,fz[1]-.02,m.spruce);
+   for(const y of [yS+t,yH-t-s])part(a,b,y,s,fz[0]-.012,fz[1]-.02,m.spruce);
+   const pane=part(a+s,b-s,yS+t+s,head-sill-2*t-2*s,frame-.006,frame+.006,glass);pane.name='hobby-window-glass';}
+  // Black lever on the west casement's meeting stile.
+  part(mid-.05,mid-.025,yS+1.05,.03,fz[0]-.05,fz[0]-.012,m.dark);part(mid-.045,mid-.03,yS+.92,.16,fz[0]-.07,fz[0]-.05,m.dark).name='hobby-window-handle';
+  // The light well's shaft: concrete ends and back wall from below the sill up to the grate, and a gravel floor.
+  const [wa]=p(1069,0),[wb]=p(1165,0),back=outer+.75;
+  part(wa,wb,yS-.25,.05,outer,back,m.stone);
+  for(const [a,b] of [[wa-.15,wa],[wb,wb+.15]])part(a,b,yS-.25,-(yS-.25),outer,back,m.stone);
+  part(wa-.15,wb+.15,yS-.25,-(yS-.25),back,back+.15,m.stone);
+  // Rod and curtains: a 2.5 m rod on two brackets, and two pleated linen panels gathered open beside the glass.
+  const rodY=y0+2.16,rodZ=inner-.12;
+  const rod=add(cylinderGeo,m.dark,basement);rod.scale.set(.012,xb-xa+1.1,.012);rod.rotation.z=Math.PI/2;rod.position.set(mid,rodY,rodZ);cut(rod,rodY,.024).name='hobby-curtain-rod';
+  for(const x of [xa-.45,xb+.45])part(x-.01,x+.01,rodY-.02,.04,rodZ,inner,m.dark);
+  const drop=rodY-.02-(y0+.01),linen=material('#e2dbcd','#d4cab7',.95);linen.side=T.DoubleSide;linen.userData.photo='linen';
+  for(const [a,b] of [[xa-.55,xa+.12],[xb-.2,xb+.55]]){
+   const w=b-a,folds=Math.round(w/.15),geo=new T.PlaneGeometry(w,1,folds*6,1),pos=geo.attributes.position;
+   for(let i=0;i<pos.count;i++){const u=(pos.getX(i)+w/2)/w;pos.setZ(i,.025*Math.sin(u*folds*Math.PI*2));}
+   geo.computeVertexNormals();
+   const panel=add(geo,linen,basement);panel.position.set((a+b)/2,y0+.01+drop/2,rodZ+.01);panel.scale.y=drop;cut(panel,y0+.01,drop).name='hobby-curtain';}
+ }
   // Outer walls carry the light-well windows as a glazed band at the top of the cutaway.
  for(const [side,x1,z1,x2,z2] of [['north',841,195,1220,195],['south',841,861,1220,861],['west',841,195,841,861],['east',1220,195,1220,861]] as const){
   const along=z1===z2,windows=BASEMENT_WINDOWS.filter(w=>w.wall===side).sort((a,b)=>a.from-b.from);let from:number=along?x1:z1;
   const piece=(a:number,b:number,h:number,y:number,mat:T.Material=m.plaster)=>along?wall(basement,a,z1,b,z2,h,y,mat):wall(basement,x1,a,x2,b,h,y,mat);
-  for(const w of windows){piece(from,w.from,BASEMENT_WALL,-2.3);piece(w.from,w.to,1,-2.3);piece(w.from,w.to,.3,-1.3,glass).scale.z=.03;piece(w.from,w.to,BASEMENT_WALL-1.3,-1);from=w.to;}
+  for(const w of windows){piece(from,w.from,BASEMENT_WALL,-2.3);from=w.to;
+   if(w.sill!==undefined&&w.head!==undefined){piece(w.from,w.to,w.sill,-2.3);piece(w.from,w.to,BASEMENT_WALL-w.head,-2.3+w.head);tallBasementWindow(w.from,w.to,w.sill,w.head);continue;}
+   piece(w.from,w.to,1,-2.3);piece(w.from,w.to,.3,-1.3,glass).scale.z=.03;piece(w.from,w.to,BASEMENT_WALL-1.3,-1);}
   piece(from,along?x2:z2,BASEMENT_WALL,-2.3);
  }
  // Doors from the Diele into Abstell, HWR, wine room and hobby room; Abstell and HWR are separate rooms.
