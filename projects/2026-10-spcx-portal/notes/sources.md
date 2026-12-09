@@ -125,10 +125,10 @@ James's brief (Nov 25, 2026): combine how much credit the market gives SpaceX fo
 
 **Formula** (`web/src/tuchel.ts`; fixed, not to be tuned to past prices):
 
-- Execution credit, 0–100: the mean of three percentile ranks, each taken against every trading day from the IPO up to that day (ties count half; first reading on trading day 21, Jul 14).
+- Execution credit, 0–100: the mean of two percentile ranks, each taken against every trading day from the IPO up to that day (ties count half; first reading on trading day 21, Jul 14).
   1. Close ÷ median analyst target in force that day (each firm's latest point in `FIRMS`).
   2. SPCX close ÷ Nasdaq-100 close.
-  3. Close ÷ revenue of the latest quarter public before that day's close (Q1 2026 until Aug 4, Q2 2026 until Oct 20, then Q3 2026).
+- Shown beside credit, not averaged since Dec 9: close ÷ revenue of the latest quarter public before that day's close (Q1 2026 until Aug 4, Q2 2026 until Oct 20, then Q3 2026), as a multiple and a percentile.
 - Market mood, 0–100: the CNN Fear & Greed Index as published.
 - Score: the mean of the two. Bands are CNN's own for its index, applied to the score: under 25 strong buy, under 45 buy, 45–55 hold, to 75 sell, above 75 strong sell.
 
@@ -147,6 +147,8 @@ Jun 12 to Nov 24 was read twice, independently, on Nov 25 and Nov 26. Nasdaq-100
 
 **Daily refresh.** After adding the day's close to `data.ts`, append one row to `sentiment.ts` for the same date from the three URLs above. Read each value from the fetched text itself, not from a summary of it, and re-read the CNN values for the last three rows and correct any that CNN has revised, saying so in the summary. If a source cannot be read, leave the row out: the page then shows the last day with a full row and its date. Never estimate or carry a value forward. Refresh the share count at each quarterly filing.
 
-**What the record shows** (95 readings, Jul 14 to Nov 24): Oct 6, the October high ($171.92), scored 61, sell, on credit 75 and mood 47; CNN called that day neutral, not greed. Nov 24 scored 12, strong buy, on credit 12 and mood 11. Mean move in the close over the next 20 trading days: strong buy +13.3% (15 days), buy +4.3% (26), hold +3.4% (29), sell −17.5% (5). The record holds one low and one high and the windows overlap, so this describes the sample and does not validate the gauge. The gauge has read buy or strong buy since Oct 14 while the close fell from $152.16 to $125.81.
+**Method change, Dec 9, 2026.** A method audit on Dec 8 (Fable 5.2 reviewer) found the price ÷ revenue rank never overlaps across quarters, because revenue went $4,694M, $7,814M, $14,575M: it acted as a which-quarter flag, never above 14 after Oct 21, and held credit down (the October-high close of $171.92 would have scored credit 68 on Dec 3 against 75 on Oct 6). With 101 readings the three-input gauge read buy or strong buy on 66 days, sell on 5, strong sell never, top score 61. James reviewed a preview and approved dropping the leg from the average on Dec 9. The change was chosen for that structural defect, not fitted to prices, though it does move October toward sell. Under the two-input credit, through Dec 4 (102 readings): Oct 6 scores 66 (was 61), sell; Oct 14 47 (was 43), hold instead of buy; Nov 24 14 (was 12), strong buy; Dec 4 31 (was 27), buy. Verdict days: strong buy 19, buy 36, hold 28, sell 19, strong sell 0.
+
+**What the record showed under the three-input formula** (95 readings, Jul 14 to Nov 24): Oct 6, the October high ($171.92), scored 61, sell, on credit 75 and mood 47; CNN called that day neutral, not greed. Nov 24 scored 12, strong buy, on credit 12 and mood 11. Mean move in the close over the next 20 trading days: strong buy +13.3% (15 days), buy +4.3% (26), hold +3.4% (29), sell −17.5% (5). The record holds one low and one high and the windows overlap, so this describes the sample and does not validate the gauge. The gauge has read buy or strong buy since Oct 14 while the close fell from $152.16 to $125.81.
 
 **Open.** A SpaceX–Tesla merger would change the revenue base, the share count, and the targets; on an announcement, mark a break and restart the percentiles at the close of the deal. (Talks ended Dec 7, 2026; no break needed.)
