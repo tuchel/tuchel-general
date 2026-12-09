@@ -63,6 +63,8 @@ for(const name of ['south-bedroom-bed-against-west-wall','south-bedroom-four-pos
  if(name.includes('four-poster')){assert(b.max.y-3.1>2.1,'four-poster stands over 2.1 m');
   for(const x of [b.min.x+.05,b.max.x-.05])for(const z of [b.min.z+.05,b.max.z-.05]){const up=crosses([x,b.max.y+.01,z],[x,b.max.y+3,z],[model.root.getObjectByName('main-roof')]).find(h=>!ours(h.object));assert(up&&up.distance>.5,`four-poster rail clears the ceiling (${up?.distance.toFixed(2)} m)`);}}
  bed.visible=shown;}
+// With the four-poster on, the television and its stand go; off, they stay.
+{const tv=model.root.getObjectByName('south-bedroom-television');assert(tv,'south bedroom television present');assert.equal(tv.userData.replacedBy,'fourPoster','the four-poster takes the television out');}
 const mainSlab=model.root.getObjectByName('main-floor-with-atrium');assert(mainSlab);
 for(const [x,z] of [[1035,540],[1035,630],[978,530]]){const [px,pz]=p(x,z);assert.equal(crosses([px+UPPER_PLAN_X_OFFSET,5,pz],[px+UPPER_PLAN_X_OFFSET,2,pz],[mainSlab]).length,0,'full main atrium is an open slab cutout');}
 for(const [x,z] of [[930,550],[1140,550],[1050,440]]){const [px,pz]=p(x,z);assert(crosses([px+UPPER_PLAN_X_OFFSET,5,pz],[px+UPPER_PLAN_X_OFFSET,2,pz],[mainSlab]).length>0,'main gallery remains around atrium');}
