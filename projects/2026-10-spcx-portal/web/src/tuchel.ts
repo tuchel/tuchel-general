@@ -2,11 +2,13 @@
  * The Tuchel Indicator: how much credit the market gives SpaceX's results, set against the
  * market's own mood. Both run 0–100; the score is their mean, read on CNN's Fear & Greed bands.
  *
- * Execution credit is the mean of three percentile ranks, each against every trading day
+ * Execution credit is the mean of two percentile ranks, each against every trading day
  * since the IPO up to that day (so a past reading never changes when new days arrive):
  *   1. price ÷ the median analyst target in force,
- *   2. SPCX ÷ the Nasdaq-100 (the move that is SpaceX's own),
- *   3. price ÷ the latest reported quarter's revenue (the run-rate sales multiple).
+ *   2. SPCX ÷ the Nasdaq-100 (the move that is SpaceX's own).
+ * Price ÷ the latest reported quarter's revenue (the run-rate sales multiple) is ranked and shown
+ * but not averaged: it steps down for good at each revenue jump, so it acted as a quarter flag
+ * that held credit down (method audit, 2026-12-08; see notes/sources.md).
  * Market mood is the CNN Fear & Greed Index as published.
  *
  * The formula is fixed. Do not tune weights, bands, or inputs to past prices.
@@ -89,7 +91,7 @@ export const READINGS: Reading[] = days.flatMap((d, i) => {
   const target = rank(upTo.map((x) => x.toTarget));
   const relative = rank(upTo.map((x) => x.rel));
   const sales = rank(upTo.map((x) => x.perSales));
-  const credit = (target + relative + sales) / 3;
+  const credit = (target + relative) / 2;
   const score = (credit + d.m.mood) / 2;
   const later = days[i + HORIZON];
   return [{
@@ -130,7 +132,7 @@ export function whatIf(close: number, mood: number, ndx: number): WhatIf {
   const target = rank([...series.target, close / lastDay.med]);
   const relative = rank([...series.relative, close / ndx]);
   const sales = rank([...series.sales, close / lastDay.q.revenue]);
-  const credit = (target + relative + sales) / 3;
+  const credit = (target + relative) / 2;
   return { close, target, relative, sales, credit, mood, score: (credit + mood) / 2 };
 }
 

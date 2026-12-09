@@ -108,7 +108,7 @@ export function TuchelIndicator({ mode, scenario = HELD_SCENARIO, onPrice }: { m
         `, ${LATEST.verdict.label.toLowerCase()}: execution credit `, { value: LATEST.credit, format: n0, from: 50 },
         ', market mood ', { value: LATEST.mood, format: n0, from: 50 },
       ]}
-      dek={`Execution credit is how richly SPCX is priced against analyst targets, the Nasdaq-100, and its sales, as a percentile of every day since the IPO. Market mood is the CNN Fear & Greed Index. Both run 0 to 100; the score is their mean. Daily, ${day(first.date)} to ${day(LATEST.date)}, 2026, with a what-if next close.`}
+      dek={`Execution credit is how richly SPCX is priced against analyst targets and the Nasdaq-100, as a percentile of every day since the IPO. Market mood is the CNN Fear & Greed Index. Both run 0 to 100; the score is their mean. Daily, ${day(first.date)} to ${day(LATEST.date)}, 2026, with a what-if next close.`}
       takeaways={{
         look: `The ringed point past ${day(LATEST.date)}: a close of ${usd(next.close)} would read ${n0(next.score)}, ${nv.label.toLowerCase()}, against ${n0(LATEST.score)} today; the highest score so far was ${n0(high.score)} on ${day(high.date)}.`,
         learn: low.mean !== undefined && sellMean !== undefined
@@ -287,7 +287,7 @@ export function TuchelIndicator({ mode, scenario = HELD_SCENARIO, onPrice }: { m
 
 const fix = (v: number, d: number) => v.toFixed(d);
 
-/** The three inputs to execution credit, in the order they are averaged. */
+/** The inputs to execution credit; the first two are averaged, sales is shown alongside. */
 const PARTS: Array<{ id: 'target' | 'relative' | 'sales'; name: string; mid: string; color: 'series3' | 'series4' | 'series5'; why: string }> = [
   {
     id: 'target', name: 'Price against analyst targets', mid: 'price against analyst targets', color: 'series3',
@@ -454,7 +454,7 @@ function WhatMoves({ s }: { s: Scenario }) {
   const rows: Array<[string, number, number, boolean?]> = [
     ['Price against analyst targets', LATEST.target.rank, n.target],
     ['SpaceX against the market', LATEST.relative.rank, n.relative],
-    ['Price against sales', LATEST.sales.rank, n.sales],
+    ['Price against sales (not averaged)', LATEST.sales.rank, n.sales],
     ['Execution credit', LATEST.credit, n.credit, true],
     ['Market mood', LATEST.mood, n.mood],
     ['Score', LATEST.score, n.score, true],
@@ -496,7 +496,7 @@ export function TuchelPanel() {
   const parts: Array<[string, string, string]> = [
     ['Price against analyst targets', `${fix(r.target.value, 2)} (${usd(r.close)} against $${r.target.median}, ${r.target.firms} firms)`, n0(r.target.rank)],
     ['SpaceX against the market', 'SPCX close ÷ Nasdaq-100 close', n0(r.relative.rank)],
-    ['Price against sales', `${fix(r.sales.value, 1)}× (market value ÷ four times ${r.sales.quarter} revenue)`, n0(r.sales.rank)],
+    ['Price against sales (not averaged)', `${fix(r.sales.value, 1)}× (market value ÷ four times ${r.sales.quarter} revenue)`, n0(r.sales.rank)],
   ];
   return (
     <details className="ti">
@@ -524,12 +524,12 @@ export function TuchelPanel() {
         <WhatMoves s={scenario} />
 
         <h3 className="ti-h">What execution credit measures</h3>
-        <p className="ti-lede">How much the market is paying for SpaceX's results, compared with every other day since the IPO. It asks the question three ways and averages the answers.</p>
+        <p className="ti-lede">How much the market is paying for SpaceX's results, compared with every other day since the IPO. It asks the question two ways and averages the answers. The sales multiple is shown beside them but not averaged, because it steps down permanently each time revenue jumps.</p>
         <dl className="ti-why">
           {PARTS.map((p) => <div key={p.id}><dt>{p.name}</dt><dd>{p.why}</dd></div>)}
         </dl>
         <p className="more-note">
-          Each is ranked from 0, the lowest day since the IPO, to 100, the highest. They are averaged because each has a blind spot: targets move slowly, the market comparison ignores the business's own numbers, and sales update once a quarter.
+          Each is ranked from 0, the lowest day since the IPO, to 100, the highest. Targets and the market comparison are averaged because each has a blind spot: targets move slowly, and the market comparison ignores the business's own numbers.
         </p>
         <details className="ti-sub">
           <summary><span className="ti-more"><span className="ti-more-open">Show each input over time</span><span className="ti-more-close">Hide the inputs</span></span></summary>
@@ -541,7 +541,7 @@ export function TuchelPanel() {
           <thead><tr><th scope="col">Part</th><th scope="col">Value on {day(r.date)}</th><th scope="col">Percentile since IPO</th></tr></thead>
           <tbody>
             {parts.map(([name, value, rank]) => <tr key={name}><th scope="row">{name}</th><td>{value}</td><td>{rank}</td></tr>)}
-            <tr className="ti-sum"><th scope="row">Execution credit</th><td>mean of the three percentiles</td><td>{n0(r.credit)}</td></tr>
+            <tr className="ti-sum"><th scope="row">Execution credit</th><td>mean of the first two percentiles</td><td>{n0(r.credit)}</td></tr>
             <tr><th scope="row">Market mood</th><td>CNN Fear &amp; Greed Index, {moodName(r.mood)}; VIX {fix(r.vix, 2)}</td><td>{fix(r.mood, 1)}</td></tr>
             <tr className="ti-sum"><th scope="row">Score</th><td>mean of credit and mood</td><td>{n0(r.score)}</td></tr>
           </tbody>
