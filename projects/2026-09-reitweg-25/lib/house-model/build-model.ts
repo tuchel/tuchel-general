@@ -135,16 +135,17 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  around(795,182,1229,877,(x1,z1,x2,z2)=>rectFloor(ground,x1,z1,x2,z2,0));
  for(const [x1,z1,x2,z2] of [[795,182,970,464],[814,464,1050,669],[1037,388,1229,669]])around(x1,z1,x2,z2,(a,b,c,d)=>planBox(ground,a,b,c,d,.02,.122,m.tile));
  {const stairwell=new T.Group();stairwell.name='basement-stairwell';ground.add(stairwell);
-  // The basement's own flight shows through the opening (the basement is drawn in every view). Along the open hall side,
-  // from the landing south, a guard of long round bars standing on the flight's ends and rising past the hall floor's edge
-  // to a level flat top rail a metre above it; inside it a raked handrail runs the whole flight down (owner photographs:
-  // the bars reach the stringer). A steel strip trims the floor's edge; the landing is entered from the hall.
-  const [,gz1]=p(0,503),[,gz2]=p(0,607),[,foot]=p(0,612),[edge]=p(946,0),gx=edge-.024,floor=.142,run=(foot-gz1)/12,step=(floor+2.3)/14;
+  // The basement's own flight shows through the opening (the basement is drawn in every view). Two railings (owner
+  // photographs): along the hall floor's edge, from the landing south, short round bars on a steel edge strip under a
+  // level flat top rail a metre up; and on the flight's open side a railing of the same height as the flight up's,
+  // bars standing on the treads' ends under a raked top rail that follows the stair down to the Diele.
+  const [,gz1]=p(0,503),[,gz2]=p(0,607),[,foot]=p(0,612),[edge]=p(946,0),gx=edge+.03,sx=edge-.024,floor=.142,run=(foot-gz1)/12,step=(floor+2.3)/14;
   const nose=(at:number)=>floor-2*step-(at-gz1)*step/run;
-  box(stairwell,edge+.025,floor,(gz1+gz2)/2,.05,.006,gz2-gz1,m.dark);
+  box(stairwell,gx,floor,(gz1+gz2)/2,.05,.006,gz2-gz1,m.dark);
   box(stairwell,gx,floor+.97,(gz1+gz2)/2,.05,.012,gz2-gz1+.03,m.dark);
-  const n=Math.round((gz2-gz1)/BAR_GAP);for(let i=0;i<=n;i++){const at=gz1+.01+(gz2-gz1-.02)*i/n,low=Math.max(nose(at),-2.3);bar(stairwell,gx,low,at,floor+.97-low);}
-  pitched(stairwell,gx-.02,gz1+.05,nose(gz1+.05)+.9,foot-.25,nose(foot-.25)+.9,.012,.04,m.dark);
+  const n=Math.round((gz2-gz1)/BAR_GAP);for(let i=0;i<=n;i++)bar(stairwell,gx,floor,gz1+.01+(gz2-gz1-.02)*i/n,.97);
+  pitched(stairwell,sx,gz1-.02,nose(gz1-.02)+.92,foot-.03,nose(foot-.03)+.92,.05,.012,m.dark);
+  const k=Math.round((foot-gz1)/BAR_GAP);for(let i=0;i<=k;i++){const at=gz1+.02+(foot-gz1-.08)*i/k;bar(stairwell,sx,nose(at),at,.914);}
   // The opening's edges are plastered: a deep white band on the open sides, down past the slab like a beam, and a
   // strip under the kitchen wall behind the landing.
   const [wx,nz]=p(906,467.25),[,sz]=p(0,607);
