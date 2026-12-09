@@ -444,5 +444,5 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
  cabinets(place(basement,902,219,Math.PI),2.3,1.7,m.white,false);
  // Heating room: network rack and a small wall-mounted gas vessel (78D1A634, 0AAC2C54).
  g=place(basement,969,300,-Math.PI/2);box(g,0,0,0,.6,1.2,.6,m.charcoal);round(place(basement,950,207),0,1.05,0,.18,.55,m.white);
- cabinets(place(basement,1142,401,Math.PI),3.5,2.1,m.pink,false);cabinets(place(basement,1199,763,Math.PI/2),3.7,2,m.white,false);
+ cabinets(place(basement,1142,401,Math.PI),3.5,2.1,m.pink,false);
 }
