@@ -152,6 +152,8 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   if(id==='guestSuite'){chooseView('guest');return;}
   // The reformer is seen standing in the yoga room.
   if(id==='reformer'){chooseView('yoga');return;}
+  // The four-poster is seen standing in the master bedroom.
+  if(id==='fourPoster'){chooseView('bedroom');return;}
   if(id==='front'||id==='garage'||id==='skylights'||id==='masterWindows'||id==='alignedGable'||id==='solar'){chooseLevel('exterior');setView(r.view);apply(r.view);return;}
   setLevel('ground');api.current?.setLevel('ground');setView(null);api.current?.focus(r.center[0],r.center[1],.5,r.span);
  };

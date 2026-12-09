@@ -55,10 +55,14 @@ assert(model.root.getObjectByName('guest-corner-sauna'),'corner sauna present');
 model.setLevel('upper');model.root.updateMatrixWorld(true);const slab=model.root.getObjectByName('guest-floor-with-atrium');assert(slab);const [ax,az]=p(231,860);const [bx,bz]=p(310,866);
 assert.equal(crosses([ax+UPPER_PLAN_X_OFFSET,5,az],[ax+UPPER_PLAN_X_OFFSET,2,az],[slab]).length,0,'guest atrium is a hole, not a floor patch');
 assert(crosses([bx+UPPER_PLAN_X_OFFSET,5,bz],[bx+UPPER_PLAN_X_OFFSET,2,bz],[slab]).length>0,'guest gallery floor remains beside hole');
-// The south bedroom's bed stands with its headboard against the west wall, facing the room.
-{const bed=model.root.getObjectByName('south-bedroom-bed-against-west-wall');assert(bed,'south bedroom bed present');const b=new T.Box3().setFromObject(bed),c=b.getCenter(new T.Vector3()).setY(3.7);
- const ours=o=>{for(let a=o;a;a=a.parent)if(a===bed)return true;return false;},wall=crosses([c.x,c.y,c.z],[c.x-3,c.y,c.z],[bed.parent]).find(h=>!ours(h.object));
- assert(wall&&b.max.z-b.min.z<b.max.x-b.min.x+.01&&b.min.x-wall.point.x<.05,`south bedroom headboard is against the west wall (gap ${wall?(b.min.x-wall.point.x).toFixed(2):'?'} m)`);}
+// The south bedroom's bed stands with its headboard against the west wall, facing the room; so does the Four-Poster Bed
+// tried in its place, whose top rail stays clear of the sloping ceiling. Both stand among the upper floor's swaps.
+for(const name of ['south-bedroom-bed-against-west-wall','south-bedroom-four-poster']){const bed=model.root.getObjectByName(name);assert(bed,name+' present');const shown=bed.visible;bed.visible=true;const b=new T.Box3().setFromObject(bed,true),c=b.getCenter(new T.Vector3()).setY(3.7);
+ const walls=[model.root.getObjectByName('upper-floor')],ours=o=>{for(let a=o;a;a=a.parent)if(a===bed)return true;return false;},wall=crosses([c.x,c.y,c.z],[c.x-3,c.y,c.z],walls).find(h=>!ours(h.object));
+ assert(wall&&(name.includes("four-poster")||b.max.z-b.min.z<b.max.x-b.min.x+.01)&&b.min.x-wall.point.x<.05&&b.min.x>wall.point.x,`${name}: headboard is against the west wall (gap ${wall?(b.min.x-wall.point.x).toFixed(2):'?'} m)`);
+ if(name.includes('four-poster')){assert(b.max.y-3.1>2.1,'four-poster stands over 2.1 m');
+  for(const x of [b.min.x+.05,b.max.x-.05])for(const z of [b.min.z+.05,b.max.z-.05]){const up=crosses([x,b.max.y+.01,z],[x,b.max.y+3,z],[model.root.getObjectByName('main-roof')]).find(h=>!ours(h.object));assert(up&&up.distance>.5,`four-poster rail clears the ceiling (${up?.distance.toFixed(2)} m)`);}}
+ bed.visible=shown;}
 const mainSlab=model.root.getObjectByName('main-floor-with-atrium');assert(mainSlab);
 for(const [x,z] of [[1035,540],[1035,630],[978,530]]){const [px,pz]=p(x,z);assert.equal(crosses([px+UPPER_PLAN_X_OFFSET,5,pz],[px+UPPER_PLAN_X_OFFSET,2,pz],[mainSlab]).length,0,'full main atrium is an open slab cutout');}
 for(const [x,z] of [[930,550],[1140,550],[1050,440]]){const [px,pz]=p(x,z);assert(crosses([px+UPPER_PLAN_X_OFFSET,5,pz],[px+UPPER_PLAN_X_OFFSET,2,pz],[mainSlab]).length>0,'main gallery remains around atrium');}

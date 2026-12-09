@@ -14,7 +14,7 @@ export default function RenovationControls({value,onChange,onFocus,level,ready}:
  const otherOn=otherOffered.filter(r=>shownOn(value,r.id)).length,list=other?otherOffered:mainChanges;
  return <div className="renovation-controls">
   <div className="renovation-actions"><button disabled={!ready||allOn} onClick={()=>{onChange(allMainOn(value));pick('main');}}>All on</button><button disabled={!ready||count===0} onClick={()=>onChange(renovationState())}>Original house</button>
-   <button className={'renovation-tab'+(other?' is-on':'')} aria-pressed={other} title={other?'Back to the main changes':'The permitted Winter Garden, aligned master windows and Pilates reformer'} onClick={()=>pick(other?'main':'other')}>Other Changes{otherOn>0&&<b aria-label={`${otherOn} on`}>{otherOn}</b>}</button></div>
+   <button className={'renovation-tab'+(other?' is-on':'')} aria-pressed={other} title={other?'Back to the main changes':'The permitted Winter Garden, aligned master windows, Pilates reformer and four-poster bed'} onClick={()=>pick(other?'main':'other')}>Other Changes{otherOn>0&&<b aria-label={`${otherOn} on`}>{otherOn}</b>}</button></div>
   {!renovationVisibleOn(level)&&<p className="renovation-floor-note">These are on the ground floor and outside; the arrow shows one.</p>}
   {/* One tile per design: the name switches it on or off; the arrow flies to it. Both keep a full touch target. */}
   <div className="renovation-grid">{list.map(r=><div key={r.id} className={'renovation-tile'+(shownOn(value,r.id)?' is-on':'')}>

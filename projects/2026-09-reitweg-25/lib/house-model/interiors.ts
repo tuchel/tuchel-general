@@ -247,7 +247,44 @@ export function furnishHouse(ground:T.Group,upper:T.Group,basement:T.Group,mater
   round(t,.06,.506,.02,.06,.08,m.white);}
  g=place(upper,1128,766);rug(g,4,4.4,rugPink);
  // The bed's headboard stands against the west wall, facing the television across the rug.
- g=place(upper,1087,760,Math.PI/2);g.name='south-bedroom-bed-against-west-wall';bed(g,1.8,false,true,[]);g=place(upper,1201,768,Math.PI/2);box(g,0,.72,0,1.15,.66,.055,m.charcoal);rod(g,[0,.72,0],[0,.22,0],.04,m.charcoal);box(g,0,.18,0,.75,.025,.42,m.charcoal);
+ g=place(upper,1087,760,Math.PI/2);g.name='south-bedroom-bed-against-west-wall';g.userData.replacedBy='fourPoster';bed(g,1.8,false,true,[]);
+ // Four-Poster Bed (James's photos, 2026-12-09): his framed Swiss stone pine (Zirbe) bed, tried in the low bed's place,
+ // head to the west wall. Estimated from the photos, not measured: a 1.80 × 2.00 m mattress in a frame 1.98 × 2.20 m
+ // outside, 2.15 m high, on 9 cm square posts joined by a full top rail; solid knotty boards 0.42 m high along the sides
+ // and foot, an upholstered linen headboard between the head posts, and a round tree-stump table with a brass disc lamp
+ // each side. Local frame as bed(): x across, head at −z.
+ {const b=place(upper,1087,760,Math.PI/2);b.name='south-bedroom-four-poster';b.userData.addedBy='fourPoster';
+  const zirbe=material('#e3d3b3','#dcb98c',.7);zirbe.userData.photo='oak';const knot=material('#8a7560','#6e4526',.8);
+  const stump=material('#dcc6a0','#cfa06a',.75);stump.userData.photo='oak';
+  const linen=material('#ebe6dc','#e4ddcf',.95);linen.userData.photo='linen';const lilac=material('#e4dadc','#d6c4c9',.95);const olive=material('#d6d3bd','#b8ae78',.95);
+  const marble=material('#efede8','#e9e6df',.35);
+  const W=1.98,L=2.2,P=.09,H=2.15,z0=-1.12,z1=z0+L,zc=(z0+z1)/2,xs=W/2-P/2,head=z0+P/2,foot=z1-P/2,panel=.42;
+  // Posts and the top rail.
+  for(const x of [-xs,xs])for(const z of [head,foot])box(b,x,0,z,P,H,P,zirbe);
+  for(const x of [-xs,xs])box(b,x,H-P,zc,P,P,L-2*P,zirbe);
+  for(const z of [head,foot])box(b,0,H-P,z,W-2*P,P,P,zirbe);
+  // Solid side and foot boards between the posts, flush with their outer faces, and a low board under the headboard.
+  for(const x of [-W/2+.02,W/2-.02])box(b,x,.05,zc,.04,panel-.05,L-2*P,zirbe);
+  box(b,0,.05,z1-.02,W-2*P,panel-.05,.04,zirbe);box(b,0,.05,z0+.06,W-2*P,.3,.04,zirbe);
+  // Dark knots scattered over the boards and posts, as on Zirbe.
+  {let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+   const dot=(x:number,y:number,z:number,axis:'x'|'z',r:number)=>{const o=mesh(b,cyl,knot,x,y,z,r,.006,r*(.8+rnd()*.4));o.rotation[axis==='x'?'z':'x']=Math.PI/2;};
+   for(const s of [-1,1])for(let i=0;i<12;i++)dot(s*(W/2+.001),.09+rnd()*(panel-.13),z0+P+.05+rnd()*(L-2*P-.1),'x',.008+rnd()*.012);
+   for(let i=0;i<10;i++)dot(-W/2+P+.05+rnd()*(W-2*P-.1),.09+rnd()*(panel-.13),z1+.001,'z',.008+rnd()*.012);
+   for(const x of [-xs,xs])for(const z of [head,foot])for(let i=0;i<5;i++)dot(x+(rnd()<.5?-1:1)*(P/2+.001),.2+rnd()*(H-.4),z,'x',.006+rnd()*.006);
+   for(const x of [-xs,xs])for(let i=0;i<6;i++)dot(x+(rnd()<.5?-1:1)*(P/2+.001),H-P/2,z0+P+.1+rnd()*(L-2*P-.2),'x',.007+rnd()*.007);}
+  // Upholstered headboard, mattress, bedding and pillows.
+  box(b,0,.36,z0+.12,W-2*P-.04,.8,.08,linen,true);
+  box(b,0,.3,zc+.04,1.8,.24,2,m.white,true);
+  box(b,0,.53,zc+.3,1.84,.06,1.5,lilac,true);
+  {const t=box(b,.15,.585,zc+.55,1.6,.035,.7,m.cream,true);t.rotation.y=-.12;}
+  for(const x of [-.45,.45]){const o=box(b,x,.55,z0+.42,.7,.13,.42,olive,true);o.rotation.x=-.25;const q=box(b,x,.63,z0+.5,.66,.12,.38,lilac,true);q.rotation.x=-.3;}
+  // Tree-stump bedside tables with brass disc lamps on square marble feet.
+  for(const s of [-1,1]){const t=group(b,s*(W/2+.1+.27),0,z0+.3);t.rotation.y=s*.7;
+   mesh(t,new T.CylinderGeometry(.26,.28,.5,11),stump,0,.25,0);round(t,0,.5,0,.24,.006,m.cream);
+   box(t,.05,.5,-.05,.09,.07,.09,marble);rod(t,[.05,.57,-.05],[.05,1.02,-.05],.012,m.brass);
+   rod(t,[.05,.98,-.05],[-.06,.98,-.05],.01,m.brass);mesh(t,ball,m.white,-.06,1.02,-.05,.045,.05,.045);
+   const disc=mesh(t,cyl,m.brass,-.06,1.02,-.11,.085,.006,.085);disc.rotation.x=Math.PI/2;}}g=place(upper,1201,768,Math.PI/2);box(g,0,.72,0,1.15,.66,.055,m.charcoal);rod(g,[0,.72,0],[0,.22,0],.04,m.charcoal);box(g,0,.18,0,.75,.025,.42,m.charcoal);
  tub(place(upper,930,770));vanity(place(upper,1020,770,Math.PI/2),1.75);g=place(upper,1179,576,Math.PI/2);cabinets(g,4.8,2,m.pine,false);
  // South bathroom: a separate WC and shower occupy the strip beside the atrium.
  g=place(upper,939,697,-Math.PI/2);g.name='upper-south-wc';box(g,0,.02,0,.39,.34,.57,m.white,true);box(g,0,.35,0,.42,.07,.6,m.white,true);box(g,0,.06,.26,.43,.75,.12,m.white,true);
