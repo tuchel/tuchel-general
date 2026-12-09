@@ -4,6 +4,7 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {planPoint as p,guestRoofFrame,UPPER_PLAN_X_OFFSET} from './site-data';
 import {loungeChair} from './lounge-chair';
 import {wineCellar} from './wine-cellar';
+import {garageFitout} from './garage-fitout';
 
 /** Recognizable existing pieces reconstructed from the original photo library.
  * Room registration follows the exposé. Furniture dimensions are visual estimates.
@@ -224,9 +225,8 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
   box(g,0,.44,.01,2.36,.4,.46,elm);box(g,0,.08,.01,2.36,.03,.46,elm);for(const x of [-.4,.4])box(g,x,.11,.01,.04,.33,.46,elm);
   for(const [y,count] of [[.64,5],[.46,4]] as const)for(let i=0;i<count;i++){const w=2.3/count,x=-1.15+w*(i+.5);box(g,x,y+.01,-.225,w-.03,.16,.02,elm);round(group(g,x,y+.09,-.24),0,0,0,.018,.012,m.charcoal).rotation.x=Math.PI/2;}
   const lean=place(ground,1037.5,557.5,Math.PI/2);lean.name='hall-canvas';const canvas=group(lean,.35,.89,.12);canvas.rotation.x=.08;box(canvas,0,0,0,1.25,1.55,.035,m.oak);box(canvas,0,.03,-.019,1.19,1.49,.004,material('#d8dbc4','#bcc192',.9));}
- // Garage: keep the bays clear as photographed, with workbench and storage.
- // Charcoal base units with a pale worktop, sink and floating oak shelf (4DBC069B), on the south wall clear of both door positions.
- g=place(ground,415,645);cabinets(g,2.2,.87,m.charcoal,false);box(g,0,.87,0,2.24,.04,.65,m.white);sink(g,-.55,0,.88);box(g,0,1.5,.17,2.1,.035,.28,m.oak);rug(place(ground,270,580),4.1,.7,m.rust);
+ // Garage: worktop wall, shoe shelves, coat rail, door insides and openers as photographed (garage-fitout.ts).
+ garageFitout(ground,material);
  // Guest yoga room, rust lounge modules and glazed sauna.
  g=place(ground,256,865,-.093);g.name='yoga-mat';g.userData.replacedBy='reformer';rug(g,.72,1.8,m.grey);round(g,.05,.04,-.63,.17,.55,m.rust).rotation.x=Math.PI/2;
  // Pilates Reformer (James's concept A, 2026-11-30): a 2.41 × 0.70 m studio reformer along the stair wall, head to the
