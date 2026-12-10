@@ -45,5 +45,26 @@ export function hobbyRoom(basement:T.Group,material:Material){
    part(rose,white,-.006);part(stem,white,-.06);
    const h=new T.Group();h.position.y=-.12;h.rotation.x=.5;h.rotation.y=Math.PI/2;g.add(h);
    const body=new T.Mesh(head,white);h.add(body);const face=new T.Mesh(lens,glow);face.rotation.x=Math.PI/2;face.position.y=-.046;h.add(face);}}
+ // The west wall (owner photograph from the east end): at its north end a 2 m kitchenette run in pale birch ply, a drawer
+ // stack and two door bays under a matching top, with two open shelves above; south of it three long open shelves over
+ // the worktable, and two bare-bulb pendants over the table. Bay widths and shelf heights are read from the photograph.
+ {const ply=material('#ead9b6','#d9b98a',.6),edge=material('#d8c29a','#c9a572',.6),y0=HOBBY_ROOM.floorY,[wx]=p(HOBBY_ROOM.floor[0],0),[,nz]=p(0,HOBBY_ROOM.floor[1]),[,sz]=p(0,HOBBY_ROOM.floor[3]);
+  const unit=new T.BoxGeometry(1,1,1),box=(x:number,y:number,z:number,w:number,h:number,d:number,mat:T.Material,name?:string)=>{const o=new T.Mesh(unit,mat);o.position.set(x,y+h/2,z);o.scale.set(w,h,d);o.castShadow=true;o.receiveShadow=true;if(name)o.name=name;room.add(o);return o;};
+  // Kitchenette: carcass 0.6 deep, plinth, fronts 2 cm proud with 3 mm gaps, a 4 cm top.
+  const run=2,z0=nz,depth=.6,plinth=.1,top=.86,fx=wx+depth+.01,dark=material('#3a3a38','#2c2c2a',.5);
+  box(wx+depth/2,y0+plinth,z0+run/2,depth,top-plinth,run,ply,'hobby-kitchenette');box(wx+depth/2-.04,y0,z0+run/2,depth-.08,plinth,run,dark);
+  box(wx+depth/2+.01,y0+top,z0+run/2,depth+.03,.04,run+.01,edge);
+  const front=(za:number,zb:number,ya:number,yb:number)=>{box(fx,y0+ya+.0015,(za+zb)/2,.02,yb-ya-.003,zb-za-.003,ply);box(fx+.016,y0+yb-.06,(za+zb)/2,.012,.012,.012,dark);};
+  for(let i=0;i<4;i++)front(z0,z0+.6,plinth+i*(top-plinth)/4,plinth+(i+1)*(top-plinth)/4);
+  for(const [a,b] of [[.6,1.3],[1.3,2]])front(z0+a,z0+b,plinth,top);
+  // Open shelves: solid birch boards 3 cm thick, 0.28 m deep, on hidden brackets.
+  const shelf=(za:number,zb:number,y:number)=>box(wx+.14,y0+y,(za+zb)/2,.28,.03,zb-za,edge,'hobby-shelf');
+  for(const y of [1.42,1.78])shelf(z0+.15,z0+run-.05,y);
+  const sa=z0+run+.35,sb=Math.min(sa+2.6,sz-.3);for(const y of [1.2,1.52,1.84])shelf(sa,sb,y);
+  // Two pendants over the worktable: black cords from the ceiling to bare bulbs that glow with the house's lamps.
+  const glow=new T.MeshStandardMaterial({color:'#fff1d6',emissive:'#ffd9a0',emissiveIntensity:0});glow.userData.lamp=true;
+  const [tx,tz]=p(885,800);
+  for(const dz of [-.5,.5]){const cord=new T.Mesh(new T.CylinderGeometry(.004,.004,.75,6),dark);cord.position.set(tx,CEILING-.375,tz+dz);overhead.add(cord);
+   const bulb=new T.Mesh(new T.SphereGeometry(.045,14,10),glow);bulb.position.set(tx,CEILING-.8,tz+dz);bulb.name='hobby-pendant';overhead.add(bulb);}}
  return room;
 }
