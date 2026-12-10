@@ -409,6 +409,17 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
   for(const [y,h] of [[0,.07],[H-.05,.05],...[.18,.365,.552,.75].map(k=>[k*H-.0125,.025])])pane(z1,z2,y0+y,h,.045,m.dark);
   pane(z1+f,z1+f+.2/PLAN_SCALE,y0+.4*H,.33,.06,m.dark);
   for(const d of [-1,1]){const lever=passable(box(basement,p(x,0)[0]+d*.045,y0+1.02,p(0,z1+f+.05/PLAN_SCALE)[1],.022,.022,.12,m.dark));lever.name='wine-door-lever';}}
+ // The hobby room's door off the Diele (owner photograph from the room's east end, December 2026): the same black steel
+ // glazed leaf as the wine cellar's, two columns of four panes, filling the opening in the room's north wall under a
+ // plaster head, its lever on the west side. Pane rows are read from the photograph.
+ {const z=669,x1=1011,x2=1051,H=2.08,y0=-2.3,f=.05/PLAN_SCALE,mid=(x1+x2)/2;
+  const pane=(xa:number,xb:number,y:number,h:number,t:number,mat:T.Material)=>{const o=wall(basement,xa,z,xb,z,h,y,mat);o.scale.z=t;return passable(o);};
+  wall(basement,x1,z,x2,z,BASEMENT_WALL-H,y0+H);
+  pane(x1,x2,y0,H,.012,glass);
+  for(const [a,b] of [[x1,x1+f],[x2-f,x2],[mid-.0125/PLAN_SCALE,mid+.0125/PLAN_SCALE]])pane(a,b,y0,H,.045,m.dark);
+  for(const [y,h] of [[0,.07],[H-.05,.05],...[.25,.5,.75].map(k=>[k*H-.0125,.025])])pane(x1,x2,y0+y,h,.045,m.dark);
+  pane(x1+f,x1+f+.2/PLAN_SCALE,y0+.4*H,.33,.06,m.dark);
+  for(const d of [-1,1]){const lever=passable(box(basement,p(x1+f+.05/PLAN_SCALE,0)[0],y0+1.02,p(0,z)[1]+d*.045,.12,.022,.022,m.dark));lever.name='hobby-door-lever';}}
  // The flight down, under the flight up and against the same wall (owner photographs, December 2026): a deep square oak
  // landing one step below the hall in the corner of the kitchen and WC walls, entered from the hall, then twelve open oak
  // treads between a flat steel plate on the wall and a deep one on the open side, down to the Diele. Basement sheet
