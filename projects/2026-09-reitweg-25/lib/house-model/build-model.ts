@@ -36,6 +36,8 @@ const SOUTH_WINDOWS=[{from:1.6,to:4.2,sill:.5,head:2.2,mullion:1.6+.4*2.6,bench:
 /** Those windows as x ranges, west to east, with the x of each one's division. */
 export const SOUTH_WINDOW_SPANS=SOUTH_WINDOWS.map(o=>[o.from-6,o.to-6,o.mullion-6]);
 export const SPILL={radiance:.03,reach:4.5,spread:.6,height:.075,sill:.5};
+/** The garage passage's door in the guest wing's east wall (475,573)–(466,647): metres from its north corner. */
+export const GARAGE_DOOR=[1.03,2.04] as const;
 export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:ReturnType<typeof foliageMaterials>,cars?:CarModels|false){
  const root=new T.Group(),ground=new T.Group(),upper=new T.Group(),basement=new T.Group(),roofs=new T.Group(),site=new T.Group(),trees=new T.Group();
  root.add(site,trees,ground,upper,basement,roofs);
@@ -275,7 +277,9 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  facade(ground,p(367,671),p(316,1228),[{from:4.45,to:7.15,sill:0,head:2.3,kind:'lift'},{from:10.1,to:12.9,sill:0,head:2.3,kind:'lift'}],'guest');
  facade(ground,p(49,1208),p(316,1228),[],'guest');
  facade(ground,p(116,535),p(475,573),[{from:5,to:5.85,sill:.95,head:2.05},{from:6.15,to:7,sill:.95,head:2.05},{from:7.3,to:8.15,sill:.95,head:2.05}],'guest');
- facade(ground,p(475,573),p(466,647),[{from:.15,to:1.2,sill:0,head:2.2,kind:'passage'}],'guest');
+ // The door from the garage passage sits in the south half of the guest wing's east wall, 1.03–2.04 m from its north
+ // corner (exposé ground plan; owner, 2026-12-10).
+ facade(ground,p(475,573),p(466,647),[{from:GARAGE_DOOR[0],to:GARAGE_DOOR[1],sill:0,head:2.2,kind:'passage'}],'guest');
  // The walls the link meets at either end are plastered on its side, round their passages (photographs from the hall
  // and the link's east end): the main house's west wall and the guest wing's east wall.
  if(realistic){const inLink=p(625,620),linkFace=(a:number[],b:number[],t0:number,t1:number,y0:number,y1:number)=>{const len=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/len,uz=(b[1]-a[1])/len,mx=a[0]+ux*(t0+t1)/2,mz=a[1]+uz*(t0+t1)/2;
@@ -283,15 +287,15 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
   const north=p(0,574)[1]+.345,south=p(0,667)[1]-.345,main=[W,north],mainEnd=[W,south];
   linkFace(main,mainEnd,0,2.31-north,.16,2.75);linkFace(main,mainEnd,3.28-north,south-north,.16,2.75);linkFace(main,mainEnd,2.31-north,3.28-north,2.42,2.75);
   const [ga,gb]=[p(475,573),p(466,647)],start=(north-ga[1])/(gb[1]-ga[1])*Math.hypot(gb[0]-ga[0],gb[1]-ga[1]);
-  linkFace(ga,gb,1.2,Math.hypot(gb[0]-ga[0],gb[1]-ga[1]),.16,2.75);linkFace(ga,gb,start,1.2,2.32,2.75);}
+  const glen=Math.hypot(gb[0]-ga[0],gb[1]-ga[1]);linkFace(ga,gb,start,GARAGE_DOOR[0],.16,2.75);linkFace(ga,gb,GARAGE_DOOR[1],glen,.16,2.75);linkFace(ga,gb,GARAGE_DOOR[0],GARAGE_DOOR[1],2.32,2.75);}
  // Garage south wall toward the loggia, cladding outside and plaster inside.
  facade(ground,p(367,671),p(464,667),[],'courtyard');
  // Where it meets the wall facing the garage doors, the corner is plastered on the garage side (owner photographs).
  {const [ax,az]=p(354.3,656.3),[bx,bz]=p(370,671.5),corner=box(ground,(ax+bx)/2,.12,(az+bz)/2,bx-ax,2.67,bz-az,m.plaster);corner.name='garage-corner-plaster';corner.userData.base=.12;corner.userData.height=2.67;cutWalls.push(corner);}
  // At the link's west end a full-height timber door stands closed in the passage to the garage corridor (photographs from
  // the hall and the link's east end).
- {const [ax,az]=p(475,573),[bx,bz]=p(466,647),len=Math.hypot(bx-ax,bz-az),ux=(bx-ax)/len,uz=(bz-az)/len,t=.675;
-  const garageDoor=passable(box(ground,ax+ux*t-uz*.12,.16,az+uz*t+ux*.12,.05,2.04,1.03,m.wood));garageDoor.name='garage-corridor-door';garageDoor.rotation.y=Math.atan2(ux,uz);}
+ {const [ax,az]=p(475,573),[bx,bz]=p(466,647),len=Math.hypot(bx-ax,bz-az),ux=(bx-ax)/len,uz=(bz-az)/len,t=(GARAGE_DOOR[0]+GARAGE_DOOR[1])/2;
+  const garageDoor=passable(box(ground,ax+ux*t-uz*.12,.16,az+uz*t+ux*.12,.05,2.04,GARAGE_DOOR[1]-GARAGE_DOOR[0]-.02,m.wood));garageDoor.name='garage-corridor-door';garageDoor.rotation.y=Math.atan2(ux,uz);}
  // Two opaque boarded garage doors on the west façade.
  facade(ground,p(116,535),p(93,766),[{from:.7,to:3.3,sill:0,head:2.05,kind:'garage'},{from:3.85,to:6.35,sill:0,head:2.05,kind:'garage'}],'guest');
  for(const a of [[106,766,350,790],[210,781,198,893],[92,929,193,940],[236,945,338,956],[80,987,183,997],[189,981,188,1000],[145,1000,143,1052],[80,1078,145,1082]])wall(ground,...a as [number,number,number,number]);

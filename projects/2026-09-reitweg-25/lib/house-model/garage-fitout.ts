@@ -118,8 +118,9 @@ export function garageFitout(ground:T.Group,material:Material){
   box(f,(tall[0]+tall[1])/2,2.092,D/2,.5,.28,.34,material('#f2f1ec','#eeede6',.8),'garage-storage-box');}
 
  // The passage's south wall: oak bench, coat rail under a hat shelf on round steel posts, boot tray (3903751D).
- {const {f,len}=frame(GARAGE.passage,'garage-coat-rail');const D=.4,x0=.4,x1=len-.35;
-  // Measured from the passage's east end: the bench toward the entrance-hall door, the boots nearer the garage.
+ {const {f,len}=frame(GARAGE.passage,'garage-coat-rail');const D=.4,x0=.6,x1=len-.35;
+  // Measured from the passage's east end, clear of the entrance-hall door's south jamb: the bench toward that door,
+  // the boots nearer the garage.
   const bench1=x0+1.3;box(f,(x0+bench1)/2,.42,D/2,bench1-x0,.04,D-.04,oak,'garage-bench');for(const x of [x0+.05,bench1-.05])box(f,x,0,D/2,.04,.42,D-.1,steel);
   box(f,(bench1+x1)/2+.05,0,D/2,x1-bench1-.1,.02,D-.04,black,'garage-boot-tray');
   for(const x of [bench1+.3,bench1+.62])for(const k of [-1,1]){box(f,x+k*.06,.02,D/2+k*.05,.1,.4,.26,black,'garage-boots');}

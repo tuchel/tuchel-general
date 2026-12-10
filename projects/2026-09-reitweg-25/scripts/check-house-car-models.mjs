@@ -18,9 +18,9 @@ assert.equal(buildHouseModel(true,undefined,undefined,false).root.getObjectByNam
 // The Model Y, the wider car, parks in the south bay, which has 1.80 m beside its centre line against the north bay's
 // 1.11 m; the 911 in the north bay.
 {const {planPoint}=await import('../tmp/car-models-check/site-data.mjs'),cars=buildHouseModel(true).root.getObjectByName('garage-cars');
- const at=name=>cars.children.find(c=>c.name.startsWith(name)).position,south=planPoint(247,711),north=planPoint(257,603);
- assert(Math.abs(at('Tesla').x-south[0])<1e-6&&Math.abs(at('Tesla').z-south[1])<1e-6,'the Model Y in the south bay');
- assert(Math.abs(at('Porsche').x-north[0])<1e-6&&Math.abs(at('Porsche').z-north[1])<1e-6,'the 911 in the north bay');}
+ const at=name=>cars.children.find(c=>c.name.startsWith(name))?.position,north=planPoint(257,603);
+ assert(Math.abs(at('Tesla').x-north[0])<1e-6&&Math.abs(at('Tesla').z-north[1])<1e-6,'the Model Y in the north bay');
+ assert(!at('Porsche'),'the 911 is hidden for now');}
 
 // A glTF-like car as exported: nose along +z, y up, off-centre, one part quantized, a transmissive lamp lens, and a
 // baked shadow plane on the ground.
@@ -57,7 +57,7 @@ assert.equal(CAR_MODELS.porsche.length,4.291);
 // them in. A failed load keeps the traced car.
 {const read=f=>fs.readFileSync(f,'utf8'),models=read('lib/house-model/car-models.ts'),cars=read('lib/house-model/garage-cars.ts'),model=read('lib/house-model/build-model.ts'),viewer=read('lib/house-model/viewer.ts'),page=read('components/studio/model/house-model.tsx');
  assert(/setMeshoptDecoder\(MeshoptDecoder\)/.test(models),'meshopt decoding');
- assert(/model\?\?buildCar\(spec\)/.test(cars)&&/models\.modelY/.test(cars)&&/models\.porsche/.test(cars),'the garage uses each modelled car it has');
+ assert(/\?\?buildCar\(specs\[key\]\)/.test(cars)&&/models\.modelY/.test(cars)&&/models\.porsche/.test(cars)&&/of PARKED/.test(cars),'the garage uses each modelled car it has, for the cars parked');
  assert(/if\(cars!==false\)ground\.add\(garageCars\(cars\)\)/.test(model)&&/const addCars=\(models\?:CarModels\)=>\{const group=garageCars\(models\);ground\.add\(group\);return group;\}/.test(model),'built in with the house, or added to its ground floor later');
  assert(/buildHouseModel\(realistic,setting\?\.group,foliage,false\)/.test(viewer)&&/if\(options\.cars&&tier\.cars!=='none'\)\{canvas\.dataset\.cars='loading';void addCars\(options\.cars\)/.test(viewer),'the viewer starts with the garage empty and adds the cars when they are loaded');
  {const add=viewer.slice(viewer.indexOf('const addCars=async'),viewer.indexOf("canvas.dataset.cars='shown'")),order=['model.addCars(models)','finishSurfaces(group,textures,waterTime)','batchStatic({root:group','bake?.add(opaque)','bounce?.add(','probes?.add(group)','await firstFrame','post.compileAsync(group)','post.warm(lens)','group.visible=true;applyState()'].map(t=>add.indexOf(t));
