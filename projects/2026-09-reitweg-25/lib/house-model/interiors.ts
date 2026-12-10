@@ -4,6 +4,7 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {planPoint as p,guestRoofFrame,UPPER_PLAN_X_OFFSET} from './site-data';
 import {loungeChair} from './lounge-chair';
 import {wineCellar} from './wine-cellar';
+import {hobbyRoom} from './hobby-room';
 import {garageFitout} from './garage-fitout';
 
 /** Recognizable existing pieces reconstructed from the original photo library.
@@ -498,7 +499,7 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
  // Basement: laundry matches the labelled HWR; the narrow Wein room is the wine cellar.
  g=place(basement,1140,480,Math.PI);cabinets(g,3.8,.88,m.navy);for(let i=0;i<4;i++){const x=-1.02+i*.66;box(g,x,.03,-.03,.6,.81,.6,m.white);const drum=mesh(g,new T.TorusGeometry(.19,.036,8,24),m.charcoal,x,.46,-.345);drum.rotation.set(0,0,0);mesh(g,new T.CircleGeometry(.15,24),m.grey,x,.46,-.349);}box(g,0,.89,0,3.85,.05,.65,m.oak);
  // The wine cellar: spruce racks, bottles and the clinker floor (wine-cellar.ts).
- wineCellar(basement,material);
+ wineCellar(basement,material);hobbyRoom(basement,material);
  g=place(basement,945,790);table(g,2,.95);for(const x of [-.6,.6])chair(g,x,.85,0,m.charcoal);g=place(basement,862,763,-Math.PI/2);cabinets(g,3.7,.88,m.pine);rug(place(basement,1130,782),.7,1.8,m.grey);
  cabinets(place(basement,902,219,Math.PI),2.3,1.7,m.white,false);
  // Heating room: network rack and a small wall-mounted gas vessel (78D1A634, 0AAC2C54).
