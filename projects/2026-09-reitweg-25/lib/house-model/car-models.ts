@@ -10,6 +10,9 @@ export const CAR_MODELS={
 } as const;
 type CarModel=(typeof CAR_MODELS)[keyof typeof CAR_MODELS];
 export type CarModels={modelY?:T.Object3D;porsche?:T.Object3D};
+/** The cars parked in the garage, and their bays (owner, 2026-12-10: the 911 is hidden for now and the Model Y takes its
+ * north bay). Add 'porsche' back with a bay to show it again. */
+export const PARKED:{car:keyof CarModels;bay:[number,number]}[]=[{car:'modelY',bay:[257,603]}];
 
 /** Plain float attributes in place of quantized ones: the batching and the path tracer read floats. */
 function floats(geometry:T.BufferGeometry){
@@ -44,11 +47,12 @@ export function fitCar(model:T.Object3D,spec:CarModel){
  return car;
 }
 
-/** Both cars, loaded and fitted; a car whose file fails to load is left out, and the garage keeps its traced one. */
+/** The parked cars, loaded and fitted; a car whose file fails to load is left out, and the garage keeps its traced one. */
 export async function loadCarModels():Promise<CarModels>{
  const [{GLTFLoader},{MeshoptDecoder}]=await Promise.all([import('three/addons/loaders/GLTFLoader.js'),import('three/addons/libs/meshopt_decoder.module.js')]);
  const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
- const [modelY,porsche]=await Promise.allSettled([CAR_MODELS.modelY,CAR_MODELS.porsche].map(async spec=>fitCar((await loader.loadAsync(spec.url)).scene,spec)));
- for(const r of [modelY,porsche])if(r.status==='rejected')console.warn('Car model unavailable',r.reason);
- return {modelY:modelY.status==='fulfilled'?modelY.value:undefined,porsche:porsche.status==='fulfilled'?porsche.value:undefined};
+ const keys=PARKED.map(p=>p.car),loaded=await Promise.allSettled(keys.map(async key=>fitCar((await loader.loadAsync(CAR_MODELS[key].url)).scene,CAR_MODELS[key])));
+ const models:CarModels={};
+ loaded.forEach((r,i)=>{if(r.status==='fulfilled')models[keys[i]]=r.value;else console.warn('Car model unavailable',r.reason);});
+ return models;
 }

@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {MeshBVH} from 'three-mesh-bvh';
 import {planPoint} from './site-data';
-import type {CarModels} from './car-models';
+import {PARKED,type CarModels} from './car-models';
 
 /** The two cars in the garage, a Porsche 911 Carrera GTS (992.2) and a Tesla Model Y Performance (2025), built to
  * published length, width, height, wheelbase and tyre sizes. Bodies are lofts through side and plan profiles traced
@@ -289,10 +289,11 @@ export function buildCar(s:CarSpec,m=carMaterials(s)){
 /** `models`: modelled cars (car-models.ts) that stand in a bay in place of its traced car. */
 export function garageCars(models:CarModels={}){
  const group=new T.Group();group.name='garage-cars';
- // Bays follow the two garage doors; both cars stand nose-in. The south bay has the more room beside it (1.80 m from
- // its centre line to the wall, against 1.11 m), so the wider Model Y parks there.
- for(const [spec,px,pz,model] of [[teslaModelY,247,711,models.modelY],[porsche911,257,603,models.porsche]] as [CarSpec,number,number,T.Object3D|undefined][]){
-  const car=model??buildCar(spec),p=planPoint(px,pz);car.position.set(p[0],.16,p[1]);car.rotation.y=-.1;group.add(car);
+ // Bays follow the two garage doors, north (257, 603) and south (247, 711); cars stand nose-in. Which cars are parked
+ // and where is PARKED (car-models.ts).
+ const specs:Record<keyof CarModels,CarSpec>={modelY:teslaModelY,porsche:porsche911};
+ for(const {car:key,bay:[px,pz]} of PARKED){
+  const car=(key==='modelY'?models.modelY:models.porsche)??buildCar(specs[key]),p=planPoint(px,pz);car.position.set(p[0],.16,p[1]);car.rotation.y=-.1;group.add(car);
  }
  return group;
 }

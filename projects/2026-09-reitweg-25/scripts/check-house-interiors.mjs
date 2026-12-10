@@ -48,13 +48,13 @@ assert.equal(crosses(point(171,910),point(231,910),[ground]).length,0,'yoga door
 // the hall and the link's east end); a walker passes it like any door.
 {const door=model.root.getObjectByName('garage-corridor-door');assert(door,'the garage corridor door');const b=new T.Box3().setFromObject(door);
  assert(b.max.y-b.min.y>2&&b.max.y-b.min.y<2.12,`the garage corridor door is full height (${(b.max.y-b.min.y).toFixed(2)} m)`);
- assert(crosses(point(455,602),point(498,602),[door]).length>0,'the garage corridor door stands closed in its opening');assert(door.userData.passable,'a walker passes the garage corridor door');}
-const cars=model.root.getObjectByName('garage-cars');assert.equal(cars.children.length,2,'two garage cars');
+ assert(crosses(point(455,628),point(498,628),[door]).length>0,'the garage corridor door stands closed in its opening');assert(door.userData.passable,'a walker passes the garage corridor door');}
+const cars=model.root.getObjectByName('garage-cars');assert.equal(cars.children.length,1,'one garage car (the 911 is hidden for now)');
 // Each car's body matches its published length, width and height within 1 cm, and its wheelbase exactly.
 for(const car of cars.children){const {length,width,height,wheelbase}=car.userData.spec,body=car.getObjectByName('car-body');body.geometry.computeBoundingBox();const size=body.geometry.boundingBox.getSize(new T.Vector3());
  for(const [got,want,what] of [[size.x,length,'length'],[size.z,width,'width'],[size.y+body.geometry.boundingBox.min.y,height,'height']])assert(Math.abs(got-want)<.01,`${car.name} ${what} ${got.toFixed(3)} ≠ ${want}`);
  const axles=[...new Set(car.children.filter(c=>c.name==='car-wheel').map(w=>w.position.x.toFixed(4)))].map(Number);assert(Math.abs(Math.abs(axles[0]-axles[1])-wheelbase)<1e-6,`${car.name} wheelbase`);}
-assert(cars.getObjectByName('Porsche 911 Carrera GTS')&&cars.getObjectByName('Tesla Model Y Performance'),'a Porsche 911 Carrera GTS and a Tesla Model Y Performance');
+assert(cars.getObjectByName('Tesla Model Y Performance')&&!cars.getObjectByName('Porsche 911 Carrera GTS'),'a Tesla Model Y Performance, the 911 hidden for now');
 assert(model.root.getObjectByName('guest-corner-sauna'),'corner sauna present');
 model.setLevel('upper');model.root.updateMatrixWorld(true);const slab=model.root.getObjectByName('guest-floor-with-atrium');assert(slab);const [ax,az]=p(231,860);const [bx,bz]=p(310,866);
 assert.equal(crosses([ax+UPPER_PLAN_X_OFFSET,5,az],[ax+UPPER_PLAN_X_OFFSET,2,az],[slab]).length,0,'guest atrium is a hole, not a floor patch');
