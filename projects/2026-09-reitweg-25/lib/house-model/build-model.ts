@@ -269,7 +269,8 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  {const resin=material('#f2f1ec','#ecebe5',.16);resin.name='garage-resin';poly([[116,535],[475,573],[461,668],[367,671],[350,790],[106,766]].map(([x,z])=>p(x,z)),.02,.165,resin,ground).name='garage-resin-floor';}
  const linkOutline=[[459,574],[811,574],[811,672],[367,671],[370,647],[449,646]].map(([x,z])=>p(x,z));poly(linkOutline,.16,0,m.tile,ground,'courtyard');
  facade(ground,p(478,574),p(811,574),[{from:.05,to:.49,sill:0,head:2.3,kind:'oak'},{from:.52,to:1.54,sill:0,head:2.3,kind:'oak'},{from:1.6,to:2,sill:0,head:2.3,kind:'fixed'},{from:2,to:4.2,sill:0,head:2.3,kind:'fixed'},{from:4.2,to:6.41,sill:0,head:2.3,kind:'fixed'},{from:6.41,to:8.7,sill:0,head:2.3,kind:'lift',slides:'to'}],'courtyard');
- facade(ground,p(464,667),p(811,667),[{from:6.9,to:8.9,sill:0,head:1.9}],'courtyard');
+ // The courtyard door matches the entrance glazing opposite: a 2.30 m two-leaf lift-and-slide door (James, Dec 2026).
+ facade(ground,p(464,667),p(811,667),[{from:6.9,to:8.9,sill:0,head:2.3,kind:'lift'}],'courtyard');
  facade(ground,p(93,766),p(49,1208),[{from:3.05,to:4.2,sill:0,head:2.2},{from:5,to:5.9,sill:1,head:2.15},{from:9.1,to:10,sill:1,head:2.15}],'guest');
  facade(ground,p(367,671),p(316,1228),[{from:4.45,to:7.15,sill:0,head:2.3,kind:'lift'},{from:10.1,to:12.9,sill:0,head:2.3,kind:'lift'}],'guest');
  facade(ground,p(49,1208),p(316,1228),[],'guest');
