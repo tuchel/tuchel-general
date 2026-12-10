@@ -61,12 +61,12 @@ glass('guest north window sill 0.95 m',...guestNorth,5.4,slab+1,guest);
 {const zs=[];root.traverse(o=>{if(o.name==='open-roof-window'){const v=o.getWorldPosition(new T.Vector3());if(v.x<-12)zs.push(v.z);}});zs.sort((a,b)=>a-b);
  assert.equal(zs.length,3,'three guest roof windows');[8.6,10.45,12.3].forEach((z,i)=>assert(Math.abs(zs[i]-z)<.4,`guest roof window at z ${zs[i].toFixed(2)}, photographed ${z}`));}
 // The link: an oak entrance door and an oak side panel, not glass; the north glazing on posts 2.2 m apart; the
-// courtyard opening's head at 1.9 m.
+// courtyard door's head at 2.3 m, like the north glazing opposite.
 const courtyard=p(625,620),linkNorth=[p(478,574),p(811,574)],linkSouth=[p(464,667),p(811,667)];
 for(const t of [.3,1]){const r=probe(...linkNorth,t,slab+1.2,courtyard);assert(r==='oak-door',`the entrance is oak at ${t} m along (${r})`);}
 for(const t of [2,4.2,6.41])solid(`a glazing post at ${t} m along`,...linkNorth,t,slab+1.2,courtyard);
 glass('north glazing between posts',...linkNorth,2.6,slab+1.2,courtyard);
-solid('courtyard opening head 1.9 m',...linkSouth,7.9,slab+2.05,courtyard);glass('courtyard opening',...linkSouth,7.9,slab+1.5,courtyard);
+solid('courtyard door head 2.3 m',...linkSouth,7.9,slab+2.45,courtyard);glass('courtyard door glass up to 2.2 m',...linkSouth,7.4,slab+2.2,courtyard);
 // Two-leaf lift-and-slide doors: the east bathroom and living-room doors, the guest wing's two courtyard doors and the
 // link's east bay. A fixed leaf outside and a sliding leaf on the room side meet at mid-width behind wide stiles; a lever
 // on the sliding leaf, inside. The link's other bays are fixed glass between posts, without a centre bar. The bedroom's
@@ -74,7 +74,7 @@ solid('courtyard opening head 1.9 m',...linkSouth,7.9,slab+2.05,courtyard);glass
 // and a lever on both faces.
 {const leaves=[],handles=[];root.traverse(o=>{if(/^lift-slide-(fixed|leaf)$/.test(o.name))leaves.push(o);if(o.name==='lift-slide-handle')handles.push(o);});
  const guestCourt=[p(367,671),p(316,1228)];
- for(const [what,[a,b],from,to,inside,slides] of [['bathroom door',east,6.45,8.95,main],['living-room door',east,15,17.45,main],['yoga room door',guestCourt,4.45,7.15,guest],['wellness room door',guestCourt,10.1,12.9,guest],['link east bay',linkNorth,6.41,8.7,courtyard,'to']]){
+ for(const [what,[a,b],from,to,inside,slides] of [['bathroom door',east,6.45,8.95,main],['living-room door',east,15,17.45,main],['yoga room door',guestCourt,4.45,7.15,guest],['wellness room door',guestCourt,10.1,12.9,guest],['link east bay',linkNorth,6.41,8.7,courtyard,'to'],['link courtyard door',linkSouth,6.9,8.9,courtyard]]){
   const mid=(from+to)/2,len=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/len,uz=(b[1]-a[1])/len;
   // Along the wall (t) and into the room (depth) from the wall line.
   let nx=-uz,nz=ux;{const mx=a[0]+ux*mid,mz=a[1]+uz*mid;if(nx*(inside[0]-mx)+nz*(inside[1]-mz)<0){nx=-nx;nz=-nz;}}
