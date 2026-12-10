@@ -754,6 +754,8 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  {const corner=(x:number,z:number)=>{const q=p(x,z);return new T.Vector2(q[0],-q[1]);},[bx0,bz0,bx1,bz1]=MAIN_BASEMENT,[x0,z0,x1,z1]=HALL_WELL;
   const shape=new T.Shape([corner(bx0,bz0),corner(bx1,bz0),corner(bx1,bz1),corner(bx0,bz1)]);shape.holes.push(new T.Path([corner(x0,z0),corner(x1,z0),corner(x1,z1),corner(x0,z1)]));
   const geo=new T.ExtrudeGeometry(shape,{depth:.015,bevelEnabled:false});geo.rotateX(-Math.PI/2);const under=add(geo,m.plaster,ceilings);under.position.y=-.05;under.name='basement-ceiling';under.castShadow=false;}
+ // The hobby room's duct and spots hang from the basement ceiling and lift off with it (hobby-room.ts).
+ {const overhead=basement.getObjectByName('hobby-room-ceiling-fixtures');if(overhead){root.updateMatrixWorld(true);ceilings.attach(overhead);}}
  // The garage's ceiling-hung openers and tracks hide with the room ceilings in the ground-floor view (garage-fitout.ts).
  {const hung:T.Object3D[]=[];ground.traverse(o=>{if(o.userData.underCeiling)hung.push(o);});if(hung.length){ground.updateMatrixWorld(true);for(const o of hung)ceilings.attach(o);}}
  // The sauna's ceiling hides with the room ceilings in the ground-floor view.
