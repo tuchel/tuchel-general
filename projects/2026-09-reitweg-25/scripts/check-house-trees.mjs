@@ -5,7 +5,7 @@ import {build} from 'esbuild';
 // tree whose leaves would each cover under LEAF_PIXELS pixels as its lighter leaf-card crown, which reads the same at
 // that size. Shadows still come from every tree at full detail, and the path tracer still sees every tree.
 await build({entryPoints:['lib/house-model/foliage.ts','lib/house-model/photographic-scene.ts'],outdir:'tmp/trees-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'error'});
-const {foliageMaterials,buildTrees,drawTrees,LEAF_PIXELS}=await import('../tmp/trees-check/foliage.mjs');
+const {foliageMaterials,buildTrees,drawTrees,treeReflection,LEAF_PIXELS}=await import('../tmp/trees-check/foliage.mjs');
 const {photographicScene}=await import('../tmp/trees-check/photographic-scene.mjs');
 assert(LEAF_PIXELS>=1&&LEAF_PIXELS<=2,'a leaf swaps only below about a pixel and a half');
 const materials=foliageMaterials('leaves'),specs=[];
@@ -43,6 +43,23 @@ for(const m of meshes){
 // The mirror's camera adds what it sees: a camera looking back west draws trees the first did not.
 const back=camera.clone();back.lookAt(-20,1.65,0);back.updateMatrixWorld();
 const both=drawTrees(scene,[camera,back],pixel,camera);assert(both.drawn>counts.drawn,'a second camera adds its trees');
+// Reflection draws keep exactly the second camera's set and must not rewrite the main draws.
+const snapshot=()=>{
+ const rows=[];
+ scene.traverseVisible(o=>{
+  if(!o.isInstancedMesh)return;
+  for(let i=0;i<o.count;i++)rows.push([o.name,...o.instanceMatrix.array.slice(i*16,i*16+16),...o.instanceColor?.array.slice(i*3,i*3+3)??[]].join(','));
+ });
+ return rows.sort();
+};
+const original=snapshot(),reflection=treeReflection(scene);
+let reflected;reflection.draw(back,()=>{reflected=snapshot();});
+assert(reflected.length<original.length);
+assert.throws(()=>reflection.draw(back,()=>{throw Error('cancel');}),/cancel/);
+assert.deepEqual(snapshot(),original,'no lasting edits to the main view');
+drawTrees(scene,[back],pixel,camera);
+assert.deepEqual(reflected,snapshot(),'same matrices, colors, detail and materials as selecting for just the mirror');
+reflection.dispose();
 // The path tracer sees every tree, whatever is drawn.
 drawTrees(scene,[camera],pixel,camera);
 const local=await photographicScene(scene,new T.Texture(),new AbortController().signal,()=>{},{instances:true});

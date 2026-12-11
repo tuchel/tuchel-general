@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {paceOrbit} from './orbit-pacing';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {DisplayP3ColorSpace,DisplayP3ColorSpaceImpl} from 'three/addons/math/ColorSpaces.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
@@ -25,7 +26,7 @@ import {createClouds} from './clouds';
 import {fitPng} from './photo-size';
 import type {CarModels} from './car-models';
 import {places,type Place,type CaptureState} from './experience-data';
-import {foliageMaterials,finishFoliage,detailLeaves,drawTrees,seasonTrees} from './foliage';
+import {foliageMaterials,finishFoliage,detailLeaves,drawTrees,treeReflection,seasonTrees} from './foliage';
 import {createTreeOcclusion} from './tree-occlusion';
 import {createMotionResolution,type MotionResolution} from './motion-resolution';
 import {createRoomProbes,ROOM_PROBES} from './room-probes';
@@ -151,7 +152,12 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  Object.assign(controls,{enableDamping:true,dampingFactor:.085,minDistance:4,maxDistance:320,minZoom:.45,maxZoom:5,maxPolarAngle:Math.PI/2-.05,minPolarAngle:.025,panSpeed:.8,rotateSpeed:.6,zoomToCursor:true,screenSpacePanning:true,zoomSpeed:.85});
  controls.touches.ONE=T.TOUCH.ROTATE;controls.touches.TWO=T.TOUCH.DOLLY_PAN;controls.target.set(-8,1,9);
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const rig=createCameraRig(camera,controls,reduced);
+ const rig=createCameraRig(camera,controls,reduced),orbit=paceOrbit(controls);
+ // Background preparation is resumable between batches. Never hold scene changes
+ // across this wait, as the next animation frame may need the original scene.
+ const waitForOrbit=async()=>{
+  while(!disposed&&orbit.busy(performance.now()))await new Promise(resolve=>setTimeout(resolve,60));
+ };
 
  // Scene: house, setting and ground.
  const foliage=realistic?foliageMaterials(tier.trees):undefined;let season=initialSunStudy.day,study=initialSunStudy;
@@ -309,10 +315,17 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   // The lamps' glow hangs in mist, rain and falling snow, and faintly in any night's air (mist.ts).
   post.setMist(lies,scene.fog.color,outdoors?r.dusk*Math.max(lies,snowing||raining?1:0,AIR_GLOW.clear):0);}};if(lighting?.reading)mistFor(lighting.reading);}
  // Extreme: the pool mirrors the scene (pool-reflection.ts).
- const mirror=tier.poolMirror&&camera instanceof T.PerspectiveCamera?createPoolReflection(renderer,scene,camera,batches.meshes.filter(b=>materialsOf(b).some(m=>hasShaderFeature(m,'pool-water'))),model.solidWalls):undefined;
+ const poolTrees=tier.poolMirror?treeReflection(scene):undefined;
+ const poolGrass=tier.poolMirror?meadowView(model.root,!!gpu):undefined;
+ const reflect=(lens:T.Camera)=>{
+  const draw=()=>renderer.render(scene,lens);
+  if(!poolTrees||!poolGrass||renderer.shadowMap.needsUpdate){draw();return;}
+  poolTrees.draw(lens,()=>poolGrass.draw(lens,draw));
+ };
+ const mirror=tier.poolMirror&&camera instanceof T.PerspectiveCamera?createPoolReflection(renderer,scene,camera,batches.meshes.filter(b=>materialsOf(b).some(m=>hasShaderFeature(m,'pool-water'))),model.solidWalls,reflect):undefined;
  if(post)perf?.watch(post.passes);
  // Extreme: path tracing takes over the view while the camera rests.
- live=tier.liveTrace&&lighting&&post&&camera instanceof T.PerspectiveCamera?createLiveTrace({renderer,scene,camera,lighting}):undefined;
+ live=tier.liveTrace&&lighting&&post&&camera instanceof T.PerspectiveCamera?createLiveTrace({renderer,scene,camera,lighting,waitForOrbit}):undefined;
  // Light traced while the view moves (move-trace.ts), on the renderer's own device.
  const tracing=gpu&&lighting&&camera instanceof T.PerspectiveCamera?moveTraceAsked(tier.moveTrace):undefined;
  motionTrace=tracing&&lighting&&camera instanceof T.PerspectiveCamera?createMoveTrace({renderer,scene,camera,lighting,asked:tracing,ready:()=>{canvas.dataset.moveTrace='ready';changed();}}):undefined;
@@ -350,8 +363,8 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  invalidate=changed;
  // A finished bake changes the light, not the view: a resting view stays at rest, so it redraws at full resolution with
  // its shading in place and refines from there, instead of dropping to a moving frame first. Extreme's tracer restarts
- // as for any change.
- const relit=()=>{const since=lastChange;probes?.request();changed();if(!live&&performance.now()-since>REST)lastChange=since;};
+ // as for any change, once the fully lit view has refined.
+ const relit=()=>{const since=lastChange;probes?.request();changed();if(performance.now()-since>REST)lastChange=since;};
  const size=()=>{
   const {width,height}=host.getBoundingClientRect();if(!width||!height)return;
   // A running path trace keeps its own resolution; only the canvas's CSS size follows.
@@ -360,8 +373,8 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  };
  const observer=new ResizeObserver(size);observer.observe(host);
  const visibility=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)changed();});visibility.observe(host);
- controls.addEventListener('start',()=>{captures?.stop();rig.cancel();changed();});
- controls.addEventListener('change',()=>{rig.project();changed();});
+ controls.addEventListener('start',()=>{orbit.moved(performance.now());captures?.stop();rig.cancel();changed();});
+ controls.addEventListener('change',()=>{orbit.moved(performance.now());rig.project();changed();});
 
  const fitShadowToView=()=>{
   if(!lighting)return;
@@ -469,6 +482,9 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   }
   if(controls.enabled&&controls.update(delta))moving=true;
   if(moving)changed();
+  // No sky blocker renders or room cube faces in the middle of an orbit.
+  // Keep an already lit view until the next complete bake swaps in.
+  const orbiting=!rig.eyeLevel&&!captures?.active&&!film&&orbit.busy(now);
   if(tier.living&&!reduced&&captures){const to=moving?1:0;if(stir!==to){stir=to>stir?Math.min(1,stir+delta/STIR.rise):Math.max(0,stir-delta/STIR.fall);captures.stir(stir);if(stir>0)needsFrame=true;else changed();}}
   // The figures walk on every frame; the view redraws whole each time, at full resolution, without path tracing.
   if(sims?.group.visible&&!captures?.active){
@@ -489,17 +505,17 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   }
   if(lighting&&baked('sky',()=>lighting.update(camera,now))){post?.reset();needsFrame=true;}
   const motion=!!(captures?.breezing||captures?.recording||film),calm=!motion&&!moving&&now-lastChange>REST;
-  if(!elsewhere){if(bake&&baked('sky bake',()=>bake.update(calm?SKY_BAKE.resting:SKY_BAKE.moving)))relit();if(bounce&&baked('bounce bake',()=>bounce.update()))relit();}
+  if(!elsewhere&&!orbiting){if(bake&&baked('sky bake',()=>bake.update(calm?SKY_BAKE.resting:SKY_BAKE.moving)))relit();if(bounce&&baked('bounce bake',()=>bounce.update()))relit();}
   // While the sky light is baking, a resting view draws once and waits: frames refined before it lands would be thrown
   // away, and the bake finishes sooner without them.
-  const still=!motion&&!moving&&now-lastChange>REST,waiting=!!bake?.baking&&!elsewhere,refine=!!post&&still&&post.accumulated<(waiting?1:tier.refineFrames);
+  const still=calm&&!orbiting&&now-lastChange>REST,waiting=!!bake?.baking&&!elsewhere,refine=!!post&&still&&post.accumulated<(waiting?1:tier.refineFrames);
   // A room's reflection bakes a face a frame in the whole-house view, until all are in. They show only while the camera
   // is in one of the rooms: there the view is drawn again as they land; seen from outside, a new sun's bake changes
   // nothing on screen, and the view rests, refines and hands over to tracing while it runs.
   // After sunset the sun lights nothing, and nothing else casts a shadow: its shadow map is left as it is until the
   // sun's next move (lighting.ts, apply) asks for it again.
   if(lighting&&!(lighting.sun.intensity>0))renderer.shadowMap.needsUpdate=false;
-  if(probes&&post&&level==='exterior'&&!captures?.active&&probes.baking&&!elsewhere&&(calm||probes.near(rig.camera))){const landed=perf?perf.background('room probe',()=>probes.step(rig.camera)):probes.step(rig.camera);if(probes.active||(landed&&rig.eyeLevel)){if(landed)post.reset();needsFrame=true;}}
+  if(probes&&post&&level==='exterior'&&!captures?.active&&probes.baking&&!elsewhere&&!orbiting&&(calm||probes.near(rig.camera))){const landed=perf?perf.background('room probe',()=>probes.step(rig.camera)):probes.step(rig.camera);if(probes.active||(landed&&rig.eyeLevel)){if(landed)post.reset();needsFrame=true;}}
   if(panorama&&still&&!captures?.active){
    const p=rig.camera.position;
    if(Math.abs(p.y-panorama.userData.anchorHeight())>.5||Math.hypot(p.x-panoramaAt.x,p.z-panoramaAt.z)>4){panorama.userData.anchor(p.y);panoramaAt.copy(p);live?.invalidate();}
@@ -598,7 +614,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const precompile=async()=>{
   if(!lighting)return;
   for(const floor of ['upper','exterior'] as const){
-   if(disposed)return;
+   await waitForOrbit();if(disposed)return;
    const shown=new Map<T.Object3D,boolean>();scene.traverse(o=>shown.set(o,o.visible));
    // Not the lamps kept for the path tracer alone (room-lamps.ts, `tracedOnly`): shown here, their twelve spot lights
    // went into a second copy of every lit shader, built in the background and never drawn.
@@ -614,7 +630,8 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  // (post.warm), a mesh at a time. Left to the day the snow first lies, all of it held the page for half a second.
  const winter=async()=>{
   if(!post||!slabs)return;
-  const breath=()=>new Promise(resolve=>setTimeout(resolve,30));
+  const breath=async()=>{await new Promise(resolve=>setTimeout(resolve,30));await waitForOrbit();};
+  await waitForOrbit();if(disposed)return;
   await slabs.prepare(breath);if(disposed)return;
   const meshes:T.Mesh[]=[...slabs.meshes];if(drifts)meshes.push(drifts.mesh);festive?.group.traverse(o=>{if(o instanceof T.Mesh)meshes.push(o);});
   const lights:T.Object3D[]=[];scene.traverse(o=>{if((o as T.Light).isLight)lights.push(o);});
@@ -624,7 +641,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    const hidden:T.Object3D[]=[];for(let a:T.Object3D|null=mesh;a;a=a.parent)if(!a.visible)hidden.push(a);
    const show=(on:boolean)=>{for(const o of hidden)o.visible=on;};
    show(true);const compiled=post.compileAsync(mesh);show(false);
-   await compiled.catch(()=>{});if(disposed)return;
+   await compiled.catch(()=>{});await waitForOrbit();if(disposed)return;
    const lens=rig.camera.clone(),layers=mesh.layers.mask,culled=mesh.frustumCulled;lens.layers.set(WARM);
    for(const o of lights)o.layers.enable(WARM);
    show(true);mesh.frustumCulled=false;mesh.layers.set(WARM);
@@ -645,7 +662,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  // the cars shown, and the light baked again with them in.
  let drawn=()=>{};const firstFrame=new Promise<void>(resolve=>{drawn=resolve;}),WARM=7;
  const addCars=async(loading:Promise<CarModels|undefined>)=>{
-  const models=await loading;if(disposed)return;
+  const models=await loading;await waitForOrbit();if(disposed)return;
   // A car at a time, with a breath between, while the first frame's shaders compile or the view is already in use.
   const group=model.addCars(models),cars=[...group.children],late:T.Mesh[]=[];group.clear();
   for(const car of cars){
@@ -653,18 +670,18 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    late.push(...batchStatic({root:group,states:model.stateCount,apply:model.applyState,rendered:model.rendered}).meshes);
    // Only the batches are drawn; the car they were merged from is let go.
    group.clear();model.setLevel(level,renovations);
-   await new Promise(resolve=>setTimeout(resolve));if(disposed)return;
+   await new Promise(resolve=>setTimeout(resolve));await waitForOrbit();if(disposed)return;
   }
   group.add(...late);group.visible=false;batches.meshes.push(...late);batches.sync(model.stateOf(level,renovations));winterPool();
   const opaque=late.filter(b=>materialsOf(b).every(m=>!m.transparent));
   bake?.add(opaque);bounce?.add(opaque.filter(b=>materialsOf(b).every(m=>!m.alphaTest)),[group]);probes?.add(group);clouds?.shade([group]);snowSurfaces([group]);if(live)addAlbedoOutput(group);
-  await firstFrame;if(disposed)return;
+  await firstFrame;await waitForOrbit();if(disposed)return;
   // Shown for the moment the list is drawn up: three's WebGPU renderer makes nothing ready that is hidden.
   group.visible=true;const made=post?post.compileAsync(group):renderer.compileAsync(group,camera,scene);group.visible=false;await made.catch(()=>{});
   if(post){
    const lights:T.Object3D[]=[];scene.traverse(o=>{if((o as T.Light).isLight)lights.push(o);});
    for(const batch of late){
-    if(disposed)return;
+    await waitForOrbit();if(disposed)return;
     const lens=rig.camera.clone(),shown=batch.visible,layers=batch.layers.mask;lens.layers.set(WARM);
     for(const o of lights)o.layers.enable(WARM);
     group.visible=batch.visible=true;batch.frustumCulled=false;batch.layers.set(WARM);
@@ -674,7 +691,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
     await new Promise(resolve=>setTimeout(resolve,30));
    }
   }
-  if(disposed)return;
+  await waitForOrbit();if(disposed)return;
   group.visible=true;applyState();probes?.request(true);
   // Tests can read that the cars are in.
   canvas.dataset.cars='shown';
@@ -779,7 +796,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   dispose:()=>{
    disposed=true;motionTrace?.dispose();screen?.dispose();snowfall?.dispose();rainfall?.dispose();smoke?.dispose();vapour?.dispose();wet.value=0;slabs?.dispose();drifts?.dispose();festive?.dispose();cancelAnimationFrame(frame);touches();perf?.dispose();occlusion?.dispose();steer?.dispose();probes?.dispose();window.removeEventListener('keydown',walkDown);window.removeEventListener('keyup',walkUp);window.removeEventListener('blur',walkBlur);window.removeEventListener('blur',away);window.removeEventListener('focus',back);clearTimeout(sunSettle);clearTimeout(cloudSettle);captures?.dispose();live?.dispose();mirror?.dispose();observer.disconnect();visibility.disconnect();controls.dispose();
    canvas.removeEventListener('webglcontextlost',lost);canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointerup',up);canvas.removeEventListener('pointercancel',up);canvas.removeEventListener('wheel',wheel);canvas.removeEventListener('keydown',key);
-   meadow.dispose();bake?.dispose();bounce?.dispose();clouds?.dispose();grass?.dispose();post?.dispose();lighting?.dispose();textures?.dispose();environment?.dispose();
+   meadow.dispose();poolTrees?.dispose();poolGrass?.dispose();bake?.dispose();bounce?.dispose();clouds?.dispose();grass?.dispose();post?.dispose();lighting?.dispose();textures?.dispose();environment?.dispose();
    const geometries=new Set<T.BufferGeometry>(),materials=new Set<T.Material>();
    scene.traverse(o=>{if(o instanceof T.Mesh||o instanceof T.Line){geometries.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material])materials.add(m);}if(o instanceof T.Mesh&&o.customDepthMaterial)materials.add(o.customDepthMaterial);});
    geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());

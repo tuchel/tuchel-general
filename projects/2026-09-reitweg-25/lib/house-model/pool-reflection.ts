@@ -70,7 +70,7 @@ export function wallCoversPool(camera:T.PerspectiveCamera,pool:T.Box3,wall:T.Mes
  }
  return true;
 }
-export function createPoolReflection(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.PerspectiveCamera,water:T.Object3D[],walls:T.Mesh[]=[]){
+export function createPoolReflection(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.PerspectiveCamera,water:T.Object3D[],walls:T.Mesh[]=[],draw=(lens:T.Camera)=>renderer.render(scene,lens)){
  const target=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,samples:2});
  const mirror=new T.PerspectiveCamera();
  const textureMatrix=new T.Matrix4(),uniforms={uMirror:{value:target.texture},uMirrorMatrix:{value:textureMatrix},uMirrorReady:{value:0},uMirrorRipple:{value:new T.Vector2(POOL_MIRROR.ripple,POOL_MIRROR.ripple)}};
@@ -98,7 +98,7 @@ export function createPoolReflection(renderer:T.WebGLRenderer,scene:T.Scene,came
   }});
  }
  const visible=()=>{
-  projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);frustum.setFromProjectionMatrix(projection);
+  projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);frustum.setFromProjectionMatrix(projection,camera.coordinateSystem);
   return water.some(o=>o.visible)&&frustum.intersectsBox(box)&&camera.position.y>POOL_MIRROR.level&&!walls.some(wall=>wallCoversPool(camera,box,wall));
  };
  // The ripples reach `ripple` of the whole view to either side, so the image keeps that much around the pool.
@@ -119,7 +119,7 @@ export function createPoolReflection(renderer:T.WebGLRenderer,scene:T.Scene,came
    aim();turn=1;
    const shown=water.map(o=>o.visible),previous=renderer.getRenderTarget(),autoUpdate=renderer.shadowMap.autoUpdate;
    water.forEach(o=>{o.visible=false;});renderer.shadowMap.autoUpdate=false;
-   try{renderer.setRenderTarget(target);renderer.clear();renderer.render(scene,mirror);}
+   try{renderer.setRenderTarget(target);renderer.clear();draw(mirror);}
    finally{renderer.setRenderTarget(previous);renderer.shadowMap.autoUpdate=autoUpdate;water.forEach((o,i)=>{o.visible=shown[i];});}
    uniforms.uMirrorReady.value=1;return true;
   },

@@ -96,7 +96,7 @@ export function sceneCache(){
 /** `instances`: instanced meshes without a projected surface stay instanced (the WebGPU tracer traces instances; the
  * WebGL tracer and GLB export need them flattened). `cache`: keep conversions for the next call (sceneCache); the
  * returned dispose then frees only the scene, and the cache its contents. `leave`: meshes to leave out. */
-export async function photographicScene(source:T.Scene,environment:T.Texture,signal:AbortSignal,progress:(text:string)=>void,options:{maxDistance?:number;origin?:T.Vector3;sunScale?:number;instances?:boolean;cache?:SceneCache;leave?:(mesh:T.Mesh)=>boolean;/** The view's eye, for which lamps are taken (copyLights). */eye?:T.Vector3}={}){
+export async function photographicScene(source:T.Scene,environment:T.Texture,signal:AbortSignal,progress:(text:string)=>void,options:{maxDistance?:number;origin?:T.Vector3;sunScale?:number;instances?:boolean;cache?:SceneCache;waitForOrbit?:()=>Promise<void>;leave?:(mesh:T.Mesh)=>boolean;/** The view's eye, for which lamps are taken (copyLights). */eye?:T.Vector3}={}){
  const cache=options.cache,scene=new T.Scene(),geometries:T.BufferGeometry[]=[],textures:T.Texture[]=[];
  const materials=cache?.materials??new Map<T.Material,{material:T.Material;ready:boolean}>(),converted=cache?.textures??new Map<T.Texture,Maps>();
  scene.environment=environment;scene.background=environment;
@@ -139,7 +139,10 @@ export async function photographicScene(source:T.Scene,environment:T.Texture,sig
  const pause=async()=>{
   if(performance.now()-slice<8)return;
   if(signal.aborted)throw new DOMException('Cancelled','AbortError');
-  await new Promise(r=>setTimeout(r,0));slice=performance.now();
+  await new Promise(r=>setTimeout(r,0));
+  if(options.waitForOrbit)await options.waitForOrbit();
+  if(signal.aborted)throw new DOMException('Cancelled','AbortError');
+  slice=performance.now();
  };
  /** Tangents along the texture's u direction, square to each vertex normal: the tracers read them for normal maps.
   * A face without texture coordinates gets none (zero), which both tracers take as no normal map. */
