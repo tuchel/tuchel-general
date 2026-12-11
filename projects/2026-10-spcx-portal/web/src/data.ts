@@ -273,6 +273,7 @@ const CLOSES = `
 2026-12-07 128.20
 2026-12-08 135.13
 2026-12-09 137.98
+2026-12-10 139.22
 `;
 
 /** `intraday` marks a price taken during the session, before the close. */
