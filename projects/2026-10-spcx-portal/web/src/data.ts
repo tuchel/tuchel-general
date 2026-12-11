@@ -48,6 +48,7 @@ export const SRC = {
   hsbcNov: { label: 'TradingView (Benzinga), analyst actions: HSBC Hold, $150, Nov 20, 2026', url: 'https://www.tradingview.com/news/tradingview:0ea8dbf3599d0:0-jefferies-initiates-coverage-of-spacex-at-buy-sets-price-target-at-210/' },
   crInit: { label: 'TIKR, China Renaissance initiates SpaceX at Buy, $194.20, Nov 5, 2026', url: 'https://www.tikr.com/blog/could-spacex-actually-climb-52-or-is-china-renaissance-totally-wrong' },
   susqInit: { label: 'CoinGape, Susquehanna initiates SpaceX at Neutral, $170, Jun 23, 2026', url: 'https://coingape.com/news/stocks/spacex-stock-gets-neutral-rating-with-170-target-as-shares-fall-below-debut-price/' },
+  cfraDec: { label: 'MarketBeat, SpaceX upgraded to Buy at CFRA, $175 target (research note Wednesday Dec 9), Dec 10, 2026', url: 'https://www.marketbeat.com/instant-alerts/analyst-spacex-nasdaq-spcx-upgraded-to-buy-at-cfra-2026-12-10/' },
   bnpInit: { label: 'MarketBeat, SpaceX stock picked up by analysts at BNP Paribas Exane (Underperform, $100), Dec 9, 2026', url: 'https://www.marketbeat.com/instant-alerts/analyst-spacex-nasdaq-spcx-stock-picked-up-by-analysts-at-bnp-paribas-exane-2026-12-09/' },
   lockupEnd: { label: 'TipRanks, Why SpaceX stock is rising ahead of final 180-day lockup expiration today, Dec 8, 2026', url: 'https://www.tipranks.com/news/why-spacex-stock-spcx-is-rising-ahead-of-final-180-day-lockup-expiration-today' },
   macquarieDec: { label: 'Quiver Quantitative, New analyst forecast: SPCX given $265 price target (Macquarie, Paul Golding), Dec 7, 2026', url: 'https://quiverquant.com/news/New+Analyst+Forecast:+$SPCX+Given+$265+Price+Target' },
@@ -271,6 +272,8 @@ const CLOSES = `
 2026-12-04 132.01
 2026-12-07 128.20
 2026-12-08 135.13
+2026-12-09 137.98
+2026-12-10 139.22
 `;
 
 /** `intraday` marks a price taken during the session, before the close. */
@@ -327,7 +330,7 @@ export const FIRMS: Firm[] = [
   { firm: 'Evercore ISI', rating: 'Outperform', points: [pt('2026-07-14', 230, SRC.evercoreInit), pt('2026-10-16', 275, SRC.evercoreOct)] },
   { firm: 'Wedbush', rating: 'Outperform', points: [pt('2026-07-01', 190, SRC.wedbushInit, { horizon: '2027-07-01' })] },
   { firm: 'Piper Sandler', rating: 'Neutral', points: [pt('2026-07-16', 156, SRC.piperInit), pt('2026-08-05', 140, SRC.piperAug), pt('2026-10-21', 140, SRC.piperOct)] },
-  { firm: 'CFRA', rating: 'Sell', points: [pt('2026-06-12', 115, SRC.cfraInit), pt('2026-11-17', 115, SRC.cfraNov)] },
+  { firm: 'CFRA', rating: 'Buy', points: [pt('2026-06-12', 115, SRC.cfraInit), pt('2026-11-17', 115, SRC.cfraNov), pt('2026-12-09', 175, SRC.cfraDec)] },
   { firm: 'Phillip Securities', rating: 'Buy', points: [pt('2026-10-20', 75, SRC.phillipQ3), pt('2026-10-23', 250, SRC.phillipQ3)] },
   { firm: 'Argus', rating: 'Buy', points: [pt('2026-08-07', 160, SRC.argusAug)] },
   { firm: 'China Renaissance', rating: 'Buy', points: [pt('2026-11-05', 194.2, SRC.crInit)] },

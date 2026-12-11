@@ -271,7 +271,8 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  {const resin=material('#f2f1ec','#ecebe5',.16);resin.name='garage-resin';poly([[116,535],[475,573],[461,668],[367,671],[350,790],[106,766]].map(([x,z])=>p(x,z)),.02,.165,resin,ground).name='garage-resin-floor';}
  const linkOutline=[[459,574],[811,574],[811,672],[367,671],[370,647],[449,646]].map(([x,z])=>p(x,z));poly(linkOutline,.16,0,m.tile,ground,'courtyard');
  facade(ground,p(478,574),p(811,574),[{from:.05,to:.49,sill:0,head:2.3,kind:'oak'},{from:.52,to:1.54,sill:0,head:2.3,kind:'oak'},{from:1.6,to:2,sill:0,head:2.3,kind:'fixed'},{from:2,to:4.2,sill:0,head:2.3,kind:'fixed'},{from:4.2,to:6.41,sill:0,head:2.3,kind:'fixed'},{from:6.41,to:8.7,sill:0,head:2.3,kind:'lift',slides:'to'}],'courtyard');
- facade(ground,p(464,667),p(811,667),[{from:6.9,to:8.9,sill:0,head:1.9}],'courtyard');
+ // The courtyard door matches the entrance glazing opposite: a 2.30 m two-leaf lift-and-slide door (James, Dec 2026).
+ facade(ground,p(464,667),p(811,667),[{from:6.9,to:8.9,sill:0,head:2.3,kind:'lift'}],'courtyard');
  facade(ground,p(93,766),p(49,1208),[{from:3.05,to:4.2,sill:0,head:2.2},{from:5,to:5.9,sill:1,head:2.15},{from:9.1,to:10,sill:1,head:2.15}],'guest');
  facade(ground,p(367,671),p(316,1228),[{from:4.45,to:7.15,sill:0,head:2.3,kind:'lift'},{from:10.1,to:12.9,sill:0,head:2.3,kind:'lift'}],'guest');
  facade(ground,p(49,1208),p(316,1228),[],'guest');
@@ -408,6 +409,17 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
   for(const [y,h] of [[0,.07],[H-.05,.05],...[.18,.365,.552,.75].map(k=>[k*H-.0125,.025])])pane(z1,z2,y0+y,h,.045,m.dark);
   pane(z1+f,z1+f+.2/PLAN_SCALE,y0+.4*H,.33,.06,m.dark);
   for(const d of [-1,1]){const lever=passable(box(basement,p(x,0)[0]+d*.045,y0+1.02,p(0,z1+f+.05/PLAN_SCALE)[1],.022,.022,.12,m.dark));lever.name='wine-door-lever';}}
+ // The hobby room's door off the Diele (owner photograph from the room's east end, December 2026): the same black steel
+ // glazed leaf as the wine cellar's, two columns of four panes, filling the opening in the room's north wall under a
+ // plaster head, its lever on the west side. Pane rows are read from the photograph.
+ {const z=669,x1=1011,x2=1051,H=2.08,y0=-2.3,f=.05/PLAN_SCALE,mid=(x1+x2)/2;
+  const pane=(xa:number,xb:number,y:number,h:number,t:number,mat:T.Material)=>{const o=wall(basement,xa,z,xb,z,h,y,mat);o.scale.z=t;return passable(o);};
+  wall(basement,x1,z,x2,z,BASEMENT_WALL-H,y0+H);
+  pane(x1,x2,y0,H,.012,glass);
+  for(const [a,b] of [[x1,x1+f],[x2-f,x2],[mid-.0125/PLAN_SCALE,mid+.0125/PLAN_SCALE]])pane(a,b,y0,H,.045,m.dark);
+  for(const [y,h] of [[0,.07],[H-.05,.05],...[.25,.5,.75].map(k=>[k*H-.0125,.025])])pane(x1,x2,y0+y,h,.045,m.dark);
+  pane(x1+f,x1+f+.2/PLAN_SCALE,y0+.4*H,.33,.06,m.dark);
+  for(const d of [-1,1]){const lever=passable(box(basement,p(x1+f+.05/PLAN_SCALE,0)[0],y0+1.02,p(0,z)[1]+d*.045,.12,.022,.022,m.dark));lever.name='hobby-door-lever';}}
  // The flight down, under the flight up and against the same wall (owner photographs, December 2026): a deep square oak
  // landing one step below the hall in the corner of the kitchen and WC walls, entered from the hall, then twelve open oak
  // treads between a flat steel plate on the wall and a deep one on the open side, down to the Diele. Basement sheet
@@ -753,6 +765,8 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  {const corner=(x:number,z:number)=>{const q=p(x,z);return new T.Vector2(q[0],-q[1]);},[bx0,bz0,bx1,bz1]=MAIN_BASEMENT,[x0,z0,x1,z1]=HALL_WELL;
   const shape=new T.Shape([corner(bx0,bz0),corner(bx1,bz0),corner(bx1,bz1),corner(bx0,bz1)]);shape.holes.push(new T.Path([corner(x0,z0),corner(x1,z0),corner(x1,z1),corner(x0,z1)]));
   const geo=new T.ExtrudeGeometry(shape,{depth:.015,bevelEnabled:false});geo.rotateX(-Math.PI/2);const under=add(geo,m.plaster,ceilings);under.position.y=-.05;under.name='basement-ceiling';under.castShadow=false;}
+ // The hobby room's duct and spots hang from the basement ceiling and lift off with it (hobby-room.ts).
+ {const overhead=basement.getObjectByName('hobby-room-ceiling-fixtures');if(overhead){root.updateMatrixWorld(true);ceilings.attach(overhead);}}
  // The garage's ceiling-hung openers and tracks hide with the room ceilings in the ground-floor view (garage-fitout.ts).
  {const hung:T.Object3D[]=[];ground.traverse(o=>{if(o.userData.underCeiling)hung.push(o);});if(hung.length){ground.updateMatrixWorld(true);for(const o of hung)ceilings.attach(o);}}
  // The sauna's ceiling hides with the room ceilings in the ground-floor view.
