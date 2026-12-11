@@ -41,7 +41,7 @@ for(const [i,room] of rooms.entries()){
 // The garage reflects itself too, so the cars' paint shows the garage rather than the sky: its box holds both cars.
 {const at=rooms.findIndex(r=>r.id==='garage');assert(at>=0,'the garage has a reflection');
  const {planPoint}=await import('../tmp/room-probes-check/site-data.mjs'),box=boxes[at].box;
- for(const [x,z] of [[257,603],[247,711]]){const [px,pz]=planPoint(x,z);assert(box.containsPoint(new T.Vector3(px,1,pz)),`a car at plan ${x},${z} stands in the garage's box`);}}
+ for(const [x,z] of [[257,603],[215,714]]){const [px,pz]=planPoint(x,z);assert(box.containsPoint(new T.Vector3(px,1,pz)),`a car at plan ${x},${z} stands in the garage's box`);}}
 // A clear coat (car paint) reflects the room, or as little sky as the base reflection does indoors.
 {const probes=fs.readFileSync('lib/house-model/room-probes.ts','utf8'),sky=fs.readFileSync('lib/house-model/sky-visibility.ts','utf8');
  assert(/#ifdef USE_CLEARCOAT\n\s*clearcoatRadiance=textureLod\(uRoomMaps,/.test(probes),'the clear coat reads the room map');
