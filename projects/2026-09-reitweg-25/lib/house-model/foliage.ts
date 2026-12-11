@@ -530,6 +530,56 @@ export function drawTrees(root:T.Object3D,cameras:T.Camera[],pixel:number,eye:T.
  return {drawn,farDrawn,lod:lodDrawn,hidden:left};
 }
 
+/**
+ * The main tree list includes anything the pool could reflect. Only a small
+ * subset belongs in the cropped mirror. Keep its instance streams independent
+ * since WebGPU can synchronize a buffer just once per animation frame.
+ * Use only after drawTrees and never while a shadow map needs refreshing.
+ */
+export function treeReflection(root:T.Object3D){
+ const clip=new T.Frustum(),projection=new T.Matrix4(),bound=new T.Sphere();
+ const copies=new Map<T.InstancedMesh,T.InstancedMesh>(),hidden:T.InstancedMesh[]=[],keep:number[]=[];
+ const show=(set:TreeSet,source:T.InstancedMesh,indices:number[])=>{
+  if(!source.visible||!source.parent||!indices.length)return;
+  keep.length=0;
+  for(let i=0;i<indices.length;i++){
+   const k=indices[i];
+   if(clip.intersectsSphere(bound.set(set.centres[k],set.radii[k])))keep.push(i);
+  }
+  if(keep.length===indices.length)return;
+  hidden.push(source);source.visible=false;
+  if(!keep.length)return;
+  let part=copies.get(source);
+  if(!part){
+   part=new T.InstancedMesh(source.geometry,source.material,source.instanceMatrix.count);
+   part.name=source.name;part.frustumCulled=false;part.matrixAutoUpdate=false;
+   if(source.instanceColor)part.instanceColor=new T.InstancedBufferAttribute(new Float32Array(source.instanceColor.count*3),3);
+   copies.set(source,part);
+  }
+  part.receiveShadow=source.receiveShadow;part.material=source.material;part.layers.mask=source.layers.mask;
+  part.matrix.copy(source.matrix);part.matrixWorld.copy(source.matrixWorld);part.count=keep.length;
+  for(let i=0;i<keep.length;i++){
+   part.instanceMatrix.copyAt(i,source.instanceMatrix,keep[i]);
+   if(part.instanceColor&&source.instanceColor)part.instanceColor.copyAt(i,source.instanceColor,keep[i]);
+  }
+  part.instanceMatrix.needsUpdate=true;if(part.instanceColor)part.instanceColor.needsUpdate=true;
+  source.parent.add(part);
+ };
+ return {
+  draw(camera:T.Camera,render:()=>void){
+   clip.setFromProjectionMatrix(projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse),camera.coordinateSystem);
+   try{
+    for(const set of treeLists.get(root)??[])for(const [source,indices] of set.order)show(set,source,indices);
+    render();
+   }finally{
+    for(const source of hidden){copies.get(source)?.removeFromParent();source.visible=true;}
+    hidden.length=0;
+   }
+  },
+  dispose(){for(const m of copies.values())m.dispose();copies.clear();},
+ };
+}
+
 /** A clipped garden hedge: a solid, gently lumpy body, with leaf cards in the detailed model. */
 export function buildHedge(runs:[T.Vector2Like,T.Vector2Like][],options:{width:number;height:number;inset:number;needles?:boolean},materials?:FoliageMaterials){
  const group=new T.Group();group.name='three-sided-garden-boundary-hedge';

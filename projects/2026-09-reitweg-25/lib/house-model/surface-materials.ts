@@ -106,10 +106,17 @@ const weatherCode:Record<Weathering,string>={
    float damp=(1.0-smoothstep(0.04,${f(WEATHER.damp)}*(0.55+0.9*weatherNoise(vec2(along*1.7,2.0))),up))*step(-0.3,up)*wall;
    surfaceAlbedo*=mix(vec3(1.0),vec3(${f(WEATHER.dampShade)},${f(WEATHER.dampShade*1.03)},${f(WEATHER.dampShade)}),damp);surfaceWeather=-0.12*damp+0.05*silver;
    surfaceAlbedo*=1.0-0.2*uWet*wall;surfaceWeather-=0.2*uWet*wall;}`,
- roof:`{float lichen=smoothstep(0.6,0.78,weatherFbm(vSurfacePos.xz*4.3+vSurfacePos.y*1.7));
-   surfaceAlbedo=mix(surfaceAlbedo,vec3(0.42,0.44,0.36),${f(WEATHER.lichen)}*lichen);
-   float run=weatherNoise(vec2(dot(vSurfacePos,surfaceTU)*5.0,dot(vSurfacePos,surfaceTV)*0.3));
-   surfaceAlbedo*=1.0-0.05*smoothstep(0.55,0.9,run);surfaceWeather=0.06*lichen;
+ // Bound wear relative to the tile itself. Mixing even 5% pale paint into dark
+ // slate raised a typical tile's green channel by 42%. Use roof-plane metres so
+ // the pattern cannot shear into diagonal bands on a pitch.
+ roof:`{float wear=1.0-smoothstep(${f(RELIEF.near)},${f(RELIEF.far)},distance(cameraPosition,vSurfacePos));
+   if(wear>0.0){
+    vec2 plane=vec2(dot(vSurfacePos,surfaceTU),dot(vSurfacePos,surfaceTV));
+    float lichen=wear*smoothstep(0.6,0.78,weatherFbm(plane*4.3));
+    surfaceAlbedo*=1.0+vec3(0.95,1.0,0.8)*${f(WEATHER.lichen)}*lichen;
+    float run=weatherNoise(plane*vec2(5.0,0.3));
+    surfaceAlbedo*=1.0-0.03*wear*smoothstep(0.55,0.9,run);surfaceWeather=0.03*lichen;
+   }
    surfaceAlbedo*=1.0-0.22*uWet;surfaceWeather-=0.45*uWet;}`,
  paving:`{float flat_=smoothstep(0.6,0.9,abs(surfaceN0.y));
    float blotch=weatherFbm(vSurfacePos.xz*0.42);surfaceAlbedo*=mix(1.0,1.0-${f(WEATHER.blotch)}+${f(WEATHER.blotch*2)}*blotch,flat_);
@@ -139,11 +146,13 @@ function weatherNodes(tsl:any,weather:Weathering,at:{p:any;n:any;tu:any;tv:any;a
   albedo=albedo.mul(mix(vec3(1),vec3(WEATHER.dampShade,WEATHER.dampShade*1.03,WEATHER.dampShade),damp)).mul(float(1).sub(rain.mul(.2).mul(wall)));
   rough=damp.mul(-.12).add(silver.mul(.05)).sub(rain.mul(.2).mul(wall));
  }else if(weather==='roof'){
-  const lichen=smoothstep(.6,.78,fbm(p.xz.mul(4.3).add(p.y.mul(1.7)))).toVar();
-  albedo=mix(albedo,vec3(.42,.44,.36),lichen.mul(WEATHER.lichen));
-  const run=noise(vec2(dot(p,tu).mul(5),dot(p,tv).mul(.3)));
-  albedo=albedo.mul(float(1).sub(smoothstep(.55,.9,run).mul(.05))).mul(float(1).sub(rain.mul(.22)));
-  rough=lichen.mul(.06).sub(rain.mul(.45));
+  const wear=wgslFn(`fn roofWear(plane:vec2<f32>,rangeM:f32)->vec2<f32>{
+   let fade=1.0-smoothstep(${f(RELIEF.near)},${f(RELIEF.far)},rangeM);
+   if(fade<=0.0){return vec2<f32>(0.0);}
+   return fade*vec2<f32>(smoothstep(0.6,0.78,weatherFbm(plane*4.3)),smoothstep(0.55,0.9,weatherNoise(plane*vec2<f32>(5.0,0.3))));
+  }`,[code])({plane:vec2(dot(p,tu),dot(p,tv)),rangeM:tsl.length(tsl.cameraPosition.sub(p))}).toVar();
+  albedo=albedo.mul(vec3(.95,1,.8).mul(WEATHER.lichen).mul(wear.x).add(1)).mul(float(1).sub(wear.y.mul(.03))).mul(float(1).sub(rain.mul(.22)));
+  rough=wear.x.mul(.03).sub(rain.mul(.45));
  }else{
   const flat=smoothstep(.6,.9,abs(n.y)).toVar(),blotch=fbm(p.xz.mul(.42)).toVar(),stain=smoothstep(.6,.88,fbm(p.xz.mul(1.9).add(11))).toVar();
   const puddles=wgslFn('fn wetPatches(p:vec2<f32>,rain:f32)->f32{if(rain<=0.0){return 0.0;}return smoothstep(0.42,0.6,weatherFbm(p*0.55+5.0));}',[code]);

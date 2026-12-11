@@ -21,7 +21,7 @@ const ORIGIN=new T.Vector3(-5,0,8),REACH=120;
  * changed (photographic-scene.ts) and hands the same tracer the new scene, whose unchanged meshes keep their
  * ray-tracing trees. The tracer samples at the screen's CSS resolution, a quarter of a Retina screen's pixels; the
  * viewer blends its image in through the same finish as the live view (post.ts). */
-export function createLiveTrace(options:{renderer:T.WebGLRenderer;scene:T.Scene;camera:T.PerspectiveCamera;lighting:Lighting}){
+export function createLiveTrace(options:{renderer:T.WebGLRenderer;scene:T.Scene;camera:T.PerspectiveCamera;lighting:Lighting;waitForOrbit?:()=>Promise<void>}){
  const {renderer,scene,camera,lighting}=options;
  type Prepared={gpu:WebGPUTracer;local:{scene:T.Scene;dispose:()=>void};environment:T.Texture};
  let prepared:Prepared|undefined,abort:AbortController|undefined,cache:SceneCache|undefined;
@@ -41,11 +41,16 @@ export function createLiveTrace(options:{renderer:T.WebGLRenderer;scene:T.Scene;
   let local:Prepared['local']|undefined,environment:T.Texture|undefined;
   try{
    const {photographicScene,sceneCache,tracedLampsKey}=await import('./photographic-scene');lampsOf=tracedLampsKey;
-   if(controller.signal.aborted)return;
+   await options.waitForOrbit?.();if(controller.signal.aborted)return;
+   const generationAtStart=generation;
    cache??=sceneCache();environment=await sky();
-   local=await photographicScene(scene,environment,controller.signal,()=>{},{maxDistance:REACH,origin:ORIGIN,sunScale:lighting.sunThroughClouds,instances:true,cache,eye:camera.position.clone()});
-   lampKey=tracedLampsKey(scene,camera.position);
+   // Conversion can span several gestures. Remember the lights we actually
+   // copied so step() can relight for the new view before the first sample.
+   const eye=camera.position.clone();
+   local=await photographicScene(scene,environment,controller.signal,()=>{},{waitForOrbit:options.waitForOrbit,maxDistance:REACH,origin:ORIGIN,sunScale:lighting.sunThroughClouds,instances:true,cache,eye});
+   await options.waitForOrbit?.();
    if(controller.signal.aborted)throw cancelled();
+   lampKey=tracedLampsKey(scene,eye);
    if(prepared){
     // The same tracer takes the new scene.
     const p=prepared;
@@ -61,7 +66,7 @@ export function createLiveTrace(options:{renderer:T.WebGLRenderer;scene:T.Scene;
     if(!gpu){unavailable=true;throw new Error('no WebGPU tracer');}
     prepared={gpu,local,environment};
    }
-   sceneStale=false;lightStale=false;cameraStale=true;abort=undefined;
+   sceneStale=false;lightStale=generation!==generationAtStart;cameraStale=true;abort=undefined;
   }catch(error){
    local?.dispose();environment?.dispose();
    if(!controller.signal.aborted&&!unavailable)console.warn('Live path tracing',error);

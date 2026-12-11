@@ -12,8 +12,10 @@ const viewer=fs.readFileSync('lib/house-model/viewer.ts','utf8');
 // wait while away.
 assert(/addEventListener\('blur',away\)/.test(viewer)&&/addEventListener\('focus',back\)/.test(viewer),'focus is followed');
 assert(/!interfaceOpen&&!elsewhere&&now-lastChange>LIVE_TRACE\.rest/.test(viewer),'tracing waits while away');
-assert(/if\(!elsewhere\)\{if\(bake&&baked\('sky bake',\(\)=>bake\.update\(calm\?SKY_BAKE\.resting:SKY_BAKE\.moving\)\)\)relit\(\);if\(bounce&&baked\('bounce bake',\(\)=>bounce\.update\(\)\)\)relit\(\);\}/.test(viewer),'bakes wait while away');
+assert(/if\(!elsewhere&&!orbiting\)\{if\(bake&&baked\('sky bake',\(\)=>bake\.update\(calm\?SKY_BAKE\.resting:SKY_BAKE\.moving\)\)\)relit\(\);if\(bounce&&baked\('bounce bake',\(\)=>bounce\.update\(\)\)\)relit\(\);\}/.test(viewer),'bakes wait during aerial navigation and while away');
 
+assert(viewer.includes('!elsewhere&&!orbiting&&(calm||probes.near(rig.camera))'),'room reflections leave orbit frames free');
+assert(viewer.includes('await waitForOrbit()')&&viewer.includes('paceOrbit(controls)'),'warmup yields to orbit gestures');
 // 2. After a renovation, floor or sun change the sky light re-bakes. A resting view draws once and waits for it rather
 // than refining frames the bake will replace; the bake takes more directions a frame at rest than in motion; and when a
 // bake lands on a resting view, the view stays at rest (full resolution, no moving frame in between).
@@ -21,7 +23,7 @@ const sky=fs.readFileSync('lib/house-model/sky-visibility.ts','utf8'),bakeRates=
 assert(bakeRates&&+bakeRates[1]>=4&&+bakeRates[2]>+bakeRates[1]&&+bakeRates[2]<=32,'more sky directions a frame at rest than in motion');
 assert(/get baking\(\)\{return step>=0;\}/.test(sky),'the bake says when it is under way');
 assert(/waiting=!!bake\?\.baking&&!elsewhere,refine=!!post&&still&&post\.accumulated<\(waiting\?1:tier\.refineFrames\)/.test(viewer),'a resting view draws once while the sky bakes');
-assert(/const relit=\(\)=>\{const since=lastChange;probes\?\.request\(\);changed\(\);if\(!live&&performance\.now\(\)-since>REST\)lastChange=since;\};/.test(viewer),'a landed bake refreshes room reflections and leaves a resting view at rest');
+assert(/const relit=\(\)=>\{const since=lastChange;probes\?\.request\(\);changed\(\);if\(performance\.now\(\)-since>REST\)lastChange=since;\};/.test(viewer),'a landed bake refreshes room reflections and leaves a resting view at rest');
 
 // 6. Motion: a lower resolution while the view moves, full resolution the moment it rests; computers only.
 for(const q of ['extreme','detailed'])assert(tiers[q].motionScale>=.6&&tiers[q].motionScale<1,`${q} draws moving frames at ${tiers[q].motionScale}×`);
