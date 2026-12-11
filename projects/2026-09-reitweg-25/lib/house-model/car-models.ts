@@ -10,9 +10,11 @@ export const CAR_MODELS={
 } as const;
 type CarModel=(typeof CAR_MODELS)[keyof typeof CAR_MODELS];
 export type CarModels={modelY?:T.Object3D;porsche?:T.Object3D};
-/** The cars parked in the garage, and their bays (owner, 2026-12-10: the 911 is hidden for now and the Model Y takes its
- * north bay). Add 'porsche' back with a bay to show it again. */
-export const PARKED:{car:keyof CarModels;bay:[number,number]}[]=[{car:'modelY',bay:[257,603]}];
+/** The cars parked in the garage, and their bays. The 911 is hidden for now (owner, 2026-12-10). The Model Y parks
+ * nose-in through the south door, its tail about 0.5 m inside it (owner, 2026-12-11): the north door is only about
+ * 1.1 m from its centre line to the north wall, too tight for the Model Y's doors, and the shoe shelves stand beyond it.
+ * Add 'porsche' back with a bay to show it again. */
+export const PARKED:{car:keyof CarModels;bay:[number,number]}[]=[{car:'modelY',bay:[215,714]}];
 
 /** Plain float attributes in place of quantized ones: the batching and the path tracer read floats. */
 function floats(geometry:T.BufferGeometry){

@@ -55,6 +55,20 @@ for(const car of cars.children){const {length,width,height,wheelbase}=car.userDa
  for(const [got,want,what] of [[size.x,length,'length'],[size.z,width,'width'],[size.y+body.geometry.boundingBox.min.y,height,'height']])assert(Math.abs(got-want)<.01,`${car.name} ${what} ${got.toFixed(3)} ≠ ${want}`);
  const axles=[...new Set(car.children.filter(c=>c.name==='car-wheel').map(w=>w.position.x.toFixed(4)))].map(Number);assert(Math.abs(Math.abs(axles[0]-axles[1])-wheelbase)<1e-6,`${car.name} wheelbase`);}
 assert(cars.getObjectByName('Tesla Model Y Performance')&&!cars.getObjectByName('Porsche 911 Carrera GTS'),'a Tesla Model Y Performance, the 911 hidden for now');
+// The parked car stands just inside the south door, clear of the shoe shelves and with room to open its doors on both
+// sides (owner, 2026-12-11): no shelf corner inside the car's own box, its tail within 0.8 m of the door, and at least
+// 0.5 m from the car's widest point to the north wall and the south wall.
+{const car=cars.children[0],inv=car.matrixWorld.clone().invert(),local=new T.Box3();
+ car.traverse(o=>{if(o.isMesh){o.geometry.computeBoundingBox();local.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld.clone().premultiply(inv)));}});
+ model.root.getObjectByName('garage-shoe-shelves').traverse(o=>{if(!o.isMesh)return;const b=o.geometry.boundingBox??(o.geometry.computeBoundingBox(),o.geometry.boundingBox);
+  for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z])assert(!local.containsPoint(new T.Vector3(x,y,z).applyMatrix4(o.matrixWorld).applyMatrix4(inv)),`the parked car clears the shoe shelves (${o.name})`);});
+ const [wx,wz]=p(116,535),[sx,sz]=p(93,766),door=new T.Vector3(wx+(sx-wx)*.796,0,wz+(sz-wz)*.796),tail=new T.Vector3(local.min.x,0,0).applyMatrix4(car.matrixWorld);tail.y=0;
+ assert(tail.distanceTo(door)<1.25,`the car's tail stands just inside the south door (${tail.distanceTo(door).toFixed(2)} m from its outer line)`);
+ // Side clearances, square to the car: the north wall's inner face (0.345 m inside its line) and the south wall's (0.09 m).
+ const side=(a,b,inset,edge)=>{const [ax,az]=p(...a),[bx,bz]=p(...b),len=Math.hypot(bx-ax,bz-az),nx=-(bz-az)/len,nz=(bx-ax)/len,c=car.position;
+  const dist=Math.abs((c.x-ax)*nx+(c.z-az)*nz)-inset;return dist-edge;};
+ const half=Math.max(-local.min.z,local.max.z);
+ for(const [name,a,b,inset] of [['north',[116,535],[475,573],.345],['south',[106,766],[350,790],.09]]){const gap=side(a,b,inset,half);assert(gap>.5,`${gap.toFixed(2)} m between the car and the ${name} wall`);}}
 assert(model.root.getObjectByName('guest-corner-sauna'),'corner sauna present');
 model.setLevel('upper');model.root.updateMatrixWorld(true);const slab=model.root.getObjectByName('guest-floor-with-atrium');assert(slab);const [ax,az]=p(231,860);const [bx,bz]=p(310,866);
 assert.equal(crosses([ax+UPPER_PLAN_X_OFFSET,5,az],[ax+UPPER_PLAN_X_OFFSET,2,az],[slab]).length,0,'guest atrium is a hole, not a floor patch');

@@ -18,8 +18,8 @@ assert.equal(buildHouseModel(true,undefined,undefined,false).root.getObjectByNam
 // The Model Y, the wider car, parks in the south bay, which has 1.80 m beside its centre line against the north bay's
 // 1.11 m; the 911 in the north bay.
 {const {planPoint}=await import('../tmp/car-models-check/site-data.mjs'),cars=buildHouseModel(true).root.getObjectByName('garage-cars');
- const at=name=>cars.children.find(c=>c.name.startsWith(name))?.position,north=planPoint(257,603);
- assert(Math.abs(at('Tesla').x-north[0])<1e-6&&Math.abs(at('Tesla').z-north[1])<1e-6,'the Model Y in the north bay');
+ const at=name=>cars.children.find(c=>c.name.startsWith(name))?.position,north=planPoint(215,714);
+ assert(Math.abs(at('Tesla').x-north[0])<1e-6&&Math.abs(at('Tesla').z-north[1])<1e-6,'the Model Y in the south bay, just inside its door');
  assert(!at('Porsche'),'the 911 is hidden for now');}
 
 // A glTF-like car as exported: nose along +z, y up, off-centre, one part quantized, a transmissive lamp lens, and a

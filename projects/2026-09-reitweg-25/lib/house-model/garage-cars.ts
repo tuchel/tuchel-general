@@ -289,7 +289,7 @@ export function buildCar(s:CarSpec,m=carMaterials(s)){
 /** `models`: modelled cars (car-models.ts) that stand in a bay in place of its traced car. */
 export function garageCars(models:CarModels={}){
  const group=new T.Group();group.name='garage-cars';
- // Bays follow the two garage doors, north (257, 603) and south (247, 711); cars stand nose-in. Which cars are parked
+ // Bays follow the two garage doors, north (257, 603) and south (215, 714); cars stand nose-in, just inside their doors. Which cars are parked
  // and where is PARKED (car-models.ts).
  const specs:Record<keyof CarModels,CarSpec>={modelY:teslaModelY,porsche:porsche911};
  for(const {car:key,bay:[px,pz]} of PARKED){
