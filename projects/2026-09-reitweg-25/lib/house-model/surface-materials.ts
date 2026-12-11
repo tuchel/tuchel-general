@@ -31,14 +31,36 @@ export function surfaceSet(name:string,size:number,useScanned:boolean):{color:st
 }
 
 export type SurfaceTextures={size:number;/** The sets are scans that carry height. */scanned:boolean;get:(name:string)=>{color:T.Texture;normal:T.Texture;metres?:number};water:T.Texture;ready:Promise<void>;dispose:()=>void};
-export function loadSurfaceTextures(size:512|1024,renderer:T.WebGLRenderer,onLoad:()=>void,useScanned=false):SurfaceTextures{
+// Pre-filtered colour levels. Keep ordinary automatic mipmaps if a chain is missing or corrupt.
+// Image elements preserve the same orientation on WebGL and WebGPU, including three's flipY.
+async function authoredLevels(url:string){
+ const response=await fetch(url.replace(/\.webp$/,'.mips'));
+ if(!response.ok)return;
+ const bytes=await response.arrayBuffer(),view=new DataView(bytes),levels:Promise<HTMLImageElement>[]=[];
+ for(let p=0;p<bytes.byteLength;){
+  const length=view.getUint32(p,true);p+=4;
+  if(!length||p+length>bytes.byteLength||levels.length>=10)throw Error('Invalid texture level');
+  const image=new Image(),src=URL.createObjectURL(new Blob([new Uint8Array(bytes,p,length)],{type:'image/webp'}));
+  image.src=src;levels.push(image.decode().then(()=>image).finally(()=>URL.revokeObjectURL(src)));p+=length;
+ }
+ return Promise.all(levels);
+}
+export function loadSurfaceTextures(size:512|1024,renderer:T.WebGLRenderer,onLoad:(coverage:boolean)=>void,useScanned=false):SurfaceTextures{
  const loader=new T.TextureLoader(),cache=new Map<string,T.Texture>(),pending:Promise<unknown>[]=[];
  const anisotropy=Math.min(8,renderer.capabilities?renderer.capabilities.getMaxAnisotropy():(renderer as unknown as {getMaxAnisotropy():number}).getMaxAnisotropy());
  const load=(url:string,srgb:boolean)=>{
   let tex=cache.get(url);if(tex)return tex;
   tex=new T.Texture();tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=anisotropy;if(srgb)tex.colorSpace=T.SRGBColorSpace;
   const target=tex;cache.set(url,tex);
-  pending.push(loader.loadAsync(url).then(loaded=>{target.image=loaded.image;target.needsUpdate=true;loaded.dispose();onLoad();}).catch(()=>{}));
+  const tail=srgb&&/(?:leaves|oak|stone|roof)-\d+-color/.test(url)?authoredLevels(url).catch(()=>undefined):undefined;
+  pending.push(Promise.all([loader.loadAsync(url),tail]).then(([loaded,levels])=>{
+   const image=loaded.image as HTMLImageElement;target.image=image;
+   if(levels?.length===Math.log2(image.width)&&levels.every((m,i)=>m.width===image.width>>(i+1)&&m.height===m.width)){
+    // Both image sources are accepted by texSubImage2D and copyExternalImageToTexture.
+    target.mipmaps=[image,...levels] as unknown as T.Texture['mipmaps'];target.generateMipmaps=false;
+   }
+   target.needsUpdate=true;loaded.dispose();onLoad(srgb&&url.includes('/leaves-'));
+  }).catch(()=>{}));
   return tex;
  };
  const water=load(`/assets/materials/water-${size}-normal.webp`,false);
@@ -93,9 +115,9 @@ const weatherCode:Record<Weathering,string>={
    float blotch=weatherFbm(vSurfacePos.xz*0.42);surfaceAlbedo*=mix(1.0,1.0-${f(WEATHER.blotch)}+${f(WEATHER.blotch*2)}*blotch,flat_);
    float stain=smoothstep(0.6,0.88,weatherFbm(vSurfacePos.xz*1.9+11.0));surfaceAlbedo*=1.0-${f(WEATHER.stain)}*stain*flat_;
    surfaceWeather=(0.08*(blotch-0.5)-0.06*stain)*flat_;
-   float puddle=smoothstep(0.42,0.6,weatherFbm(vSurfacePos.xz*0.55+5.0))*flat_;
+   if(uWet>0.0){float puddle=smoothstep(0.42,0.6,weatherFbm(vSurfacePos.xz*0.55+5.0))*flat_;
    surfaceAlbedo*=1.0-uWet*mix(0.4,0.5,puddle);surfaceWeather-=uWet*mix(0.35,0.9,puddle);surfacePuddle=uWet*puddle;
-   surfaceMirror=uWet*flat_*mix(${f(WET_FILM)},1.0,puddle);}`,
+   surfaceMirror=uWet*flat_*mix(${f(WET_FILM)},1.0,puddle);}}`,
 };
 /** The same noise for the WebGPU renderer's nodes. */
 const WEATHER_WGSL=`fn weatherHash(c:vec2<f32>)->f32{var p=fract(vec3<f32>(c.x,c.y,c.x)*0.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
@@ -124,7 +146,8 @@ function weatherNodes(tsl:any,weather:Weathering,at:{p:any;n:any;tu:any;tv:any;a
   rough=lichen.mul(.06).sub(rain.mul(.45));
  }else{
   const flat=smoothstep(.6,.9,abs(n.y)).toVar(),blotch=fbm(p.xz.mul(.42)).toVar(),stain=smoothstep(.6,.88,fbm(p.xz.mul(1.9).add(11))).toVar();
-  const pool=smoothstep(.42,.6,fbm(p.xz.mul(.55).add(5))).mul(flat).toVar();
+  const puddles=wgslFn('fn wetPatches(p:vec2<f32>,rain:f32)->f32{if(rain<=0.0){return 0.0;}return smoothstep(0.42,0.6,weatherFbm(p*0.55+5.0));}',[code]);
+  const pool=puddles({p:p.xz,rain}).mul(flat).toVar();
   albedo=albedo.mul(mix(1,blotch.mul(WEATHER.blotch*2).add(1-WEATHER.blotch),flat)).mul(float(1).sub(stain.mul(WEATHER.stain).mul(flat))).mul(float(1).sub(rain.mul(mix(.4,.5,pool))));
   rough=blotch.sub(.5).mul(.08).sub(stain.mul(.06)).mul(flat).sub(rain.mul(mix(.35,.9,pool)));puddle=rain.mul(pool);mirror=rain.mul(flat).mul(mix(WET_FILM,1,pool));
  }
@@ -149,8 +172,8 @@ const reliefCode=`{vec3 reliefEye=cameraPosition-vSurfacePos;float reliefFar=len
 /** `reliefCode`'s walk for the WebGPU renderer's nodes: where the view ray, shifted across the surface by `shift` over
  * its depth, goes under the height map. */
 const RELIEF_WGSL=`fn reliefUv(uv:vec2<f32>,shift:vec2<f32>,dx:vec2<f32>,dy:vec2<f32>,depth:vec3<f32>,heights:texture_2d<f32>,heightsSampler:sampler)->vec2<f32>{
- var at=0.0;var last=0.0;var hole=1.0-clamp((textureSampleGrad(heights,heightsSampler,uv,dx,dy).a-depth.y)*depth.z,0.0,1.0);var was=hole;
  if(dot(shift,shift)==0.0){return uv;}
+ var at=0.0;var last=0.0;var hole=1.0-clamp((textureSampleGrad(heights,heightsSampler,uv,dx,dy).a-depth.y)*depth.z,0.0,1.0);var was=hole;
  for(var i=0;i<${RELIEF.steps};i++){
   if(at>=hole){break;}
   last=at;was=hole;at+=${(1/RELIEF.steps).toFixed(3)};
@@ -164,11 +187,23 @@ function surfaceFeature(material:T.MeshStandardMaterial,surface:Surface,textures
  const levels=RELIEF.height[surface],depth=relief&&textures.scanned&&levels?RELIEF.depth[surface]:0;
  const set=textures.get(surface),ref=new T.Color(painted[surface]),own=material.color;
  const tint=new T.Color(T.MathUtils.clamp(own.r/ref.r,.15,2),T.MathUtils.clamp(own.g/ref.g,.15,2),T.MathUtils.clamp(own.b/ref.b,.15,2));
- const uniforms={uSurfaceColor:{value:set.color},uSurfaceNormal:{value:set.normal},uSurfaceMetres:{value:set.metres?new T.Vector2(set.metres,set.metres):new T.Vector2(...metres[surface])},uSurfaceTint:{value:tint},uSurfaceBump:{value:bump[surface]},uSurfaceSlope:{value:surface==='roof'?1:0},uLawn:{value:surface==='lawn'?1:0},uWet:wet,...(depth&&levels?{uSurfaceDepth:{value:new T.Vector3(depth,levels[0]/255,255/(levels[1]-levels[0]))}}:{})};
+ // Use the generated facade's 150 mm module across presets. The scan contains fourteen boards.
+ // Retain its vertical scale, so the wood grain isn't stretched along the height of the building.
+ const tile=set.metres?new T.Vector2(surface==='cladding'?14*.15:set.metres,set.metres):new T.Vector2(...metres[surface]);
+ // The grey tile scan contains broad ambient darkening. Lift the faces, keeping the
+ // deepest seams, since the house already computes sky visibility. Correct lawn gloss
+ // independently of its dry staining. Constants fold out for all other materials.
+ const roof=textures.scanned&&surface==='roof',grass=textures.scanned&&surface==='lawn',wood=surface==='oak';
+ if(grass)tint.multiplyScalar(1.065);
+ const uniforms={uSurfaceColor:{value:set.color},uSurfaceNormal:{value:set.normal},uSurfaceMetres:{value:tile},uSurfaceTint:{value:tint},uSurfaceBump:{value:bump[surface]},uSurfaceSlope:{value:surface==='roof'?1:0},uLawn:{value:surface==='lawn'?1:0},uWet:wet,...(depth&&levels?{uSurfaceDepth:{value:new T.Vector3(depth,levels[0]/255,255/(levels[1]-levels[0]))}}:{})};
  // The texture carries the colour from here on; the bounced-light bake reads the average (sun-bounce.ts).
- material.userData.albedo=ref.clone().multiply(tint);material.color.set('#ffffff');material.userData.surfaceUniforms=uniforms;
- addShaderFeature(material,{key:'surface-v1'+(weather?'-'+weather:'')+(depth?'-relief':''),compile:shader=>{
+ material.userData.albedo=ref.clone().multiply(tint).multiplyScalar(grass?1/1.065:1);material.color.set('#ffffff');material.userData.surfaceUniforms=uniforms;material.userData.roughnessBias=grass?.06:0;
+ addShaderFeature(material,{key:'surface-v1'+(wood?'-grain':roof?'-roof':grass?'-grass':'')+(weather?'-'+weather:'')+(depth?'-relief':''),compile:shader=>{
   Object.assign(shader.uniforms,uniforms);
+  if(wood){
+   shader.vertexShader='attribute float grainTurn;varying float vGrainTurn;\n'+after(shader.vertexShader,'begin_vertex','vGrainTurn=grainTurn;');
+   shader.fragmentShader='varying float vGrainTurn;\n'+shader.fragmentShader;
+  }
   shader.vertexShader='varying vec3 vSurfacePos;varying vec3 vSurfaceNormal;\n'+after(shader.vertexShader,'project_vertex',`
    vec4 surfaceWorld=vec4(transformed,1.0);vec3 surfaceN=objectNormal;
    #ifdef USE_INSTANCING
@@ -180,6 +215,7 @@ varying vec3 vSurfacePos;varying vec3 vSurfaceNormal;${projection}${weather?weat
   shader.fragmentShader=after(shader.fragmentShader,'map_fragment',`
    vec3 surfaceTU,surfaceTV;vec3 surfaceN0=normalize(vSurfaceNormal);
    vec2 surfaceUv=surfaceUV(vSurfacePos,surfaceN0,surfaceTU,surfaceTV);
+   ${wood?'if(vGrainTurn>0.5){vec3 old=surfaceTU;surfaceTU=-surfaceTV;surfaceTV=old;surfaceUv=vec2(-surfaceUv.y,surfaceUv.x);}':''}
    // Gradients from world position stay continuous across projection seams at box edges.
    vec2 surfaceDx=vec2(dot(dFdx(vSurfacePos),surfaceTU),dot(dFdx(vSurfacePos),surfaceTV))/uSurfaceMetres;
    vec2 surfaceDy=vec2(dot(dFdy(vSurfacePos),surfaceTU),dot(dFdy(vSurfacePos),surfaceTV))/uSurfaceMetres;
@@ -190,12 +226,13 @@ varying vec3 vSurfacePos;varying vec3 vSurfaceNormal;${projection}${weather?weat
    if(uLawn>0.5){
     // Broad, soft variation and mowing stripes break the tile repeat across the lawn.
     vec3 macro=texture(uSurfaceColor,vSurfacePos.xz/41.0).rgb/vec3(0.11,0.25,0.034);
-    surfaceAlbedo*=mix(vec3(1.0),clamp(macro,0.7,1.3),0.55)*(1.0+0.045*sign(sin(vSurfacePos.x*2.86+vSurfacePos.z*0.35)));
+    surfaceAlbedo*=mix(vec3(1.0),clamp(macro,0.7,1.3),0.55)*(1.0+0.035*sin(vSurfacePos.x*2.86+vSurfacePos.z*0.35+macro.g));
    }
    float surfaceWeather=0.0,surfacePuddle=0.0,surfaceMirror=0.0;
    ${weather?weatherCode[weather]:''}
    diffuseColor.rgb*=surfaceAlbedo;
-   float surfaceCavity=surfaceRelief.b;`);
+   float surfaceCavity=${roof?'min(1.0,1.95*surfaceRelief.b)':'surfaceRelief.b'};
+   ${grass?'surfaceWeather+=0.06;':''}`);
   shader.fragmentShader=after(shader.fragmentShader,'roughnessmap_fragment','roughnessFactor=clamp(surfaceTexel.a+surfaceWeather,0.05,1.0);');
   shader.fragmentShader=after(shader.fragmentShader,'normal_fragment_maps',`
    vec2 surfaceSlopeXY=(surfaceRelief.rg*2.0-1.0)*uSurfaceBump*(1.0-0.9*surfacePuddle);
@@ -212,6 +249,10 @@ varying vec3 vSurfacePos;varying vec3 vSurfaceNormal;${projection}${weather?weat
   const top=a.y.greaterThanEqual(a.x).and(a.y.greaterThanEqual(a.z)),side=a.x.greaterThanEqual(a.z);
   let tu=select(top,vec3(1,0,0),select(side,vec3(0,0,sign(n.x).negate()),vec3(sign(n.z),0,0))),tv=select(top,vec3(0,0,-1),vec3(0,1,0));
   if(surface==='roof'){const sloped=a.y.lessThan(.97).and(a.y.greaterThan(.08)),su=normalize(cross(vec3(0,1,0),n));tu=select(sloped,su,tu);tv=select(sloped,normalize(cross(n,su)),tv);}
+  if(wood){
+   const turn=slots.tsl.attribute('grainTurn','float').greaterThan(.5),across=tu;
+   tu=select(turn,tv.negate(),tu);tv=select(turn,across,tv);
+  }
   tu=tu.toVar();tv=tv.toVar();
   let uv=vec2(dot(p,tu),dot(p,tv)).div(size);const dx=vec2(dot(p.dFdx(),tu),dot(p.dFdx(),tv)).div(size),dy=vec2(dot(p.dFdy(),tu),dot(p.dFdy(),tv)).div(size);
   if(depth&&levels){
@@ -220,11 +261,11 @@ varying vec3 vSurfacePos;varying vec3 vSurfaceNormal;${projection}${weather?weat
   }
   const texel=texture(set.color,uv).grad(dx,dy),relief=texture(set.normal,uv).grad(dx,dy);
   let albedo=texel.rgb.mul(uniform(tint));
-  if(surface==='lawn'){const macro=texture(set.color,p.xz.div(41)).rgb.div(vec3(.11,.25,.034));albedo=albedo.mul(mix(vec3(1),clamp(macro,.7,1.3),.55)).mul(sign(sin(p.x.mul(2.86).add(p.z.mul(.35)))).mul(.045).add(1));}
+  if(surface==='lawn'){const macro=texture(set.color,p.xz.div(41)).rgb.div(vec3(.11,.25,.034));albedo=albedo.mul(mix(vec3(1),clamp(macro,.7,1.3),.55)).mul(sin(p.x.mul(2.86).add(p.z.mul(.35)).add(macro.g)).mul(.035).add(1));}
   const aged=weather&&weatherNodes(slots.tsl,weather,{p,n,tu,tv,albedo});if(aged)albedo=aged.albedo;
-  slots.colour=(slots.colour??materialColor).mul(albedo);slots.roughness=clamp(aged?texel.a.add(aged.rough):texel.a,.05,1);
+  slots.colour=(slots.colour??materialColor).mul(albedo);slots.roughness=clamp(aged?texel.a.add(aged.rough):grass?texel.a.add(.06):texel.a,.05,1);
   let slope=relief.rg.mul(2).sub(1).mul(bump[surface]);if(aged&&weather==='paving')slope=slope.mul(aged.puddle.mul(-.9).add(1));
-  slots.normal=normalize(n.mul(faceDirection).add(tu.mul(slope.x)).add(tv.mul(slope.y)));slots.cavity=relief.b;
+  slots.normal=normalize(n.mul(faceDirection).add(tu.mul(slope.x)).add(tv.mul(slope.y)));slots.cavity=roof?relief.b.mul(1.95).min(1):relief.b;
   // How far wet paving mirrors the scene, kept in the frame's alpha as above.
   if(aged&&weather==='paving'){const before=slots.output;slots.output=colour=>{const c=before?before(colour):colour;return vec4(c.rgb,aged.mirror.mul(-.5).add(1));};}
  }});

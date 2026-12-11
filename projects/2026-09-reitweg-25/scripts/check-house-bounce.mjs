@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import * as T from 'three';
 import {build} from 'esbuild';
-await build({entryPoints:['lib/house-model/build-model.ts','lib/house-model/static-batch.ts','lib/house-model/sun-bounce-core.ts','lib/house-model/sky-visibility.ts','lib/house-model/site-data.ts','lib/house-model/renovation-data.ts'],outdir:'tmp/bounce-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external'});
+await build({entryPoints:['lib/house-model/mesh-storage.ts','lib/house-model/build-model.ts','lib/house-model/static-batch.ts','lib/house-model/sun-bounce-core.ts','lib/house-model/sky-visibility.ts','lib/house-model/site-data.ts','lib/house-model/renovation-data.ts'],outdir:'tmp/bounce-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external'});
 const {buildHouseModel}=await import('../tmp/bounce-check/build-model.mjs');
 const {batchStatic}=await import('../tmp/bounce-check/static-batch.mjs');
 const {createTracer,smoothIntoAtlas,smooth,toAtlas,bounceGain,addTail}=await import('../tmp/bounce-check/sun-bounce-core.mjs');
@@ -15,11 +15,13 @@ const batches=batchStatic({root:model.root,states:model.stateCount,apply:model.a
 model.setLevel('exterior');model.setRenovations({...renovationState(),skylights:true});batches.sync(model.stateOf('exterior',{...renovationState(),skylights:true}));model.root.updateMatrixWorld(true);
 // As the viewer gathers them: renovations' batches sit under their own groups (model.toggled), the original guest roof among them.
 const occluders=batches.meshes.filter(b=>(b.parent===model.root||model.toggled.includes(b.parent))&&[b.material].flat().every(m=>!m.transparent&&!m.alphaTest&&m.userData.photo!=='lawn'));
-let count=0;for(const o of occluders)count+=o.geometry.attributes.position.count;
-const positions=new Float32Array(count*3),batch=new Uint16Array(count),albedo=new Float32Array(occluders.length*3),visible=new Uint8Array(occluders.length);
-let at=0;occluders.forEach((o,b)=>{const p=o.geometry.attributes.position,v=new T.Vector3();for(let i=0;i<p.count;i++,at++){v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);positions.set([v.x,v.y,v.z],at*3);batch[at]=b;}const c=[o.material].flat()[0].color;albedo.set([c.r,c.g,c.b],b*3);let s=o;visible[b]=1;while(s){if(!s.visible)visible[b]=0;s=s.parent;}});
+const {lightingGeometry}=await import('../tmp/bounce-check/mesh-storage.mjs');
+const {positions,batch,indices}=lightingGeometry(occluders,true),visible=new Uint8Array(occluders.length);
+const albedo=new Float32Array(occluders.length*3);
+occluders.forEach((o,b)=>{const c=[o.material].flat()[0].color;albedo.set([c.r,c.g,c.b],b*3);});
+occluders.forEach((o,b)=>{visible[b]=1;for(let s=o;s;s=s.parent)if(!s.visible)visible[b]=0;});
 const size=PROBE_GRID.box.getSize(new T.Vector3()),grid={min:PROBE_GRID.box.min.toArray(),cell:PROBE_GRID.cell,nx:Math.round(size.x/PROBE_GRID.cell),ny:Math.round(size.y/PROBE_GRID.cell),nz:Math.round(size.z/PROBE_GRID.cell)};
-let t=performance.now();const tracer=createTracer(positions,batch,albedo,grid,32);tracer.setVisible(visible);const traceMs=performance.now()-t;
+let t=performance.now();const tracer=createTracer(positions,batch,albedo,grid,32,0,1,indices);tracer.setVisible(visible);const traceMs=performance.now()-t;
 // Low morning sun from the east, through the family room's garden windows.
 t=performance.now();const shaded=tracer.shade(new T.Vector3(1,.35,.1).normalize().toArray());const {light,direction}=smoothIntoAtlas([shaded],grid);const shadeMs=performance.now()-t;
 assert(light.every(Number.isFinite)&&direction.every(Number.isFinite),'finite light');

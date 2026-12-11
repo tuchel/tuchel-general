@@ -196,6 +196,10 @@ export type PostView={eyeLevel:boolean;/** The trace generation whose kept light
 export function createPost(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camera,options:PostOptions){
  const target=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,samples:options.samples,depthTexture:new T.DepthTexture(1,1)});
  const composer=new EffectComposer(renderer,target);
+ // Always start the next frame on the same MSAA scene buffer, even if the
+ // number of enabled passes changed. The other buffer receives fullscreen quads.
+ const sceneBuffer=composer.readBuffer;
+ target.samples=0;target.depthTexture=null;target.depthBuffer=false;
  const scenePass=new ScenePass(scene,camera);scenePass.afterScene=options.afterScene;composer.addPass(scenePass);
  let ao:HalfResolutionGTAO|undefined;
  if(options.ao){
@@ -207,7 +211,8 @@ export function createPost(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camer
  const lensCamera=options.lens&&camera instanceof T.PerspectiveCamera?camera:undefined;
  const depth=lensCamera?new DepthCapture(lensCamera):undefined;
  if(depth)composer.insertPass(depth,1);
- if(depth&&lensCamera&&options.lens&&options.contact)composer.addPass(new ContactShadows(lensCamera,options.lens.sun,depth.target.texture));
+ const contact=depth&&lensCamera&&options.lens&&options.contact?new ContactShadows(lensCamera,options.lens.sun,depth.target.texture):undefined;
+ if(contact)composer.addPass(contact);
  const mirror=depth&&lensCamera&&options.wetMirror?new WetReflections(lensCamera,depth.target.texture):undefined;
  if(mirror){mirror.enabled=false;composer.addPass(mirror);}
  const mist={value:new T.Vector4()},glow={value:new T.Vector3()},mistPass=depth&&lensCamera&&options.mist?new MistPass(lensCamera,depth.target.texture,mist,glow,options.glowLamps?.slice(0,AIR_GLOW.most)):undefined;
@@ -311,7 +316,7 @@ export function createPost(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camer
  return {
   composer,
   /** The chain's passes by name, for the performance readout (perf-readout.ts). */
-  passes:([['scene',scenePass],['depth',depth],['ao',ao],['wet mirror',mirror],['bloom',bloom],['shafts',shafts],['meter',meter],['accumulate',accumulate],['focus',focusPass],['output',output]] as [string,Pass|undefined][]).filter((p):p is [string,Pass]=>!!p[1]),
+  passes:([['scene',scenePass],['depth',depth],['ao',ao],['contact',contact],['mist',mistPass],['motion blur',blur],['wet mirror',mirror],['bloom',bloom],['shafts',shafts],['meter',meter],['accumulate',accumulate],['focus',focusPass],['output',output]] as [string,Pass|undefined][]).filter((p):p is [string,Pass]=>!!p[1]),
   setSize:(width:number,height:number,ratio:number)=>{composer.setPixelRatio(ratio);composer.setSize(width,height);},
   /** Compiles `object`'s shaders in the background (renderer.compileAsync) as the scene pass draws it: into the chain's
    * own target, so without tone mapping or output encoding, which belong to the last pass. */
@@ -354,6 +359,7 @@ export function createPost(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camer
    adapt(exposure,view);
    // Bloom threshold in display terms: only highlights two and a half times brighter than white bloom.
    if(bloom)bloom.threshold=2.5/Math.max(renderer.toneMappingExposure,1e-4);
+   composer.readBuffer=sceneBuffer;composer.writeBuffer=target;
    composer.render();
    if(temporal)finishToScreen(carryLight(temporal.settled,view));
   },
@@ -387,7 +393,7 @@ export function createPost(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camer
   keep:(image:T.Texture,demodulated:boolean,generation:number)=>{
    if(!depth||!lensCamera)return;
    const source=image.image as {width:number;height:number},size=depth.target;
-   kept??={light:new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false}),depth:new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false}),ratio:new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}),
+   kept??={light:new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false}),depth:new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,format:T.RedFormat,depthBuffer:false}),ratio:new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}),
     camera:new T.PerspectiveCamera(),demodulated:false,generation:-1,version:-1,reach:0};
    if(kept.version===image.version&&kept.generation===generation)return;
    kept.light.setSize(source.width,source.height);kept.depth.setSize(size.width,size.height);

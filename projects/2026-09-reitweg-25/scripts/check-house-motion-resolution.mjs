@@ -100,7 +100,7 @@ const move=(steer,seconds,gl,cost)=>{const drawn=[];let now=steer.clock??0;
  assert(/scaleFor=\(moving:boolean\)=>moving\?\(steer\?\.scale\?\?tier\.motionScale\):1/.test(viewer),'moving frames at the steered scale, resting ones at full');
  assert(/get motionScale\(\)/.test(viewer),'the readout shows the scale in use');
  // Under the WebGPU renderer there is no WebGL context to time with, so the frame intervals steer.
- assert(/const gl=gpu\?undefined:renderer\.getContext\(\) as WebGL2RenderingContext;steer=createMotionResolution\(\{gl,timer:perf\|\|!gl\?null:/.test(viewer),'WebGPU steers by frame intervals');
+ assert(/const gl=gpu\?undefined:renderer\.getContext\(\) as WebGL2RenderingContext;steer=createMotionResolution\(\{gl,timer:!gl\?null:/.test(viewer),'WebGPU steers by frame intervals');
  assert(!/WEBGPU_PENDING=\[[^\]]*'steerMotion'/.test(tiers),'steering is on under WebGPU');
 }
 // Smooth motion (Extreme on a computer; the default, turned off in the More menu or by `&motion=steered`): moving frames at one fixed half size, never
@@ -114,6 +114,6 @@ const move=(steer,seconds,gl,cost)=>{const drawn=[];let now=steer.clock??0;
  assert.equal(smoothMotion(tiers.detailed),tiers.detailed,'only where the resolution is steered');
  const read=f=>fs.readFileSync(f,'utf8'),viewer=read('lib/house-model/viewer.ts'),page=read('components/studio/model/house-model.tsx'),panels=read('components/studio/model/model-panels.tsx');
  assert(/options\.smooth\?smoothMotion\(/.test(viewer)&&/get\('motion'\)!=='steered'/.test(page)&&/if\(on\)url\.searchParams\.delete\('motion'\);else url\.searchParams\.set\('motion','steered'\)/.test(page)&&/smooth,/.test(page)&&/\[quality,plain,computer,smooth\]/.test(page),'asked for in the address, and the viewer is rebuilt for it');
- assert(/p\.onSmooth&&<button aria-pressed=\{p\.smooth\}.*>Smooth motion<\/button>/.test(panels)&&/onSmooth=\{quality==='extreme'&&computer\?/.test(page),'offered in the More menu with Extreme on a computer');
+ assert(/p\.onSmooth&&<Toggle on=\{!!p\.smooth\}.*onChange=\{p\.onSmooth\}/.test(panels)&&/onSmooth=\{quality==='extreme'&&computer\?/.test(page),'offered in the More menu with Extreme on a computer');
 }
 console.log(`Passed: measured by the graphics card, a heavy view settles at the largest scale that fits ${M.budget.toFixed(1)} ms with ${Math.round((1-M.headroom)*100)}% to spare, a light one climbs to full resolution a step each ${M.period} ms, and the heaviest stays at ${M.steps[0]}; by frame intervals alone, the largest scale that holds 60 frames a second, with failed steps up not retried at once; processor-bound frames and rests change nothing.`);

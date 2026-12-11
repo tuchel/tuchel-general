@@ -24,8 +24,8 @@ assert(GARAGE.eave<=3,'eaves under 3 m');
 const visible=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true;};
 const v3=([x,z],y)=>new T.Vector3(x,y,z);
 const ray=new T.Raycaster();
-const first=(from,to,root)=>{const d=to.clone().sub(from);ray.set(from,d.clone().normalize());ray.far=d.length();
- return ray.intersectObject(root,true).find(h=>h.object.isMesh&&!h.object.isInstancedMesh&&visible(h.object));};
+const first=(from,to,root,accept=()=>true)=>{const d=to.clone().sub(from);ray.set(from,d.clone().normalize());ray.far=d.length();
+ return ray.intersectObject(root,true).find(h=>h.object.isMesh&&!h.object.isInstancedMesh&&visible(h.object)&&h.object.name!=='lamp-spill'&&accept(h.object));};
 const named=(o,name)=>{for(;o;o=o.parent)if(o.name===name)return true;return false;};
 // Garage frame: m into the plot from the lane's road line, v along it southward.
 const local=(x,z)=>{const o=garagePoint(0,0),i=garagePoint(1,0),a=garagePoint(0,1),dx=x-o[0],dz=z-o[1];return [dx*(i[0]-o[0])+dz*(i[1]-o[1]),dx*(a[0]-o[0])+dz*(a[1]-o[1])];};
@@ -134,12 +134,12 @@ for(const realistic of [false,true]){
   const tufts=[],m=new T.Matrix4(),at=new T.Vector3();for(const g of [grasses,island])for(let i=0;i<g.count;i++){g.getMatrixAt(i,m);at.setFromMatrixPosition(m);tufts.push([at.x,at.z]);}
   inBeds.forEach((points,i)=>{assert(points.length>=3,`bed ${i} is tested at ${points.length} points`);for(const p of points){
    assert(!cobbled(p),`no cobbles in bed ${i}, at ${p.map(q=>q.toFixed(2))}`);
-   const hit=first(v3(p,1),v3(p,-.1),root);assert(hit&&named(hit.object,'garage-beds'),`soil in bed ${i} at ${p.map(q=>q.toFixed(2))} (${hit?.object.name})`);
+   const hit=first(v3(p,1),v3(p,-.1),root,o=>!named(o,'entrance-rhododendron')&&o.name!=='shrub-leaf-cards');assert(hit&&named(hit.object,'garage-beds'),`soil in bed ${i} at ${p.map(q=>q.toFixed(2))} (${hit?.object.name})`);
    assert(tufts.some(t=>Math.hypot(t[0]-p[0],t[1]-p[1])<.6),`grasses all over bed ${i}, at ${p.map(q=>q.toFixed(2))}`);}});
   // Between the walk's strip and the lane, lawn: no cobbles and no grasses. The strip is 1.3 m deep across the walk.
   assert(onLawn.length>=20,`the lawn is tested at ${onLawn.length} points`);
   for(const p of onLawn){assert(!cobbled(p),`no cobbles on the lawn, at ${p.map(q=>q.toFixed(2))}`);
-   const hit=first(v3(p,1),v3(p,-.1),root);assert(hit&&hit.object.material.userData.photo==='lawn'&&named(hit.object,'garage-beds'),`lawn at ${p.map(q=>q.toFixed(2))} (${hit?.object.name})`);
+   const hit=first(v3(p,1),v3(p,-.1),root,o=>!named(o,'entrance-rhododendron')&&o.name!=='shrub-leaf-cards');assert(hit&&hit.object.material.userData.photo==='lawn'&&named(hit.object,'garage-beds'),`lawn at ${p.map(q=>q.toFixed(2))} (${hit?.object.name})`);
    {const t=tufts.find(t=>Math.hypot(t[0]-p[0],t[1]-p[1])<.1);assert(!t,`no grasses on the lawn, at ${p.map(q=>q.toFixed(2))} (${t})`);}}
   {const [a,b]=[GARAGE_BEDS[0][1],GARAGE_BEDS[0][2]];for(let t=.1;t<=.9;t+=.1){const p=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],len=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[-(b[1]-a[1])/len,(b[0]-a[0])/len];
    const at=d=>[p[0]+n[0]*d,p[1]+n[1]*d];assert(insideEntrancePolygon(...at(ISLAND_STRIP-.1),GARAGE_BEDS[0])&&insideEntrancePolygon(...at(ISLAND_STRIP+.1),ISLAND_LAWN),`the strip is ${ISLAND_STRIP} m deep along the walk`);}}}

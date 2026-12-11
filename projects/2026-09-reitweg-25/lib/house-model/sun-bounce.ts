@@ -1,7 +1,8 @@
 import * as T from 'three';
+import {lightingGeometry} from './mesh-storage';
 import {addShaderFeature,before,materialsOf} from './shader-features';
 import {PROBE_GRID} from './sky-visibility';
-import {bounceGain,type Grid} from './sun-bounce-core';
+import {bounceGain,SUN_DEPTH_SIZE,type Grid} from './sun-bounce-core';
 
 /** Sunlight that enters a room lands on a floor or wall and lights the rest of the room from there.
  * Every point of the sky-light grid under a roof casts rays against the house; where a ray lands on a sunlit surface,
@@ -104,24 +105,26 @@ export function bakeSunBounce(occluders:T.Mesh[],receivers:T.Object3D[],sun:T.Di
  for(const root of receivers)receive(root);
 
  // Workers start on the first request: each gets the house once, in world space, tagged with its batch.
- let workers:Worker[]=[],job=0,busy=false,pending=false,fresh=false,sent='';
+ let workers:Worker[]=[],leaderOnly=false,job=0,busy=false,pending=false,fresh=false,sent='';
  const start=()=>{
-  let count=0;for(const o of occluders)count+=o.geometry.attributes.position.count;
-  const positions=new Float32Array(count*3),batch=new Uint16Array(count),albedo=new Float32Array(occluders.length*3),v=new T.Vector3();
-  let at=0;occluders.forEach((o,b)=>{
-   const p=o.geometry.attributes.position;o.updateMatrixWorld();
-   for(let i=0;i<p.count;i++,at++){v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);positions[at*3]=v.x;positions[at*3+1]=v.y;positions[at*3+2]=v.z;batch[at]=b;}
+  const {positions,batch,indices}=lightingGeometry(occluders,true,true);
+  const albedo=new Float32Array(occluders.length*3);
+  occluders.forEach((o,b)=>{
    const m=materialsOf(o)[0] as T.MeshStandardMaterial,c=(m.userData.albedo??m.color??new T.Color(.5,.5,.5)) as T.Color;
    albedo.set([Math.min(c.r,.9),Math.min(c.g,.9),Math.min(c.b,.9)],b*3);
   });
   // Two cores stay free for the page; a phone's six cores give it four workers at most.
   const parts=Math.max(1,Math.min(4,(navigator.hardwareConcurrency||4)-2));
   // The first worker gathers each bounce from the others over message ports, so bounces never pass through the page.
+  // One 4 MiB sun map for the whole group on isolated hosts. The first worker tells
+  // the others when it is readable. Only one job can run at a time.
+  leaderOnly=parts>1&&typeof SharedArrayBuffer!=='undefined'&&positions.buffer instanceof SharedArrayBuffer;
+  const depth=leaderOnly?new Float32Array(new SharedArrayBuffer(SUN_DEPTH_SIZE*4)):undefined;
   const channels=Array.from({length:parts-1},()=>new MessageChannel());
   workers=Array.from({length:parts},(_,part)=>{
    const w=new Worker(new URL('./sun-bounce.worker.ts',import.meta.url),{type:'module'});
    const peers=part===0?channels.map(c=>c.port1):[channels[part-1].port2];
-   w.postMessage({kind:'init',positions,batch,albedo,grid,rays,part,parts,bounces,peers},peers);
+   w.postMessage({kind:'init',positions,batch,indices,albedo,grid,rays,part,parts,bounces,peers,depth},peers);
    if(part===0)w.onmessage=({data}:MessageEvent<{kind:'atlas';job:number;light:Uint16Array;direction:Uint16Array}>)=>{
     if(data.job!==job)return;
     lightTexture.image.data=data.light;directionTexture.image.data=data.direction;lightTexture.needsUpdate=directionTexture.needsUpdate=true;
@@ -133,14 +136,16 @@ export function bakeSunBounce(occluders:T.Mesh[],receivers:T.Object3D[],sun:T.Di
  const send=()=>{
   if(!workers.length)start();
   const visible=Uint8Array.from(occluders,o=>visibleIn(o)?1:0),key=visible.join('');
-  if(key!==sent){sent=key;for(const w of workers)w.postMessage({kind:'geometry',visible});}
+  const targets=leaderOnly?[workers[0]]:workers;
+  if(key!==sent){sent=key;for(const w of targets)w.postMessage({kind:'geometry',visible});}
   const s=sun.position.clone().sub(sun.target.position).normalize();
   job++;busy=true;pending=false;
-  for(const w of workers)w.postMessage({kind:'sun',sun:s.toArray(),job});
+  for(const w of targets)w.postMessage({kind:'sun',sun:s.toArray(),job});
  };
  return {
   /** Starts a fresh bake after the current one; call when the sun or the shown geometry changes. */
   request:()=>{pending=true;},
+  get baking(){return pending||busy;},
   /** Meshes that arrive after the house (the garage's cars): lit by the bounced light and part of what it bounces off.
    * The workers start again with them, and a fresh bake follows. */
   add:(meshes:T.Mesh[],lit:T.Object3D[])=>{

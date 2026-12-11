@@ -56,7 +56,7 @@ oak.userData.photo='oak';water.userData.water=true;
 for(const m of [oak,glass,water])root.add(new T.Mesh(new T.BoxGeometry(),m));
 finishSurfaces(root,textures,{value:0});
 const compile=m=>{const s={uniforms:{},vertexShader:T.ShaderLib.physical.vertexShader,fragmentShader:T.ShaderLib.physical.fragmentShader};m.onBeforeCompile(s,null);return s;};
-const o=compile(oak);assert(o.fragmentShader.includes('textureGrad(uSurfaceColor')&&o.fragmentShader.includes('roughnessFactor=surfaceTexel.a'));
+const o=compile(oak);assert(o.fragmentShader.includes('textureGrad(uSurfaceColor')&&o.fragmentShader.includes('roughnessFactor=clamp(surfaceTexel.a+surfaceWeather,0.05,1.0)'));
 // Textured surfaces keep their painted colour for the bounced-sunlight bake, whose patches also find their chunks.
 const rounded=c=>c?.toArray().map(v=>+v.toFixed(4));
 assert.deepEqual(rounded(oak.userData.albedo),rounded(new T.Color('#c6aa80')),'oak keeps its painted colour as albedo');

@@ -1,3 +1,4 @@
+import {visibleIndices} from './mesh-storage';
 import * as T from 'three';
 import {MeshBVH,SAH} from 'three-mesh-bvh';
 
@@ -10,17 +11,19 @@ import {MeshBVH,SAH} from 'three-mesh-bvh';
 export type LinkGrid={min:[number,number,number];cell:number;nx:number;ny:number;nz:number};
 
 /** `panes`: batches from this one on are glass, which sky light passes: they part no probes, but stand over the grid. */
-export function createLinker(positions:Float32Array,batch:Uint16Array,grid:LinkGrid,panes=Infinity){
+export function createLinker(positions:Float32Array,batch:Uint16Array,grid:LinkGrid,panes=Infinity,indices?:Uint32Array){
+ const corners=indices??Uint32Array.from(batch,(_,i)=>i);
  const {min,cell,nx,ny,nz}=grid,ray=new T.Ray(),axes=[new T.Vector3(1,0,0),new T.Vector3(0,1,0),new T.Vector3(0,0,1)];
  /** Grid order: x fastest, then z, then y, as the sky volume's layers. `cover`: filled with what stands over the grid
   * (coverSize), from the same triangles. */
  return (visible:Uint8Array,cover?:Uint8Array)=>{
-  const keep:number[]=[],glass:number[]=[];for(let v=0;v<batch.length;v+=3)if(visible[batch[v]])(batch[v]<panes?keep:glass).push(v);
-  const p=new Float32Array(keep.length*9);keep.forEach((v,i)=>p.set(positions.subarray(v*3,v*3+9),i*9));
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));
+  const keep=visibleIndices(corners,batch,visible,0,panes);
+  const geometry=(index:Uint32Array)=>{
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(positions,3));g.setIndex(new T.BufferAttribute(index,1));return g;
+  };
   const links=new Uint8Array(nx*ny*nz);
   if(!keep.length){links.fill(7);return links;}
-  const bvh=new MeshBVH(g,{strategy:SAH});
+  const bvh=new MeshBVH(geometry(keep),{strategy:SAH});
   for(let y=0,k=0;y<ny;y++)for(let z=0;z<nz;z++)for(let x=0;x<nx;x++,k++){
    ray.origin.set(min[0]+(x+.5)*cell,min[1]+(y+.5)*cell,min[2]+(z+.5)*cell);
    let bits=0;
@@ -32,8 +35,8 @@ export function createLinker(positions:Float32Array,batch:Uint16Array,grid:LinkG
    links[k]=bits;
   }
   if(cover){
-   const q=new Float32Array(glass.length*9);glass.forEach((v,i)=>q.set(positions.subarray(v*3,v*3+9),i*9));
-   const pane=new T.BufferGeometry();pane.setAttribute('position',new T.BufferAttribute(q,3));const glazing=glass.length?new MeshBVH(pane):undefined;
+   const glass=visibleIndices(corners,batch,visible,panes);
+   const glazing=glass.length?new MeshBVH(geometry(glass)):undefined;
    const top=min[1]+ny*cell,down=new T.Vector3(0,-1,0);ray.direction.copy(down);
    for(let j=0;j<=nz;j++)for(let i=0;i<(nx+1)*2;i++)for(let c=0;c<2;c++){
     ray.origin.set(min[0]+(i+.5)*COVER.cell,top+1,min[2]+(j*2+c+.5)*COVER.cell);

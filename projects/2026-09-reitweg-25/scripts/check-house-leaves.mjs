@@ -13,12 +13,12 @@ assert(/if\(tier\.leafDetail&&foliage\)detailLeaves\(foliage\);/.test(viewer));
 const m=foliageMaterials();detailLeaves(m);detailLeaves(m);
 const has=x=>(x.userData.shaderFeatures??[]).filter(f=>f.key==='leaf-detail').length;
 assert.equal(has(m.close),1);assert.equal(has(m.edged),1);assert.equal(has(m.solid),0);assert.equal(has(m.leaves),0);assert.equal(has(m.bark),0);
-// Where on its blade each of a leaf's twelve vertices lies, read from the vertex's number: no attribute is stored.
+// Where on its blade each of a leaf's five shared vertices lies, read from the vertex's number: no attribute is stored.
 // Across (-1 to 1), along (0 at the stalk, 1 at the tip); the three corners of each of the four triangles.
 const at=[...leafDetailGlsl.vertex.matchAll(/vec2\((-?[\d.]+),(-?[\d.]+)\)/g)].map(a=>[+a[1],+a[2]]);
-assert.equal(at.length,12);assert(/gl_VertexID%12/.test(leafDetailGlsl.vertex));
+assert.equal(at.length,5);assert(/gl_VertexID%5/.test(leafDetailGlsl.vertex));
 assert.deepEqual(at.slice(0,3),[[0,0],[-1,.42],[0,.5]],'the first triangle: stalk, left corner, the rib');
-assert.equal(at.filter(([x])=>x===0).length,8,'eight of twelve corners lie on the rib');assert.equal(at.filter(([,y])=>y===1).length,2,'the tip closes two triangles');
+assert.deepEqual(at.slice(3),[[0,1],[1,.42]],'shared tip and right corner');
 // The rib and veins are paler than the blade, a leaf turns its own two faces to the light, and its upper face has a
 // sheen; all of it fades out before a leaf is a few pixels long, so a far crown is as it was.
 assert(LEAF_DETAIL.vein>0&&LEAF_DETAIL.vein<.5&&LEAF_DETAIL.face>0&&LEAF_DETAIL.face<=.7&&LEAF_DETAIL.sheen<.78&&LEAF_DETAIL.sheen>=.4);

@@ -38,7 +38,7 @@ const remodulate=(e,a)=>e*Math.max(a,SHARP.floor),counts={};
 // The live view's colour pass: every surface material writes its colour instead of its light while the pass draws, in
 // one program with the lit view; see-through surfaces and anything else are left out.
 const foliage=foliageMaterials('leaves'),setting=landscapeContext({foliage,density:1});
-globalThis.document={createElement:()=>({width:0,height:0,getContext:()=>({drawImage(){},getImageData:(x,y,w,h)=>({width:w,height:h,data:new Uint8ClampedArray(w*h*4).fill(128)})})})};
+globalThis.document={createElement:()=>({width:0,height:0,getContext:()=>({drawImage(){},fillRect(){},translate(){},rotate(){},scale(){},createLinearGradient(){return {addColorStop(){}};},getImageData:(x,y,w,h)=>({width:w,height:h,data:new Uint8ClampedArray(w*h*4).fill(128)})})})};
 const texture=()=>new T.Texture({width:4,height:4}),set={color:texture(),normal:texture()};
 const model=buildHouseModel(true,setting.group,foliage);model.setLevel('exterior');
 finishSurfaces(model.root,{size:512,get:()=>set,water:texture(),ready:Promise.resolve(),dispose(){}},{value:0});finishFoliage(model.root,set,set);

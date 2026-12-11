@@ -39,7 +39,7 @@ export function boxProject(p:T.Vector3,r:T.Vector3,box:T.Box3,centre:T.Vector3){
  * than 0.9 m (an island, a table, a pendant lamp); each wall the median of six rays at 1.9 and 2.3 m above the floor
  * (over most furniture, under few door heads) and half a metre to either side, out to `reach`. */
 export function roomBoxes(rooms:ReturnType<typeof probeRooms>,solids:T.Mesh[]){
- for(const o of solids){const g=o.geometry as T.BufferGeometry&{boundsTree?:unknown;computeBoundsTree?:typeof computeBoundsTree};if(!g.boundsTree){g.computeBoundsTree=computeBoundsTree;g.computeBoundsTree();}o.raycast=acceleratedRaycast;}
+ for(const o of solids){const g=o.geometry as T.BufferGeometry&{boundsTree?:unknown;computeBoundsTree?:typeof computeBoundsTree};if(!g.boundsTree){g.computeBoundsTree=computeBoundsTree;g.computeBoundsTree({indirect:true});}o.raycast=acceleratedRaycast;}
  const ray=new T.Raycaster();(ray as T.Raycaster&{firstHitOnly?:boolean}).firstHitOnly=true;
  const cast=(from:T.Vector3,dir:T.Vector3,far:number)=>{ray.set(from,dir);ray.far=far;return ray.intersectObjects(solids,false)[0]?.distance??far;};
  const past=(from:T.Vector3,dir:T.Vector3,far:number)=>new T.Raycaster(from,dir,.9,far).intersectObjects(solids,false)[0]?.distance??far;
@@ -141,8 +141,14 @@ export function createRoomProbes(renderer:T.WebGLRenderer,scene:T.Scene,receiver
  }});
  for(const root of receivers)receive(root);
  let boxes:ReturnType<typeof roomBoxes>|undefined,dirty=true,room=-1,face=0;let stale=true,making=false;const done=new Set<number>();
- const from=new T.Vector3();
+ const from=new T.Vector3();let geometryKey='';
  return {
+  /** While moving, prepare rooms within a few paces, including an instantaneous jump inside. */
+  near(camera:T.Camera){
+   if(!boxes||dirty)return true;
+   camera.getWorldPosition(from);
+   return boxes.some(({box},i)=>!done.has(i)&&box.distanceToPoint(from)<3);
+  },
   /** Bakes again: a new sun, or renovations changed what is in the rooms. `arrived`: something new is shown, to be made
    * ready for the faces first. */
   request:(arrived=false)=>{dirty=true;if(arrived)stale=true;},
@@ -150,12 +156,18 @@ export function createRoomProbes(renderer:T.WebGLRenderer,scene:T.Scene,receiver
   add:(root:T.Object3D)=>{receive(root);dirty=true;},
   /** One cube face of the next probe; call in the whole-house view only. True when a room's map was swapped in. */
   step(camera:T.Camera){
-   if(dirty){boxes=roomBoxes(rooms,solids());dirty=false;done.clear();room=-1;
+   if(dirty){
+    const list=solids(),key=list.map(o=>[o.id,o.geometry.id,...o.matrixWorld.elements].join()).join('|');
+    if(!boxes||key!==geometryKey){boxes=roomBoxes(rooms,list);geometryKey=key;}
+    dirty=false;done.clear();room=-1;
     boxes.forEach(({box,centre},i)=>{uniforms.uRoomMin.value[i].copy(box.min);uniforms.uRoomMax.value[i].copy(box.max);uniforms.uRoomCentre.value[i].copy(centre);});}
    if(!boxes)return false;
+   camera.getWorldPosition(from);
+   const inside=boxes.findIndex(({box},i)=>!done.has(i)&&box.containsPoint(from));
+   if(inside>=0&&inside!==room)room=-1;
    if(room<0){
-    camera.getWorldPosition(from);let best=-1;
-    boxes.forEach(({centre},i)=>{if(!done.has(i)&&(best<0||centre.distanceTo(from)<boxes![best].centre.distanceTo(from)))best=i;});
+    let best=inside;
+    boxes.forEach(({centre},i)=>{if(inside<0&&!done.has(i)&&(best<0||centre.distanceToSquared(from)<boxes![best].centre.distanceToSquared(from)))best=i;});
     if(best<0)return false;room=best;face=0;eye.position.copy(boxes[best].centre);eye.updateMatrixWorld(true);
     if(eye.coordinateSystem!==renderer.coordinateSystem){eye.coordinateSystem=renderer.coordinateSystem;eye.updateCoordinateSystem();}
    }

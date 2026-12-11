@@ -10,7 +10,7 @@ export const places:Record<Place,{label:string;short:string;position:[number,num
  court:{label:'In the courtyard',short:'Courtyard',position:[-7.5,1.65,11],target:[-17,1.4,9],photo:'FDE39D63-B192-4A7E-A16B-886A2F38F0A6_1_105_c.jpg',caption:'Standing height · across the lawn to the loggia'},
  living:{label:'In the family room',short:'Family room',position:at(991,727,1.65),target:at(1190,810,1.4),photo:'IMG_1457.jpg',caption:'Standing height · looking toward the garden'},
  dining:{label:'By the dining table',short:'Dining',position:at(1090,628,1.65),target:at(1230,590,1.2),photo:'94D23FDE-62F0-49DF-8A1F-A4C216E61825_1_105_c.jpg',caption:'Standing height · across the table to the east window'},
- kitchen:{label:'Morning in the kitchen',short:'Kitchen',position:at(912,350,1.65),target:at(735,260,1.35),photo:'A3DBBB95-78B2-4B2E-B973-6D22C9FC98CE_4_5005_c.jpg',caption:'Standing height · looking northwest'},
+ kitchen:{label:'Morning in the kitchen',short:'Kitchen',position:at(919,354,1.65),target:at(735,260,1.35),photo:'A3DBBB95-78B2-4B2E-B973-6D22C9FC98CE_4_5005_c.jpg',caption:'Standing height · looking northwest'},
  bedroom:{label:'The master bedroom',short:'Master bedroom',position:upper(1165,700,4.72),target:upper(1115,873,4.2),photo:'604A85F7-1750-41C0-B9F4-5B09375CB119_1_105_c.jpg',caption:'Standing height · looking toward the south gable'},
  guest:{label:'The guest bedroom',short:'Guest bedroom',position:upper(305,1185,4.75),target:upper(285,960,4.3),photo:'IMG_1609.jpg',caption:'Standing height · from the gable window toward the door'},
  gardenBedroom:{label:'The garden bedroom',short:'Bedroom',position:at(1085,381,1.65),target:at(1116,257,1.4),caption:'Standing height · from the hall door toward the bed'},

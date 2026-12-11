@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {lightingGeometry} from './mesh-storage';
 import {addShaderFeature,after,materialsOf} from './shader-features';
 import type {LinkGrid} from './sky-links';
 
@@ -25,12 +26,12 @@ export const PROBE_GRID={box:BOX,cell:CELL};
 // and .55 where bounced sunlight is traced as well (sun-bounce.ts).
 
 /** The same function for the WebGPU renderer, in its own shading language. */
-const skyAtWgsl=`fn skyAt(p:vec3<f32>,n:vec3<f32>,low:vec3<f32>,grid:vec3<f32>,cell:f32,linked:f32,volume:texture_3d<f32>,volumeSampler:sampler,reach:texture_3d<f32>)->vec4<f32>{
+const skyAtWgsl=`fn skyAt(p:vec3<f32>,n:vec3<f32>,low:vec3<f32>,grid:vec3<f32>,cell:f32,linked:f32,volume:texture_2d<f32>,reach:texture_3d<f32>)->vec4<f32>{
  let g=(p+n*0.35-low)/cell-0.5;let g0=floor(g);let f=g-g0;
  var v:array<vec4<f32>,8>;var w:array<f32,8>;
  for(var k:i32=0;k<8;k++){
   let o=vec3<f32>(f32(k&1),f32((k>>1u)&1),f32((k>>2u)&1));let c=clamp(g0+o,vec3<f32>(0.0),grid-1.0);let t=mix(1.0-f,f,o);
-  v[k]=textureLoad(volume,vec3<i32>(c.xzy),0);
+  v[k]=textureLoad(volume,vec2<i32>(i32(c.x),i32(c.z+c.y*grid.z)),0);
   w[k]=t.x*t.y*t.z*clamp(dot(low+(c+0.5)*cell-p,n)/0.15,0.0,1.0);
  }
  var group:i32=255;
@@ -52,18 +53,19 @@ const skyAtWgsl=`fn skyAt(p:vec3<f32>,n:vec3<f32>,low:vec3<f32>,grid:vec3<f32>,c
  var s=vec4<f32>(0.0);var total=0.0;
  for(var k:i32=0;k<8;k++){if((group&(1i<<u32(k)))!=0){s+=w[k]*v[k];total+=w[k];}}
  if(total>1e-3){return s/total;}
- return textureSampleLevel(volume,volumeSampler,((g+0.5)/grid).xzy,0.0);
+ return mix(mix(mix(v[0],v[1],f.x),mix(v[2],v[3],f.x),f.y),mix(mix(v[4],v[5],f.x),mix(v[6],v[7],f.x),f.y),f.z);
 }`;
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /** `panes`: the glass, which the sky light passes but snow does not (sky-links.ts, COVER). `gpu`: baked and read by the
  * WebGPU renderer, with three's `tsl` and `NodeMaterial`. */
 export function bakeSkyVisibility(renderer:T.WebGLRenderer,occluders:T.Mesh[],receivers:T.Object3D[],bounce=.7,panes:T.Mesh[]=[],gpu?:{tsl:any;NodeMaterial:new()=>T.Material}){
  const size=BOX.getSize(new T.Vector3()),nx=Math.round(size.x/CELL),ny=Math.round(size.y/CELL),nz=Math.round(size.z/CELL);
- // Texture axes: width = x, height = z, layers = y.
- const volumes=[0,1].map(()=>{const v=gpu?new T.RenderTarget3D(nx,nz,ny,{type:T.HalfFloatType,depthBuffer:false}) as unknown as T.WebGL3DRenderTarget:new T.WebGL3DRenderTarget(nx,nz,ny,{type:T.HalfFloatType,depthBuffer:false});v.texture.minFilter=v.texture.magFilter=T.LinearFilter;v.texture.wrapS=v.texture.wrapT=v.texture.wrapR=T.ClampToEdgeWrapping;return v;});
+ // Each y layer occupies nz rows. Integer corner reads never bleed across the seams.
+ const atlas={type:T.HalfFloatType,depthBuffer:false,minFilter:T.NearestFilter,magFilter:T.NearestFilter} as const;
+ const volumes=[0,1].map(()=>gpu?new T.RenderTarget(nx,nz*ny,atlas) as T.WebGLRenderTarget:new T.WebGLRenderTarget(nx,nz*ny,atlas));
  const probes=new Float32Array(nx*ny*nz*3),cells=new Float32Array(nx*ny*nz*2);
  for(let j=0,k=0;j<ny;j++)for(let z=0;z<nz;z++)for(let x=0;x<nx;x++,k++){
-  probes.set([BOX.min.x+(x+.5)*CELL,BOX.min.y+(j+.5)*CELL,BOX.min.z+(z+.5)*CELL],k*3);cells.set([x,z],k*2);
+  probes.set([BOX.min.x+(x+.5)*CELL,BOX.min.y+(j+.5)*CELL,BOX.min.z+(z+.5)*CELL],k*3);cells.set([x,z+j*nz],k*2);
  }
  const grid=new T.BufferGeometry();grid.setAttribute('position',new T.BufferAttribute(probes,3));grid.setAttribute('cell',new T.BufferAttribute(cells,2));
  // Only depth is read; the colour layer is one byte a texel.
@@ -76,7 +78,7 @@ export function bakeSkyVisibility(renderer:T.WebGLRenderer,occluders:T.Mesh[],re
  const gather=gpu?(()=>{
   const {vec2,vec4,float,uniform,attribute,positionGeometry,varying,texture,select}=gpu.tsl;
   const lightMatrix=uniform(new T.Matrix4()),direction=uniform(new T.Vector3()),material=Object.assign(new gpu.NodeMaterial(),blend) as any;
-  const cell=attribute('cell','vec2').add(.5).div(vec2(nx,nz)).mul(2).sub(1),l=lightMatrix.mul(vec4(positionGeometry,1));
+  const cell=attribute('cell','vec2').add(.5).div(vec2(nx,nz*ny)).mul(2).sub(1),l=lightMatrix.mul(vec4(positionGeometry,1));
   const at=varying(vec4(l.x.div(l.w).mul(.5).add(.5),float(.5).sub(l.y.div(l.w).mul(.5)),l.z.div(l.w),1));
   material.vertexNode=vec4(cell.x,cell.y.negate(),0,1);
   const inside=at.x.greaterThan(0).and(at.y.greaterThan(0)).and(at.x.lessThan(1)).and(at.y.lessThan(1));
@@ -85,7 +87,7 @@ export function bakeSkyVisibility(renderer:T.WebGLRenderer,occluders:T.Mesh[],re
   return {material:material as T.Material,uniforms:{lightMatrix,direction}};
  })():undefined;
  const accumulate=gather?gather.material as T.ShaderMaterial:new T.ShaderMaterial({
-  uniforms:{depthMap:{value:depth.depthTexture},lightMatrix:{value:new T.Matrix4()},direction:{value:new T.Vector3()},resolution:{value:new T.Vector2(nx,nz)}},
+  uniforms:{depthMap:{value:depth.depthTexture},lightMatrix:{value:new T.Matrix4()},direction:{value:new T.Vector3()},resolution:{value:new T.Vector2(nx,nz*ny)}},
   vertexShader:`attribute vec2 cell;uniform mat4 lightMatrix;uniform vec2 resolution;varying vec3 vLight;
    void main(){vec4 l=lightMatrix*vec4(position,1.0);vLight=l.xyz/l.w*0.5+0.5;gl_Position=vec4((cell+0.5)/resolution*2.0-1.0,0.0,1.0);gl_PointSize=1.0;}`,
   fragmentShader:`uniform sampler2D depthMap;uniform vec3 direction;varying vec3 vLight;
@@ -108,7 +110,7 @@ export function bakeSkyVisibility(renderer:T.WebGLRenderer,occluders:T.Mesh[],re
  if(gpu)links.needsUpdate=true;
  // Under the WebGPU renderer the same values are nodes, which hold a `value` as well.
  const held=<V,>(value:V):{value:V}=>gpu?gpu.tsl.uniform(value):{value};
- const uniforms={uSkyVolume:(gpu?gpu.tsl.texture3D(volumes[0].texture):{value:volumes[0].texture}) as {value:T.Texture},uSkyReach:{value:links},uSkyMin:held(BOX.min.clone()),uSkyGrid:held(new T.Vector3(nx,ny,nz)),uSkyCell:held(CELL),uSkyReady:held(0),uSkyLinked:held(0),uSkyBounce:held(bounce)};
+ const uniforms={uSkyVolume:(gpu?gpu.tsl.texture(volumes[0].texture):{value:volumes[0].texture}) as {value:T.Texture},uSkyReach:{value:links},uSkyMin:held(BOX.min.clone()),uSkyGrid:held(new T.Vector3(nx,ny,nz)),uSkyCell:held(CELL),uSkyReady:held(0),uSkyLinked:held(0),uSkyBounce:held(bounce)};
  const skyAtNode=gpu?gpu.tsl.wgslFn(skyAtWgsl):undefined;
  const patched=new Set<T.Material>();
  const receive=(root:T.Object3D)=>root.traverse(o=>{for(const m of materialsOf(o)){
@@ -121,7 +123,7 @@ export function bakeSkyVisibility(renderer:T.WebGLRenderer,occluders:T.Mesh[],re
      skyWorld=instanceMatrix*skyWorld;
     #endif
     vSkyWorld=(modelMatrix*skyWorld).xyz;`);
-   shader.fragmentShader=`uniform highp sampler3D uSkyVolume;uniform highp sampler3D uSkyReach;uniform vec3 uSkyMin;uniform vec3 uSkyGrid;uniform float uSkyCell;uniform float uSkyReady;uniform float uSkyLinked;uniform float uSkyBounce;varying vec3 vSkyWorld;
+   shader.fragmentShader=`uniform highp sampler2D uSkyVolume;uniform highp sampler3D uSkyReach;uniform vec3 uSkyMin;uniform vec3 uSkyGrid;uniform float uSkyCell;uniform float uSkyReady;uniform float uSkyLinked;uniform float uSkyBounce;varying vec3 vSkyWorld;
     // The eight probes around a surface, blended as filtering would, but only those in front of it and joined to one
     // another, the group that weighs most: a probe behind the surface, or past a wall or roof beside it, stands in
     // another room or outdoors. Which corners of the cell each corner is joined to is looked up (sky-links.ts,
@@ -131,7 +133,7 @@ export function bakeSkyVisibility(renderer:T.WebGLRenderer,occluders:T.Mesh[],re
      vec4 v[8];float w[8];
      for(int k=0;k<8;k++){
       vec3 o=vec3(float(k&1),float((k>>1)&1),float((k>>2)&1)),c=clamp(g0+o,vec3(0.0),uSkyGrid-1.0),t=mix(1.0-f,f,o);
-      v[k]=texelFetch(uSkyVolume,ivec3(c.xzy),0);
+      v[k]=texelFetch(uSkyVolume,ivec2(c.x,c.z+c.y*uSkyGrid.z),0);
       w[k]=t.x*t.y*t.z*clamp(dot(uSkyMin+(c+0.5)*uSkyCell-p,n)/0.15,0.0,1.0);
      }
      int group=255;
@@ -151,7 +153,7 @@ export function bakeSkyVisibility(renderer:T.WebGLRenderer,occluders:T.Mesh[],re
      }
      vec4 s=vec4(0.0);float total=0.0;
      for(int k=0;k<8;k++)if((group&(1<<k))!=0){s+=w[k]*v[k];total+=w[k];}
-     return total>1e-3?s/total:texture(uSkyVolume,((g+0.5)/uSkyGrid).xzy);
+     return total>1e-3?s/total:mix(mix(mix(v[0],v[1],f.x),mix(v[2],v[3],f.x),f.y),mix(mix(v[4],v[5],f.x),mix(v[6],v[7],f.x),f.y),f.z);
     }\n`+after(shader.fragmentShader,'lights_fragment_maps',`
     {
      vec3 skyN=inverseTransformDirection(normal,viewMatrix);
@@ -180,7 +182,7 @@ export function bakeSkyVisibility(renderer:T.WebGLRenderer,occluders:T.Mesh[],re
     }`);
   },nodes:slots=>{
    // The same as nodes: the light from all round is scaled before three uses it. Not yet there: the clear coat.
-   const {If,vec3,float,clamp,mix,dot,positionWorld,normalWorld,texture3D,sampler,pmremTexture,materialEnvIntensity}=slots.tsl;
+   const {If,vec3,float,clamp,mix,dot,positionWorld,normalWorld,texture3D,pmremTexture,materialEnvIntensity}=slots.tsl;
    const reach=texture3D(links);
    slots.sky={low:uniforms.uSkyMin,grid:uniforms.uSkyGrid,cell:uniforms.uSkyCell,linked:uniforms.uSkyLinked,reach};
    slots.indirect.push(context=>{
@@ -190,7 +192,7 @@ export function bakeSkyVisibility(renderer:T.WebGLRenderer,occluders:T.Mesh[],re
     // garden included, and threw the answer away there.
     const open=float(1).toVar(),lift=float(1).toVar();
     If(inside,()=>{
-     const s=skyAtNode({p,n,low:uniforms.uSkyMin,grid,cell:uniforms.uSkyCell,linked:uniforms.uSkyLinked,volume:uniforms.uSkyVolume,volumeSampler:sampler(uniforms.uSkyVolume),reach}).div(DIRECTIONS).toVar();
+     const s=skyAtNode({p,n,low:uniforms.uSkyMin,grid,cell:uniforms.uSkyCell,linked:uniforms.uSkyLinked,volume:uniforms.uSkyVolume,reach}).div(DIRECTIONS).toVar();
      open.assign(clamp(s.x.add(dot(s.yzw,n).mul(2)),0,1));lift.assign(mix(.15,1,clamp(s.x.mul(5),0,1)));
     });
     lift.mulAssign(uniforms.uSkyBounce as any);
@@ -211,7 +213,7 @@ export function bakeSkyVisibility(renderer:T.WebGLRenderer,occluders:T.Mesh[],re
   const target=renderer.getRenderTarget(),auto=renderer.autoClear,clear=renderer.getClearColor(new T.Color()),alpha=renderer.getClearAlpha();
   const shadowNeeds=renderer.shadowMap.needsUpdate,override=world.overrideMaterial,background=world.background,fog=world.fog;
   renderer.shadowMap.needsUpdate=false;renderer.setClearColor(0x000000,0);
-  if(step===0)for(let j=0;j<ny;j++){renderer.setRenderTarget(volumes[write],j);renderer.clear(true,false,false);}
+  if(step===0){renderer.setRenderTarget(volumes[write]);renderer.clear(true,false,false);}
   for(let i=0;i<count&&step<DIRECTIONS;i++,step++){
    const d=directions[step];
    eye.position.copy(center).addScaledVector(d,extent+30);eye.lookAt(center);eye.updateMatrixWorld();
@@ -220,47 +222,71 @@ export function bakeSkyVisibility(renderer:T.WebGLRenderer,occluders:T.Mesh[],re
    world.overrideMaterial=override;world.background=background;world.fog=fog;
    gathering.lightMatrix.value.multiplyMatrices(eye.projectionMatrix,eye.matrixWorldInverse);gathering.direction.value.copy(d);
    renderer.autoClear=false;
-   for(let j=0;j<ny;j++){grid.setDrawRange(j*nx*nz,nx*nz);renderer.setRenderTarget(volumes[write],j);renderer.render(pointScene,pointCamera);}
+   renderer.setRenderTarget(volumes[write]);renderer.render(pointScene,pointCamera);
   }
-  grid.setDrawRange(0,Infinity);
   renderer.setRenderTarget(target);renderer.autoClear=auto;renderer.setClearColor(clear,alpha);renderer.shadowMap.needsUpdate=shadowNeeds;
  };
  // The links worker gets the house once, in world space, tagged with its batch; leaves and other cut-out cards let light
  // through and are left out.
- let linker:Worker|undefined,job=0,sent='';
+ let linker:Worker|undefined,job=0;
  const solid=(o:T.Mesh)=>materialsOf(o).every(m=>!m.alphaTest),linkable=occluders.filter(solid);let linked=[...linkable,...panes];
  const shown=(o:T.Object3D)=>{for(let a:T.Object3D|null=o;a;a=a.parent)if(!a.visible)return false;return true;};
+ // The two existing render targets double as a two-state cache. Never reuse a partially drawn atlas,
+ // or install a worker reply belonging to a different floor. Geometry is static across visibility changes.
+ type Entry={key:string;reach?:Uint8Array;complete:boolean};
+ const cache:(Entry|undefined)[]=[];
+ let current:Entry|undefined,geometryKey='',linkedLate=false;
+ const install=(entry:Entry)=>{
+  if(entry.reach){links.image.data=entry.reach;links.needsUpdate=true;}
+  uniforms.uSkyLinked.value=entry.reach?1:0;
+ };
  const relink=()=>{
   if(!linker){
    linked=[...linkable,...panes];
-   let count=0;for(const o of linked)count+=o.geometry.attributes.position.count;
-   const positions=new Float32Array(count*3),batch=new Uint16Array(count),v=new T.Vector3();
-   let at=0;linked.forEach((o,b)=>{const p=o.geometry.attributes.position;o.updateMatrixWorld();for(let i=0;i<p.count;i++,at++){v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);positions[at*3]=v.x;positions[at*3+1]=v.y;positions[at*3+2]=v.z;batch[at]=b;}});
+   const {positions,batch,indices}=lightingGeometry(linked,true);
    const linkGrid:LinkGrid={min:BOX.min.toArray() as [number,number,number],cell:CELL,nx,ny,nz};
    linker=new Worker(new URL('./sky-links.worker.ts',import.meta.url),{type:'module'});
-   linker.postMessage({kind:'init',positions,batch,grid:linkGrid,panes:linkable.length},[positions.buffer,batch.buffer]);
+   linker.postMessage({kind:'init',positions,batch,indices,grid:linkGrid,panes:linkable.length},[positions.buffer,batch.buffer,indices!.buffer]);
    linker.onmessage=({data}:MessageEvent<{kind:'reach';job:number;reach:Uint8Array}>)=>{
-    if(data.job!==job)return;
-    links.image.data=data.reach;links.needsUpdate=true;uniforms.uSkyLinked.value=1;
+    if(data.job!==job||!current)return;
+    current.reach=data.reach;
+    if(current.complete){install(current);linkedLate=true;}
    };
   }
-  const visible=Uint8Array.from(linked,o=>shown(o)?1:0),key=visible.join('');
-  if(key===sent)return;sent=key;
+  const visible=Uint8Array.from(linked,o=>shown(o)?1:0);
   linker.postMessage({kind:'visible',visible,job:++job});
  };
  return {
   probes:nx*ny*nz,
   /** The uniforms that read the height standing over a point from the links' last layer (sky-links.ts, COVER). */
   cover:{uSkyReach:uniforms.uSkyReach,uSkyMin:uniforms.uSkyMin,uSkyGrid:uniforms.uSkyGrid,uSkyCell:uniforms.uSkyCell,uSkyLinked:uniforms.uSkyLinked},
-  request:()=>{step=0;relink();},
-  /** The WebGPU renderer, once it has its device, makes the volumes before a material reads them: an unmade
-   * 3D texture is stood in for by a flat one there, which no material can read as a volume. */
+  request:()=>{
+   const all=[...occluders,...panes];
+   const revision=all.map(o=>{
+    o.updateWorldMatrix(true,false);
+    const g=o.geometry;
+    return [o.id,g.id,(g.attributes.position as T.BufferAttribute).version,g.index?.version,...o.matrixWorld.elements].join(',');
+   }).join('|');
+   if(revision!==geometryKey){geometryKey=revision;cache.length=0;linker?.terminate();linker=undefined;}
+   const key=all.map(o=>shown(o)?'1':'0').join('');
+   if(step>=0&&cache[write]===current&&current?.key===key)return;
+   ++job;linkedLate=false;
+   const hit=cache.findIndex(e=>e?.complete&&e.key===key);
+   if(hit>=0){
+    current=cache[hit]!;step=-1;write=1-hit;
+    uniforms.uSkyVolume.value=volumes[hit].texture;install(current);
+    if(!current.reach)relink();
+    return;
+   }
+   current=cache[write]={key,complete:false};step=0;relink();
+  },
+  /** Allocate both sampling targets after the GPU device is ready. */
   prepare:()=>{const r=renderer as unknown as {initRenderTarget(t:object):void};for(const v of volumes)r.initRenderTarget(v);},
   /** Meshes that arrive after the house (the garage's cars): lit by the sky light and in its way from the next bake,
    * which the caller requests. The links worker starts again with them. */
   add:(meshes:T.Mesh[])=>{
    for(const o of meshes){receive(o);o.layers.enable(2);if(solid(o))linkable.push(o);}
-   linker?.terminate();linker=undefined;sent='';
+   occluders.push(...meshes);linker?.terminate();linker=undefined;cache.length=0;geometryKey='';++job;
   },
   /** Compiles the bake's two shaders in the background, as a bake draws them: the blocker in place of every material in
    * the world, without fog, and the points that gather. Drawn cold, they would compile inside the first frame. */
@@ -275,12 +301,14 @@ export function bakeSkyVisibility(renderer:T.WebGLRenderer,occluders:T.Mesh[],re
   },
   /** A bake is under way: what the materials show is about to be replaced. */
   get baking(){return step>=0;},
-  /** Advances a bake `count` directions; true when a finished result was swapped in. */
+  /** Advances a bake `count` directions. A late connectivity reply also needs a fresh frame. */
   update:(count=SKY_BAKE.moving)=>{
-   if(step<0)return false;
-   // A pass costs the WebGPU renderer's script about three times WebGL's, and a direction is 27 of them.
+   if(step<0){const changed=linkedLate;linkedLate=false;return changed;}
+   // Retain the smaller per-frame direction budget on WebGPU.
    run(gpu?Math.max(1,Math.round(count/3)):count);
    if(step<DIRECTIONS)return false;
+   const entry=cache[write];if(!entry){step=-1;return false;}
+   entry.complete=true;install(entry);
    uniforms.uSkyVolume.value=volumes[write].texture;uniforms.uSkyReady.value=1;write=1-write;step=-1;return true;
   },
   dispose:()=>{linker?.terminate();links.dispose();volumes.forEach(v=>v.dispose());depth.dispose();grid.dispose();accumulate.dispose();blocker.dispose();},

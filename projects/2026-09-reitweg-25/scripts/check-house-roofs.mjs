@@ -17,7 +17,7 @@ for(const realism of [false,true]){
  model.root.traverse(o=>{
   if(!o.isMesh||o.name.includes('roof-slope')||onRoof.has(o.name)||!shown(o))return;
   const box=new T.Box3().setFromObject(o);if(box.max.y<2.5)return;
-  const frame=o.parent?.name==='open-roof-window',points=[];
+  const frame=o.parent?.name==='open-roof-window'||o.name==='model-roof-window',points=[];
   for(let i=0;i<=10;i++)for(let j=0;j<=4;j++){
    if(o.geometry.type==='BoxGeometry'){const v=new T.Vector3(-.5+i/10,.5,-.5+j/4).applyMatrix4(o.matrixWorld);points.push([v.x,v.z]);}
    else points.push([box.min.x+(box.max.x-box.min.x)*i/10,box.min.z+(box.max.z-box.min.z)*j/4]);

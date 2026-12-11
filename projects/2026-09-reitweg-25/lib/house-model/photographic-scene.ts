@@ -11,17 +11,35 @@ function pixels(texture:T.Texture){
  const ctx=canvas.getContext('2d',{willReadFrequently:true})!;ctx.drawImage(image,0,0);
  return ctx.getImageData(0,0,canvas.width,canvas.height);
 }
-export function standardMaps(color:T.Texture,normal:T.Texture):Omit<Standard,'metres'|'slope'>{
- const c=pixels(color),n=pixels(normal),w=c.width,h=c.height,size=w*h;
+export function standardMaps(color:T.Texture,normal:T.Texture,bump=1){
+ const work=mapChunks(color,normal,bump);
+ for(;;){const step=work.next();if(step.done)return step.value;}
+}
+function* mapChunks(color:T.Texture,normal:T.Texture,bump:number,bias=0){
+ const c=pixels(color);yield;
+ const n=pixels(normal),w=c.width,h=c.height,size=w*h;yield;
  const rgb=new Uint8Array(size*4),rough=new Uint8Array(size*4),nrm=new Uint8Array(size*4);
  // Written number by number: an array made per pixel per map held the page's thread 60 to 140 ms a set (M3 Max).
  const cd=c.data,nd=n.data;
- for(let j=0;j<size*4;j+=4){
-  rgb[j]=cd[j];rgb[j+1]=cd[j+1];rgb[j+2]=cd[j+2];rgb[j+3]=255;
-  rough[j]=rough[j+1]=rough[j+2]=cd[j+3];rough[j+3]=255;
-  const x=nd[j]/127.5-1,y=nd[j+1]/127.5-1,z=Math.sqrt(Math.max(0,1-x*x-y*y));
-  nrm[j]=nd[j];nrm[j+1]=nd[j+1];nrm[j+2]=Math.round((z*.5+.5)*255);nrm[j+3]=255;
+ // Only 65536 byte pairs are possible. Normalize each slope once per material.
+ const lut=new Uint8Array(65536*4);
+ for(let i=0;i<65536;i++){
+  const x=((i&255)/127.5-1)*bump,y=((i>>8)/127.5-1)*bump,k=127.5/Math.sqrt(1+x*x+y*y);
+  lut[i*4]=Math.round(x*k+127.5);lut[i*4+1]=Math.round(y*k+127.5);lut[i*4+2]=Math.round(k+127.5);lut[i*4+3]=255;
  }
+ const normals=new Uint32Array(nrm.buffer),directions=new Uint32Array(lut.buffer),roughness=new Uint32Array(rough.buffer);
+ const alpha=new Uint32Array(new Uint8Array([0,0,0,255]).buffer)[0],offset=Math.round(255*bias);
+ // Keep the pixel loop out of the generator's suspension points. Each slice converts 256 KiB per map.
+ function convert(start:number,end:number){
+  rgb.set(cd.subarray(start*4,end*4),start*4);
+  for(let i=start;i<end;i++){
+   const j=i*4;
+   rgb[j+3]=255;
+   roughness[i]=alpha|(0x01010101*Math.min(255,cd[j+3]+offset));
+   normals[i]=directions[nd[j]|(nd[j+1]<<8)];
+  }
+ }
+ for(let start=0;start<size;start+=65536){convert(start,Math.min(size,start+65536));yield;}
  // Canvas pixel rows run top-down, as the loaded images do; keep three's default flip.
  const make=(data:Uint8Array,srgb:boolean)=>{const t=new T.DataTexture(data,w,h);t.flipY=true;t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;if(srgb)t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t;};
  return {map:make(rgb,true),roughness:make(rough,false),normal:make(nrm,false)};
@@ -88,7 +106,7 @@ export async function photographicScene(source:T.Scene,environment:T.Texture,sig
   const u=(m.userData.surfaceUniforms||{}) as Record<string,{value:unknown}>;
   const color=u.uSurfaceColor?.value as T.Texture|undefined,normal=u.uSurfaceNormal?.value as T.Texture|undefined;
   if(!color?.image||!normal?.image)return;
-  let maps=converted.get(color);if(!maps){maps=standardMaps(color,normal);converted.set(color,maps);if(!cache)textures.push(maps.map,maps.roughness,maps.normal);}
+  const maps=converted.get(color);if(!maps)return;
   return {...maps,metres:u.uSurfaceMetres.value as T.Vector2,slope:(u.uSurfaceSlope.value as number)>.5};
  };
  // A surface whose textures have not loaded yet is converted again once they have.
@@ -105,7 +123,7 @@ export async function photographicScene(source:T.Scene,environment:T.Texture,sig
    c.map=surface.map;c.roughnessMap=surface.roughness;c.normalMap=surface.normal;c.roughness=1;
    const tint=(m.userData.surfaceUniforms.uSurfaceTint.value as T.Color);c.color.copy(tint);
   }
-  if(hasShaderFeature(m,'fresnel-glass')){Object.assign(c,{transparent:false,opacity:1,transmission:1,ior:1.5,thickness:.02,roughness:.01,side:T.DoubleSide});c.color.set('#ffffff');}
+  if(hasShaderFeature(m,'fresnel-glass')){Object.assign(c,{transparent:false,opacity:1,transmission:1,ior:1.5,thickness:.02,roughness:.03,side:T.DoubleSide});c.color.set('#ffffff');}
   if(hasShaderFeature(m,'pool-water')){Object.assign(c,{transparent:false,opacity:1,transmission:.9,ior:1.33,thickness:1.4,roughness:.03});c.color.set('#7fc6c9');}
   if(c instanceof T.MeshStandardMaterial&&(c.map||m.userData.surfaceUniforms))c.vertexColors=!!(m as T.MeshStandardMaterial).vertexColors||!!m.userData.instanceTint;
   materials.set(m,{material:c,ready:ready(m)});return c;
@@ -125,8 +143,9 @@ export async function photographicScene(source:T.Scene,environment:T.Texture,sig
  };
  /** Tangents along the texture's u direction, square to each vertex normal: the tracers read them for normal maps.
   * A face without texture coordinates gets none (zero), which both tracers take as no normal map. */
- const faceTangents=(position:Float32Array,normal:Float32Array,uv:Float32Array,tangent:Float32Array,from:number,to:number)=>{
+ const faceTangents=async(position:Float32Array,normal:Float32Array,uv:Float32Array,tangent:Float32Array,from:number,to:number)=>{
   for(let f=from;f<to;f+=3){
+   if((f-from)%12288===12285)await pause();
    a0.fromArray(position,f*3);a1.fromArray(position,f*3+3);a2.fromArray(position,f*3+6);e1.subVectors(a1,a0);e2.subVectors(a2,a0);
    const du1=uv[f*2+2]-uv[f*2],dv1=uv[f*2+3]-uv[f*2+1],du2=uv[f*2+4]-uv[f*2],dv2=uv[f*2+5]-uv[f*2+1],det=du1*dv2-du2*dv1;
    if(Math.abs(det)<1e-12)continue;
@@ -158,11 +177,21 @@ export async function photographicScene(source:T.Scene,environment:T.Texture,sig
  try{
   for(const mesh of meshes){
    if(signal.aborted)throw new DOMException('Cancelled','AbortError');
+   const mats=materialsOf(mesh);
+   for(const mat of mats){
+    const u=mat.userData.surfaceUniforms,color=u?.uSurfaceColor?.value,normal=u?.uSurfaceNormal?.value;
+    if(!color?.image||!normal?.image||converted.has(color))continue;
+    const chunks=mapChunks(color,normal,u.uSurfaceBump?.value??1,mat.userData.roughnessBias);
+    let next=chunks.next();while(!next.done){await pause();next=chunks.next();}
+    const maps=next.value;converted.set(color,maps);
+    if(!cache)textures.push(maps.map,maps.roughness,maps.normal);
+   }
    const key=cache?keyOf(mesh):'',known=cache?.meshes.get(mesh);
    if(known&&known.key===key){scene.add(known.mesh);used.add(mesh);continue;}
-   const base=mesh.geometry.index?mesh.geometry.toNonIndexed():mesh.geometry,pos=base.attributes.position,nor=base.attributes.normal,uv0=base.attributes.uv,vc=base.attributes.color;
-   if(!pos){if(base!==mesh.geometry)base.dispose();continue;}
-   const mats=materialsOf(mesh),instanced=mesh instanceof T.InstancedMesh,surface=surfaceOf(mats[0]);
+   const base=mesh.geometry,pos=base.attributes.position,nor=base.attributes.normal,uv0=base.attributes.uv,vc=base.attributes.color;
+   if(!pos)continue;
+   const corners=base.index?.count??pos.count;
+   const instanced=mesh instanceof T.InstancedMesh,surface=surfaceOf(mats[0]);
    // Trees draw only what the view sees (drawTrees); the tracer takes every one.
    const count=instanced?(mesh.userData.instances as number|undefined)??mesh.count:1;
    const valid:number[]=[];
@@ -173,21 +202,22 @@ export async function photographicScene(source:T.Scene,environment:T.Texture,sig
     if(instanced&&options.maxDistance&&options.origin){v.setFromMatrixPosition(matrix);if(v.distanceTo(options.origin)>options.maxDistance)continue;}
     valid.push(j);
    }
-   if(!valid.length){if(base!==mesh.geometry)base.dispose();continue;}
+   if(!valid.length)continue;
    let baked:T.Mesh;
    if(instanced&&!surface&&options.instances){
     // Trees and planting stay instances of one converted archetype: the WebGPU tracer traces instances directly.
     let shared=archetypes.get(mesh.geometry);
     if(!shared){
-     const g=geometry(pos.count);
-     for(let i=0;i<pos.count;i++){
-      g.position[i*3]=pos.getX(i);g.position[i*3+1]=pos.getY(i);g.position[i*3+2]=pos.getZ(i);
-      if(nor){g.normal[i*3]=nor.getX(i);g.normal[i*3+1]=nor.getY(i);g.normal[i*3+2]=nor.getZ(i);}else g.normal[i*3+1]=1;
-      g.color[i*4]=vc?vc.getX(i):1;g.color[i*4+1]=vc?vc.getY(i):1;g.color[i*4+2]=vc?vc.getZ(i):1;g.color[i*4+3]=1;
-      if(uv0){g.uv[i*2]=uv0.getX(i);g.uv[i*2+1]=uv0.getY(i);}
+     const g=geometry(corners);
+     for(let i=0;i<corners;i++){
+      const sourceIndex=base.index?base.index.getX(i):i;
+      g.position[i*3]=pos.getX(sourceIndex);g.position[i*3+1]=pos.getY(sourceIndex);g.position[i*3+2]=pos.getZ(sourceIndex);
+      if(nor){g.normal[i*3]=nor.getX(sourceIndex);g.normal[i*3+1]=nor.getY(sourceIndex);g.normal[i*3+2]=nor.getZ(sourceIndex);}else g.normal[i*3+1]=1;
+      g.color[i*4]=vc?vc.getX(sourceIndex):1;g.color[i*4+1]=vc?vc.getY(sourceIndex):1;g.color[i*4+2]=vc?vc.getZ(sourceIndex):1;g.color[i*4+3]=1;
+      if(uv0){g.uv[i*2]=uv0.getX(sourceIndex);g.uv[i*2+1]=uv0.getY(sourceIndex);}
       if(i%4096===4095)await pause();
      }
-     if(uv0)faceTangents(g.position,g.normal,g.uv,g.tangent,0,pos.count);
+     if(uv0)await faceTangents(g.position,g.normal,g.uv,g.tangent,0,corners);
      shared=g.made;archetypes.set(mesh.geometry,shared);
     }
     const copy=new T.InstancedMesh(shared,material(mats[0]),valid.length);
@@ -197,15 +227,16 @@ export async function photographicScene(source:T.Scene,environment:T.Texture,sig
     }
     baked=copy;
    }else{
-    const g=geometry(pos.count*valid.length);
+    const g=geometry(corners*valid.length);
     for(let a=0;a<valid.length;a++){
      const j=valid[a];matrix.copy(mesh.matrixWorld);color.set(0xffffff);
      if(instanced){mesh.getMatrixAt(j,instance);matrix.multiply(instance);if(mesh.instanceColor)mesh.getColorAt(j,color);}
      nm.getNormalMatrix(matrix);
-     for(let i=0;i<pos.count;i++){
-      const k=a*pos.count+i;v.fromBufferAttribute(pos,i).applyMatrix4(matrix);n.set(0,1,0);if(nor)n.fromBufferAttribute(nor,i).applyNormalMatrix(nm);
+     for(let i=0;i<corners;i++){
+      const sourceIndex=base.index?base.index.getX(i):i;
+      const k=a*corners+i;v.fromBufferAttribute(pos,sourceIndex).applyMatrix4(matrix);n.set(0,1,0);if(nor)n.fromBufferAttribute(nor,sourceIndex).applyNormalMatrix(nm);
       g.position[k*3]=v.x;g.position[k*3+1]=v.y;g.position[k*3+2]=v.z;g.normal[k*3]=n.x;g.normal[k*3+1]=n.y;g.normal[k*3+2]=n.z;
-      g.color[k*4]=color.r*(vc?vc.getX(i):1);g.color[k*4+1]=color.g*(vc?vc.getY(i):1);g.color[k*4+2]=color.b*(vc?vc.getZ(i):1);g.color[k*4+3]=1;
+      g.color[k*4]=color.r*(vc?vc.getX(sourceIndex):1);g.color[k*4+1]=color.g*(vc?vc.getY(sourceIndex):1);g.color[k*4+2]=color.b*(vc?vc.getZ(sourceIndex):1);g.color[k*4+3]=1;
       if(surface){
        // Same projection as the live shader (surface-materials.ts); the texture's u runs along tu, its v along tv = n × tu.
        const ax=Math.abs(n.x),ay=Math.abs(n.y),az=Math.abs(n.z);
@@ -213,12 +244,13 @@ export async function photographicScene(source:T.Scene,environment:T.Texture,sig
        else if(ay>=ax&&ay>=az){tu.set(1,0,0);tv.set(0,0,-1);}
        else if(ax>=az){tu.set(0,0,-Math.sign(n.x));tv.set(0,1,0);}
        else{tu.set(Math.sign(n.z),0,0);tv.set(0,1,0);}
+       if(base.attributes.grainTurn?.getX(sourceIndex)>.5){t.copy(tu);tu.copy(tv).negate();tv.copy(t);}
        g.uv[k*2]=v.dot(tu)/surface.metres.x;g.uv[k*2+1]=v.dot(tv)/surface.metres.y;
        t.copy(tu).addScaledVector(n,-n.dot(tu)).normalize();g.tangent[k*4]=t.x;g.tangent[k*4+1]=t.y;g.tangent[k*4+2]=t.z;g.tangent[k*4+3]=b.crossVectors(n,t).dot(tv)<0?-1:1;
-      }else if(uv0){g.uv[k*2]=uv0.getX(i);g.uv[k*2+1]=uv0.getY(i);}
+      }else if(uv0){g.uv[k*2]=uv0.getX(sourceIndex);g.uv[k*2+1]=uv0.getY(sourceIndex);}
       if(k%4096===4095)await pause();
      }
-     if(!surface&&uv0)faceTangents(g.position,g.normal,g.uv,g.tangent,a*pos.count,(a+1)*pos.count);
+     if(!surface&&uv0)await faceTangents(g.position,g.normal,g.uv,g.tangent,a*corners,(a+1)*corners);
     }
     baked=new T.Mesh(g.made,material(mats[0]));
    }
@@ -226,7 +258,6 @@ export async function photographicScene(source:T.Scene,environment:T.Texture,sig
    if(baked.material instanceof T.MeshStandardMaterial)baked.material.vertexColors=true;
    scene.add(baked);
    if(cache){if(known&&!(known.mesh as T.InstancedMesh).isInstancedMesh)known.mesh.geometry.dispose();cache.meshes.set(mesh,{key,mesh:baked});used.add(mesh);}
-   if(base!==mesh.geometry)base.dispose();
    if(++counter%40===0)progress('Preparing geometry · '+Math.round(counter/meshes.length*100)+'%');
    await pause();
   }

@@ -78,7 +78,7 @@ for(const [x,z] of [[7.8,-9.3],[11.7,-7.4]]){let stems=0;
 // The terraces outside the bedroom, the dining room and the living room are stone slabs, not timber decking: the bedroom
 // terrace from the wall to the yew hedge as far south as the fountain grass, then a strip along the wall.
 {const site=[],shown=o=>{for(let a=o;a;a=a.parent)if(!a.visible)return false;return true;};root.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&shown(o))site.push(o);});
- const under=(x,z)=>{ray.set(new T.Vector3(x,1.5,z),new T.Vector3(0,-1,0));const hit=ray.intersectObjects(site,false).find(h=>h.point.y>-.01);return [hit?.object.material].flat()[0];};
+ const under=(x,z)=>{ray.set(new T.Vector3(x,1.5,z),new T.Vector3(0,-1,0));const hit=ray.intersectObjects(site,false).find(h=>h.object.name!=='lamp-spill'&&h.point.y>-.01);return [hit?.object.material].flat()[0];};
  // Dark grey slabs, darker than the courtyard's pale paving: nothing paler lies over them.
  for(const [x,z,what] of [[7.3,-7.5,'the bedroom terrace'],[8.2,-4,'the bedroom terrace by the yew hedge'],[6.4,-1.5,'the strip along the wall'],[7.4,4,'the dining terrace'],[7.4,8,'the living-room terrace']]){
   const mat=under(x,z);assert.equal(mat?.userData.photo,'stone',`${what} is stone at (${x}, ${z})`);

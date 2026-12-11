@@ -24,7 +24,7 @@ assert(/const makeSky=\(\)=>\(gpu\?new gpu\.SkyMesh\(\):new Sky\(\)\) as Sky/.te
 // roughness, normal and cavity, and no two materials share a program, since nodes hold a material's own textures.
 assert(/nodes\?:\(slots:NodeSlots\)=>void/.test(features)&&/if\(tsl\)composeNodes\(material,list\);/.test(features));
 assert(/drawWithNodes\(gpu\?\.tsl&&\{\.\.\.gpu\.tsl,PhysicalLightingModel:gpu\.PhysicalLightingModel\}\);/.test(viewer));
-assert(/\},nodes:slots=>\{[\s\S]*?slots\.colour=\(slots\.colour\?\?materialColor\)\.mul\(albedo\);slots\.roughness=clamp\(aged\?texel\.a\.add\(aged\.rough\):texel\.a,\.05,1\);[\s\S]*?slots\.cavity=relief\.b;/.test(surfaces),'scanned and painted surfaces are drawn as nodes');
+assert(/\},nodes:slots=>\{[\s\S]*?slots\.colour=\(slots\.colour\?\?materialColor\)\.mul\(albedo\);slots\.roughness=clamp\(aged\?texel\.a\.add\(aged\.rough\):grass\?texel\.a\.add\(\.06\):texel\.a,\.05,1\);[\s\S]*?slots\.cavity=roof\?relief\.b\.mul\(1\.95\)\.min\(1\):relief\.b;/.test(surfaces),'scanned and painted surfaces are drawn as nodes');
 // Light is changed in a lighting model of the material's own: three's, with what the features add for each light and
 // change in the light from all round. Leaves glow against the light, glass and water turn opaque at a glancing angle.
 assert(/class Lighting extends tsl\.PhysicalLightingModel\{[\s\S]*?direct\(light:any,builder:any\)\{[^\n]*?super\.direct\(light,builder\);for\(const add of slots\.direct\)add\(light\);\}[\s\S]*?indirect\(builder:any\)\{for\(const change of slots\.indirect\)change\(builder\.context\);super\.indirect\(builder\);\}/.test(features));
@@ -36,7 +36,7 @@ assert(/const t=uniform\(0\)\.onRenderUpdate\(\(\)=>time\.value\)/.test(surfaces
 // the depth map turned over for that renderer; the same blend of eight probes in its shading language; and the light
 // from all round scaled before three uses it. Its 3D textures are made before a material reads them.
 const sky=fs.readFileSync('lib/house-model/sky-visibility.ts','utf8');
-assert(/const skyAtWgsl=`fn skyAt\(p:vec3<f32>,n:vec3<f32>,low:vec3<f32>,grid:vec3<f32>,cell:f32,linked:f32,volume:texture_3d<f32>,volumeSampler:sampler,reach:texture_3d<f32>\)->vec4<f32>\{/.test(sky));
+assert(/const skyAtWgsl=`fn skyAt\(p:vec3<f32>,n:vec3<f32>,low:vec3<f32>,grid:vec3<f32>,cell:f32,linked:f32,volume:texture_2d<f32>,reach:texture_3d<f32>\)->vec4<f32>\{/.test(sky));
 assert(/material\.vertexNode=vec4\(cell\.x,cell\.y\.negate\(\),0,1\);/.test(sky)&&/float\(\.5\)\.sub\(l\.y\.div\(l\.w\)\.mul\(\.5\)\),l\.z\.div\(l\.w\),1\)/.test(sky));
 assert(/slots\.indirect\.push\(context=>\{[\s\S]*?context\.irradiance\.mulAssign\(visible\);context\.radiance\.mulAssign\(mix\(1,visible,\.85\)\);/.test(sky));
 assert(/if\(gpu\)links\.needsUpdate=true;/.test(sky)&&/for\(const v of volumes\)r\.initRenderTarget\(v\);/.test(sky)&&/bake\?\.prepare\(\);lighting\.update\(/.test(viewer));
@@ -104,7 +104,7 @@ assert(/r\._getShadowNodes=m=>\{const map=m\.map;if\(!m\.colorNode\|\|!map\)retu
 // Lying snow: the same cover as nodes, laid over the vertices' and instances' tints, with the pool frozen.
 const snowCode=fs.readFileSync('lib/house-model/snow.ts','utf8'),skyCode=fs.readFileSync('lib/house-model/sky-visibility.ts','utf8');
 assert(/fn snowOn\(p:vec3<f32>,w:f32,up:f32,open:f32,slope:f32,grain:f32,amount:f32\)->vec2<f32>/.test(snowCode)&&/fn snowOpen\([^)]*reach:texture_3d<f32>\)->f32/.test(snowCode));
-assert(/slots\.sky=\{low:uniforms\.uSkyMin,grid:uniforms\.uSkyGrid,cell:uniforms\.uSkyCell,linked:uniforms\.uSkyLinked,reach:texture3D\(links\)\};/.test(skyCode)&&/slots\.sky\?s\.liesUnderSky\(\{\.\.\.given,\.\.\.slots\.sky\}\):s\.lies\(given\)/.test(snowCode));
+assert(/slots\.sky=\{low:uniforms\.uSkyMin,grid:uniforms\.uSkyGrid,cell:uniforms\.uSkyCell,linked:uniforms\.uSkyLinked,reach\};/.test(skyCode)&&/slots\.sky\?s\.liesUnderSky\(\{\.\.\.given,\.\.\.slots\.sky\}\):s\.lies\(given\)/.test(snowCode));
 assert(/tinted\?:\(rgb:any\)=>any/.test(features)&&/setupVariants=function\(this:any,builder:any\)\{tsl\.diffuseColor\.rgb\.assign\(tinted\(tsl\.diffuseColor\.rgb\)\);return Object\.getPrototypeOf\(this\)\.setupVariants\.call\(this,builder\);\};/.test(features));
 assert(/slots\.tinted=rgb=>\{const shown=before\?before\(rgb\):rgb;/.test(snowCode)&&/if\(kind==='water'\)\{\s*const ice=smoothstep\(\.15,\.7,s\.amount\)/.test(snowCode)&&/metalnessNode:slots\.metalness\?\?null/.test(features));
 assert(/\.mul\(slots\.covered\?slots\.covered\.oneMinus\(\):1\)/.test(foliage));
@@ -168,7 +168,7 @@ assert(/export function softShadowFilter\(tsl:any\)/.test(softCode)&&/builder\.m
 // its script time), and the shadow's radius and size are one pair of uniforms for all materials.
 assert(/fn softDepthAt\(map:texture_depth_2d,p:vec2<i32>\)->f32/.test(softCode)&&!/map\.load\(/.test(softCode)&&/shared\.get\(shadow\)/.test(softCode),'one map node for the soft shadow');
 // Close leaves keep their veins, toothed outline and sheen: where on the blade comes from the vertex's number.
-assert(/key:'leaf-detail',[\s\S]*?\},nodes:\(slots:NodeSlots\)=>\{[\s\S]*?\.element\(vertexIndex\.toFloat\(\)\.mod\(12\)\.toInt\(\)\)\)[\s\S]*?slots\.opacity=[\s\S]*?slots\.normal=normalize\(mix\(round,/.test(foliage));
+assert(/key:'leaf-detail',[\s\S]*?\},nodes:\(slots:NodeSlots\)=>\{[\s\S]*?\.element\(vertexIndex\.toFloat\(\)\.mod\(5\)\.toInt\(\)\)\)[\s\S]*?slots\.opacity=[\s\S]*?slots\.normal=normalize\(mix\(round,/.test(foliage));
 // A photograph there is traced by the WebGPU tracer on the same renderer, lit by the sky read back from it, on a device
 // that was asked for the card's own buffer limits.
 const captures=fs.readFileSync('lib/house-model/experience.ts','utf8');
@@ -177,7 +177,7 @@ assert(/equirectGPU:async\(width=1024\)=>/.test(lighting)&&/requiredLimits:gpu\.
 // What lies outside the view is made ready with the rest, not at the first turn of the camera.
 assert(/object\.traverse\(o=>\{if\(o\.frustumCulled\)\{culled\.push\(o\);o\.frustumCulled=false;\}\}\);\s*const done=renderer\.compileAsync\(object,camera,scene\);renderer\.setRenderTarget\(previous\);for\(const o of culled\)o\.frustumCulled=true;/.test(chain));
 // Where the image chain draws the picture, the canvas keeps one sample to a pixel, as with WebGL.
-assert(/new gpu\.WebGPURenderer\(\{antialias:!realistic,/.test(viewer));
+assert(/new gpu\.WebGPURenderer\(\{[^}]*antialias:!realistic,/.test(viewer));
 // A traced image at rest (try=liveTrace): the surfaces' plain colours as nodes for it to be multiplied by, and the blend
 // over the settled live image with the live view's sky, fog, mist and sun shafts, through the same finish.
 const albedoCode=fs.readFileSync('lib/house-model/albedo-pass.ts','utf8');

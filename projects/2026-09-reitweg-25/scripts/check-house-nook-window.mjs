@@ -16,7 +16,7 @@ const glassy=h=>[h.object.material].flat().every(m=>m.transparent);
 for(const realistic of [false,true]){
  const model=buildHouseModel(realistic),ray=new T.Raycaster();
  // From inside the alcove, looking east at the wall (metres south of the house's middle).
- const firstAt=(z,y)=>{ray.set(new T.Vector3(5,y,z),new T.Vector3(1,0,0));ray.far=1.6;return ray.intersectObject(model.root,true).find(h=>h.object.isMesh&&visible(h.object));};
+ const firstAt=(z,y,wallOnly=true)=>{ray.set(new T.Vector3(5,y,z),new T.Vector3(1,0,0));ray.far=1.6;return ray.intersectObject(model.root,true).find(h=>h.object.isMesh&&visible(h.object)&&(!wallOnly||h.object.parent.name!=='dining-banquette'));};
  const show=state=>{model.setRenovations({...renovationState(),...state});model.setLevel('exterior');model.root.updateMatrixWorld(true);};
  // Below the window's sill, between window and door, and through the door: wall, wall, glass as built.
  const spots=[[1.1,.5],[2,1.5],[2,.5],[3,1.5]];
@@ -25,6 +25,9 @@ for(const realistic of [false,true]){
  // With the option, all of it is one pane, the east façade open or not, and nothing divides it.
  for(const east of [false,true]){show({east,nookWindow:true});
   for(const [z,y] of [...spots,[.9,1.9],[1.7,.3],[2.4,1],[3.3,2]]){const hit=firstAt(z,y);assert(hit&&glassy(hit),`with the option${east?' and the east façade':''}, z ${z} y ${y} is glass (${hit?.object.name||hit?.object.material?.color?.getHexString?.()})`);}}
+ // Retain the bench until the layout renovation replaces it.
+ show({nookWindow:true});assert(!glassy(firstAt(1.1,.5,false)));
+ show({nookWindow:true,nook:true});assert(glassy(firstAt(1.1,.5,false)));
  // The pane runs from the window's north jamb to the door's south jamb, and stops at the head.
  show({nookWindow:true});
  const N=-9.61,from=N+10.3,to=N+13;

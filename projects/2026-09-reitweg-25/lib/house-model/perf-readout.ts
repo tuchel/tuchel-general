@@ -52,7 +52,7 @@ export function readoutText(r:ReadoutState){
  else{
   // Four passes a line, in the order they run, under the total.
   let total=0;const parts:string[]=[];for(const [label,ms] of r.gpu){parts.push(`${label} ${n(ms)}`);total+=ms;}
-  lines.push(`graphics card ms${parts.length?` · total ${n(total)}`:''}`);
+  lines.push(`graphics card ms${parts.length?` · total ${n(total)}`:' · awaiting timestamps'}`);
   for(let i=0;i<parts.length;i+=4)lines.push('  '+parts.slice(i,i+4).join(' · '));
  }
  lines.push(`${r.draws} draws · ${(r.triangles/1e6).toFixed(2)} M triangles · ${r.programs} programs${r.trees?` · ${r.trees.drawn} trees, ${r.trees.hidden} hidden by the house`:''}`);
@@ -67,31 +67,40 @@ type Timed={render:(...args:never[])=>void};
 /** The readout over the viewer (`host`). `time` measures a stretch of drawing on the graphics card and `baked` a bake
  * that did some work; `watch` times each pass of a chain; `begin` and `end` bracket a frame; `rest` and `trace` follow
  * the path trace. */
-export function createPerfReadout(renderer:T.WebGLRenderer,host:HTMLElement,view:{quality:string;motionScale:number}){
- const gl=renderer.getContext() as WebGL2RenderingContext;
- const ext=gl.getExtension('EXT_disjoint_timer_query_webgl2') as {TIME_ELAPSED_EXT:number;GPU_DISJOINT_EXT:number}|null;
- // Draws and triangles over the whole frame, not the last of its renders.
+export function createPerfReadout(renderer:T.WebGLRenderer,host:HTMLElement,view:{quality:string;motionScale:number;steered?:boolean}){
+ const device=renderer as unknown as {isWebGPURenderer?:boolean;backend?:{trackTimestamp?:boolean};resolveTimestampsAsync():Promise<number|undefined>};
+ // The steered resolution controller owns TIME_ELAPSED_EXT during motion.
+ // Never nest its queries or ask a GPUCanvasContext for a WebGL extension.
+ const gl=device.isWebGPURenderer||view.steered?undefined:renderer.getContext() as WebGL2RenderingContext;
+ const ext=gl?.getExtension('EXT_disjoint_timer_query_webgl2') as {TIME_ELAPSED_EXT:number;GPU_DISJOINT_EXT:number}|undefined;
  renderer.info.autoReset=false;
- const pending:{label:string;query:WebGLQuery}[]=[],gpu=new Map<string,ReturnType<typeof rolling>>(),cpu=rolling(60),frames:number[]=[],clock=traceClock();
+ type Sample={label:string;query:WebGLQuery};
+ const pending:Sample[][]=[],cpu=rolling(60),frames:number[]=[],clock=traceClock();
+ let current:Sample[]=[],gpu=new Map<string,number>(),resolving=false,dead=false;
  let active=false,drew=false,started=0,draws=0,triangles=0,moving=false,phase='',tracing=false,trees:{drawn:number;hidden:number}|undefined;
+ const discard=(frame:Sample[])=>{for(const {query} of frame)gl?.deleteQuery(query);};
  const poll=()=>{
-  if(!ext)return;
-  const disjoint=gl.getParameter(ext.GPU_DISJOINT_EXT);
-  while(pending.length&&gl.getQueryParameter(pending[0].query,gl.QUERY_RESULT_AVAILABLE)){
-   const {label,query}=pending.shift()!;
-   if(!disjoint){let r=gpu.get(label);if(!r)gpu.set(label,r=rolling(60));r.add((gl.getQueryParameter(query,gl.QUERY_RESULT) as number)/1e6);}
-   gl.deleteQuery(query);
+  if(!ext||!gl)return;
+  if(gl.getParameter(ext.GPU_DISJOINT_EXT)){
+   for(const frame of pending)discard(frame);
+   pending.length=0;gpu.clear();return;
   }
-  // A context that stops answering does not grow the queue without end.
-  while(pending.length>240)gl.deleteQuery(pending.shift()!.query);
+  // Publish complete frames only. A previous bake must never be added to a later orbit.
+  while(pending.length){
+   const frame=pending[0];
+   if(!frame.every(({query})=>gl.getQueryParameter(query,gl.QUERY_RESULT_AVAILABLE)))break;
+   const times=new Map<string,number>();
+   for(const {label,query} of frame)times.set(label,(times.get(label)??0)+gl.getQueryParameter(query,gl.QUERY_RESULT)/1e6);
+   gpu=times;discard(frame);pending.shift();
+  }
+  while(pending.length>12)discard(pending.shift()!);
  };
- /** `kept`: whether the measurement counts (a bake that found nothing to do does not). */
  const measure=<R>(label:string,work:()=>R,kept:(result:R)=>boolean):R=>{
-  if(!ext||active)return work();
+  if(!ext||!gl||active)return work();
   const query=gl.createQuery();if(!query)return work();
   gl.beginQuery(ext.TIME_ELAPSED_EXT,query);active=true;let result:R|undefined,ok=false;
   try{result=work();ok=true;return result;}
-  finally{gl.endQuery(ext.TIME_ELAPSED_EXT);active=false;if(ok&&kept(result as R))pending.push({label,query});else gl.deleteQuery(query);}
+  finally{gl.endQuery(ext.TIME_ELAPSED_EXT);active=false;if(ok&&kept(result as R))current.push({label,query});else gl.deleteQuery(query);}
  };
  /** A stretch of drawing for the frame on screen. */
  const time=<R>(label:string,work:()=>R):R=>{drew=true;return measure(label,work,()=>true);};
@@ -105,18 +114,27 @@ export function createPerfReadout(renderer:T.WebGLRenderer,host:HTMLElement,view
  const show=()=>{
   poll();
   const now=performance.now();while(frames.length&&now-frames[0]>1000)frames.shift();
-  const means=new Map<string,number>();for(const [label,r] of gpu)means.set(label,r.mean);
-  panel.textContent=readoutText({quality:view.quality,pixelRatio:renderer.getPixelRatio(),motionScale:view.motionScale,moving,fps:frames.length,cpu:cpu.mean,gpu:means,gpuAvailable:!!ext,draws,triangles,trees,programs:renderer.info.programs?.length??0,trace:tracing?{phase,clock}:undefined});
+  const {width,height,dataset}=renderer.domElement;
+  const name=dataset.renderer??(device.isWebGPURenderer?'webgpu':'webgl');
+  panel.textContent=`${name} · ${width}×${height} · submitted frames\n`+readoutText({quality:view.quality,pixelRatio:renderer.getPixelRatio(),motionScale:view.motionScale,moving,fps:frames.length,cpu:cpu.mean,gpu,gpuAvailable:!!ext||!!device.backend?.trackTimestamp,draws,triangles,trees,programs:renderer.info.programs?.length??0,trace:tracing?{phase,clock}:undefined});
  };
  const interval=setInterval(show,250);
  return {
-  time,baked,
+  time,baked,background:<R>(label:string,work:()=>R)=>measure(label,work,()=>true),
   watch(passes:[string,Timed][]){for(const [label,pass] of passes){const render=pass.render.bind(pass) as (...args:never[])=>void;pass.render=(...args:never[])=>time(label,()=>render(...args));}},
   begin(){drew=false;started=performance.now();renderer.info.reset();},
   end(isMoving:boolean){
-   poll();
+   if(current.length){pending.push(current);current=[];}poll();
+   if(device.backend?.trackTimestamp&&!resolving){
+    resolving=true;
+    void device.resolveTimestampsAsync().then(ms=>{
+     if(!dead&&ms!==undefined&&Number.isFinite(ms))gpu=new Map([['render batch',ms]]);
+    }).catch(()=>gpu.clear()).finally(()=>{resolving=false;});
+   }
    if(!drew)return;
-   const now=performance.now();cpu.add(now-started);frames.push(now);moving=isMoving;draws=renderer.info.render.calls;triangles=renderer.info.render.triangles;
+   const now=performance.now(),r=renderer.info.render as typeof renderer.info.render&{drawCalls?:number};
+   cpu.add(now-started);frames.push(now);moving=isMoving;draws=r.drawCalls??r.calls;triangles=r.triangles;
+   Object.assign(renderer.domElement.dataset,{draws:String(draws),triangles:String(triangles),submitted:String(now),moving:String(moving)});
   },
   rest(now:number){tracing=true;clock.rest(now);},
   /** The frame's trees (drawTrees). */
@@ -126,7 +144,7 @@ export function createPerfReadout(renderer:T.WebGLRenderer,host:HTMLElement,view
    clock.step(now,result,state.finished);
    phase=!state.ready?'preparing':state.finished?'finished':'sampling';
   },
-  dispose(){clearInterval(interval);panel.remove();for(const {query} of pending)gl.deleteQuery(query);pending.length=0;renderer.info.autoReset=true;},
+  dispose(){clearInterval(interval);panel.remove();dead=true;discard(current);for(const frame of pending)discard(frame);pending.length=0;renderer.info.autoReset=true;},
  };
 }
 export type PerfReadout=ReturnType<typeof createPerfReadout>;

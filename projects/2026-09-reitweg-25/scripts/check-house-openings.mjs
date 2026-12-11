@@ -58,7 +58,7 @@ glass('guest north window sill 0.95 m',...guestNorth,5.4,slab+1,guest);
  const gable=[[gx-ax*3,gz-az*3],[gx+ax*3,gz+az*3]];
  glass('guest gable window from the upper floor',...gable,3,3.05,guest);solid('guest gable window 2.0 m wide',...gable,3+1.08,4,guest);}
 // Guest roof windows: about 1.2 m further north, 1.9 m apart.
-{const zs=[];root.traverse(o=>{if(o.name==='open-roof-window'){const v=o.getWorldPosition(new T.Vector3());if(v.x<-12)zs.push(v.z);}});zs.sort((a,b)=>a-b);
+{const zs=[];root.traverseVisible(o=>{if(o.name==='open-roof-window'){const v=o.getWorldPosition(new T.Vector3());if(v.x<-12)zs.push(v.z);}});zs.sort((a,b)=>a-b);
  assert.equal(zs.length,3,'three guest roof windows');[8.6,10.45,12.3].forEach((z,i)=>assert(Math.abs(zs[i]-z)<.4,`guest roof window at z ${zs[i].toFixed(2)}, photographed ${z}`));}
 // The link: an oak entrance door and an oak side panel, not glass; the north glazing on posts 2.2 m apart; the
 // courtyard door's head at 2.3 m, like the north glazing opposite.
@@ -110,7 +110,8 @@ solid('courtyard door head 2.3 m',...linkSouth,7.9,slab+2.45,courtyard);glass('c
  // The passage from the link into the hall, z 2.31–3.28 through the wall from x −6.105 to −5.655.
  for(const x of [-6.02,-5.75])assert.equal(meets([x,1.2,2.8],[0,0,-1]),'plaster',`the passage from the link is plaster through the wall (x ${x})`);
  // The link's end walls, the main house's west wall and the guest wing's east wall, are plastered on the link's side.
- assert.equal(meets([-8,2.2,1.7],[1,0,0]),'plaster','the main house\'s wall is plaster inside the link');assert.equal(meets([-14,1.5,2.9],[-1,0,0]),'plaster','the guest wing\'s wall is plaster inside the link');}
+ assert.equal(meets([-8,2.2,1.7],[1,0,0]),'plaster','the main house\'s wall is plaster inside the link');assert.equal(meets([-14,1.5,2.9],[-1,0,0]),'garage-corridor-door','garage access from the link');
+ assert.equal(meets([-14,1.5,1.9],[-1,0,0]),'plaster','the guest wing\'s wall is plaster inside the link');}
 // The passage from the link into the hall: 0.97 m wide (z 2.31–3.28), its black steel glazed leaf hinged on the south jamb
 // and standing open into the hall.
 const westHall=[[W,p(795,464)[1]],[W,S]],westSplit=p(795,464)[1]-(-9.61);

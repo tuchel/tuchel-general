@@ -113,7 +113,7 @@ export function createClouds(renderer:T.WebGLRenderer,gpu?:CloudsGPU){
  const {sky:S,shadow:H}=CLOUDS;
  const wind={value:new T.Vector2(...CLOUDS.start)},coverage={value:coverageThreshold(CLOUDS.coverage)};
  const Target=(gpu?T.RenderTarget:T.WebGLRenderTarget) as typeof T.WebGLRenderTarget,make=(w:number,h:number)=>new Target(w,h,{type:T.HalfFloatType,depthBuffer:false,wrapS:T.RepeatWrapping,minFilter:T.LinearFilter,magFilter:T.LinearFilter});
- const skyTarget=make(S.width,S.height),shadowTarget=make(H.size,H.size),houseTarget=new Target(1,1,{depthBuffer:false});
+ const skyTarget=make(1,1),shadowTarget=make(1,1),houseTarget=new Target(1,1,{depthBuffer:false});
  shadowTarget.texture.wrapS=T.ClampToEdgeWrapping;
  const on={value:0},common={uWind:wind,uCoverage:coverage,uCloudsOn:on,uSun:{value:new T.Vector3(0,1,0)},uSunLight:{value:new T.Vector3()},uAmbient:{value:new T.Vector3()},uExtinction:{value:CLOUDS.extinction}};
  const vertex='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.0,1.0);}';
@@ -183,7 +183,7 @@ export function createClouds(renderer:T.WebGLRenderer,gpu?:CloudsGPU){
  };
  const bands=Math.ceil(S.height/S.band);
  // `owed`: bands still to re-bake for a new sun; `drifting`: the wind moved the clouds since the last full round.
- let band=0,owed=bands,drifting=false,lastWind=0;
+ let band=0,owed=1,drifting=false,lastWind=0;
  const shadowUniforms={uCloudShadow:{value:shadowTarget.texture},uCloudSpan:{value:H.span}};
  const drawBand=()=>{
   const y=band*S.band,h=Math.min(S.band,S.height-y);
@@ -207,7 +207,7 @@ export function createClouds(renderer:T.WebGLRenderer,gpu?:CloudsGPU){
   toward:(tsl:any,d:any)=>tsl.select(d.y.lessThanEqual(0),tsl.vec4(0,0,0,1),tsl.texture(skyTarget.texture,tsl.vec2(tsl.atan(d.z,d.x).div(Math.PI*2).add(.5),tsl.sqrt(tsl.max(d.y,0))))), // eslint-disable-line @typescript-eslint/no-explicit-any
   /** New sun: direction, irradiance on a surface facing it, and the sky's irradiance (lighting.ts units). */
   setSun:(direction:T.Vector3,sunLight:T.Color,ambient:T.Color)=>{
-   common.uSun.value.copy(direction);common.uSunLight.value.set(sunLight.r,sunLight.g,sunLight.b);common.uAmbient.value.set(ambient.r,ambient.g,ambient.b);owed=bands;
+   common.uSun.value.copy(direction);common.uSunLight.value.set(sunLight.r,sunLight.g,sunLight.b);common.uAmbient.value.set(ambient.r,ambient.g,ambient.b);if(on.value)owed=bands;
   },
   /** Moves the clouds to where the wind has taken them after `seconds` of Breeze. */
   drift:(seconds:number)=>{
@@ -219,6 +219,8 @@ export function createClouds(renderer:T.WebGLRenderer,gpu?:CloudsGPU){
    * true when anything changed. */
   update:(count=1)=>{
    if(!owed&&!drifting)return false;
+   // Zero density gives the same transparent sky and full sun in every direction.
+   if(!on.value){draw(skyQuad,skyTarget);drawShadow();owed=0;return true;}
    for(let i=Math.min(Math.max(1,count),owed||1);i>0;i--){drawBand();owed=Math.max(0,owed-1);}
    drawShadow();if(!owed&&band===0)drifting=false;return true;
   },
@@ -226,7 +228,9 @@ export function createClouds(renderer:T.WebGLRenderer,gpu?:CloudsGPU){
   get baking(){return owed>0;},
   get enabled(){return on.value>0;},
   /** Shows or clears the clouds; the sky and the shadow re-bake as for a new sun. True when that is a change. */
-  setEnabled:(value:boolean)=>{if(value===on.value>0)return false;on.value=value?1:0;owed=bands;drifting=false;return true;},
+  setEnabled:(value:boolean)=>{if(value===on.value>0)return false;on.value=value?1:0;
+   skyTarget.setSize(value?S.width:1,value?S.height:1);shadowTarget.setSize(value?H.size:1,value?H.size:1);
+   band=0;owed=value?bands:1;drifting=false;return true;},
   /** Sunlight reaching the house through the clouds (0–1), for the path tracer's sun. */
   atHouse:()=>{
    if(!on.value)return 1;

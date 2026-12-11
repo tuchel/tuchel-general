@@ -50,7 +50,7 @@ const bounce=fs.readFileSync('lib/house-model/sun-bounce-core.ts','utf8'),reflec
  assert(/vec3 g=l\+uLook\.y\*\(c-l\);if\(uP3>0\.5\)g=P3_FROM_SRGB\*g;gl_FragColor\.rgb=max\(vec3\(0\.0\),g\);/.test(post),'converted before the clamp');
  assert(/output\.uniforms\.uP3\.value=renderer\.outputColorSpace===DisplayP3ColorSpace\?1:0/.test(post),'when the canvas is P3');
  const viewer=fs.readFileSync('lib/house-model/viewer.ts','utf8');
- assert(/const wide=tier\.quality==='extreme'&&window\.matchMedia\('\(color-gamut: p3\)'\)\.matches/.test(viewer),'Extreme on a P3 display only');
+ assert(/const wide=!gpu&&tier\.quality==='extreme'&&window\.matchMedia\('\(color-gamut: p3\)'\)\.matches/.test(viewer),'Extreme on a P3 display only');
  assert(/ColorManagement\.define\(\{\[DisplayP3ColorSpace\]:DisplayP3ColorSpaceImpl\}\)/.test(viewer)&&/renderer\.outputColorSpace=wide\?DisplayP3ColorSpace:T\.SRGBColorSpace/.test(viewer),'the canvas draws in P3');
  // Photographs, recordings and saved images leave the canvas as files and video: they draw in sRGB.
  assert(/const space=wide&&!captures\?\.active&&!captures\?\.recording\?DisplayP3ColorSpace:T\.SRGBColorSpace;[^\n]*\n[^\n]*if\(captures\?\.tick\(now\)\)return;/.test(viewer),'captures draw in sRGB');

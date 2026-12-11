@@ -9,7 +9,7 @@ import {MeshBVH} from 'three-mesh-bvh';
 // against the model itself: every upward face with a roof over it is one the snow is kept off, and the open ground,
 // roofs and terraces are not.
 fs.mkdirSync('tmp/snow-check',{recursive:true});
-await build({entryPoints:['lib/house-model/build-model.ts','lib/house-model/static-batch.ts','lib/house-model/sky-visibility.ts','lib/house-model/sky-links.ts','lib/house-model/snow.ts','lib/house-model/renovation-data.ts','lib/house-model/christmas-tree.ts','lib/house-model/snow-slab.ts'],outdir:'tmp/snow-check',outExtension:{'.js':'.mjs'},bundle:true,splitting:true,platform:'node',format:'esm',packages:'external',logLevel:'error'});
+await build({entryPoints:['lib/house-model/mesh-storage.ts','lib/house-model/build-model.ts','lib/house-model/static-batch.ts','lib/house-model/sky-visibility.ts','lib/house-model/sky-links.ts','lib/house-model/snow.ts','lib/house-model/renovation-data.ts','lib/house-model/christmas-tree.ts','lib/house-model/snow-slab.ts'],outdir:'tmp/snow-check',outExtension:{'.js':'.mjs'},bundle:true,splitting:true,platform:'node',format:'esm',packages:'external',logLevel:'error'});
 const M=n=>import(`../tmp/snow-check/${n}.mjs`);
 const [{buildHouseModel},{batchStatic},{PROBE_GRID},{createLinker,coverSize,COVER},{snowOn,SNOW_SEASON,snowCovers,underCover,snowSurfaces,snow},{renovationState},{christmasTree,CHRISTMAS_TREE},{snowSlabs,SLAB}]=await Promise.all(['build-model','static-batch','sky-visibility','sky-links','snow','renovation-data','christmas-tree','snow-slab'].map(M));
 
@@ -62,9 +62,8 @@ for(const m of new Set(batches.meshes.flatMap(materials)))if(keyed(m))assert.equ
 snow.amount=.5;assert.equal(snow.amount,.5);snow.amount=0;
 
 const occluders=batches.meshes.filter(b=>materials(b).every(m=>!m.transparent&&!m.alphaTest&&m.userData.photo!=='lawn'));
-const world=list=>{let count=0;for(const o of list)count+=o.geometry.attributes.position.count;
- const positions=new Float32Array(count*3),batch=new Uint16Array(count),v=new T.Vector3();let at=0;
- list.forEach((o,b)=>{const p=o.geometry.attributes.position;o.updateMatrixWorld();for(let i=0;i<p.count;i++,at++){v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);positions.set([v.x,v.y,v.z],at*3);batch[at]=b;}});
+const {lightingGeometry}=await M('mesh-storage');
+const world=list=>{const {positions,batch}=lightingGeometry(list,false);
  return {positions,batch};};
 const panes=batches.meshes.filter(b=>materials(b).every(m=>m.transparent&&!m.userData.water)),linked=[...occluders,...panes];
 const house=world(linked),link=createLinker(house.positions,house.batch,grid,occluders.length);

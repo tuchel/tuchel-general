@@ -57,7 +57,7 @@ export function createRoutines(figures:Figure[],surfaces:()=>T.Mesh[]){
   if(leg.walk){const [x,z,h]=along(leg,(t-leg.start)*w.speed*leg.pace);return {x,z,heading:h,leg};}
   // Settle onto the seat at the start of a stay and back off it at the end.
   const k=Math.min(T.MathUtils.smoothstep(t-leg.start,0,SETTLE),T.MathUtils.smoothstep(leg.end-t,0,SETTLE));
-  return {x:leg.from[0]+(leg.spot[0]-leg.from[0])*k,z:leg.from[1]+(leg.spot[1]-leg.from[1])*k,heading:Math.atan2(leg.face[0]-leg.from[0],leg.face[1]-leg.from[1]),leg};
+  return {settled:k,x:leg.from[0]+(leg.spot[0]-leg.from[0])*k,z:leg.from[1]+(leg.spot[1]-leg.from[1])*k,heading:Math.atan2(leg.face[0]-leg.from[0],leg.face[1]-leg.from[1]),leg};
  };
  // Feet onto the floor below, a little at a time along the way so a stair is climbed tread by tread.
  const settle=(w:typeof ws[number],x:number,z:number)=>{
@@ -89,7 +89,14 @@ export function createRoutines(figures:Figure[],surfaces:()=>T.Mesh[]){
     play(w,leg.walk?'walk':leg.clip);
     if(leg.walk&&w.actions?.walk)w.actions.walk.timeScale=leg.pace;
     const diff=Math.atan2(Math.sin(p.heading-w.heading),Math.cos(p.heading-w.heading));w.heading+=Math.sign(diff)*Math.min(Math.abs(diff),TURN*dt);
-    w.root.position.set(w.x,w.y,w.z);w.root.rotation.y=w.heading;
+    // Sit on the actual mattress, including the higher four-poster. Leave
+    // the walking floor unchanged while easing the hips back up and down.
+    let lift=0;
+    if(!leg.walk&&leg.clip==='sit'){
+     const seat=mover.groundAt(leg.spot[0],leg.spot[1],w.y+.8,meshes);
+     if(seat!==undefined)lift=Math.max(0,seat-w.y-.48)*(p.settled??0);
+    }
+    w.root.position.set(w.x,w.y+lift,w.z);w.root.rotation.y=w.heading;
     // Light indoors: how much sky the figure sees, eased, so it dims inside as the rooms do (read every half second).
     if(clock>w.sky){w.sky=clock+.5;w.open=mover.openness(new T.Vector3(w.x,w.y+1.3,w.z));}
     w.mixer?.update(dt);

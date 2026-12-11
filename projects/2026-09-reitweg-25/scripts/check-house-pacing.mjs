@@ -21,7 +21,7 @@ const sky=fs.readFileSync('lib/house-model/sky-visibility.ts','utf8'),bakeRates=
 assert(bakeRates&&+bakeRates[1]>=4&&+bakeRates[2]>+bakeRates[1]&&+bakeRates[2]<=32,'more sky directions a frame at rest than in motion');
 assert(/get baking\(\)\{return step>=0;\}/.test(sky),'the bake says when it is under way');
 assert(/waiting=!!bake\?\.baking&&!elsewhere,refine=!!post&&still&&post\.accumulated<\(waiting\?1:tier\.refineFrames\)/.test(viewer),'a resting view draws once while the sky bakes');
-assert(/const relit=\(\)=>\{const since=lastChange;changed\(\);if\(!live&&performance\.now\(\)-since>REST\)lastChange=since;\};/.test(viewer),'a landed bake leaves a resting view at rest');
+assert(/const relit=\(\)=>\{const since=lastChange;probes\?\.request\(\);changed\(\);if\(!live&&performance\.now\(\)-since>REST\)lastChange=since;\};/.test(viewer),'a landed bake refreshes room reflections and leaves a resting view at rest');
 
 // 6. Motion: a lower resolution while the view moves, full resolution the moment it rests; computers only.
 for(const q of ['extreme','detailed'])assert(tiers[q].motionScale>=.6&&tiers[q].motionScale<1,`${q} draws moving frames at ${tiers[q].motionScale}×`);
@@ -36,7 +36,7 @@ assert(/const SUN_SETTLE=150/.test(viewer),'150 ms');
 assert(/const precompile=async\(\)=>/.test(viewer)&&/for\(const floor of \['upper','exterior'\] as const\)/.test(viewer),'upper floor and whole house');
 assert(/canvas\.dataset\.programs=/.test(viewer),'tests can read how many programs exist');
 // The first view's own shaders compile the same way before its first frame, once the sky light they are built for is set.
-assert(/const begin=\(\)=>\{if\(!disposed\)frame=requestAnimationFrame\(render\);\};\n if\(lighting\)\{\n(  \/\/.*\n)*  const passes=\[post\?\.compilePasses\(\),bake\?\.compileAsync\(\)\];\n  lighting\.update\(camera,performance\.now\(\)\);cullTrees\(false\);\n  Promise\.all\(\[post\?post\.compileAsync\(scene\):renderer\.compileAsync\(scene,camera\),\.\.\.passes\]\)\.then\(begin,begin\);\n \}/.test(viewer),'the first view, the image chain and the sky bake compile before the first frame');
+assert(/const begin=\(\)=>\{if\(!disposed\)frame=requestAnimationFrame\(render\);\};[\s\S]*?else if\(lighting\)\{\n(  \/\/.*\n)*  const passes=\[post\?\.compilePasses\(\),bake\?\.compileAsync\(\)\];\n  lighting\.update\(camera,performance\.now\(\)\);cullTrees\(false\);\n  Promise\.all\(\[post\?post\.compileAsync\(scene\):renderer\.compileAsync\(scene,camera\),\.\.\.passes\]\)\.then\(begin,begin\);\n \}/.test(viewer),'the first view, the image chain and the sky bake compile before the first frame');
 // The chain's passes compile on a quad like the one they draw with (position and uv only: a normal would make another
 // shader), into one of its targets; the last pass, which draws to the screen, is left to its first draw. The bake's
 // blocker compiles as it replaces the batches' materials (with normals, without fog), its points in their own scene.

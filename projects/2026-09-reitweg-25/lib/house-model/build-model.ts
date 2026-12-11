@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {indexExact} from './mesh-storage';
 import {roofSlopeWithOpenings,roofLining,type Skylight} from './roof-openings';
 import {architecturalDetails} from './architectural-details';
 import {roofTrim} from './realism-details';
@@ -37,7 +38,8 @@ const SOUTH_WINDOWS=[{from:1.6,to:4.2,sill:.5,head:2.2,mullion:1.6+.4*2.6,bench:
 export const SOUTH_WINDOW_SPANS=SOUTH_WINDOWS.map(o=>[o.from-6,o.to-6,o.mullion-6]);
 export const SPILL={radiance:.03,reach:4.5,spread:.6,height:.075,sill:.5};
 /** The garage passage's door in the guest wing's east wall (475,573)–(466,647): metres from its north corner. */
-export const GARAGE_DOOR=[1.03,2.04] as const;
+import {GARAGE_DOOR} from './site-data';
+export {GARAGE_DOOR};
 export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:ReturnType<typeof foliageMaterials>,cars?:CarModels|false){
  const root=new T.Group(),ground=new T.Group(),upper=new T.Group(),basement=new T.Group(),roofs=new T.Group(),site=new T.Group(),trees=new T.Group();
  root.add(site,trees,ground,upper,basement,roofs);
@@ -65,7 +67,7 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  const spill=new T.MeshBasicMaterial({color:new T.Color('#ffd9a8').multiplyScalar(SPILL.radiance),vertexColors:true,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,fog:false,side:T.DoubleSide});spill.userData.lampSpill=true;
  const glass=new T.MeshPhysicalMaterial({color:'#bdcfcd',transparent:true,opacity:.38,roughness:.14,metalness:.12,depthWrite:false,side:T.DoubleSide});
  const lineMat=new T.LineBasicMaterial({color:'#7f897e',transparent:true,opacity:.28});
- const boxGeo=new T.BoxGeometry(1,1,1);const sphereGeo=new T.IcosahedronGeometry(1,2);const cylinderGeo=new T.CylinderGeometry(1,1,1,9);
+ const boxGeo=new T.BoxGeometry(1,1,1);const sphereGeo=indexExact(new T.IcosahedronGeometry(1,2));const cylinderGeo=new T.CylinderGeometry(1,1,1,9);
  const add=(geo:T.BufferGeometry,mat:T.Material,parent:T.Group,region?:Region)=>{const mesh=new T.Mesh(geo,mat);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);if(region){mesh.userData.region=region;pickables.push(mesh)}return mesh;};
  const box=(parent:T.Group,x:number,y:number,z:number,w:number,h:number,d:number,mat:T.Material,region?:Region)=>{const mesh=add(boxGeo,mat,parent,region);mesh.position.set(x,y+h/2,z);mesh.scale.set(w,h,d);return mesh;};
  const segment=(parent:T.Group,a:number[],b:number[],width:number,mat:T.Material,region?:Region)=>{const start=new T.Vector3(...a),end=new T.Vector3(...b),len=start.distanceTo(end);const mesh=box(parent,0,0,0,width,len,width,mat,region);mesh.position.copy(start.add(end).multiplyScalar(.5));mesh.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),end.sub(new T.Vector3(...a)).normalize());return mesh;};
@@ -532,7 +534,12 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
   }
   // The east roof has three groups and one high window; the photos rule out an even row.
   const skylights=kind==='link'?[]:roofSkylights(kind);
-  const roofWindow=(g:T.Group,{side,z,fraction}:Skylight)=>{const x=side*half*fraction,y=ridge-rise*fraction;if(realistic){const frame=new T.Group();frame.position.set(x,y,z);frame.rotation.z=-side*slope;frame.name='open-roof-window';g.add(frame);passable(frame);for(const a of [-.655,.655])box(frame,a,-.03,0,.09,.12,.78,m.dark);for(const a of [-.345,.345])box(frame,0,-.03,a,1.4,.12,.09,m.dark);box(frame,0,.05,0,1.32,.028,.7,glass);}else{const win=box(g,x,y-.03,z,1.4,.11,.78,m.dark);win.rotation.z=-side*slope;const pane=box(g,x,y+.02,z,1.3,.04,.7,glass);pane.rotation.z=-side*slope;}};
+  const roofWindow=(g:T.Group,{side,z,fraction}:Skylight)=>{const x=side*half*fraction,y=ridge-rise*fraction;if(realistic){const frame=new T.Group();frame.position.set(x,y,z);frame.rotation.z=-side*slope;frame.name='open-roof-window';g.add(frame);passable(frame);for(const a of [-.655,.655])box(frame,a,-.03,0,.09,.12,.78,m.dark);for(const a of [-.345,.345])box(frame,0,-.03,a,1.4,.12,.09,m.dark);box(frame,0,.05,0,1.32,.028,.7,glass);}else{// The schematic slab is centred on the pitch. Offset the surround and pane along its normal.
+   const lift=(offset:number,w:number,h:number,d:number,mat:T.Material)=>{
+    const part=box(g,x+side*rise/span*offset,y+half/span*offset-h/2,z,w,h,d,mat);
+    part.rotation.z=-side*slope;part.name='model-roof-window';
+   };
+   lift(.055,1.4,.11,.78,m.dark);lift(.116,1.3,.04,.7,glass);}};
   for(const w of skylights)roofWindow(g,w);for(const w of added)roofWindow(swap[1],w);
 
   box(g,0,ridge-.01,0,.15,.12,length,m.edge).name='roof-ridge-cap';
@@ -648,7 +655,7 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
   for(let z=from;z<to;){const t=.022+rand()*.03;if(rafters.some(r=>Math.abs(r-z)<.11)||rand()<.04){z+=.06;continue;}
    const deep=.14+rand()*.06,back=front-.02-deep,h=Math.min(.17+rand()*.08,(back-kx)*slope+top-.035-.045);if(h>.1)parts[Math.floor(rand()*colours.length)].push(new T.BoxGeometry(deep,h,t-.003).translate(back+deep/2,shelf+h/2,z+t/2));z+=t;}
   parts.forEach((list,k)=>{if(!list.length)return;const o=new T.Mesh(mergeGeometries(list),colours[k]);list.forEach(g=>g.dispose());o.name='gallery-books';o.castShadow=o.receiveShadow=true;books.add(o);});
-  for(let i=0,z=from+.25;z<to-.2;i++,z+=.62+rand()*.2){const stack=new T.Group();stack.name='gallery-book-stack';upper.add(stack);const pile:T.BufferGeometry[][]=colours.map(()=>[]);
+  for(let z=from+.25;z<to-.2;z+=.62+rand()*.2){const stack=new T.Group();stack.name='gallery-book-stack';upper.add(stack);const pile:T.BufferGeometry[][]=colours.map(()=>[]);
    const x=front+.08+rand()*.12;let y=3.07;const high=3.07+.15+rand()*.2;while(y<high){const w=.2+rand()*.1,d=.15+rand()*.08,t=.018+rand()*.03,turn=(rand()-.5)*.25;
     pile[Math.floor(rand()*colours.length)].push(new T.BoxGeometry(d,t,w).rotateY(turn).translate(x+(rand()-.5)*.02,y+t/2,z+(rand()-.5)*.02));y+=t;}
    pile.forEach((list,k)=>{if(!list.length)return;const o=new T.Mesh(mergeGeometries(list),colours[k]);list.forEach(g=>g.dispose());o.castShadow=o.receiveShadow=true;stack.add(o);});}
@@ -726,12 +733,31 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  if(foliage){const built=buildTrees(specs,foliage,'garden-trees');trees.add(built);treeParts.cleared=built.getObjectByName('garden-trees-cleared') as T.Group;treeParts.cherries=built.getObjectByName('garden-trees-cherries') as T.Group;treeParts.glazed=(built.getObjectByName('garden-trees-winter-garden')??treeParts.glazed) as T.Group;}
  else{treeParts.cleared.name='garden-trees-cleared';treeParts.cherries.name='garden-trees-cherries';treeParts.glazed.name='garden-trees-winter-garden';trees.add(treeParts.cleared,treeParts.cherries,treeParts.glazed);}
  (originals.garage??=[]).push(treeParts.cleared);(additions.garage??=[]).push(treeParts.cherries);treeParts.cherries.visible=false;(originals.kitchen??=[]).push(treeParts.glazed);
- specs.forEach((t,i)=>{if(realistic)return;const {x,z,r,height,kind,lean:[lx,lz]=[0,0]}=t,parent=t.part==='garden-trees-cleared'?treeParts.cleared:t.part==='garden-trees-winter-garden'?treeParts.glazed:t.part?treeParts.cherries:trees,lean=(y:number)=>[lx*y/height,lz*y/height];const trunk=add(cylinderGeo,m.trunk,parent);trunk.scale.set(.1,height*.68,.1);trunk.position.set(x,height*.34,z);
-  for(let k=0;k<5;k++){const angle=k*2.4+i,dx=Math.cos(angle)*r*.52+lean(height-r*.2)[0],dz=Math.sin(angle)*r*.52+lean(height-r*.2)[1];segment(parent,[x,height*.43,z],[x+dx,height-r*.2,z+dz],.06,m.trunk);}
+ specs.forEach((t,i)=>{if(realistic)return;const {x,z,r,height,kind,lean:[lx,lz]=[0,0]}=t,parent=t.part==='garden-trees-cleared'?treeParts.cleared:t.part==='garden-trees-winter-garden'?treeParts.glazed:t.part?treeParts.cherries:trees,lean=(y:number)=>[lx*y/height,lz*y/height];const trunk=add(cylinderGeo,m.trunk,parent);
+  const maple=kind==='maple',pine=kind==='pine'||kind==='mugo',cherry=kind==='cherry';
+  const fork=height*(maple?.17:cherry?.29:.46),width=Math.min(.15,.042+.009*height);
+  trunk.scale.set(width,fork,width);trunk.position.set(x,fork/2,z);
+  for(let k=0;k<5;k++){
+   const angle=k*2.4+i,reach=r*(maple?.7:.52),h=height-r*(.16+.1*(k%3));
+   segment(parent,[x,fork-.04,z],[x+Math.cos(angle)*reach+lean(h)[0],h,z+Math.sin(angle)*reach+lean(h)[1]],width*(maple?.84:.69),m.trunk);
+  }
   // Seeded, overlapping lobes give each crown an irregular, airy silhouette; a cherry's are its blossom.
   let seed=t.seed;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
   const foliage=new T.InstancedMesh(sphereGeo,kind==='cherry'?m.blossom:m.leaf,65);foliage.castShadow=true;foliage.receiveShadow=true;foliage.name='tree-crown';foliage.userData.gardenTree=[x,z,kind];const dummy=new T.Object3D();
-  for(let k=0;k<65;k++){const angle=random()*Math.PI*2,vertical=random()*2-1,radial=Math.sqrt(1-vertical*vertical)*Math.sqrt(random());const y=height-r*.35+vertical*r*.62;dummy.position.set(x+Math.cos(angle)*radial*r*.76+lean(y)[0],y,z+Math.sin(angle)*radial*r*.71+lean(y)[1]);const size=r*(.16+random()*.18);dummy.scale.set(size*(.8+random()*.5),size*(.75+random()*.55),size);dummy.rotation.set(random(),random(),random());dummy.updateMatrix();foliage.setMatrixAt(k,dummy.matrix);foliage.setColorAt(k,new T.Color().setRGB(.88+random()*.12,.9+random()*.1,.86+random()*.14));}parent.add(foliage);
+  const hue=pine?new T.Color(.72,.85,.8):maple?new T.Color(1.03,.98,.75):new T.Color(1,1,1);
+  for(let k=0;k<65;k++){
+   const angle=random()*Math.PI*2,vertical=random()*2-1,radial=Math.sqrt(1-vertical*vertical)*Math.sqrt(random());
+   const shelf=maple?.16*Math.cos(angle+i)*radial:0;
+   const y=height+r*(vertical*(pine?.43:maple?.39:.59)+shelf-.36);
+   const reach=radial*r*(maple?.87:pine?.82-.21*vertical:.75);
+   dummy.position.set(x+Math.cos(angle)*reach+lean(y)[0],y,z+Math.sin(angle)*reach*.94+lean(y)[1]);
+   const size=r*(.16+random()*.18);
+   dummy.scale.set(size*(.8+random()*.5),size*(.75+random()*.55)*(maple||pine?.64:1),size);
+   dummy.rotation.set(random()*.34,random()*Math.PI,random()*.32);dummy.updateMatrix();foliage.setMatrixAt(k,dummy.matrix);
+   const tint=new T.Color().setRGB(.88+random()*.12,.9+random()*.1,.86+random()*.14);
+   foliage.setColorAt(k,tint.multiply(hue).multiplyScalar(1+.08*vertical));
+  }
+  parent.add(foliage);
  });
 
  trees.add(boundaryHedge(foliage));
@@ -816,8 +842,8 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  const setRenovations=(next:RenovationState)=>{active={...next};applyRenovations();};
  // One consistent natural-material palette across the original house and all proposals.
  for(const mat of materials)mat.color.set(mat.userData.timber);garden.setFinish('timber');lineMat.opacity=.2;
- const setLevel=(level:Level)=>{currentLevel=level;if(setting)setting.visible=level==='exterior';ceilings.visible=level==='exterior'||level==='upper';slats.visible=level==='exterior'||level==='upper';site.visible=level!=='basement';trees.visible=level==='exterior';roofs.visible=level==='exterior'||level==='upper';for(const mat of roofMaterials){mat.clippingPlanes=level==='upper'?[sectionCut]:null;mat.clipShadows=true;}if(cutHeight)cutHeight.value=level==='upper'?sectionCut.constant:1e6;ground.visible=level!=='basement';upper.visible=level==='upper';upperSwaps.visible=level==='exterior'||level==='upper';basement.visible=level==='basement';for(const mesh of cutWalls){const h=mesh.userData.height as number,y=mesh.userData.base as number;const cap=mesh.parent===upper?4.12:mesh.parent===basement?-1:1.17;const full=level==='exterior'||(level==='upper'&&mesh.parent!==upper),shown=full?h:Math.max(0,Math.min(h,cap-y));mesh.visible=shown>0;mesh.scale.y=Math.max(.001,shown);mesh.position.y=y+shown/2;}applyRenovations();};
- const dispose=()=>{const gs=new Set<T.BufferGeometry>(),ms=new Set<T.Material>();root.traverse(o=>{if(o instanceof T.Mesh||o instanceof T.Line){gs.add(o.geometry);(Array.isArray(o.material)?o.material:[o.material]).forEach(a=>ms.add(a));}});gs.forEach(g=>g.dispose());ms.forEach(m=>{if(m instanceof T.MeshStandardMaterial)m.map?.dispose();m.dispose();});};
+ const setLevel=(level:Level,changes?:RenovationState)=>{if(changes)active={...changes};currentLevel=level;if(setting)setting.visible=level==='exterior';ceilings.visible=level==='exterior'||level==='upper';slats.visible=level==='exterior'||level==='upper';site.visible=level!=='basement';trees.visible=level==='exterior';roofs.visible=level==='exterior'||level==='upper';for(const mat of roofMaterials){mat.clippingPlanes=level==='upper'?[sectionCut]:null;mat.clipShadows=true;}if(cutHeight)cutHeight.value=level==='upper'?sectionCut.constant:1e6;ground.visible=level!=='basement';upper.visible=level==='upper';upperSwaps.visible=level==='exterior'||level==='upper';basement.visible=level==='basement';for(const mesh of cutWalls){const h=mesh.userData.height as number,y=mesh.userData.base as number;const cap=mesh.parent===upper?4.12:mesh.parent===basement?-1:1.17;const full=level==='exterior'||(level==='upper'&&mesh.parent!==upper),shown=full?h:Math.max(0,Math.min(h,cap-y));mesh.visible=shown>0;mesh.scale.y=Math.max(.001,shown);mesh.position.y=y+shown/2;}applyRenovations();};
+ const dispose=()=>{const gs=new Set<T.BufferGeometry>(),ms=new Set<T.Material>();root.traverse(o=>{if(o instanceof T.Mesh||o instanceof T.Line){gs.add(o.geometry);(Array.isArray(o.material)?o.material:[o.material]).forEach(a=>ms.add(a));}});gs.forEach(g=>g.dispose());ms.forEach(m=>{if(m instanceof T.MeshStandardMaterial){m.map?.dispose();m.emissiveMap?.dispose();}m.dispose();});};
  // Every floor × renovation combination, for static batching: state = floor*combinations + renovation bits.
  // A renovation whose parts each sit in a group of their own (its group and its additions), as do its originals, toggles
  // outside the states: all those groups stay shown while states are enumerated, and the batches parented to them follow
@@ -826,9 +852,16 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  const stateIds=renovationIds.filter(id=>!grouped.has(id)),combinations=1<<stateIds.length;
  const toggled=[...grouped].flatMap(id=>[renovation.groups[id],...(originals[id]??[]),...(additions[id]??[])]);
  const stateOf=(level:Level,state:RenovationState)=>levels.indexOf(level)*combinations+stateIds.reduce((bits,id,i)=>bits|(state[id]?1<<i:0),0);
- const applyState=(index:number)=>{setLevel(levels[Math.floor(index/combinations)]);setRenovations({...renovationState(),...Object.fromEntries(stateIds.map((id,i)=>[id,!!(index&(1<<i))]))});for(const o of toggled)o.visible=true;};
+ const applyState=(index:number)=>{
+  // Renovations toggle already-built groups. Only floor changes resize walls and piers.
+  const next=levels[Math.floor(index/combinations)],moved=next!==currentLevel;
+  const changes={...renovationState(),...Object.fromEntries(stateIds.map((id,i)=>[id,!!(index&(1<<i))]))};
+  if(moved||index===0)setLevel(next,changes);else setRenovations(changes);
+  for(const o of toggled)o.visible=true;
+  return moved||index===0;
+ };
  // Upper-floor rooms stay visible behind the roofs in the whole-house view.
  const rendered=(mesh:T.Object3D)=>{for(let o:T.Object3D|null=mesh;o;o=o.parent){if(o.visible||o===basement)continue;if(o===upper&&currentLevel==='exterior'&&mesh.userData.alsoExterior)continue;return false;}return true;};
- return {root,site,trees,upper,basement,ceilings,pickables,detail,setRenovations,setLevel,dispose,/** The house's parts in plan (main house, guest wing, link), and whether a point is inside one. */footprints:{outlines:[mainFootprint,guestOutline,linkOutline],indoors},stateCount:levels.length*combinations,stateOf,applyState,rendered,toggled,addCars};
+ return {root,site,trees,upper,basement,ceilings,pickables,solidWalls:cutWalls.filter(o=>o.geometry===boxGeo),detail,setRenovations,setLevel,dispose,/** The house's parts in plan (main house, guest wing, link), and whether a point is inside one. */footprints:{outlines:[mainFootprint,guestOutline,linkOutline],indoors},stateCount:levels.length*combinations,stateOf,applyState,rendered,toggled,addCars};
 }
 export const levels:Level[]=['exterior','ground','upper','basement'];

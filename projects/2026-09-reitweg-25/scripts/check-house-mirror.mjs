@@ -3,9 +3,21 @@ import fs from 'node:fs';
 import * as T from 'three';
 import {build} from 'esbuild';
 await build({entryPoints:['lib/house-model/pool-reflection.ts','lib/house-model/device-tier.ts'],outdir:'tmp/mirror-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external'});
-const {POOL_MIRROR,mirrorView,mirrorFit}=await import('../tmp/mirror-check/pool-reflection.mjs');
+const {POOL_MIRROR,mirrorView,mirrorFit,wallCoversPool}=await import('../tmp/mirror-check/pool-reflection.mjs');
 const {tiers}=await import('../tmp/mirror-check/device-tier.mjs');
 
+// Project the whole pool onto one opaque wall. A sliver past any edge, a cutaway or glass
+// must keep the mirror on. Jitter changes the projection, never these world-space sight lines.
+{
+ const eye=new T.PerspectiveCamera(60,1,.1,100),wall=new T.Mesh(new T.BoxGeometry(),new T.MeshBasicMaterial());
+ eye.position.set(0,1,6);eye.updateMatrixWorld();
+ wall.position.set(0,1,0);wall.scale.set(4,3,.2);wall.updateMatrixWorld();
+ const pool=new T.Box3(new T.Vector3(-2,-.1,-8),new T.Vector3(2,0,-4));
+ assert(wallCoversPool(eye,pool,wall));
+ wall.material.transparent=true;assert(!wallCoversPool(eye,pool,wall));wall.material.transparent=false;
+ wall.visible=false;assert(!wallCoversPool(eye,pool,wall));wall.visible=true;
+ eye.position.x=3;eye.updateMatrixWorld();assert(!wallCoversPool(eye,pool,wall));
+}
 // The mirror lies on the water: the pool's surface is a 6 mm slab centred 85 mm below the coping (pool.ts).
 const pool=fs.readFileSync('lib/house-model/pool.ts','utf8'),[,y,h]=pool.match(/box\('pool-water',0,(-?[\d.]+),0,16,([\d.]+),4,water\)/);
 assert(Math.abs(POOL_MIRROR.level-(+y+ +h/2))<1e-9,`mirror at the water surface (${POOL_MIRROR.level} m)`);
@@ -39,7 +51,7 @@ assert(Math.hypot(uv.x/uv.w-r.x/r.w,uv.y/uv.w-r.y/r.w)<1e-6,'the water samples t
  assert(/mirrorView\(camera,POOL_MIRROR\.level,mirror,textureMatrix,box,2\*POOL_MIRROR\.ripple\)/.test(fs.readFileSync('lib/house-model/pool-reflection.ts','utf8')),'the mirror image is cropped to the pool with room for the ripples');}
 assert.equal(tiers.extreme.poolMirror,true);for(const q of ['detailed','balanced','model'])assert.equal(tiers[q].poolMirror,false,`${q} reflects the sky light only`);
 const viewer=fs.readFileSync('lib/house-model/viewer.ts','utf8');
-assert(/mirror\?timed\('mirror',\(\)=>mirror\.render\(low&&!!gpu\)\):undefined;post\.render\(still/.test(viewer),'the mirror image is drawn before each live frame');
+assert(/mirror\?timed\('mirror',\(\)=>mirror\.render\(low&&!!gpu\)\):undefined;const renderPost=\(\)=>post\.render\(still/.test(viewer),'the mirror image is drawn before each live frame');
 // The image is as large as the part of the view the pool takes up needs, at half the view's resolution: it steps down by
 // halves as that part shrinks, and holds its size near a step so it does not flicker.
 assert.deepEqual([[1,.6],[1,.45],[1,.4],[.5,.45],[.5,.55],[.5,.2],[.25,.3]].map(([was,need])=>mirrorFit(was,need)),[1,1,.5,.5,1,.25,.5]);
