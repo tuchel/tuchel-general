@@ -144,7 +144,8 @@ export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,mater
  // the east end) with no transoms. The old corner becomes a slim T-shaped pier, 0.2 m thick, its flange 0.75 m along
  // the north wall line and its stem 0.5 m down the west, carrying a downstand beam each way; a short return of wall
  // meets the glass at the west arm's south end and at the north arm's east end.
- {const g=groups.wideGlass;curtainWall(g,[3,4,2,1],[]);
+ const STYLE=(globalThis as any).__wgStyle as undefined|'wrap'|'sister'|'transept'|'skirt',OPEN=!!(globalThis as any).__wgOpen;
+ {const g=groups.wideGlass;if(!STYLE)curtainWall(g,[3,4,2,1],[]);
   const flangeZ=[HOUSE_NORTH+.12,HOUSE_NORTH+.32],stemX=[HOUSE_WEST+.12,HOUSE_WEST+.32];
   retained(g,HOUSE_WEST-.15,HOUSE_WEST+.6,flangeZ[0],flangeZ[1]);retained(g,stemX[0],stemX[1],flangeZ[1],flangeZ[1]+.5);
   const beamHead=FLOOR+2.35;
@@ -153,11 +154,101 @@ export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,mater
   retained(g,WG_EAST,kitchenEast,HOUSE_NORTH,northInner,'north');}
  // The roof, the same in both: glass falling 3° from the house to a black fascia over the frames' head, round the edge.
  const glassRoof=new T.Group();glassRoof.name='winter-garden-glass-roof';glassRoof.userData.replacedBy='catslide';kitchenRoof.add(glassRoof);
- roofPlane(glassRoof,[[WG_WEST,WG_NORTH],[hipEnd[0],hipEnd[1]],[HOUSE_WEST,WG_SOUTH],[WG_WEST,WG_SOUTH]]);
- roofPlane(glassRoof,[[WG_WEST,WG_NORTH],[WG_EAST,WG_NORTH],[WG_EAST,HOUSE_NORTH],[HOUSE_WEST,HOUSE_NORTH],[hipEnd[0],hipEnd[1]]]);
- for(const [a,b] of runs)band(glassRoof,a,b,FLOOR+FRAME,FLOOR+FRAME,roofTop(a[0],a[1]),roofTop(b[0],b[1]),m.metal).name='winter-garden-fascia';
+ if(!STYLE)roofPlane(glassRoof,[[WG_WEST,WG_NORTH],[hipEnd[0],hipEnd[1]],[HOUSE_WEST,WG_SOUTH],[WG_WEST,WG_SOUTH]]);
+ if(!STYLE)roofPlane(glassRoof,[[WG_WEST,WG_NORTH],[WG_EAST,WG_NORTH],[WG_EAST,HOUSE_NORTH],[HOUSE_WEST,HOUSE_NORTH],[hipEnd[0],hipEnd[1]]]);
+ if(!STYLE)for(const [a,b] of runs)band(glassRoof,a,b,FLOOR+FRAME,FLOOR+FRAME,roofTop(a[0],a[1]),roofTop(b[0],b[1]),m.metal).name='winter-garden-fascia';
  const permitBars=new T.Group();permitBars.name='winter-garden-permit-roof-bars';permitBars.userData.replacedBy='wideGlass';glassRoof.add(permitBars);roofBars(permitBars,8,7);
- const wideRoof=new T.Group();wideRoof.name='winter-garden-wide-roof-bars';wideRoof.visible=false;kitchenRoof.add(wideRoof);roofBars(wideRoof,4,3);
+ const wideRoof=new T.Group();wideRoof.name='winter-garden-wide-roof-bars';wideRoof.visible=false;kitchenRoof.add(wideRoof);if(!STYLE)roofBars(wideRoof,4,3);
+ // MOCK-UP (not for merge): pitched slate roofs over the Winter Garden with sliding glass walls, behind globalThis.__wgStyle.
+ if(STYLE){const g=groups.wideGlass,R=wideRoof,k=5.05/6.55,ANG=Math.atan(k),COS=Math.cos(ANG),E=2.95,HEAD=2.58,HY=FLOOR+HEAD,O=.3,TH=.2;
+  const slate=material('#c3c4bc','#4d5453');slate.userData.photo='roof';const edge=material('#999d92','#3c443f'),dark=material('#4b4e4f','#2c2e2f',.5);
+  const WW=WG_WEST,NZ=WG_NORTH,EX=WG_EAST,SZ=WG_SOUTH,HW=HOUSE_WEST,HN=HOUSE_NORTH,X0=WW-O,Z0=NZ-O,zS=SZ+O,xE=EX+O;
+  const fw=(x:number)=>E+(x-WW)*k,fn=(_:number,z:number)=>E+(z-NZ)*k,main=(x:number)=>2.95+(x+6.55)*k;
+  type F=(x:number,z:number)=>number;
+  const slab=(parent:T.Object3D,polygon:number[][],f:F,t:number,mat:T.Material,drop=0,holes:number[][][]=[])=>{const v2=([x,z]:number[])=>new T.Vector2(x,z),tri=T.ShapeUtils.triangulateShape(polygon.map(v2),holes.map(h=>h.map(v2))),all=[...polygon,...holes.flat()],P:T.Vector3[]=[];
+   const top=(i:number)=>V(all[i][0],f(all[i][0],all[i][1])-drop,all[i][1]),bottom=(i:number)=>top(i).setY(top(i).y-t);
+   for(const [a,b,c] of tri){const up=new T.Vector3().crossVectors(top(b).sub(top(a)),top(c).sub(top(a))).y>0,[q,r]=up?[b,c]:[c,b];P.push(top(a),top(q),top(r),bottom(a),bottom(r),bottom(q));}
+   let base=0;for(const ring of [polygon,...holes]){ring.forEach((_,i)=>{const a=base+i,b=base+(i+1)%ring.length;P.push(top(a),bottom(a),bottom(b),top(a),bottom(b),top(b),top(a),bottom(b),bottom(a),top(a),top(b),bottom(b));});base+=ring.length;}
+   const geometry=new T.BufferGeometry().setFromPoints(P);geometry.computeVertexNormals();const o=new T.Mesh(geometry,mat);o.castShadow=mat!==clear;o.receiveShadow=true;parent.add(o);return o;};
+  const roof=(polygon:number[][],f:F,holes:number[][][]=[])=>{slab(R,polygon,f,.16,slate,0,holes).name='wg-slate';slab(R,polygon,f,.04,m.white,.16,holes).name='wg-lining';};
+  const glassRoofing=(polygon:number[][],f:F)=>slab(R,polygon,f,.03,clear);
+  const fascia=(x0:number,z0:number,x1:number,z1:number,f:F)=>member(R,V(x0,f(x0,z0)-.1,z0),V(x1,f(x1,z1)-.1,z1),.04,.22,edge);
+  const cap=(x0:number,z0:number,x1:number,z1:number,f:F,w=.16)=>member(R,V(x0,f(x0,z0)+.02,z0),V(x1,f(x1,z1)+.02,z1),w,.06,edge);
+  // A vertical infill along a→b, its outline in (distance along, height).
+  const infill=(parent:T.Object3D,a:number[],b:number[],outline:number[][],mat:T.Material,t=.03)=>{const geometry=new T.ExtrudeGeometry(new T.Shape(outline.map(([u,y])=>new T.Vector2(u,y))),{depth:t,bevelEnabled:false});geometry.translate(0,0,-t/2);const o=new T.Mesh(geometry,mat);o.position.set(a[0],0,a[1]);o.rotation.y=-Math.atan2(b[1]-a[1],b[0]-a[0]);o.castShadow=mat!==clear;o.receiveShadow=true;parent.add(o);return o;};
+  // One of the house's roof windows (1.4 m up the slope × 0.78 m) on a slope rising towards `dir`; returns its opening in plan.
+  const roofWindow=(x:number,z:number,dir:number[],f:F)=>{const outer=new T.Group();outer.position.set(x,f(x,z),z);outer.rotation.y=-Math.atan2(dir[1],dir[0]);R.add(outer);const frame=new T.Group();frame.rotation.z=ANG;outer.add(frame);
+   for(const a of [-.655,.655])box(frame,a,-.03,0,.09,.12,.78,dark);for(const a of [-.345,.345])box(frame,0,-.03,a,1.4,.12,.09,dark);box(frame,0,.05,0,1.32,.028,.7,clear);
+   const hu=.66*COS,hv=.35,[dx,dz]=dir;return [[-hu,-hv],[hu,-hv],[hu,hv],[-hu,hv]].map(([u,v])=>[x+u*dx-v*dz,z+u*dz+v*dx]);};
+  /** A glass face along a→b of n equal parts under the head at 2.58 m: fixed panes (no mode) or framed sliding leaves on n
+   * tracks that park over the last ('end') or first ('start') leaf, or half each way ('split'). */
+  const face=(a:number[],b:number[],n:number,mode:''|'end'|'start'|'split',inward:number,posts=[true,true])=>{const len=Math.hypot(b[0]-a[0],b[1]-a[1]),bay=place(g,a[0],a[1],-Math.atan2(b[1]-a[1],b[0]-a[0]),FLOOR),w=len/n,T0=.055;
+   const depth=mode?(n-1)*T0+.1:.1,zc=mode?inward*(n-1)*T0/2:0;
+   box(bay,len/2,0,zc,len,.05,depth,m.metal).name='winter-garden-rail';box(bay,len/2,HEAD-.07,zc,len+.08,.07,depth,m.metal).name='winter-garden-rail';
+   if(posts[0])box(bay,0,0,zc,.08,HEAD,depth,m.metal);if(posts[1])box(bay,len,0,zc,.08,HEAD,depth,m.metal);
+   for(let i=0;i<n;i++){if(!mode){box(bay,(i+.5)*w,.05,0,w-.03,HEAD-.12,.026,clear).name='winter-garden-pane';if(i)box(bay,i*w,.05,0,.035,HEAD-.12,.07,m.metal);continue;}
+    const slot=!OPEN?i:mode==='end'?n-1:mode==='start'?0:i<n/2?0:n-1,leaf=new T.Group();leaf.name='winter-garden-door-leaf';leaf.position.set(slot*w,0,inward*i*T0);bay.add(leaf);if(OPEN)passable(leaf);
+    box(leaf,w/2,.05,0,w-.1,HEAD-.12,.024,clear).name='winter-garden-pane';for(const x of [.03,w-.03])box(leaf,x,.05,0,.06,HEAD-.12,.045,m.metal);
+    box(leaf,w/2,.05,0,w,.09,.045,m.metal);box(leaf,w/2,HEAD-.13,0,w,.06,.045,m.metal);}};
+  const [north,west,south,eastEnd]=runs;
+  const houseWall=(outline:number[][])=>infill(g,[HW,HN],[HW,SZ],outline,m.white,.1);
+  // The main roof's eave, inside the room now, is boxed in white.
+  box(g,(HW-.62+HW)/2,2.74,(HN-.42+SZ)/2,.62,STYLE==='sister'?.14:.64,SZ-HN+.42,m.white);
+  if(STYLE==='wrap'){
+   // One hipped roof round the corner: eaves at the glass on the west and north, a ridge 2.26 m in from the west glass
+   // level with the lean-to's top on the north gable, its east slope falling to a valley on the main roof.
+   const RX=WW+2.26,RY=E+2.26*k,fe:F=x=>RY-(x-RX)*k,fs:F=(_,z)=>RY-(z-HN)*k,VX=((RY-2.95)/k+RX-6.55)/2,VZ=HN+VX-RX,CX=(RY-2.95)/k-6.55;
+   const wWin=[-8.7,-6.9,-5.1].map(z=>roofWindow(WW+1.15,z,[1,0],fw)),nWin=[-4.6,-3].map(x=>roofWindow(x,NZ+1.15,[0,1],fn));
+   roof([[X0,Z0],[RX,HN],[RX,zS],[X0,zS]],fw,wWin);roof([[X0,Z0],[xE,Z0],[xE,HN],[RX,HN]],fn,nWin);
+   roof([[RX,HN],[VX,VZ],[VX,zS],[RX,zS]],fe);roof([[RX,HN],[CX,HN],[VX,VZ]],fs);
+   cap(X0,Z0,RX,HN,fw);cap(RX,HN,RX,zS,fw);cap(RX,HN,CX,HN,fn);
+   fascia(X0,Z0,X0,zS,fw);fascia(X0,Z0,xE,Z0,fn);fascia(X0,zS,RX,zS,fw);fascia(RX,zS,VX,zS,fe);fascia(xE,Z0,xE,HN,fn);
+   face(north[0],north[1],3,'end',1,[false,true]);face(west[0],west[1],4,'end',-1,[false,true]);face(south[0],south[1],2,'start',-1);face(eastEnd[0],eastEnd[1],1,'',1);
+   infill(g,south[0],south[1],[[0,HY],[3.4,HY],[3.4,fe(HW,0)-TH],[2.26,RY-TH],[0,E-TH]],clear).name='winter-garden-pane';
+   infill(g,eastEnd[0],eastEnd[1],[[0,HY],[2.26,HY],[2.26,RY-TH],[0,E-TH]],clear).name='winter-garden-pane';
+   houseWall([[0,2.9],[SZ-HN,2.9],[SZ-HN,fe(HW,0)-TH],[0,fe(HW,0)-TH]]);}
+  if(STYLE==='sister'){
+   // A small gabled wing beside the main house, its ridge parallel to the main ridge and glazed along its length; glass
+   // gables north and south. The north arm stays a low glass-roofed link.
+   const RX=WW+1.7,RY=E+1.7*k,fe:F=x=>RY-(x-RX)*k,VX=((RY-2.95)/k+RX-6.55)/2,S=.45,g0=NZ+1,g1=SZ-1;
+   roof([[X0,Z0],[RX-S,Z0],[RX-S,zS],[X0,zS]],fw);roof([[RX+S,Z0],[HW,Z0],[HW,-10.1],[VX,-10.1],[VX,zS],[RX+S,zS]],fe);
+   for(const [z0,z1] of [[Z0,g0],[g1,zS]]){roof([[RX-S,z0],[RX,z0],[RX,z1],[RX-S,z1]],fw);roof([[RX,z0],[RX+S,z0],[RX+S,z1],[RX,z1]],fe);cap(RX,z0,RX,z1,fw);}
+   glassRoofing([[RX-S,g0],[RX,g0],[RX,g1],[RX-S,g1]],fw);glassRoofing([[RX,g0],[RX+S,g0],[RX+S,g1],[RX,g1]],fe);
+   member(R,V(RX,RY-.03,g0),V(RX,RY-.03,g1),.05,.08,dark);for(let i=0;i<=4;i++){const z=g0+i*(g1-g0)/4;member(R,V(RX-S,fw(RX-S)-.02,z),V(RX,RY-.02,z),.04,.06,dark);member(R,V(RX+S,fe(RX+S,0)-.02,z),V(RX,RY-.02,z),.04,.06,dark);}
+   fascia(X0,Z0,X0,zS,fw);fascia(X0,Z0,RX,Z0,fw);fascia(RX,Z0,HW,Z0,fe);fascia(X0,zS,RX,zS,fw);fascia(RX,zS,VX,zS,fe);
+   face([WW,NZ],[HW,NZ],1,'',1);face(west[0],west[1],4,'end',-1);face(south[0],south[1],2,'start',-1);
+   for(const [a,b] of [[[WW,NZ],[HW,NZ]],south])infill(g,a,b,[[0,HY],[3.4,HY],[3.4,E-TH],[1.7,RY-TH],[0,E-TH]],clear).name='winter-garden-pane';
+   // The link: two fixed panes to the north and one at the east end under a flat glass roof at the wing's eave.
+   const LY=2.75;face([HW,NZ],[EX,NZ],2,'',1,[true,true]);face(eastEnd[0],eastEnd[1],1,'',1);
+   slab(R,[[HW,NZ],[EX,NZ],[EX,HN],[HW,HN]],()=>LY,.03,clear);for(const [a,b] of [[[HW,NZ],[EX,NZ]],eastEnd])band(R,a,b,HY,HY,LY,LY,m.metal);
+   for(const x of [HW+1.97,HW+3.93])member(R,V(x,LY-.06,NZ),V(x,LY-.06,HN),.05,.1,m.metal);}
+  if(STYLE==='transept'){
+   // A cross wing: its ridge runs out west from the main roof over the middle of the west arm, a glass gable to the garden;
+   // its north slope carries on east as the lean-to over the north arm.
+   const RZ=(NZ+SZ)/2,RY=E+(RZ-NZ)*k,fs:F=(_,z)=>E+(SZ-z)*k,RXE=(RY-2.95)/k-6.55,CX=HN-NZ-6.55;
+   const nWin=[-8.5,-7].map(x=>roofWindow(x,NZ+2.2,[0,1],fn)),sWin=[-8.5,-7].map(x=>roofWindow(x,SZ-2.2,[0,-1],fs));
+   roof([[X0,Z0],[xE,Z0],[xE,HN],[CX,HN],[RXE,RZ],[X0,RZ]],fn,nWin);roof([[X0,RZ],[RXE,RZ],[-6.55,SZ],[-6.55,zS],[X0,zS]],fs,sWin);
+   cap(X0,RZ,RXE,RZ,fn);fascia(X0,Z0,xE,Z0,fn);fascia(X0,zS,-6.55,zS,fs);fascia(X0,Z0,X0,RZ,fn);fascia(X0,RZ,X0,zS,fs);fascia(xE,Z0,xE,HN,fn);
+   face(north[0],north[1],3,'',1);face(west[0],west[1],4,'split',-1,[false,true]);face(south[0],south[1],2,'start',-1);face(eastEnd[0],eastEnd[1],1,'',1);
+   const L=SZ-NZ;infill(g,west[0],west[1],[[0,HY],[L,HY],[L,E-TH],[L/2,RY-TH],[0,E-TH]],clear).name='winter-garden-pane';
+   for(const u of [L/4,L/2,L*3/4]){const top=E-TH+Math.min(u,L-u)*k;box(g,WW,HY,NZ+u,.09,top-HY,.05,m.metal);}
+   infill(g,eastEnd[0],eastEnd[1],[[0,HY],[2.26,HY],[2.26,fn(0,HN)-TH],[0,E-TH]],clear).name='winter-garden-pane';
+   houseWall([[0,2.9],[SZ-HN,2.9],[SZ-HN,E-TH],[RZ-HN,RY-TH],[0,fn(0,HN)-TH]]);}
+  if(STYLE==='skirt'){
+   // A slate skirt at the house's pitch round the outer edge, 1.3 m deep, and a flat glass roof behind it to the house.
+   const D=1.3,TY=E+D*k,LX=(TY-2.95)/k-6.55,flat:F=()=>TY;
+   roof([[X0,Z0],[WW+D,NZ+D],[WW+D,zS],[X0,zS]],fw);roof([[X0,Z0],[xE,Z0],[xE,NZ+D],[WW+D,NZ+D]],fn);
+   slab(R,[[WW+D,NZ+D],[EX,NZ+D],[EX,HN],[LX,HN],[LX,zS-O],[WW+D,zS-O]],flat,.03,clear);
+   cap(X0,Z0,WW+D,NZ+D,fw);for(const [x0,z0,x1,z1] of [[WW+D,NZ+D,WW+D,SZ],[WW+D,NZ+D,xE,NZ+D]])member(R,V(x0,TY-.04,z0),V(x1,TY-.04,z1),.08,.14,m.metal);
+   for(const z of [-8.6,-6.8,-5])member(R,V(WW+D,TY-.05,z),V(LX,TY-.05,z),.05,.1,m.metal);for(const x of [-6.1,-4.2,-2.3])member(R,V(x,TY-.05,NZ+D),V(x,TY-.05,HN),.05,.1,m.metal);
+   fascia(X0,Z0,X0,zS,fw);fascia(X0,Z0,xE,Z0,fn);fascia(X0,zS,WW+D,zS,fw);fascia(xE,Z0,xE,NZ+D,fn);
+   face(north[0],north[1],3,'',1);face(west[0],west[1],4,'end',-1,[false,true]);face(south[0],south[1],2,'start',-1);face(eastEnd[0],eastEnd[1],1,'',1);
+   infill(g,south[0],south[1],[[0,HY],[3.4,HY],[3.4,TY-.03],[D,TY-.03],[0,E-TH]],clear).name='winter-garden-pane';
+   infill(g,eastEnd[0],eastEnd[1],[[0,HY],[2.26,HY],[2.26,TY-.03],[D,TY-.03],[0,E-TH]],clear).name='winter-garden-pane';
+   infill(R,[HW,SZ],[LX,SZ],[[0,main(HW)-.02],[0,TY],[LX-HW,TY]],edge,.06);
+   houseWall([[0,2.9],[SZ-HN,2.9],[SZ-HN,TY-.03],[0,TY-.03]]);}
+ }
+
  // Winter Garden · Zinc Roof: the main roof's west slope carries on over the west arm on one unbroken line from its eave
  // (x -6.55, 2.95 m), flattened to 10° there, in dark standing-seam zinc; the north arm takes the same pitch off the north
  // gable, the two meeting at a hip over the corner, so one eave line runs all round at 2.51 m. At the house's own 37.6°
