@@ -54,3 +54,40 @@ assert(/perf\?\.watch\(post\.passes\)/.test(viewer)&&/timed\('mirror',/.test(vie
 assert(/baked\('sky bake',\(\)=>bake\.update\(/.test(viewer)&&/baked\('bounce bake',\(\)=>bounce\.update\(\)\)/.test(viewer)&&/baked\('sky',\(\)=>lighting\.update\(camera,now\)\)/.test(viewer),'bakes and the sky are timed when they work');
 assert(/renderer\.info\.autoReset=false/.test(fs.readFileSync('lib/house-model/perf-readout.ts','utf8')),'draws are counted over the whole frame');
 console.log('Passed: rolling means; the trace clock from rest to scene, first image, first denoised image and finish, with samples per second; readable text without NaN; built only for ?debug=perf, timing each pass, the mirror and the bakes.');
+
+// Only consecutive movement frames count. A pause between gestures is not a missed frame.
+const {motionStats}=await import('../tmp/perf-check/perf-readout.mjs');
+const stats=motionStats();
+let now=0;stats.add(now,true);
+for(let i=0;i<99;i++)stats.add(now+=16,true);
+stats.add(now+=55,true);stats.add(now+=4,false);stats.add(now+=2000,true);
+assert.deepEqual(stats.read(),{count:100,p50:16,p95:16,p99:16,over33:1,over50:1});
+const timings=new Map([['a',2],['b',1.25],['c',.75]]);
+const begin=()=>{},inspector={beginRender:begin};
+const device={...renderer,inspector,backend:{trackTimestamp:true,hasTimestampQuery:id=>timings.has(id),getTimestamp:id=>timings.get(id)},resolveTimestampsAsync:async()=>4};
+const report=createPerfReadout(device,{appendChild(){}},{quality:'extreme',motionScale:.5});
+report.begin();
+report.time('render',()=>{for(const [id,name] of [['a','scene'],['b','history'],['c','history']])inspector.beginRender(id,null,null,{texture:{name}});});
+report.end(true);await new Promise(r=>setImmediate(r));
+assert.deepEqual(JSON.parse(device.domElement.dataset.gpuPasses),{scene:2,history:2});
+report.dispose();assert.equal(inspector.beginRender,begin);
+console.log('Passed moving intervals and WebGPU render-pass timings.');
+// Keep a bounded record of input, resource creation and submission. No
+// reference to a texture or buffer may live on the readout after a frame.
+const canvas=Object.assign(new EventTarget(),{dataset:{}});
+const createTexture=function(){this.memory.total+=4096;};
+const info={...renderer.info,memory:{total:0},createTexture};
+const monitored=createPerfReadout({...renderer,info,domElement:canvas},{appendChild(){}},{quality:'extreme',motionScale:.5});
+const input=new Event('wheel');
+canvas.dispatchEvent(input);
+for(let i=0;i<241;i++){
+ monitored.begin();info.createTexture();monitored.time('render',()=>{});monitored.end(true);
+ if(!i){
+  const f=canvas.perfFrames[0];assert(f.input===input.timeStamp&&f.submitted>=f.input);
+  assert.equal(f.textureCreates,1);assert.equal(f.bytes,4096);
+ }
+}
+assert.equal(canvas.perfFrames.length,240);assert.equal(canvas.perfFrames.at(-1).input,undefined);
+assert.equal(canvas.perfFrames.at(-1).textureCreates,1);
+monitored.dispose();assert.equal(info.createTexture,createTexture);assert(!canvas.perfFrames);
+console.log('Passed input and allocation recording, history limit and disposal.');

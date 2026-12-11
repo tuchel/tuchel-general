@@ -1,7 +1,7 @@
 import * as T from 'three';
 
 /** A performance readout for `?debug=perf`: graphics-card time per render pass (where the browser offers WebGL's timer
- * queries), processor time per drawn frame, what is drawn, and how a resting path trace progresses. Nothing here runs
+ * queries or WebGPU timestamps), processor time per drawn frame, what is drawn, and how a resting path trace progresses. Nothing here runs
  * unless the readout is asked for. */
 
 /** Mean of the last `size` values. */
@@ -63,12 +63,62 @@ export function readoutText(r:ReadoutState){
  return lines.join('\n');
 }
 
+/** Count intervals between consecutive submitted movement frames, never idle time. */
+export function motionStats(){
+ const samples:number[]=[];let previous=NaN;
+ return {
+  add(now:number,moving:boolean){
+   if(moving&&Number.isFinite(previous)){samples.push(now-previous);if(samples.length>240)samples.shift();}
+   previous=moving?now:NaN;
+  },
+  read(){
+   const sorted=samples.slice().sort((a,b)=>a-b),at=(f:number)=>sorted[Math.ceil(f*sorted.length)-1];
+   return {count:sorted.length,p50:at(.5),p95:at(.95),p99:at(.99),over33:sorted.filter(v=>v>33).length,over50:sorted.filter(v=>v>50).length};
+  }
+ };
+}
+// This bounded record is available on the debug canvas for repeatable
+// orbit tests. Count allocations between submissions, including background
+// work. The memory estimate covers only resources tracked by Three.
+type Frame={input?:number;submitted:number;moving:boolean;textureCreates:number;bufferCreates:number;bytes?:number};
+function frameLog(renderer:T.WebGLRenderer){
+ const canvas=renderer.domElement as HTMLCanvasElement&{perfFrames?:Frame[]},log:Frame[]=[];
+ canvas.perfFrames=log;
+ const info=renderer.info as unknown as Record<string,(resource:unknown)=>void>;
+ const memory=renderer.info.memory as {total?:number;programs?:number}|undefined;
+ const restore:(()=>void)[]=[];
+ let input:number|undefined,textureCreates=0,bufferCreates=0;
+ for(const key of ['createTexture','createAttribute','createIndexAttribute','createStorageAttribute','createIndirectStorageAttribute','createReadbackBuffer','createUniformBuffer']){
+  const record=info[key];if(!record)continue;
+  info[key]=function(resource){
+   if(key==='createTexture')textureCreates++;else bufferCreates++;
+   record.call(this,resource);
+  };
+  restore.push(()=>{info[key]=record;});
+ }
+ const mark=(e:Event)=>{if(e.type!=='pointermove'||(e as PointerEvent).buttons)input??=e.timeStamp;};
+ for(const name of ['keydown','wheel','pointermove']){
+  canvas.addEventListener?.(name,mark,{capture:true,passive:true});
+  restore.push(()=>canvas.removeEventListener?.(name,mark,true));
+ }
+ return {
+  submit(submitted:number,moving:boolean){
+   log.push({input,submitted,moving,textureCreates,bufferCreates,bytes:memory?.total});
+   if(log.length>240)log.shift();
+   input=undefined;textureCreates=bufferCreates=0;
+  },
+  memory,
+  dispose(){for(const undo of restore)undo();delete canvas.perfFrames;}
+ };
+}
+
+type BeginRender=(id:string,scene:unknown,camera:unknown,target?:{texture?:{name?:string}}|null)=>void;
 type Timed={render:(...args:never[])=>void};
 /** The readout over the viewer (`host`). `time` measures a stretch of drawing on the graphics card and `baked` a bake
  * that did some work; `watch` times each pass of a chain; `begin` and `end` bracket a frame; `rest` and `trace` follow
  * the path trace. */
 export function createPerfReadout(renderer:T.WebGLRenderer,host:HTMLElement,view:{quality:string;motionScale:number;steered?:boolean}){
- const device=renderer as unknown as {isWebGPURenderer?:boolean;backend?:{trackTimestamp?:boolean};resolveTimestampsAsync():Promise<number|undefined>};
+ const device=renderer as unknown as {isWebGPURenderer?:boolean;inspector?:{beginRender:BeginRender};backend?:{trackTimestamp?:boolean;hasTimestampQuery?:(id:string)=>boolean;getTimestamp?:(id:string)=>number};resolveTimestampsAsync():Promise<number|undefined>};
  // The steered resolution controller owns TIME_ELAPSED_EXT during motion.
  // Never nest its queries or ask a GPUCanvasContext for a WebGL extension.
  const gl=device.isWebGPURenderer||view.steered?undefined:renderer.getContext() as WebGL2RenderingContext;
@@ -78,6 +128,14 @@ export function createPerfReadout(renderer:T.WebGLRenderer,host:HTMLElement,view
  const pending:Sample[][]=[],cpu=rolling(60),frames:number[]=[],clock=traceClock();
  let current:Sample[]=[],gpu=new Map<string,number>(),resolving=false,dead=false;
  let active=false,drew=false,started=0,draws=0,triangles=0,moving=false,phase='',tracing=false,trees:{drawn:number;hidden:number}|undefined;
+ // Three's inspector exposes the identifiers of the very passes the GPU
+ // timestamps. Resolve only complete frames, never stall the render loop.
+ const log=frameLog(renderer),cadence=motionStats(),inspector=device.inspector,previous=inspector?.beginRender;
+ let labels=new Map<string,string>();
+ if(device.isWebGPURenderer&&inspector&&previous)inspector.beginRender=function(id,scene,camera,target){
+  previous.call(this,id,scene,camera,target);
+  if(device.backend?.trackTimestamp)labels.set(id,target?.texture?.name||(!target?'screen':'other'));
+ };
  const discard=(frame:Sample[])=>{for(const {query} of frame)gl?.deleteQuery(query);};
  const poll=()=>{
   if(!ext||!gl)return;
@@ -116,24 +174,34 @@ export function createPerfReadout(renderer:T.WebGLRenderer,host:HTMLElement,view
   const now=performance.now();while(frames.length&&now-frames[0]>1000)frames.shift();
   const {width,height,dataset}=renderer.domElement;
   const name=dataset.renderer??(device.isWebGPURenderer?'webgpu':'webgl');
-  panel.textContent=`${name} · ${width}×${height} · submitted frames\n`+readoutText({quality:view.quality,pixelRatio:renderer.getPixelRatio(),motionScale:view.motionScale,moving,fps:frames.length,cpu:cpu.mean,gpu,gpuAvailable:!!ext||!!device.backend?.trackTimestamp,draws,triangles,trees,programs:renderer.info.programs?.length??0,trace:tracing?{phase,clock}:undefined});
+  const m=cadence.read();
+  const line=m.count?'\nmovement ms · median '+n(m.p50)+' · p95 '+n(m.p95)+' · p99 '+n(m.p99)+' · '+m.over50+' over 50 ms in '+m.count:'';
+  dataset.motionStats=JSON.stringify(m);
+  const bytes=log.memory?.total,usage=bytes?'\nThree resources · '+n(bytes/1048576)+' MiB':'';
+  panel.textContent=`${name} · ${width}×${height} · submitted frames\n`+readoutText({quality:view.quality,pixelRatio:renderer.getPixelRatio(),motionScale:view.motionScale,moving,fps:frames.length,cpu:cpu.mean,gpu,gpuAvailable:!!ext||!!device.backend?.trackTimestamp,draws,triangles,trees,programs:log.memory?.programs??renderer.info.programs?.length??0,trace:tracing?{phase,clock}:undefined})+line+usage;
  };
  const interval=setInterval(show,250);
  return {
   time,baked,background:<R>(label:string,work:()=>R)=>measure(label,work,()=>true),
   watch(passes:[string,Timed][]){for(const [label,pass] of passes){const render=pass.render.bind(pass) as (...args:never[])=>void;pass.render=(...args:never[])=>time(label,()=>render(...args));}},
-  begin(){drew=false;started=performance.now();renderer.info.reset();},
+  begin(){labels.clear();drew=false;started=performance.now();renderer.info.reset();},
   end(isMoving:boolean){
    if(current.length){pending.push(current);current=[];}poll();
    if(device.backend?.trackTimestamp&&!resolving){
-    resolving=true;
+    resolving=true;const passes=labels;labels=new Map();
     void device.resolveTimestampsAsync().then(ms=>{
-     if(!dead&&ms!==undefined&&Number.isFinite(ms))gpu=new Map([['render batch',ms]]);
+     if(dead||ms===undefined||!Number.isFinite(ms))return;
+     const backend=device.backend,times=new Map<string,number>();
+     if(backend?.getTimestamp&&passes.size&&Array.from(passes.keys()).every(key=>backend.hasTimestampQuery?.(key))){
+      for(const [id,name] of passes)times.set(name,(times.get(name)??0)+backend.getTimestamp(id));
+     }
+     gpu=times.size?times:new Map([['render batch',ms]]);
+     renderer.domElement.dataset.gpuPasses=JSON.stringify(Object.fromEntries(gpu));
     }).catch(()=>gpu.clear()).finally(()=>{resolving=false;});
    }
    if(!drew)return;
    const now=performance.now(),r=renderer.info.render as typeof renderer.info.render&{drawCalls?:number};
-   cpu.add(now-started);frames.push(now);moving=isMoving;draws=r.drawCalls??r.calls;triangles=r.triangles;
+   log.submit(now,isMoving);cadence.add(now,isMoving);cpu.add(now-started);frames.push(now);moving=isMoving;draws=r.drawCalls??r.calls;triangles=r.triangles;
    Object.assign(renderer.domElement.dataset,{draws:String(draws),triangles:String(triangles),submitted:String(now),moving:String(moving)});
   },
   rest(now:number){tracing=true;clock.rest(now);},
@@ -144,7 +212,7 @@ export function createPerfReadout(renderer:T.WebGLRenderer,host:HTMLElement,view
    clock.step(now,result,state.finished);
    phase=!state.ready?'preparing':state.finished?'finished':'sampling';
   },
-  dispose(){clearInterval(interval);panel.remove();dead=true;discard(current);for(const frame of pending)discard(frame);pending.length=0;renderer.info.autoReset=true;},
+  dispose(){log.dispose();if(inspector&&previous)inspector.beginRender=previous;clearInterval(interval);panel.remove();dead=true;discard(current);for(const frame of pending)discard(frame);pending.length=0;renderer.info.autoReset=true;},
  };
 }
 export type PerfReadout=ReturnType<typeof createPerfReadout>;

@@ -72,6 +72,7 @@ export function wallCoversPool(camera:T.PerspectiveCamera,pool:T.Box3,wall:T.Mes
 }
 export function createPoolReflection(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.PerspectiveCamera,water:T.Object3D[],walls:T.Mesh[]=[],draw=(lens:T.Camera)=>renderer.render(scene,lens)){
  const target=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,samples:2});
+ target.texture.name='pool mirror';
  const mirror=new T.PerspectiveCamera();
  const textureMatrix=new T.Matrix4(),uniforms={uMirror:{value:target.texture},uMirrorMatrix:{value:textureMatrix},uMirrorReady:{value:0},uMirrorRipple:{value:new T.Vector2(POOL_MIRROR.ripple,POOL_MIRROR.ripple)}};
  const box=new T.Box3();for(const o of water)box.expandByObject(o);

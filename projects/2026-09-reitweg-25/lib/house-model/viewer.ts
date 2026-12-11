@@ -1,4 +1,6 @@
 import * as T from 'three';
+import {overview,horizonRange} from './overview';
+import {leafDraws} from './leaf-draws';
 import {paceOrbit} from './orbit-pacing';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {DisplayP3ColorSpace,DisplayP3ColorSpaceImpl} from 'three/addons/math/ColorSpaces.js';
@@ -296,6 +298,12 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  // which the path tracer and photographs read.
  const panorama=scene.getObjectByName('alpine-panorama') as T.Mesh|undefined,panoramaAt=new T.Vector3();
  if(panorama)panorama.onBeforeRender=(_r,_s,view)=>{if(view!==rig.camera)return;panorama.position.set(view.position.x,0,view.position.z);panorama.updateMatrixWorld();};
+ // Only the main exterior draw may narrow geometry. The canonical scene
+ // remains complete for shadows, the pool, the room probes and the tracer.
+ const accelerated=tier.quality==='extreme'&&!!gpu&&!new URLSearchParams(location.search).has('fullScene');
+ const coverage=accelerated?overview(batches.meshes):undefined;
+ const horizon=accelerated&&panorama?horizonRange(panorama):undefined;
+ let leaves:Awaited<ReturnType<typeof leafDraws>>;
  clouds?.shade([scene]);
  // Snow lies on every lit material, the sky light's among them (snow.ts).
  if(realistic)snowSurfaces([scene]);
@@ -580,7 +588,13 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    // The moving trace's scene knows no snow, rain or wet ground either: its light is left out while they last.
    const traced=snow.amount||raining||wet.value?undefined:motionTrace;
    const mirrored=mirror?timed('mirror',()=>mirror.render(low&&!!gpu)):undefined;const renderPost=()=>post.render(still,renderer.toneMappingExposure,indoorOf(room),{eyeLevel:rig.eyeLevel,carry:carrying&&live&&level!=='upper'&&!snow.amount&&!raining&&!wet.value?live.generation:undefined,moving:!!traced?.valid&&!still});
-   meadow.draw(rig.camera,()=>{if(perf&&gpu)timed('render',renderPost);else renderPost();});
+   const drawView=()=>meadow.draw(rig.camera,()=>{if(perf&&gpu)timed('render',renderPost);else renderPost();});
+   if(perf){canvas.dataset.skippedDraws='0';canvas.dataset.partialTrees='0';}
+   if(coverage&&level==='exterior'&&!rig.eyeLevel&&!captures?.active&&!film&&!renderer.shadowMap.needsUpdate&&camera instanceof T.PerspectiveCamera){
+    const plants=()=>{if(leaves)leaves.draw(camera,drawView);else drawView();};
+    coverage.draw(camera,()=>{if(horizon)horizon(camera,plants);else plants();});
+    if(perf){canvas.dataset.skippedDraws=String(coverage.skipped);canvas.dataset.partialTrees=String(leaves?.partial??0);}
+   }else drawView();
    // The mirror is drawn on every second moving frame, and costs about what a step of the trace does (3 ms each, M3
    // Max, frames timed one by one): the trace steps on the frames between, so both kinds cost the same. With the pool
    // in view a sample then takes twice as many frames.
@@ -702,6 +716,12 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  // The WebGPU renderer has no device until `init` resolves; sky light and the first frame wait for it.
  const device=gpu?(renderer as unknown as {init():Promise<unknown>}).init().then(()=>{canvas.dataset.renderer=(renderer as unknown as {backend:{isWebGPUBackend?:boolean}}).backend.isWebGPUBackend?'webgpu':'webgpu-on-webgl2';}):undefined;
  if(gpu){sunShadow=sun.shadow;sunShadow.autoUpdate=false;}
+ if(accelerated&&device)void device.then(async()=>{
+  if(disposed)return;
+  void shows?.compilePasses().catch(error=>console.warn('Image pass warmup',error));
+  const prepared=await leafDraws(scene,renderer,waitForOrbit,()=>disposed);
+  if(disposed)prepared?.dispose();else leaves=prepared;
+ }).catch(error=>console.warn('Using whole crowns',error));
  if(lighting&&device)void device.then(()=>{if(disposed)return;bake?.prepare();lighting.update(camera,performance.now());cullTrees(false);renderer.shadowMap.needsUpdate=true;begin();if(live)void shows?.compileColours().catch(()=>{});},error=>{console.warn('WebGPU renderer',error);options.onError();});
  else if(lighting){
   // The image chain's own shaders and the sky bake's go first: they need nothing from the scene, and compile while the
@@ -796,7 +816,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   dispose:()=>{
    disposed=true;motionTrace?.dispose();screen?.dispose();snowfall?.dispose();rainfall?.dispose();smoke?.dispose();vapour?.dispose();wet.value=0;slabs?.dispose();drifts?.dispose();festive?.dispose();cancelAnimationFrame(frame);touches();perf?.dispose();occlusion?.dispose();steer?.dispose();probes?.dispose();window.removeEventListener('keydown',walkDown);window.removeEventListener('keyup',walkUp);window.removeEventListener('blur',walkBlur);window.removeEventListener('blur',away);window.removeEventListener('focus',back);clearTimeout(sunSettle);clearTimeout(cloudSettle);captures?.dispose();live?.dispose();mirror?.dispose();observer.disconnect();visibility.disconnect();controls.dispose();
    canvas.removeEventListener('webglcontextlost',lost);canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointerup',up);canvas.removeEventListener('pointercancel',up);canvas.removeEventListener('wheel',wheel);canvas.removeEventListener('keydown',key);
-   meadow.dispose();poolTrees?.dispose();poolGrass?.dispose();bake?.dispose();bounce?.dispose();clouds?.dispose();grass?.dispose();post?.dispose();lighting?.dispose();textures?.dispose();environment?.dispose();
+   leaves?.dispose();meadow.dispose();poolTrees?.dispose();poolGrass?.dispose();bake?.dispose();bounce?.dispose();clouds?.dispose();grass?.dispose();post?.dispose();lighting?.dispose();textures?.dispose();environment?.dispose();
    const geometries=new Set<T.BufferGeometry>(),materials=new Set<T.Material>();
    scene.traverse(o=>{if(o instanceof T.Mesh||o instanceof T.Line){geometries.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material])materials.add(m);}if(o instanceof T.Mesh&&o.customDepthMaterial)materials.add(o.customDepthMaterial);});
    geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());
