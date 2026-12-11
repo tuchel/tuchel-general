@@ -14,6 +14,7 @@ import {createPostGPU,type PostGPU} from './post-gpu';
 import type {LightingGPU} from './lighting';
 import {createCameraRig,type Framing} from './camera-rig';
 import {createCaptures} from './experience';
+import {meadowView} from './meadow-view';
 import {STIR} from './atmosphere';
 import {createLiveTrace,traceFade,LIVE_TRACE} from './live-trace';
 import {createMoveTrace,moveTraceAsked} from './move-trace';
@@ -80,7 +81,7 @@ export type ViewerOptions={
 /** What the viewer needs from `three/webgpu`. */
 export type WebGPUKit=Partial<LightingGPU>&{
  PhysicalLightingModel?:unknown;NodeMaterial?:new()=>T.Material;QuadMesh?:PostGPU['QuadMesh'];ao?:PostGPU['ao'];bloom?:PostGPU['bloom'];
- WebGPURenderer:new(options:{antialias:boolean;powerPreference:'high-performance';requiredLimits?:Record<string,number>;/** Half floats: a canvas that shows above white (hdr.ts). */outputType?:T.TextureDataType})=>unknown;
+ WebGPURenderer:new(options:{trackTimestamp?:boolean;antialias:boolean;powerPreference:'high-performance';requiredLimits?:Record<string,number>;/** Half floats: a canvas that shows above white (hdr.ts). */outputType?:T.TextureDataType})=>unknown;
  /** The graphics card's own buffer limits: a photograph's scene passes WebGPU's default 128 MB per buffer. */
  limits?:Record<string,number>;
  PMREMGenerator:new(renderer:never)=>{fromScene(scene:T.Scene,sigma:number):{texture:T.Texture;dispose():void};dispose():void};
@@ -102,7 +103,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  // Whether to try for a screen brighter than white (hdr.ts).
  const bright=tier.hdr&&hdrWanted(!!gpu);
  // The WebGPU renderer is used through the calls the two share; where they differ, `gpu` decides.
- const renderer=(gpu?new gpu.WebGPURenderer({antialias:!realistic,powerPreference:'high-performance',requiredLimits:gpu.limits,...(gpu&&bright?{outputType:T.HalfFloatType}:{})}):new T.WebGLRenderer({antialias:!realistic,alpha:false,stencil:false,powerPreference:'high-performance'})) as T.WebGLRenderer;
+ const renderer=(gpu?new gpu.WebGPURenderer({trackTimestamp:new URLSearchParams(location.search).get('debug')==='perf',antialias:!realistic,powerPreference:'high-performance',requiredLimits:gpu.limits,...(gpu&&bright?{outputType:T.HalfFloatType}:{})}):new T.WebGLRenderer({antialias:!realistic,alpha:false,stencil:false,powerPreference:'high-performance'})) as T.WebGLRenderer;
  // Floor views cut roofs at the wall height with per-material clipping.
  renderer.localClippingEnabled=true;
  renderer.setPixelRatio(Math.min(window.devicePixelRatio,tier.pixelRatio));
@@ -132,12 +133,17 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  canvas.setAttribute('role','img');canvas.tabIndex=0;host.appendChild(canvas);
  // `?debug=perf`: what each pass costs the graphics card, what a frame costs the processor, how a trace progresses.
  let steer:MotionResolution|undefined;
- const perf=new URLSearchParams(location.search).get('debug')==='perf'?createPerfReadout(renderer,host,{quality:tier.quality,get motionScale(){return steer?.scale??tier.motionScale;}}):undefined;
+ const perf=new URLSearchParams(location.search).get('debug')==='perf'?createPerfReadout(renderer,host,{quality:tier.quality,steered:tier.steerMotion,get motionScale(){return steer?.scale??tier.motionScale;}}):undefined;
  // Extreme: moving frames at the largest scale that holds 60 frames a second, timed by the graphics card where the
- // browser allows (the readout's own timers take it while it shows) and by the time between frames otherwise.
- if(tier.steerMotion){const gl=gpu?undefined:renderer.getContext() as WebGL2RenderingContext;steer=createMotionResolution({gl,timer:perf||!gl?null:gl.getExtension('EXT_disjoint_timer_query_webgl2'),initial:tier.motionScale});}
+ // browser allows and by the time between frames otherwise.
+ if(tier.steerMotion){const gl=gpu?undefined:renderer.getContext() as WebGL2RenderingContext;steer=createMotionResolution({gl,timer:!gl?null:gl.getExtension('EXT_disjoint_timer_query_webgl2'),initial:tier.motionScale});}
  const timed=<R,>(label:string,work:()=>R):R=>perf?perf.time(label,work):work();
- const baked=(label:string,work:()=>boolean|undefined)=>perf?perf.baked(label,work):work();
+ const baked=(label:string,work:()=>boolean|undefined)=>{
+  if(!perf)return work();
+  // Sky updates report a completed swap only on the last frame. Time all intermediate directions too.
+  if(label==='sky bake'&&bake?.baking)return perf.background(label,work);
+  return perf.baked(label,work);
+ };
  const scene=new T.Scene();scene.background=realistic?null:new T.Color('#edece5');
  const camera=realistic?new T.PerspectiveCamera(36,1,.1,3000):new T.OrthographicCamera(-35,35,25,-25,.1,450);
  camera.position.set(34,32,47);
@@ -153,6 +159,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  // The mapped woods further out (forests.ts) read as forest edges from eye level; from above they would read as blocks.
  const woods=setting?.vegetation.getObjectByName('distant-woods');if(woods)woods.visible=false;
  const model=buildHouseModel(realistic,setting?.group,foliage,false);scene.add(model.root);
+ const meadow=meadowView(model.root,!!gpu);
  // While the snow lies whole or falls, a Christmas tree stands in the family room (christmas-tree.ts).
  const festive=realistic?christmasTree():undefined;if(festive)model.root.getObjectByName('ground-floor')?.add(festive.group);
  const stageGeometry=terrainWithPoolOpening(groundOpenings()),terrain=(x:number)=>realistic?-5*T.MathUtils.smoothstep(x,55,140):0;
@@ -175,16 +182,26 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   Object.assign(sun.shadow.camera,{left:-60,right:65,top:65,bottom:-60,near:1,far:180});sun.shadow.bias=-.00015;sun.shadow.normalBias=.06;sun.shadow.radius=3;scene.add(sun);
  }
 
+ // WebGL directional PCF and basic shadows read only depth. Three recreates
+ // its map on filter changes. Select R8 for unused color before GL allocation.
+ if(!gpu){
+  let map=sun.shadow.map;
+  Object.defineProperty(sun.shadow,'map',{configurable:true,enumerable:true,get:()=>map,set:(next:typeof map)=>{
+   if(next&&next.texture.format===T.RGBAFormat)next.texture.format=T.RedFormat;
+   map=next;
+  }});
+ }
+
  // Materials: generated texture sets load after the first frame; the model is usable before.
  const waterTime={value:0};
- // Leaf cutouts shape shadows, so the static shadow map refreshes as each texture arrives.
- const textures=realistic?loadSurfaceTextures(tier.textureSize,renderer,()=>{renderer.shadowMap.needsUpdate=true;invalidate();},tier.scanned):undefined;
+ // Only the alpha-tested leaf atlas changes the coverage of the shadow casters.
+ const textures=realistic?loadSurfaceTextures(tier.textureSize,renderer,coverage=>{if(coverage)renderer.shadowMap.needsUpdate=true;invalidate();},tier.scanned):undefined;
  if(textures){
   options.onMaterials?.('loading');
   finishSurfaces(model.root,textures,waterTime,tier.weathered,tier.relief);finishSurfaces(stage,textures,waterTime);
   finishFoliage(model.root,textures.get('leaves'),textures.get('bark'));
   if(tier.leafDetail&&foliage)detailLeaves(foliage);
-  void textures.ready.then(()=>{options.onMaterials?.('ready');invalidate();});
+  void textures.ready.then(()=>{options.onMaterials?.('ready');probes?.request();invalidate();});
  }
 
  // One draw per material and visibility pattern.
@@ -260,7 +277,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   return r;
  };
  const applyState=()=>{
-  model.setLevel(level);model.setRenovations(renovations);batches.sync(model.stateOf(level,renovations));winterPool();
+  model.setLevel(level,renovations);batches.sync(model.stateOf(level,renovations));winterPool();
   snow.cover(snowCovers(renovations));
   {const covers=snowCovers(renovations);drifts?.build((x,z)=>!model.footprints.indoors(x,z)&&!(renovations.kitchen&&insideEntrancePolygon(x,z,winterGardenOutline))&&!underCover(covers,x,.5,z));}
   if(lighting&&!settling&&snowNow()!==snow.amount)relight();slabs?.show(snow.amount>0);drifts?.show(snow.amount);
@@ -292,7 +309,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   // The lamps' glow hangs in mist, rain and falling snow, and faintly in any night's air (mist.ts).
   post.setMist(lies,scene.fog.color,outdoors?r.dusk*Math.max(lies,snowing||raining?1:0,AIR_GLOW.clear):0);}};if(lighting?.reading)mistFor(lighting.reading);}
  // Extreme: the pool mirrors the scene (pool-reflection.ts).
- const mirror=tier.poolMirror&&camera instanceof T.PerspectiveCamera?createPoolReflection(renderer,scene,camera,batches.meshes.filter(b=>materialsOf(b).some(m=>hasShaderFeature(m,'pool-water')))):undefined;
+ const mirror=tier.poolMirror&&camera instanceof T.PerspectiveCamera?createPoolReflection(renderer,scene,camera,batches.meshes.filter(b=>materialsOf(b).some(m=>hasShaderFeature(m,'pool-water'))),model.solidWalls):undefined;
  if(post)perf?.watch(post.passes);
  // Extreme: path tracing takes over the view while the camera rests.
  live=tier.liveTrace&&lighting&&post&&camera instanceof T.PerspectiveCamera?createLiveTrace({renderer,scene,camera,lighting}):undefined;
@@ -334,7 +351,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  // A finished bake changes the light, not the view: a resting view stays at rest, so it redraws at full resolution with
  // its shading in place and refines from there, instead of dropping to a moving frame first. Extreme's tracer restarts
  // as for any change.
- const relit=()=>{const since=lastChange;changed();if(!live&&performance.now()-since>REST)lastChange=since;};
+ const relit=()=>{const since=lastChange;probes?.request();changed();if(!live&&performance.now()-since>REST)lastChange=since;};
  const size=()=>{
   const {width,height}=host.getBoundingClientRect();if(!width||!height)return;
   // A running path trace keeps its own resolution; only the canvas's CSS size follows.
@@ -419,9 +436,13 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   const deg=Math.atan2(b.x-a.x,b.y-a.y)*180/Math.PI;
   if(!(Math.abs(deg-heading)<.5)){heading=deg;options.onHeading(deg);}
  };
+ let moving=false;
  const render=(now:number)=>{
   if(disposed)return;frame=requestAnimationFrame(render);
-  if(!perf)draw(now);else{perf.begin();try{draw(now);}finally{perf.end(drawnLow);}}
+  if(!perf)draw(now);else{moving=false;perf.begin();try{draw(now);}finally{
+   canvas.dataset.baking=[bake?.baking?'sky':'',bounce?.baking?'bounce':'',probes?.baking?'rooms':''].filter(Boolean).join(',')||'none';
+   perf.end(moving);
+  }}
   if(screen&&renderer.info.render.frame!==shown){shown=renderer.info.render.frame;screen.present();}
  };
  const draw=(now:number)=>{
@@ -433,7 +454,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   if(captures?.breezing){waterTime.value=captures.waterSeconds;if(captures?.breezeOn)lighting?.drift(captures.waterSeconds);}
   // A finished or cancelled film hands the camera back.
   if(film&&!captures?.recording){film=undefined;controls.enabled=!rig.eyeLevel;}
-  let moving=rig.update(now);
+  moving=rig.update(now);
   if(rig.eyeLevel){
    if(lookRate.x||lookRate.y){rig.lookBy(lookRate.x*delta*1.9,lookRate.y*delta*1.3);moving=true;}
    if(walker.step(delta,walkInput)){moving=true;
@@ -478,7 +499,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   // After sunset the sun lights nothing, and nothing else casts a shadow: its shadow map is left as it is until the
   // sun's next move (lighting.ts, apply) asks for it again.
   if(lighting&&!(lighting.sun.intensity>0))renderer.shadowMap.needsUpdate=false;
-  if(probes&&post&&level==='exterior'&&!captures?.active&&probes.baking){const landed=probes.step(rig.camera);if(probes.active||(landed&&rig.eyeLevel)){if(landed)post.reset();needsFrame=true;}}
+  if(probes&&post&&level==='exterior'&&!captures?.active&&probes.baking&&!elsewhere&&(calm||probes.near(rig.camera))){const landed=perf?perf.background('room probe',()=>probes.step(rig.camera)):probes.step(rig.camera);if(probes.active||(landed&&rig.eyeLevel)){if(landed)post.reset();needsFrame=true;}}
   if(panorama&&still&&!captures?.active){
    const p=rig.camera.position;
    if(Math.abs(p.y-panorama.userData.anchorHeight())>.5||Math.hypot(p.x-panoramaAt.x,p.z-panoramaAt.z)>4){panorama.userData.anchor(p.y);panoramaAt.copy(p);live?.invalidate();}
@@ -542,7 +563,8 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    cullTrees(low);
    // The moving trace's scene knows no snow, rain or wet ground either: its light is left out while they last.
    const traced=snow.amount||raining||wet.value?undefined:motionTrace;
-   const mirrored=mirror?timed('mirror',()=>mirror.render(low&&!!gpu)):undefined;post.render(still,renderer.toneMappingExposure,indoorOf(room),{eyeLevel:rig.eyeLevel,carry:carrying&&live&&level!=='upper'&&!snow.amount&&!raining&&!wet.value?live.generation:undefined,moving:!!traced?.valid&&!still});
+   const mirrored=mirror?timed('mirror',()=>mirror.render(low&&!!gpu)):undefined;const renderPost=()=>post.render(still,renderer.toneMappingExposure,indoorOf(room),{eyeLevel:rig.eyeLevel,carry:carrying&&live&&level!=='upper'&&!snow.amount&&!raining&&!wet.value?live.generation:undefined,moving:!!traced?.valid&&!still});
+   meadow.draw(rig.camera,()=>{if(perf&&gpu)timed('render',renderPost);else renderPost();});
    // The mirror is drawn on every second moving frame, and costs about what a step of the trace does (3 ms each, M3
    // Max, frames timed one by one): the trace steps on the frames between, so both kinds cost the same. With the pool
    // in view a sample then takes twice as many frames.
@@ -551,8 +573,8 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    if(traced&&shows&&!(low&&mirrored)){const sample=traced.step(shows.traceFrom,still&&!probes?.baking,!still);if(sample)shows.traceDone(sample);}
    if(low)steer?.finish(performance.now());
    if(jitter)camera.clearViewOffset();
-   fall();
-  }else timed('scene',()=>renderer.render(scene,rig.camera));
+   if(perf&&(flakes||drops||plume))timed('weather',fall);else fall();
+  }else meadow.draw(rig.camera,()=>timed('scene',()=>renderer.render(scene,rig.camera)));
   needsFrame=false;
   reportHeading();
   const programs=String(renderer.info.programs?.length??0);if(canvas.dataset.programs!==programs)canvas.dataset.programs=programs;
@@ -630,7 +652,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    group.add(car);if(textures)finishSurfaces(group,textures,waterTime);
    late.push(...batchStatic({root:group,states:model.stateCount,apply:model.applyState,rendered:model.rendered}).meshes);
    // Only the batches are drawn; the car they were merged from is let go.
-   group.clear();model.setLevel(level);model.setRenovations(renovations);
+   group.clear();model.setLevel(level,renovations);
    await new Promise(resolve=>setTimeout(resolve));if(disposed)return;
   }
   group.add(...late);group.visible=false;batches.meshes.push(...late);batches.sync(model.stateOf(level,renovations));winterPool();
@@ -704,10 +726,10 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  return {
   view,focus,saveImage,
   zoom:(factor:number)=>{captures?.stop();rig.zoomBy(factor);changed();},
-  setLevel:(l:Level)=>{steer?.forget();captures?.stop();leaveEyeLevel();const floorChanged=l!==level;level=l;applyState();if(floorChanged)controls.target.y=l==='basement'?-2:l==='upper'?3.1:1;rig.project();changed();},
-  setRenovations:(state:RenovationState)=>{captures?.stop();renovations={...state};applyState();},
+  setLevel:(l:Level)=>{steer?.forget();captures?.stop();leaveEyeLevel();const floorChanged=l!==level;level=l;if(floorChanged)applyState();if(floorChanged)controls.target.y=l==='basement'?-2:l==='upper'?3.1:1;rig.project();changed();},
+  setRenovations:(state:RenovationState)=>{if((Object.keys(renovations) as (keyof RenovationState)[]).every(k=>state[k]===renovations[k]))return;captures?.stop();renovations={...state};applyState();},
   // The trees and the snow follow the date (seasonTrees, relight); with the sun study off the trees stand in midsummer leaf.
-  setSun:(next:SunStudy):LightReading|undefined=>{if(!lighting)return;study=next;const r=relight(),day=study.enabled?study.day:initialSunStudy.day;if(foliage&&day!==season){season=day;seasonTrees(scene,foliage,day);renderer.shadowMap.needsUpdate=true;motionTrace?.invalidate();live?.invalidate();}fitShadowToView();clearTimeout(sunSettle);sunSettle=setTimeout(()=>{void motionTrace?.relight();bounce?.request();probes?.request();live?.relight();changed();},SUN_SETTLE);changed();return r;},
+  setSun:(next:SunStudy):LightReading|undefined=>{if(!lighting)return;if(next.enabled===study.enabled&&next.day===study.day&&next.minutes===study.minutes)return lighting.reading;study=next;const r=relight(),day=study.enabled?study.day:initialSunStudy.day;if(foliage&&day!==season){season=day;seasonTrees(scene,foliage,day);renderer.shadowMap.needsUpdate=true;motionTrace?.invalidate();live?.invalidate();}fitShadowToView();clearTimeout(sunSettle);sunSettle=setTimeout(()=>{void motionTrace?.relight();bounce?.request();probes?.request();live?.relight();changed();},SUN_SETTLE);changed();return r;},
   /** Snow mode on or off: snow falls, lies whatever the date, and the sky closes (snowfall.ts). The flakes are built and
    * their shader compiled, in the background, the first time. */
   setSnowing:(on:boolean)=>{
@@ -757,7 +779,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   dispose:()=>{
    disposed=true;motionTrace?.dispose();screen?.dispose();snowfall?.dispose();rainfall?.dispose();smoke?.dispose();vapour?.dispose();wet.value=0;slabs?.dispose();drifts?.dispose();festive?.dispose();cancelAnimationFrame(frame);touches();perf?.dispose();occlusion?.dispose();steer?.dispose();probes?.dispose();window.removeEventListener('keydown',walkDown);window.removeEventListener('keyup',walkUp);window.removeEventListener('blur',walkBlur);window.removeEventListener('blur',away);window.removeEventListener('focus',back);clearTimeout(sunSettle);clearTimeout(cloudSettle);captures?.dispose();live?.dispose();mirror?.dispose();observer.disconnect();visibility.disconnect();controls.dispose();
    canvas.removeEventListener('webglcontextlost',lost);canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointerup',up);canvas.removeEventListener('pointercancel',up);canvas.removeEventListener('wheel',wheel);canvas.removeEventListener('keydown',key);
-   bake?.dispose();bounce?.dispose();clouds?.dispose();grass?.dispose();post?.dispose();lighting?.dispose();textures?.dispose();environment?.dispose();
+   meadow.dispose();bake?.dispose();bounce?.dispose();clouds?.dispose();grass?.dispose();post?.dispose();lighting?.dispose();textures?.dispose();environment?.dispose();
    const geometries=new Set<T.BufferGeometry>(),materials=new Set<T.Material>();
    scene.traverse(o=>{if(o instanceof T.Mesh||o instanceof T.Line){geometries.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material])materials.add(m);}if(o instanceof T.Mesh&&o.customDepthMaterial)materials.add(o.customDepthMaterial);});
    geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());

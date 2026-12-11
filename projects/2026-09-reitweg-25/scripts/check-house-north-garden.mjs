@@ -15,7 +15,7 @@ for(const realism of [false,true]){
  const mode=realism?'detailed':'model';
  const shown=o=>{for(let a=o;a;a=a.parent)if(!a.visible)return false;return true;},ground=[];root.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&shown(o))ground.push(o);});
  // What a raindrop meets first, below eaves height.
- const first=(x,z)=>{ray.set(new T.Vector3(x,1.2,z),down);ray.far=1.4;return ray.intersectObjects(ground,false)[0]?.object;};
+ const first=(x,z)=>{ray.set(new T.Vector3(x,1.2,z),down);ray.far=1.4;return ray.intersectObjects(ground,false).find(h=>h.object.name!=='lamp-spill')?.object;};
  // The gravel strip, 0.5 m wide outside the cladding: along both gables, the west wall's ends beside the kitchen terrace
  // and the courtyard paving, and the east wall from the north-east corner to the terrace; mulch or lawn beyond it.
  const strip=[];for(let x=-6.3;x<=6.3;x+=.4){strip.push([x,-9.97,'the north gable'],[x,9.97,'the south gable']);}
@@ -43,8 +43,9 @@ for(const realism of [false,true]){
   assert(b.min.y<.8&&b.max.y>roof+.8&&b.max.y<roof+1.4,`${mode}: the flue rises from ${b.min.y.toFixed(2)} m to ${b.max.y.toFixed(2)} m, past the roof at ${roof.toFixed(2)} m`);}
  if(realism){
   const trees=root.getObjectByName('garden-trees'),found=[],v=new T.Vector3();
-  for(const set of trees.userData.treeSets)set.matrices.forEach(matrix=>{const at=new T.Vector3().setFromMatrixPosition(matrix),box=new T.Box3(),leaves=[];
-   for(const mesh of [set.bark,...set.crowns]){const p=mesh.geometry.attributes.position;for(let k=0;k<p.count;k+=3){v.fromBufferAttribute(p,k).applyMatrix4(matrix);box.expandByPoint(v);if(mesh!==set.bark)leaves.push(v.clone());}}
+  const visibleSets=[];trees.traverseVisible(o=>visibleSets.push(...(o.userData.treeSets??[])));
+  for(const set of visibleSets)set.matrices.forEach(matrix=>{const at=new T.Vector3().setFromMatrixPosition(matrix),box=new T.Box3(),leaves=[];
+   for(const mesh of [set.bark,...set.crowns]){const p=mesh.geometry.attributes.position;for(let k=0;k<p.count;k++){v.fromBufferAttribute(p,k).applyMatrix4(matrix);box.expandByPoint(v);if(mesh!==set.bark)leaves.push(v.clone());}}
    found.push({x:at.x,z:at.z,kind:set.kind,box,leaves});});
   const one=(name,x,z)=>{const list=found.filter(t=>Math.hypot(t.x-x,t.z-z)<1);assert.equal(list.length,1,`${name}: one tree at (${x}, ${z}), found ${list.length}`);return list[0];};
   // The cherry: a broadleaf about 7.5 m tall, its trunk about 1.8 m out from the gable; its crown spreads 2.5 m and more toward

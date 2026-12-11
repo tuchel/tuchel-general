@@ -39,7 +39,7 @@ export function inScatter(cosAngle:number,indoor:number){
 /** Linear depth (metres along the view) of the frame just rendered, kept for passes that run after the scene, and for
  * a path-traced image of the same view. */
 export class DepthCapture extends Pass{
- target=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false});
+ target=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,format:T.RedFormat,depthBuffer:false});
  private material=new T.ShaderMaterial({uniforms:{depth:{value:null},near:{value:.1},far:{value:1000}},vertexShader:sharedVertex,
   fragmentShader:`#include <packing>
    uniform sampler2D depth;uniform float near;uniform float far;varying vec2 vUv;

@@ -1,4 +1,9 @@
-import type {Point} from './site-data';
+import {GARAGE_DOOR,planPoint,type Point} from './site-data';
+
+// Cross perpendicular to the passage, centered on the opening in the surveyed wall.
+const [ax,az]=planPoint(475,573),[bx,bz]=planPoint(466,647),length=Math.hypot(bx-ax,bz-az);
+const dx=(bx-ax)/length,dz=(bz-az)/length,mid=(GARAGE_DOOR[0]+GARAGE_DOOR[1])/2;
+const passage:Point[]=[.68,-.68].map(d=>[ax+mid*dx+d*dz,az+mid*dz-d*dx]);
 
 /** One step of a routine: walk a path (world x, z), through doors and, at `pace` below 1, up or down a stair; or stay
  * where the last walk ended, standing (`idle`), working with the hands (`work`) or sitting (`sit`, the hips at `at`),
@@ -45,11 +50,11 @@ export const ROUTINES:{him:Step[];her:Step[]}={
   // A turn by the pool first.
   {path:[[-11.9,11.1],[-11.6,14.2],[-8.4,17.6],[-7.2,23.1],[4,23.1]]},
   {stay:'idle',face:[4,18.8],seconds:6},
-  // To the garage's workbench, through the link.
-  {path:[[4,23.1],[12.4,23.1],[12.6,15],[-7.8,15],[-7.4,9.6],...courtyardDoor.slice(0,3),[-7.2,2.2],[-12,2.2],[-14.2,1.87],[-15.7,1.87],[-16.5,2.4]]},
-  {stay:'work',face:[-16.5,3.3],seconds:35},
+  // To the garage passage bench, through the link.
+  {path:[[4,23.1],[12.4,23.1],[12.6,15],[-7.8,15],[-7.4,9.6],...courtyardDoor.slice(0,3),[-7.2,2.2],[-12,2.2],...passage,[-16.64,2.56]]},
+  {stay:'work',face:[-16.64,3.3],seconds:35},
   // Out of the front door to the gate for the post.
-  {path:[[-16.5,2.4],[-15.7,1.87],[-14.2,1.87],[-13.73,1.6],[-13.73,.7],[-14.05,-1.05],[-25.1,-2.22],[-33.2,-5.4]]},
+  {path:[[-16.64,2.56],...back(passage),[-13.73,1.6],[-13.73,.7],[-14.05,-1.05],[-25.1,-2.22],[-33.2,-5.4]]},
   {stay:'idle',face:[-34.2,-5.45],seconds:8},
   // Back in for a coffee at the stove.
   {path:[[-33.2,-5.4],[-25.1,-2.22],[-14.05,-1.05],[-13.73,.7],[-13.73,2],[-12,2.2],[-7.2,2.2],...courtyardToHall.slice(3),...hallToStove.slice(1)]},

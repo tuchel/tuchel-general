@@ -48,15 +48,21 @@ const visible=o=>{while(o){if(!o.visible)return false;o=o.parent;}return true;};
 model.setLevel('exterior');model.setRenovations(renovationState());
 const snapshot=()=>{const data=[];model.root.traverse(o=>data.push([o.uuid,o.visible,...o.position.toArray(),...o.scale.toArray(),...(o.isInstancedMesh?o.instanceMatrix.array:[])]));return data;};
 const before=snapshot();
+// The scene topology is fixed. Resolve the references once, then verify every state.
+const groups=ids.map(id=>model.root.getObjectByName('renovation-'+id));
+const swaps=[];model.root.traverse(o=>{if(o.userData.replacedBy)swaps.push(o);});
+const [solarGroup,kitchenGroup,catslideGroup]=['solar','kitchen','catslide'].map(n=>model.root.getObjectByName('renovation-'+n+'-roof'+(n==='solar'?'s':'')));
+for(const o of [...groups,solarGroup,kitchenGroup,catslideGroup])assert(o);
 for(let bits=0;bits<1<<ids.length;bits++){
  const state=Object.fromEntries(ids.map((id,i)=>[id,!!(bits&(1<<i))]));model.setRenovations(state);
  for(const level of ['exterior','ground','upper','basement']){
   model.setLevel(level);
-  for(const id of ids){const group=model.root.getObjectByName('renovation-'+id);assert(group);assert.equal(visible(group),state[id]&&level!=='basement',`${bits}/${level}/${id}`);}
-  assert.equal(visible(model.root.getObjectByName('renovation-solar-roofs')),state.solar&&['exterior','upper'].includes(level));
-  assert.equal(visible(model.root.getObjectByName('renovation-kitchen-roof')),state.kitchen&&['exterior','upper'].includes(level));
-  assert.equal(visible(model.root.getObjectByName('renovation-catslide-roof')),state.kitchen&&state.catslide&&['exterior','upper'].includes(level));
-  model.root.traverse(o=>{if(o.userData.replacedBy)assert.equal(o.visible,!state[o.userData.replacedBy]);});
+  for(let i=0;i<ids.length;i++)if(visible(groups[i])!==(state[ids[i]]&&level!=='basement'))assert.fail(`${bits}/${level}/${ids[i]}`);
+  const roof=level==='exterior'||level==='upper';
+  assert.equal(visible(solarGroup),state.solar&&roof);
+  assert.equal(visible(kitchenGroup),state.kitchen&&roof);
+  assert.equal(visible(catslideGroup),state.kitchen&&state.catslide&&roof);
+  for(const o of swaps)assert.equal(o.visible,!state[o.userData.replacedBy]);
  }
 }
 model.setLevel('exterior');model.setRenovations(renovationState());assert.deepEqual(snapshot(),before,'all original visibility, geometry and meadow instances restore');
@@ -179,7 +185,7 @@ model.setRenovations(renovationState());
  model.setRenovations(renovationState());}
 // The garden kitchen: the island in the cabinets' sage, ending 0.85 m short of the retained pier so the way past its
 // end is open, with no stools in it.
-{const {kitchenPoint}=await import('../tmp/renovation-check/renovations.mjs');model.setRenovations({...renovationState(),kitchen:true});model.setLevel('exterior');model.root.updateMatrixWorld(true);
+{const {kitchenPoint,WG_WEST,HOUSE_WEST,WG_NORTH,WG_SOUTH}=await import('../tmp/renovation-check/renovations.mjs');model.setRenovations({...renovationState(),kitchen:true});model.setLevel('exterior');model.root.updateMatrixWorld(true);
  const kitchen=model.root.getObjectByName('renovation-kitchen'),island=kitchen.getObjectByName('garden-kitchen-island'),counter=kitchen.getObjectByName('garden-kitchen-counter');
  assert.equal(island.children[0].material,counter.children[0].material,'the island matches the cabinets');
  const probe=new T.Raycaster();for(const y of [.3,.7,1.1]){const a=kitchenPoint(345,638),b=kitchenPoint(470,638),u=new T.Vector3(a[0],y,a[1]),v=new T.Vector3(b[0],y,b[1]);probe.set(u,v.clone().sub(u).normalize());probe.far=u.distanceTo(v);
@@ -191,8 +197,8 @@ model.setRenovations(renovationState());
    const hit=probe.intersectObject(model.root,true).find(h=>{for(let o=h.object;o;o=o.parent)if(!o.visible)return false;return h.object.isMesh;});
    assert(hit&&hit.object.material.color.getHexString()===sage,`sage ${what} on the kitchen's south wall (${hit?.object.material.color.getHexString()})`);}
   assert(kitchen.getObjectByName('garden-kitchen-fridge'),'the fridge is there');}
- // The dining set (table and chairs) is centred in the glazed west arm, layout x 104–334 and y 126–716.
- {const set=new T.Box3(),[armEast]=kitchenPoint(334,0);kitchen.traverse(o=>{if((o.name==='garden-kitchen-table'||o.name==='garden-kitchen-chair')&&o.getWorldPosition(new T.Vector3()).x<armEast)set.expandByObject(o);});
-  const c=set.getCenter(new T.Vector3()),[ax,az]=kitchenPoint(219,421);assert(Math.hypot(c.x-ax,c.z-az)<.03,`the dining set is centred in the glazed arm (${(c.x-ax).toFixed(2)}, ${(c.z-az).toFixed(2)} m off)`);}
+ // The confirmed perimeter supersedes the provisional kitchen sketch.
+ {const set=new T.Box3(),armEast=HOUSE_WEST;kitchen.traverse(o=>{if((o.name==='garden-kitchen-table'||o.name==='garden-kitchen-chair')&&o.getWorldPosition(new T.Vector3()).x<armEast)set.expandByObject(o);});
+  const c=set.getCenter(new T.Vector3()),ax=(WG_WEST+HOUSE_WEST)/2,az=(WG_NORTH+WG_SOUTH)/2;assert(Math.hypot(c.x-ax,c.z-az)<.03,`the dining set is centred in the glazed arm (${(c.x-ax).toFixed(2)}, ${(c.z-az).toFixed(2)} m off)`);}
  model.setRenovations(renovationState());}
 console.log(`Passed: all ${1<<ids.length} renovation combinations across four floors; original scene and meadow restored; 50 panels clear skylights, perimeter and each other; finite transforms; partitions running on to the east glass, south glazing on both sides of the fireplace, standing on the floor slab, in a frame of light oak inside and the house's cladding outside, and the master bedroom and bathroom gable glazed from the chimney to each knee wall; Layout Updates' library replaces the dining alcove with bookshelves, a desk and a lounge chair, clear of the doorways, with or without the east façade; the arrival wall has upright slats in the house cladding; five renovations are offered, three set aside; the garden kitchen's sage island leaves the way past its end open; sage tall units and a fridge line the kitchen's south wall, and the dining set is centred in the glazed arm.`);

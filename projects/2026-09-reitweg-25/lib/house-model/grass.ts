@@ -25,6 +25,7 @@ export function eyeLevelGrass(scene:T.Scene,surfaces:T.Mesh[]){
  const mesh=new T.InstancedMesh(geometry,material,capacity);mesh.name='eye-level-grass';mesh.receiveShadow=true;mesh.visible=false;mesh.count=0;mesh.frustumCulled=false;mesh.userData.sway='grass';
  scene.add(mesh);
  const lawn=new Set(surfaces.filter(s=>materialsOf(s).some(m=>m.userData.photo==='lawn')));
+ const upAxis=new T.Vector3(0,1,0),point=new T.Vector3();
  const ray=new T.Ray(),m=new T.Matrix4(),q=new T.Quaternion(),s=new T.Vector3(),color=new T.Color();
  // One index, in world space, of the faces a downward ray can meet on the surfaces shown, each vertex marked lawn or
  // not; built again only when what is shown changes. A clump is then one lookup, not a test of every surface.
@@ -43,9 +44,9 @@ export function eyeLevelGrass(scene:T.Scene,surfaces:T.Mesh[]){
   }
  };
  const indexed=()=>{
-  const shown=surfaces.filter(o=>o.visible),key=shown.map(o=>o.id).join();
+  const shown=surfaces.filter(o=>o.visible),key=shown.map(o=>[o.id,o.geometry.id,...o.matrixWorld.elements].join()).join('|');
   if(index?.key===key)return index;
-  index?.bvh.geometry.dispose();
+  visits.clear();index?.bvh.geometry.dispose();
   let n=0;facesUp(shown,()=>{n++;});
   const positions=new Float32Array(n*9),marks=new Uint8Array(n*3);n=0;
   facesUp(shown,isLawn=>{v0.toArray(positions,n*9);v1.toArray(positions,n*9+3);v2.toArray(positions,n*9+6);if(isLawn)marks.fill(1,n*3,n*3+3);n++;});
@@ -54,8 +55,19 @@ export function eyeLevelGrass(scene:T.Scene,surfaces:T.Mesh[]){
  };
  // Clumps are placed into a staging copy and shown together, so the grass in view stays whole until the new set is ready.
  const matrices=new Float32Array(capacity*16),shades=new Float32Array(capacity*3);
- function* seeding(eye:T.Vector3){
-  const {bvh,lawn:onLawn}=indexed();let n=0,seed=Math.floor(eye.x*131+eye.z*17)>>>0;
+ const visits=new Map<string,{poses:Float32Array;colors:Float32Array}>();
+ const place=(poses:Float32Array,colors:Float32Array)=>{
+  const n=poses.length/16;
+  mesh.instanceColor??=new T.InstancedBufferAttribute(new Float32Array(capacity*3),3);
+  mesh.instanceMatrix.array.set(poses);mesh.instanceColor.array.set(colors);
+  for(const a of [mesh.instanceMatrix,mesh.instanceColor]){a.clearUpdateRanges();if(n)a.addUpdateRange(0,n*a.itemSize);a.needsUpdate=true;}
+  mesh.count=n;mesh.visible=n>0;
+ };
+ function* seeding(eye:T.Vector3,save=false){
+  const {bvh,lawn:onLawn,key}=indexed(),id=eye.toArray().join();
+  const hitCache=visits.get(id);
+  if(hitCache){place(hitCache.poses,hitCache.colors);return;}
+  let n=0,seed=Math.floor(eye.x*131+eye.z*17)>>>0;
   const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
   for(const [inner,outer,density] of RINGS){
    const count=Math.round(Math.PI*(outer*outer-inner*inner)*density);
@@ -65,19 +77,25 @@ export function eyeLevelGrass(scene:T.Scene,surfaces:T.Mesh[]){
     ray.origin.set(x,eye.y+3,z);ray.direction.set(0,-1,0);
     const hit=bvh.raycastFirst(ray,T.DoubleSide,0,eye.y+8);
     if(!hit||!onLawn[hit.face!.a])continue;
-    q.setFromAxisAngle(new T.Vector3(0,1,0),random()*Math.PI*2);s.setScalar(.7+random()*.7);
-    m.compose(new T.Vector3(x,hit.point.y+.002,z),q,s).toArray(matrices,n*16);
+    q.setFromAxisAngle(upAxis,random()*Math.PI*2);s.setScalar(.7+random()*.7);
+    m.compose(point.set(x,hit.point.y+.002,z),q,s).toArray(matrices,n*16);
     const shade=.8+random()*.4;color.setRGB(shade,shade,shade*.9).toArray(shades,n*3);n++;
    }
   }
-  for(let i=0;i<n;i++){mesh.setMatrixAt(i,m.fromArray(matrices,i*16));mesh.setColorAt(i,color.fromArray(shades,i*3));}
-  mesh.count=n;mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;mesh.visible=n>0;
+  if(index?.key!==key)return;
+  const poses=matrices.subarray(0,n*16),colors=shades.subarray(0,n*3);
+  place(poses,colors);
+  // Only cache jumps, never a succession of arbitrary steps. At most two occupied prefixes.
+  if(save){
+   if(visits.size>=2)visits.delete(visits.keys().next().value!);
+   visits.set(id,{poses:poses.slice(),colors:colors.slice()});
+  }
  }
  // A move made while another is under way waits for it, so slow frames still see the grass move.
  let pending:Generator|undefined,queued:T.Vector3|undefined;
  return {
   /** Grass around `eye`, placed at once. */
-  showAround:(eye:T.Vector3)=>{pending=queued=undefined;const job=seeding(eye.clone());while(!job.next().done);},
+  showAround:(eye:T.Vector3)=>{pending=queued=undefined;const job=seeding(eye.clone(),true);while(!job.next().done);},
   /** Grass around `eye`, placed a few milliseconds a frame by step(); the grass shown stays until then. */
   moveTo:(eye:T.Vector3)=>{queued=eye.clone();},
   /** Places clumps for up to `budget` ms; true when a moved set of grass has just been shown. */
@@ -89,6 +107,6 @@ export function eyeLevelGrass(scene:T.Scene,surfaces:T.Mesh[]){
    return false;
   },
   hide:()=>{pending=queued=undefined;mesh.visible=false;},
-  dispose:()=>{pending=queued=undefined;geometry.dispose();material.dispose();mesh.removeFromParent();index?.bvh.geometry.dispose();index=undefined;},
+  dispose:()=>{pending=queued=undefined;visits.clear();geometry.dispose();material.dispose();mesh.dispose();mesh.removeFromParent();index?.bvh.geometry.dispose();index=undefined;},
  };
 }

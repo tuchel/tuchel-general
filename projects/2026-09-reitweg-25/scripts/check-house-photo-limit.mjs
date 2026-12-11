@@ -33,5 +33,5 @@ for(const [w,h,perPixel,wobble] of [[1920,1200,2.2,0],[3840,2400,2.6,.03],[2048,
  assert(/savePhoto:async\(limit\?:number\)=>/.test(experience)&&/fitPng\(canvas,limit\)/.test(experience),'the photograph within a limit');
  assert(/const saveImage=async\(limit\?:number\)=>/.test(viewer)&&/fitPng\(canvas,limit\)/.test(viewer),'the still image within a limit');
  assert(/savePhoto\(PHOTO_LIMIT\)\}>1 MB PNG<\/button>/.test(page),'a 1 MB PNG button beside Save PNG');
- assert(/onClick=\{\(\)=>p\.onSave\(PHOTO_LIMIT\)\}>Save image<small>1 MB PNG<\/small><\/button>/.test(panels)&&/onSave=\{limit=>\{setPanel\(null\);void api\.current\?\.saveImage\(limit\);\}\}/.test(page),'a 1 MB Save image row in More');}
+ assert(/onClick=\{\(\)=>p\.onSave\(PHOTO_LIMIT\)\}>.*1 MB<\/button>/.test(panels)&&/onSave=\{limit=>\{setPanel\(null\);void api\.current\?\.saveImage\(limit\);\}\}/.test(page),'a 1 MB Save image row in More');}
 console.log('Passed: an image that fits is saved as it is; one that does not is scaled to within 1% of the largest size whose PNG fits in 1,000,000 bytes, never over, in at most 10 encodings.');

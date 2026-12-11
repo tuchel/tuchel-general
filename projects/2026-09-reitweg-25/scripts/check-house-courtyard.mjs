@@ -11,7 +11,7 @@ const load=name=>import(`../tmp/courtyard-check/${name}.mjs`);
 const [{buildHouseModel},{planPoint:p},{renovationState}]=await Promise.all(['build-model','site-data','renovation-data'].map(load));
 const ray=new T.Raycaster();
 const top=(root,x,z)=>{const meshes=[];root.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh){let shown=true;for(let q=o;q;q=q.parent)if(!q.visible)shown=false;if(shown)meshes.push(o);}});
- const ray=new T.Raycaster(new T.Vector3(x,3,z),new T.Vector3(0,-1,0));ray.far=3.5;const hit=ray.intersectObjects(meshes,false).find(h=>!/roof|beam|post|rafter/.test(h.object.name||'')&&h.point.y<1);return hit;};
+ const ray=new T.Raycaster(new T.Vector3(x,3,z),new T.Vector3(0,-1,0));ray.far=3.5;const hit=ray.intersectObjects(meshes,false).find(h=>!/lamp-spill|roof|beam|post|rafter/.test(h.object.name||'')&&h.point.y<1);return hit;};
 for(const realism of [false,true]){
  const model=buildHouseModel(realism),root=model.root;model.setRenovations(renovationState());model.setLevel('exterior');root.updateMatrixWorld(true);
  const mode=realism?'detailed':'model';

@@ -18,7 +18,10 @@ for(const realism of [false,true]){
  const box=name=>{const o=root.getObjectByName(name);assert(o,`${mode}: ${name}`);return new T.Box3().setFromObject(o);};
  // The sideboard: about 2.45 m long, 0.5 m deep and 0.9 m tall, its back to the wall (inner face at x 0.96), its south end
  // clear of the dining-room doorway (z 2.31).
- {const b=box('hall-sideboard'),size=b.getSize(new T.Vector3());
+ {const b=new T.Box3(),board=root.getObjectByName('hall-sideboard');
+  // Measure the elm carcass, excluding everything placed on the top.
+  const elm=board.children[0].material;for(const part of board.children)if(part.material===elm)b.expandByObject(part);
+  const size=b.getSize(new T.Vector3());
   assert(b.max.x>.92&&b.max.x<.97,`${mode}: the sideboard stands against the dining-room wall (x ${b.max.x.toFixed(2)})`);
   assert(size.z>2.35&&size.z<2.6&&size.x>.42&&size.x<.58,`${mode}: the sideboard is about 2.45 × 0.5 m (${size.z.toFixed(2)} × ${size.x.toFixed(2)})`);
   assert(b.max.y-.16>.85&&b.max.y-.16<.95,`${mode}: the sideboard is about 0.9 m tall (${(b.max.y-.16).toFixed(2)})`);
@@ -103,7 +106,7 @@ for(const realism of [false,true]){
   const rafters=[];root.getObjectByName('main-roof').traverse(o=>{if(o.name==='roof-rafter'&&o.position.x<0&&o.position.z>-3.2&&o.position.z<3.7)rafters.push(o.position.z);});
   assert(rafters.length>=6,`rafters over the gallery (${rafters.length})`);
   // Black twin spotlights hang from the west slope above the gallery's edge, between the rafters.
-  const spots=named('gallery-spot');assert(spots.length>=6&&spots.every(b=>b.max.x<-2.2&&b.min.x>-3.2&&b.min.y>4.9&&!rafters.some(z=>Math.abs(z-(b.min.z+b.max.z)/2)<.12)),`twin spotlights on the west slope over the gallery (${spots.length})`);
+  const spots=[];root.getObjectByName('main-roof').traverse(o=>{if(o.name==='gallery-spot')spots.push(new T.Box3().setFromObject(o));});assert(spots.length>=6&&spots.every(b=>b.max.x<-2.2&&b.min.x>-3.2&&b.min.y>4.9&&!rafters.some(z=>Math.abs(z-(b.min.z+b.max.z)/2)<.12)),`twin spotlights on the west slope over the gallery (${spots.length})`);
   assert(books.min.y>shelf.max.y-.01&&books.max.y<shelf.max.y+.3&&books.max.z-books.min.z>5,'a row of books stands on the shelf');
   assert(stacks.length>=6&&stacks.every(b=>b.min.y<floor+.01&&b.max.y<floor+.42&&b.min.x>shelf.min.x-.05&&b.max.x<shelf.max.x+.45),`stacks of books lie on the floor in front of the shelf (${stacks.length})`);
  }

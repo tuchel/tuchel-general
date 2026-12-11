@@ -4,7 +4,7 @@ import {build} from 'esbuild';
 // The performance readout (`?debug=perf`): graphics-card time per render pass, processor time per frame, what is drawn,
 // and how a resting path trace progresses. It costs nothing unless asked for.
 await build({entryPoints:['lib/house-model/perf-readout.ts'],outdir:'tmp/perf-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'error'});
-const {rolling,traceClock,readoutText}=await import('../tmp/perf-check/perf-readout.mjs');
+const {createPerfReadout,rolling,traceClock,readoutText}=await import('../tmp/perf-check/perf-readout.mjs');
 
 // Rolling means over the last frames.
 const r=rolling(3);assert(Number.isNaN(r.mean),'no reading before a value');
@@ -27,6 +27,15 @@ assert.equal(Math.round(c.samplesPerSecond),63,'504 samples in 8 s after the fir
 assert.equal(c.stage,512,'the denoised stage on show');
 c.rest(20000);assert(Number.isNaN(c.firstImage)&&Number.isNaN(c.finished),'a new rest starts afresh');
 
+// A WebGPU viewer has no WebGL context, even before init. Count its submitted draws.
+globalThis.document={createElement:()=>({setAttribute(){},style:{},remove(){}})};
+const renderer={isWebGPURenderer:true,backend:{},info:{render:{drawCalls:7,triangles:42},reset(){}},domElement:{width:200,height:100,dataset:{}},getContext(){throw Error('WebGL context requested')}};
+const panel=createPerfReadout(renderer,{appendChild(){}},{quality:'extreme',motionScale:.5});
+panel.begin();panel.background('bake',()=>{});panel.end(false);
+assert.equal(renderer.domElement.dataset.draws,undefined,'a background bake is not a submitted frame');
+panel.begin();panel.time('render',()=>{});panel.end(true);panel.dispose();
+assert.equal(renderer.domElement.dataset.draws,'7');
+assert.equal(renderer.info.autoReset,true);
 // The text: unknown values read as a dash, never NaN.
 const text=readoutText({quality:'extreme',pixelRatio:2,motionScale:.7,moving:true,fps:58.6,cpu:4.12,gpu:new Map([['scene',6.23],['ao',1.1]]),gpuAvailable:true,draws:412,triangles:3.1e6,programs:124,trace:{phase:'sampling',clock:c}});
 assert(/extreme · 2× pixels, 0\.7× while moving · 59 fps · 4\.1 ms processor a frame/.test(text),text);

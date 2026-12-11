@@ -13,12 +13,12 @@ import {Pass,FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
  * far past the new frame's neighbouring colours a kept colour may stand, as a share of their range. */
 /** A moving frame's sharpening for the screen: `amount` where it was drawn at half size or less, none at full size. */
 export const CRISP={amount:.5};
-export const TEMPORAL={blend:.14,falloff:3,carry:2,tolerance:.03,slack:.2};
+export const TEMPORAL={blend:.17,falloff:3,carry:2,tolerance:.03,slack:.15};
 
 const vertex='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.0,1.0);}';
 export class TemporalPass extends Pass{
  private targets:[T.WebGLRenderTarget,T.WebGLRenderTarget];
- private lastDepth=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false});
+ private lastDepth=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,format:T.RedFormat,depthBuffer:false});
  private material:T.ShaderMaterial;private copying:T.ShaderMaterial;private quad:FullScreenQuad;private copy:FullScreenQuad;
  private clean=new T.PerspectiveCamera();private lastWorld=new T.Matrix4();private lastLens=new T.Vector3();
  private size=new T.Vector2();private valid=false;private fresh=true;

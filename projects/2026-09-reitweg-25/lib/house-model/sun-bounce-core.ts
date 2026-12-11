@@ -1,3 +1,4 @@
+import {visibleIndices} from './mesh-storage';
 import * as T from 'three';
 import {MeshBVH,SAH} from 'three-mesh-bvh';
 
@@ -30,15 +31,18 @@ export function addTail(total:Field,last:Field,previous:Field){
  }
 }
 const TAPS=8,MAP=1024;
+export const SUN_DEPTH_SIZE=MAP*MAP;
 const TILTED=Array.from({length:8},(_,k)=>new T.Vector3(Math.cos(k*Math.PI/4)*Math.sin(Math.PI/3),Math.cos(Math.PI/3),Math.sin(k*Math.PI/4)*Math.sin(Math.PI/3)));
 // The 26 neighbours one cell away, as offsets; bit k of a point's mask says it sees neighbour k.
 export const NEIGHBOURS:[number,number,number][]=[];
 for(let z=-1;z<=1;z++)for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++)if(x||y||z)NEIGHBOURS.push([x,y,z]);
 
-export function createTracer(positions:Float32Array,batch:Uint16Array,albedo:Float32Array,grid:Grid,rays:number,part=0,parts=1){
+export function createTracer(positions:Float32Array,batch:Uint16Array,albedo:Float32Array,grid:Grid,rays:number,part=0,parts=1,indices?:Uint32Array){
  const {min,cell,nx,ny,nz}=grid,count=nx*ny*nz,footprint=Math.tan(Math.acos(1-2/rays));
  const centre=(p:number,out:T.Vector3)=>{const x=p%nx,z=Math.floor(p/nx)%nz,y=Math.floor(p/(nx*nz));return out.set(min[0]+(x+.5)*cell,min[1]+(y+.5)*cell,min[2]+(z+.5)*cell);};
- let bvh:MeshBVH|undefined,vertexBatch=new Uint16Array(0);
+ let bvh:MeshBVH|undefined;
+ let scratch:Float32Array|undefined;
+ const corners=indices??Uint32Array.from(batch,(_,i)=>i);
  let probes=new Int32Array(0),start=new Int32Array(0),open=new Uint8Array(0),neighbours=new Uint32Array(0);
  let hit=new Float32Array(0),facing=new Int8Array(0),hitBatch=new Uint16Array(0),tint=new Float32Array(0);
  const ray=new T.Ray(),o=new T.Vector3(),d=new T.Vector3(),up=new T.Vector3(0,1,0);
@@ -61,19 +65,21 @@ export function createTracer(positions:Float32Array,batch:Uint16Array,albedo:Flo
  return {
   /** Builds the tree from the shown batches and traces this worker's share of the points. */
   setVisible(visible:Uint8Array){
-   const keep:number[]=[];for(let v=0;v<batch.length;v+=3)if(visible[batch[v]])keep.push(v);
-   const p=new Float32Array(keep.length*9);vertexBatch=new Uint16Array(keep.length*3);
-   keep.forEach((v,i)=>{p.set(positions.subarray(v*3,v*3+9),i*9);vertexBatch.fill(batch[v],i*3,i*3+3);});
-   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));bvh=new MeshBVH(g,{strategy:SAH});
+   // Only the index is mutable. Each worker builds a private BVH on its visible triangles.
+   const selected=visibleIndices(corners,batch,visible);
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(positions,3));
+   g.setIndex(new T.BufferAttribute(selected,1));bvh=new MeshBVH(g,{strategy:SAH});
    // Points under a roof or ceiling, excluding those just inside a floor or slab; every parts-th one is this worker's.
    // Glass is left out of the tracing (light passes it), so straight up from a point under a roof window is open sky:
    // such a point is under a roof when nearly all of eight rays tilted 60° from straight up meet one.
-   const chosen:number[]=[];let k=0;
-   for(let q=0;q<count;q++){
+   // Partition before testing for roofs. Lighting is keyed by absolute probe number, so each
+   // point keeps the exact same sample directions regardless of worker count.
+   const chosen:number[]=[];
+   for(let q=part;q<count;q+=parts){
     ray.origin.copy(centre(q,o));ray.direction.copy(up);const h=trace(12);
     if(h&&h.distance<.3&&h.face!.normal.dot(up)>0)continue;
     if(!h){let met=0;for(const t of TILTED){ray.direction.copy(t);if(trace(12))met++;}if(met<7)continue;}
-    if(k++%parts===part)chosen.push(q);
+    chosen.push(q);
    }
    probes=Int32Array.from(chosen);start=new Int32Array(probes.length+1);open=new Uint8Array(probes.length);neighbours=new Uint32Array(probes.length);
    hit=new Float32Array(probes.length*rays*3);facing=new Int8Array(probes.length*rays*3);hitBatch=new Uint16Array(probes.length*rays);tint=new Float32Array(probes.length*4);
@@ -88,7 +94,7 @@ export function createTracer(positions:Float32Array,batch:Uint16Array,albedo:Flo
      const h=trace();if(!h)continue;
      const nrm=h.face!.normal;if(nrm.dot(ray.direction)>0){inside++;nrm.negate();}
      hit[n*3]=h.point.x;hit[n*3+1]=h.point.y;hit[n*3+2]=h.point.z;facing[n*3]=Math.round(nrm.x*127);facing[n*3+1]=Math.round(nrm.y*127);facing[n*3+2]=Math.round(nrm.z*127);
-     hitBatch[n]=vertexBatch[h.face!.a];n++;
+     hitBatch[n]=batch[h.face!.a];n++;
     }
     // A point that mostly sees the backs of faces sits inside a wall or slab; smoothing fills it from its neighbours.
     open[i]=inside<rays/2?1:0;
@@ -102,8 +108,11 @@ export function createTracer(positions:Float32Array,batch:Uint16Array,albedo:Flo
    start[probes.length]=n;
   },
   /** Lights the kept landings for a sun direction; light is per unit of sunlight. */
-  shade(sun:[number,number,number]):Shaded{
-   const s=new T.Vector3(...sun).normalize(),depth=sunDepth(bvh!.geometry.attributes.position.array as Float32Array,s,grid);
+  shade(sun:[number,number,number],shared?:Float32Array,publish?:()=>void):Shaded{
+   // Only the publishing worker writes the shared map. Private workers rasterize their own.
+   const triangles=shared&&!publish?undefined:bvh!.geometry.index!.array as Uint32Array;
+   const s=new T.Vector3(...sun).normalize(),depth=sunDepth(positions,triangles,s,grid,shared??(scratch??=new Float32Array(SUN_DEPTH_SIZE)));
+   publish?.();
    const light=new Float32Array(probes.length*4),direction=new Float32Array(probes.length*4);
    const q=new T.Vector3(),n=new T.Vector3(),t=new T.Vector3(),b=new T.Vector3(),tap=new T.Vector3(),x=new T.Vector3(1,0,0);
    probes.forEach((p,i)=>{
@@ -143,15 +152,16 @@ export function createTracer(positions:Float32Array,batch:Uint16Array,albedo:Flo
 }
 
 /** The sun's view of the house as a depth map: its nearest surface along the sun's direction, texel by texel. */
-function sunDepth(p:Float32Array,s:T.Vector3,grid:Grid){
+function sunDepth(p:Float32Array,indices:Uint32Array|undefined,s:T.Vector3,grid:Grid,scratch:Float32Array){
  const {min,cell,nx,ny,nz}=grid,size=[nx*cell,ny*cell,nz*cell],extent=Math.hypot(...size)/2+1;
  const c=new T.Vector3(min[0]+size[0]/2,min[1]+size[1]/2,min[2]+size[2]/2);
  const u=new T.Vector3().crossVectors(Math.abs(s.y)<.99?new T.Vector3(0,1,0):new T.Vector3(1,0,0),s).normalize(),v=new T.Vector3().crossVectors(s,u);
- const scale=MAP/(2*extent),map=new Float32Array(MAP*MAP).fill(Infinity),w=new T.Vector3();
+ const scale=MAP/(2*extent),map=indices?scratch.fill(Infinity):scratch,w=new T.Vector3();
  const project=(x:number,y:number,z:number,out:number[])=>{w.set(x-c.x,y-c.y,z-c.z);out[0]=(w.dot(u)+extent)*scale;out[1]=(w.dot(v)+extent)*scale;out[2]=-w.dot(s);};
  const A=[0,0,0],B=[0,0,0],C=[0,0,0];
- for(let i=0;i<p.length;i+=9){
-  project(p[i],p[i+1],p[i+2],A);project(p[i+3],p[i+4],p[i+5],B);project(p[i+6],p[i+7],p[i+8],C);
+ if(indices)for(let i=0;i<indices.length;i+=3){
+  const a=indices[i]*3,b=indices[i+1]*3,c=indices[i+2]*3;
+  project(p[a],p[a+1],p[a+2],A);project(p[b],p[b+1],p[b+2],B);project(p[c],p[c+1],p[c+2],C);
   const area=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]);if(Math.abs(area)<1e-9)continue;
   const x0=Math.max(0,Math.floor(Math.min(A[0],B[0],C[0]))),x1=Math.min(MAP-1,Math.ceil(Math.max(A[0],B[0],C[0])));
   const y0=Math.max(0,Math.floor(Math.min(A[1],B[1],C[1]))),y1=Math.min(MAP-1,Math.ceil(Math.max(A[1],B[1],C[1])));

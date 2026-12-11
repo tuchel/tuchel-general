@@ -8,7 +8,7 @@ import {MeshBVH} from 'three-mesh-bvh';
 // loft's walls under the roof slopes. The materials now blend only probes in front of the surface and joined to one
 // another by clear lines (sky-links.ts). Checked on the walls and slopes around the master bedroom and the gallery: the
 // probes a surface blends see the point it reads from.
-await build({entryPoints:['lib/house-model/build-model.ts','lib/house-model/static-batch.ts','lib/house-model/sky-visibility.ts','lib/house-model/sky-links.ts','lib/house-model/experience-data.ts'],outdir:'tmp/sky-links-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'error'});
+await build({entryPoints:['lib/house-model/mesh-storage.ts','lib/house-model/build-model.ts','lib/house-model/static-batch.ts','lib/house-model/sky-visibility.ts','lib/house-model/sky-links.ts','lib/house-model/experience-data.ts'],outdir:'tmp/sky-links-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'error'});
 const M=n=>import(`../tmp/sky-links-check/${n}.mjs`);
 const [{buildHouseModel},{batchStatic},{PROBE_GRID},{createLinker,reaches,reachTable},{places}]=await Promise.all(['build-model','static-batch','sky-visibility','sky-links','experience-data'].map(M));
 
@@ -17,12 +17,14 @@ const model=buildHouseModel(true);
 const batches=batchStatic({root:model.root,states:model.stateCount,apply:model.applyState,rendered:model.rendered,externalRoots:[model.trees]});
 batches.sync(model.stateOf('exterior',{}));model.root.updateMatrixWorld(true);
 const occluders=batches.meshes.filter(b=>[b.material].flat().every(m=>!m.transparent&&!m.alphaTest&&m.userData.photo!=='lawn'));
-let count=0;for(const o of occluders)count+=o.geometry.attributes.position.count;
-const positions=new Float32Array(count*3),batch=new Uint16Array(count),visible=new Uint8Array(occluders.length);
-let at=0;occluders.forEach((o,b)=>{const p=o.geometry.attributes.position,v=new T.Vector3();for(let i=0;i<p.count;i++,at++){v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);positions.set([v.x,v.y,v.z],at*3);batch[at]=b;}visible[b]=1;for(let s=o;s;s=s.parent)if(!s.visible)visible[b]=0;});
+const {lightingGeometry}=await M('mesh-storage');
+const {positions,batch}=lightingGeometry(occluders,false),visible=new Uint8Array(occluders.length);
+occluders.forEach((o,b)=>{visible[b]=1;for(let s=o;s;s=s.parent)if(!s.visible)visible[b]=0;});
 const {box,cell}=PROBE_GRID,size=box.getSize(new T.Vector3());
 const grid={min:box.min.toArray(),cell,nx:Math.round(size.x/cell),ny:Math.round(size.y/cell),nz:Math.round(size.z/cell)};
 let t=performance.now();const links=createLinker(positions,batch,grid)(visible);const linkMs=performance.now()-t;
+const packed=lightingGeometry(occluders,true);
+assert.deepEqual(createLinker(packed.positions,packed.batch,grid,Infinity,packed.indices)(visible),links,'indexed probes match the expanded reference byte for byte');
 assert.equal(links.length,grid.nx*grid.ny*grid.nz);
 
 // The same triangles for line-of-sight tests.

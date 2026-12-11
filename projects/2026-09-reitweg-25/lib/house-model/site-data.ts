@@ -5,6 +5,7 @@ import type {StandKind,TreeKind} from './foliage';
  * Heights, terrain and vegetation are interpretations, not a survey.
  */
 export type Point = [number, number];
+export const GARAGE_DOOR=[1.03,2.04] as const;
 export const PLAN_SCALE = 12 / 434;
 export const planPoint = (x:number,z:number):Point => [(x-1012)*PLAN_SCALE,(z-529.5)*PLAN_SCALE];
 // The upper spread is shifted 52 trace pixels east of the ground spread.

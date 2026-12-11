@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {build} from 'esbuild';
-await build({entryPoints:['lib/house-model/device-tier.ts'],outdir:'tmp/temporal-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external'});
+await build({entryPoints:['lib/house-model/device-tier.ts','lib/house-model/temporal.ts'],outdir:'tmp/temporal-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external'});
+const {TEMPORAL}=await import('../tmp/temporal-check/temporal.mjs');
 const {tiers,tierFor}=await import('../tmp/temporal-check/device-tier.mjs');
 const read=f=>fs.readFileSync(`lib/house-model/${f}`,'utf8'),pass=read('temporal.ts'),post=read('post.ts'),viewer=read('viewer.ts');
 
@@ -19,7 +20,7 @@ assert(/kept=clamp\(keptAt\(at\),lo-slack,hi\+slack\)/.test(pass)&&/slack=\(hi-l
 // A point the move uncovered has no kept colour of its own: it shows the new frame at once, so nothing trails behind
 // what passes in front. Elsewhere the kept colour may stand only a fifth of the local range past the new frame's.
 assert(/gl_FragColor=vec4\(seen>0\.5\?mix\(kept,mine,weight\*exp\(-\$\{TEMPORAL\.falloff\.toFixed\(1\)\}\*dot\(off,off\)\)\):c,1\.0\);/.test(pass),'uncovered points show the new frame');
-assert(/slack:\.2\}/.test(pass));
+assert(TEMPORAL.slack>0&&TEMPORAL.slack<=.2,'history stays within a fifth of the local range');
 // A changed light or scene under a still camera shows at once; the camera's own move carries the image, and so do
 // frames that follow one another without such a change.
 assert(/carried=this\.valid&&\(moved\|\|!this\.fresh\)/.test(pass)&&/reset\(\)\{this\.frames=0;this\.fresh=true;\}/.test(pass)&&/if\(temporal\)temporal\.reset\(\)/.test(post),'only a camera move carries');

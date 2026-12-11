@@ -3,14 +3,14 @@ import * as T from 'three';
 /** The sun's shadows soften with the distance to what casts them (Extreme): crisp where a post meets the ground, soft at
  * the far end of a tree's shadow. Each lit point looks, in `search` places of the shadow map round its own, for what
  * stands between it and the sun; the shadow's edge is then as wide as their mean distance times `spread` (the sun's
- * apparent radius, about twice the real one so that it reads at a garden's distances), never narrower than
+ * apparent radius with a small allowance for atmospheric scattering), never narrower than
  * `sharpest` texels of the map nor wider than `widest` metres, and is averaged over `taps` places. The places turn by
  * the golden angle each frame, `turns` in all, so the frames a view gathers (post.ts, temporal.ts) smooth the grain.
  *
  * It replaces three's unfiltered shadow lookup, which Extreme's renderer is set to and no other preset uses. The lookup
  * has one free number from the light, its shadow's radius; that carries the frame's turn (whole part) and the half
  * width in metres of the shadow map's view over 1024 (fraction), from which the shader has the map's scale. */
-export const SOFT_SHADOW={spread:.01,sharpest:1.2,widest:.35,search:8,taps:12,turns:64};
+export const SOFT_SHADOW={spread:.006,sharpest:1.2,widest:.35,search:8,taps:12,turns:64};
 /** The depth the shadow map covers, in metres, for a view of this half width (lighting.ts, fitShadow). */
 export const SHADOW_RANGE={perRadius:4.8,fixed:119};
 /** The number the sun's shadow carries to the lookup. */

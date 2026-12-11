@@ -19,10 +19,10 @@ const LAMPLIT=[.904,1.009,1.197];
 /** `lamps` (0–1): how far the evening lamps are on (lighting.ts, dusk). */
 export function finish(indoor:number,lamps=0){
  const t=Math.min(1,Math.max(0,indoor)),l=t*Math.min(1,Math.max(0,lamps));
- return {balance:WARM.map((g,i)=>1+(g-1)*t+(LAMPLIT[i]-g)*l),contrast:1.1+.1*t,saturation:1.1+.15*t,occlusion:.85-.35*t,lift:LIFT*Math.max(t,1-Math.min(1,Math.max(0,lamps)))};
+ return {balance:WARM.map((g,i)=>1+(g-1)*t+(LAMPLIT[i]-g)*l),contrast:1.09+.09*t,saturation:1.07+.11*t,occlusion:.85-.31*t,lift:LIFT*Math.max(t,1-Math.min(1,Math.max(0,lamps)))};
 }
 /** How far the shadow lift raises dark tones indoors (at most about 0.07 on the perceptual scale, around 0.2). */
-const LIFT=.8;
+const LIFT=.75;
 /** The shadow lift on a perceptual luminance, as the output shader applies it: m + lift·m·(1 − m)⁴. */
 export const shadowLift=(m:number,lift:number)=>m+lift*m*(1-m)**4;
 /** The S-curve on linear display values, as the output shader applies it: 0, 0.5 on the perceptual scale and 1 stay. */

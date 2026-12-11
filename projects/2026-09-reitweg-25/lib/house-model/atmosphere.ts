@@ -11,7 +11,7 @@ export const STIR={rise:1.5,fall:.8};
 export function atmosphere(root:T.Object3D){
  const clock={value:0},strength={value:0};let on=false,stirred=0;
  // One breeze per material: a material shared by leaves and grass would otherwise declare it twice.
- const feature=(sway:'leaf'|'grass')=>({key:'breeze',compile:(shader:T.WebGLProgramParametersWithUniforms)=>{
+ const feature=(sway:'leaf'|'grass',meadow:boolean)=>({key:'breeze',compile:(shader:T.WebGLProgramParametersWithUniforms)=>{
   shader.uniforms.uBreezeTime=clock;shader.uniforms.uBreezeStrength=strength;
   shader.vertexShader='uniform float uBreezeTime;uniform float uBreezeStrength;\n'+after(shader.vertexShader,'begin_vertex',`
    #ifdef USE_INSTANCING
@@ -30,7 +30,7 @@ export function atmosphere(root:T.Object3D){
   // The same as nodes. An instance's place in the row stands in for where it stands, to set each plant's own beat.
   const {uniform,vec3,float,sin,smoothstep,pow,clamp,positionLocal,positionGeometry,modelWorldMatrix,instanceIndex}=slots.tsl;
   const time=uniform(0).onRenderUpdate(()=>clock.value),blow=uniform(0).onRenderUpdate(()=>strength.value),p=positionGeometry;
-  const phase=modelWorldMatrix.element(3).x.mul(.31).add(modelWorldMatrix.element(3).z.mul(.23)).add(float(instanceIndex).mul(1.7)).add(p.x.mul(.6)).add(p.z.mul(.45));
+  const phase=modelWorldMatrix.element(3).x.mul(.31).add(modelWorldMatrix.element(3).z.mul(.23)).add((meadow?slots.tsl.attribute('plantNumber','float'):float(instanceIndex)).mul(1.7)).add(p.x.mul(.6)).add(p.z.mul(.45));
   const gust=sin(time.mul(.37).add(phase.mul(.22))).mul(.3).add(.7),swing=sin(time.mul(.85).add(phase)).mul(.7).add(sin(time.mul(1.63).add(phase.mul(.61))).mul(.3));
   const anchor=sway==='leaf'?smoothstep(1.5,9,p.y).mul(.09):pow(clamp(p.y,0,1),1.4).mul(.12),amount=blow.mul(gust).mul(anchor);
   slots.position=(slots.position??positionLocal).add(vec3(amount.mul(swing),0,amount.mul(.6).mul(sin(time.mul(.69).add(phase)))));
@@ -38,7 +38,7 @@ export function atmosphere(root:T.Object3D){
  root.traverse(o=>{
   const sway=(o.userData.sway||legacy[o.name]) as 'leaf'|'grass'|undefined;
   if(!sway)return;
-  for(const m of [...materialsOf(o),...(o instanceof T.Mesh&&o.customDepthMaterial?[o.customDepthMaterial]:[])])if(!m.userData.shaderFeatures?.some((f:{key:string})=>f.key==='breeze'))addShaderFeature(m,feature(sway));
+  for(const m of [...materialsOf(o),...(o instanceof T.Mesh&&o.customDepthMaterial?[o.customDepthMaterial]:[])])if(!m.userData.shaderFeatures?.some((f:{key:string})=>f.key==='breeze'))addShaderFeature(m,feature(sway,!!(o instanceof T.Mesh&&o.geometry.hasAttribute('plantNumber'))));
  });
  let audio:AudioContext|undefined,garden:ReturnType<typeof springMorning>|undefined;
  return {

@@ -48,7 +48,29 @@ export function mirrorView(camera:T.PerspectiveCamera,level:number,mirror:T.Pers
  * (whichever is more), stepping down by halves so that it stays at half the view's resolution. `was`, its size now,
  * holds until the need is clearly under the next step. */
 export const mirrorFit=(was:number,need:number)=>{const want=need>.5?1:need>.25?.5:.25;return want>=was||need<want*.85?want:was;};
-export function createPoolReflection(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.PerspectiveCamera,water:T.Object3D[]){
+const inverse=new T.Matrix4(),origin=new T.Vector3(),corner=new T.Vector3();
+/** A convex box is covered iff all eight rays cross the same opaque rectangle. Work in
+ * the unit wall's frame and require clearance from the edges and the camera's near plane.
+ * No readback, old depth, or dependence on the projection's subpixel offset. */
+export function wallCoversPool(camera:T.PerspectiveCamera,pool:T.Box3,wall:T.Mesh){
+ for(let o:T.Object3D|null=wall;o;o=o.parent)if(!o.visible)return false;
+ const m=wall.material;
+ if(Array.isArray(m)||m.transparent||!m.visible||!m.depthWrite||m.alphaTest||('alphaMap' in m&&m.alphaMap)||m.clippingPlanes?.length||m.side===T.BackSide)return false;
+ inverse.copy(wall.matrixWorld).invert();
+ origin.setFromMatrixPosition(camera.matrixWorld).applyMatrix4(inverse);
+ if(Math.abs(origin.z)<=.501)return false;
+ const side=Math.sign(origin.z);
+ for(let i=0;i<8;i++){
+  corner.set(i&1?pool.max.x:pool.min.x,i&2?pool.max.y:pool.min.y,i&4?pool.max.z:pool.min.z).applyMatrix4(inverse);
+  if(corner.z*side>=-.501)return false;
+  const t=(side*.5-origin.z)/(corner.z-origin.z);
+  corner.lerp(origin,1-t);
+  if(Math.abs(corner.x)>=.495||Math.abs(corner.y)>=.495)return false;
+  if(corner.applyMatrix4(wall.matrixWorld).applyMatrix4(camera.matrixWorldInverse).z>=-camera.near-.02)return false;
+ }
+ return true;
+}
+export function createPoolReflection(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.PerspectiveCamera,water:T.Object3D[],walls:T.Mesh[]=[]){
  const target=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,samples:2});
  const mirror=new T.PerspectiveCamera();
  const textureMatrix=new T.Matrix4(),uniforms={uMirror:{value:target.texture},uMirrorMatrix:{value:textureMatrix},uMirrorReady:{value:0},uMirrorRipple:{value:new T.Vector2(POOL_MIRROR.ripple,POOL_MIRROR.ripple)}};
@@ -77,7 +99,7 @@ export function createPoolReflection(renderer:T.WebGLRenderer,scene:T.Scene,came
  }
  const visible=()=>{
   projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);frustum.setFromProjectionMatrix(projection);
-  return water.some(o=>o.visible)&&frustum.intersectsBox(box)&&camera.position.y>POOL_MIRROR.level;
+  return water.some(o=>o.visible)&&frustum.intersectsBox(box)&&camera.position.y>POOL_MIRROR.level&&!walls.some(wall=>wallCoversPool(camera,box,wall));
  };
  // The ripples reach `ripple` of the whole view to either side, so the image keeps that much around the pool.
  const aim=()=>{
@@ -97,8 +119,8 @@ export function createPoolReflection(renderer:T.WebGLRenderer,scene:T.Scene,came
    aim();turn=1;
    const shown=water.map(o=>o.visible),previous=renderer.getRenderTarget(),autoUpdate=renderer.shadowMap.autoUpdate;
    water.forEach(o=>{o.visible=false;});renderer.shadowMap.autoUpdate=false;
-   renderer.setRenderTarget(target);renderer.clear();renderer.render(scene,mirror);
-   renderer.setRenderTarget(previous);renderer.shadowMap.autoUpdate=autoUpdate;water.forEach((o,i)=>{o.visible=shown[i];});
+   try{renderer.setRenderTarget(target);renderer.clear();renderer.render(scene,mirror);}
+   finally{renderer.setRenderTarget(previous);renderer.shadowMap.autoUpdate=autoUpdate;water.forEach((o,i)=>{o.visible=shown[i];});}
    uniforms.uMirrorReady.value=1;return true;
   },
   dispose:()=>target.dispose(),

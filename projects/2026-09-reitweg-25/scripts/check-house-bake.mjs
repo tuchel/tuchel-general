@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {build} from 'esbuild';
+await build({entryPoints:['lib/house-model/sky-visibility.ts'],outfile:'tmp/bake.mjs',bundle:true,platform:'node',format:'esm',packages:'external'});
+const {bakeSkyVisibility}=await import('../tmp/bake.mjs');
+const scene=new T.Scene(),wall=new T.Mesh(new T.BoxGeometry());scene.add(wall);
+let count=0,target=null,checked=false,requests=0;
+global.Worker=class{terminate(){} postMessage(m){if(m.kind==='visible'){requests++;this.onmessage({data:{job:m.job,reach:new Uint8Array([requests])}});}}};
+const renderer={getRenderTarget:()=>target,setRenderTarget:t=>target=t,getClearColor:x=>x,getClearAlpha:()=>0,setClearColor(){},shadowMap:{},clear(){},
+ render(s){count++;if(s===scene||checked)return;checked=true;
+  const cell=s.children[0].geometry.attributes.cell;
+  assert.equal(cell.count,70*23*64);
+  assert.equal(target.width*target.height,cell.count);
+  for(let k=0;k<cell.count;k++)assert.equal(cell.getX(k)+target.width*cell.getY(k),k);
+ }};
+const sky=bakeSkyVisibility(renderer,[wall],[]);
+const bake=()=>{sky.request();while(sky.baking)sky.update(32);};
+bake();assert.equal(count,512);assert.equal(sky.cover.uSkyReach.value.image.data[0],1);
+wall.visible=false;bake();assert.equal(count,1024);
+wall.visible=true;bake();assert.equal(count,1024);assert.equal(requests,2);assert.equal(sky.cover.uSkyReach.value.image.data[0],1);
+wall.position.x++;bake();assert.equal(count,1536);
+sky.dispose();
+console.log('Passed: bijective 103040-probe sky atlas, 512 renders per bake, paired cache and transform invalidation.');

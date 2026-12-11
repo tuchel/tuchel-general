@@ -6,7 +6,7 @@ import {addTail,createTracer,smooth,toAtlas,type Field,type Grid,type Shaded} fr
  * go sends the smoothed field back out for the next; the sum of all of them, with the rest extrapolated from the last two
  * (addTail), goes to the page as one atlas. */
 type Message=
- |{kind:'init';positions:Float32Array;batch:Uint16Array;albedo:Float32Array;grid:Grid;rays:number;part:number;parts:number;bounces:number;peers:MessagePort[]}
+ |{kind:'init';positions:Float32Array;indices:Uint32Array;batch:Uint16Array;albedo:Float32Array;grid:Grid;rays:number;part:number;parts:number;bounces:number;peers:MessagePort[];depth?:Float32Array}
  |{kind:'geometry';visible:Uint8Array}
  |{kind:'sun';sun:[number,number,number];job:number};
 type Share=Shaded&{kind:'shaded';job:number;bounce:number};
@@ -40,17 +40,28 @@ const gather=(share:Share)=>{
  const direction=half(atlas.direction);
  scope.postMessage({kind:'atlas',job,light,direction},[light.buffer,direction.buffer]);
 };
+// A single ordered port carries both visibility and the ready signal for the depth map.
+// The leader cannot overwrite the map before it gathers the last bounce from every reader.
+type Work=Exclude<Message,{kind:'init'}>;
+let depth:Float32Array|undefined,leader=false;
+function run(data:Work){
+ if(!tracer)return;
+ const relay=leader?()=>{for(const port of peers)port.postMessage(data);}:undefined;
+ if(data.kind==='geometry'){relay?.();tracer.setVisible(data.visible);return;}
+ report({kind:'shaded',job:data.job,bounce:1,...tracer.shade(data.sun,depth,relay)});
+}
 scope.onmessage=({data})=>{
  if(data.kind==='init'){
-  grid=data.grid;parts=data.parts;bounces=data.bounces;peers=data.peers;
-  tracer=createTracer(data.positions,data.batch,data.albedo,data.grid,data.rays,data.part,data.parts);
+  grid=data.grid;parts=data.parts;bounces=data.bounces;peers=data.peers;depth=data.depth;leader=!!depth&&data.part===0;
+  tracer=createTracer(data.positions,data.batch,data.albedo,data.grid,data.rays,data.part,data.parts,data.indices);
   // Another worker reports to the first over its port, and takes further bounces from it.
   if(data.part>0){const first=data.peers[0];report=share=>first.postMessage(share,transfer(share));
-   first.onmessage=({data:next}:MessageEvent<Next>)=>{if(next.kind==='bounce'&&tracer)report({kind:'shaded',job:next.job,bounce:next.bounce,...tracer.bounce(next.field)});};}
+   first.onmessage=({data:next}:MessageEvent<Next|Work>)=>{
+    if(next.kind!=='bounce')run(next);
+    else if(tracer)report({kind:'shaded',job:next.job,bounce:next.bounce,...tracer.bounce(next.field)});
+   };}
   else for(const port of peers)port.onmessage=({data:share}:MessageEvent<Share>)=>gather(share);
   return;
  }
- if(!tracer)return;
- if(data.kind==='geometry'){tracer.setVisible(data.visible);return;}
- report({kind:'shaded',job:data.job,bounce:1,...tracer.shade(data.sun)});
+ run(data);
 };

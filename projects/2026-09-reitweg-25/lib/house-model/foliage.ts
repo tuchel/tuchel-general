@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {indexExact} from './mesh-storage';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {addShaderFeature,after,type NodeSlots} from './shader-features';
 import {plainShadow} from './soft-shadows';
@@ -117,7 +118,7 @@ function limb(a:T.Vector3,b:T.Vector3,r0:number,r1:number,segments:number){
 function archetype(kind:TreeKind,far:boolean,seed:number,style:TreeStyle,context=false){
  if(isStand(kind))return standTree(kind,far,seed);
  const r=random(seed),H=REF_H,R=REF_R,crown=new T.Vector3(0,H-R*.95,0);
- const flat=kind==='pine'?.55:1,clusters:T.Vector3[]=[],wood:T.BufferGeometry[]=[];
+ const flat=kind==='pine'?.55:kind==='maple'?.78:1,clusters:T.Vector3[]=[],wood:T.BufferGeometry[]=[];
  const trunkTop=new T.Vector3((r()-.5)*.3,H*.45,(r()-.5)*.3);
  // A maple forks low into three slim leaning stems; a cherry's short trunk forks into four limbs spreading upward; a
  // hawthorn grows five slim stems from the ground, leaning out under a broad crown; other trees carry one trunk into the
@@ -131,11 +132,12 @@ function archetype(kind:TreeKind,far:boolean,seed:number,style:TreeStyle,context
  for(let i=0;i<limbs;i++){
   const a=i/limbs*Math.PI*2+r()*.6,up=.25+r()*.75,from=stems[i%stems.length];
   const tip=new T.Vector3(Math.cos(a)*R*(.55+r()*.35),crown.y+(up-.5)*R*1.2*flat,Math.sin(a)*R*(.55+r()*.35));
+  if(kind==='maple')tip.y+=Math.cos(a+seed)*.38;
   const mid=from.clone().lerp(tip,.55).add(new T.Vector3(0,.4,0));
   const thin=kind==='maple'?.55:1;wood.push(limb(from,mid,.13*thin,.08*thin,far?4:6),limb(mid,tip,.08*thin,.03,far?3:5));
   clusters.push(tip,mid.clone().lerp(tip,.4));
  }
- for(let i=0;i<(far?8:26);i++){const th=r()*Math.PI*2,y=r()*1.8-.9,rad=Math.sqrt(1-y*y)*(.45+r()*.5);clusters.push(new T.Vector3(Math.cos(th)*rad*R,crown.y+y*R*.85*flat,Math.sin(th)*rad*R));}
+ for(let i=0;i<(far?8:26);i++){const th=r()*Math.PI*2,y=r()*1.8-.9,rad=Math.sqrt(1-y*y)*(.45+r()*.5);clusters.push(new T.Vector3(Math.cos(th)*rad*R,crown.y+y*R*.85*flat+(kind==='maple'?Math.cos(th+seed)*rad*.38:0),Math.sin(th)*rad*R));}
  const out={p:[] as number[],n:[] as number[],uv:[] as number[],c:[] as number[]},cell=cells[kind];
  let core:T.BufferGeometry|undefined,solid:T.BufferGeometry|undefined;
  if(style==='hybrid'||far)core=hybridCrown(kind,far,r,clusters,crown,flat,cell,out);
@@ -145,7 +147,7 @@ function archetype(kind:TreeKind,far:boolean,seed:number,style:TreeStyle,context
   leaves.setAttribute('position',new T.Float32BufferAttribute(out.p,3));leaves.setAttribute('normal',new T.Float32BufferAttribute(out.n,3));
   leaves.setAttribute('uv',new T.Float32BufferAttribute(out.uv,2));leaves.setAttribute('color',new T.Float32BufferAttribute(out.c,3));}
  const bark=mergeGeometries(wood.map(g=>g.toNonIndexed()));wood.forEach(g=>g.dispose());
- return {leaves,bark:bark!,core,solid};
+ return {leaves:leaves&&indexExact(leaves),bark:indexExact(bark!),core:core&&indexExact(core),solid};
 }
 const clamp01=(v:number)=>T.MathUtils.clamp(v,0,1);
 /** Hybrid crown: overlapping lumpy blobs, shaded darker toward the underside and centre, carry the
@@ -253,7 +255,7 @@ function standTree(kind:StandKind|'mugo',far:boolean,seed:number){
  // Top out exactly at H: the leaves, clumps and limbs together, from the ground up.
  const box=new T.Box3();for(const g of [leaves,core,bark]){g.computeBoundingBox();box.union(g.boundingBox!);}
  const fit=new T.Matrix4().makeScale(1,H/box.max.y,1);for(const g of [leaves,core,bark]){g.applyMatrix4(fit);g.computeBoundingBox();g.computeBoundingSphere();}
- return {leaves,bark,core,solid:undefined};
+ return {leaves:indexExact(leaves),bark:indexExact(bark),core:indexExact(core),solid:undefined};
 }
 /** A modelled leaf's blade: stalk, left corner, the raised rib, tip, right corner (x across, y up, z along), and its
  * four triangles. */
@@ -274,7 +276,7 @@ export const LEAF_CLOSE=1/LEAF_DETAIL.fades[1];
 export const LEAF_EDGE=.8/LEAF_DETAIL.edges[1];
 const glslNumber=(n:number)=>Number.isInteger(n)?n.toFixed(1):String(n);
 export const leafDetailGlsl={
- vertex:`const vec2 LEAF_AT[12]=vec2[12](${BLADE_TRIS.map(k=>`vec2(${glslNumber(BLADE[k][0]/.34)},${glslNumber(BLADE[k][2])})`).join(',')});vLeaf=LEAF_AT[gl_VertexID%12];`,
+ vertex:`const vec2 LEAF_AT[5]=vec2[5](${BLADE.map((_,k)=>`vec2(${glslNumber(BLADE[k][0]/.34)},${glslNumber(BLADE[k][2])})`).join(',')});vLeaf=LEAF_AT[gl_VertexID%5];`,
  near:`float leafPx=max(length(dFdx(vLeaf)),length(dFdy(vLeaf))),leafNear=1.0-smoothstep(${LEAF_DETAIL.fades[0].toFixed(2)},${LEAF_DETAIL.fades[1].toFixed(2)},leafPx);`,
  // Side veins leave the rib six to a leaf and run toward the tip as they near the margin, fading there.
  colour:`float leafAcross=abs(vLeaf.x),leafRib=1.0-smoothstep(0.03,0.07+leafPx,leafAcross),leafSide=abs(fract((vLeaf.y-leafAcross*0.3)*6.0)-0.5)*2.0;
@@ -297,7 +299,7 @@ export function detailLeaves(materials:FoliageMaterials){
  },nodes:(slots:NodeSlots)=>{
   // The same as nodes: where on its blade from the vertex's number, the outline in the opacity (kept by coverage).
   const {uniformArray,vertexIndex,varying,vec3,vec4,float,abs,fract,min,max,mix,length,dot,cross,dFdx,dFdy,normalize,smoothstep,select,positionWorld,normalWorld,materialColor,materialOpacity,materialRoughness}=slots.tsl;
-  const D=LEAF_DETAIL,at=varying(uniformArray(BLADE_TRIS.map(k=>new T.Vector2(BLADE[k][0]/.34,BLADE[k][2]))).element(vertexIndex.toFloat().mod(12).toInt()));
+  const D=LEAF_DETAIL,at=varying(uniformArray(BLADE.map((_,k)=>new T.Vector2(BLADE[k][0]/.34,BLADE[k][2]))).element(vertexIndex.toFloat().mod(5).toInt()));
   const px=max(length(dFdx(at)),length(dFdy(at))),near=float(1).sub(smoothstep(D.fades[0],D.fades[1],px)),across=abs(at.x),along=at.y;
   const rib=float(1).sub(smoothstep(.03,px.add(.07),across)),side=abs(fract(along.sub(across.mul(.3)).mul(6)).sub(.5)).mul(2);
   const veins=float(1).sub(smoothstep(0,px.mul(6).add(.14),side)).mul(across.oneMinus()).mul(.6);
@@ -315,7 +317,8 @@ export function detailLeaves(materials:FoliageMaterials){
 function modelledLeaves(kind:TreeKind,context:boolean,r:()=>number,clusters:T.Vector3[],crown:T.Vector3,flat:number){
  const R=REF_R,blade=BLADE,tris=BLADE_TRIS;
  const count=context?(kind==='pine'?11000:10000):(kind==='pine'?16000:14000),scale=context?1.45:1;
- const pos=new Float32Array(count*36),nor=new Float32Array(count*36),col=new Float32Array(count*36);
+ const pos=new Float32Array(count*15),nor=new Float32Array(count*15),col=new Float32Array(count*15);
+ const corners=count*5<=65535?new Uint16Array(count*12):new Uint32Array(count*12);
  const green=new T.Color(kind==='pine'?'#435a3d':kind==='maple'?'#7a8742':'#718144');
  // A cherry in bloom: pale pink and white blossom, smaller than leaves, with a few fresh leaves among it.
  const cherry=kind==='cherry',blossom=['#f7e6ea','#f2d3dc','#ebc0cd','#fbf3f3'].map(c=>new T.Color(c)),fresh=new T.Color('#8c9c4c');
@@ -330,9 +333,10 @@ function modelledLeaves(kind:TreeKind,context:boolean,r:()=>number,clusters:T.Ve
   const shade=cherry?(.8+r()*.25)*(.6+.4*height)*(.75+.25*depth):(.62+r()*.5)*(.35+.65*height)*(.6+.4*depth);
   const tint=(cherry?(r()<.12?fresh:blossom[Math.floor(r()*blossom.length)]):green).clone().multiplyScalar(shade);if(cherry)tint.g*=.98+r()*.04;else{tint.g*=.97+r()*.08;tint.b*=.8+r()*.2;}
   const shading=normal.clone().multiplyScalar(.5).addScaledVector(outward,.5).normalize();
-  tris.forEach((k,j)=>{v.fromArray(blade[k]).applyMatrix4(m);const o=i*36+j*3;pos[o]=v.x;pos[o+1]=v.y;pos[o+2]=v.z;nor[o]=shading.x;nor[o+1]=shading.y;nor[o+2]=shading.z;col[o]=tint.r;col[o+1]=tint.g;col[o+2]=tint.b;});
+  for(let j=0;j<12;j++)corners[i*12+j]=i*5+tris[j];
+  blade.forEach((point,j)=>{v.fromArray(point).applyMatrix4(m);const o=i*15+j*3;pos[o]=v.x;pos[o+1]=v.y;pos[o+2]=v.z;nor[o]=shading.x;nor[o+1]=shading.y;nor[o+2]=shading.z;col[o]=tint.r;col[o+1]=tint.g;col[o+2]=tint.b;});
  }
- const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('normal',new T.BufferAttribute(nor,3));g.setAttribute('color',new T.BufferAttribute(col,3));return g;
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('normal',new T.BufferAttribute(nor,3));g.setAttribute('color',new T.BufferAttribute(col,3));g.setIndex(new T.BufferAttribute(corners,1));return g;
 }
 
 /** A modelled leaf blade's length at reference size (modelledLeaves: 0.1–0.2 m). */
@@ -340,7 +344,7 @@ const LEAF=.15;
 /** A modelled tree whose leaves would each cover fewer pixels than this is drawn as its leaf-card crown (drawTrees). */
 export const LEAF_PIXELS=1.5;
 /** One archetype's trees: where each stands, and the draws that show them (drawTrees). */
-type TreeSet={kind:TreeKind;matrices:T.Matrix4[];colors:T.Color[];summer:T.Color[];bare?:boolean;origins:T.Vector3[];centres:T.Vector3[];radii:number[];leaf:number[];crowns:T.InstancedMesh[];/** The modelled leaves, and the same for trees seen close (LEAF_CLOSE) and nearest (LEAF_EDGE). */solid?:T.InstancedMesh;close?:T.InstancedMesh;edged?:T.InstancedMesh;bark:T.InstancedMesh;lod?:T.InstancedMesh[];order:Map<T.InstancedMesh,string>};
+type TreeSet={kind:TreeKind;matrices:T.Matrix4[];colors:T.Color[];summer:T.Color[];bare?:boolean;origins:T.Vector3[];centres:T.Vector3[];radii:number[];leaf:number[];crowns:T.InstancedMesh[];/** The modelled leaves, and the same for trees seen close (LEAF_CLOSE) and nearest (LEAF_EDGE). */solid?:T.InstancedMesh;close?:T.InstancedMesh;edged?:T.InstancedMesh;bark:T.InstancedMesh;lod?:T.InstancedMesh[];order:Map<T.InstancedMesh,number[]>};
 /** Draws `count` but casts shadows from every instance. The WebGPU renderer calls onBeforeRender inside its shadow pass
  * as well, after onBeforeShadow. */
 function drawnCount(mesh:T.InstancedMesh,total:number,casts:boolean){
@@ -454,14 +458,23 @@ export function seasonTrees(root:T.Object3D,materials:FoliageMaterials,day:numbe
 }
 /** Writes each draw's instances in `order`, the drawn ones first; uploads only when the order changed. */
 function arrange(set:TreeSet,mesh:T.InstancedMesh,order:number[],drawn:number){
- const key=order.slice(0,drawn).join(',');mesh.userData.drawn=drawn;mesh.count=drawn;
+ const previous=set.order.get(mesh);mesh.userData.drawn=drawn;mesh.count=drawn;
  // An instanced mesh of none still costs a draw; one that casts shadows is needed for them (drawnCount).
  if(!mesh.castShadow)mesh.visible=drawn>0&&mesh.userData.shown!==false;
- if(set.order.get(mesh)===key)return;set.order.set(mesh,key);
+ if(previous?.length===drawn){
+  let i=0;while(i<drawn&&previous[i]===order[i])i++;
+  if(i===drawn)return;
+ }
+ set.order.set(mesh,order.slice(0,drawn));
  order.forEach((j,i)=>{mesh.setMatrixAt(i,set.matrices[j]);if(mesh.instanceColor)mesh.setColorAt(i,set.colors[j]);});
  mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
 }
 const sphere=new T.Sphere(),viewProjection=new T.Matrix4();
+const treeLists=new WeakMap<T.Object3D,TreeSet[]>(),frusta:T.Frustum[]=[];
+const from=new T.Vector3(),near:number[]=[],close:number[]=[],edged:number[]=[],far:number[]=[],rest:number[]=[],order:number[]=[];
+function sequence(a:number[],b:number[],c:number[],d:number[]){
+ order.length=0;order.push(...a,...b,...c,...d,...rest);return order;
+}
 /** Each tree under `root` with a world box holding its trunk, crown and leaf-card crown, a little grown for the breeze;
  * `set` and `index` name it to drawTrees' `hidden`. */
 export function treeBoxes(root:T.Object3D){
@@ -483,15 +496,21 @@ export function treeBoxes(root:T.Object3D){
  * known to be out of the first camera's sight (tree-occlusion.ts) are left out unless another camera sees them. Shadows
  * still come from every tree (drawnCount). Returns how many trees are drawn, and how, and how many `hidden` left out. */
 export function drawTrees(root:T.Object3D,cameras:T.Camera[],pixel:number,eye:T.Camera,hidden?:(set:object,index:number)=>boolean){
- const frusta=cameras.map(c=>{c.updateMatrixWorld();return new T.Frustum().setFromProjectionMatrix(viewProjection.multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse));});
- const from=eye.getWorldPosition(new T.Vector3());
+ // Tree stands are fixed at construction. Seasons and camera changes mutate the sets in place.
+ let sets=treeLists.get(root);
+ if(!sets){sets=[];root.traverse(o=>{if(o.userData.treeSets)sets!.push(...o.userData.treeSets);});treeLists.set(root,sets);}
+ cameras.forEach((c,i)=>{
+  c.updateMatrixWorld();
+  (frusta[i]??=new T.Frustum()).setFromProjectionMatrix(viewProjection.multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse),c.coordinateSystem);
+ });
+ eye.getWorldPosition(from);
  let drawn=0,farDrawn=0,lodDrawn=0,left=0;
- root.traverse(o=>{
-  for(const set of (o.userData.treeSets??[]) as TreeSet[]){
-   const near:number[]=[],close:number[]=[],edged:number[]=[],far:number[]=[],rest:number[]=[],fine=!!set.close&&!!(set.close.material as T.Material).userData.detailed;
+ for(const set of sets){
+   near.length=close.length=edged.length=far.length=rest.length=0;
+   const fine=!!set.close&&!!(set.close.material as T.Material).userData.detailed;
    for(let i=0;i<set.matrices.length;i++){
     sphere.set(set.centres[i],set.radii[i]);
-    const others=frusta.slice(1).some(f=>f.intersectsSphere(sphere));
+    let others=false;for(let j=1;j<cameras.length;j++)if(frusta[j].intersectsSphere(sphere)){others=true;break;}
     if(!others&&!frusta[0].intersectsSphere(sphere)){rest.push(i);continue;}
     if(!others&&hidden?.(set,i)){rest.push(i);left++;continue;}
     const size=set.leaf[i]/(set.origins[i].distanceTo(from)*pixel);
@@ -499,15 +518,15 @@ export function drawTrees(root:T.Object3D,cameras:T.Camera[],pixel:number,eye:T.
    }
    // The outline goes by the nearest leaves, at the crown's near side: a view from under a tree is far from its foot.
    // The plain modelled leaves leave out the trees drawn close; every other part of a modelled tree is drawn for all.
-   const full=[...near,...close,...edged],tail=[...far,...rest];
-   for(const c of set.crowns)arrange(set,c,[...full,...tail],c===set.solid?near.length:full.length);
-   if(set.close)arrange(set,set.close,[...close,...near,...edged,...tail],close.length);
-   if(set.edged)arrange(set,set.edged,[...edged,...near,...close,...tail],edged.length);
-   arrange(set,set.bark,[...full,...tail],full.length+far.length);
-   for(const c of set.lod??[])arrange(set,c,[...far,...full,...rest],far.length);
-   drawn+=full.length+far.length;lodDrawn+=far.length;if(!set.lod)farDrawn+=near.length;
-  }
- });
+   const full=near.length+close.length+edged.length;
+   sequence(near,close,edged,far);
+   for(const c of set.crowns)arrange(set,c,order,c===set.solid?near.length:full);
+   arrange(set,set.bark,order,full+far.length);
+   if(set.close)arrange(set,set.close,sequence(close,near,edged,far),close.length);
+   if(set.edged)arrange(set,set.edged,sequence(edged,near,close,far),edged.length);
+   if(set.lod){sequence(far,near,close,edged);for(const c of set.lod)arrange(set,c,order,far.length);}
+   drawn+=full+far.length;lodDrawn+=far.length;if(!set.lod)farDrawn+=near.length;
+ }
  return {drawn,farDrawn,lod:lodDrawn,hidden:left};
 }
 

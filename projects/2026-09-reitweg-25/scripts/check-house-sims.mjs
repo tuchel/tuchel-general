@@ -146,7 +146,7 @@ assert(upstairs.her>30&&outdoors.her>60&&outdoors.him>60,`upstairs ${upstairs.he
 
 // The More panel offers it, off by default; the viewer loads the figures the first time it is turned on.
 {const panels=fs.readFileSync('components/studio/model/model-panels.tsx','utf8'),page=fs.readFileSync('components/studio/model/house-model.tsx','utf8'),viewer=fs.readFileSync('lib/house-model/viewer.ts','utf8');
- assert(/>Sims Mode</.test(panels)&&/aria-pressed=\{p\.sims\}/.test(panels),'a Sims Mode button in More');
+ assert(/<Toggle on=\{p\.sims\}.*onChange=\{p\.onSims\}/.test(panels),'a Sims Mode button in More');
  assert(/\[sims,setSims\]=useState\(false\)/.test(page)&&/api\.current\?\.setSims\(sims\)/.test(page),'off by default, and passed to the viewer');
  assert(/setSims:/.test(viewer)&&/import\('\.\/sims'\)/.test(viewer),'the viewer loads the figures on demand');
  const compiled=viewer.search(/compileAsync\(group/),added=viewer.search(/scene\.add\(group\)/);

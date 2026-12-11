@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {computeBoundsTree,acceleratedRaycast} from 'three-mesh-bvh';
+import {ObjectBVH,computeBoundsTree,acceleratedRaycast} from 'three-mesh-bvh';
 import {materialsOf} from './shader-features';
 
 /** Walking at eye level: moves the camera over floors, up stairs and around walls and furniture.
@@ -18,21 +18,48 @@ export function passable<O extends T.Object3D>(o:O){o.traverse(c=>{c.userData.pa
 export function createMover(surfaces:()=>T.Mesh[],radius=RADIUS){
  const ray=new T.Raycaster(),down=new T.Vector3(0,-1,0),normal=new T.Vector3(),from=new T.Vector3(),direction=new T.Vector3();
  ray.firstHitOnly=true;
- const prepared=new WeakSet<T.BufferGeometry>();
- const solids=()=>surfaces().filter(o=>{if(o.userData.passable)return false;for(let a:T.Object3D|null=o;a;a=a.parent)if(!a.visible)return false;return true;}).map(o=>{
-  const g=o.geometry as T.BufferGeometry&{computeBoundsTree?:typeof computeBoundsTree;boundsTree?:unknown};
-  if(!g.boundsTree&&!prepared.has(g)){g.computeBoundsTree=computeBoundsTree;g.computeBoundsTree();prepared.add(g);}
-  o.raycast=acceleratedRaycast;return o;
- });
+ // The visible batch list is stable during a walk. Only rebuild the broad phase
+ // for changed visibility, geometry or placement. Do not reorder render indices.
+ let list:T.Mesh[]=[],tree:ObjectBVH|undefined;
+ const snapshots=new Map<T.Mesh,{matrix:T.Matrix4;geometry:T.BufferGeometry}>();
+ const solids=()=>{
+  const next=surfaces().filter(o=>{if(o.userData.passable)return false;for(let a:T.Object3D|null=o;a;a=a.parent)if(!a.visible)return false;return true;});
+  if(next.length===list.length&&next.every((m,i)=>{
+   const s=snapshots.get(m);return m===list[i]&&s?.geometry===m.geometry&&s.matrix.equals(m.matrixWorld);
+  }))return list;
+  snapshots.clear();list=next;
+  for(const o of list){
+   const g=o.geometry;
+   if(!g.boundsTree&&g.attributes.position.count>48)computeBoundsTree.call(g,{indirect:true});
+   if(g.boundsTree)o.raycast=acceleratedRaycast;
+   snapshots.set(o,{matrix:o.matrixWorld.clone(),geometry:g});
+  }
+  tree=list.length>24?new ObjectBVH(list):undefined;
+  return list;
+ };
+ const candidates:T.Mesh[]=[],corner=new T.Vector3(),hits:T.Intersection[]=[];
+ const first=(meshes:T.Mesh[],opaque=false)=>{
+  candidates.length=0;hits.length=0;
+  const accept=(o:T.Object3D)=>{
+   const m=o as T.Mesh;
+   if(snapshots.has(m)&&(!opaque||materialsOf(m).every(mat=>!mat.transparent)))candidates.push(m);
+  };
+  if(tree&&meshes===list)tree.shapecast({
+   intersectsBounds:box=>box.containsPoint(ray.ray.origin)||!!ray.ray.intersectBox(box,corner)&&corner.distanceToSquared(ray.ray.origin)<=ray.far*ray.far,
+   intersectsObject:accept,
+  });
+  else if(opaque)meshes.forEach(accept);
+  return ray.intersectObjects(tree&&meshes===list||opaque?candidates:meshes,false,hits)[0];
+ };
  // 48 directions over the sky and a little below the horizon, evenly spread.
  const sky=Array.from({length:48},(_,i)=>{const y=1-1.2*(i+.5)/48,r=Math.sqrt(1-y*y),a=i*2.399963;return new T.Vector3(Math.cos(a)*r,y,Math.sin(a)*r);});
- const groundAt=(x:number,z:number,top:number,meshes:T.Mesh[])=>{ray.set(from.set(x,top,z),down);ray.far=8;const hit=ray.intersectObjects(meshes,false)[0];return hit?.point.y;};
+ const groundAt=(x:number,z:number,top:number,meshes:T.Mesh[])=>{ray.set(from.set(x,top,z),down);ray.far=8;const hit=first(meshes);return hit?.point.y;};
  return {
   solids,groundAt,
   /** The share of the sky and far horizon seen from `at` past solid parts of the house; glass does not block it. */
   openness:(at:T.Vector3)=>{
-   const meshes=solids().filter(o=>materialsOf(o).every(m=>!m.transparent));let open=0;
-   for(const d of sky){ray.set(at,d);ray.far=60;if(!ray.intersectObjects(meshes,false).length)open++;}
+   const meshes=solids();let open=0;
+   for(const d of sky){ray.set(at,d);ray.far=60;if(!first(meshes,true))open++;}
    return open/sky.length;
   },
   /** Feet at `at` moved by the horizontal `move` (changed in place as walls slide it): the new feet position, or undefined
@@ -43,7 +70,7 @@ export function createMover(surfaces:()=>T.Mesh[],radius=RADIUS){
     const length=move.length();if(length<1e-5)break;direction.copy(move).normalize();let blocked=false;
     for(const h of [KNEE,CHEST]){
      ray.set(from.set(at.x,at.y+h,at.z),direction);ray.far=length+radius;
-     const hit=ray.intersectObjects(meshes,false)[0];if(!hit?.face)continue;
+     const hit=first(meshes);if(!hit?.face)continue;
      normal.copy(hit.face.normal).transformDirection(hit.object.matrixWorld);normal.y=0;if(normal.lengthSq()<1e-6)continue;normal.normalize();
      const into=move.dot(normal);if(into<0){move.addScaledVector(normal,-into);move.addScaledVector(normal,Math.max(0,radius-hit.distance)*.5);blocked=true;}
     }

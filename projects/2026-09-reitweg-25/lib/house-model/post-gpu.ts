@@ -27,7 +27,7 @@ const COLOURS={samples:4,colorSpace:T.SRGBColorSpace};
 export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camera,options:PostOptions,gpu:PostGPU):Post&{compileColours(object?:T.Object3D):Promise<unknown>;over(object:T.Object3D,camera:T.Camera):void;traceFrom(width:number,height:number):void;traceDone(image:T.Texture):void}{
  const {positionGeometry,screenCoordinate,ivec2,texture,uniform,vec3,vec4,float,mix,max,min,pow,dot,clamp,agxToneMapping,sRGBTransferOETF}=gpu.tsl;
  // That renderer draws into plain render targets through the calls the WebGL renderer has for its own.
- const half=()=>new T.RenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false}) as unknown as T.WebGLRenderTarget;
+ const half=(format:T.PixelFormat=T.RGBAFormat)=>new T.RenderTarget(1,1,{type:T.HalfFloatType,format,depthBuffer:false}) as unknown as T.WebGLRenderTarget;
  // `&samples=1` (2, 4): for a test, how many samples a pixel of the scene is drawn with.
  const samples=Number(/^[124]$/.exec(new URLSearchParams(location.search).get('samples')??'')?.[0]??options.samples);
  const target=new T.RenderTarget(1,1,{type:T.HalfFloatType,samples,depthTexture:new T.DepthTexture(1,1)}) as unknown as T.WebGLRenderTarget;
@@ -163,7 +163,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
  // the point comes from the depth buffer's own value.
  const kept=options.temporal&&camera instanceof T.PerspectiveCamera?(()=>{
   const {Fn,uv,vec2,floor,abs,exp,select}=gpu.tsl,eye=camera;
-  const mixed=half(),lastDepth=half(),composed=quadOf(lit(shade?vec4(current.rgb.mul(mix(1,shade.getTextureNode().r,occlusion)),current.a):current));
+  const mixed=half(),lastDepth=half(T.RedFormat),composed=quadOf(lit(shade?vec4(current.rgb.mul(mix(1,shade.getTextureNode().r,occlusion)),current.a):current));
   const frame=texture(mixed.texture),depth=texture(depthOf),last=texture(lastDepth.texture),share=uniform(1),carried=uniform(0);
   const drawn=uniform(new T.Vector2(1,1)),full=uniform(new T.Vector2(1,1)),jitter=uniform(new T.Vector2()),lens=uniform(new T.Vector4(1,1,0,1));
   const lastViewProj=uniform(new T.Matrix4()),lastView=uniform(new T.Matrix4()),camWorld=uniform(new T.Matrix4());
@@ -359,7 +359,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
  // A traced view's light, kept for the frames that follow (carry.ts): the image, the depth and the view it was traced
  // for, and what it changed (`ratio`, at half size with its smaller levels). `keptAt`: where that view saw a pixel's
  // point, and whether it saw that point there.
- const light=camera instanceof T.PerspectiveCamera?{image:half(),depth:half(),lit:half(),ratio:new T.RenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}) as unknown as T.WebGLRenderTarget,
+ const light=camera instanceof T.PerspectiveCamera?{image:half(),depth:half(T.RedFormat),lit:half(),ratio:new T.RenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}) as unknown as T.WebGLRenderTarget,
   camera:new T.PerspectiveCamera(),demodulated:false,generation:-1,version:-1,reach:0}:undefined;
  const keptViewProj=uniform(new T.Matrix4()),keptView=uniform(new T.Matrix4()),keptDepth=texture((light?.depth??settled[0]).texture);
  const keptAt=(at:any)=>{
@@ -406,7 +406,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
  const motion=light&&relight?(()=>{
   const {Fn,uv,vec2,select,smoothstep,step}=gpu.tsl,texel=uniform(new T.Vector2(1,1));
   const broadly=()=>new T.RenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}) as unknown as T.WebGLRenderTarget;
-  const from={frame:half(),depth:half(),camera:new T.PerspectiveCamera(),placed:uniform(new T.Matrix4()),optics:uniform(new T.Vector4(1,1,0,1))};
+  const from={frame:half(),depth:half(T.RedFormat),camera:new T.PerspectiveCamera(),placed:uniform(new T.Matrix4()),optics:uniform(new T.Vector4(1,1,0,1))};
   const sample=texture(from.frame.texture),frame=texture(from.frame.texture),depth=texture(from.depth.texture),before=texture(light.ratio.texture),share=uniform(0),fogColour=uniform(new T.Color()),fogRange=uniform(new T.Vector2(1e9,1e9));
   let spare=broadly();const showing=new URLSearchParams(location.search).get('moveTraceShow');
   const quad=quadOf(Fn(()=>{
@@ -553,7 +553,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
   /** Shows a path-traced image (linear, before exposure) over the settled live image, through the same finish, `amount`
    * (0–1) of it. Exposure and finish hold as the view's last frame left them, as does the focus at eye level; the grain keeps
    * moving. */
-  present:(image:T.Texture,amount:number,_radius:number,_exposure:number,_indoor=0,demodulated=false)=>show(image,amount,demodulated,false),
+  present:(image:T.Texture,amount:number,_radius:number,_exposure:number,_indoor?:number,demodulated=false)=>show(image,amount,demodulated,false),
   /** Keeps a traced image with the view it was traced for, that view's depth and what the image changed, to carry
    * through the moves that follow; `generation`: the trace's scene and sun (live-trace.ts). */
   keep:(image:T.Texture,demodulated:boolean,generation:number)=>{

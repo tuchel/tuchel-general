@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {indexExact} from './mesh-storage';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 /** Merges static meshes into one draw per material and visibility pattern.
@@ -11,7 +12,8 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 export type StaticModel={
  root:T.Object3D;
  states:number;
- apply:(state:number)=>void;
+ /** False when only visibility changed since the preceding state. */
+ apply:(state:number)=>boolean|void;
  rendered:(mesh:T.Mesh)=>boolean;
  /** Groups toggled outside the enumerated states; batches are parented to them. */
  externalRoots?:T.Object3D[];
@@ -28,7 +30,7 @@ function eligible(o:T.Object3D):o is T.Mesh{
 }
 function needsUV(m:T.Material){
  const s=m as T.MeshStandardMaterial;
- return !!(s.map||s.alphaMap||s.normalMap||s.roughnessMap||s.bumpMap||s.aoMap);
+ return !!(s.map||s.emissiveMap||s.metalnessMap||s.alphaMap||s.normalMap||s.roughnessMap||s.bumpMap||s.aoMap);
 }
 function prepared(source:T.BufferGeometry,matrix:T.Matrix4,uv:boolean,colors:boolean,group?:{start:number;count:number}){
  let g=source.index?source.toNonIndexed():source.clone();
@@ -53,7 +55,7 @@ export function batchStatic(model:StaticModel):StaticBatches{
  const meshes:T.Mesh[]=[];root.traverse(o=>{if(eligible(o))meshes.push(o);});
  const variants=meshes.map(()=>[] as T.Matrix4[]),seen=meshes.map(()=>new Uint8Array(states).fill(255));
  for(let s=0;s<states;s++){
-  model.apply(s);root.updateMatrixWorld(true);
+  const moved=model.apply(s);if(!s||moved!==false)root.updateMatrixWorld(true);
   meshes.forEach((mesh,i)=>{
    if(!model.rendered(mesh))return;
    const list=variants[i];let v=list.findIndex(m=>sameMatrix(m,mesh.matrixWorld));
@@ -80,14 +82,27 @@ export function batchStatic(model:StaticModel):StaticBatches{
    }
   });
  });
+ // Grain follows the long axis of an individual piece before it is merged. On a top
+ // face the normal projection runs along z. On an upright face it runs along y.
+ const grain=(g:T.BufferGeometry)=>{
+  g.computeBoundingBox();const size=g.boundingBox!.getSize(new T.Vector3()),normal=g.attributes.normal;
+  const turn=new Float32Array(normal.count);
+  for(let i=0;i<normal.count;i++){
+   const x=Math.abs(normal.getX(i)),y=Math.abs(normal.getY(i)),z=Math.abs(normal.getZ(i));
+   const horizontal=y>=x&&y>=z;
+   if((horizontal?size.x:x>=z?size.z:size.x)>1.5*(horizontal?size.z:size.y))turn[i]=1;
+  }
+  g.setAttribute('grainTurn',new T.BufferAttribute(turn,1));
+ };
  const batches:T.Mesh[]=[];
  for(const {items,material,signature,mesh,parent} of buckets.values()){
   const uv=needsUV(material),colors=!!(material as T.MeshStandardMaterial).vertexColors;
   const geometries=items.map(it=>prepared(it.geometry,it.matrix,uv,colors,it.group));
+  if(material.userData.photo==='oak')geometries.forEach(grain);
   const merged=geometries.length===1?geometries[0]:mergeGeometries(geometries,false);
   if(geometries.length>1)geometries.forEach(g=>g.dispose());
   if(!merged)continue;
-  merged.computeBoundingSphere();merged.computeBoundingBox();
+  indexExact(merged);merged.computeBoundingSphere();merged.computeBoundingBox();
   const batch=new T.Mesh(merged,material);
   batch.name='batch-'+(mesh.userData.region||'static')+'-'+batches.length;
   batch.castShadow=mesh.castShadow;batch.receiveShadow=mesh.receiveShadow;batch.renderOrder=mesh.renderOrder;

@@ -66,6 +66,11 @@ export function buildGarden(realistic=false){
  // Each instanced draw with the bed of each of its instances, for hiding a bed a renovation replaces.
  const draws:[T.InstancedMesh,number[]][]=[[tufts,meadow.map(p=>p.bed)],...flowers.map((mesh,k):[T.InstancedMesh,number[]]=>[mesh,flowerBeds[k]]),[fountainTufts,fountains.map(p=>p.bed)],[plumes,plumeBeds]];
  const originals=draws.map(([mesh])=>mesh.instanceMatrix.array.slice());
- const setRenovations=(state:RenovationState)=>{const hidden=new Set<number>([...(state.kitchen?[kitchenBed]:[]),...(state.terrace?terraceBeds:[])]);bedBases.forEach((base,i)=>base.visible=!hidden.has(i));draws.forEach(([mesh,beds],k)=>{mesh.instanceMatrix.array.set(originals[k]);beds.forEach((bed,i)=>{if(hidden.has(bed)){dummy.matrix.makeScale(0,0,0);mesh.setMatrixAt(i,dummy.matrix);}});mesh.instanceMatrix.needsUpdate=true;});};
+ let mask=-1;
+ const setRenovations=(state:RenovationState)=>{
+  const next=Number(state.kitchen)+2*Number(state.terrace);
+  if(mask===next)return;
+  mask=next;
+  const hidden=new Set<number>([...(state.kitchen?[kitchenBed]:[]),...(state.terrace?terraceBeds:[])]);bedBases.forEach((base,i)=>base.visible=!hidden.has(i));draws.forEach(([mesh,beds],k)=>{mesh.instanceMatrix.array.set(originals[k]);beds.forEach((bed,i)=>{if(hidden.has(bed)){dummy.matrix.makeScale(0,0,0);mesh.setMatrixAt(i,dummy.matrix);}});mesh.instanceMatrix.needsUpdate=true;});};
  return {group,setRenovations,setFinish:(finish:string)=>{group.visible=finish!=='lines';grassMat.color.set(realistic?'#78884b':(finish==='timber'||finish==='photo')?'#a5af7a':'#b2b793');fountainMat.color.set(realistic?'#8a9150':(finish==='timber'||finish==='photo')?'#b0b07a':'#b8b996');plumeMat.color.set(realistic?'#85766f':'#9a8e86');baseMat.color.set(realistic?'#829051':(finish==='timber'||finish==='photo')?'#a8b583':'#bbc19e');}};
 }
