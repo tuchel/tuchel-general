@@ -170,9 +170,15 @@ export async function photographicScene(source:T.Scene,environment:T.Texture,sig
  const archetypes=cache?.archetypes??new Map<T.BufferGeometry,T.BufferGeometry>();
  // What makes a converted mesh still right: its geometry, materials (and whether their textures had loaded), place, and
  // instances. Trees reorder their instances for drawing (drawTrees) but always hold the same ones.
+ // A horizontal orbit only translates the backdrop. Keep its vertices and
+ // ray-tracing tree local and send the new transform with the mesh list.
+ const localBackdrop=(mesh:T.Mesh)=>!!(cache&&options.instances&&mesh.userData.scenicBackdrop);
+ const placeBackdrop=(out:T.Mesh,source:T.Mesh)=>{
+  out.matrixAutoUpdate=false;out.matrix.copy(source.matrixWorld);out.matrixWorldNeedsUpdate=true;
+ };
  const keyOf=(mesh:T.Mesh)=>{
   const inst=mesh as T.InstancedMesh;
-  let key=`${mesh.geometry.uuid}|${materialsOf(mesh).map(m=>m.uuid+(ready(m)?'':'~')).join(',')}|${mesh.matrixWorld.elements.map(e=>e.toFixed(4)).join(',')}`;
+  let key=`${mesh.geometry.uuid}|${materialsOf(mesh).map(m=>m.uuid+(ready(m)?'':'~')).join(',')}|${localBackdrop(mesh)?'local':mesh.matrixWorld.elements.map(e=>e.toFixed(4)).join(',')}`;
   if(inst.isInstancedMesh)key+=mesh.userData.instances!==undefined?`|trees ${mesh.userData.instances} ${mesh.userData.season??''}`:`|${inst.count} ${inst.instanceMatrix.version} ${inst.instanceColor?.version??0}`;
   return key;
  };
@@ -190,7 +196,7 @@ export async function photographicScene(source:T.Scene,environment:T.Texture,sig
     if(!cache)textures.push(maps.map,maps.roughness,maps.normal);
    }
    const key=cache?keyOf(mesh):'',known=cache?.meshes.get(mesh);
-   if(known&&known.key===key){scene.add(known.mesh);used.add(mesh);continue;}
+   if(known&&known.key===key){if(localBackdrop(mesh))placeBackdrop(known.mesh,mesh);scene.add(known.mesh);used.add(mesh);continue;}
    const base=mesh.geometry,pos=base.attributes.position,nor=base.attributes.normal,uv0=base.attributes.uv,vc=base.attributes.color;
    if(!pos)continue;
    const corners=base.index?.count??pos.count;
@@ -232,7 +238,7 @@ export async function photographicScene(source:T.Scene,environment:T.Texture,sig
    }else{
     const g=geometry(corners*valid.length);
     for(let a=0;a<valid.length;a++){
-     const j=valid[a];matrix.copy(mesh.matrixWorld);color.set(0xffffff);
+     const j=valid[a];if(localBackdrop(mesh))matrix.identity();else matrix.copy(mesh.matrixWorld);color.set(0xffffff);
      if(instanced){mesh.getMatrixAt(j,instance);matrix.multiply(instance);if(mesh.instanceColor)mesh.getColorAt(j,color);}
      nm.getNormalMatrix(matrix);
      for(let i=0;i<corners;i++){
@@ -255,7 +261,7 @@ export async function photographicScene(source:T.Scene,environment:T.Texture,sig
      }
      if(!surface&&uv0)await faceTangents(g.position,g.normal,g.uv,g.tangent,a*corners,(a+1)*corners);
     }
-    baked=new T.Mesh(g.made,material(mats[0]));
+    baked=new T.Mesh(g.made,material(mats[0]));if(localBackdrop(mesh))placeBackdrop(baked,mesh);
    }
    baked.name=mesh.name;baked.castShadow=mesh.castShadow;baked.receiveShadow=true;
    if(baked.material instanceof T.MeshStandardMaterial)baked.material.vertexColors=true;

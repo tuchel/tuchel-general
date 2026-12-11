@@ -32,6 +32,8 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
  const samples=Number(/^[124]$/.exec(new URLSearchParams(location.search).get('samples')??'')?.[0]??options.samples);
  const target=new T.RenderTarget(1,1,{type:T.HalfFloatType,samples,depthTexture:new T.DepthTexture(1,1)}) as unknown as T.WebGLRenderTarget;
  let settled=[half(),half()],frames=0;
+ target.texture.name='scene';
+ for(const t of settled)t.texture.name='history / output';
  const quadOf=(node:any)=>{const m=new gpu.NodeMaterial() as any;m.fragmentNode=node;m.depthTest=false;m.depthWrite=false;return new gpu.QuadMesh(m);};
  // A still frame joins the average of those before it.
  const current=texture(target.texture),history=texture(settled[0].texture),weight=uniform(1);
@@ -54,24 +56,27 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
  const distanceAt=(at:any)=>optics.w.div(depths.sample(at).r.add(optics.z));
  const viewAt=(at:any,d:any)=>vec3(at.x.mul(2).sub(1).mul(d).div(optics.x),at.y.mul(-2).add(1).mul(d).div(optics.y),d.negate());
  // Short shadows where things touch (contact-shadows.ts): each pixel that faces the sun looks a short way toward it
- // through the frame's own depth. Every step is taken, the first hit kept: a look-up may not sit inside a branch here.
+ // through the frame's own depth. Compute derivatives first, then use
+ // explicit level zero inside the visibility branch (no implicit gradients).
  const touch=options.contact&&options.lens&&camera instanceof T.PerspectiveCamera?{sun:options.lens.sun,amount:uniform(0),toLight:uniform(new T.Vector3())}:undefined;
  const touched=(frame:any)=>{
   if(!touch)return frame;
-  const {Fn,uv,vec2,normalize,cross,dFdx,dFdy,smoothstep,fract,select}=gpu.tsl;
+  const {Fn,If,uv,vec2,normalize,cross,dFdx,dFdy,smoothstep,fract,select}=gpu.tsl;
   return Fn(()=>{
    const at=uv(),d=distanceAt(at).toVar(),p=viewAt(at,d).toVar(),n=normalize(cross(dFdx(p),dFdy(p))).toVar(),facing=dot(n,touch.toLight).toVar();
    const bias=max(.015,d.mul(.004)).toVar(),jitter=fract(fract(dot(screenCoordinate.xy,vec2(.06711056,.00583715))).mul(52.9829189).add(tick.mul(.618034))).toVar();
    const from=p.add(n.mul(bias)).toVar(),shade=float(0).toVar(),open=float(1).toVar();
+   const on=d.lessThan(CONTACT.far).and(d.lessThan(farthest.mul(.999))).and(facing.greaterThan(.04));
+   If(on.and(touch.amount.greaterThan(0)),()=>{
    for(let i=0;i<CONTACT.steps;i++){
     const t=jitter.add(i).mul(CONTACT.reach/CONTACT.steps).toVar(),q=from.add(touch.toLight.mul(bias.add(t))).toVar(),away=max(q.z.negate(),.05);
     const to=vec2(q.x.mul(optics.x).div(away).mul(.5).add(.5),q.y.mul(optics.y).div(away).mul(-.5).add(.5)).toVar();
     open.mulAssign(select(q.z.lessThan(-.05).and(to.x.greaterThanEqual(0)).and(to.y.greaterThanEqual(0)).and(to.x.lessThanEqual(1)).and(to.y.lessThanEqual(1)),1,0));
-    const gap=q.z.negate().sub(distanceAt(to)).toVar(),hit=select(open.greaterThan(.5).and(gap.greaterThan(bias)).and(gap.lessThan(CONTACT.thick)),1,0).toVar();
+    const gap=q.z.negate().sub(optics.w.div(depths.sample(to).level(0).r.add(optics.z))).toVar(),hit=select(open.greaterThan(.5).and(gap.greaterThan(bias)).and(gap.lessThan(CONTACT.thick)),1,0).toVar();
     shade.assign(mix(shade,float(1).sub(t.mul(.6/CONTACT.reach)),hit));open.mulAssign(float(1).sub(hit));
    }
-   const on=select(d.lessThan(CONTACT.far).and(d.lessThan(farthest.mul(.999))).and(facing.greaterThan(.04)),1,0);
-   return vec4(frame.rgb.mul(float(1).sub(shade.mul(touch.amount).mul(on).mul(smoothstep(.04,.25,facing)).mul(float(1).sub(smoothstep(CONTACT.far*.6,CONTACT.far,d))))),frame.a);
+   });
+   return vec4(frame.rgb.mul(float(1).sub(shade.mul(touch.amount).mul(smoothstep(.04,.25,facing)).mul(float(1).sub(smoothstep(CONTACT.far*.6,CONTACT.far,d))))),frame.a);
   })();
  };
  // Ground mist (mist.ts, mistOver) and the lamps' glow in thick air (lampGlow), from each pixel's point.
@@ -164,6 +169,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
  const kept=options.temporal&&camera instanceof T.PerspectiveCamera?(()=>{
   const {Fn,uv,vec2,floor,abs,exp,select}=gpu.tsl,eye=camera;
   const mixed=half(),lastDepth=half(T.RedFormat),composed=quadOf(lit(shade?vec4(current.rgb.mul(mix(1,shade.getTextureNode().r,occlusion)),current.a):current));
+  mixed.texture.name='effects';lastDepth.texture.name='motion depth';
   const frame=texture(mixed.texture),depth=texture(depthOf),last=texture(lastDepth.texture),share=uniform(1),carried=uniform(0);
   const drawn=uniform(new T.Vector2(1,1)),full=uniform(new T.Vector2(1,1)),jitter=uniform(new T.Vector2()),lens=uniform(new T.Vector4(1,1,0,1));
   const lastViewProj=uniform(new T.Matrix4()),lastView=uniform(new T.Matrix4()),camWorld=uniform(new T.Matrix4());
@@ -176,6 +182,20 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
    const tap=(x:any,y:any,wx:any,wy:any)=>history.sample(vec2(x.x,y.y)).rgb.mul(wx.x).mul(wy.y);
    return max(tap(t0,t0,w0,w0).add(tap(t12,t0,w12,w0)).add(tap(t3,t0,w3,w0)).add(tap(t0,t12,w0,w12)).add(tap(t12,t12,w12,w12)).add(tap(t3,t12,w3,w12)).add(tap(t0,t3,w0,w3)).add(tap(t12,t3,w12,w3)).add(tap(t3,t3,w3,w3)),vec3(0));
   };
+  // Four output pixels share the same 3 by 3 neighbourhood when smooth
+  // motion draws at half size. Store its exact extrema once per input pixel.
+  // Pad one texel all around for samples just outside the jittered view.
+  const limits=options.crisp&&gpu.tsl.outputStruct?(()=>{
+   const buffer=new T.RenderTarget(1,1,{count:2,type:T.HalfFloatType,depthBuffer:false}) as unknown as T.WebGLRenderTarget;
+   buffer.texture.name='neighbourhood';
+   const at=screenCoordinate.xy.sub(1).div(drawn);
+   let lo=frame.sample(at).rgb,hi=lo;
+   for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++)if(x||y){
+    const c=frame.sample(at.add(vec2(x,y).div(drawn))).rgb;
+    lo=min(lo,c);hi=max(hi,c);
+   }
+   return {buffer,low:texture(buffer.textures[0]),high:texture(buffer.textures[1]),quad:quadOf(gpu.tsl.outputStruct(vec4(lo,1),vec4(hi,1)))};
+  })():undefined;
   const moving=quadOf(Fn(()=>{
    const at0=uv(),q=at0.sub(jitter).toVar(),p=q.mul(drawn),centre=floor(p).add(.5),off=p.sub(centre),near=centre.div(drawn).toVar();
    const c=frame.sample(q).rgb.toVar(),distance=far(depth.sample(q).r).toVar();
@@ -185,55 +205,84 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
    const expected=lastView.mul(world).z.negate(),seen=inside.and(abs(last.sample(at).r.sub(expected)).lessThan(expected.mul(TEMPORAL.tolerance).add(.05)));
    // The new frame's colours around the pixel: a kept colour outside them belongs to something else.
    const mine=frame.sample(near).rgb.toVar(),lo=mine.toVar(),hi=mine.toVar();
-   for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++)if(x||y){const n=frame.sample(near.add(vec2(x,y).div(drawn))).rgb;lo.assign(min(lo,n));hi.assign(max(hi,n));}
+   if(limits){
+    const cell=ivec2(floor(p).add(1));
+    lo.assign(limits.low.load(cell).rgb);hi.assign(limits.high.load(cell).rgb);
+   }else for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++)if(x||y){const n=frame.sample(near.add(vec2(x,y).div(drawn))).rgb;lo.assign(min(lo,n));hi.assign(max(hi,n));}
    const slack=hi.sub(lo).mul(TEMPORAL.slack).add(.002),held=clamp(keptAt(at),lo.sub(slack),hi.add(slack));
    return vec4(select(seen.and(carried.greaterThan(.5)),mix(held,mine,share.mul(exp(dot(off,off).mul(-TEMPORAL.falloff)))),c),1);
   })());
   // The shutter (motion-blur.ts): the kept image smeared along the path each point took since the last frame, for the
   // screen only. (Smeared before it joined the kept image, the frame's jittered samples were scattered and the whole
-  // moving picture went soft.) Every look-up is taken; a path too short to see is given no length.
+  // moving picture went soft.) A path shorter than the shutter threshold samples the centre just once.
   const streaks=options.mist?(()=>{
-   const {length,fract}=gpu.tsl,raw=texture(mixed.texture),smeared=half();
-   return {smeared,raw,quad:quadOf(Fn(()=>{
+   const {length,fract,If}=gpu.tsl,raw=texture(mixed.texture);
+   return {raw,quad:quadOf(Fn(()=>{
     const at=uv(),d=min(far(depth.sample(at.sub(jitter)).r),farthest).toVar(),ndc=vec2(at.x.mul(2).sub(1),at.y.mul(-2).add(1));
     const clip=lastViewProj.mul(camWorld.mul(vec4(ndc.x.mul(d).div(lens.x),ndc.y.mul(d).div(lens.y),d.negate(),1))).toVar();
     const path=at.sub(vec2(clip.x.div(clip.w).mul(.5).add(.5),clip.y.div(clip.w).mul(-.5).add(.5))).mul(select(clip.w.greaterThan(0),MOTION_BLUR.shutter,0)).toVar(),len=length(path);
-    path.mulAssign(select(len.lessThan(.0008),0,min(1,float(MOTION_BLUR.longest).div(max(len,1e-6)))));
+    const colour=vec3(0).toVar();
+    If(len.greaterThanEqual(.0008),()=>{
+    path.mulAssign(min(1,float(MOTION_BLUR.longest).div(max(len,1e-6))));
     const turn=fract(fract(dot(screenCoordinate.xy,vec2(.06711056,.00583715))).mul(52.9829189).add(tick.mul(.618034))).toVar();
-    let sum:any=vec3(0);for(let i=0;i<MOTION_BLUR.taps;i++)sum=sum.add(raw.sample(clamp(at.sub(path.mul(turn.add(i).div(MOTION_BLUR.taps).sub(.5))),0,1)).rgb);
-    return vec4(sum.div(MOTION_BLUR.taps),1);
+    let sum:any=vec3(0);for(let i=0;i<MOTION_BLUR.taps;i++)sum=sum.add(raw.sample(clamp(at.sub(path.mul(turn.add(i).div(MOTION_BLUR.taps).sub(.5))),0,1)).level(0).rgb);
+    colour.assign(sum.div(MOTION_BLUR.taps));
+    }).Else(()=>{colour.assign(raw.sample(at).level(0).rgb);});
+    return vec4(colour,1);
    })())};
   })():undefined;
   const copy=quadOf(vec4(far(texture(depthOf).r),0,0,1));
-  const lastWorld=new T.Matrix4(),lastLens=new T.Vector3(),size=new T.Vector2();let valid=false,fresh=true;
+  const lastWorld=new T.Matrix4(),lastLens=new T.Vector3(),size=new T.Vector2();let valid=false,fresh=true,haveDepth=false;
   return {mixed,lastDepth,
+   warm(compile:(quad:ReturnType<typeof quadOf>,into:T.WebGLRenderTarget)=>Promise<unknown>){
+    const jobs=[compile(moving,settled[1]),compile(copy,lastDepth)];
+    if(limits)jobs.push(compile(limits.quad,limits.buffer));
+    if(streaks)jobs.push(compile(streaks.quad,settled[0]));
+    return jobs;
+   },
+   // Preserve depth only when this frame will actually consume it. Still
+   // refinement never needs the copy, and a resized scene has no old depth.
+   beforeScene(rest:boolean){
+    if(!rest&&haveDepth){
+     lastDepth.setSize(target.width,target.height);
+     renderer.setRenderTarget(lastDepth);copy.render(renderer);
+    }
+   },
    reset(){fresh=true;},
-   resize(w:number,h:number){mixed.setSize(w,h);lastDepth.setSize(w,h);const f=renderer.getDrawingBufferSize(size);streaks?.smeared.setSize(f.x,f.y);if(settled[0].width!==f.x||settled[0].height!==f.y){for(const t of settled)t.setSize(f.x,f.y);valid=false;return true;}return false;},
+   resize(w:number,h:number){if(w!==target.width||h!==target.height)haveDepth=false;const f=renderer.getDrawingBufferSize(size);if(settled[0].width!==f.x||settled[0].height!==f.y){for(const t of settled)t.setSize(f.x,f.y);valid=false;return true;}return false;},
    /** Whether the frame being drawn moved the view (or follows a change of light or scene). */
    moved:()=>!eye.matrixWorld.equals(lastWorld)||lastLens.x!==eye.fov||lastLens.y!==eye.zoom||lastLens.z!==eye.aspect,
    /** A view come to rest counts its moving image as `carry` frames. */
    rested:()=>valid&&!fresh,
    /** Blends the scene just drawn into the kept image. */
    blend(next:T.WebGLRenderTarget,moved:boolean){
-    const e=eye.projectionMatrix.elements,is=carried.value=valid&&(moved||!fresh)?1:0;share.value=is?TEMPORAL.blend:1;
+    // This target is only used while moving. Keep it through a still view.
+    mixed.setSize(target.width,target.height);
+    const e=eye.projectionMatrix.elements,is=carried.value=valid&&haveDepth&&(moved||!fresh)?1:0;share.value=is?TEMPORAL.blend:1;
     lens.value.set(e[0],e[5],e[10],e[14]);jitter.value.set(e[8]/2,-e[9]/2);camWorld.value.copy(eye.matrixWorld);
     drawn.value.set(mixed.width,mixed.height);full.value.set(next.width,next.height);
     renderer.setRenderTarget(mixed);composed.render(renderer);
+    if(limits){
+     limits.buffer.setSize(mixed.width+2,mixed.height+2);
+     renderer.setRenderTarget(limits.buffer);limits.quad.render(renderer);
+    }
     renderer.setRenderTarget(next);moving.render(renderer);
    },
    /** The kept image `from` as the shutter shows it; call before `remember`. */
    smear(from:T.WebGLRenderTarget){
     if(!streaks||!valid)return from;
-    streaks.raw.value=from.texture;renderer.setRenderTarget(streaks.smeared);streaks.quad.render(renderer);return streaks.smeared;
+    // The previous history has just been consumed. The next frame reads
+    // only 'from'. Recycle this slot for the screen's blur before the swap.
+    streaks.raw.value=from.texture;renderer.setRenderTarget(settled[0]);streaks.quad.render(renderer);return settled[0];
    },
    /** Keeps this frame's depth and view for the next frame's look-up. */
    remember(){
     const e=eye.projectionMatrix.elements;lens.value.set(e[0],e[5],e[10],e[14]);
-    renderer.setRenderTarget(lastDepth);copy.render(renderer);
+    haveDepth=true;
     lastView.value.copy(eye.matrixWorldInverse);lastViewProj.value.copy(eye.projectionMatrix);const l=lastViewProj.value.elements;l[8]=0;l[9]=0;lastViewProj.value.multiply(eye.matrixWorldInverse);
     lastWorld.copy(eye.matrixWorld);lastLens.set(eye.fov,eye.zoom,eye.aspect);valid=true;fresh=false;
    },
-   dispose(){mixed.dispose();streaks?.smeared.dispose();streaks?.quad.material.dispose();lastDepth.dispose();composed.material.dispose();moving.material.dispose();copy.material.dispose();},
+   dispose(){limits?.buffer.dispose();limits?.quad.material.dispose();mixed.dispose();streaks?.quad.material.dispose();lastDepth.dispose();composed.material.dispose();moving.material.dispose();copy.material.dispose();},
   };
  })():undefined;
  const shown=texture(settled[0].texture),balance=uniform(new T.Vector3(1,1,1)),look=uniform(new T.Vector3(1,1,0)),exposure=uniform(1);
@@ -361,6 +410,8 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
  // point, and whether it saw that point there.
  const light=camera instanceof T.PerspectiveCamera?{image:half(),depth:half(T.RedFormat),lit:half(),ratio:new T.RenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}) as unknown as T.WebGLRenderTarget,
   camera:new T.PerspectiveCamera(),demodulated:false,generation:-1,version:-1,reach:0}:undefined;
+ if(light){light.lit.texture.name='relight';light.ratio.texture.name='light ratio';}
+ if(air)for(const t of air)t.texture.name='sun shafts';
  const keptViewProj=uniform(new T.Matrix4()),keptView=uniform(new T.Matrix4()),keptDepth=texture((light?.depth??settled[0]).texture);
  const keptAt=(at:any)=>{
   const {vec2,abs}=gpu.tsl,world=placed.mul(vec4(viewAt(at,distanceAt(at)),1)).toVar(),clip=keptViewProj.mul(world).toVar(),expected=keptView.mul(world).z.negate();
@@ -372,6 +423,9 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
  // scene has not; where no surface is hit the live view's sky shows. A data texture's rows run bottom up. `moved`: the
  // image was traced for the kept view; each point is looked up where that view saw it, and the live image shows where
  // it did not and toward the border of what it saw. `ratio`: what the traced image changed instead, for moving frames to keep.
+ // After the swap, settled[1] is scratch until the next scene pass. A
+ // traced presentation reads only settled[0] and needs no separate HDR target.
+ const separate=kept?undefined:half();
  const traced=(()=>{
   const {Fn,uv,vec2,select,smoothstep}=gpu.tsl,image=texture(settled[0].texture),live=texture(settled[0].texture),surfaces=texture(settled[0].texture);
   const amount=uniform(0),divided=uniform(0),moved=uniform(0),fogColour=uniform(new T.Color()),fogRange=uniform(new T.Vector2(1e9,1e9));
@@ -382,7 +436,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
    const aired=select(d.greaterThanEqual(farthest.mul(.999)),was,shafted(misted(vec4(mix(light,fogColour,smoothstep(fogRange.x,fogRange.y,d)),1))).rgb).toVar();
    return ratio?vec4(clamp(aired.add(.004).div(was.add(.004)),LIGHT_CARRY.least,LIGHT_CARRY.most),1):vec4(mix(was,aired,amount.mul(valid)),1);
   })());
-  return {image,live,surfaces,amount,divided,moved,fogColour,fogRange,out:half(),colours:undefined as T.WebGLRenderTarget|undefined,quad:drawn(false),ratio:drawn(true)};
+  return {image,live,surfaces,amount,divided,moved,fogColour,fogRange,get out(){return kept?settled[1]:separate!;},colours:undefined as T.WebGLRenderTarget|undefined,quad:drawn(false),ratio:drawn(true)};
  })();
  // A moving frame under the light of the last traced view (carry.ts, LIGHT_CARRY): multiplied by the kept ratio where
  // that view saw the same point; a point it did not see takes the light of that part of the frame as a whole.
@@ -464,7 +518,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
   }
   // A kept image lies over the frame as it was last shown, with the kept light where there was any.
   traced.image.value=image;traced.live.value=(reproject&&light&&carriedLight>0?light.lit:settled[0]).texture;traced.amount.value=amount;traced.moved.value=reproject?1:0;traced.divided.value=demodulated&&traced.colours?1:0;
-  if(traced.colours)traced.surfaces.value=traced.colours.texture;
+  traced.surfaces.value=traced.colours?.texture??settled[0].texture;
   if(scene.fog instanceof T.Fog){traced.fogColour.value.copy(scene.fog.color);traced.fogRange.value.set(scene.fog.near,scene.fog.far);}
   renderer.setRenderTarget(traced.out);traced.quad.render(renderer);
   seed.value=(seed.value+1)%64;showing=near&&focus?focus.render(traced.out):traced.out;toScreen();
@@ -494,17 +548,30 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
  const api={
   passes:[],
   setSize:(width:number,height:number,ratio:number)=>{
-   const w=Math.max(1,Math.floor(width*ratio)),h=Math.max(1,Math.floor(height*ratio));target.setSize(w,h);level?.setSize(w,h);drawnAt=w/Math.max(1,renderer.getDrawingBufferSize(new T.Vector2()).x);
+   const w=Math.max(1,Math.floor(width*ratio)),h=Math.max(1,Math.floor(height*ratio));drawnAt=w/Math.max(1,renderer.getDrawingBufferSize(new T.Vector2()).x);
    // The kept image stays at full size whatever size the moving frames are drawn at.
    if(kept){if(kept.resize(w,h))frames=0;}else{for(const t of settled)t.setSize(w,h);frames=0;}
-   shafts?.setSize(w,h);
+   target.setSize(w,h);level?.setSize(w,h);shafts?.setSize(w,h);
   },
   compileAsync:(object:T.Object3D)=>Promise.all([ready(object,target),api.compileColours(object)]),
   /** Makes `object` ready for the traced image's colour pass (albedo-pass.ts) in the background. That pass draws
    * into a target of another kind than the scene pass, for which three prepares each material again: left to the
    * first traced image, 49 materials in one frame held the page 4.9 s (M3 Max). */
   compileColours:(object:T.Object3D=scene)=>ready(object,like??=new T.RenderTarget(1,1,COLOURS)),
-  compilePasses:()=>Promise.resolve(),
+  compilePasses:async()=>{
+   if(!kept)return;
+   const compile=(quad:ReturnType<typeof quadOf>,into:T.WebGLRenderTarget)=>{
+    const previous=renderer.getRenderTarget();
+    try{
+     renderer.setRenderTarget(into);
+     return renderer.compileAsync(quad as unknown as T.Mesh,(quad as unknown as {camera:T.Camera}).camera);
+    }finally{renderer.setRenderTarget(previous);}
+   };
+   // Warm the passes first needed on a drag and on the first denoised image.
+   const jobs=kept.warm(compile);
+   if(relight&&light)jobs.push(compile(relight.quad,light.lit),compile(traced.quad,traced.out),compile(traced.ratio,light.ratio));
+   await Promise.all(jobs);
+  },
   warm:()=>{},
   render:(refining:boolean,exposed:number,indoor=0,view?:PostView)=>{
    const g=finish(indoor,lamps());balance.value.set(g.balance[0],g.balance[1],g.balance[2]);look.value.set(g.contrast,g.saturation,g.lift);exposure.value=exposed*(meter?.adapt(exposed)??1);seed.value=(seed.value+1)%64;occlusion.value=g.occlusion;bright.value=options.hdr?.()??0;
@@ -513,6 +580,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
    const moved=kept?.moved()??false,rest=refining&&!moved;
    if(crisp)crisp.value=rest?0:CRISP.amount*Math.min(1,2*(1-drawnAt));
    if(!rest)frames=0;else if(kept&&frames===0&&kept.rested())frames=TEMPORAL.carry;
+   kept?.beforeScene(rest);
    renderer.setRenderTarget(target);renderer.render(scene,camera);
    if(level&&levelled){renderer.setRenderTarget(level);levelled.render(renderer);}
    const e=camera.projectionMatrix.elements;optics.value.set(e[0],e[5],e[10],e[14]);placed.value.copy(camera.matrixWorld);farthest.value=(camera as T.PerspectiveCamera).far;wetness.value=wet.value;tick.value=(tick.value+1)%64;
@@ -577,7 +645,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
   /** Shows the kept image moved into the current view; the live image where the move uncovered something. */
   carry:()=>{if(light)show(light.image.texture,1,light.demodulated,true);},
   reset:()=>{frames=0;kept?.reset();shafts?.reset();traced.colours?.dispose();traced.colours=undefined;},
-  dispose:()=>{like?.dispose();motion?.dispose();traced.out.dispose();traced.colours?.dispose();traced.quad.material.dispose();traced.ratio.material.dispose();if(light)for(const t of [light.image,light.depth,light.lit,light.ratio])t.dispose();relight?.quad.material.dispose();copy.material.dispose();depthCopy.material.dispose();kept?.dispose();meter?.dispose();focus?.dispose();shafts?.dispose();target.dispose();level?.dispose();levelled?.material.dispose();for(const t of settled)t.dispose();blend.material.dispose();shaded?.material.dispose();shade?.dispose();glow?.dispose();output.material.dispose();},
+  dispose:()=>{like?.dispose();motion?.dispose();separate?.dispose();traced.colours?.dispose();traced.quad.material.dispose();traced.ratio.material.dispose();if(light)for(const t of [light.image,light.depth,light.lit,light.ratio])t.dispose();relight?.quad.material.dispose();copy.material.dispose();depthCopy.material.dispose();kept?.dispose();meter?.dispose();focus?.dispose();shafts?.dispose();target.dispose();level?.dispose();levelled?.material.dispose();for(const t of settled)t.dispose();blend.material.dispose();shaded?.material.dispose();shade?.dispose();glow?.dispose();output.material.dispose();},
  };
  return api as unknown as Post&{compileColours:typeof api.compileColours;over:typeof api.over;traceFrom:typeof api.traceFrom;traceDone:typeof api.traceDone};
 }

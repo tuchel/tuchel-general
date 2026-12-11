@@ -60,6 +60,7 @@ export function alpineTerrain(){
   * which the path tracer reads, and the live view corrects the rest. A fresh geometry, so a traced scene converts it
   * again. */
  const anchor=(height:number)=>{
+  if(mesh.geometry!==geometry&&Math.abs(height-anchorHeight.value)<1e-5)return;
   const positions=new Float32Array(flat);for(let v=0;v<count;v++)positions[v*3+1]-=height*lift[v];
   const next=geometry.clone();next.setAttribute('position',new T.Float32BufferAttribute(positions,3));
   if(mesh.geometry!==geometry)mesh.geometry.dispose();mesh.geometry=next;anchorHeight.value=height;
