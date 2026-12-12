@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import * as T from 'three';
 import {build} from 'esbuild';
 // Trees are drawn per instance: only those a camera can see (the view, and the pool's mirror when it is shown), and a
@@ -34,12 +35,15 @@ assert.equal(modelled+crowns+counts.farDrawn,counts.drawn,'each drawn tree has o
 for(const m of meshes.filter(m=>m.name==='tree-lod-core')){const p=new T.Vector3(),q=new T.Matrix4();for(let i=0;i<m.count;i++){m.getMatrixAt(i,q);p.setFromMatrixPosition(q);const leaf=.15*q.getMaxScaleOnAxis()/(p.distanceTo(camera.position)*pixel);assert(leaf<LEAF_PIXELS,`a crown where a leaf covers ${leaf.toFixed(2)} px`);}}
 for(const m of meshes.filter(m=>m.name==='tree-leaves')){const p=new T.Vector3(),q=new T.Matrix4();for(let i=0;i<m.count;i++){m.getMatrixAt(i,q);p.setFromMatrixPosition(q);const leaf=.15*q.getMaxScaleOnAxis()/(p.distanceTo(camera.position)*pixel);assert(leaf>=LEAF_PIXELS,`modelled leaves where a leaf covers ${leaf.toFixed(2)} px`);}}
 assert(crowns>0&&modelled>0,'both kinds drawn in this deep view');
-const trial=drawTrees(scene,[camera],pixel,camera,undefined,false,true);
-assert.equal(trial.drawn,counts.drawn);
-assert(trial.lod>counts.lod,'the coverage experiment selects more lit crowns');
-assert(trial.lod<trial.drawn-trial.farDrawn,'close trees keep their geometry');
-assert.deepEqual(drawTrees(scene,[camera],pixel,camera),counts,'default selection restored');
-assert.deepEqual(drawTrees(scene,[camera,camera],pixel,camera,undefined,false,true),counts,'mirror ignores the experiment');
+const viewer=readFileSync('lib/house-model/viewer.ts','utf8');
+assert(viewer.includes("const clustered=accelerated&&new URLSearchParams(location.search).get('canopy')!=='original'"),'the main view defaults to clustered crowns with an original-canopy override');
+assert(viewer.includes('clustered&&canTrim()&&!reflected'),'limit the change to eligible exterior frames without a mirror');
+const clustered=drawTrees(scene,[camera],pixel,camera,undefined,false,true);
+assert.equal(clustered.drawn,counts.drawn);
+assert(clustered.lod>counts.lod,'the clustered view selects more lit crowns');
+assert(clustered.lod<clustered.drawn-clustered.farDrawn,'close trees keep their geometry');
+assert.deepEqual(drawTrees(scene,[camera],pixel,camera),counts,'original selection restored');
+assert.deepEqual(drawTrees(scene,[camera,camera],pixel,camera,undefined,false,true),counts,'the mirror keeps its original selection');
 drawTrees(scene,[camera],pixel,camera);
 // Shadows: every tree casts at full detail; crowns cast none, nor do the leaves kept for trees seen close (the plain
 // leaves of the same trees cast for them).
