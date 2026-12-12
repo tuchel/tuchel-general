@@ -1,6 +1,6 @@
 'use client';
 import {useMemo,useState,type CSSProperties} from 'react';
-import {Sun,Sunrise,Sunset,Moon,Snowflake,CloudRain,Wind,Volume2,VolumeX,Cloud,CloudOff,Building2,Users,Gauge,Download,Box,Info,type LucideIcon} from 'lucide-react';
+import {Sun,Sunrise,Sunset,Moon,Snowflake,CloudRain,Wind,Volume2,VolumeX,Cloud,CloudOff,Building2,Users,Gauge,ClipboardCheck,Download,Box,Info,type LucideIcon} from 'lucide-react';
 import {Slider} from '@/components/ui/slider';
 import {viewpoints,type Level,type Viewpoint} from '@/lib/house-model/site-data';
 import type {Place,CaptureState} from '@/lib/house-model/experience-data';
@@ -87,6 +87,7 @@ export function LightPanel({day,minutes,onChange,snowing,onSnowing,raining,onRai
 }
 
 export type MoreActions={
+ onInspect?:()=>void;
  quality:Quality;detected:Quality;onQuality:(q:Quality)=>void;
  /** On a computer Extreme is chosen like any setting; on a phone, past a warning. */
  computer:boolean;
@@ -129,7 +130,8 @@ export function MorePanel(p:MoreActions){
   </div>
   {extras}
   <span className="model-more-label">Show</span>
-  <div className="model-more-toggles" data-four={[realistic,realistic,p.clouds!==undefined,true,true,!!p.onSmooth].filter(Boolean).length===4||undefined}>
+  <div className="model-more-toggles" data-four={[realistic,realistic,p.clouds!==undefined,true,true,!!p.onSmooth,!!p.onInspect].filter(Boolean).length===4||undefined}>
+   {p.onInspect&&<button className="model-toggle" onClick={p.onInspect} title="Explore inspection findings and photographs"><ClipboardCheck size={18} aria-hidden/><span>Inspection</span></button>}
    {realistic&&<Toggle on={p.capture.breeze} icon={Wind} label="Breeze" title="Leaves, grass and water move" onChange={p.onBreeze}/>}
    {realistic&&<Toggle on={p.capture.sound} icon={Volume2} offIcon={VolumeX} label="Sound" title="Garden sound: designed ambience, not a recording" onChange={p.onSound}/>}
    {p.clouds!==undefined&&<Toggle on={p.clouds} icon={Cloud} offIcon={CloudOff} label="Clouds" title="Drifting clouds and their shadows; off, the sun's light reads alone" onChange={p.onClouds}/>}

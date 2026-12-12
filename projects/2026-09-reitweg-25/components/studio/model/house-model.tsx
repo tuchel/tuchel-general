@@ -1,5 +1,5 @@
 'use client';
-import {useEffect,useRef,useState} from 'react';
+import {lazy,Suspense,useEffect,useRef,useState} from 'react';
 import {ArrowLeft,ArrowUpRight,Box,Camera,Layers,MoreHorizontal,Sun,Building2,X} from 'lucide-react';
 import {Dialog} from 'radix-ui';
 import RenovationControls from './renovation-controls';
@@ -15,6 +15,8 @@ import {rendererSession} from '@/lib/house-model/frame-resources';
 import {detectQuality,qualityFromParam,isPhone,tiers,type Quality} from '@/lib/house-model/device-tier';
 import {PHOTO_LIMIT} from '@/lib/house-model/photo-size';
 import type {HouseViewer} from '@/lib/house-model/viewer';
+
+const InspectionOverlay=lazy(()=>import('./inspection-overlay'));
 
 type Panel='views'|'floor'|'changes'|'light'|'more';
 const panelTitles:Record<Panel,string>={views:'Views',floor:'Floor',changes:'Renovations',light:'Light',more:'More'};
@@ -80,6 +82,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  const setDate=(day:number,minutes:number)=>{setSun({day,minutes});if(snowing&&snowOn(day)<=.05){summer.current=undefined;setSnowing(false);}};
  // A place's caption is taken down once the walker leaves where it starts (the viewer reports it), until a place is
  // chosen again.
+ const [inspecting,setInspecting]=useState<HouseViewer|null>(null);
  const [wandered,setWandered]=useState(false);
  const [panel,setPanel]=useState<Panel|null>(null),[region,setRegion]=useState<Region|null>(null),[about,setAbout]=useState(false);
  // Touch screens walk with thumbsticks; keyboards with W A S D.
@@ -103,6 +106,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   const asked=new URLSearchParams(window.location.search).get('renderer'),own=asked!=='webgpu'&&asked!=='webgl'&&quality==='extreme'&&computer&&!plain;
   let drawn=false;
   const fail=()=>{
+   setInspecting(null);
    if(drawn&&own){setPlain(true);setReady(false);return;}
    const lighter:Quality|undefined=quality==='extreme'?'detailed':quality==='detailed'?'balanced':undefined;
    if(!lighter){setFailed(true);return;}
@@ -200,6 +204,9 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
    <div ref={host} className="model-canvas"/>
    {!ready&&!failed&&<div className="model-loading" role="status"><Box size={30} aria-hidden/><span>{realistic?'Building the house and its setting…':'Assembling the house…'}</span></div>}
    {failed&&<div className="model-error" role="alert"><h3>The 3D view couldn’t start.</h3><p>Reload the model, or open the original plans.</p><button className="btn" onClick={reloadPage}>Reload model</button>{onNavigate&&<button className="text-btn" onClick={()=>onNavigate('plans')}>Open the plans</button>}</div>}
+   {inspecting&&ready?<Suspense fallback={<div className="model-loading">Opening inspection…</div>}>
+    <InspectionOverlay viewer={inspecting} level={level} changes={changes} schematic={!realistic} onClose={()=>setInspecting(null)}/>
+   </Suspense>:<>
    <div className="model-top">
     {onNavigate&&<button className="model-round model-back" aria-label="Back to the design studio" onClick={()=>onNavigate('studio')}><ArrowLeft size={20}/></button>}
     {caption&&!selected&&!(place&&wandered)&&<div className="model-caption" aria-live="polite"><strong>{caption.title}</strong>{caption.detail&&<span>{caption.detail}</span>}
@@ -227,7 +234,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
     {panel==='floor'&&<FloorPanel level={level} onLevel={chooseLevel}/>}
     {panel==='changes'&&<div className="model-panel-body"><RenovationControls value={changes} onChange={setChanges} onFocus={focusRenovation} level={level} ready={ready&&!failed}/></div>}
     {panel==='light'&&<LightPanel day={sun.day} minutes={sun.minutes} onChange={setDate} snowing={quality==='model'?undefined:snowing} onSnowing={letItSnow} raining={quality==='model'?undefined:raining} onRaining={letItRain}/>}
-    {panel==='more'&&<MorePanel quality={quality} detected={detected} computer={computer} onQuality={chooseQuality} smooth={smooth} onSmooth={quality==='extreme'&&computer?chooseSmooth:undefined} capture={capture} heavy={tiers[quality].photographic} eyeLevel={!!place} clouds={tiers[quality].clouds?clouds:undefined} onClouds={setClouds} neighbors={neighbors} onNeighbors={setNeighbors} sims={sims} onSims={setSims}
+    {panel==='more'&&<MorePanel onInspect={ready&&!busy?()=>{setPanel(null);setRegion(null);setInspecting(api.current);}:undefined} quality={quality} detected={detected} computer={computer} onQuality={chooseQuality} smooth={smooth} onSmooth={quality==='extreme'&&computer?chooseSmooth:undefined} capture={capture} heavy={tiers[quality].photographic} eyeLevel={!!place} clouds={tiers[quality].clouds?clouds:undefined} onClouds={setClouds} neighbors={neighbors} onNeighbors={setNeighbors} sims={sims} onSims={setSims}
      onSave={limit=>{setPanel(null);void api.current?.saveImage(limit);}} onPhotograph={pano=>{setPanel(null);void api.current?.captures?.photograph(pano);}} onFilm={()=>{setPanel(null);if(place)chooseView('courtyard');api.current?.captures?.film();}}
      onExport={()=>{setPanel(null);void api.current?.captures?.exportModel();}} onBreeze={on=>api.current?.captures?.breeze(on)} onSound={on=>void api.current?.captures?.sound(on)} onAbout={()=>{setPanel(null);setAbout(true);}}/>}
    </section>}
@@ -239,6 +246,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
     {realistic&&<button aria-expanded={panel==='light'} onClick={()=>toggle('light')} disabled={!ready}><Sun size={19} aria-hidden/><span>{clockLabel(reading.minutes)}</span></button>}
    </nav>
    {ready&&realistic&&(fellBack?<div className="model-hint" role="status">{fellBack==='extreme'?'Extreme couldn’t run on this device, so the model is showing Detailed.':'Detailed couldn’t run on this device, so the model is showing Balanced.'}</div>:materials==='loading'&&<div className="model-hint" role="status">Loading surface detail…</div>)}
+   </>}
   </div>
   <Dialog.Root open={about} onOpenChange={setAbout}><Dialog.Portal><Dialog.Overlay className="model-about-scrim"/><Dialog.Content className="model-about">
    <Dialog.Title>About this model</Dialog.Title>

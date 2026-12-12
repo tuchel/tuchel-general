@@ -250,7 +250,8 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  };
  const pickables:T.Object3D[]=[...batches.meshes.filter(b=>b.userData.region)];
  model.root.traverse(o=>{if(o instanceof T.InstancedMesh&&o.userData.region)pickables.push(o);});
- let level:Level='exterior',renovations=renovationState(),place:Place|undefined;
+ let level:Level='exterior',renovations=renovationState(),place:Place|'inspection'|undefined;
+ let onProjection:((camera:T.Camera,canvas:HTMLCanvasElement)=>void)|undefined;
  const bake=realistic&&tier.skyBake?bakeSkyVisibility(renderer,batches.meshes.filter(b=>[b.material].flat().every(m=>!m.transparent&&m.userData.photo!=='lawn')),[model.root,stage],tier.sunBounce?.55:.7,batches.meshes.filter(b=>materialsOf(b).every(m=>m.transparent&&!m.userData.water)),gpu?.tsl&&gpu.NodeMaterial?{tsl:gpu.tsl,NodeMaterial:gpu.NodeMaterial}:undefined):undefined;
  // Sunlight bounced indoors: the house itself, without trees and planting.
  // Renovations' batches, and those of the originals they replace, sit under their own groups (model.toggled): the guest
@@ -425,14 +426,16 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   return {target,direction:position.sub(target),span:v.span,exterior:level==='exterior',reach:'reach' in v?v.reach:undefined};
  };
  const leaveEyeLevel=()=>{if(!place)return;place=undefined;if(woods)woods.visible=false;pressed.clear();Object.assign(walkInput,{forward:0,strafe:0,run:false});lookRate.x=lookRate.y=0;room=roomTarget=1;lighting?.setRoom(1);if(grass){grass.hide();live?.invalidate();}fitShadowToView();};
- const view=(key:Viewpoint|Place,instant=false)=>{
-  steer?.forget();captures?.stop();
-  if(key in places){
-   const p=places[key as Place];place=key as Place;if(woods)woods.visible=true;
+ const standAt=(id:Place|'inspection',p:{position:number[];target:number[]})=>{
+   place=id;if(woods)woods.visible=true;
    rig.enterEyeLevel(new T.Vector3(...p.position),new T.Vector3(...p.target));walker.reset();walkAnchor.copy(rig.lens.position);placeStart.copy(rig.lens.position);wandered=false;options.onWander?.(false);
    room=roomTarget=roomExposure(walker.openness());skyAnchor.copy(rig.lens.position);lighting?.setRoom(room);fitShadowToView();if(grass){grass.showAround(rig.lens.position);live?.invalidate();}fadeIn();
    canvas.setAttribute('aria-label','Eye-level view. W, A, S and D walk; Shift runs. Drag or use arrow keys to look around. Pinch or scroll to zoom. Escape returns to the overview.');
-  }else{
+ };
+ const view=(key:Viewpoint|Place,instant=false)=>{
+  steer?.forget();captures?.stop();
+  if(key in places)standAt(key as Place,places[key as Place]);
+  else{
    const wasEye=!!place;leaveEyeLevel();
    rig.frame(framing(key as Viewpoint),instant||wasEye);if(wasEye)fadeIn();
    canvas.setAttribute('aria-label','Interactive 3D model of Reitweg 25. Drag to orbit, pinch or scroll to zoom. Arrow keys rotate, plus and minus zoom, Home resets.');
@@ -452,7 +455,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  };
  const up=(e:PointerEvent)=>{
   pointers.delete(e.pointerId);pinch=0;
-  if(e.type==='pointercancel'||rig.eyeLevel||Math.hypot(e.clientX-press[0],e.clientY-press[1])>5)return;
+  if(onProjection||e.type==='pointercancel'||rig.eyeLevel||Math.hypot(e.clientX-press[0],e.clientY-press[1])>5)return;
   const rect=canvas.getBoundingClientRect(),ray=new T.Raycaster();
   ray.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);
   const hit=ray.intersectObjects(pickables,false).find(h=>{for(let o:T.Object3D|null=h.object;o;o=o.parent)if(!o.visible)return false;return true;});
@@ -460,6 +463,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  };
  const wheel=(e:WheelEvent)=>{if(!rig.eyeLevel)return;e.preventDefault();rig.zoomBy(e.deltaY<0?1.08:1/1.08);changed();};
  const key=(e:KeyboardEvent)=>{
+  if(onProjection&&(e.key==='Home'||e.key==='Escape'))return;
   if(e.key==='Escape'&&rig.eyeLevel){options.onRequest?.('exit');return;}
   if(e.key==='Home'){e.preventDefault();options.onRequest?.('reset');return;}
   const arrows:Record<string,[number,number]>={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
@@ -650,6 +654,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   }else drawOverview(()=>timed('scene',()=>renderer.render(scene,rig.camera)));
   needsFrame=false;
   reportHeading();
+  onProjection?.(rig.camera,canvas);
   const programs=String(renderer.info.programs?.length??0);if(canvas.dataset.programs!==programs)canvas.dataset.programs=programs;
   if(!ready){
    ready=true;canvas.dataset.modelReady='true';options.onReady();drawn();
@@ -809,6 +814,31 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
 
  return {
   view,focus,saveImage,
+  // Inspection borrows the active rig and restores even a walk away from a saved viewpoint.
+  trackInspection:(draw:NonNullable<typeof onProjection>)=>{
+   const pose=rig.snapshot(),label=canvas.getAttribute('aria-label'),start=place;
+   const eye=rig.lens.position.clone(),aim=rig.lens.getWorldDirection(new T.Vector3()).add(eye),zoom=rig.lens.zoom;
+   onProjection=draw;changed();
+   return ()=>{
+    onProjection=undefined;
+    if(disposed)return;
+    leaveEyeLevel();
+    if(start){standAt(start,{position:eye.toArray(),target:aim.toArray()});rig.lens.zoom=zoom;rig.project();}
+    else rig.restore(pose);
+    if(label)canvas.setAttribute('aria-label',label);
+    fitShadowToView();changed();
+   };
+  },
+  projectInspection:()=>{needsFrame=true;},
+  inspect:(target:number[],position:number[],overview:boolean)=>{
+   captures?.stop();steer?.forget();leaveEyeLevel();
+   if(overview){
+    rig.frame({target:new T.Vector3(...target),direction:new T.Vector3(0,28,6),span:level==='exterior'?21:11,exterior:false},true);
+    fitShadowToView();
+    canvas.setAttribute('aria-label','Inspection overview. Drag to orbit, pinch or scroll to zoom.');
+   }else standAt('inspection',{position,target});
+   changed();
+  },
   zoom:(factor:number)=>{captures?.stop();rig.zoomBy(factor);changed();},
   setLevel:(l:Level)=>{steer?.forget();captures?.stop();leaveEyeLevel();const floorChanged=l!==level;level=l;if(floorChanged)applyState();if(floorChanged)controls.target.y=l==='basement'?-2:l==='upper'?3.1:1;rig.project();changed();},
   setRenovations:(state:RenovationState)=>{if(state.oakDoorsOpen===renovations.oakDoorsOpen&&(Object.keys(renovations) as (keyof RenovationState)[]).every(k=>state[k]===renovations[k]))return;captures?.stop();renovations={...state};applyState();},
