@@ -23,6 +23,32 @@ const check=(expected)=>{
  assert(hidden.visible&&near.visible&&wall.visible,'visibility restored on error');
 };
 check(false);
+// A partial visibility list is safe while the rest of the scene prepares.
+const deferred=overview([wall,hidden,near],true);
+deferred.draw(eye,()=>assert(hidden.visible));
+assert.equal(deferred.prepare(0),false);
+deferred.draw(eye,()=>assert(hidden.visible));
+assert.equal(deferred.prepare(),true);
+deferred.draw(eye,()=>assert(!hidden.visible));
+// WebGL has negative clip depths throughout most of the model's parallel view.
+// Test both APIs and a side view with the eye far off the optical axis.
+const parallel=new T.OrthographicCamera(-7,7,7,-7,.1,450);
+parallel.position.z=12;
+for(const space of [T.WebGLCoordinateSystem,T.WebGPUCoordinateSystem]){
+ parallel.coordinateSystem=space;parallel.updateProjectionMatrix();
+ const view=overview(list);
+ view.draw(parallel,()=>{assert.equal(hidden.visible,false,'orthographic hidden');assert(near.visible);});
+ assert(hidden.visible);
+ wall.visible=false;
+ view.draw(parallel,()=>assert(hidden.visible,'invisible wall must leave an opening'));wall.visible=true;
+}
+const slope=new T.Mesh(new T.PlaneGeometry(10,10),new T.MeshStandardMaterial());
+slope.rotation.y=Math.PI*.27;slope.position.z=4;
+parallel.position.x=-14;parallel.left=7;parallel.right=21;parallel.updateProjectionMatrix();
+const sideView=overview([slope,hidden]);
+sideView.draw(parallel,()=>assert(!hidden.visible,'parallel rays use the same facing across the view'));
+slope.material.side=T.BackSide;
+sideView.draw(parallel,()=>assert(hidden.visible,'a culled back face cannot block a batch'));
 wall.material.transparent=true;check(true);
 wall.material.transparent=false;wall.material.alphaTest=.4;check(true);
 wall.material.alphaTest=0;wall.material.clippingPlanes=[new T.Plane()];check(true);
@@ -48,6 +74,32 @@ eye.far=3000;eye.updateProjectionMatrix();eye.position.set(0,20,20);eye.lookAt(2
 pan.userData.anchor(20);const original=pan.geometry;
 scope(eye,()=>{assert(pan.geometry.drawRange.count>0&&pan.geometry.drawRange.count<pan.geometry.index.count);});
 assert.equal(pan.geometry.drawRange.count,Infinity);
+// Tilted and translated views must include every terrain vertex that
+// projects onto the screen, including the wrap across north.
+const witness=new T.Vector3(),included=new Uint8Array(original.attributes.position.count);
+for(const space of [T.WebGLCoordinateSystem,T.WebGPUCoordinateSystem]){
+ const view=new T.PerspectiveCamera(42,1.7,.1,3000);
+ view.coordinateSystem=space;view.updateProjectionMatrix();
+ for(let i=0;i<12;i++){
+  const angle=i*Math.PI/6;
+  view.position.set(22,5+i*4,-17);
+  view.lookAt(22+Math.sin(angle),view.position.y-.06,-17+Math.cos(angle));view.updateMatrixWorld();
+  const vp=new T.Matrix4().multiplyMatrices(view.projectionMatrix,view.matrixWorldInverse);
+  scope(view,()=>{
+   const {start,count}=original.drawRange;
+   included.fill(0);
+   for(let k=start;k<start+count;k++)included[original.index.getX(k)]=1;
+   for(let k=0;k<included.length;k++)if(!included[k]){
+    witness.fromBufferAttribute(original.attributes.position,k);
+    witness.x+=view.position.x;witness.z+=view.position.z;
+    witness.y+=(pan.userData.anchorHeight()-view.position.y)*original.attributes.panoramaLift.getX(k);
+    witness.applyMatrix4(vp);
+    assert(witness.z>1||witness.z<(space===T.WebGLCoordinateSystem?-1:0)||Math.abs(witness.x)>1||Math.abs(witness.y)>1,'all visible terrain vertices retained');
+   }
+  });
+  assert.equal(original.drawRange.count,Infinity);
+ }
+}
 const cache=sceneCache(),convert=async()=>photographicScene(world,new T.Texture(),new AbortController().signal,()=>{},{cache,instances:true});
 const one=await convert(),mesh=one.scene.children[0],geometry=mesh.geometry;
 pan.position.x=25;pan.userData.anchor(20);
@@ -62,3 +114,28 @@ const fs=await import('node:fs'),post=fs.readFileSync('lib/house-model/post-gpu.
 assert(post.includes('kept?settled[1]')&&post.includes('streaks.raw.value=from.texture;renderer.setRenderTarget(settled[0])'),'recycle expired history for blur and trace');
 assert(post.includes('gpu.tsl.outputStruct(')&&post.includes('limits?.quad'),'share moving neighbourhood bounds');
 assert(post.includes('If(len.greaterThanEqual(.0008)')&&post.includes('If(on.and(touch.amount.greaterThan(0))'),'bypass zero shutter and unlit contact searches');
+
+// Exercise the actual WebGL passes without a browser. The final colour
+// pass reads the average directly, including after a motion-scale resize.
+await build({entryPoints:['lib/house-model/post.ts'],outdir:'tmp/extreme-visibility',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external'});
+const {createPost}=await import('../tmp/extreme-visibility/post.mjs');
+const chain=createPost({getPixelRatio:()=>2},scene,eye,{samples:4,ao:true,bloom:false});
+const pass=new Map(chain.passes),average=pass.get('accumulate'),ao=pass.get('ao');
+let draws=0,into;
+const renderer={setRenderTarget:t=>{into=t;},render:()=>draws++};
+chain.setSize(321,223,1.5);
+assert.equal(chain.composer.readBuffer.width,321*1.5);
+for(let i=0;i<3;i++){
+ const before=draws;
+ average.render(renderer,chain.composer.writeBuffer,chain.composer.readBuffer);
+ assert.equal(draws-before,1,'only one draw to average the frame');
+ chain.composer.swapBuffers();
+ assert.equal(chain.composer.readBuffer,average.settled);
+ assert.equal(into,average.settled);
+ chain.composer.readBuffer=chain.composer.renderTarget2;chain.composer.writeBuffer=chain.composer.renderTarget1;
+}
+assert.equal(ao.gtaoRenderTarget.texture.format,T.RedFormat);
+assert.equal(ao.pdRenderTarget.texture.format,T.RedFormat);
+assert(ao.pdMaterial.fragmentShader.includes('sampleTexel.rrr')&&ao.blendMaterial.fragmentShader.includes('texel.rrr'));
+chain.dispose();
+console.log('Passed WebGL single-draw accumulation, pixel ratio and single-channel occlusion.');

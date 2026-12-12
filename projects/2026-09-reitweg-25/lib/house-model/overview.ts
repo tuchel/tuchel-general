@@ -5,11 +5,11 @@ import * as T from 'three';
 // A hole even one cell wide keeps the whole object. No previous-frame depth.
 const W=192,H=112,margin=.015;
 type Face={points:T.Vector3[];normal:T.Vector3};
-const opaque=(m:T.Material)=>m.visible&&!m.transparent&&m.opacity===1&&!m.alphaTest&&m.depthWrite&&m.depthTest&&!m.clippingPlanes?.length&&
+const opaque=(m:T.Material)=>m.visible&&!m.transparent&&!m.alphaHash&&m.colorWrite&&m.opacity===1&&!m.alphaTest&&m.depthWrite&&m.depthTest&&!m.clippingPlanes?.length&&
  !m.polygonOffset&&!m.userData.water&&!(m as T.MeshStandardMaterial).alphaMap&&!(m as T.MeshPhysicalMaterial).transmission&&!(m as T.MeshStandardMaterial).displacementMap;
 function facesOf(mesh:T.Mesh){
  const faces:Face[]=[],g=mesh.geometry,index=g.index,a=g.attributes.position;
- if(Array.isArray(mesh.material)||!opaque(mesh.material)||!a||mesh instanceof T.InstancedMesh||g.drawRange.start||Number.isFinite(g.drawRange.count))return faces;
+ if(mesh.matrixWorld.determinant()<0||Array.isArray(mesh.material)||!opaque(mesh.material)||!a||mesh instanceof T.InstancedMesh||g.drawRange.start||Number.isFinite(g.drawRange.count))return faces;
  // Skip tiny props and dense meshes. Testing their triangles at setup would outweigh their coverage.
  if(a.count>5000)return faces;
  if(!g.boundingBox)g.computeBoundingBox();
@@ -40,26 +40,34 @@ function facesOf(mesh:T.Mesh){
  return faces;
 }
 
-export function overview(meshes:T.Mesh[]){
+export function overview(meshes:T.Mesh[],deferred=false){
  const cells=new Float32Array(W*H),vp=new T.Matrix4(),frustum=new T.Frustum(),eye=new T.Vector3(),v=new T.Vector3();
  const x=new Float64Array(4),y=new Float64Array(4),z=new Float64Array(4),lo=new Float64Array(H),hi=new Float64Array(H);
  const entries:{mesh:T.Mesh;box:T.Box3;world:T.Matrix4;faces:Face[];material:T.Material|T.Material[]}[]=[],hidden:T.Mesh[]=[];
- const add=()=>{
+ // At startup the viewer calls prepare in short slices. Unprocessed
+ // batches stay visible and cannot act as blockers until they are ready.
+ const prepare=(budget=Infinity)=>{
+  const end=performance.now()+budget;
   for(let i=entries.length;i<meshes.length;i++){
    const mesh=meshes[i];mesh.updateWorldMatrix(true,false);
    const g=mesh.geometry;if(!g.boundingBox)g.computeBoundingBox();
    const box=g.boundingBox!.clone().applyMatrix4(mesh.matrixWorld).expandByScalar(margin);
    entries.push({mesh,box,world:mesh.matrixWorld.clone(),faces:facesOf(mesh),material:mesh.material});
+   if(performance.now()>=end)return entries.length===meshes.length;
   }
+  return true;
  };
- add();
+ if(!deferred)prepare();
+ // WebGL maps depth to [-1,1], WebGPU to [0,1]. Parallel rays have
+ // a single facing direction even at the edge of a panned Model view.
+ let parallel=false,nearClip=0;
  const cover=(face:Face,side:T.Side)=>{
   const p=face.points,n=p.length;
-  const d=v.subVectors(eye,p[0]).dot(face.normal);
+  const d=(parallel?eye:v.subVectors(eye,p[0])).dot(face.normal);
   if(Math.abs(d)<.025||side===T.FrontSide&&d<0||side===T.BackSide&&d>0)return;
   let top=H,bottom=0;
   for(let i=0;i<n;i++){
-   v.copy(p[i]).applyMatrix4(vp);if(!(v.z>0&&v.z<1))return;
+   v.copy(p[i]).applyMatrix4(vp);if(!(v.z>nearClip&&v.z<1))return;
    x[i]=(1+v.x)*W/2;y[i]=(1+v.y)*H/2;z[i]=v.z;
    top=Math.min(top,y[i]);bottom=Math.max(bottom,y[i]);
   }
@@ -86,7 +94,7 @@ export function overview(meshes:T.Mesh[]){
   let l=W,r=0,t=H,u=0,near=1;
   for(let i=0;i<8;i++){
    v.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyMatrix4(vp);
-   if(!(v.z>0&&v.z<1))return false;
+   if(!(v.z>nearClip&&v.z<1))return false;
    const x=(1+v.x)*W/2,y=(1+v.y)*H/2;
    l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);u=Math.max(u,y);near=Math.min(near,v.z);
   }
@@ -98,18 +106,23 @@ export function overview(meshes:T.Mesh[]){
  const shown=(m:T.Object3D)=>{for(let o:T.Object3D|null=m;o;o=o.parent)if(!o.visible)return false;return true;};
  let skipped=0,triangles=0;
  return {
+  prepare,
   get skipped(){return skipped;},get triangles(){return triangles;},
-  draw(camera:T.PerspectiveCamera,render:()=>void){
+  draw(camera:T.PerspectiveCamera|T.OrthographicCamera,render:()=>void){
    camera.updateMatrixWorld();vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
-   frustum.setFromProjectionMatrix(vp,camera.coordinateSystem);eye.setFromMatrixPosition(camera.matrixWorld);
-   cells.fill(1);add();skipped=triangles=0;
+   frustum.setFromProjectionMatrix(vp,camera.coordinateSystem);
+   nearClip=camera.coordinateSystem===T.WebGLCoordinateSystem?-1:0;
+   parallel=camera instanceof T.OrthographicCamera;
+   if(parallel)eye.setFromMatrixColumn(camera.matrixWorld,2).normalize();else eye.setFromMatrixPosition(camera.matrixWorld);
+   if(!deferred&&entries.length<meshes.length)prepare();
+   cells.fill(1);skipped=triangles=0;
    for(const {mesh,material,faces,world} of entries){
     if(!faces.length||mesh.material!==material||Array.isArray(material)||!opaque(material)||!mesh.layers.test(camera.layers)||!shown(mesh)||!world.equals(mesh.matrixWorld))continue;
     for(const face of faces)cover(face,material.side);
    }
    try{
     for(const {mesh,world,box} of entries){
-     if(!mesh.visible||!world.equals(mesh.matrixWorld)||!blocked(box)||!shown(mesh))continue;
+     if(!mesh.visible||!mesh.layers.test(camera.layers)||!world.equals(mesh.matrixWorld)||!shown(mesh)||!blocked(box))continue;
      if(!mesh.frustumCulled||frustum.intersectsObject(mesh)){skipped++;triangles+=(mesh.geometry.index?.count??mesh.geometry.attributes.position.count)/3;}
      hidden.push(mesh);mesh.visible=false;
     }

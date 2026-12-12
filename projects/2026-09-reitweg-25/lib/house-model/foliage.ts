@@ -456,8 +456,39 @@ export function seasonTrees(root:T.Object3D,materials:FoliageMaterials,day:numbe
   });
  });
 }
+// On WebGL the wind phase comes from world position, so we can pack
+// bark and crowns independently. The shadow callbacks still draw the entire
+// array. Keep the original order in the visible prefix and every omitted
+// instance in the tail. WebGPU uses the instance number for wind instead.
+const tightOrder:number[]=[],omitted:number[]=[];
+const localClip=new T.Frustum(),localProjection=new T.Matrix4(),partMatrix=new T.Matrix4(),partBounds=new T.Box3();
+function visibleParts(set:TreeSet,mesh:T.InstancedMesh,order:number[],drawn:number,camera:T.Camera){
+ const geometry=mesh.geometry;
+ if(!geometry.boundingBox)geometry.computeBoundingBox();
+ partBounds.copy(geometry.boundingBox!).expandByScalar(.11);
+ tightOrder.length=omitted.length=0;
+ for(let i=0;i<drawn;i++){
+  const j=order[i];
+  // If the centre is on screen there is no need for the more expensive
+  // bounds test. Keeping an uncertain instance is always safe.
+  if(frusta[0].containsPoint(set.centres[j])){tightOrder.push(j);continue;}
+  partMatrix.multiplyMatrices(mesh.matrixWorld,set.matrices[j]);
+  localClip.setFromProjectionMatrix(localProjection.multiplyMatrices(viewProjection,partMatrix),camera.coordinateSystem);
+  (localClip.intersectsBox(partBounds)?tightOrder:omitted).push(j);
+ }
+ const kept=tightOrder.length;
+ if(kept!==drawn){
+  tightOrder.push(...omitted);
+  for(let i=drawn;i<order.length;i++)tightOrder.push(order[i]);
+ }
+ return kept;
+}
 /** Writes each draw's instances in `order`, the drawn ones first; uploads only when the order changed. */
-function arrange(set:TreeSet,mesh:T.InstancedMesh,order:number[],drawn:number){
+function arrange(set:TreeSet,mesh:T.InstancedMesh,order:number[],drawn:number,tight?:T.Camera){
+ if(tight&&drawn){
+  const kept=visibleParts(set,mesh,order,drawn,tight);
+  if(kept!==drawn){order=tightOrder;drawn=kept;}
+ }
  const previous=set.order.get(mesh);mesh.userData.drawn=drawn;mesh.count=drawn;
  // An instanced mesh of none still costs a draw; one that casts shadows is needed for them (drawnCount).
  if(!mesh.castShadow)mesh.visible=drawn>0&&mesh.userData.shown!==false;
@@ -495,7 +526,7 @@ export function treeBoxes(root:T.Object3D){
  * pixels, seen from `eye`'s camera with `pixel` radians a pixel, are drawn as their leaf-card crowns. `hidden`: trees
  * known to be out of the first camera's sight (tree-occlusion.ts) are left out unless another camera sees them. Shadows
  * still come from every tree (drawnCount). Returns how many trees are drawn, and how, and how many `hidden` left out. */
-export function drawTrees(root:T.Object3D,cameras:T.Camera[],pixel:number,eye:T.Camera,hidden?:(set:object,index:number)=>boolean){
+export function drawTrees(root:T.Object3D,cameras:T.Camera[],pixel:number,eye:T.Camera,hidden?:(set:object,index:number)=>boolean,trimWebGL=false){
  // Tree stands are fixed at construction. Seasons and camera changes mutate the sets in place.
  let sets=treeLists.get(root);
  if(!sets){sets=[];root.traverse(o=>{if(o.userData.treeSets)sets!.push(...o.userData.treeSets);});treeLists.set(root,sets);}
@@ -504,6 +535,7 @@ export function drawTrees(root:T.Object3D,cameras:T.Camera[],pixel:number,eye:T.
   (frusta[i]??=new T.Frustum()).setFromProjectionMatrix(viewProjection.multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse),c.coordinateSystem);
  });
  eye.getWorldPosition(from);
+ const tight=trimWebGL&&cameras.length===1?cameras[0]:undefined;
  let drawn=0,farDrawn=0,lodDrawn=0,left=0;
  for(const set of sets){
    near.length=close.length=edged.length=far.length=rest.length=0;
@@ -520,11 +552,11 @@ export function drawTrees(root:T.Object3D,cameras:T.Camera[],pixel:number,eye:T.
    // The plain modelled leaves leave out the trees drawn close; every other part of a modelled tree is drawn for all.
    const full=near.length+close.length+edged.length;
    sequence(near,close,edged,far);
-   for(const c of set.crowns)arrange(set,c,order,c===set.solid?near.length:full);
-   arrange(set,set.bark,order,full+far.length);
-   if(set.close)arrange(set,set.close,sequence(close,near,edged,far),close.length);
-   if(set.edged)arrange(set,set.edged,sequence(edged,near,close,far),edged.length);
-   if(set.lod){sequence(far,near,close,edged);for(const c of set.lod)arrange(set,c,order,far.length);}
+   for(const c of set.crowns)arrange(set,c,order,c===set.solid?near.length:full,tight);
+   arrange(set,set.bark,order,full+far.length,tight);
+   if(set.close)arrange(set,set.close,sequence(close,near,edged,far),close.length,tight);
+   if(set.edged)arrange(set,set.edged,sequence(edged,near,close,far),edged.length,tight);
+   if(set.lod){sequence(far,near,close,edged);for(const c of set.lod)arrange(set,c,order,far.length,tight);}
    drawn+=full+far.length;lodDrawn+=far.length;if(!set.lod)farDrawn+=near.length;
  }
  return {drawn,farDrawn,lod:lodDrawn,hidden:left};
