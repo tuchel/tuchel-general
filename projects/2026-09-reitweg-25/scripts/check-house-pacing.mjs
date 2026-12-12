@@ -12,9 +12,8 @@ const viewer=fs.readFileSync('lib/house-model/viewer.ts','utf8');
 // wait while away.
 assert(/addEventListener\('blur',away\)/.test(viewer)&&/addEventListener\('focus',back\)/.test(viewer),'focus is followed');
 assert(/!interfaceOpen&&!elsewhere&&now-lastChange>LIVE_TRACE\.rest/.test(viewer),'tracing waits while away');
-assert(/if\(!elsewhere&&!orbiting\)\{if\(bake&&baked\('sky bake',\(\)=>bake\.update\(calm\?SKY_BAKE\.resting:SKY_BAKE\.moving\)\)\)relit\(\);if\(bounce&&baked\('bounce bake',\(\)=>bounce\.update\(\)\)\)relit\(\);\}/.test(viewer),'bakes wait during aerial navigation and while away');
-
-assert(viewer.includes('!elsewhere&&!orbiting&&(calm||probes.near(rig.camera))'),'room reflections leave orbit frames free');
+assert(viewer.includes('background=!elsewhere&&!orbiting&&!budget.busy')&&viewer.includes("if(background){\n   if(bake&&baked('sky bake'")&&viewer.includes("if(bounce&&baked('bounce bake'")&&viewer.includes('budget.submitted(queue())'),'bakes yield to navigation and the work already submitted');
+assert(viewer.includes('probes.baking&&background&&!skyWork&&(calm||probes.near(rig.camera))'),'sky and room reflections take turns');
 assert(viewer.includes('await waitForOrbit()')&&viewer.includes('paceOrbit(controls)'),'warmup yields to orbit gestures');
 // 2. After a renovation, floor or sun change the sky light re-bakes. A resting view draws once and waits for it rather
 // than refining frames the bake will replace; the bake takes more directions a frame at rest than in motion; and when a

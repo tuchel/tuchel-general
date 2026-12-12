@@ -11,7 +11,7 @@ assert(/const built=gpu\?forWebGPU\(chosen,new URLSearchParams\(window\.location
 // Extreme on a computer is drawn by it wherever the browser gives a WebGPU adapter; `?renderer=webgl` keeps WebGL there,
 // a browser without an adapter gets WebGL, and a WebGPU viewer that fails starts again on WebGL at the same preset.
 assert(page.includes("const asked=new URLSearchParams(window.location.search).get('renderer'),own=asked!=='webgpu'&&asked!=='webgl'&&quality==='extreme'&&computer&&!plain;")&&/const webgpu=asked==='webgpu'\|\|own\?await Promise\.all\(\[import\('three\/webgpu'\),import\('three\/tsl'\),import\('three\/addons\/objects\/SkyMesh\.js'\),/.test(page),'chosen for Extreme');
-assert(page.includes('.then(([gpu,tsl,{SkyMesh},{ao},{bloom},adapter])=>own&&!adapter?undefined:({')&&page.includes('if(drawn&&own){setPlain(true);setReady(false);return;}')&&page.includes('},[quality,plain,computer,smooth]);'),'with WebGL to fall back on');
+assert(page.includes('.then(([gpu,tsl,{SkyMesh},{ao},{bloom},adapter])=>own&&!adapter?undefined:({')&&page.includes('if(drawn&&own){setPlain(true);setReady(false);return;}')&&page.includes('},[quality,plain,computer,session]);'),'with WebGL to fall back on');
 // It has no device until `init` resolves: sky light and the first frame wait for it, and the canvas says which backend
 // it runs on.
 assert(/const device=gpu\?\(renderer as unknown as \{init\(\):Promise<unknown>\}\)\.init\(\)\.then\(\(\)=>\{canvas\.dataset\.renderer=/.test(viewer));
@@ -253,7 +253,7 @@ assert(chain.includes('carries:(camera:T.Camera,generation:number)=>!!light&&lig
 // rest. Still one to ask for (`&try=crisp`) until it has been judged by eye.
 {const chain=fs.readFileSync('lib/house-model/post-gpu.ts','utf8'),view=fs.readFileSync('lib/house-model/viewer.ts','utf8'),temporal=fs.readFileSync('lib/house-model/temporal.ts','utf8');
  assert(/extreme:\{[^\n]*crisp:true/.test(tierCode)&&/detailed:\{[^\n]*crisp:false/.test(tierCode)&&/PHONE_EXTREME=\{[^\n]*crisp:false/.test(tierCode)&&/WEBGPU_PENDING=\[[^\]]*'crisp'/.test(tierCode),'a part of Extreme, to ask for');
- assert(/export const CRISP=\{amount:[\d.]+\}/.test(temporal)&&view.includes('crisp:tier.crisp')&&chain.includes('clamp(c.add(c.mul(4).sub(n).sub(s).sub(w).sub(e).mul(crisp)),min(c,min(min(n,s),min(w,e))),max(c,max(max(n,s),max(w,e))))')&&chain.includes('if(crisp)crisp.value=rest?0:CRISP.amount*Math.min(1,2*(1-drawnAt));'),'sharpened within its neighbours, in motion only');}
+ assert(/export const CRISP=\{amount:[\d.]+\}/.test(temporal)&&view.includes('crisp:tier.crisp')&&chain.includes('clamp(c.add(c.mul(4).sub(n).sub(s).sub(w).sub(e).mul(crisp)),min(c,min(min(n,s),min(w,e))),max(c,max(max(n,s),max(w,e))))')&&chain.includes('if(crisp)crisp.value=rest||options.sharpen?.()===false?0:CRISP.amount*Math.min(1,2*(1-drawnAt));'),'sharpened within its neighbours, in motion only');}
 // The moving trace is 224 by 140: its light is read broadly, so more paths added little, and on an M3 Max it then costs
 // 2.5 ms a frame, not 5. Its 16 taps shift by a pixel from row to row and column to column, so that neighbouring
 // pixels do not read separate sets of the sample (a grid showed).

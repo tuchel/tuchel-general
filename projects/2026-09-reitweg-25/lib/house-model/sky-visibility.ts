@@ -1,3 +1,4 @@
+import {packedRows} from './sky-cache';
 import * as T from 'three';
 import {lightingGeometry} from './mesh-storage';
 import {addShaderFeature,after,materialsOf} from './shader-features';
@@ -69,9 +70,9 @@ export function bakeSkyVisibility(renderer:T.WebGLRenderer,occluders:T.Mesh[],re
  }
  const grid=new T.BufferGeometry();grid.setAttribute('position',new T.BufferAttribute(probes,3));grid.setAttribute('cell',new T.BufferAttribute(cells,2));
  // Only depth is read; the colour layer is one byte a texel.
- const depth=gpu?new T.RenderTarget(MAP,MAP,{depthTexture:new T.DepthTexture(MAP,MAP,T.FloatType)}) as unknown as T.WebGLRenderTarget:new T.WebGLRenderTarget(MAP,MAP,{format:T.RedFormat,depthTexture:new T.DepthTexture(MAP,MAP,T.FloatType)});
+ const depth=gpu?new T.RenderTarget(MAP,MAP,{format:T.RedFormat,depthTexture:new T.DepthTexture(MAP,MAP,T.FloatType)}) as unknown as T.WebGLRenderTarget:new T.WebGLRenderTarget(MAP,MAP,{format:T.RedFormat,depthTexture:new T.DepthTexture(MAP,MAP,T.FloatType)});
  const extent=size.length()/2+1,eye=new T.OrthographicCamera(-extent,extent,extent,-extent,1,extent*2+60);eye.layers.set(2);
- const center=BOX.getCenter(new T.Vector3()),blocker=new T.MeshBasicMaterial({colorWrite:false,side:T.DoubleSide});
+ const center=BOX.getCenter(new T.Vector3()),blocker=new T.MeshBasicMaterial({colorWrite:false,side:T.DoubleSide,blending:T.NoBlending});
  const blend={blending:T.CustomBlending,blendEquation:T.AddEquation,blendSrc:T.OneFactor,blendDst:T.OneFactor,blendEquationAlpha:T.AddEquation,blendSrcAlpha:T.OneFactor,blendDstAlpha:T.OneFactor,depthTest:false,depthWrite:false} as const;
  // The same gathering as nodes. That renderer's rows run top down and its depth from 0 to 1, so a probe's row and its
  // place in the depth map are turned over and its depth is read as it is.
@@ -233,23 +234,48 @@ export function bakeSkyVisibility(renderer:T.WebGLRenderer,occluders:T.Mesh[],re
  const shown=(o:T.Object3D)=>{for(let a:T.Object3D|null=o;a;a=a.parent)if(!a.visible)return false;return true;};
  // The two existing render targets double as a two-state cache. Never reuse a partially drawn atlas,
  // or install a worker reply belonging to a different floor. Geometry is static across visibility changes.
- type Entry={key:string;reach?:Uint8Array;complete:boolean};
+ type Entry={key:string;reach?:Uint8Array;complete:boolean;atlas?:Uint16Array;save?:boolean};
  const cache:(Entry|undefined)[]=[];
  let current:Entry|undefined,geometryKey='',linkedLate=false;
  const install=(entry:Entry)=>{
   if(entry.reach){links.image.data=entry.reach;links.needsUpdate=true;}
   uniforms.uSkyLinked.value=entry.reach?1:0;
  };
+ // Snapshot only a completed bake, outside the camera pass. The
+ // asynchronous read may finish after the next renovation or disposal.
+ const persist=(entry:Entry)=>{
+  if(!entry.save||!entry.complete||!renderer.readRenderTargetPixelsAsync)return;
+  entry.save=false;
+  const index=cache.indexOf(entry),at=job;
+  if(index<0)return;
+  const w=nx,h=nz*ny;
+  const copy=async()=>{
+   const target=volumes[index];
+   const values=gpu?await (renderer as any).readRenderTargetPixelsAsync(target,0,0,w,h):
+    await renderer.readRenderTargetPixelsAsync(target,0,0,w,h,new Uint16Array(w*h*4));
+   if(at!==job||!(values instanceof Uint16Array))return;
+   const volume=packedRows(values,w,h);
+   if(!volume||!volume.some(x=>x!==0))return;
+   linker?.postMessage({kind:'volume',volume,job},[volume.buffer]);
+  };
+  void copy().catch(()=>{});
+ };
  const relink=()=>{
   if(!linker){
-   linked=[...linkable,...panes];
+   linked=[...linkable,...panes,...occluders.filter(o=>!solid(o))];
    const {positions,batch,indices}=lightingGeometry(linked,true);
    const linkGrid:LinkGrid={min:BOX.min.toArray() as [number,number,number],cell:CELL,nx,ny,nz};
    linker=new Worker(new URL('./sky-links.worker.ts',import.meta.url),{type:'module'});
-   linker.postMessage({kind:'init',positions,batch,indices,grid:linkGrid,panes:linkable.length},[positions.buffer,batch.buffer,indices!.buffer]);
-   linker.onmessage=({data}:MessageEvent<{kind:'reach';job:number;reach:Uint8Array}>)=>{
+   // All inputs to the directional visibility bake are fixed for
+   // these static batches. Keep API conventions and shader revisions apart.
+   const recipe=linked.every(o=>!o.geometry.drawRange.start&&!Number.isFinite(o.geometry.drawRange.count))?
+    ['sky-1',gpu?'webgpu':'webgl',MAP,DIRECTIONS].join('-'):'';
+   linker.postMessage({kind:'init',positions,batch,indices,grid:linkGrid,panes:linkable.length,end:linkable.length+panes.length,recipe},[positions.buffer,batch.buffer,indices!.buffer]);
+   linker.onmessage=({data}:MessageEvent<{kind:'reach';job:number;reach:Uint8Array;cacheable?:boolean;volume?:Uint16Array}>)=>{
     if(data.job!==job||!current)return;
-    current.reach=data.reach;
+    current.reach=data.reach;current.save=data.cacheable;
+    if(!current.complete)current.atlas=data.volume;
+    persist(current);
     if(current.complete){install(current);linkedLate=true;}
    };
   }
@@ -305,12 +331,23 @@ export function bakeSkyVisibility(renderer:T.WebGLRenderer,occluders:T.Mesh[],re
   update:(count=SKY_BAKE.moving)=>{
    if(step<0){const changed=linkedLate;linkedLate=false;return changed;}
    // Retain the smaller per-frame direction budget on WebGPU.
-   run(gpu?Math.max(1,Math.round(count/3)):count);
+   const saved=current?.atlas;
+   if(current&&saved){
+    current.atlas=undefined;
+    const source=new T.DataTexture(saved as Uint16Array<ArrayBuffer>,nx,nz*ny,T.RGBAFormat,T.HalfFloatType);
+    source.needsUpdate=true;
+    try{
+     renderer.initRenderTarget(volumes[write]);
+     renderer.copyTextureToTexture(source,volumes[write].texture);
+     step=DIRECTIONS;
+    }catch{step=0;}finally{source.dispose();}
+   }
+   if(step<DIRECTIONS)run(gpu?Math.max(1,Math.round(count/3)):count);
    if(step<DIRECTIONS)return false;
    const entry=cache[write];if(!entry){step=-1;return false;}
-   entry.complete=true;install(entry);
+   entry.complete=true;install(entry);persist(entry);
    uniforms.uSkyVolume.value=volumes[write].texture;uniforms.uSkyReady.value=1;write=1-write;step=-1;return true;
   },
-  dispose:()=>{linker?.terminate();links.dispose();volumes.forEach(v=>v.dispose());depth.dispose();grid.dispose();accumulate.dispose();blocker.dispose();},
+  dispose:()=>{++job;linker?.terminate();links.dispose();volumes.forEach(v=>v.dispose());depth.dispose();grid.dispose();accumulate.dispose();blocker.dispose();},
  };
 }

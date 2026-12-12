@@ -2,10 +2,12 @@ import * as T from 'three';
 
 /** A transient draw for the main camera. The canonical draws remain available to the mirror,
  * room probes, picking, export and tracing. Shadow casters must never use this shortcut. */
-export function meadowView(root:T.Object3D,gpu:boolean){
+export function meadowView(root:T.Object3D,gpu:boolean,clusters=false){
  const frustum=new T.Frustum(),projection=new T.Matrix4();
  const draws:ReturnType<typeof prepare>[]=[];
- function prepare(source:T.InstancedMesh){
+ let blocked:((box:T.Box3)=>boolean)|undefined;
+ function prepare(source:T.InstancedMesh,extra:boolean){
+  const spacing=extra?1:3;
   const count=source.count,geometry=gpu?source.geometry.clone():source.geometry;
   const mesh=new T.InstancedMesh(geometry,source.material,count);
   mesh.name=source.name;mesh.receiveShadow=source.receiveShadow;mesh.frustumCulled=false;
@@ -14,7 +16,7 @@ export function meadowView(root:T.Object3D,gpu:boolean){
   // WebGPU's breeze uses the original instance number. Keep it stable when packing a subset.
   const ids=new T.InstancedBufferAttribute(Float32Array.from({length:source.instanceMatrix.count},(_,i)=>i),1);
   if(gpu){
-   if(!source.geometry.hasAttribute('plantNumber'))source.geometry.setAttribute('plantNumber',ids.clone());
+   if((source.geometry.getAttribute('plantNumber')?.count??0)<ids.count)source.geometry.setAttribute('plantNumber',ids.clone());
    geometry.setAttribute('plantNumber',ids);
   }
   const local=new T.Box3().setFromBufferAttribute(geometry.attributes.position as T.BufferAttribute).expandByScalar(.13);
@@ -28,14 +30,14 @@ export function meadowView(root:T.Object3D,gpu:boolean){
     if(m.elements[0]===0&&m.elements[1]===0&&m.elements[2]===0){binOf[i]=-1;continue;}
     m.premultiply(world);
     bounds.copy(local).applyMatrix4(m).expandByScalar(.02).getCenter(centre);
-    const key=Math.floor(centre.x/3)+','+Math.floor(centre.z/3);
+    const key=Math.floor(centre.x/spacing)+','+Math.floor(centre.z/spacing);
     let bin=lookup.get(key);
     if(bin===undefined){bin=bins.length;bins.push({box:new T.Box3(),shown:false});lookup.set(key,bin);}
     bins[bin].box.union(bounds);binOf[i]=bin;
    }
   };
   const show=()=>{
-   if(!source.visible||!source.parent||source.castShadow||source.count!==count)return;
+   if(!source.visible||!source.parent||extra&&!blocked||source.count!==count)return;
    for(let p:T.Object3D|null=source.parent;p;p=p.parent)if(!p.visible)return;
    source.updateWorldMatrix(true,false);
    let changed=version!==source.instanceMatrix.version||!world.equals(source.matrixWorld);
@@ -43,7 +45,7 @@ export function meadowView(root:T.Object3D,gpu:boolean){
    if(source.instanceColor&&source.instanceColor.version!==colour){colour=source.instanceColor.version;changed=true;}
    let any=false;
    for(const bin of bins){
-    const visible=frustum.intersectsBox(bin.box);
+    const visible=frustum.intersectsBox(bin.box)&&!blocked?.(bin.box);
     if(bin.shown!==visible){changed=true;bin.shown=visible;}
     any||=visible;
    }
@@ -70,13 +72,21 @@ export function meadowView(root:T.Object3D,gpu:boolean){
   const restore=()=>{if(swapped){mesh.removeFromParent();source.visible=true;swapped=false;}};
   return {show,restore,dispose:()=>{mesh.dispose();if(gpu)geometry.dispose();}};
  }
- root.traverse(o=>{if(o instanceof T.InstancedMesh&&!o.castShadow&&(o.name==='meadow-grass'||o.name==='meadow-flowers'))draws.push(prepare(o));});
+ // Shadow casters may only be narrowed inside a camera-only scope.
+ // Preserve the original plant numbers for WebGPU wind and the source
+ // matrices for the next shadow, export or picking pass.
+ root.traverse(o=>{
+  if(!(o instanceof T.InstancedMesh))return;
+  if(!o.castShadow&&(o.name==='meadow-grass'||o.name==='meadow-flowers'))draws.push(prepare(o,false));
+  else if(clusters&&/^(entrance-arching-ornamental-grasses|garage-bed-grasses|fountain-grass(-plumes)?|tree-crown|.*cobbles)$/.test(o.name))draws.push(prepare(o,true));
+ });
  return {
-  draw(camera:T.Camera,render:()=>void){
+  draw(camera:T.Camera,render:()=>void,hidden?:(box:T.Box3)=>boolean){
+   blocked=hidden;
    camera.updateMatrixWorld();
    frustum.setFromProjectionMatrix(projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse),camera.coordinateSystem);
    try{for(const d of draws)d.show();render();}
-   finally{for(const d of draws)d.restore();}
+   finally{blocked=undefined;for(const d of draws)d.restore();}
   },
   dispose(){for(const d of draws)d.dispose();},
  };

@@ -139,3 +139,20 @@ assert.equal(ao.pdRenderTarget.texture.format,T.RedFormat);
 assert(ao.pdMaterial.fragmentShader.includes('sampleTexel.rrr')&&ao.blendMaterial.fragmentShader.includes('texel.rrr'));
 chain.dispose();
 console.log('Passed WebGL single-draw accumulation, pixel ratio and single-channel occlusion.');
+{
+ const blocker=box(8,8,.4,0,0,4),car=box(2,1,2,0,0,0);
+ const view=overview([blocker,car]);view.focus([car]);
+ eye.position.set(0,0,12);eye.lookAt(0,0,0);
+ view.draw(eye,()=>{
+  assert(!car.visible);
+  assert(view.blocked(car.geometry.boundingBox));
+  const {data,width,height}=view.pyramid();
+  assert.equal(data.length,width*height*1.25);
+  for(let j=0;j<height;j+=2)for(let i=0;i<width;i+=2){
+   const a=j*width+i;
+   assert.equal(data[width*height+a/4+i/4],Math.max(data[a],data[a+1],data[a+width],data[a+width+1]));
+  }
+ });
+ blocker.visible=false;
+ view.draw(eye,()=>{assert(car.visible);assert(!view.blocked(car.geometry.boundingBox));});
+}

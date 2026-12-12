@@ -11,6 +11,7 @@ import {viewpoints,regions,sourceNotes,photoChecks,planPoint,UPPER_PLAN_X_OFFSET
 import {interiorRooms} from '@/lib/house-model/interior-data';
 import {clockLabel,initialSunStudy,sunStudyReading} from '@/lib/house-model/sun-position';
 import {snowOn} from '@/lib/house-model/snow-season';
+import {rendererSession} from '@/lib/house-model/frame-resources';
 import {detectQuality,qualityFromParam,isPhone,tiers,type Quality} from '@/lib/house-model/device-tier';
 import {PHOTO_LIMIT} from '@/lib/house-model/photo-size';
 import type {HouseViewer} from '@/lib/house-model/viewer';
@@ -38,6 +39,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  });
  // Smooth motion: Extreme's moving frames at a fixed half size (device-tier.ts, SMOOTH_MOTION), unless turned off (`&motion=steered`).
  const [smooth,setSmooth]=useState(()=>typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('motion')!=='steered');
+ const currentSmooth=useRef(smooth),[session]=useState(rendererSession);
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false),[plain,setPlain]=useState(false),[materials,setMaterials]=useState<'loading'|'ready'>('ready');
  // The preset that could not run here, when the model dropped to a lighter one.
  const [fellBack,setFellBack]=useState<Quality|false>(false);
@@ -78,7 +80,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   }
   viewer.view(v as Viewpoint|Place,instant);
  };
- // One viewer per detail setting; the camera carries over when the preset changes.
+ // Keep the WebGL context across compatible preset changes. Motion changes stay in the viewer.
  useEffect(()=>{
   let cancelled=false;
   // Detailed can ask more of the graphics memory than a phone browser gives a page; Balanced is the same scene, lighter.
@@ -106,18 +108,21 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
    drawn=!!webgpu;
    try{
     api.current=createHouseViewer(host.current,{
-     quality,extremeOnPhone:quality==='extreme'&&!computer,smooth,cars,webgpu,onSelect:r=>{setRegion(r);setPanel(null);},onReady:()=>setReady(true),onError:fail,onCapture:setCapture,onMaterials:setMaterials,
+     quality,extremeOnPhone:quality==='extreme'&&!computer,smooth:currentSmooth.current,session,cars,webgpu,onSelect:r=>{setRegion(r);setPanel(null);},onReady:()=>setReady(true),onError:fail,onCapture:setCapture,onMaterials:setMaterials,
      onWander:setWandered,onHeading:deg=>{if(compass.current)compass.current.style.transform=`rotate(${deg}deg)`;},
      onRequest:()=>{const next=levelRef.current==='exterior'?'courtyard':'top';setView(next);setRegion(null);api.current?.view(next);},
     });
-    if(saved.current&&quality!=='model'&&tiers[quality])api.current.restore(saved.current);
    }catch(error){console.warn('3D model',error);fail();}
   }).catch(()=>{if(!cancelled)setFailed(true);});
   return()=>{cancelled=true;api.current?.dispose();api.current=null;};
   // The viewer is rebuilt only for a new preset.
- },[quality,plain,computer,smooth]);
+ },[quality,plain,computer,session]);
+ useEffect(()=>()=>session.dispose(),[session]);
  // Keep the viewer in step with React state once it is ready (also after a rebuild).
- useEffect(()=>{if(!ready)return;const v=api.current;if(!v)return;v.setLevel(level);v.setRenovations(changes);v.setSun({enabled:true,...sun});if(view)apply(view,true);
+ useEffect(()=>{if(!ready)return;const v=api.current;if(!v)return;v.setLevel(level);v.setRenovations(changes);v.setSun({enabled:true,...sun});
+  if(saved.current)v.restore(saved.current);
+  else if(view)apply(view,true);
+  saved.current=null;
   // eslint-disable-next-line react-hooks/exhaustive-deps
  },[ready]);
  useEffect(()=>{if(ready)api.current?.setRenovations(changes);},[ready,changes]);
@@ -158,12 +163,12 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   setLevel('ground');api.current?.setLevel('ground');setView(null);api.current?.focus(r.center[0],r.center[1],.5,r.span);
  };
  const chooseQuality=(q:Quality)=>{
-  if(q===quality)return;saved.current=api.current?.snapshot()??null;setCapture(initialCapture);setReady(false);setFailed(false);setFellBack(false);setQuality(q);
+  if(q===quality)return;saved.current=q!=='model'&&quality!=='model'&&!api.current?.eyeLevel?api.current?.snapshot()??null:null;setCapture(initialCapture);setReady(false);setFailed(false);setFellBack(false);setQuality(q);
   // A phone's Extreme is not kept in the address: opened again, or reloaded by a browser short of memory, the page starts in the phone's own setting.
   const url=new URL(window.location.href);if(q===detected||(q==='extreme'&&!computer))url.searchParams.delete('quality');else url.searchParams.set('quality',q);window.history.replaceState(null,'',url);
  };
  const chooseSmooth=(on:boolean)=>{
-  saved.current=api.current?.snapshot()??null;setCapture(initialCapture);setReady(false);setSmooth(on);
+  currentSmooth.current=on;api.current?.setSmooth(on);setSmooth(on);
   const url=new URL(window.location.href);if(on)url.searchParams.delete('motion');else url.searchParams.set('motion','steered');window.history.replaceState(null,'',url);
  };
  // A lost 3D view can refuse to restart inside the same page, so a reload loads the page afresh, keeping the renovations.

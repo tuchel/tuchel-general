@@ -80,14 +80,14 @@ export function motionStats(){
 // This bounded record is available on the debug canvas for repeatable
 // orbit tests. Count allocations between submissions, including background
 // work. The memory estimate covers only resources tracked by Three.
-type Frame={input?:number;submitted:number;moving:boolean;textureCreates:number;bufferCreates:number;bytes?:number};
+type Frame={input?:number;latestInput?:number;afterTrace:boolean;submitted:number;moving:boolean;textureCreates:number;bufferCreates:number;bytes?:number};
 function frameLog(renderer:T.WebGLRenderer){
  const canvas=renderer.domElement as HTMLCanvasElement&{perfFrames?:Frame[]},log:Frame[]=[];
  canvas.perfFrames=log;
  const info=renderer.info as unknown as Record<string,(resource:unknown)=>void>;
  const memory=renderer.info.memory as {total?:number;programs?:number}|undefined;
  const restore:(()=>void)[]=[];
- let input:number|undefined,textureCreates=0,bufferCreates=0;
+ let input:number|undefined,latestInput:number|undefined,afterTrace=false,textureCreates=0,bufferCreates=0;
  for(const key of ['createTexture','createAttribute','createIndexAttribute','createStorageAttribute','createIndirectStorageAttribute','createReadbackBuffer','createUniformBuffer']){
   const record=info[key];if(!record)continue;
   info[key]=function(resource){
@@ -96,16 +96,22 @@ function frameLog(renderer:T.WebGLRenderer){
   };
   restore.push(()=>{info[key]=record;});
  }
- const mark=(e:Event)=>{if(e.type!=='pointermove'||(e as PointerEvent).buttons)input??=e.timeStamp;};
+ const mark=(e:Event)=>{
+  if(e.type==='pointermove'&&!(e as PointerEvent).buttons)return;
+  input??=e.timeStamp;latestInput=e.timeStamp;
+  if(canvas.dataset.trace&&canvas.dataset.trace!=='live')afterTrace=true;
+ };
  for(const name of ['keydown','wheel','pointermove']){
   canvas.addEventListener?.(name,mark,{capture:true,passive:true});
   restore.push(()=>canvas.removeEventListener?.(name,mark,true));
  }
  return {
   submit(submitted:number,moving:boolean){
-   log.push({input,submitted,moving,textureCreates,bufferCreates,bytes:memory?.total});
+   log.push({input,latestInput,afterTrace,submitted,moving,textureCreates,bufferCreates,bytes:memory?.total});
    if(log.length>240)log.shift();
-   input=undefined;textureCreates=bufferCreates=0;
+   // Keep the first drag after tracing separate from steady movement.
+   if(input!==undefined&&afterTrace)canvas.dataset.afterTraceMs=String(submitted-input);
+   input=latestInput=undefined;afterTrace=false;textureCreates=bufferCreates=0;
   },
   memory,
   dispose(){for(const undo of restore)undo();delete canvas.perfFrames;}

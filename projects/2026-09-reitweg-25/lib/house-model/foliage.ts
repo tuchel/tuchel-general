@@ -501,6 +501,7 @@ function arrange(set:TreeSet,mesh:T.InstancedMesh,order:number[],drawn:number,ti
  mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
 }
 const sphere=new T.Sphere(),viewProjection=new T.Matrix4();
+const clusteredCrowns=new WeakMap<TreeSet,Uint8Array>();
 const treeLists=new WeakMap<T.Object3D,TreeSet[]>(),frusta:T.Frustum[]=[];
 const from=new T.Vector3(),near:number[]=[],close:number[]=[],edged:number[]=[],far:number[]=[],rest:number[]=[],order:number[]=[];
 function sequence(a:number[],b:number[],c:number[],d:number[]){
@@ -526,7 +527,7 @@ export function treeBoxes(root:T.Object3D){
  * pixels, seen from `eye`'s camera with `pixel` radians a pixel, are drawn as their leaf-card crowns. `hidden`: trees
  * known to be out of the first camera's sight (tree-occlusion.ts) are left out unless another camera sees them. Shadows
  * still come from every tree (drawnCount). Returns how many trees are drawn, and how, and how many `hidden` left out. */
-export function drawTrees(root:T.Object3D,cameras:T.Camera[],pixel:number,eye:T.Camera,hidden?:(set:object,index:number)=>boolean,trimWebGL=false){
+export function drawTrees(root:T.Object3D,cameras:T.Camera[],pixel:number,eye:T.Camera,hidden?:(set:object,index:number)=>boolean,trimWebGL=false,clustered=false){
  // Tree stands are fixed at construction. Seasons and camera changes mutate the sets in place.
  let sets=treeLists.get(root);
  if(!sets){sets=[];root.traverse(o=>{if(o.userData.treeSets)sets!.push(...o.userData.treeSets);});treeLists.set(root,sets);}
@@ -540,13 +541,26 @@ export function drawTrees(root:T.Object3D,cameras:T.Camera[],pixel:number,eye:T.
  for(const set of sets){
    near.length=close.length=edged.length=far.length=rest.length=0;
    const fine=!!set.close&&!!(set.close.material as T.Material).userData.detailed;
+   // Optional coverage experiment. Reuse the lit, season-aware core and
+   // cards only while even the nearest blades are small. Keep both sides
+   // of the transition stable through small changes in distance.
+   let cards:Uint8Array|undefined;
+   if(clustered&&set.lod&&cameras.length===1){
+    cards=clusteredCrowns.get(set);
+    if(!cards){cards=new Uint8Array(set.matrices.length);clusteredCrowns.set(set,cards);}
+   }
    for(let i=0;i<set.matrices.length;i++){
     sphere.set(set.centres[i],set.radii[i]);
     let others=false;for(let j=1;j<cameras.length;j++)if(frusta[j].intersectsSphere(sphere)){others=true;break;}
     if(!others&&!frusta[0].intersectsSphere(sphere)){rest.push(i);continue;}
     if(!others&&hidden?.(set,i)){rest.push(i);left++;continue;}
     const size=set.leaf[i]/(set.origins[i].distanceTo(from)*pixel);
-    if(set.lod&&(set.bare||size<LEAF_PIXELS))far.push(i);else if(fine&&set.leaf[i]/(Math.max(.5,set.centres[i].distanceTo(from)-set.radii[i])*pixel)>=LEAF_EDGE)edged.push(i);else if(fine&&size>=LEAF_CLOSE)close.push(i);else near.push(i);
+    const nearest=fine||cards?set.leaf[i]/(Math.max(.5,set.centres[i].distanceTo(from)-set.radii[i])*pixel):Infinity;
+    if(cards)cards[i]=nearest<(cards[i]?4:3.5)?1:0;
+    if(set.lod&&(set.bare||size<LEAF_PIXELS||cards?.[i]))far.push(i);
+    else if(fine&&nearest>=LEAF_EDGE)edged.push(i);
+    else if(fine&&size>=LEAF_CLOSE)close.push(i);
+    else near.push(i);
    }
    // The outline goes by the nearest leaves, at the crown's near side: a view from under a tree is far from its foot.
    // The plain modelled leaves leave out the trees drawn close; every other part of a modelled tree is drawn for all.

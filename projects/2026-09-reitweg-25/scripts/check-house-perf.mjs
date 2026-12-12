@@ -79,15 +79,21 @@ const createTexture=function(){this.memory.total+=4096;};
 const info={...renderer.info,memory:{total:0},createTexture};
 const monitored=createPerfReadout({...renderer,info,domElement:canvas},{appendChild(){}},{quality:'extreme',motionScale:.5});
 const input=new Event('wheel');
+canvas.dataset.trace='128';
 canvas.dispatchEvent(input);
+const last=new Event('wheel');canvas.dispatchEvent(last);
+canvas.dataset.trace='live';
 for(let i=0;i<241;i++){
  monitored.begin();info.createTexture();monitored.time('render',()=>{});monitored.end(true);
  if(!i){
   const f=canvas.perfFrames[0];assert(f.input===input.timeStamp&&f.submitted>=f.input);
+  assert(f.afterTrace);assert.equal(f.latestInput,last.timeStamp);
+  assert.equal(+canvas.dataset.afterTraceMs,f.submitted-input.timeStamp);
   assert.equal(f.textureCreates,1);assert.equal(f.bytes,4096);
  }
 }
 assert.equal(canvas.perfFrames.length,240);assert.equal(canvas.perfFrames.at(-1).input,undefined);
 assert.equal(canvas.perfFrames.at(-1).textureCreates,1);
+assert(!canvas.perfFrames.at(-1).afterTrace);
 monitored.dispose();assert.equal(info.createTexture,createTexture);assert(!canvas.perfFrames);
 console.log('Passed input and allocation recording, history limit and disposal.');
