@@ -28,4 +28,10 @@ assert(eye instanceof T.PerspectiveCamera,'plain-model eye level uses a perspect
 assert(eye.position.distanceTo(new T.Vector3(0,1.65,0))<1e-9&&ahead.x>.99&&eye.fov===eyeLevelFov(1440/900)&&eye.near<=.05,'plain-model eye level stands at the place and looks at its target');
 plain.lookBy(.2,0);assert(eye.getWorldDirection(new T.Vector3()).angleTo(ahead)>.19,'looking around turns the eye-level lens');
 plain.frame({target:new T.Vector3(-1,2,1),direction:new T.Vector3(48,20,21),span:41,exterior:true},true);assert.equal(plain.camera,ortho,'overviews return to the orthographic camera');
+// A floor inspection temporarily replaces an exterior framing, including its portrait fit.
+plain.resize(390,730);
+const saved=plain.snapshot(),projection=ortho.projectionMatrix.clone();
+plain.frame({target:new T.Vector3(),direction:new T.Vector3(0,28,6),span:11,exterior:false},true);
+plain.restore(saved);
+assert(ortho.projectionMatrix.equals(projection),'returning from inspection restores the exterior fit');
 console.log('Passed: fixed field of view during transitions, orbit paths outside the house, framed spans fit, portrait eye level keeps a wide view, plain-model eye level is in perspective.');
