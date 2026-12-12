@@ -541,9 +541,9 @@ export function drawTrees(root:T.Object3D,cameras:T.Camera[],pixel:number,eye:T.
  for(const set of sets){
    near.length=close.length=edged.length=far.length=rest.length=0;
    const fine=!!set.close&&!!(set.close.material as T.Material).userData.detailed;
-   // Optional coverage experiment. Reuse the lit, season-aware core and
-   // cards only while even the nearest blades are small. Keep both sides
-   // of the transition stable through small changes in distance.
+   // In the exterior view, use the lit, season-aware crown when even its
+   // nearest blades are small. Separate thresholds prevent flicker as the
+   // camera moves back and forth near the transition.
    let cards:Uint8Array|undefined;
    if(clustered&&set.lod&&cameras.length===1){
     cards=clusteredCrowns.get(set);

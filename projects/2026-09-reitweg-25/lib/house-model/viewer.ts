@@ -658,7 +658,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  };
  // Only trees the view or the pool's mirror can see are drawn, and in Extreme not those the house hides; trees too far
  // for single leaves to show are drawn as their leaf-card crowns (drawTrees).
- const clustered=accelerated&&new URLSearchParams(location.search).get('canopy')==='clustered';
+ const clustered=accelerated&&new URLSearchParams(location.search).get('canopy')!=='original';
  const cullTrees=(low:boolean,trimWebGL=false)=>{
   if(!(rig.camera instanceof T.PerspectiveCamera))return;
   const height=renderer.getDrawingBufferSize(buffer).y*scaleFor(low),pixel=2*Math.tan(T.MathUtils.degToRad(rig.camera.fov/2))/Math.max(1,height)/rig.camera.zoom;
