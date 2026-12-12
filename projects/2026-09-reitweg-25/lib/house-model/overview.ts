@@ -3,8 +3,9 @@ import * as T from 'three';
 // Build a coarse depth grid from large opaque faces. Use the farthest
 // depth of the covering face within each cell and the nearest corner of the box under test.
 // A hole even one cell wide keeps the whole object. No previous-frame depth.
-const W=192,H=112,margin=.015;
-type Face={points:T.Vector3[];normal:T.Vector3};
+export const W=192,H=112;
+const margin=.015;
+type Face={bounds:T.Box3;points:T.Vector3[];normal:T.Vector3};
 const opaque=(m:T.Material)=>m.visible&&!m.transparent&&!m.alphaHash&&m.colorWrite&&m.opacity===1&&!m.alphaTest&&m.depthWrite&&m.depthTest&&!m.clippingPlanes?.length&&
  !m.polygonOffset&&!m.userData.water&&!(m as T.MeshStandardMaterial).alphaMap&&!(m as T.MeshPhysicalMaterial).transmission&&!(m as T.MeshStandardMaterial).displacementMap;
 function facesOf(mesh:T.Mesh){
@@ -31,17 +32,17 @@ function facesOf(mesh:T.Mesh){
     const d=p[(p.findIndex(y=>y.equals(q[j]))+1)%3],u=q[j],w=q[(j+1)%3],other=q[(j+2)%3];
     const convex=(a:T.Vector3,b:T.Vector3,c:T.Vector3)=>ab.subVectors(b,a).cross(ac.subVectors(c,b)).dot(normal)>0;
     if(Math.abs(ab.subVectors(d,u).dot(last.normal))<1e-6&&convex(other,u,d)&&convex(d,w,other)){
-     q.splice(j+1,0,d.clone());continue;
+     q.splice(j+1,0,d.clone());last.bounds.expandByPoint(d);continue;
     }
    }
   }
-  faces.push({points:p.map(x=>x.clone()),normal:normal.clone()});
+  faces.push({bounds:new T.Box3().setFromPoints(p),points:p.map(x=>x.clone()),normal:normal.clone()});
  }
  return faces;
 }
 
 export function overview(meshes:T.Mesh[],deferred=false){
- const cells=new Float32Array(W*H),vp=new T.Matrix4(),frustum=new T.Frustum(),eye=new T.Vector3(),v=new T.Vector3();
+ const data=new Float32Array(W*H*1.25),cells=data.subarray(0,W*H),vp=new T.Matrix4(),frustum=new T.Frustum(),eye=new T.Vector3(),v=new T.Vector3();
  const x=new Float64Array(4),y=new Float64Array(4),z=new Float64Array(4),lo=new Float64Array(H),hi=new Float64Array(H);
  const entries:{mesh:T.Mesh;box:T.Box3;world:T.Matrix4;faces:Face[];material:T.Material|T.Material[]}[]=[],hidden:T.Mesh[]=[];
  // At startup the viewer calls prepare in short slices. Unprocessed
@@ -71,6 +72,8 @@ export function overview(meshes:T.Mesh[],deferred=false){
    x[i]=(1+v.x)*W/2;y[i]=(1+v.y)*H/2;z[i]=v.z;
    top=Math.min(top,y[i]);bottom=Math.max(bottom,y[i]);
   }
+  // A cropped camera puts most faces completely to the left or right.
+  if(x[0]<0&&x[1]<0&&x[2]<0&&(n===3||x[3]<0)||x[0]>W&&x[1]>W&&x[2]>W&&(n===3||x[3]>W))return;
   const first=Math.max(0,Math.ceil(top)),end=Math.min(H,Math.floor(bottom));if(first>=end)return;
   lo.fill(0,first,end);hi.fill(W,first,end);
   // Intersect the inside half-planes at both y boundaries of each row.
@@ -104,9 +107,65 @@ export function overview(meshes:T.Mesh[],deferred=false){
   return true;
  };
  const shown=(m:T.Object3D)=>{for(let o:T.Object3D|null=m;o;o=o.parent)if(!o.visible)return false;return true;};
+ // One extra level supplies a conservative maximum depth over each 2×2
+ // tile. Consumers call this only during the draw and only when needed.
+ const pyramid=()=>{
+  for(let y=0,j=W*H;y<H;y+=2)for(let i=y*W;i<(y+1)*W;i+=2)
+   data[j++]=Math.max(data[i],data[i+1],data[i+W],data[i+W+1]);
+  return {width:W,height:H,data};
+ };
  let skipped=0,triangles=0;
+ const focused=new Set<T.Mesh>(),bounds=new T.Box3(),crop=new T.Matrix4(),whole=new T.Matrix4();
+ const cropped=new T.Frustum();
+ const raster=(camera:T.Camera,zoom=false)=>{
+  cells.fill(1);
+  for(const {mesh,material,faces,world} of entries){
+   if(!faces.length||mesh.material!==material||Array.isArray(material)||!opaque(material)||!mesh.layers.test(camera.layers)||!shown(mesh)||!world.equals(mesh.matrixWorld))continue;
+   for(const face of faces)if(!zoom||cropped.intersectsBox(face.bounds))cover(face,material.side);
+  }
+ };
+ const hide=(mesh:T.Mesh)=>{
+  if(!mesh.frustumCulled||frustum.intersectsObject(mesh)){skipped++;triangles+=(mesh.geometry.index?.count??mesh.geometry.attributes.position.count)/3;}
+  hidden.push(mesh);mesh.visible=false;
+ };
+ // A large sloping blocker can be behind the nearest corner yet in
+ // front of the whole object. A split is safe only if BOTH halves pass.
+ const enclosed=(box:T.Box3,depth:number):boolean=>{
+  if(blocked(box))return true;
+  if(!depth)return false;
+  const s=v.subVectors(box.max,box.min),axis=s.x>s.y&&s.x>s.z?'x':s.y>s.z?'y':'z';
+  const l=box.min[axis],r=box.max[axis],mid=(l+r)/2;
+  box.max[axis]=mid;const left=enclosed(box,depth-1);box.max[axis]=r;
+  if(!left)return false;
+  box.min[axis]=mid;const right=enclosed(box,depth-1);box.min[axis]=l;
+  return right;
+ };
+ // Re-use the same depth scratch for the garage at local resolution.
+ // Its crop encloses every candidate, including the offscreen corners.
+ const garage=(camera:T.Camera)=>{
+  if(!focused.size)return;
+  bounds.makeEmpty();
+  for(const {mesh,box,world} of entries)if(focused.has(mesh)&&world.equals(mesh.matrixWorld)&&shown(mesh))bounds.union(box);
+  if(bounds.isEmpty()||!frustum.intersectsBox(bounds))return;
+  for(let i=0;i<8;i++){
+   const {min,max}=bounds;
+   v.set(i&1?max.x:min.x,i&2?max.y:min.y,i&4?max.z:min.z).applyMatrix4(vp);
+   if(!(v.z>nearClip&&v.z<1))return;
+  }
+  bounds.applyMatrix4(vp);
+  const {min,max}=bounds,w=max.x-min.x,h=max.y-min.y;
+  if(w<=0||h<=0||w>1||h>1)return;
+  whole.copy(vp);
+  crop.set(1.95/w,0,0,-.975*(max.x+min.x)/w,0,1.95/h,0,-.975*(max.y+min.y)/h,0,0,1,0,0,0,0,1);
+  vp.premultiply(crop);
+  cropped.setFromProjectionMatrix(vp,camera.coordinateSystem);
+  raster(camera,true);
+  for(const {mesh,box,world} of entries)if(focused.has(mesh)&&mesh.layers.test(camera.layers)&&shown(mesh)&&world.equals(mesh.matrixWorld)&&enclosed(box,5))hide(mesh);
+  vp.copy(whole);
+ };
  return {
-  prepare,
+  prepare,blocked,pyramid,
+  focus(meshes:T.Mesh[]){focused.clear();for(const m of meshes)focused.add(m);},
   get skipped(){return skipped;},get triangles(){return triangles;},
   draw(camera:T.PerspectiveCamera|T.OrthographicCamera,render:()=>void){
    camera.updateMatrixWorld();vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
@@ -115,16 +174,12 @@ export function overview(meshes:T.Mesh[],deferred=false){
    parallel=camera instanceof T.OrthographicCamera;
    if(parallel)eye.setFromMatrixColumn(camera.matrixWorld,2).normalize();else eye.setFromMatrixPosition(camera.matrixWorld);
    if(!deferred&&entries.length<meshes.length)prepare();
-   cells.fill(1);skipped=triangles=0;
-   for(const {mesh,material,faces,world} of entries){
-    if(!faces.length||mesh.material!==material||Array.isArray(material)||!opaque(material)||!mesh.layers.test(camera.layers)||!shown(mesh)||!world.equals(mesh.matrixWorld))continue;
-    for(const face of faces)cover(face,material.side);
-   }
+   skipped=triangles=0;
    try{
+    garage(camera);raster(camera);
     for(const {mesh,world,box} of entries){
      if(!mesh.visible||!mesh.layers.test(camera.layers)||!world.equals(mesh.matrixWorld)||!shown(mesh)||!blocked(box))continue;
-     if(!mesh.frustumCulled||frustum.intersectsObject(mesh)){skipped++;triangles+=(mesh.geometry.index?.count??mesh.geometry.attributes.position.count)/3;}
-     hidden.push(mesh);mesh.visible=false;
+     hide(mesh);
     }
     render();
    }finally{for(const m of hidden)m.visible=true;hidden.length=0;}

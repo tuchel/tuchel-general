@@ -18,7 +18,7 @@ export type StaticModel={
  /** Groups toggled outside the enumerated states; batches are parented to them. */
  externalRoots?:T.Object3D[];
 };
-export type StaticBatches={meshes:T.Mesh[];sync:(state:number)=>void;sourceCount:number};
+export type StaticBatches={meshes:T.Mesh[];sync:(state:number)=>void;sourceCount:number;compiled:boolean;streamed:number};
 
 const words=(states:number)=>Math.ceil(states/32);
 function sameMatrix(a:T.Matrix4,b:T.Matrix4){
@@ -50,28 +50,103 @@ function prepared(source:T.BufferGeometry,matrix:T.Matrix4,uv:boolean,colors:boo
  return g;
 }
 
-export function batchStatic(model:StaticModel):StaticBatches{
- const {root,states}=model,external=new Set(model.externalRoots||[]);
- const meshes:T.Mesh[]=[];root.traverse(o=>{if(eligible(o))meshes.push(o);});
- const variants=meshes.map(()=>[] as T.Matrix4[]),seen=meshes.map(()=>new Uint8Array(states).fill(255));
- for(let s=0;s<states;s++){
-  const moved=model.apply(s);if(!s||moved!==false)root.updateMatrixWorld(true);
+type Item={geometry:T.BufferGeometry;matrix:T.Matrix4;group?:{start:number;count:number}};
+// A compiled run of compatible parts writes straight into one triangle
+// stream. Avoid thousands of expanded geometry clones and attribute copies.
+// Use exactly the same normal matrix, vertex rounding and final indexing as
+// prepared(). Leave mirrored, coloured and grain-sensitive runs on that path.
+function joined(items:Item[],uv:boolean){
+ let count=0;
+ for(const {geometry:g,matrix,group} of items){
+  const a=g.attributes;
+  if(group||matrix.determinant()<0||!a.normal||uv&&!a.uv)return;
+  for(const key of uv?['position','normal','uv']:['position','normal']){
+   const attr=a[key];
+   if(!(attr instanceof T.BufferAttribute)||!(attr.array instanceof Float32Array)||attr.normalized||attr.itemSize!==(key==='uv'?2:3))return;
+  }
+  count+=g.index?.count??a.position.count;
+ }
+ const g=new T.BufferGeometry(),position=new T.BufferAttribute(new Float32Array(count*3),3),normal=new T.BufferAttribute(new Float32Array(count*3),3);
+ const tex=uv?new T.BufferAttribute(new Float32Array(count*2),2):undefined;
+ const v=new T.Vector3(),turn=new T.Matrix3();let k=0;
+ for(const {geometry:{index,attributes:a},matrix} of items){
+  turn.getNormalMatrix(matrix);
+  for(let i=0,n=index?.count??a.position.count;i<n;i++,k++){
+   const j=index?index.getX(i):i;
+   v.fromBufferAttribute(a.position,j).applyMatrix4(matrix);position.setXYZ(k,v.x,v.y,v.z);
+   v.fromBufferAttribute(a.normal,j).applyNormalMatrix(turn);normal.setXYZ(k,v.x,v.y,v.z);
+   if(tex)tex.setXY(k,a.uv.getX(j),a.uv.getY(j));
+  }
+ }
+ g.setAttribute('position',position);g.setAttribute('normal',normal);if(tex)g.setAttribute('uv',tex);
+ return g;
+}
+
+type Variant={matrix:T.Matrix4;signature:Uint32Array;epoch:number};
+export type BatchPlan={shape:string;dictionary:number[][][];ids:number[]};
+function sources(root:T.Object3D){
+ const meshes:T.Mesh[]=[];root.traverse(o=>{if(eligible(o))meshes.push(o);});return meshes;
+}
+function shape(meshes:T.Mesh[],states:number,root:T.Object3D){
+ // Only visibility and transform epochs are compiled. Match the ordered
+ // paths up to this root, independent of vertex counts (the wine cellar's
+ // procedural bottle packing can differ across engines) and scene parents.
+ let h=2166136261;
+ for(const m of meshes){
+  let tag=m.name+';';
+  for(let p=m.parent;p&&p!==root;p=p.parent)tag=p.name+'|'+tag;
+  for(let i=0;i<tag.length;i++)h=Math.imul(h^tag.charCodeAt(i),16777619);
+ }
+ return states+'-'+meshes.length+'-'+h;
+}
+function enumerate(model:StaticModel,meshes:T.Mesh[]){
+ const variants=meshes.map(()=>[] as Variant[]);
+ let epoch=0;
+ for(let s=0;s<model.states;s++){
+  const moved=model.apply(s);
+  if(!s||moved!==false){model.root.updateMatrixWorld(true);epoch=s;}
   meshes.forEach((mesh,i)=>{
    if(!model.rendered(mesh))return;
-   const list=variants[i];let v=list.findIndex(m=>sameMatrix(m,mesh.matrixWorld));
-   if(v<0){v=list.length;list.push(mesh.matrixWorld.clone());}
-   seen[i][s]=v;
+   const list=variants[i];let part=list.find(v=>sameMatrix(v.matrix,mesh.matrixWorld));
+   if(!part){part={matrix:mesh.matrixWorld.clone(),signature:new Uint32Array(words(model.states)),epoch};list.push(part);}
+   part.signature[s>>5]|=1<<(s&31);
   });
  }
- type Item={geometry:T.BufferGeometry;matrix:T.Matrix4;group?:{start:number;count:number}};
+ return variants;
+}
+export function compilePlan(model:StaticModel):BatchPlan{
+ const meshes=sources(model.root),dictionary:number[][][]=[],lookup=new Map<string,number>();
+ const ids=enumerate(model,meshes).map(list=>{
+  const row=list.map(v=>[v.epoch,...v.signature]),key=JSON.stringify(row);
+  let index=lookup.get(key);
+  if(index===undefined){index=dictionary.length;dictionary.push(row);lookup.set(key,index);}
+  return index;
+ });
+ return {shape:shape(meshes,model.states,model.root),dictionary,ids};
+}
+function expand(plan:BatchPlan,model:StaticModel,meshes:T.Mesh[]){
+ const epochs=new Set<number>();
+ const variants=plan.ids.map(id=>plan.dictionary[id].map(([epoch,...mask])=>{
+  epochs.add(epoch);return {epoch,signature:Uint32Array.from(mask),matrix:new T.Matrix4()};
+ }));
+ for(const s of Array.from(epochs).sort((a,b)=>a-b)){
+  model.apply(s);model.root.updateMatrixWorld(true);
+  variants.forEach((list,i)=>{for(const v of list)if(v.epoch===s)v.matrix.copy(meshes[i].matrixWorld);});
+ }
+ // Preserve the enumerator's final state for parenting and subsequent setup.
+ model.apply(model.states-1);model.root.updateMatrixWorld(true);
+ return variants;
+}
+export function batchStatic(model:StaticModel,plan?:BatchPlan):StaticBatches{
+ const {root,states}=model,external=new Set(model.externalRoots||[]),meshes=sources(root);
+ const valid=plan&&plan.shape===shape(meshes,states,root)?plan:undefined;
+ const variants=valid?expand(valid,model,meshes):enumerate(model,meshes);
  const buckets=new Map<string,{items:Item[];material:T.Material;signature:Uint32Array;mesh:T.Mesh;parent:T.Object3D}>();
  meshes.forEach((mesh,i)=>{
   let parent:T.Object3D=root;for(let o=mesh.parent;o;o=o.parent)if(external.has(o)){parent=o;break;}
   const materials=Array.isArray(mesh.material)?mesh.material:[mesh.material];
   const parts=Array.isArray(mesh.material)&&mesh.geometry.groups.length?mesh.geometry.groups.map(g=>({material:materials[g.materialIndex??0],group:{start:g.start,count:g.count}})):[{material:materials[0],group:undefined}];
-  variants[i].forEach((matrix,v)=>{
-   const signature=new Uint32Array(words(states));
-   for(let s=0;s<states;s++)if(seen[i][s]===v)signature[s>>5]|=1<<(s&31);
+  variants[i].forEach(({matrix,signature})=>{
    for(const part of parts){
     if(!part.material)continue;
     const key=[signature.join(','),part.material.uuid,mesh.castShadow,mesh.receiveShadow,mesh.renderOrder,mesh.userData.region||'',!!mesh.userData.passable,parent.uuid].join('|');
@@ -94,13 +169,18 @@ export function batchStatic(model:StaticModel):StaticBatches{
   }
   g.setAttribute('grainTurn',new T.BufferAttribute(turn,1));
  };
- const batches:T.Mesh[]=[];
+ const batches:T.Mesh[]=[];let runs=0;
  for(const {items,material,signature,mesh,parent} of buckets.values()){
   const uv=needsUV(material),colors=!!(material as T.MeshStandardMaterial).vertexColors;
-  const geometries=items.map(it=>prepared(it.geometry,it.matrix,uv,colors,it.group));
-  if(material.userData.photo==='oak')geometries.forEach(grain);
-  const merged=geometries.length===1?geometries[0]:mergeGeometries(geometries,false);
-  if(geometries.length>1)geometries.forEach(g=>g.dispose());
+  const oak=material.userData.photo==='oak';
+  let merged=valid&&!oak&&!colors&&items.length>1?joined(items,uv):undefined;
+  if(merged)runs+=items.length;
+  else{
+   const geometries=items.map(it=>prepared(it.geometry,it.matrix,uv,colors,it.group));
+   if(oak)geometries.forEach(grain);
+   merged=geometries.length===1?geometries[0]:mergeGeometries(geometries,false)??undefined;
+   if(geometries.length>1)geometries.forEach(g=>g.dispose());
+  }
   if(!merged)continue;
   indexExact(merged);merged.computeBoundingSphere();merged.computeBoundingBox();
   const batch=new T.Mesh(merged,material);
@@ -117,5 +197,5 @@ export function batchStatic(model:StaticModel):StaticBatches{
   // Parents come before children in `meshes`, so a mesh under another finds its parent settled.
   for(const m of meshes){m.updateMatrix();m.parent?.updateWorldMatrix(true,false);if(m.parent)m.matrixWorld.multiplyMatrices(m.parent.matrixWorld,m.matrix);else m.matrixWorld.copy(m.matrix);for(const c of m.children)c.matrixWorldNeedsUpdate=true;}
  };
- return {meshes:batches,sync,sourceCount:meshes.length};
+ return {meshes:batches,sync,sourceCount:meshes.length,compiled:!!valid,streamed:runs};
 }

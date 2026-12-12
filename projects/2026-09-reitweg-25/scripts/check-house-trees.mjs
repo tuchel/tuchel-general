@@ -34,6 +34,13 @@ assert.equal(modelled+crowns+counts.farDrawn,counts.drawn,'each drawn tree has o
 for(const m of meshes.filter(m=>m.name==='tree-lod-core')){const p=new T.Vector3(),q=new T.Matrix4();for(let i=0;i<m.count;i++){m.getMatrixAt(i,q);p.setFromMatrixPosition(q);const leaf=.15*q.getMaxScaleOnAxis()/(p.distanceTo(camera.position)*pixel);assert(leaf<LEAF_PIXELS,`a crown where a leaf covers ${leaf.toFixed(2)} px`);}}
 for(const m of meshes.filter(m=>m.name==='tree-leaves')){const p=new T.Vector3(),q=new T.Matrix4();for(let i=0;i<m.count;i++){m.getMatrixAt(i,q);p.setFromMatrixPosition(q);const leaf=.15*q.getMaxScaleOnAxis()/(p.distanceTo(camera.position)*pixel);assert(leaf>=LEAF_PIXELS,`modelled leaves where a leaf covers ${leaf.toFixed(2)} px`);}}
 assert(crowns>0&&modelled>0,'both kinds drawn in this deep view');
+const trial=drawTrees(scene,[camera],pixel,camera,undefined,false,true);
+assert.equal(trial.drawn,counts.drawn);
+assert(trial.lod>counts.lod,'the coverage experiment selects more lit crowns');
+assert(trial.lod<trial.drawn-trial.farDrawn,'close trees keep their geometry');
+assert.deepEqual(drawTrees(scene,[camera],pixel,camera),counts,'default selection restored');
+assert.deepEqual(drawTrees(scene,[camera,camera],pixel,camera,undefined,false,true),counts,'mirror ignores the experiment');
+drawTrees(scene,[camera],pixel,camera);
 // Shadows: every tree casts at full detail; crowns cast none, nor do the leaves kept for trees seen close (the plain
 // leaves of the same trees cast for them).
 for(const m of meshes){

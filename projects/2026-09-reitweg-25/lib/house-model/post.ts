@@ -1,3 +1,4 @@
+import {frameGraph} from './frame-resources';
 import * as T from 'three';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
@@ -191,7 +192,7 @@ function passMaterials(pass:Pass){
  * grain. */
 /** `afterScene`: runs right after the scene is drawn, its target still bound. */
 /** `lamps`: how far the evening lamps are on (0–1), for the white balance indoors (look.ts). */
-export type PostOptions={lamps?:()=>number;samples:number;/** Moving frames sharpened for the screen (temporal.ts, CRISP; WebGPU renderer). */crisp?:boolean;ao:boolean;bloom:boolean;lens?:{sun:T.DirectionalLight};/** Short shadows where things touch (contact-shadows.ts); needs `lens`. */contact?:boolean;/** Ground mist at daybreak (mist.ts); needs `lens`. */mist?:boolean;/** Where lamplight reaches the outdoor air, for its glow there (mist.ts, AIR_GLOW); needs `mist`. */glowLamps?:T.Vector3[];/** Wet ground mirrors the scene (wet-reflections.ts); needs `lens`. */wetMirror?:boolean;/** Moving frames build on the image the view has gathered (temporal.ts); needs `lens`. */temporal?:boolean;/** How many times white the screen is given now (hdr.ts); 0: white at most. */hdr?:()=>number;afterScene?:(renderer:T.WebGLRenderer,camera:T.Camera)=>void};
+export type PostOptions={lamps?:()=>number;samples:number;/** Moving frames sharpened for the screen (temporal.ts, CRISP; WebGPU renderer). */crisp?:boolean;sharpen?:()=>boolean;ao:boolean;bloom:boolean;lens?:{sun:T.DirectionalLight};/** Short shadows where things touch (contact-shadows.ts); needs `lens`. */contact?:boolean;/** Ground mist at daybreak (mist.ts); needs `lens`. */mist?:boolean;/** Where lamplight reaches the outdoor air, for its glow there (mist.ts, AIR_GLOW); needs `mist`. */glowLamps?:T.Vector3[];/** Wet ground mirrors the scene (wet-reflections.ts); needs `lens`. */wetMirror?:boolean;/** Moving frames build on the image the view has gathered (temporal.ts); needs `lens`. */temporal?:boolean;/** How many times white the screen is given now (hdr.ts); 0: white at most. */hdr?:()=>number;afterScene?:(renderer:T.WebGLRenderer,camera:T.Camera)=>void};
 export type PostView={eyeLevel:boolean;/** The trace generation whose kept light this frame may carry (carry.ts, LIGHT_CARRY). */carry?:number;/** It may carry the moving trace's light too (move-trace.ts). */moving?:boolean};
 export function createPost(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camera,options:PostOptions){
  const target=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,samples:options.samples,depthTexture:new T.DepthTexture(1,1)});
@@ -251,7 +252,8 @@ export function createPost(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camer
  let focusing=false;
  if(temporal){output.enabled=false;if(focusPass)focusPass.enabled=false;}
  if(meter)output.uniforms.uGrain.value=LENS.grain;
- let traced:TracedBlend|undefined,focused:T.WebGLRenderTarget|undefined,scale=1,focus=NaN,last=0,seed=0;
+ const graph=frameGraph(()=>new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false}));
+ let traced:TracedBlend|undefined,scale=1,focus=NaN,last=0,seed=0;
  // The last denoised traced image, with its view and depth (keep, carry).
  let kept:{/** How far (m) the view was from what it looked at. */reach:number;light:T.WebGLRenderTarget;depth:T.WebGLRenderTarget;ratio:T.WebGLRenderTarget;camera:T.PerspectiveCamera;demodulated:boolean;generation:number;version:number}|undefined;
  const copying=new T.ShaderMaterial({uniforms:{source:{value:null as T.Texture|null}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.0,1.0);}',
@@ -278,8 +280,9 @@ export function createPost(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camer
   output.uniforms.uSeed.value=seed=(seed+1)%64;
   let finished=image;
   if(focusPass&&focusing){
-   focused??=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false});
-   if(focused.width!==image.width||focused.height!==image.height)focused.setSize(image.width,image.height);
+   // The last composer quad has finished. Its scratch is free unless
+   // the light pass needs it again for a subsequent reprojection.
+   const focused=graph.write(image,[target],...(lit?[lit]:[]));
    focusPass.dof.render(renderer,image.texture,focused,focusPass.focus,focusPass.scale);finished=focused;
   }
   output.renderToScreen=true;output.render(renderer,null as unknown as T.WebGLRenderTarget,finished,0,false);
@@ -422,7 +425,7 @@ export function createPost(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camer
   carry:(exposure:number,indoor=0)=>{if(kept)present(kept.light.texture,1,0,exposure,indoor,kept.demodulated,true);},
 
   reset:()=>{if(temporal)temporal.reset();else accumulate.frames=0;shafts?.reset();traced?.colours?.dispose();if(traced)traced.colours=undefined;},
-  dispose:()=>{traced?.dispose();focused?.dispose();kept?.light.dispose();kept?.depth.dispose();kept?.ratio.dispose();lit?.dispose();lighting.dispose();relight.dispose();copy.dispose();copying.dispose();for(const p of composer.passes)(p as Pass&{dispose?:()=>void}).dispose?.();composer.dispose();target.dispose();},
+  dispose:()=>{traced?.dispose();graph.dispose();kept?.light.dispose();kept?.depth.dispose();kept?.ratio.dispose();lit?.dispose();lighting.dispose();relight.dispose();copy.dispose();copying.dispose();for(const p of composer.passes)(p as Pass&{dispose?:()=>void}).dispose?.();composer.dispose();target.dispose();},
  };
 }
 export type Post=ReturnType<typeof createPost>;

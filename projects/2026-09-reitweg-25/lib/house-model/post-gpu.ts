@@ -1,3 +1,4 @@
+import {frameGraph} from './frame-resources';
 import * as T from 'three';
 import {finish} from './look';
 import {TEMPORAL} from './temporal';
@@ -31,6 +32,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
  // `&samples=1` (2, 4): for a test, how many samples a pixel of the scene is drawn with.
  const samples=Number(/^[124]$/.exec(new URLSearchParams(location.search).get('samples')??'')?.[0]??options.samples);
  const target=new T.RenderTarget(1,1,{type:T.HalfFloatType,samples,depthTexture:new T.DepthTexture(1,1)}) as unknown as T.WebGLRenderTarget;
+ const graph=frameGraph(()=>half());
  let settled=[half(),half()],frames=0;
  target.texture.name='scene';
  for(const t of settled)t.texture.name='history / output';
@@ -380,7 +382,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
  // The lens's focus (lens.ts, DepthOfField): at eye level the kept image is blurred by how far each point is from what
  // the meter found in the middle of the frame, over a spiral of look-ups; a sharp edge does not spill over what is nearer.
  const focus=meter&&camera instanceof T.PerspectiveCamera?(()=>{
-  const {Fn,uv,vec2,abs,smoothstep,select}=gpu.tsl,eye=camera,sharp=half(),from=texture(settled[0].texture);
+  const {Fn,uv,vec2,abs,smoothstep,select}=gpu.tsl,eye=camera,from=texture(settled[0].texture);
   const range=uniform(new T.Vector2(0,1)),reach=uniform(5),scale=uniform(0),texel=uniform(new T.Vector2());
   const far=(p:any)=>range.y.div(texture(depthOf).sample(p).r.add(range.x)),size=(d:any)=>min(LENS.maxBlur,scale.mul(abs(d.sub(reach))).div(max(d,1e-3)));
   const quad=quadOf(Fn(()=>{
@@ -398,11 +400,13 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
     const now=performance.now(),dt=Math.min(.1,(now-(last||now))/1000);last=now;
     if(Number.isFinite(meter.focus))distance=Number.isFinite(distance)?distance+(meter.focus-distance)*Math.min(1,dt/.2):meter.focus;
     const f=focalLength(eye.fov),d=Number.isFinite(distance)?Math.max(distance,.3):5,e=eye.projectionMatrix.elements;
-    if(sharp.width!==image.width||sharp.height!==image.height)sharp.setSize(image.width,image.height);
+    // The previous history has expired after the swap, except when
+    // the shutter or traced presentation is using it as the source.
+    const sharp=graph.write(image,[settled[1]]);
     range.value.set(e[10],e[14]);reach.value=d;scale.value=f*f/(LENS.fNumber*Math.max(d-f,1e-3))/LENS.sensor*image.height;texel.value.set(1/image.width,1/image.height);
     from.value=image.texture;renderer.setRenderTarget(sharp);quad.render(renderer);return sharp;
    },
-   dispose(){sharp.dispose();quad.material.dispose();},
+   dispose(){quad.material.dispose();},
   };
  })():undefined;
  // A traced view's light, kept for the frames that follow (carry.ts): the image, the depth and the view it was traced
@@ -585,7 +589,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
    // Only highlights two and a half times brighter than white bloom.
    if(glow)glow.threshold.value=2.5/Math.max(exposed,1e-4);
    const moved=kept?.moved()??false,rest=refining&&!moved;
-   if(crisp)crisp.value=rest?0:CRISP.amount*Math.min(1,2*(1-drawnAt));
+   if(crisp)crisp.value=rest||options.sharpen?.()===false?0:CRISP.amount*Math.min(1,2*(1-drawnAt));
    if(!rest)frames=0;else if(kept&&frames===0&&kept.rested())frames=TEMPORAL.carry;
    // The unprocessed moving frame already lives in the scene target.
    // Preserve it only if refinement actually uses it as its first sample.
@@ -664,7 +668,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
   /** Shows the kept image moved into the current view; the live image where the move uncovered something. */
   carry:()=>{if(light)show(light.image.texture,1,light.demodulated,true);},
   reset:()=>{frames=0;kept?.reset();shafts?.reset();traced.colours?.dispose();traced.colours=undefined;},
-  dispose:()=>{like?.dispose();motion?.dispose();separate?.dispose();traced.colours?.dispose();traced.quad.material.dispose();traced.ratio.material.dispose();if(light)for(const t of [light.image,light.depth,light.lit,light.ratio])t.dispose();relight?.quad.material.dispose();copy.material.dispose();depthCopy.material.dispose();kept?.dispose();meter?.dispose();focus?.dispose();shafts?.dispose();target.dispose();level?.dispose();levelled?.material.dispose();for(const t of settled)t.dispose();blend.material.dispose();shaded?.material.dispose();shade?.dispose();glow?.dispose();output.material.dispose();},
+  dispose:()=>{graph.dispose();like?.dispose();motion?.dispose();separate?.dispose();traced.colours?.dispose();traced.quad.material.dispose();traced.ratio.material.dispose();if(light)for(const t of [light.image,light.depth,light.lit,light.ratio])t.dispose();relight?.quad.material.dispose();copy.material.dispose();depthCopy.material.dispose();kept?.dispose();meter?.dispose();focus?.dispose();shafts?.dispose();target.dispose();level?.dispose();levelled?.material.dispose();for(const t of settled)t.dispose();blend.material.dispose();shaded?.material.dispose();shade?.dispose();glow?.dispose();output.material.dispose();},
  };
  return api as unknown as Post&{compileColours:typeof api.compileColours;over:typeof api.over;traceFrom:typeof api.traceFrom;traceDone:typeof api.traceDone};
 }

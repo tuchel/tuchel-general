@@ -23,3 +23,18 @@ eye.position.x=-30;
 assert.throws(()=>view.draw(eye,()=>{assert(!scene.children.some(o=>o.visible));throw Error('cancel');}),/cancel/);
 assert(source.visible);assert.equal(source.count,4);assert.deepEqual(source.instanceMatrix.array.slice(32),all.slice(32));
 view.dispose();console.log('Passed: padded meadow bounds, stable GPU wind IDs, colours and ordering, hidden beds, no extra upload, canonical scene restored.');
+{
+ const root=new T.Scene(),camera=new T.OrthographicCamera(-3,3,3,-3,.1,100);
+ for(const gpu of [true,false]){
+  const plants=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshBasicMaterial(),4);plants.name='entrance-arching-ornamental-grasses';plants.castShadow=true;
+  for(const [i,x] of [-2,2,25,27].entries())plants.setMatrixAt(i,new T.Matrix4().makeTranslation(x,0,-5));
+  root.add(plants);const pass=meadowView(root,gpu,true);
+  pass.draw(camera,()=>assert.equal(plants.visible,true));
+  pass.draw(camera,()=>{
+   assert(!plants.visible);const shown=root.children.find(m=>m.visible);
+   assert.equal(shown.count,1);
+   if(gpu)assert.equal(shown.geometry.attributes.plantNumber.getX(0),1);
+  },box=>box.max.x<0);
+  assert(plants.visible&&plants.count===4);pass.dispose();root.remove(plants);
+ }
+}
