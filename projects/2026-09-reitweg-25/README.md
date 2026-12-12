@@ -6,6 +6,12 @@ A renovation planning portal and interactive Three.js model of the house and gro
 
 The portal includes renovation briefs, reference photographs, concept renders, floor plans, solar sizing scenarios, and a furnished 3D model with stackable renovation options. The model's light follows the calculated sun for the address in local German clock time, with sunrise, midday, golden-hour and dusk presets. Eye-level views can be walked: W, A, S and D on a keyboard, two thumbsticks on touch screens. More → Neighbors shows the buildings on the adjoining lots, Nos. 21 and 23 to the north and No. 27 to the south, as plain off-white massing from the Bavarian survey's 3D building models (LoD2, © Bayerische Vermessungsverwaltung, CC BY 4.0), placed by fitting this house's own LoD2 building to the model. The model picks a detail preset for the device: Detailed on computers, Balanced on phones and Model on weak or software graphics; `?quality=extreme|detailed|balanced|model` overrides it, and `?debug=perf` adds a readout of what each frame costs the graphics card and processor and how a resting path trace progresses. Extreme, offered on computers only, path-traces the view on WebGPU, in a background worker where the browser allows, once the camera has rested a second with no panel open, showing Open Image Denoise's cleaned image from 64 samples and stopping once more samples no longer change it (a browser without WebGPU keeps the live view), and adds a camera's depth of field, metering, sun shafts and grain, ray-marched cumulus with their shadows, a mirroring pool, wet paving that mirrors the house in rain, and photo-scanned CC0 surface textures from Poly Haven and ambientCG.
 
+## Winter Garden · Oak Corner
+
+Select **Changes → Winter Garden · Oak Corner** for the breakfast bar layout. Its arrow frames the floor plan. **Views → Ground floor → Kitchen** takes you inside. **Doors open** stacks four panels at the far end of each long face and swings the south door out. **Doors closed** restores the glazed envelope. The east end stays fixed.
+
+For a direct link, add `&renovations=oakCorner` or `&renovations=oakCorner,oakDoorsOpen` to the model URL. The design uses the EP01 footprint and the house roof finish. The 3° roof assembly, posts, beams and openings are concepts requiring technical and permit review.
+
 ## Run locally
 
 Requires Node.js 22.13 or newer. From this directory:

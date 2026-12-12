@@ -25,13 +25,14 @@ export const WG_WEST=HOUSE_WEST-3.4,WG_NORTH=HOUSE_NORTH-2.26,WG_EAST=WG_WEST+7.
 export const winterGardenOutline:[number,number][]=[[WG_WEST,WG_NORTH],[WG_EAST,WG_NORTH],[WG_EAST,HOUSE_NORTH],[HOUSE_WEST,HOUSE_NORTH],[HOUSE_WEST,WG_SOUTH],[WG_WEST,WG_SOUTH]];
 // Its floor is the kitchen's, ±0.00 (625.06 m above sea level): the top of the kitchen's tiles. The frames are 2.50 m high and the
 // roof's edge stands 2.65 m above the floor, the glass roof falling 3° to the garden from the house.
-const FLOOR=.142,FRAME=2.5,EDGE=2.65,FALL=Math.tan(3*Math.PI/180);
+export const WG_FLOOR=.142;
+const FLOOR=WG_FLOOR,FRAME=2.5,EDGE=2.65,FALL=Math.tan(3*Math.PI/180);
 /** The roof's top at a point: rising from the outer edges, the two arms meeting at a hip over the corner. */
 const roofTop=(x:number,z:number)=>FLOOR+EDGE+FALL*Math.min(x-WG_WEST,z-WG_NORTH);
 /** The glass roof's lowest line, at its outer edges. */
 export const WG_GLASS_EDGE=FLOOR+EDGE;
 type MaterialFactory=(pale:string,natural?:string,roughness?:number)=>T.MeshStandardMaterial;
-export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,material:MaterialFactory){
+export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,material:MaterialFactory,slate:T.Material){
  const groups={} as Record<RenovationId,T.Group>;
  for(const id of Object.keys(renovationState()) as RenovationId[]){const g=new T.Group();g.name='renovation-'+id;g.visible=false;(id==='front'||id==='garage'?site:ground).add(g);groups[id]=g;}
  const kitchenRoof=new T.Group();kitchenRoof.name='renovation-kitchen-roof';roofs.add(kitchenRoof);kitchenRoof.visible=false;
@@ -108,10 +109,10 @@ export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,mater
    // The lever inside at the meeting stile, and a pull outside on the stile by the house wall.
    if(d<0){box(leaf,stile,y0+.9,-.06,.025,.34,.035,steel).name='winter-garden-door-handle';box(leaf,hi-.045,y0+.85,.035,.03,.45,.02,steel).name='winter-garden-door-handle';passable(leaf);}}}
  // The roof: glass on bars that run from the outer edges up to the house or to the hip, which the bars meet.
- const roofPlane=(parent:T.Object3D,polygon:number[][])=>{const tri=T.ShapeUtils.triangulateShape(polygon.map(([x,z])=>new T.Vector2(x,z)),[]),P:T.Vector3[]=[];
-  const top=(i:number)=>V(polygon[i][0],roofTop(polygon[i][0],polygon[i][1]),polygon[i][1]),bottom=(i:number)=>top(i).setY(top(i).y-.03);
+ const roofPlane=(parent:T.Object3D,polygon:number[][],mat:T.Material=clear,drop=0,depth=.03)=>{const tri=T.ShapeUtils.triangulateShape(polygon.map(([x,z])=>new T.Vector2(x,z)),[]),P:T.Vector3[]=[];
+  const top=(i:number)=>V(polygon[i][0],roofTop(polygon[i][0],polygon[i][1])-drop,polygon[i][1]),bottom=(i:number)=>top(i).setY(top(i).y-depth);
   for(const [a,b,c] of tri){const up=new T.Vector3().crossVectors(top(b).sub(top(a)),top(c).sub(top(a))).y>0,[q,r]=up?[b,c]:[c,b];P.push(top(a),top(q),top(r),bottom(a),bottom(r),bottom(q));}
-  const geometry=new T.BufferGeometry().setFromPoints(P);geometry.computeVertexNormals();const o=new T.Mesh(geometry,clear);o.name='winter-garden-roof-glass';parent.add(o);return o;};
+  const geometry=new T.BufferGeometry().setFromPoints(P);geometry.computeVertexNormals();const o=new T.Mesh(geometry,mat);o.castShadow=o.receiveShadow=mat!==clear;o.name='winter-garden-roof-glass';parent.add(o);return o;};
  const hipEnd=[HOUSE_WEST,WG_NORTH+(HOUSE_WEST-WG_WEST)];
  function roofBars(parent:T.Object3D,westBays:number,northBays:number){const bar=(x0:number,z0:number,x1:number,z1:number)=>member(parent,V(x0,roofTop(x0,z0)-.07,z0),V(x1,roofTop(x1,z1)-.07,z1),.06,.12,m.metal).name='winter-garden-roof-bar';
   for(let i=1;i<westBays;i++){const z=WG_NORTH+i*(WG_SOUTH-WG_NORTH)/westBays;bar(WG_WEST,z,Math.min(HOUSE_WEST,WG_WEST+z-WG_NORTH),z);}
@@ -126,7 +127,8 @@ export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,mater
  const WALL_TOP=2.79,lintel=(g:T.Group,x0:number,x1:number,z0:number,z1:number,head:number)=>{box(g,(x0+x1)/2,head,(z0+z1)/2,x1-x0,WALL_TOP-head,z1-z0,m.white).name='kitchen-lintel';};
  const westInner=HOUSE_WEST+.45,northInner=HOUSE_NORTH+.45;
  // As permitted: the walls and roof the Large Panes version replaces. The Zinc Roof (set aside) replaces them too.
- const asPermitted=new T.Group();asPermitted.name='winter-garden-as-permitted';asPermitted.userData.replacedBy='catslide';kitchen.add(asPermitted);
+ const originalGarden=new T.Group();originalGarden.userData.replacedBy='oakCorner';originalGarden.name='winter-garden-original-layout';kitchen.add(originalGarden);
+ const asPermitted=new T.Group();asPermitted.name='winter-garden-as-permitted';asPermitted.userData.replacedBy='catslide';originalGarden.add(asPermitted);
  const permitWalls=new T.Group();permitWalls.name='winter-garden-permit-glazing';permitWalls.userData.replacedBy='wideGlass';asPermitted.add(permitWalls);
  // Posts on a 1.10 m grid (7 bays north, 8 west, 2 at the east end), transoms at 0.65 m and 2.10 m; the south face is the
  // full-height sliding door.
@@ -152,12 +154,90 @@ export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,mater
   retained(g,HOUSE_WEST,westInner,WG_SOUTH-.3,WG_SOUTH);retained(g,HOUSE_WEST,westInner,WG_SOUTH,kitchenSouth,'west');
   retained(g,WG_EAST,kitchenEast,HOUSE_NORTH,northInner,'north');}
  // The roof, the same in both: glass falling 3° from the house to a black fascia over the frames' head, round the edge.
- const glassRoof=new T.Group();glassRoof.name='winter-garden-glass-roof';glassRoof.userData.replacedBy='catslide';kitchenRoof.add(glassRoof);
- roofPlane(glassRoof,[[WG_WEST,WG_NORTH],[hipEnd[0],hipEnd[1]],[HOUSE_WEST,WG_SOUTH],[WG_WEST,WG_SOUTH]]);
- roofPlane(glassRoof,[[WG_WEST,WG_NORTH],[WG_EAST,WG_NORTH],[WG_EAST,HOUSE_NORTH],[HOUSE_WEST,HOUSE_NORTH],[hipEnd[0],hipEnd[1]]]);
+ const glassVersion=new T.Group();glassVersion.userData.replacedBy='oakCorner';kitchenRoof.add(glassVersion);
+ const glassRoof=new T.Group();glassRoof.name='winter-garden-glass-roof';glassRoof.userData.replacedBy='catslide';glassVersion.add(glassRoof);
+ const roofFaces=[[[WG_WEST,WG_NORTH],hipEnd,[HOUSE_WEST,WG_SOUTH],[WG_WEST,WG_SOUTH]],
+  [[WG_WEST,WG_NORTH],[WG_EAST,WG_NORTH],[WG_EAST,HOUSE_NORTH],[HOUSE_WEST,HOUSE_NORTH],hipEnd]];
+ for(const polygon of roofFaces)roofPlane(glassRoof,polygon);
  for(const [a,b] of runs)band(glassRoof,a,b,FLOOR+FRAME,FLOOR+FRAME,roofTop(a[0],a[1]),roofTop(b[0],b[1]),m.metal).name='winter-garden-fascia';
  const permitBars=new T.Group();permitBars.name='winter-garden-permit-roof-bars';permitBars.userData.replacedBy='wideGlass';glassRoof.add(permitBars);roofBars(permitBars,8,7);
  const wideRoof=new T.Group();wideRoof.name='winter-garden-wide-roof-bars';wideRoof.visible=false;kitchenRoof.add(wideRoof);roofBars(wideRoof,4,3);
+ // Oak Corner uses the EP01 glass lines and 3° fall. The slate finish, wood
+ // soffit, 30 cm inner and 16 cm outer posts are concept assumptions.
+ const oak=groups.oakCorner,oakRoof=new T.Group();
+ oakRoof.name='oak-corner-roof';kitchenRoof.add(oakRoof);
+ const closed=new T.Group(),open=new T.Group();
+ closed.name='oak-doors-closed';open.name='oak-doors-open';oak.add(closed,open);
+ {
+  const inside=material('#d7c8ad','#c4a276');inside.userData.photo='oak';
+  const width=WG_EAST-WG_WEST,length=WG_SOUTH-WG_NORTH,west=HOUSE_WEST-WG_WEST,north=HOUSE_NORTH-WG_NORTH;
+  const corner=place(oak,WG_WEST,WG_NORTH,0,FLOOR);
+  // Recess the base below the floor edge so the flush tracks meet the lawn.
+  poly(oak,winterGardenOutline,-.045,FLOOR+.03,m.stone);
+  box(corner,west+.15,0,north+.15,.3,WALL_TOP-FLOOR,.3,inside).name='oak-inner-post';
+  box(corner,.089,0,.089,.142,FRAME,.142,inside);
+  box(corner,.08,0,.009,.16,FRAME,.018,skin);
+  box(corner,.009,0,.089,.018,FRAME,.142,skin);
+  retained(oak,HOUSE_WEST,westInner,WG_SOUTH-.3,WG_SOUTH);
+  retained(oak,HOUSE_WEST,westInner,WG_SOUTH,kitchenSouth,'west');
+  retained(oak,WG_EAST,kitchenEast,HOUSE_NORTH,northInner,'north');
+  // Keep the beams with the roof so the floor view exposes the whole layout.
+  const head=FLOOR+2.35;
+  box(oakRoof,(HOUSE_WEST+WG_EAST)/2,head,HOUSE_NORTH+.15,width-west,WALL_TOP-head,.3,inside);
+  box(oakRoof,HOUSE_WEST+.15,head,(HOUSE_NORTH+.3+WG_SOUTH)/2,.3,WALL_TOP-head,length-north-.3,inside);
+  // The underside of the existing west eave dips below the new lining.
+  // Box it in up to the old gable overhang, without lowering the glass head.
+  const eaveEnd=-10.1;
+  box(oakRoof,HOUSE_WEST-.3,2.735,(eaveEnd+WG_SOUTH)/2,.6,.09,WG_SOUTH-eaveEnd,inside).name='oak-eave-lining';
+  for(const polygon of roofFaces){
+   roofPlane(oakRoof,polygon,slate,0,.12).name='oak-roof-slope';
+   roofPlane(oakRoof,polygon,inside,.12,.03).name='oak-soffit';
+  }
+  for(const [a,b] of runs)band(oakRoof,a,b,FLOOR+FRAME-.015,FLOOR+FRAME-.015,roofTop(...a),roofTop(...b),skin);
+  // A sash runs along local x. Its inside is +z on the north and east
+  // faces, -z on the west and south. Split the frame at the glass.
+  const sash=(g:T.Group,w:number,room:number,pull=false)=>{
+   const h=FRAME-.08;
+   box(g,0,.065,0,w-.09,h-.09,.018,clear).name='oak-pane';
+   for(const side of [-1,1]){
+    const d=side*.014,wood=side===room?inside:skin;
+    for(const x of [-1,1])box(g,x*(w-.05)/2,.015,d,.05,h,.028,wood);
+    box(g,0,.015,d,w-.1,.067,.028,wood);
+    box(g,0,h-.035,d,w-.1,.05,.028,wood);
+   }
+   if(pull)box(g,-w/2+.026,.9,room*.035,.02,.42,.014,m.metal);
+  };
+  // Only the three traveling leaves on each face and the south door
+  // change. Each leaf stays on its own track when parked at the far end.
+  for(const [span,turn,room] of [[width,0,1],[length,-Math.PI/2,-1]]){
+   const bay=place(oak,WG_WEST,WG_NORTH,turn,FLOOR),step=(span-.24)/4;
+   box(bay,span-.04,0,room*.13,.08,FRAME,.22,inside);
+   box(bay,span-.04,0,room*.01,.08,FRAME,.02,skin);
+   box(bay,span/2,FRAME-.065,room*.144,span,.065,.252,inside);
+   box(bay,span/2,FRAME-.065,room*.009,span,.065,.018,skin);
+   for(let i=0;i<4;i++){
+    const track=room*(.033+i*.065),park=.16+3.5*step;
+    box(bay,span/2,.003,track,span,.012,.02,m.metal);
+    if(i===3){sash(place(bay,park,track,0,0),step,room);continue;}
+    for(const parent of [closed,open]){
+     const run=place(parent,WG_WEST,WG_NORTH,turn,FLOOR);
+     sash(place(run,parent===open?park:.16+(i+.5)*step,track,0,0),step,room,i===0);
+    }
+   }
+  }
+  // Fixed east return and south sidelight, with the 1 m door swinging
+  // outward on the house-side hinge as in Layout 2.
+  box(corner,width-.04,FRAME-.065,(north+.24)/2,.08,.065,north-.24,inside);
+  box(corner,(west+.24)/2,FRAME-.065,length-.04,west-.24,.065,.08,inside);
+  sash(place(corner,width-.04,(north+.24)/2,-Math.PI/2,0),north-.24,1);
+  sash(place(corner,1.23,length-.04,0,0),1.98,-1);
+  box(corner,3.31,0,length-.049,.18,FRAME,.062,inside);
+  box(corner,3.31,0,length-.009,.18,FRAME,.018,skin);
+  for(const parent of [closed,open]){
+   const hinge=place(parent,WG_WEST+3.22,WG_SOUTH-.04,parent===open?Math.PI/2:0,FLOOR);
+   sash(place(hinge,-.5,0,0,0),1,-1,true);
+  }
+ }
  // Winter Garden · Zinc Roof: the main roof's west slope carries on over the west arm on one unbroken line from its eave
  // (x -6.55, 2.95 m), flattened to 10° there, in dark standing-seam zinc; the north arm takes the same pitch off the north
  // gable, the two meeting at a hip over the corner, so one eave line runs all round at 2.51 m. At the house's own 37.6°
@@ -206,7 +286,7 @@ export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,mater
   // The two breakfast stools stand where the approved plan keeps the north wall: only the Large Panes version opens it.
   const breakfast=item.kind==='chair'&&item.x>300&&item.y<333;
   const o=item.kind==='island'?{...item,d:142}:diningSet.includes(item)?{...item,x:item.x+shift[0],y:item.y+shift[1]}:item;
-  const [x0,z]=kitchenPoint(o.x+o.w/2,o.y+o.d/2),x=o.x+o.w===620?EAST_FACE-.002-(o.w*K+(o.kind==='pantry'?0:.045))/2:x0,g=place(breakfast?groups.wideGlass:kitchen,x,z,0,FLOOR),w=o.w*K,d=o.d*K;g.name='garden-kitchen-'+o.kind.replaceAll(' ','-');
+  const [x0,z]=kitchenPoint(o.x+o.w/2,o.y+o.d/2),x=o.x+o.w===620?EAST_FACE-.002-(o.w*K+(o.kind==='pantry'?0:.045))/2:x0,g=place(breakfast?groups.wideGlass:originalGarden,x,z,0,FLOOR),w=o.w*K,d=o.d*K;g.name='garden-kitchen-'+o.kind.replaceAll(' ','-');
   if(o.kind==='table'){table(g,w,d);continue;}
   if(o.kind==='chair'){const stool=item.x>300;chair(g,0,0,stool?(item.y<333?Math.PI:0):item.x<155?-Math.PI/2:item.x>225?Math.PI/2:item.y<320?Math.PI:0,stool);continue;}
   const h=o.kind==='pantry'?2.25:.9;box(g,0,0,0,w,h,d,o.kind==='pantry'?m.oak:o.kind==='cooker'||o.kind==='second oven'?m.metal:m.sage);
@@ -219,7 +299,7 @@ export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,mater
  }
  // Along the south wall, either side of the walk-in pantry's door (plan): a tall-unit run and an integrated fridge in the
  // cabinets' sage, the fridge with a freezer drawer below and long bar handles.
- {const run=place(kitchen,...p(917,450),0,FLOOR),fridge=place(kitchen,...p(841,450),0,FLOOR);fridge.name='garden-kitchen-fridge';
+ {const run=place(originalGarden,...p(917,450),0,FLOOR),fridge=place(originalGarden,...p(841,450),0,FLOOR);fridge.name='garden-kitchen-fridge';
   box(run,0,0,0,1.8,2.2,.6,m.sage);for(const x of [-.6,0,.6]){box(run,x,.04,-.307,.58,2.12,.015,m.sage);box(run,x+.22,.9,-.33,.018,.5,.025,m.metal);}
   box(fridge,0,0,0,.55,2.2,.6,m.sage);for(const [y,h] of [[.04,.72],[.8,1.36]])box(fridge,0,y,-.307,.53,h,.015,m.sage);box(fridge,.2,.36,-.33,.018,.34,.025,m.metal);box(fridge,.2,.86,-.33,.018,.5,.025,m.metal);}
  // Existing terrace geometry is extended out into the east lawn.
@@ -268,8 +348,9 @@ export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,mater
  // The front garage stands on the site; its roof goes with the roofs, so the ground-floor cutaway looks into it.
  const garage=buildFrontGarage(material);groups.garage.add(garage.group);roofs.add(garage.roof);garage.roof.visible=false;
  const solarRoof=buildSolar(roofs,groups.solar);
- const cut=[kitchen,groups.wideGlass].flatMap(g=>{const found:T.Object3D[]=[];g.traverse(o=>{if(o.name==='kitchen-retained-pier'||o.name==='kitchen-lintel')found.push(o);});return found;});
+ const cut=[kitchen,groups.wideGlass,oak].flatMap(g=>{const found:T.Object3D[]=[];g.traverse(o=>{if(o.name==='kitchen-retained-pier'||o.name==='kitchen-lintel')found.push(o);});return found;});
  const set=(state:RenovationState,level:Level)=>{for(const id of Object.keys(groups) as RenovationId[])groups[id].visible=state[id];kitchenRoof.visible=state.kitchen;catslideRoof.visible=state.catslide;wideRoof.visible=state.wideGlass;solarRoof.visible=state.solar;
+  closed.visible=!state.oakDoorsOpen;open.visible=!!state.oakDoorsOpen;oakRoof.visible=state.oakCorner;
   for(const o of cut){if(o.name==='kitchen-lintel'){o.visible=level==='exterior';continue;}o.scale.y=level==='exterior'?WALL_TOP-FLOOR:1.01;o.position.y=FLOOR+o.scale.y/2;}};
- return {groups,kitchenRoof,catslideRoof,wideRoof,garageRoof:garage.roof,set};
+ return {groups,oakRoof,doors:[closed,open],kitchenRoof,catslideRoof,wideRoof,garageRoof:garage.roof,set};
 }

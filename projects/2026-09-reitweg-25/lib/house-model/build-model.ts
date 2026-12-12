@@ -438,7 +438,7 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  const guestBasement=[[110,930],[353,955],[326,1226],[79,1205]];poly(guestBasement.map(([x,z])=>p(x,z)),.15,-2.45,m.stone,basement,'guest');
  guestBasement.forEach((a,i)=>{const b=guestBasement[(i+1)%4];wall(basement,a[0],a[1],b[0],b[1],BASEMENT_WALL,-2.3);});
  {q=at(262,1074);const column=add(cylinderGeo,m.plaster,basement);column.scale.set(.15,BASEMENT_WALL,.15);column.position.set(q[0],-2.3+BASEMENT_WALL/2,q[1]);column.userData.base=-2.3;column.userData.height=BASEMENT_WALL;cutWalls.push(column);}
- furnishHouse(ground,upper,basement,material);
+ const fixedKitchen=furnishHouse(ground,upper,basement,material);
  // What a lived-in house has lying about (lived-in.ts), in the photographic settings.
  if(realistic)dressHouse(root,material);
  // The light fittings upstairs (ceiling-lights.ts); the section cut clips their materials with the roof's.
@@ -768,7 +768,8 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  // It also turns the drive's south end to lawn with a rose bed; the drive's cobbles there go with its originals.
  const roses=buildRoseGarden(foliage);roses.visible=false;site.add(roses);additions.garage!.push(roses);
  trees.add(buildEastGarden(foliage));
- const renovation=buildRenovations(ground,roofs,site,material);
+ const renovation=buildRenovations(ground,roofs,site,material,m.roof);
+ (additions.oakCorner??=[]).push(renovation.oakRoof);
  // The Zinc Roof Winter Garden's roof: its walls are its group, the glass walls and roof it replaces are tagged replacedBy.
  (additions.catslide??=[]).push(renovation.catslideRoof);
  (additions.wideGlass??=[]).push(renovation.wideRoof);
@@ -838,7 +839,7 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
   cutHeight??=slots.tsl.uniform(1e6);const below=slots.tsl.positionWorld.y.lessThanEqual(cutHeight);slots.mask=slots.mask?slots.mask.and(below):below;
  }});
  let active=renovationState(),currentLevel:Level='exterior';
- const applyRenovations=()=>{for(const id of Object.keys(originals) as RenovationId[])for(const o of originals[id]!)o.visible=!active[id];for(const id of Object.keys(additions) as RenovationId[])for(const o of additions[id]!)o.visible=active[id];renovation.set(active,currentLevel);garden.setRenovations(active);};
+ const applyRenovations=()=>{for(const id of Object.keys(originals) as RenovationId[])for(const o of originals[id]!)o.visible=!active[id];for(const id of Object.keys(additions) as RenovationId[])for(const o of additions[id]!)o.visible=active[id];fixedKitchen.visible=!active.kitchen||active.oakCorner;renovation.set(active,currentLevel);garden.setRenovations(active);};
  const setRenovations=(next:RenovationState)=>{active={...next};applyRenovations();};
  // One consistent natural-material palette across the original house and all proposals.
  for(const mat of materials)mat.color.set(mat.userData.timber);garden.setFinish('timber');lineMat.opacity=.2;
@@ -848,9 +849,9 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  // A renovation whose parts each sit in a group of their own (its group and its additions), as do its originals, toggles
  // outside the states: all those groups stay shown while states are enumerated, and the batches parented to them follow
  // their visibility, on top of the states of any group around them (the east façade's centred dining table).
- const renovationIds=Object.keys(renovationState()) as RenovationId[],grouped=new Set<RenovationId>(['masterWindows','alignedGable','nook','nookWindow','garage','skylights','catslide','wideGlass','guestSuite','reformer','fourPoster']);
+ const renovationIds=Object.keys(renovationState()) as RenovationId[],grouped=new Set<RenovationId>(['masterWindows','alignedGable','nook','nookWindow','garage','skylights','catslide','wideGlass','oakCorner','guestSuite','reformer','fourPoster']);
  const stateIds=renovationIds.filter(id=>!grouped.has(id)),combinations=1<<stateIds.length;
- const toggled=[...grouped].flatMap(id=>[renovation.groups[id],...(originals[id]??[]),...(additions[id]??[])]);
+ const toggled=[fixedKitchen,...renovation.doors,...[...grouped].flatMap(id=>[renovation.groups[id],...(originals[id]??[]),...(additions[id]??[])])];
  const stateOf=(level:Level,state:RenovationState)=>levels.indexOf(level)*combinations+stateIds.reduce((bits,id,i)=>bits|(state[id]?1<<i:0),0);
  const applyState=(index:number)=>{
   // Renovations toggle already-built groups. Only floor changes resize walls and piers.

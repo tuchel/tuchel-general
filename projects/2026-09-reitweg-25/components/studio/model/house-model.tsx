@@ -5,7 +5,7 @@ import {Dialog} from 'radix-ui';
 import RenovationControls from './renovation-controls';
 import {WalkJoysticks} from './walk-joysticks';
 import {ViewsPanel,FloorPanel,LightPanel,MorePanel,floors,SHOWN,type ViewKey} from './model-panels';
-import {renovations,offeredState,type RenovationState,type RenovationId} from '@/lib/house-model/renovation-data';
+import {renovations,offered,offeredState,shownOn,toggled,type RenovationState,type RenovationId} from '@/lib/house-model/renovation-data';
 import {places,initialCapture,type Place,type CaptureState} from '@/lib/house-model/experience-data';
 import {viewpoints,regions,sourceNotes,photoChecks,planPoint,UPPER_PLAN_X_OFFSET,BASEMENT_PLAN_X_OFFSET,type Level,type Region,type Viewpoint} from '@/lib/house-model/site-data';
 import {interiorRooms} from '@/lib/house-model/interior-data';
@@ -161,7 +161,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   const next:ViewKey=l==='exterior'?'courtyard':'top';setView(next);apply(next);
  };
  const focusRenovation=(id:RenovationId)=>{
-  setChanges(previous=>({...previous,[id]:true}));setPanel(null);setRegion(null);
+  setChanges(previous=>shownOn(previous,id)?previous:toggled(previous,id));setPanel(null);setRegion(null);
   const r=renovations.find(item=>item.id===id)!;
   // The arrival wall, the front garage, the guest roof's windows, the master suite's gable and the roof's solar array are
   // seen from outside, each from its own overview.
@@ -190,7 +190,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   window.location.replace(url);
  };
  const toggle=(p:Panel)=>setPanel(current=>current===p?null:p);
- const activeCount=Object.values(changes).filter(Boolean).length,realistic=quality!=='model';
+ const activeCount=offered.filter(r=>shownOn(changes,r.id)).length,realistic=quality!=='model';
  const place=view&&view in places?places[view as Place]:undefined,room=view?.startsWith('room:')?interiorRooms.find(r=>`room:${r.id}`===view):undefined;
  const reading=sunStudyReading({enabled:true,...sun}),selected=region?regions[region]:undefined;
  const caption=place?{title:place.label,detail:place.caption}:room?{title:room.label,detail:room.detail}:view&&view in viewpoints?{title:level==='exterior'?viewpoints[view as Viewpoint].label:view==='top'?floors.find(f=>f.id===level)!.label:viewpoints[view as Viewpoint].label,detail:level==='exterior'?'':'Walls cut at window height'}:undefined;

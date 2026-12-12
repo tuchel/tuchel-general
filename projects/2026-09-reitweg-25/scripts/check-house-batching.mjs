@@ -27,7 +27,7 @@ for(const realistic of [false,true]){
  }
  // Renovations toggled outside the states (Layout Updates, the front garage): batches follow their groups, on and off,
  // on every floor, with the state-driven renovations around them (the east façade, the arrival wall).
- const {renovationState}=await import('../tmp/batch-check/renovation-data.mjs');
+ const {renovationState,offeredState}=await import('../tmp/batch-check/renovation-data.mjs');
  const count=()=>{const source=new Map(),merged=new Map(),add=(map,uuid,n)=>map.set(uuid,(map.get(uuid)||0)+n);
   model.root.traverse(o=>{if(!(o instanceof T.Mesh)||o instanceof T.InstancedMesh||o.userData.batch||o.userData.dynamic||!model.rendered(o))return;const mats=[o.material].flat();
    if(Array.isArray(o.material)&&o.geometry.groups.length)for(const g of o.geometry.groups)add(source,mats[g.materialIndex].uuid,g.count/3);else add(source,mats[0].uuid,triangles(o.geometry));});
@@ -35,6 +35,13 @@ for(const realistic of [false,true]){
  for(const level of ['exterior','ground','upper'])for(const nook of [true,false])for(const east of [false,true])for(const garage of [false,true])for(const front of [false,true]){const state={...renovationState(),east,nook,garage,front};
   model.setLevel(level);model.setRenovations(state);batches.sync(model.stateOf(level,state));const [source,merged]=count();
   for(const uuid of new Set([...source.keys(),...merged.keys()]))assert.equal(Math.round(merged.get(uuid)||0),Math.round(source.get(uuid)||0),`${level}, nook ${nook}, east ${east}, garage ${garage}, front ${front}: batched triangles match the scene for each material`);}
+ for(const ids of [['oakCorner'],['oakCorner','oakDoorsOpen','east'],['wideGlass'],['kitchen'],[]]){
+  const state=offeredState(ids);
+  for(const level of ['exterior','ground','upper']){
+   model.setLevel(level,state);batches.sync(model.stateOf(level,state));const [source,merged]=count();
+   for(const uuid of new Set([...source.keys(),...merged.keys()]))assert.equal(Math.round(merged.get(uuid)||0),Math.round(source.get(uuid)||0),`${level}, ${ids}: Winter Garden batches match the scene`);
+  }
+ }
  // Source meshes are static, so they are left out of the per-frame matrix update (thousands of them); a change of
  // state settles them once, to where an untouched model has them.
  {const plain=buildHouseModel(realistic,realistic?landscapeContext().group:undefined),list=r=>{const out=[];r.traverse(o=>{if(o instanceof T.Mesh&&!(o instanceof T.InstancedMesh)&&!o.userData.batch&&!o.userData.dynamic)out.push(o);});return out;};
