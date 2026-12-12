@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {WG_WEST,WG_NORTH,WG_FLOOR} from './renovations';
 import {passable} from './walk';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {planPoint as p,guestRoofFrame,UPPER_PLAN_X_OFFSET} from './site-data';
@@ -33,7 +34,7 @@ export function furnishHouse(ground:T.Group,upper:T.Group,basement:T.Group,mater
  const wing=(x:number,z:number,turn=0)=>{const {center:[cx,cz],rotation:r}=guestRoofFrame;return group(upper,cx+x*Math.cos(r)+z*Math.sin(r)-UPPER_PLAN_X_OFFSET,3.1,cz-x*Math.sin(r)+z*Math.cos(r),r+turn);};
  const rod=(g:T.Group,a:number[],b:number[],width:number,mat:T.Material)=>{const u=new T.Vector3(...a),v=new T.Vector3(...b),len=u.distanceTo(v);const o=mesh(g,cyl,mat,...u.clone().add(v).multiplyScalar(.5).toArray() as [number,number,number],width/2,len,width/2);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.sub(u).normalize());return o;};
  const rug=(g:T.Group,w:number,d:number,mat=m.cream,pattern=false)=>{box(g,0,.01,0,w,.012,d,mat);if(pattern)for(let i=-w/2+.15;i<w/2;i+=.24){const stripe=box(g,i,.024,0,.025,.006,d,m.charcoal);stripe.rotation.y=.12;} };
- function chair(parent:T.Group,x:number,z:number,angle=0,mat=m.white){const g=group(parent,x,0,z,angle);box(g,0,.43,0,.48,.06,.46,m.pine,true);for(const a of [-.2,.2])for(const b of [-.19,.19])rod(g,[a,0,b],[a*.86,.48,b*.86],.038,mat);rod(g,[-.23,.45,.2],[-.23,.86,.22],.035,mat);rod(g,[.23,.45,.2],[.23,.86,.22],.035,mat);box(g,0,.8,.22,.49,.09,.045,mat,true);rod(g,[-.18,.47,.21],[0,.79,.22],.026,mat);rod(g,[.18,.47,.21],[0,.79,.22],.026,mat);}
+ function chair(parent:T.Group,x:number,z:number,angle=0,mat=m.white){const g=group(parent,x,0,z,angle);box(g,0,.43,0,.48,.06,.46,m.pine,true);for(const a of [-.2,.2])for(const b of [-.19,.19])rod(g,[a,0,b],[a*.86,.48,b*.86],.038,mat);rod(g,[-.23,.45,.2],[-.23,.86,.22],.035,mat);rod(g,[.23,.45,.2],[.23,.86,.22],.035,mat);box(g,0,.8,.22,.49,.09,.045,mat,true);rod(g,[-.18,.47,.21],[0,.79,.22],.026,mat);rod(g,[.18,.47,.21],[0,.79,.22],.026,mat);return g;}
  function table(g:T.Group,w:number,d:number,height=.75,mat=m.oak){box(g,0,height-.07,0,w,.07,d,mat,true);for(const x of [-w/2+.12,w/2-.12])for(const z of [-d/2+.12,d/2-.12])box(g,x,0,z,.065,height-.07,.065,mat===clear?m.charcoal:mat);}
  function sofa(parent:T.Group,x:number,z:number,w:number,angle=0,mat=m.cream,arms=true){const g=group(parent,x,0,z,angle);box(g,0,.11,0,w,.28,.95,mat,true);box(g,0,.36,.39,w,.4,.2,mat,true);const n=Math.max(2,Math.round(w/.8));for(let i=0;i<n;i++)box(g,-w/2+(i+.5)*w/n,.39,-.04,w/n-.035,.12,.66,mat,true);if(arms)for(const dx of [-w/2+.08,w/2-.08])box(g,dx,.28,0,.16,.34,.96,mat,true);for(const [x,color] of [[-w*.3,m.grey],[w*.3,m.rust]] as [number,T.Material][]){const o=box(g,x,.53,.28,.34,.3,.15,color,true);o.rotation.z=x<0?-.13:.15;}return g;}
  function bed(g:T.Group,w=1.8,fourPoster=false,low=false,nightstandSides=[-1,1]){const base=low?.12:.29;box(g,0,.04,0,w+.12,base,2.18,m.oak);box(g,0,base+.04,0,w,.19,2.09,m.cream,true);box(g,0,.14,-1.08,w+.1,.76,.12,fourPoster?m.oak:m.cream,true);box(g,0,base+.245,.38,w-.04,.04,1.2,low?m.rust:m.cream,true);for(const x of [-w/4,w/4])box(g,x,base+.25,-.65,w*.4,.13,.44,m.white,true);if(fourPoster){for(const x of [-w/2-.05,w/2+.05])for(const z of [-1.1,1.1])box(g,x,0,z,.085,2.05,.085,m.oak);for(const x of [-w/2-.05,w/2+.05])box(g,x,2,0,.075,.07,2.27,m.oak);for(const z of [-1.1,1.1])box(g,0,2,z,w+.18,.07,.075,m.oak);}for(const side of nightstandSides)round(g,side*(w/2+.42),0,-.73,.23,.42,m.oak);}
@@ -81,6 +82,7 @@ export function furnishHouse(ground:T.Group,upper:T.Group,basement:T.Group,mater
   box(g,x,y+h-s,z-.016,w-2*s,s,.008,mat);box(g,x,y,z-.016,w-2*s,s*1.2,.008,mat);
   const inner=w-2*s,n=Math.max(2,Math.round(inner/.075));for(let i=1;i<n;i++)box(g,x-inner/2+inner*i/n,y+s*1.2,z-.0125,.007,h-s*2.2,.002,lines);};
  const knob=(g:T.Group,x:number,y:number,front:number)=>{rod(g,[x,y,front-.004],[x,y,front-.03],.012,m.charcoal);mesh(g,ball,m.charcoal,x,y,front-.034,.017,.017,.012);};
+ const fixedKitchen=group(ground,0,0,0);fixedKitchen.name='retained-kitchen-joinery';
  const kitchenStart=ground.children.length;
  // Ground: sage kitchen, butcher-block island, Lacanche-style range and breakfast banquette.
  // The island, with the sink at the hall end, in a paler mint than the sage units (owner photographs from the island and
@@ -96,7 +98,7 @@ export function furnishHouse(ground:T.Group,upper:T.Group,basement:T.Group,mater
  box(g,0,.86,0,1.07,.045,3.15,worktop).name='kitchen-island-top';sink(g,0,.8,.86);
  // Range run from the north wall to the pier, cooker opposite the island; chrome trim (IMG_1448). Its oak top's back edge
  // meets the plaster of the kitchen's east wall (inner face x 961.75), the cabinets 2.5 cm off it.
- g=place(ground,949.9,297,Math.PI/2);g.name='kitchen-range-run';
+ g=place(ground,949.9,297,Math.PI/2);g.name='kitchen-range-run';fixedKitchen.add(g);
  // Its base units in the same sage joinery (owner photograph from the garden door, Dec 2026): in each 0.55 m bay a shallow
  // drawer over a panelled door, black knobs, under one oak top.
  {cabinets(g,5.1,.88,m.sage,true,false);const w=5.1,n=Math.round(w/.55),front=-.324;
@@ -117,7 +119,7 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
  // 0.97 and 0.69 m: the second from the west is the walk-in pantry's hidden door (the plan's door, build-model.ts),
  // split low down like the fourth, which is a door over a drawer front. Across the top an open shelf strip in three
  // bays (the three eastern bays share one), lit by LED strips under its top.
- {const run=group(ground,0,.16,0);run.name='kitchen-tall-wall';
+ {const run=group(fixedKitchen,0,.16,0);run.name='kitchen-tall-wall';
   const west=-6+.12+.225,east=p(952,0)[0],back=p(0,464)[1]-.09,depth=.62,front=back-depth;
   const H=2.79-.16,plinth=.09,doorTop=2.19,niche=2.22,top=H-.04;
   const led=new T.MeshStandardMaterial({color:'#fff1d6',emissive:'#ffd9a0',emissiveIntensity:0});led.userData.lamp=true;
@@ -168,6 +170,60 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
  g=place(ground,747,345,Math.PI/2);g.name='kitchen-terrace-table';table(g,2.85,.88,.75,m.outdoorWood);for(const z of [-.78,.78]){box(g,0,.4,z,2.7,.05,.34,m.outdoorWood);for(const x of [-1.15,1.15])box(g,x,0,z,.06,.4,.28,m.outdoorWood);}
  rod(g,[0,0,0],[0,2.3,0],.045,m.white);mesh(g,new T.ConeGeometry(1.4,.38,16),m.cream,0,2.2,0);
  for(const o of ground.children.slice(kitchenStart))o.userData.replacedBy='kitchen';
+ // Oak Corner, Layout 2. Dimensions from the northwest outside corner of EP01,
+ // x east and z south. The original range and the pantry wall remain in place.
+ const layout=group(ground,WG_WEST,WG_FLOOR,WG_NORTH);
+ layout.name='oak-corner-layout';layout.userData.addedBy='oakCorner';
+ const limestone=material('#e4ddcf','#ded5c3',.48);limestone.userData.photo='stone';
+ const dining=group(layout,1.8,0,5.1);dining.name='oak-table';
+ box(dining,0,.705,0,1.04,.055,3.6,m.pine,true);
+ // Two trestles between chair positions leave the heads of the table clear.
+ for(const z of [-.9,.9]){
+  box(dining,0,.65,z,.87,.055,.11,m.pine);
+  for(const side of [-1,1])rod(dining,[side*.37,0,z],[side*.22,.68,z],.095,m.pine);
+ }
+ box(dining,0,.32,0,.07,.09,1.85,m.pine);
+ for(const side of [-1,1]){
+  for(const z of [3.75,4.65,5.55,6.45])chair(layout,1.8+side*.82,z,side*Math.PI/2,m.pine).name='oak-chair';
+  chair(layout,1.8,5.1+side*2.1,side<0?Math.PI:0,m.pine).name='oak-chair';
+ }
+ // The bar faces north. A waterfall end and a narrow rail support it without
+ // boxing in the three knee spaces. Continue the range worktop up to its end.
+ const bar=group(layout,6.22,0,2.63);bar.name='oak-breakfast';
+ box(bar,0,.865,0,2.44,.055,.62,m.pine,true);
+ box(bar,-1.19,0,0,.06,.865,.59,m.pine);box(bar,0,.77,-.23,2.34,.095,.065,m.pine);
+ box(layout,7.765,0,2.74,.62,.898,.47,m.sage);
+ box(layout,7.765,.898,2.73,.65,.055,.47,worktop);
+ for(const x of [5.4,6.18,6.96]){
+  const stool=group(layout,x,0,3.24);stool.name='oak-stool';
+  round(stool,0,.61,0,.205,.04,m.pine);round(stool,0,.65,0,.2,.035,m.cream);
+  for(const dx of [-1,1])for(const dz of [-1,1])rod(stool,[dx*.18,0,dz*.18],[dx*.125,.62,dz*.125],.035,m.pine);
+  rod(stool,[-.16,.22,-.16],[.16,.22,-.16],.025,m.brass);
+ }
+ // Espresso machine and tray on the east wall.
+ const coffee=group(layout,7.8,0,3.76);
+ box(coffee,0,.935,0,.38,.42,.35,m.charcoal,true);box(coffee,-.22,.935,0,.16,.035,.34,nickel);
+ box(coffee,-.23,1.24,0,.14,.09,.32,nickel,true);round(coffee,-.24,.97,0,.04,.065,m.white);
+ // 3.00 x 1.30 m, with a dishwasher in the first east bay and the prep
+ // surface continuous south of the inset 70 x 44 cm basin.
+ const island=group(layout,5.43,0,6.34);island.name='oak-island';
+ box(island,0,0,0,1.07,.09,2.76,m.sage);box(island,0,.09,0,1.15,.78,2.86,m.sage);
+ for(const side of [-1,1]){
+  const face=group(island,.6*side,0,0,-side*Math.PI/2);
+  for(let i=0;i<5;i++){
+   const center=(i-2)*.58,door=group(face,center,0,0);
+   leaf(door,-.29,.29,.09,.87,0);
+   if(side===1&&i===0){door.name='oak-dishwasher';box(door,0,.78,-.026,.38,.018,.035,nickel);}
+   else knob(door,0,.77,0);
+  }
+ }
+ for(const side of [-1,1])leaf(group(island,0,0,1.45*side,side>0?Math.PI:0),-.6,.6,.09,.87,0);
+ const slab=(left:number,right:number,top:number,bottom:number)=>box(island,(left+right)/2,.87,(top+bottom)/2,right-left,.055,bottom-top,limestone);
+ slab(-.65,.65,-1.5,-.73);slab(-.65,.65,-.03,1.5);slab(-.65,.06,-.73,-.03);slab(.5,.65,-.73,-.03);
+ box(island,.28,.87,-.38,.44,.003,.7,nickel);round(island,.28,.873,-.59,.04,.003,m.charcoal);
+ rod(island,[.01,.925,-.38],[.01,1.24,-.38],.032,m.brass);
+ rod(island,[.01,1.24,-.38],[.26,1.24,-.38],.032,m.brass);
+ rod(island,[.26,1.24,-.38],[.26,1.18,-.38],.032,m.brass);
  // Four-poster bedroom and twin-basin bathroom.
  g=place(ground,1124,236);g.name='garden-bedroom-bed';g.userData.replacedBy='nook';bed(g,1.85,true);
  g=place(ground,1124,330);g.name='garden-bedroom-rug';g.userData.replacedBy='nook';rug(g,2.5,1.15,m.cream,true);
@@ -506,4 +562,5 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
  // Heating room: network rack and a small wall-mounted gas vessel (78D1A634, 0AAC2C54).
  g=place(basement,969,300,-Math.PI/2);box(g,0,0,0,.6,1.2,.6,m.charcoal);round(place(basement,950,207),0,1.05,0,.18,.55,m.white);
  cabinets(place(basement,1142,401,Math.PI),3.5,2.1,m.pink,false);
+ return fixedKitchen;
 }

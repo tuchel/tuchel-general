@@ -22,7 +22,7 @@ export function snowCovers(state:RenovationState):SnowCover[]{
  return [
   ...(state.garage?[{corners:rect(GARAGE),top:GARAGE.eave},{corners:rect(BIN_ROOM),top:2}]:[]),
   // The outline's corner inside the house is indoors as well, and lower than the house's own roof.
-  ...(state.kitchen&&!state.catslide?[{corners:[[x0,z0],[x1,z0],[x1,z1]] as [number,number][],top:WG_GLASS_EDGE-.1,glass:true}]:[]),
+  ...(state.kitchen&&!state.catslide?[{corners:[[x0,z0],[x1,z0],[x1,z1]] as [number,number][],top:WG_GLASS_EDGE-.1,glass:!state.oakCorner}]:[]),
  ];
 }
 /** Whether a point is under one of `covers`. */

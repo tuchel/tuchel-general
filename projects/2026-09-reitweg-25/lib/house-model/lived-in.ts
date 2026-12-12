@@ -45,6 +45,9 @@ export function dressHouse(root:T.Object3D,material:(pale:string,natural?:string
  on('kitchen-island',g=>{const y=.905;fruit(g,-.05,y,-.75,.17);
   box(g,.2,y,-1.25,.26,.02,.4,m.oak,.2);put(g,soft,m.bread,.2,y+.075,-1.25,.13,.11,.27,.2);box(g,.33,y+.02,-1.12,.02,.004,.2,m.steel,.5);
   stack(g,-.22,y,-.1,2,.27,.3);mug(g,.18,y,.15);});
+ on('oak-table',g=>{box(g,0,.76,0,.32,.004,3.42,m.linen);stems(g,0,.764,0,.2);candle(g,0,.764,-.56);candle(g,0,.764,.56);});
+ on('oak-island',g=>{fruit(g,-.32,.925,.93,.18);stack(g,.25,.925,.55,3,.25,.28);});
+ on('oak-breakfast',g=>{mug(g,-.7,.92,0);mug(g,.72,.92,.05,m.stoneware);plate(g,0,.92,0);});
  on('kitchen-range-run',g=>{const y=.935;
   // A kettle on the cooker, a crock of spoons and three jars along the wall, bowls and cups on the oak shelf.
   round(g,-1.36,y+.015,-.02,.085,.13,m.steel);put(g,ball,m.steel,-1.36,y+.15,-.02,.08,.03,.08);box(g,-1.36,y+.16,-.02,.012,.07,.012,m.black);

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import * as T from 'three';
 import {build} from 'esbuild';
 // Walking at eye level: walls stop the walker, doors and gates let it through, and stairs carry it to the upper floor.
-await build({entryPoints:['lib/house-model/build-model.ts','lib/house-model/site-data.ts','lib/house-model/walk.ts','lib/house-model/experience-data.ts','lib/house-model/lighting.ts','lib/house-model/pool.ts','lib/house-model/site-openings.ts'],outdir:'tmp/walk-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'error'});
+await build({entryPoints:['lib/house-model/renovation-data.ts','lib/house-model/renovations.ts','lib/house-model/build-model.ts','lib/house-model/site-data.ts','lib/house-model/walk.ts','lib/house-model/experience-data.ts','lib/house-model/lighting.ts','lib/house-model/pool.ts','lib/house-model/site-openings.ts'],outdir:'tmp/walk-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'error'});
 const {buildHouseModel}=await import('../tmp/walk-check/build-model.mjs');
 const {planPoint:p,sitePoint:site}=await import('../tmp/walk-check/site-data.mjs');
 const {createWalker}=await import('../tmp/walk-check/walk.mjs');
@@ -91,4 +91,20 @@ assert(outside<1.1,`the terrace is exposed as outdoors (×${outside.toFixed(2)})
  const wander=+(viewer.match(/const WANDER=([\d.]+)/)?.[1]??NaN);assert(wander>=.5&&wander<=1.5,`the caption goes after ${wander} m`);
  assert(/placeStart\.copy\(rig\.lens\.position\);wandered=false;options\.onWander\?\.\(false\);/.test(viewer)&&/if\(!wandered&&rig\.lens\.position\.distanceTo\(placeStart\)>WANDER\)\{wandered=true;options\.onWander\?\.\(true\);\}/.test(viewer),'the viewer reports leaving the start of a place');
  assert(/onWander:setWandered/.test(page)&&/caption&&!selected&&!\(place&&wandered\)/.test(page),'the page hides the caption until a place is chosen again');}
+// Oak Corner has physical sliders. Walk from the room to the garden through
+// both openings, then repeat with the doors closed and with the stacks ahead.
+{
+ const {offeredState}=await import('../tmp/walk-check/renovation-data.mjs');
+ const {WG_WEST:x,WG_NORTH:z}=await import('../tmp/walk-check/renovations.mjs');
+ const stage=meshes.at(-1);
+ for(const open of [false,true]){
+  model.setLevel('exterior',offeredState(open?['oakCorner','oakDoorsOpen']:['oakCorner']));
+  model.root.updateMatrixWorld(true);meshes.length=0;meshes.push(stage);
+  model.root.traverseVisible(o=>{if(o.isMesh&&!o.isInstancedMesh)meshes.push(o);});
+  const north=u=>walk([x+u,1.8,z+1.1],[x+u,1.8,z-1],.85).z<z;
+  const west=v=>walk([x+1.1,1.8,z+v],[x-1,1.8,z+v],.85).x<x;
+  assert.equal(north(4.35),open,'north sliders');assert.equal(west(2.5),open,'west sliders');
+  assert(!north(6.8)&&!west(7.95),'the stacked panels still stop a walker');
+ }
+}
 console.log(`Passed: the curbside, courtyard and room places start on their floors at a 2.1 m/s pace; the garden door, hall doors and front gate let the walker through, a wall stops it (${south.z.toFixed(2)} m), and the main stair reaches the upper floor (feet at ${(top.y-1.65).toFixed(2)} m) and the basement (feet at ${(down.y-1.65).toFixed(2)} m); the family room keeps the room exposure (×${inside.toFixed(2)}) and the terrace is exposed as outdoors (×${outside.toFixed(2)}).`);

@@ -1,6 +1,7 @@
 import type {Level,Viewpoint} from './site-data';
 export const renovations = [
  {id:'kitchen',title:'Winter Garden · As Permitted',detail:'The Winter Garden as approved in 2021: 7.70 × 8.81 m round the north-west corner, 3.40 m out from the west wall and 2.26 m from the north gable, at the kitchen’s floor level. Black post-and-transom glazing on a 1.10 m grid, 2.50 m high with transoms at 0.65 m and 2.10 m, and a full-height lift-and-slide door in the south end beside the house, under a glass roof falling 3° to the garden from an edge 2.65 m above the floor. The old corner stays as a T of wall; the west wall opens onto the garden dining under a lintel, and the north wall has a door to the breakfast end.',view:'arrival',center:[-5.7,-7.5],span:16},
+ {id:'oakCorner',title:'Winter Garden · Oak Corner',detail:'Layout 2 keeps the east-wall range and pairs a 3 m sink island with a separate breakfast counter for three. Ten dine beside the west glass. The north and west doors stack away from the corner. The slate finish, shallow roof and two oak posts are a design study within the EP01 footprint.',view:'arrival',center:[-5.3,-6.9],span:14},
  {id:'wideGlass',title:'Winter Garden · Large Panes',detail:'The same approved outline and glass roof, glazed in full-height panes up to 2.6 m wide with no transoms: three to the north, four to the west and one at the east end, with the same full-height sliding door in the south end. The old corner becomes a slim T-shaped pier, the north and west walls opening beside it under downstand beams, and the breakfast stools stand where the north wall was.',view:'arrival',center:[-5.7,-7.5],span:16},
  {id:'catslide',title:'Winter Garden · Zinc Roof',detail:'The same Winter Garden under the main roof carried on unbroken over it, flattened to 10° at the old eave, in dark standing-seam zinc and wrapping round to the north with a hip: one eave line at 2.51 m, glass to 2.39 m under a dark timber head, the ceiling lined in oak.',view:'arrival',center:[-5.7,-7.5],span:16},
  {id:'east',title:'Lower East Façade Glass',detail:'On the ground floor, floor-to-ceiling glass, a private bathroom band and a south wall glazed on both sides of the fireplace.',view:'east',center:[1,1],span:25},
@@ -19,15 +20,15 @@ export const renovations = [
  {id:'solar',title:'Solar & battery storage',detail:'50 panels on the main roof · 22.5 kWp, with two battery placeholders. Gas heating retained; annual electricity balance, with winter grid support.',view:'east',center:[-7,2],span:38},
 ] as const;
 export type RenovationId=typeof renovations[number]['id'];
-export type RenovationState=Record<RenovationId,boolean>;
-export const renovationState=(enabled=false):RenovationState=>({kitchen:enabled,wideGlass:enabled,catslide:enabled,east:enabled,masterWindows:enabled,alignedGable:enabled,nookWindow:enabled,nook:enabled,terrace:enabled,courtyard:enabled,front:enabled,garage:enabled,skylights:enabled,guestSuite:enabled,reformer:enabled,fourPoster:enabled,solar:enabled});
+export type RenovationState=Record<RenovationId,boolean>&{oakDoorsOpen?:boolean};
+export const renovationState=(enabled=false):RenovationState=>({kitchen:enabled,oakCorner:enabled,wideGlass:enabled,catslide:enabled,east:enabled,masterWindows:enabled,alignedGable:enabled,nookWindow:enabled,nook:enabled,terrace:enabled,courtyard:enabled,front:enabled,garage:enabled,skylights:enabled,guestSuite:enabled,reformer:enabled,fourPoster:enabled,solar:enabled});
 /** Kept in the model but not offered for now (the arrival wall is superseded by the front garage, the Zinc Roof Winter Garden by the two that follow the permit): out of the panel, and off with "All on" or when a link names them. */
 export const setAside:ReadonlySet<RenovationId>=new Set<RenovationId>(['catslide','terrace','courtyard','front','solar']);
 export const offered=renovations.filter(r=>!setAside.has(r.id));
 /** Some changes come in versions that share one base: each version is the base with its own id on as well, so everything
  * the base changes follows any of them. The panel shows them as tiles, one on at a time. The Winter Gardens share one room
  * (`kitchen`); the aligned master windows are the glazed gable (`masterWindows`) narrowed to the windows below. */
-export const versionsOf:Partial<Record<RenovationId,readonly RenovationId[]>>={kitchen:['wideGlass','catslide'],masterWindows:['alignedGable']};
+export const versionsOf:Partial<Record<RenovationId,readonly RenovationId[]>>={kitchen:['oakCorner','wideGlass','catslide'],masterWindows:['alignedGable']};
 export const winterGardenVersions:readonly RenovationId[]=versionsOf.kitchen!;
 const bases=Object.keys(versionsOf) as RenovationId[],allVersions=bases.flatMap(b=>versionsOf[b]!);
 const baseOf=(id:RenovationId)=>versionsOf[id]?id:bases.find(b=>versionsOf[b]!.includes(id));
@@ -39,15 +40,18 @@ export const winterGardenNormal=versionNormal;
 export const shownOn=(state:RenovationState,id:RenovationId)=>versionsOf[id]?state[id]&&!versionsOf[id]!.some(v=>state[v]):state[id];
 /** The state after a tile is pressed: any version turns the others of its base off. */
 export const toggled=(state:RenovationState,id:RenovationId):RenovationState=>{const on=!shownOn(state,id),base=baseOf(id);if(!base)return {...state,[id]:on};
+ if(base==='kitchen'&&state.oakDoorsOpen)state={...state,oakDoorsOpen:false};
  const off=Object.fromEntries(versionsOf[base]!.map(v=>[v,false]));return id===base?{...state,...off,[base]:on}:{...state,...off,[base]:on,[id]:on};};
 /** Offered renovations switched on: all of them (with the permitted Winter Garden), or only those named (a link's `renovations` list). */
-export const offeredState=(ids?:readonly string[]):RenovationState=>versionNormal({...renovationState(),...Object.fromEntries(offered.filter(r=>ids?ids.includes(r.id):!allVersions.includes(r.id)).map(r=>[r.id,true]))});
+export const offeredState=(ids?:readonly string[]):RenovationState=>versionNormal({...renovationState(),...(ids?.includes('oakCorner')&&ids.includes('oakDoorsOpen')?{oakDoorsOpen:true}:{}),...Object.fromEntries(offered.filter(r=>ids?ids.includes(r.id):!allVersions.includes(r.id)).map(r=>[r.id,true]))});
 /** In the Changes panel's "Other Changes" tab, apart from the main list (James, 2026-12-03): the permitted Winter Garden,
  * the aligned master windows and the Pilates reformer; and the four-poster bed (2026-12-09). */
 export const otherChanges:ReadonlySet<RenovationId>=new Set<RenovationId>(['kitchen','alignedGable','reformer','fourPoster']);
 export const mainChanges=offered.filter(r=>!otherChanges.has(r.id)),otherOffered=offered.filter(r=>otherChanges.has(r.id));
-/** "All on": every tile of the main list on, so the Winter Garden with Large Panes and the evenly divided gable. The
- * reformer and the four-poster keep their state; the other two give way, being versions of a main tile. "Original house" still turns all off. */
-export const allMainOn=(state:RenovationState):RenovationState=>mainChanges.reduce((s,r)=>shownOn(s,r.id)?s:toggled(s,r.id),state);
+// The main list offers two mutually exclusive Winter Gardens. Keep the chosen one
+// (including door position), defaulting to Large Panes as before.
+const selectedMain=(state:RenovationState)=>mainChanges.filter(r=>r.id!==(state.oakCorner?'wideGlass':'oakCorner'));
+export const mainOn=(state:RenovationState)=>selectedMain(state).every(r=>shownOn(state,r.id));
+export const allMainOn=(state:RenovationState):RenovationState=>selectedMain(state).reduce((s,r)=>shownOn(s,r.id)?s:toggled(s,r.id),state);
 export const renovationVisibleOn=(level:Level)=>level==='exterior'||level==='ground';
 export function renovationView(id:RenovationId):Viewpoint{return renovations.find(r=>r.id===id)!.view;}

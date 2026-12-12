@@ -7,11 +7,11 @@ await build({entryPoints:['lib/house-model/build-model.ts','lib/house-model/sola
 const {buildHouseModel}=await import('../tmp/renovation-check/build-model.mjs');
 const {solarPanels,solarRoofs,solarModule,roofSkylights}=await import('../tmp/renovation-check/solar-layout.mjs');
 const {renovations,renovationState,offered,offeredState}=await import('../tmp/renovation-check/renovation-data.mjs');
-// The panel offers nine renovations (two of them Winter Gardens and two of them master windows, one of each at a time) for
+// The panel offers several renovations (three of them Winter Gardens and two of them master windows, one of each at a time) for
 // now; the zinc-roofed Winter Garden, terrace dining, fireside lounge, arrival wall (superseded by the front garage) and
 // solar stay in the model, set aside: off with "All on" and when a link names them.
-assert.deepEqual(offered.map(r=>r.id),['kitchen','wideGlass','east','masterWindows','alignedGable','nookWindow','nook','garage','skylights','guestSuite','reformer','fourPoster'],'offered renovations');
-assert.deepEqual(offered.map(r=>r.title),['Winter Garden · As Permitted','Winter Garden · Large Panes','Lower East Façade Glass','Master Bedroom & Bath Windows','Master Windows · Aligned Mullions','Office Nook Window Expansion','Layout Updates','Front Garage','Guest Wing Skylights','Guest Suite Updates','Pilates Reformer','Four-Poster Bed'],'short names in the Changes panel');
+assert.deepEqual(offered.map(r=>r.id),['kitchen','oakCorner','wideGlass','east','masterWindows','alignedGable','nookWindow','nook','garage','skylights','guestSuite','reformer','fourPoster'],'offered renovations');
+assert.deepEqual(offered.map(r=>r.title),['Winter Garden · As Permitted','Winter Garden · Oak Corner','Winter Garden · Large Panes','Lower East Façade Glass','Master Bedroom & Bath Windows','Master Windows · Aligned Mullions','Office Nook Window Expansion','Layout Updates','Front Garage','Guest Wing Skylights','Guest Suite Updates','Pilates Reformer','Four-Poster Bed'],'short names in the Changes panel');
 for(const id of ['terrace','courtyard','front','solar','catslide'])assert.equal(offeredState()[id],false,`${id} stays off with All on`);
 // The Large Panes are the Winter Garden with other glazing: a link naming them turns the Winter Garden on too, and the two
 // tiles are one at a time.
@@ -37,26 +37,78 @@ for(const id of ['terrace','courtyard','front','solar','catslide'])assert.equal(
  assert.deepEqual(otherOffered.map(r=>r.id),['kitchen','alignedGable','reformer','fourPoster'],'Other Changes tab');
  assert.equal(mainChanges.length+otherOffered.length,offered.length,'every offered tile is in one tab');
  const on=allMainOn(offeredState(['kitchen','alignedGable']));
- assert(mainChanges.every(r=>shownOn(on,r.id)),'All on lights every main tile');
+ assert(mainChanges.some(r=>r.id==='oakCorner'),'Oak Corner is in the main list');
+ assert(mainChanges.every(r=>r.id==='oakCorner'||shownOn(on,r.id)),'All on keeps Large Panes as the default');
+ const {toggled,mainOn}=await import('../tmp/renovation-check/renovation-data.mjs');
+ const open=offeredState(['oakCorner','oakDoorsOpen','east']),closed=toggled(on,'oakCorner');
+ assert(open.kitchen&&open.oakCorner&&open.oakDoorsOpen&&open.east&&!open.wideGlass);
+ assert(closed.kitchen&&closed.oakCorner&&!closed.oakDoorsOpen&&!closed.wideGlass);
+ assert(mainOn(on)&&mainOn(closed)&&allMainOn(open).oakDoorsOpen);
+ for(const id of ['kitchen','wideGlass','oakCorner']){
+  const next=toggled(open,id);
+  assert(!next.oakCorner&&!next.oakDoorsOpen&&next.east&&next.kitchen===(id!=='oakCorner'));
+ }
  assert(on.kitchen&&on.wideGlass&&on.masterWindows&&!on.alignedGable&&!on.reformer&&!on.fourPoster,'All on: Large Panes, even gable, reformer untouched');
  assert(allMainOn(offeredState(['reformer'])).reformer,'All on keeps the reformer on');}
 assert.deepEqual(Object.entries(offeredState(['east','solar'])).filter(([,on])=>on).map(([id])=>id),['east'],'a link turns on only offered renovations');
 const realistic=process.argv.includes('--realism');
-const model=buildHouseModel(realistic),ids=Object.keys(renovationState());
+// Change the keys that rebuild the meadow last in the enumeration.
+const model=buildHouseModel(realistic),ids=Object.keys(renovationState()).sort((a,b)=>Number(['terrace','kitchen'].includes(a))-Number(['terrace','kitchen'].includes(b)));
 if(realistic){assert(model.root.getObjectByName('tree-leaves'),'instanced modelled-leaf trees');assert(model.root.getObjectByName('hedge-leaf-cards'),'leafy hedge');}
 const visible=o=>{while(o){if(!o.visible)return false;o=o.parent;}return true;};
 model.setLevel('exterior');model.setRenovations(renovationState());
 const snapshot=()=>{const data=[];model.root.traverse(o=>data.push([o.uuid,o.visible,...o.position.toArray(),...o.scale.toArray(),...(o.isInstancedMesh?o.instanceMatrix.array:[])]));return data;};
 const before=snapshot();
+// Layout 2 dimensions are measured from EP01's outside northwest corner, in metres.
+{
+ const {WG_WEST:x,WG_NORTH:z}=await import('../tmp/renovation-check/renovations.mjs');
+ const seen=name=>{const list=[];model.root.traverseVisible(o=>{if(o.name===name)list.push(o);});return list;};
+ const bounds=name=>new T.Box3().setFromObject(seen(name)[0]);
+ const near=(a,b)=>assert(Math.abs(a-b)<.001,`${a} expected ${b}`);
+ const range=bounds('kitchen-range-run');
+ for(const open of [false,true]){
+  model.setLevel('exterior',offeredState(open?['oakCorner','oakDoorsOpen']:['oakCorner']));model.root.updateMatrixWorld(true);
+  assert(bounds('kitchen-range-run').equals(range));assert.equal(seen('kitchen-pantry-door').length,1);
+  for(const name of ['winter-garden-roof-glass','kitchen-island','garden-kitchen-island','winter-garden-pane'])assert.equal(seen(name).length,0,name);
+  for(const [name,left,top,w,d] of [['oak-table',1.28,3.3,1.04,3.6],['oak-island',4.78,4.84,1.3,3],['oak-breakfast',5,2.32,2.44,.62],['oak-inner-post',3.4,2.26,.3,.3]]){
+   const b=bounds(name);near(b.min.x-x,left);near(b.min.z-z,top);near(b.max.x-b.min.x,w);near(b.max.z-b.min.z,d);
+  }
+  assert.equal(seen('oak-stool').length,3);assert.equal(seen('oak-chair').length,10);
+  const roof=seen('oak-roof-slope');assert.equal(roof.length,2);
+  let area=0;
+  for(const slope of roof){
+   assert.equal(slope.material.userData.photo,'roof');
+   const {position,normal}=slope.geometry.attributes;
+   for(let i=0;i<position.count;i+=3)if(normal.getY(i)>0){
+    near(normal.getY(i),Math.cos(3*Math.PI/180));
+    const [a,b,c]=[0,1,2].map(j=>new T.Vector3().fromBufferAttribute(position,i+j));
+    area+=b.sub(a).cross(c.sub(a)).y/2;
+   }
+  }
+  near(area,3.4*8.81+(7.70-3.4)*2.26);
+  const ray=new T.Raycaster(),hits=(u,v,dx, dz)=>{ray.set(new T.Vector3(x+u,1.4,z+v),new T.Vector3(dx,0,dz));ray.far=1;return ray.intersectObject(model.root,true).filter(h=>h.object.isMesh&&visible(h.object));};
+  const above=new T.Raycaster(new T.Vector3(-6.55,1.6,-6),new T.Vector3(0,1,0));
+  assert.equal(above.intersectObject(model.root,true).find(h=>h.object.isMesh&&visible(h.object)).object.name,'oak-eave-lining');
+  for(const path of [[4.35,-.4,0,1],[-.4,2.6,1,0],[2.65,9.2,0,-1]]){
+   const panes=hits(...path);assert.equal(panes.length===0,open,'doorway '+path);
+   if(!open)assert(panes.some(h=>h.object.material.transparent));
+  }
+  for(const path of [[6.8,-.4,0,1],[-.4,7.8,1,0]])assert.equal(new Set(hits(...path).filter(h=>h.object.material.transparent).map(h=>h.object)).size,open?4:1);
+  model.setLevel('ground');assert.equal(seen('oak-roof-slope').length,0);assert.equal(seen('oak-table').length,1);
+ }
+ model.setLevel('exterior',renovationState());assert.deepEqual(snapshot(),before);
+}
 // The scene topology is fixed. Resolve the references once, then verify every state.
 const groups=ids.map(id=>model.root.getObjectByName('renovation-'+id));
 const swaps=[];model.root.traverse(o=>{if(o.userData.replacedBy)swaps.push(o);});
 const [solarGroup,kitchenGroup,catslideGroup]=['solar','kitchen','catslide'].map(n=>model.root.getObjectByName('renovation-'+n+'-roof'+(n==='solar'?'s':'')));
 for(const o of [...groups,solarGroup,kitchenGroup,catslideGroup])assert(o);
-for(let bits=0;bits<1<<ids.length;bits++){
- const state=Object.fromEntries(ids.map((id,i)=>[id,!!(bits&(1<<i))]));model.setRenovations(state);
- for(const level of ['exterior','ground','upper','basement']){
-  model.setLevel(level);
+// Resize the cutaway walls once per floor, then exercise every switch combination.
+for(const level of ['exterior','ground','upper','basement']){
+ model.setLevel(level);
+ const state=renovationState();
+ for(let bits=0;bits<1<<ids.length;bits++){
+  ids.forEach((id,i)=>state[id]=!!(bits&(1<<i)));model.setRenovations(state);
   for(let i=0;i<ids.length;i++)if(visible(groups[i])!==(state[ids[i]]&&level!=='basement'))assert.fail(`${bits}/${level}/${ids[i]}`);
   const roof=level==='exterior'||level==='upper';
   assert.equal(visible(solarGroup),state.solar&&roof);
@@ -201,4 +253,4 @@ model.setRenovations(renovationState());
  {const set=new T.Box3(),armEast=HOUSE_WEST;kitchen.traverse(o=>{if((o.name==='garden-kitchen-table'||o.name==='garden-kitchen-chair')&&o.getWorldPosition(new T.Vector3()).x<armEast)set.expandByObject(o);});
   const c=set.getCenter(new T.Vector3()),ax=(WG_WEST+HOUSE_WEST)/2,az=(WG_NORTH+WG_SOUTH)/2;assert(Math.hypot(c.x-ax,c.z-az)<.03,`the dining set is centred in the glazed arm (${(c.x-ax).toFixed(2)}, ${(c.z-az).toFixed(2)} m off)`);}
  model.setRenovations(renovationState());}
-console.log(`Passed: all ${1<<ids.length} renovation combinations across four floors; original scene and meadow restored; 50 panels clear skylights, perimeter and each other; finite transforms; partitions running on to the east glass, south glazing on both sides of the fireplace, standing on the floor slab, in a frame of light oak inside and the house's cladding outside, and the master bedroom and bathroom gable glazed from the chimney to each knee wall; Layout Updates' library replaces the dining alcove with bookshelves, a desk and a lounge chair, clear of the doorways, with or without the east façade; the arrival wall has upright slats in the house cladding; five renovations are offered, three set aside; the garden kitchen's sage island leaves the way past its end open; sage tall units and a fridge line the kitchen's south wall, and the dining set is centred in the glazed arm.`);
+console.log(`Passed: all ${1<<ids.length} renovation combinations across four floors; original scene and meadow restored; 50 panels clear skylights, perimeter and each other; finite transforms; partitions running on to the east glass, south glazing on both sides of the fireplace, standing on the floor slab, in a frame of light oak inside and the house's cladding outside, and the master bedroom and bathroom gable glazed from the chimney to each knee wall; Layout Updates' library replaces the dining alcove with bookshelves, a desk and a lounge chair, clear of the doorways, with or without the east façade; the arrival wall has upright slats in the house cladding; Oak Corner has two working door states and the Layout 2 kitchen; the garden kitchen's sage island leaves the way past its end open; sage tall units and a fridge line the kitchen's south wall, and the dining set is centred in the glazed arm.`);

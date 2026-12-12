@@ -811,7 +811,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   view,focus,saveImage,
   zoom:(factor:number)=>{captures?.stop();rig.zoomBy(factor);changed();},
   setLevel:(l:Level)=>{steer?.forget();captures?.stop();leaveEyeLevel();const floorChanged=l!==level;level=l;if(floorChanged)applyState();if(floorChanged)controls.target.y=l==='basement'?-2:l==='upper'?3.1:1;rig.project();changed();},
-  setRenovations:(state:RenovationState)=>{if((Object.keys(renovations) as (keyof RenovationState)[]).every(k=>state[k]===renovations[k]))return;captures?.stop();renovations={...state};applyState();},
+  setRenovations:(state:RenovationState)=>{if(state.oakDoorsOpen===renovations.oakDoorsOpen&&(Object.keys(renovations) as (keyof RenovationState)[]).every(k=>state[k]===renovations[k]))return;captures?.stop();renovations={...state};applyState();},
   // The trees and the snow follow the date (seasonTrees, relight); with the sun study off the trees stand in midsummer leaf.
   setSun:(next:SunStudy):LightReading|undefined=>{if(!lighting)return;if(next.enabled===study.enabled&&next.day===study.day&&next.minutes===study.minutes)return lighting.reading;study=next;const r=relight(),day=study.enabled?study.day:initialSunStudy.day;if(foliage&&day!==season){season=day;seasonTrees(scene,foliage,day);renderer.shadowMap.needsUpdate=true;motionTrace?.invalidate();live?.invalidate();}fitShadowToView();clearTimeout(sunSettle);sunSettle=setTimeout(()=>{void motionTrace?.relight();bounce?.request();probes?.request();live?.relight();changed();},SUN_SETTLE);changed();return r;},
   /** Snow mode on or off: snow falls, lies whatever the date, and the sky closes (snowfall.ts). The flakes are built and
