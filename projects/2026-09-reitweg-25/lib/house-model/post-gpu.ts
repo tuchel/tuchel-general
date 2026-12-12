@@ -48,7 +48,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
  };
  // With four samples to a pixel the scene's depth cannot be read as one value, which corner shading and what falls over
  // the frame need: its first sample is copied to a plain depth buffer after the scene is drawn.
- const level=samples>=4?new T.RenderTarget(1,1,{depthTexture:new T.DepthTexture(1,1)}) as unknown as T.WebGLRenderTarget:undefined,depthOf=(level??target).depthTexture!;
+ const level=samples>=4?new T.RenderTarget(1,1,{format:T.RedFormat,depthTexture:new T.DepthTexture(1,1)}) as unknown as T.WebGLRenderTarget:undefined,depthOf=(level??target).depthTexture!;
  const levelled=level&&quadOf(vec4(0));
  if(levelled)Object.assign(levelled.material,{depthNode:texture(target.depthTexture!).load(ivec2(screenCoordinate)).r,depthTest:true,depthWrite:true,depthFunc:T.AlwaysDepth});
  // Where each pixel's point lies, from the scene's depth: `optics` holds the projection's terms; rows run top down.
@@ -523,7 +523,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
   renderer.setRenderTarget(traced.out);traced.quad.render(renderer);
   seed.value=(seed.value+1)%64;showing=near&&focus?focus.render(traced.out):traced.out;toScreen();
  };
- let showing=settled[0],flowing=false,near=false;
+ let showing=settled[0],flowing=false,near=false,direct=false;
  const lamps=options.lamps??(()=>0);
  // The finish fills the screen whatever camera it is drawn with, so that what falls over the frame can be drawn in the
  // same pass (`over`): a second pass to the canvas does not keep what the first left there.
@@ -559,7 +559,6 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
    * first traced image, 49 materials in one frame held the page 4.9 s (M3 Max). */
   compileColours:(object:T.Object3D=scene)=>ready(object,like??=new T.RenderTarget(1,1,COLOURS)),
   compilePasses:async()=>{
-   if(!kept)return;
    const compile=(quad:ReturnType<typeof quadOf>,into:T.WebGLRenderTarget)=>{
     const previous=renderer.getRenderTarget();
     try{
@@ -568,6 +567,14 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
     }finally{renderer.setRenderTarget(previous);}
    };
    // Warm the passes first needed on a drag and on the first denoised image.
+   // Detailed and Balanced have no temporal reconstruction. Prepare
+   // their still blend before the first rest, without warming trace passes.
+   if(!kept){
+    const jobs=[compile(blend,settled[1])];
+    if(shaded)jobs.push(compile(shaded,settled[1]));
+    if(levelled&&level)jobs.push(compile(levelled,level));
+    await Promise.all(jobs);return;
+   }
    const jobs=kept.warm(compile);
    if(relight&&light)jobs.push(compile(relight.quad,light.lit),compile(traced.quad,traced.out),compile(traced.ratio,light.ratio));
    await Promise.all(jobs);
@@ -580,6 +587,13 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
    const moved=kept?.moved()??false,rest=refining&&!moved;
    if(crisp)crisp.value=rest?0:CRISP.amount*Math.min(1,2*(1-drawnAt));
    if(!rest)frames=0;else if(kept&&frames===0&&kept.rested())frames=TEMPORAL.carry;
+   // The unprocessed moving frame already lives in the scene target.
+   // Preserve it only if refinement actually uses it as its first sample.
+   if(direct&&frames){
+    current.value=target.texture;history.value=settled[1].texture;weight.value=1;
+    renderer.setRenderTarget(settled[0]);blend.render(renderer);
+   }
+   direct=false;
    kept?.beforeScene(rest);
    renderer.setRenderTarget(target);renderer.render(scene,camera);
    if(level&&levelled){renderer.setRenderTarget(level);levelled.render(renderer);}
@@ -591,6 +605,11 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
    }
    meter?.read();
    if(!rest)shafts?.reset();shafts?.render(indoor);
+   // Without lens effects or bloom a moving, non-temporal frame is
+   // exactly the scene texture. Let the finish sample it directly.
+   if(!refining&&!kept&&!options.lens&&!glow&&!mist&&!options.wetMirror){
+    direct=true;frames=1;showing=target;toScreen();return;
+   }
    const [was,next]=settled;current.value=target.texture;history.value=was.texture;weight.value=1/(frames+1);
    if(kept&&!rest)kept.blend(next,moved);
    else{renderer.setRenderTarget(next);(refining&&shaded?shaded:blend).render(renderer);}

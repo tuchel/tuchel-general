@@ -300,8 +300,16 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  if(panorama)panorama.onBeforeRender=(_r,_s,view)=>{if(view!==rig.camera)return;panorama.position.set(view.position.x,0,view.position.z);panorama.updateMatrixWorld();};
  // Only the main exterior draw may narrow geometry. The canonical scene
  // remains complete for shadows, the pool, the room probes and the tracer.
- const accelerated=tier.quality==='extreme'&&!!gpu&&!new URLSearchParams(location.search).has('fullScene');
- const coverage=accelerated?overview(batches.meshes):undefined;
+ const accelerated=!new URLSearchParams(location.search).has('fullScene');
+ const coverage=accelerated?overview(batches.meshes,true):undefined;
+ const prepareOverview=async()=>{
+  if(!coverage)return;
+  do{
+   await new Promise(resolve=>setTimeout(resolve,0));
+   await waitForOrbit();
+   if(disposed)return;
+  }while(!coverage.prepare(4));
+ };
  const horizon=accelerated&&panorama?horizonRange(panorama):undefined;
  let leaves:Awaited<ReturnType<typeof leafDraws>>;
  clouds?.shade([scene]);
@@ -435,8 +443,8 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   if(e.key==='Escape'&&rig.eyeLevel){options.onRequest?.('exit');return;}
   if(e.key==='Home'){e.preventDefault();options.onRequest?.('reset');return;}
   const arrows:Record<string,[number,number]>={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
-  if(arrows[e.key]){e.preventDefault();captures?.stop();const [x,y]=arrows[e.key];if(rig.eyeLevel)rig.lookBy(x*.1,y*.08);else rig.orbitBy(x*.14,y*.1);changed();return;}
-  if(['+','=','-'].includes(e.key)){e.preventDefault();rig.zoomBy(e.key==='-'?.85:1.18);changed();}
+  if(arrows[e.key]){e.preventDefault();captures?.stop();const [x,y]=arrows[e.key];if(rig.eyeLevel)rig.lookBy(x*.1,y*.08);else{rig.orbitBy(x*.14,y*.1);orbit.moved(performance.now());}changed();return;}
+  if(['+','=','-'].includes(e.key)){e.preventDefault();rig.zoomBy(e.key==='-'?.85:1.18);if(!rig.eyeLevel)orbit.moved(performance.now());changed();}
  };
  const pressed=new Set<string>(),walkKeys:Record<string,[number,number]>={w:[1,0],s:[-1,0],a:[0,-1],d:[0,1]};
  const syncWalk=()=>{if(joystick)return;let f=0,r=0;for(const k of pressed){f+=walkKeys[k][0];r+=walkKeys[k][1];}walkInput.forward=Math.sign(f);walkInput.strafe=Math.sign(r);};
@@ -465,6 +473,16 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    perf.end(moving);
   }}
   if(screen&&renderer.info.render.frame!==shown){shown=renderer.info.render.frame;screen.present();}
+ };
+ // Both the plain model and the photographic scene share this scope.
+ // Never replace the canonical scene during a shadow update or capture.
+ const canTrim=()=>level==='exterior'&&!rig.eyeLevel&&!captures?.active&&!film&&!renderer.shadowMap.needsUpdate;
+ const drawOverview=(drawView:()=>void)=>{
+  if(perf){canvas.dataset.skippedDraws='0';canvas.dataset.partialTrees='0';}
+  if(!coverage||!canTrim())return drawView();
+  const plants=()=>{if(leaves)leaves.draw(camera,drawView);else drawView();};
+  coverage.draw(camera,()=>{if(horizon&&camera instanceof T.PerspectiveCamera)horizon(camera,plants);else plants();});
+  if(perf){canvas.dataset.skippedDraws=String(coverage.skipped);canvas.dataset.partialTrees=String(leaves?.partial??0);}
  };
  const draw=(now:number)=>{
   if(!visible||document.hidden){previous=now;return;}
@@ -584,17 +602,11 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    if(jitter){const i=still?post.accumulated:moved,size=renderer.getDrawingBufferSize(buffer);const k=still?1:1/drawnScale;camera.setViewOffset(size.x,size.y,(halton(i,2)-.5)*k,(halton(i,3)-.5)*k,size.x,size.y);}
    if(motion&&captures?.breezeOn&&tier.photographic)renderer.shadowMap.needsUpdate=true;
    probes?.setCamera(rig.camera);
-   cullTrees(low);
+   cullTrees(low,accelerated&&!gpu&&!mirror&&canTrim());
    // The moving trace's scene knows no snow, rain or wet ground either: its light is left out while they last.
    const traced=snow.amount||raining||wet.value?undefined:motionTrace;
    const mirrored=mirror?timed('mirror',()=>mirror.render(low&&!!gpu)):undefined;const renderPost=()=>post.render(still,renderer.toneMappingExposure,indoorOf(room),{eyeLevel:rig.eyeLevel,carry:carrying&&live&&level!=='upper'&&!snow.amount&&!raining&&!wet.value?live.generation:undefined,moving:!!traced?.valid&&!still});
-   const drawView=()=>meadow.draw(rig.camera,()=>{if(perf&&gpu)timed('render',renderPost);else renderPost();});
-   if(perf){canvas.dataset.skippedDraws='0';canvas.dataset.partialTrees='0';}
-   if(coverage&&level==='exterior'&&!rig.eyeLevel&&!captures?.active&&!film&&!renderer.shadowMap.needsUpdate&&camera instanceof T.PerspectiveCamera){
-    const plants=()=>{if(leaves)leaves.draw(camera,drawView);else drawView();};
-    coverage.draw(camera,()=>{if(horizon)horizon(camera,plants);else plants();});
-    if(perf){canvas.dataset.skippedDraws=String(coverage.skipped);canvas.dataset.partialTrees=String(leaves?.partial??0);}
-   }else drawView();
+   drawOverview(()=>meadow.draw(rig.camera,()=>{if(perf&&gpu)timed('render',renderPost);else renderPost();}));
    // The mirror is drawn on every second moving frame, and costs about what a step of the trace does (3 ms each, M3
    // Max, frames timed one by one): the trace steps on the frames between, so both kinds cost the same. With the pool
    // in view a sample then takes twice as many frames.
@@ -604,7 +616,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    if(low)steer?.finish(performance.now());
    if(jitter)camera.clearViewOffset();
    if(perf&&(flakes||drops||plume))timed('weather',fall);else fall();
-  }else meadow.draw(rig.camera,()=>timed('scene',()=>renderer.render(scene,rig.camera)));
+  }else drawOverview(()=>meadow.draw(rig.camera,()=>timed('scene',()=>renderer.render(scene,rig.camera))));
   needsFrame=false;
   reportHeading();
   const programs=String(renderer.info.programs?.length??0);if(canvas.dataset.programs!==programs)canvas.dataset.programs=programs;
@@ -615,11 +627,11 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  };
  // Only trees the view or the pool's mirror can see are drawn, and in Extreme not those the house hides; trees too far
  // for single leaves to show are drawn as their leaf-card crowns (drawTrees).
- const cullTrees=(low:boolean)=>{
+ const cullTrees=(low:boolean,trimWebGL=false)=>{
   if(!(rig.camera instanceof T.PerspectiveCamera))return;
   const height=renderer.getDrawingBufferSize(buffer).y*scaleFor(low),pixel=2*Math.tan(T.MathUtils.degToRad(rig.camera.fov/2))/Math.max(1,height)/rig.camera.zoom;
   occlusion?.poll(rig.camera);
-  const reflected=mirror?.prepare(low&&!!gpu);const counts=drawTrees(scene,reflected?[rig.camera,reflected]:[rig.camera],pixel,rig.camera,occlusion?.hidden);perf?.trees(counts);
+  const reflected=mirror?.prepare(low&&!!gpu);const counts=drawTrees(scene,reflected?[rig.camera,reflected]:[rig.camera],pixel,rig.camera,occlusion?.hidden,trimWebGL);perf?.trees(counts);
  };
  // Shaders for the upper floor's section cut, every renovation, eye-level grass and the lamps compile in the
  // background after the first frame, so the first visit to each has no stall. Everything is shown for the moment the
@@ -665,7 +677,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    await breath();
   }
  };
- size();view('courtyard',true);
+ size();view('courtyard',true);void prepareOverview();
  // The first view's shaders compile before its first frame, in the background and side by side where the browser allows:
  // drawn cold, each would compile in turn inside that frame and hold the page for all of them. The sky light is set
  // first and the trees in view picked, so that what compiles is what the frame draws.
@@ -686,7 +698,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    group.clear();model.setLevel(level,renovations);
    await new Promise(resolve=>setTimeout(resolve));await waitForOrbit();if(disposed)return;
   }
-  group.add(...late);group.visible=false;batches.meshes.push(...late);batches.sync(model.stateOf(level,renovations));winterPool();
+  group.add(...late);group.visible=false;batches.meshes.push(...late);void prepareOverview();batches.sync(model.stateOf(level,renovations));winterPool();
   const opaque=late.filter(b=>materialsOf(b).every(m=>!m.transparent));
   bake?.add(opaque);bounce?.add(opaque.filter(b=>materialsOf(b).every(m=>!m.alphaTest)),[group]);probes?.add(group);clouds?.shade([group]);snowSurfaces([group]);if(live)addAlbedoOutput(group);
   await firstFrame;await waitForOrbit();if(disposed)return;
@@ -716,9 +728,12 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  // The WebGPU renderer has no device until `init` resolves; sky light and the first frame wait for it.
  const device=gpu?(renderer as unknown as {init():Promise<unknown>}).init().then(()=>{canvas.dataset.renderer=(renderer as unknown as {backend:{isWebGPUBackend?:boolean}}).backend.isWebGPUBackend?'webgpu':'webgpu-on-webgl2';}):undefined;
  if(gpu){sunShadow=sun.shadow;sunShadow.autoUpdate=false;}
- if(accelerated&&device)void device.then(async()=>{
+ if(device&&shows)void device.then(async()=>{
   if(disposed)return;
   void shows?.compilePasses().catch(error=>console.warn('Image pass warmup',error));
+  // Hybrid foliage consists of cards and solid cores. It has no folded
+  // blades to pack and needs none of the compute pipeline or index storage.
+  if(!accelerated||tier.trees!=='leaves')return;
   const prepared=await leafDraws(scene,renderer,waitForOrbit,()=>disposed);
   if(disposed)prepared?.dispose();else leaves=prepared;
  }).catch(error=>console.warn('Using whole crowns',error));

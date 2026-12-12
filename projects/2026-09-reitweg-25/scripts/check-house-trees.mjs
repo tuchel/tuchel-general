@@ -83,3 +83,20 @@ for(const [kind,low] of [['woodland',.25],['birch',.42],['spruce',.12]])for(cons
  g.traverse(o=>{if(o.isMesh)o.geometry.dispose();});
 }
 console.log(`Passed: ${counts.drawn} of ${total} trees drawn for a view east (${modelled} modelled, ${crowns} as crowns beyond ${LEAF_PIXELS} px a leaf, ${counts.farDrawn} distant); every tree casts shadows; the mirror adds its own; the tracer sees all; woodland trees top out at the height asked, crowns reaching low, leaf cards about ${stand.woodland.toFixed(1)} m whatever the tree's size.`);
+
+// An aerial WebGL view can reject a crown separately from its trunk even
+// though the generic tree sphere still intersects the edge of the view.
+for(const style of ['hybrid','leaves']){
+ const one=buildTrees([0,6].map(x=>({kind:'pine',x,z:0,height:12,r:1,seed:12})),foliageMaterials(style),'garden-trees-edge');
+ one.updateMatrixWorld(true);
+ const edge=new T.PerspectiveCamera(40,.4,.1,100);edge.position.set(0,6,12);edge.lookAt(0,6,0);edge.updateMatrixWorld();
+ const canopy=one.getObjectByName(style==='leaves'?'tree-leaves':'tree-leaf-cards');
+ drawTrees(one,[edge],.0001,edge);
+ assert.equal(canopy.count,2,'loose sphere touches both trees');
+ drawTrees(one,[edge],.0001,edge,undefined,true);
+ assert.equal(canopy.count,1,'offscreen crown skipped');
+ canopy.onBeforeShadow();assert.equal(canopy.count,2,'shadow still includes every pine');
+ canopy.onAfterShadow();canopy.onBeforeRender();assert.equal(canopy.count,1);
+ drawTrees(one,[edge],.0001,edge);assert.equal(canopy.count,2,'normal order restored');
+}
+console.log('Passed tighter WebGL crown bounds, complete shadows and full-view restoration.');

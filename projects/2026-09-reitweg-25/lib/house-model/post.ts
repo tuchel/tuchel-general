@@ -50,7 +50,7 @@ class AccumulatePass extends Pass{
  private quad:FullScreenQuad;
  private material:T.ShaderMaterial;
  frames=0;
- constructor(){
+ constructor(private composer:EffectComposer){
   super();
   const make=()=>new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false});
   this.targets=[make(),make()];
@@ -58,15 +58,15 @@ class AccumulatePass extends Pass{
   this.quad=new FullScreenQuad(this.material);
  }
  setSize(width:number,height:number){for(const t of this.targets)t.setSize(width,height);this.frames=0;}
- render(renderer:T.WebGLRenderer,write:T.WebGLRenderTarget,read:T.WebGLRenderTarget){
+ render(renderer:T.WebGLRenderer,_write:T.WebGLRenderTarget,read:T.WebGLRenderTarget){
   const [history,next]=this.targets,u=this.material.uniforms;
-  u.current.value=read.texture;u.history.value=history.texture;u.weight.value=1/(this.frames+1);
+  u.current.value=read.texture;u.history.value=this.frames?history.texture:read.texture;u.weight.value=1/(this.frames+1);
   renderer.setRenderTarget(next);this.quad.render(renderer);
   this.targets=[next,history];this.frames++;
-  // Without clearing: after the AO pass this buffer is the one the scene was drawn into, and its depth is still read
-  // by what is drawn over the frame (snowfall.ts).
-  const clear=renderer.autoClear;renderer.autoClear=false;
-  u.current.value=next.texture;u.weight.value=1;renderer.setRenderTarget(this.renderToScreen?null:write);this.quad.render(renderer);renderer.autoClear=clear;
+  // Publish the result through the composer's normal swap instead of
+  // copying it back into the multisampled scene buffer. The next frame
+  // always resets both composer slots before drawing the scene.
+  this.composer.writeBuffer=next;
  }
  /** The settled image, before the finish. */
  get latest(){return this.targets[0].texture;}
@@ -196,6 +196,8 @@ export type PostView={eyeLevel:boolean;/** The trace generation whose kept light
 export function createPost(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camera,options:PostOptions){
  const target=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,samples:options.samples,depthTexture:new T.DepthTexture(1,1)});
  const composer=new EffectComposer(renderer,target);
+ // Pass physical dimensions once. setPixelRatio also resizes every pass.
+ composer.setPixelRatio(1);
  // Always start the next frame on the same MSAA scene buffer, even if the
  // number of enabled passes changed. The other buffer receives fullscreen quads.
  const sceneBuffer=composer.readBuffer;
@@ -204,6 +206,15 @@ export function createPost(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camer
  let ao:HalfResolutionGTAO|undefined;
  if(options.ao){
   ao=new HalfResolutionGTAO(scene,camera,1,1,{depthTexture:composer.readBuffer.depthTexture??undefined});
+  // GTAO writes vec4(vec3(ao),1). Both half-resolution intermediates
+  // need only R16F. Reconstruct the identical RGB triplet before *all*
+  // denoiser colour comparisons and when multiplying the final AO.
+  const denoise=ao.pdMaterial,blend=ao.blendMaterial;
+  if(ao.gtaoMaterial.fragmentShader.includes('vec4(vec3(ao), 1.)')&&denoise.fragmentShader.includes('sampleTexel.rgb')&&denoise.fragmentShader.includes('texel.rgb')&&blend.fragmentShader.includes('texel.rgb')){
+   ao.gtaoRenderTarget.texture.format=ao.pdRenderTarget.texture.format=T.RedFormat;
+   denoise.fragmentShader=denoise.fragmentShader.replaceAll('sampleTexel.rgb','sampleTexel.rrr').replaceAll('texel.rgb','texel.rrr');
+   blend.fragmentShader=blend.fragmentShader.replaceAll('texel.rgb','texel.rrr');
+  }
   ao.updateGtaoMaterial({radius:.7,distanceExponent:1.6,thickness:1.4,scale:1,samples:12,distanceFallOff:1});
   ao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:6,rings:2,samples:12});
   composer.addPass(new DepthHandoff(ao));composer.addPass(ao);
@@ -231,7 +242,7 @@ export function createPost(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camer
  const meter=lensCamera&&depth?new Meter(depth.target.texture,()=>lensCamera.aspect):undefined;
  if(meter)composer.addPass(meter);
  const temporal=depth&&lensCamera&&options.temporal?new TemporalPass(lensCamera,depth.target.texture):undefined;
- const accumulate=temporal??new AccumulatePass();composer.addPass(accumulate);
+ const accumulate=temporal??new AccumulatePass(composer);composer.addPass(accumulate);
  const focusPass=depth?new FocusPass(new DepthOfField(depth.target.texture)):undefined;
  if(focusPass)composer.addPass(focusPass);
  const output=new FinishedOutput();composer.addPass(output);if(options.lamps)output.lamps=options.lamps;
@@ -317,7 +328,7 @@ export function createPost(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camer
   composer,
   /** The chain's passes by name, for the performance readout (perf-readout.ts). */
   passes:([['scene',scenePass],['depth',depth],['ao',ao],['contact',contact],['mist',mistPass],['motion blur',blur],['wet mirror',mirror],['bloom',bloom],['shafts',shafts],['meter',meter],['accumulate',accumulate],['focus',focusPass],['output',output]] as [string,Pass|undefined][]).filter((p):p is [string,Pass]=>!!p[1]),
-  setSize:(width:number,height:number,ratio:number)=>{composer.setPixelRatio(ratio);composer.setSize(width,height);},
+  setSize:(width:number,height:number,ratio:number)=>{composer.setSize(width*ratio,height*ratio);},
   /** Compiles `object`'s shaders in the background (renderer.compileAsync) as the scene pass draws it: into the chain's
    * own target, so without tone mapping or output encoding, which belong to the last pass. */
   compileAsync:(object:T.Object3D)=>{
