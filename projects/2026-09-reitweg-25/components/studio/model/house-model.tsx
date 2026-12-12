@@ -28,6 +28,18 @@ const asksForRain=()=>typeof window!=='undefined'&&new URLSearchParams(window.lo
 /** Within the design studio `onNavigate` leads to its other pages; on its own (the public site) the model is the whole site. */
 export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void}){
  const host=useRef<HTMLDivElement>(null),compass=useRef<HTMLSpanElement>(null),api=useRef<HouseViewer|null>(null),saved=useRef<ReturnType<HouseViewer['snapshot']>|null>(null);
+ // Safari can paint behind translucent bars outside the dynamic viewport.
+ // iPhone screen dimensions can stay in portrait order after rotation.
+ useEffect(()=>{
+  const canvas=host.current;
+  if(!canvas||!/iPhone/.test(navigator.userAgent)||!matchMedia('(display-mode: browser)').matches)return;
+  const fit=()=>{
+   const side=innerWidth>innerHeight?Math.min:Math.max;
+   canvas.style.setProperty('--phone-height',side(screen.width,screen.height)+'px');
+  };
+  fit();window.addEventListener('resize',fit);
+  return()=>window.removeEventListener('resize',fit);
+ },[]);
  // The model page renders only in the browser, so presets and URL choices are read at mount.
  const [detected]=useState<Quality>(()=>typeof window==='undefined'?'model':detectQuality());
  // Extreme is for computers; a phone given it in the address runs Detailed, and can choose it in the menu past a warning.
