@@ -606,7 +606,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   const seconds=world.fire?(Date.now()-world.fire)/1000:0;
   const burning=fire?.group.visible&&world.fire?fireLevel(seconds):0;
   if(fire?.group.visible&&fire.tick(seconds,rig.camera,lighting?.exposure??1,reduced,renovations.east)){post?.reset();needsFrame=true;}
-  if(stars?.group.visible&&stars.tick(rig.camera,now/1000,!reduced&&!captures?.active)){post?.reset();needsFrame=true;}
+  if(stars?.group.visible&&stars.tick(rig.camera,now/1000,!reduced&&!captures?.active,canvas.height)){post?.reset();needsFrame=true;}
   captures?.listen(rig.camera,burning,world.mode==='winter'||world.mode==='christmas'?0:lighting?.reading?.daylight??1);
   if(wet.value!==wetTarget()){
    const to=wetTarget(),step=Math.min(now-wetAt,500)/1000/RAINFALL.ease;wetAt=now;wet.value=Math.abs(to-wet.value)<=step?to:wet.value+Math.sign(to-wet.value)*step;

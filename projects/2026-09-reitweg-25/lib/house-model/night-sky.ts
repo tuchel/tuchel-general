@@ -60,7 +60,7 @@ export function nightSky(){
  group.traverse(o=>{o.userData.skipPhotographic=true;o.userData.dynamic=true;});
  const matrix=new T.Matrix4(),rotation=new T.Quaternion(),scale=new T.Vector3(),color=new T.Color();
  const stars=catalog.stars.map(row=>({v:equatorial(row),mag:row[2],bv:row[3]}));
- let radiant:T.Vector3|undefined,last=-1,brightness=0;
+ let radiant:T.Vector3|undefined,last=-1,brightness=0,pointScale=1;
  return {group,
   set(date:Date,day:number,elevation:number,moon:T.Vector3,lit:number,cover:number,guides:boolean){
    const turn=skyRotation(date);
@@ -73,7 +73,7 @@ export function nightSky(){
    const star=(at:T.Vector3,mag:number,bv:number)=>{
     if(at.y<=0||at.dot(moon)>.99996)return;
     const size=R*(.0027+.00069*Math.max(0,5-mag));
-    const light=.018*10**(-.28*(Math.max(-1.7,mag)-3))*T.MathUtils.smoothstep(at.y,.01,.24);
+    const light=.032*10**(-.28*(Math.max(-1.7,mag)-3))*T.MathUtils.smoothstep(at.y,.01,.24);
     color.setRGB(1,1-.16*bv,1.1-.38*bv).multiplyScalar(light);
     rotation.setFromUnitVectors(normal,at);
     points.setMatrixAt(n,matrix.compose(at.multiplyScalar(R),rotation,scale.setScalar(size)));
@@ -84,7 +84,7 @@ export function nightSky(){
    points.count=n;points.instanceMatrix.needsUpdate=true;
    if(points.instanceColor)points.instanceColor.needsUpdate=true;
    points.material.opacity=contrast;
-   lines.visible=guides;lines.material.opacity=.008*contrast;lines.quaternion.setFromRotationMatrix(turn);
+   lines.visible=guides;lines.material.opacity=.006*contrast;lines.quaternion.setFromRotationMatrix(turn);
    galaxy.quaternion.copy(lines.quaternion);galaxy.material.opacity=.003*contrast*contrast;
    const shower=showerOn(day);
    radiant=shower?equatorial(shower.radiant).applyMatrix4(turn):undefined;
@@ -92,7 +92,15 @@ export function nightSky(){
    return planets.filter(v=>v.direction.y>0).map(v=>v.body);
   },
   // A short simulated streak away from the shower radiant. No redraw between streaks.
-  tick(camera:T.Camera,seconds:number,animate:boolean){
+  tick(camera:T.Camera,seconds:number,animate:boolean,height=0){
+   // A subpixel Gaussian disappears on a small display. Give even the dimmest
+   // star a two-pixel sprite, scaling only the shared quad on resize or zoom.
+   const pixelAngle=height>0?2/(height*camera.projectionMatrix.elements[5]):0;
+   const factor=T.MathUtils.clamp(2.3*pixelAngle/.0027,1,4);
+   if(Math.abs(pointScale-factor)>.01){
+    const ratio=factor/pointScale;
+    points.geometry.scale(ratio,ratio,1);pointScale=factor;
+   }
    group.position.copy(camera.position);
    const t=seconds%8.3,was=trail.visible;
    trail.visible=!!radiant&&animate&&brightness>.12&&radiant.y>0&&t<.85;
