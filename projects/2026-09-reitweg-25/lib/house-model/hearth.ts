@@ -17,7 +17,7 @@ export function hearth(){
   for(let j=0;j<rings;j++)for(let k=0;k<sides;k++){
    const a=(i*rings+j)*sides+k,b=a-k+(k+1)%sides,t=j/(rings-1);
    if(j<rings-1)indices.push(a,a+sides,b,b,a+sides,b+sides);
-   const gain=(1-t**1.3)*(.7+.25*Math.sin(k*3+phase));
+   const gain=(1-t**1.65)*(.7+.25*Math.sin(k*3+phase));
    colours.push(1.4*gain,(.62-.54*t)*gain,(.13-.12*t)*gain);
   }
   return {x,z,size,phase};
@@ -64,8 +64,8 @@ export function hearth(){
   last=stamp;
   const fuel=fireLevel(seconds),flicker=.85+.09*Math.sin(t*12)+.06*Math.sin(t*27.2)+.04*Math.cos(t*6.5);
   const intensity=Math.min(1,2*fuel)*flicker;
-  glow.intensity=.32*intensity;
-  mat.color.setScalar(1.6*intensity/Math.max(.15,exposure));
+  glow.intensity=.066*intensity;
+  mat.color.setScalar(2.45*intensity/Math.max(.15,exposure));
   embers.material.color.setScalar(2*Math.sqrt(fuel)/Math.max(.15,exposure));
   let n=0;
   for(const {x,z,size,phase} of tongues){
