@@ -45,7 +45,7 @@ assert(/flakes=falling&&snowing&&flakesReady\?snowfall:undefined/.test(viewer)&&
  assert(box.min.y>.159&&box.max.y<2.62&&box.max.z<9.26&&box.max.x<5.6,`the tree stands inside the room (${box.min.toArray().map(v=>v.toFixed(2))} to ${box.max.toArray().map(v=>v.toFixed(2))})`);
  tree.show(true,2,1);assert(tree.group.visible&&tree.glow.intensity>0&&Math.abs(meshes[2].material.emissiveIntensity*2-CHRISTMAS_TREE.bulb)<1e-6,'shown, its bulbs hold their brightness on the screen and its glow comes on with the lamps');
  tree.show(false,2,1);assert(!tree.group.visible&&tree.glow.intensity===0,'and off with it');tree.dispose();}
-assert(/festive\?\.show\(study\.enabled&&\(snowing\|\|snowOn\(study\.day\)===1\)/.test(viewer),'the tree stands while the snow lies whole or falls');
+assert(/festive\?\.show\(study\.enabled&&\(world\.mode==='christmas'\|\|\(world\.mode==='manual'&&\(snowing\|\|snowOn\(study\.day\)===1\)/.test(viewer),'Christmas and manual full snow show the tree');
 
 // The model as the viewer shows it, whole-house view.
 const model=buildHouseModel(true);
@@ -70,7 +70,7 @@ const house=world(linked),link=createLinker(house.positions,house.batch,grid,occ
 // Everything that can stand over a point: the same batches and the glass, without leaves and hedges.
 const solid=batches.meshes.filter(b=>materials(b).every(m=>!m.alphaTest&&!m.userData.hedgeBody&&!m.userData.water&&m.userData.photo!=='lawn'&&m.userData.photo!=='foliage'));
 const all=world(solid);
-const states={'as built':{},'front garage':{garage:true},'Winter Garden':{kitchen:true},'Winter Garden, large panes':{kitchen:true,wideGlass:true},'Winter Garden, zinc roof':{kitchen:true,catslide:true},'every renovation':Object.fromEntries(Object.keys(renovationState()).map(id=>[id,true]))};
+const states={'as built':{},'front garage':{garage:true},'Winter Garden':{kitchen:true},'Winter Garden, large panes':{kitchen:true,wideGlass:true},'Winter Garden, zinc roof':{kitchen:true,catslide:true},'Winter Garden, Oak Corner':{kitchen:true,oakCorner:true,oakDoorsOpen:true},'every renovation':Object.fromEntries(Object.keys(renovationState()).map(id=>[id,true]))};
 const a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3(),n=new T.Vector3(),ray=new T.Ray();
 for(const [label,on] of Object.entries(states)){
  const state={...renovationState(),...on};model.setLevel('exterior');model.setRenovations(state);batches.sync(model.stateOf('exterior',state));model.root.updateMatrixWorld(true);

@@ -28,23 +28,13 @@ const clamp=T.MathUtils.clamp;
 /** A deep blue night sky; the Preetham model alone fades to grey. Shared with the sky shader. */
 const NIGHT=[.0006,.0012,.003];
 const nightSky=`texColor+=vec3(${NIGHT.join(',')})*(1.0-smoothstep(-0.1,0.05,vSunDirection.y));`;
-/** The night sky above the garden: stars from the end of civil twilight, and the moon where it stands for the date and
+/** The night sky above the garden: the moon where it stands for the date and
  * hour (sun-position.ts, moonPosition), its lit side turned to the sun. The moon is drawn at `MOON.scale` times its true
  * half-degree so that its phase reads on a screen; by day it is the pale disc seen in a blue sky. Drawn with the sky, in
  * the same pass. */
 export const MOON={scale:1.5,radius:.2725,/** Its lit surface against the June noon zenith sky. */brightness:.35};
 const celestial=`
 {
- float starry=1.0-smoothstep(-0.2,-0.05,vSunDirection.y);
- if(starry>0.0&&direction.y>0.0){
-  // One star at most in each cell of a grid on the sky, by a hash without sin (large arguments lose it on phones).
-  vec3 sp=direction*230.0,sc=floor(sp),h3=fract(sc*0.1031);h3+=dot(h3,h3.zyx+31.32);
-  float sh=fract((h3.x+h3.y)*h3.z);
-  if(sh>0.996){
-   float mag=fract(sh*917.0),tone=fract(sh*271.0);
-   texColor+=mix(vec3(1.0,0.86,0.72),vec3(0.75,0.85,1.0),tone)*(0.03+0.5*mag*mag*mag)*starry*smoothstep(0.02,0.25,direction.y)*(1.0-smoothstep(0.1,0.42,length(fract(sp)-0.5)));
-  }
- }
  if(dot(direction,uMoon.xyz)>0.999){
   vec3 mx=normalize(cross(vec3(0.0,1.0,0.0),uMoon.xyz)),my=cross(uMoon.xyz,mx);
   vec2 q=vec2(dot(direction,mx),dot(direction,my))/${Math.sin(MOON.radius*MOON.scale*Math.PI/180).toFixed(6)};float r2=dot(q,q);
@@ -136,14 +126,11 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
   const env=disc===0;
   if(gpu){
    // The same additions as nodes: the night's blue, and for the image light its saturation and the ground's return.
-   const {vec2,vec3,vec4,float,normalize,smoothstep,mix,dot,cross,floor,fract,length,sin,sqrt,max,select,uniform,positionWorld,cameraPosition}=gpu.tsl,material=s.material as unknown as {colorNode:ReturnType<typeof vec4>};
+   const {vec2,vec3,vec4,float,normalize,smoothstep,mix,dot,cross,sin,sqrt,max,select,uniform,positionWorld,cameraPosition}=gpu.tsl,material=s.material as unknown as {colorNode:ReturnType<typeof vec4>};
    const direction=normalize(positionWorld.sub(cameraPosition)),toSun=normalize(valuesOf(s).sunPosition as unknown as ReturnType<typeof vec3>),sunUp=toSun.y;
    let colour=material.colorNode.rgb.add(vec3(...NIGHT).mul(float(1).sub(smoothstep(-.1,.05,sunUp))));
-   // Stars and the moon, as `celestial` draws them.
+   // The moon, as `celestial` draws them.
    if(!env){
-    const cell=direction.mul(230),h=fract(floor(cell).mul(.1031)),h3=h.add(dot(h,h.zyx.add(31.32))),sparkle=fract(h3.x.add(h3.y).mul(h3.z)),mag=fract(sparkle.mul(917));
-    const star=mix(vec3(1,.86,.72),vec3(.75,.85,1),fract(sparkle.mul(271))).mul(mag.mul(mag).mul(mag).mul(.5).add(.03)).mul(float(1).sub(smoothstep(-.2,-.05,sunUp))).mul(smoothstep(.02,.25,direction.y)).mul(float(1).sub(smoothstep(.1,.42,length(fract(cell).sub(.5)))));
-    colour=colour.add(select(sparkle.greaterThan(.996).and(direction.y.greaterThan(0)),star,vec3(0)));
     const m=uniform(moon.value),mx=normalize(cross(vec3(0,1,0),m.xyz)),my=cross(m.xyz,mx),q=vec2(dot(direction,mx),dot(direction,my)).div(Math.sin(MOON.radius*MOON.scale*Math.PI/180)),r2=dot(q,q);
     const facing=mx.mul(q.x).add(my.mul(q.y)).sub(m.xyz.mul(sqrt(max(float(1).sub(r2),0)))),seas=sin(q.x.mul(5.1).add(1.3)).mul(sin(q.y.mul(4.3).sub(.7))).mul(.18).add(.82).add(sin(q.x.mul(11).sub(q.y.mul(9))).mul(.08));
     const disc=m.w.mul(seas).mul(smoothstep(-.04,.12,dot(facing,toSun)).add(.012)).mul(float(1).sub(smoothstep(.86,1,r2))).mul(smoothstep(-.01,.06,direction.y));
@@ -280,7 +267,7 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
   /** Shows or clears the clouds (clouds.ts); the sky light follows once the sky is re-baked. False when nothing changed. */
   setClouds:(on:boolean)=>{if(!clouds?.setEnabled(on))return false;cloudsAll=true;return true;},
   /** Moves the clouds with the breeze (clouds.ts). */
-  drift:(seconds:number)=>clouds?.drift(seconds),
+  drift:(seconds:number,flow?:readonly number[])=>clouds?.drift(seconds,flow),
   /** Sunlight reaching the house through the clouds (0–1). */
   get sunThroughClouds(){return clouds?clouds.atHouse():1;},
   /** The sky without its sun disc as a float equirectangular texture, for the path tracer. Filtered: the WebGPU tracer

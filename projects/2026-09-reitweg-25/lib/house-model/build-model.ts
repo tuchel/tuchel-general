@@ -160,6 +160,7 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  // Lining the hall's west wall out to the stairs' wall side, from the basement floor to the gallery: both flights and the
  // gallery's edge are flush with it in the photographs (the plan's wall here is thicker than the 0.18 m partition).
  {const lining=wall(ground,901.3,467.25,901.3,609,2.82,-.03);lining.scale.z=10.1*PLAN_SCALE;lining.userData.noSkirting=true;}
+ const summerDoors:T.Group[]=[];
  function facade(parent:T.Group,a:[number,number],b:[number,number],openings:{from:number;to:number;sill:number;head:number;kind?:'garage'|'sliding'|'passage'|'oak'|'lift'|'fixed'|'french';slides?:'from'|'to';mullion?:number;bench?:boolean}[],region:Region){
   const len=Math.hypot(b[0]-a[0],b[1]-a[1]),dx=(b[0]-a[0])/len,dz=(b[1]-a[1])/len;
   // External walls are about 0.45 m thick on the plans: the cladding face stays 0.105 m outside the traced outline and the wall grows inward.
@@ -182,10 +183,17 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
   // meeting stiles at mid-width; each leaf framed, with a deeper bottom rail, and a long lever inside on the sliding leaf.
   const liftSlide=(from:number,to:number,y:number,h:number,slides:'from'|'to',leaf:(obj:T.Object3D|undefined)=>void)=>{const mid=(from+to)/2,far=slides==='to';
    for(const [lo,hi,d,name] of [[...(far?[from,mid+.03]:[mid-.03,to]),-.03,'lift-slide-fixed'],[...(far?[mid-.03,to]:[from,mid+.03]),.03,'lift-slide-leaf']] as [number,number,number,string][]){
-    const pane=shift(part(lo,hi,y,h,glass),d);if(pane)pane.name=name;leaf(pane);const toMid=(lo+hi)/2<mid,stile=toMid?hi-.04:lo+.04;
-    for(const [a,b] of [toMid?[lo+.035,lo+.08]:[hi-.08,hi-.035],[stile-.04,stile+.04]])leaf(oakInside(shift(part(a,b,y,h,m.dark),d)));
-    for(const [yy,hh] of [[y+.045,.08],[y+h-.05,.05]])leaf(oakInside(shift(part(lo,hi,yy,hh,m.dark),d)));
-    if(realistic&&d>0){const lever=shift(part(stile-.0125,stile+.0125,y+.95,.3,m.edge,.03),.09);if(lever)lever.name='lift-slide-handle';leaf(lever);}}};
+    // Keep the courtyard and guest sliders in moving groups, clear of the fixed leaf.
+    const panel=realistic&&d>0&&(region==='guest'||region==='courtyard')?new T.Group():undefined;
+    if(panel){
+     const travel=(far?-1:1)*((to-from)/2-.09);
+     panel.name='summer-slider';panel.userData.travel=[dx*travel,0,dz*travel];parent.add(panel);summerDoors.push(panel);
+    }
+    const mount=(o:T.Object3D|undefined)=>{leaf(o);if(o&&panel)panel.add(o);};
+    const pane=shift(part(lo,hi,y,h,glass),d);if(pane)pane.name=name;mount(pane);const toMid=(lo+hi)/2<mid,stile=toMid?hi-.04:lo+.04;
+    for(const [a,b] of [toMid?[lo+.035,lo+.08]:[hi-.08,hi-.035],[stile-.04,stile+.04]])mount(oakInside(shift(part(a,b,y,h,m.dark),d)));
+    for(const [yy,hh] of [[y+.045,.08],[y+h-.05,.05]])mount(oakInside(shift(part(lo,hi,yy,hh,m.dark),d)));
+    if(realistic&&d>0){const lever=shift(part(stile-.0125,stile+.0125,y+.95,.3,m.edge,.03),.09);if(lever)lever.name='lift-slide-handle';mount(lever);}}};
   // Floor-level openings are doors: their glazing, leaves and handles let the walker through; frames stay solid. Fixed
   // glazing is not a door.
   // Outside each glazed opening that reaches near the floor, a pool of lamplight on the ground: as wide as the glass at
@@ -851,7 +859,7 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  // their visibility, on top of the states of any group around them (the east façade's centred dining table).
  const renovationIds=Object.keys(renovationState()) as RenovationId[],grouped=new Set<RenovationId>(['masterWindows','alignedGable','nook','nookWindow','garage','skylights','catslide','wideGlass','oakCorner','guestSuite','reformer','fourPoster']);
  const stateIds=renovationIds.filter(id=>!grouped.has(id)),combinations=1<<stateIds.length;
- const toggled=[fixedKitchen,...renovation.doors,...[...grouped].flatMap(id=>[renovation.groups[id],...(originals[id]??[]),...(additions[id]??[])])];
+ const toggled=[...summerDoors,fixedKitchen,...renovation.doors,...[...grouped].flatMap(id=>[renovation.groups[id],...(originals[id]??[]),...(additions[id]??[])])];
  const stateOf=(level:Level,state:RenovationState)=>levels.indexOf(level)*combinations+stateIds.reduce((bits,id,i)=>bits|(state[id]?1<<i:0),0);
  const applyState=(index:number)=>{
   // Renovations toggle already-built groups. Only floor changes resize walls and piers.
@@ -863,6 +871,6 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  };
  // Upper-floor rooms stay visible behind the roofs in the whole-house view.
  const rendered=(mesh:T.Object3D)=>{for(let o:T.Object3D|null=mesh;o;o=o.parent){if(o.visible||o===basement)continue;if(o===upper&&currentLevel==='exterior'&&mesh.userData.alsoExterior)continue;return false;}return true;};
- return {root,site,trees,upper,basement,ceilings,pickables,solidWalls:cutWalls.filter(o=>o.geometry===boxGeo),detail,setRenovations,setLevel,dispose,/** The house's parts in plan (main house, guest wing, link), and whether a point is inside one. */footprints:{outlines:[mainFootprint,guestOutline,linkOutline],indoors},stateCount:levels.length*combinations,stateOf,applyState,rendered,toggled,addCars};
+ return {summerDoors,root,site,trees,upper,basement,ceilings,pickables,solidWalls:cutWalls.filter(o=>o.geometry===boxGeo),detail,setRenovations,setLevel,dispose,/** The house's parts in plan (main house, guest wing, link), and whether a point is inside one. */footprints:{outlines:[mainFootprint,guestOutline,linkOutline],indoors},stateCount:levels.length*combinations,stateOf,applyState,rendered,toggled,addCars};
 }
 export const levels:Level[]=['exterior','ground','upper','basement'];

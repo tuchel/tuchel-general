@@ -10,10 +10,10 @@ const places=Object.keys((await import('../tmp/view-map-check/experience-data.mj
 const all=Object.keys(sheets).flatMap(s=>mapMarkers(s,true).map(m=>({...m,sheet:s})));
 for(const id of places)assert.equal(all.filter(m=>m.id===id).length,1,`${id} is on one map`);
 const on=(id)=>all.find(m=>m.id===id);
-for(const id of ['lane','entrance','pool','court'])assert.equal(on(id).sheet,'grounds',`${id} is outside`);
+for(const id of ['lane','entrance','pool','court','stargaze'])assert.equal(on(id).sheet,'grounds',`${id} is outside`);
 // One floor map per level holds the main house and the guest wing, with a view in every main room (not the baths and halls).
 assert.deepEqual(Object.keys(sheets),['grounds','ground','upper'],'no separate guest wing map');
-assert.deepEqual(mapMarkers('ground',false).map(m=>m.id).sort(),['dining','gardenBedroom','kitchen','living','wellness','yoga'],'ground floor rooms, both wings');
+assert.deepEqual(mapMarkers('ground',false).map(m=>m.id).sort(),['dining','fireside','gardenBedroom','kitchen','living','wellness','yoga'],'ground floor rooms, both wings');
 assert.deepEqual(mapMarkers('upper',false).map(m=>m.id).sort(),['bedroom','gallery','guest','guestStudy','kid1','kid2','kitchenette'],'upper floor rooms, both wings');
 // Both floor maps cover the same ground at the same scale, so a room upstairs sits over the room below it.
 {const [gx,gy,gw,gh]=sheets.ground.crop,[ux,uy,uw,uh]=sheets.upper.crop,K=2200/1888;assert.equal(gw,uw);assert.equal(gh,uh);assert.equal(gy,uy);assert(Math.abs(ux-gx-52*K)<1,'the upper crop is 52 trace pixels east');}

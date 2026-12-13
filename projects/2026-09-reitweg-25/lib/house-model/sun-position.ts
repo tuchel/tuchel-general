@@ -4,7 +4,7 @@
  * in the Bavarian survey's LoD2 models fits the model 7.0° from UTM grid north (neighbors.json), and grid north lies
  * 1.7° east of true north here (meridian convergence). */
 export const SUN_SITE={latitude:47.8606705,longitude:11.2919095,planNorthBearing:8.7,timeZone:'Europe/Berlin',year:2026} as const;
-export type SunStudy={enabled:boolean;day:number;minutes:number};
+export type SunStudy={enabled:boolean;day:number;minutes:number;instant?:number};
 export const initialSunStudy:SunStudy={enabled:false,day:172,minutes:9*60};
 const rad=Math.PI/180,deg=180/Math.PI,mod=(a:number,n:number)=>((a%n)+n)%n;
 export const studyDate=(day:number)=>new Date(Date.UTC(SUN_SITE.year,0,day));
@@ -57,7 +57,8 @@ export function moonPosition(date:Date,latitude:number=SUN_SITE.latitude,longitu
  return {azimuth,elevation,lit:(1-Math.cos(elongation))/2,elongation:elongation*deg,latitude:beta*deg};
 }
 export function sunDirection(azimuth:number,elevation:number):[number,number,number]{const a=(azimuth-SUN_SITE.planNorthBearing)*rad,h=elevation*rad;return [Math.sin(a)*Math.cos(h),Math.sin(h),-Math.cos(a)*Math.cos(h)];}
-export function sunStudyReading(s:SunStudy){const local=studyInstant(s.day,s.minutes);return {...local,...solarPosition(local.date),moon:moonPosition(local.date)};}
+export function sunStudyReading(s:SunStudy){const local=studyInstant(s.day,s.minutes),date=s.instant===undefined?local.date:new Date(s.instant);
+ return {...local,date,minutes:s.instant===undefined?local.minutes:s.minutes,...solarPosition(date),moon:moonPosition(date)};}
 export const clockLabel=(minutes:number)=>`${String(Math.floor(minutes/60)).padStart(2,'0')}:${String(minutes%60).padStart(2,'0')}`;
 
 /** Daily events use UTC instants throughout, including days with clock changes.

@@ -7,3 +7,10 @@ The existing inspection checklist covers a different visit. It filters photograp
 * [model-viewer hotspots](https://github.com/google/model-viewer/blob/master/packages/model-viewer/src/features/annotation.ts) bind points to a separate model viewer without this house's cutaways or camera rig.
 
 Use the existing viewer, native filters and a photo dialog. Keep report handling independent of the renderer.
+
+# Seasons and live conditions
+
+- [The whale map](../../2026-07-san-juan-whale-map/web/src/lib/live.ts) already reads public environmental data. Use a fixed location with opt-in refresh and explicit failure states here.
+- [Open-Meteo](https://open-meteo.com/en/docs) provides current modeled conditions including snow depth. Credit the source in the panel. Depth and cloud cover need conversion to visual parameters.
+- [D3-Celestial](https://github.com/ofrohn/d3-celestial) supplies bright star positions and constellation linework. Use its data with the existing 3D camera.
+- [Astronomy Engine](https://github.com/cosinekitty/astronomy) computes sky rotation and topocentric planet positions. Load at night and keep the house's existing solar, lunar and lighting models.

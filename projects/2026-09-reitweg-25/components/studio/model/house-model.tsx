@@ -1,7 +1,9 @@
 'use client';
-import {lazy,Suspense,useEffect,useRef,useState} from 'react';
+import {lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowLeft,ArrowUpRight,Box,Camera,Layers,MoreHorizontal,Sun,Building2,X} from 'lucide-react';
 import {Dialog} from 'radix-ui';
+import {defaultWorld,scenes,type World} from '@/lib/house-model/scenes';
+import {SceneControls,useBernried} from './scene-controls';
 import RenovationControls from './renovation-controls';
 import {WalkJoysticks} from './walk-joysticks';
 import {ViewsPanel,FloorPanel,LightPanel,MorePanel,floors,SHOWN,type ViewKey} from './model-panels';
@@ -65,21 +67,40 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   return offeredState(ids);
  });
  // Clouds start off, so the sun's light reads alone while the time of day is scanned.
- const [sun,setSun]=useState(()=>asksForSnow()?{...START,day:SNOW_DAY}:START),[clouds,setClouds]=useState(false),[neighbors,setNeighbors]=useState(false),[sims,setSims]=useState(false),[capture,setCapture]=useState<CaptureState>(initialCapture);
- const [snowing,setSnowing]=useState(asksForSnow);
- const [raining,setRaining]=useState(asksForRain);
+ const [manualSun,setSun]=useState(()=>asksForSnow()?{...START,day:SNOW_DAY}:START),[clouds,setClouds]=useState(false),[neighbors,setNeighbors]=useState(false),[sims,setSims]=useState(false),[capture,setCapture]=useState<CaptureState>(initialCapture);
+ const [manualSnow,setSnowing]=useState(asksForSnow);
+ const [manualRain,setRaining]=useState(asksForRain);
+ const [settings,setWorld]=useState<World>(defaultWorld),[planets,setPlanets]=useState<string[]>([]);
+ const liveMode=settings.mode==='live'&&quality!=='model',bernried=useBernried(liveMode);
+ const sun=liveMode?bernried.clock:manualSun;
+ const world=useMemo(()=>({...settings,weather:bernried.weather}),[settings,bernried.weather]);
+ const snowing=liveMode?!!world.weather?.snowing:manualSnow,raining=liveMode?!!world.weather?.raining:manualRain;
+ const drifting=liveMode?(world.weather?.cover??0)>.25:clouds;
+ const fire=(lit:boolean)=>{const start=lit?Date.now():0;setWorld(prev=>({...prev,fire:start}));};
+ useEffect(()=>{
+  if(!settings.fire)return;
+  const timer=setTimeout(()=>fire(false),Math.max(0,settings.fire+1800000-Date.now()));
+  return ()=>clearTimeout(timer);
+ },[settings.fire]);
+ const manual=()=>{
+  if(liveMode){
+   setSun({day:sun.day,minutes:sun.minutes});setSnowing(snowing);setRaining(raining);
+  }
+  setWorld(prev=>({...prev,mode:'manual'}));
+ };
  // Snow falls in winter only. Turned on in another season it takes the date to mid-January, and gives the date back when
  // it stops; a date moved out of the winter stops the snow.
  const summer=useRef<number|undefined>(undefined);
  const letItSnow=(on:boolean)=>{
-  if(on&&snowOn(sun.day)<=.05){summer.current=sun.day;setSun({...sun,day:SNOW_DAY});}
-  else if(!on&&summer.current!==undefined&&sun.day===SNOW_DAY)setSun({...sun,day:summer.current});
+  if(liveMode||on&&snowOn(sun.day)<=.05)manual();
+  if(on&&snowOn(sun.day)<=.05){summer.current=sun.day;setSun({minutes:sun.minutes,day:SNOW_DAY});}
+  else if(!on&&summer.current!==undefined&&sun.day===SNOW_DAY)setSun({minutes:sun.minutes,day:summer.current});
   if(!on)summer.current=undefined;
   setSnowing(on);if(on)setRaining(false);
  };
  // Rain or snow, not both: rain turned on stops the snow, and gives back the date the snow took.
- const letItRain=(on:boolean)=>{if(on&&snowing)letItSnow(false);setRaining(on);};
- const setDate=(day:number,minutes:number)=>{setSun({day,minutes});if(snowing&&snowOn(day)<=.05){summer.current=undefined;setSnowing(false);}};
+ const letItRain=(on:boolean)=>{if(liveMode)manual();if(on&&snowing)letItSnow(false);setRaining(on);};
+ const setDate=(day:number,minutes:number)=>{if(liveMode||day!==sun.day)manual();setSun({day,minutes});if(snowing&&snowOn(day)<=.05){summer.current=undefined;setSnowing(false);}};
  // A place's caption is taken down once the walker leaves where it starts (the viewer reports it), until a place is
  // chosen again.
  const [inspecting,setInspecting]=useState<HouseViewer|null>(null);
@@ -124,7 +145,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
    drawn=!!webgpu;
    try{
     api.current=createHouseViewer(host.current,{
-     quality,extremeOnPhone:quality==='extreme'&&!computer,smooth:currentSmooth.current,session,cars,webgpu,onSelect:r=>{setRegion(r);setPanel(null);},onReady:()=>setReady(true),onError:fail,onCapture:setCapture,onMaterials:setMaterials,
+     quality,extremeOnPhone:quality==='extreme'&&!computer,smooth:currentSmooth.current,session,cars,webgpu,onSelect:r=>{setRegion(r);setPanel(null);},onReady:()=>setReady(true),onError:fail,onCapture:setCapture,onPlanets:setPlanets,onMaterials:setMaterials,
      onWander:setWandered,onHeading:deg=>{if(compass.current)compass.current.style.transform=`rotate(${deg}deg)`;},
      onRequest:()=>{const next=levelRef.current==='exterior'?'courtyard':'top';setView(next);setRegion(null);api.current?.view(next);},
     });
@@ -142,8 +163,9 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   // eslint-disable-next-line react-hooks/exhaustive-deps
  },[ready]);
  useEffect(()=>{if(ready)api.current?.setRenovations(changes);},[ready,changes]);
+ useEffect(()=>{if(ready)api.current?.setWorld(world);},[ready,world]);
  useEffect(()=>{if(ready)api.current?.setSun({enabled:true,...sun});},[ready,sun]);
- useEffect(()=>{if(ready)api.current?.setClouds(clouds);},[ready,clouds]);
+ useEffect(()=>{if(ready)api.current?.setClouds(drifting);},[ready,drifting]);
  useEffect(()=>{if(ready)api.current?.setNeighbors(neighbors);},[ready,neighbors]);
  useEffect(()=>{if(ready)api.current?.setSims(sims);},[ready,sims]);
  useEffect(()=>{if(ready)api.current?.setSnowing(snowing);},[ready,snowing]);
@@ -163,6 +185,19 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  const chooseLevel=(l:Level)=>{
   setRegion(null);setLevel(l);api.current?.setLevel(l);
   const next:ViewKey=l==='exterior'?'courtyard':'top';setView(next);apply(next);
+ };
+ const chooseScene=(mode:World['mode'])=>{
+  const winter=mode==='christmas'||mode==='winter';
+  summer.current=undefined;
+  bernried.clear();
+  setWorld({mode,fire:winter?Date.now():0,lines:mode==='stars'});
+  setSnowing(winter);setRaining(false);
+  const {day,minutes}=mode==='manual'||mode==='live'?START:scenes[mode];
+  setSun({day,minutes});
+  if(mode==='stars')chooseView('stargaze');
+  else if(mode==='christmas')chooseView('court');
+  else if(level!=='exterior'||view==='stargaze')chooseLevel('exterior');
+  if(mode!=='live')setPanel(null);
  };
  const focusRenovation=(id:RenovationId)=>{
   setChanges(previous=>shownOn(previous,id)?previous:toggled(previous,id));setPanel(null);setRegion(null);
@@ -223,6 +258,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
      <button className="model-round" aria-label="More" aria-expanded={panel==='more'} onClick={()=>toggle('more')}><MoreHorizontal size={20}/></button>
     </div>
    </div>
+   {liveMode&&!panel&&!busy&&<div className="model-scene-status" role="status">Bernried · {world.weather?`${world.weather.temp.toFixed(1)} °C`:bernried.error?'Weather unavailable':'Updating…'}</div>}
    {busy&&<div className="model-status" role="status"><div><strong>{capture.busy?'Preparing…':capture.render==='panorama'?'360° panorama':capture.render==='refining'?'Photograph':capture.recording?'Recording':'Model'}</strong><small>{capture.message}{capture.samples>0?` · ${capture.samples} samples`:''}</small></div>
     {capture.samples>0&&<button onClick={()=>void api.current?.captures?.savePhoto()}>Save PNG</button>}
     {capture.samples>0&&<button title="The largest size that fits in 1 MB" onClick={()=>void api.current?.captures?.savePhoto(PHOTO_LIMIT)}>1 MB PNG</button>}
@@ -233,8 +269,11 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
     {panel==='views'&&<ViewsPanel level={level} view={view} onView={chooseView}/>}
     {panel==='floor'&&<FloorPanel level={level} onLevel={chooseLevel}/>}
     {panel==='changes'&&<div className="model-panel-body"><RenovationControls value={changes} onChange={setChanges} onFocus={focusRenovation} level={level} ready={ready&&!failed}/></div>}
-    {panel==='light'&&<LightPanel day={sun.day} minutes={sun.minutes} onChange={setDate} snowing={quality==='model'?undefined:snowing} onSnowing={letItSnow} raining={quality==='model'?undefined:raining} onRaining={letItRain}/>}
-    {panel==='more'&&<MorePanel onInspect={ready&&!busy?()=>{setPanel(null);setRegion(null);setInspecting(api.current);}:undefined} quality={quality} detected={detected} computer={computer} onQuality={chooseQuality} smooth={smooth} onSmooth={quality==='extreme'&&computer?chooseSmooth:undefined} capture={capture} heavy={tiers[quality].photographic} eyeLevel={!!place} clouds={tiers[quality].clouds?clouds:undefined} onClouds={setClouds} neighbors={neighbors} onNeighbors={setNeighbors} sims={sims} onSims={setSims}
+    {panel==='light'&&<><LightPanel instant={liveMode?bernried.clock.instant:undefined} snowCover={world.weather?.snow} day={sun.day} minutes={sun.minutes} onChange={setDate} snowing={quality==='model'?undefined:snowing} onSnowing={letItSnow} raining={quality==='model'?undefined:raining} onRaining={letItRain}/>
+     <SceneControls world={world} choose={chooseScene} error={bernried.error} day={sun.day} dark={reading.elevation< -5} planets={planets}
+      lines={()=>setWorld(prev=>({...prev,lines:!prev.lines}))} visit={v=>{chooseView(v);setPanel(null);}} fire={fire}
+      sound={capture.sound} onSound={()=>void api.current?.captures?.sound(!capture.sound)}/></>}
+    {panel==='more'&&<MorePanel onInspect={ready&&!busy?()=>{setPanel(null);setRegion(null);setInspecting(api.current);}:undefined} quality={quality} detected={detected} computer={computer} onQuality={chooseQuality} smooth={smooth} onSmooth={quality==='extreme'&&computer?chooseSmooth:undefined} capture={capture} heavy={tiers[quality].photographic} eyeLevel={!!place} clouds={!liveMode&&tiers[quality].clouds?clouds:undefined} onClouds={setClouds} neighbors={neighbors} onNeighbors={setNeighbors} sims={sims} onSims={setSims}
      onSave={limit=>{setPanel(null);void api.current?.saveImage(limit);}} onPhotograph={pano=>{setPanel(null);void api.current?.captures?.photograph(pano);}} onFilm={()=>{setPanel(null);if(place)chooseView('courtyard');api.current?.captures?.film();}}
      onExport={()=>{setPanel(null);void api.current?.captures?.exportModel();}} onBreeze={on=>api.current?.captures?.breeze(on)} onSound={on=>void api.current?.captures?.sound(on)} onAbout={()=>{setPanel(null);setAbout(true);}}/>}
    </section>}
@@ -243,7 +282,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
     <button aria-expanded={panel==='views'} onClick={()=>toggle('views')} disabled={!ready}><Camera size={19} aria-hidden/><span>Views</span></button>
     <button aria-expanded={panel==='floor'} onClick={()=>toggle('floor')} disabled={!ready}><Building2 size={19} aria-hidden/><span>{floors.find(f=>f.id===level)!.short}</span></button>
     <button aria-expanded={panel==='changes'} onClick={()=>toggle('changes')} disabled={!ready}><Layers size={19} aria-hidden/><span>Changes</span>{activeCount>0&&<b aria-label={`${activeCount} on`}>{activeCount}</b>}</button>
-    {realistic&&<button aria-expanded={panel==='light'} onClick={()=>toggle('light')} disabled={!ready}><Sun size={19} aria-hidden/><span>{clockLabel(reading.minutes)}</span></button>}
+    {realistic&&<button title="Time, scenes and live weather" aria-expanded={panel==='light'} onClick={()=>toggle('light')} disabled={!ready}><Sun size={19} aria-hidden/><span>{clockLabel(reading.minutes)}</span></button>}
    </nav>
    {ready&&realistic&&(fellBack?<div className="model-hint" role="status">{fellBack==='extreme'?'Extreme couldn’t run on this device, so the model is showing Detailed.':'Detailed couldn’t run on this device, so the model is showing Balanced.'}</div>:materials==='loading'&&<div className="model-hint" role="status">Loading surface detail…</div>)}
    </>}
@@ -258,6 +297,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
     <li>The neighbors’ buildings come from the Bavarian survey’s 3D building models (LoD2), © Bayerische Vermessungsverwaltung, geodaten.bayern.de, CC BY 4.0, shown as plain massing on the model’s ground.</li>
     <li>The distant land, the Alps included, stands at its true bearing and height as seen from the house, from Terrain Tiles (Mapzen, on AWS Open Data): Europe terrain data produced using Copernicus data and information funded by the European Union – EU-DEM layers; Austria terrain data © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich; SRTM terrain data courtesy of the U.S. Geological Survey.</li>
     <li>The woods beyond the neighbors’ gardens and the east pasture follow OpenStreetMap’s woodland outlines, © OpenStreetMap contributors, ODbL, at a stand’s height on the land’s own height.</li>
+    <li>Live Bernried uses <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> weather estimates for the town. Snow cover, skyglow and meteor showers are illustrative. <a href="/assets/sky-credits.txt" target="_blank" rel="noreferrer">Night sky credits</a></li>
     <li>Surfaces use tileable textures generated to match the photographed cladding, roof slates, oak, limestone and lawn. Sunlight follows the calculated sun for the address; sky light inside rooms is precomputed from the building’s openings.</li></ul>
    <div className="button-row"><a href="/assets/expose.pdf#page=18" target="_blank" rel="noreferrer">Original exposé ↗</a><a href="/assets/house-model-source-notes.json" target="_blank" rel="noreferrer">Model assumptions ↗</a></div>
    <Dialog.Close className="btn">Back to the house</Dialog.Close>

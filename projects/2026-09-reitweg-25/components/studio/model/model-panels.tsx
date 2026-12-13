@@ -6,7 +6,8 @@ import {viewpoints,type Level,type Viewpoint} from '@/lib/house-model/site-data'
 import type {Place,CaptureState} from '@/lib/house-model/experience-data';
 import {interiorRooms} from '@/lib/house-model/interior-data';
 import {sheets,mapMarkers,sheetOf,wholeViews,type Sheet} from '@/lib/house-model/view-map';
-import {sunDayEvents,clockLabel,studyDate,SUN_SITE,sunStudyReading} from '@/lib/house-model/sun-position';
+import {localClock} from '@/lib/house-model/scenes';
+import {sunDayEvents,clockLabel,studyDate,sunStudyReading} from '@/lib/house-model/sun-position';
 import {snowOn} from '@/lib/house-model/snow-season';
 import type {Quality} from '@/lib/house-model/device-tier';
 import {PHOTO_LIMIT} from '@/lib/house-model/photo-size';
@@ -58,21 +59,17 @@ const presets=(events:ReturnType<typeof sunDayEvents>)=>[
 ];
 /** `snowing`: snow mode, where the detail setting has it; it falls in winter only, so turning it on moves the date there.
  * `raining`: rain mode, on any date. */
-export function LightPanel({day,minutes,onChange,snowing,onSnowing,raining,onRaining}:{day:number;minutes:number;onChange:(day:number,minutes:number)=>void;snowing?:boolean;onSnowing:(on:boolean)=>void;raining?:boolean;onRaining?:(on:boolean)=>void}){
- const events=useMemo(()=>sunDayEvents(day),[day]),reading=sunStudyReading({enabled:true,day,minutes});
+export function LightPanel({snowCover,instant,day,minutes,onChange,snowing,onSnowing,raining,onRaining}:{snowCover?:number;instant?:number;day:number;minutes:number;onChange:(day:number,minutes:number)=>void;snowing?:boolean;onSnowing:(on:boolean)=>void;raining?:boolean;onRaining?:(on:boolean)=>void}){
+ const events=useMemo(()=>sunDayEvents(day),[day]),reading=sunStudyReading({enabled:true,day,minutes,instant});
  const date=studyDate(day).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'long'});
  const direction=['north','northeast','east','southeast','south','southwest','west','northwest'][Math.round(reading.azimuth/45)%8];
  // "Now" at the house: the date and clock time in Bernried, whatever the viewer's time zone.
- const now=()=>{
-  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:SUN_SITE.timeZone,month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(p=>[p.type,p.value]));
-  const dayOfYear=Math.min(365,Math.round((Date.UTC(SUN_SITE.year,+parts.month-1,+parts.day)-Date.UTC(SUN_SITE.year,0,1))/864e5)+1);
-  onChange(dayOfYear,+parts.hour*60+ +parts.minute);
- };
+ const now=()=>{const local=localClock();onChange(local.day,local.minutes);};
  const sun=reading.apparentElevation< -.833?'Sun below the horizon':`Sun ${reading.apparentElevation.toFixed(0)}°, ${direction}`;
  // The presets sit on the time band where the thumb's centre lands for their time (the thumb is 8 px wide).
  const at=(m:number)=>`calc(${m/1435*100}% + ${(.5-m/1435)*8}px)`;
  return <div className="model-panel-body model-light">
-  <div className="model-light-heading"><span>{date}{(snowing||snowOn(day)>.05)&&' · snow'}{raining&&' · rain'}</span><span>{sun}</span>
+  <div className="model-light-heading"><span>{date}{(snowing||(snowCover??snowOn(day))>.05)&&' · snow'}{raining&&' · rain'}</span><span>{sun}</span>
    {snowing!==undefined&&<button className="model-snow" aria-pressed={snowing} aria-label={snowing?'Stop the snow':'Let it snow'} title={snowing?'Stop the snow':'Let it snow'} onClick={()=>onSnowing(!snowing)}><Snowflake size={15} aria-hidden/></button>}
    {raining!==undefined&&onRaining&&<button className="model-snow model-rain" aria-pressed={raining} aria-label={raining?'Stop the rain':'Let it rain'} title={raining?'Stop the rain':'Let it rain'} onClick={()=>onRaining(!raining)}><CloudRain size={15} aria-hidden/></button>}
    <button className="model-link" onClick={now}>Now</button></div>
@@ -133,7 +130,7 @@ export function MorePanel(p:MoreActions){
   <div className="model-more-toggles" data-four={[realistic,realistic,p.clouds!==undefined,true,true,!!p.onSmooth,!!p.onInspect].filter(Boolean).length===4||undefined}>
    {p.onInspect&&<button className="model-toggle" onClick={p.onInspect} title="Explore inspection findings and photographs"><ClipboardCheck size={18} aria-hidden/><span>Inspection</span></button>}
    {realistic&&<Toggle on={p.capture.breeze} icon={Wind} label="Breeze" title="Leaves, grass and water move" onChange={p.onBreeze}/>}
-   {realistic&&<Toggle on={p.capture.sound} icon={Volume2} offIcon={VolumeX} label="Sound" title="Garden sound: designed ambience, not a recording" onChange={p.onSound}/>}
+   {realistic&&<Toggle on={p.capture.sound} icon={Volume2} offIcon={VolumeX} label="Sound" title="Garden ambience and fireplace crackle" onChange={p.onSound}/>}
    {p.clouds!==undefined&&<Toggle on={p.clouds} icon={Cloud} offIcon={CloudOff} label="Clouds" title="Drifting clouds and their shadows; off, the sun's light reads alone" onChange={p.onClouds}/>}
    <Toggle on={p.neighbors} icon={Building2} label="Neighbors" title="The neighbors' buildings to the north and south, in plain massing from the state survey" onChange={p.onNeighbors}/>
    <Toggle on={p.sims} icon={Users} label="Sims Mode" title="Two figures in Bavarian dress wander the house and garden" onChange={p.onSims}/>

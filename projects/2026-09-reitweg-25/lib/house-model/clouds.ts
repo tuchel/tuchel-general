@@ -210,10 +210,10 @@ export function createClouds(renderer:T.WebGLRenderer,gpu?:CloudsGPU){
    common.uSun.value.copy(direction);common.uSunLight.value.set(sunLight.r,sunLight.g,sunLight.b);common.uAmbient.value.set(ambient.r,ambient.g,ambient.b);if(on.value)owed=bands;
   },
   /** Moves the clouds to where the wind has taken them after `seconds` of Breeze. */
-  drift:(seconds:number)=>{
+  drift:(seconds:number,flow:readonly number[]=CLOUDS.wind)=>{
    if(Math.abs(seconds-lastWind)<1/30)return;lastWind=seconds;
    // The field is sampled at position + offset, so the clouds travel opposite to the offset's change: with the wind.
-   wind.value.set(CLOUDS.start[0]-CLOUDS.wind[0]*seconds,CLOUDS.start[1]-CLOUDS.wind[1]*seconds);if(on.value)drifting=true;
+   wind.value.set(CLOUDS.start[0]-flow[0]*seconds,CLOUDS.start[1]-flow[1]*seconds);if(on.value)drifting=true;
   },
   /** Draws up to `count` bands of the sky texture after a new sun (one while the clouds drift) and the shadow texture;
    * true when anything changed. */
