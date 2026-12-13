@@ -80,8 +80,9 @@ assert(/import\('three\/addons\/tsl\/display\/GTAONode\.js'\)/.test(page)&&!/ao:
 assert(/const shade=options\.ao&&gpu\.ao\?gpu\.ao\(texture\(depthOf\),null,camera\):undefined,/.test(chain)&&/shade\.useTemporalFiltering=true;/.test(chain));
 assert(/radius\.value=\.7;[^\n]*distanceExponent\.value=1\.6;[^\n]*thickness\.value=1\.4;[^\n]*samples\.value=12;/.test(chain)&&/occlusion\.value=g\.occlusion;/.test(chain));
 assert(/\(refining&&shaded\?shaded:blend\)\.render\(renderer\);/.test(chain));
-// The night sky's stars and moon are drawn with the sky there too, from the same hash and the same disc.
-assert(/if\(!env\)\{[\s\S]*?const cell=direction\.mul\(230\)[\s\S]*?sparkle\.greaterThan\(\.996\)[\s\S]*?uniform\(moon\.value\)[\s\S]*?\.greaterThan\(\.999\)/.test(lighting));
+// The night sky's stars and moon are drawn with the sky there too, using the shared catalog and the same lunar disc.
+assert(viewer.includes("import('./night-sky')")&&viewer.includes("scene.add(stars.group)"),'shared catalog on both renderers');
+assert(/if\(!env\)\{[\s\S]*?uniform\(moon\.value\)[\s\S]*?\.greaterThan\(\.999\)/.test(lighting));
 // three refreshes an object's values each frame only when its material holds a node. A plain-coloured material whose
 // light is changed holds none of its own, so it is given its colour as one: otherwise it never learns a bake finished.
 assert(/colorNode:slots\.colour\?\?\(lit\?tsl\.materialColor:null\)/.test(features));
@@ -224,7 +225,7 @@ assert(chain.includes('carries:(camera:T.Camera,generation:number)=>!!light&&lig
  assert(view.includes('traced.step(shows.traceFrom,still&&!probes?.baking,!still)'),'prepared at rest, traced in motion');
  // The traced scene knows no snow, rain or wet ground (as the resting trace, which stays off then): its light there
  // would tint white snow with the lawn's green and the roof's slate, in blotches.
- assert(view.includes('const traced=snow.amount||raining||wet.value?undefined:motionTrace;')&&view.includes('moving:!!traced?.valid&&!still})'),'no moving trace over snow or rain');
+ assert(view.includes('const traced=special||snow.amount||raining||wet.value?undefined:motionTrace;')&&view.includes('moving:!!traced?.valid&&!still})'),'no moving trace over snow or rain');
  // Nor does light traced under another sun, sky, season or snow belong on the frames after the change (a winter's
  // ratio turned June's roofs black): from the change until a sample traced under the new light is in, none is applied,
  // none is traced, and the kept ratio is dropped rather than blended on.

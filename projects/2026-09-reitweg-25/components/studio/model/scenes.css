@@ -1,0 +1,33 @@
+.season-controls{margin:10px 0 0;border-top:1px solid var(--model-line);font-size:12px}
+.season-title,.season-grid,.season-row,.season-sky{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.season-title{margin:6px 0}
+.season-title strong{margin-right:auto;font-size:13px}
+.season-controls button{display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:11px;border:1px solid var(--model-line);min-height:35px;padding:4px 9px;color:var(--model-ink);background:#fff9}
+.season-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.season-grid button{min-height:42px;padding:4px 2px}
+.season-grid button[data-season=spring]{background:#edf3de}
+.season-grid button[data-season=summer]{background:#fff1d6}
+.season-grid button[data-season=autumn]{background:#f5e3d5}
+.season-grid button[data-season=winter]{background:#e6eef0}
+.season-grid button[data-season=christmas]{background:#f3e0de}
+.season-grid button[data-season=stars]{background:#e2e4f1}
+.season-controls button:hover{border-color:var(--model-accent)}
+.season-controls button[aria-pressed=true]{background:var(--model-accent);color:white;border-color:transparent}
+.season-row,.season-sky{margin-top:7px}
+.season-row button,.season-sky button{flex:1}
+.season-controls p{flex-basis:100%;color:#485c4e;margin:6px 2px 1px;line-height:1.4;font-size:12px}
+.season-controls p button,.season-controls a{padding:0;min-height:24px;text-decoration:underline;background:none;border:0}
+.model-scene-status{position:absolute;z-index:2;right:max(14px,env(safe-area-inset-right));top:calc(72px + env(safe-area-inset-top));font-size:12px;padding:6px 12px;background:var(--model-card);border-radius:20px;pointer-events:none}
+@media(max-width:767px){
+ .model-stage .model-panel-light{max-height:calc(100dvh - 157px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+ .season-controls button{min-height:40px}
+}
+
+.model-panel-light .model-light-heading{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:1px 7px;align-items:center;margin-bottom:14px}
+.model-panel-light .model-light-heading span{grid-column:1}
+.model-panel-light .model-light-heading button{grid-row:1/3;margin:0}
+.model-panel-light .model-light-heading .model-snow{width:32px;height:32px}
+.model-panel-light .model-light-heading .model-link{min-height:32px}
+.season-row button{padding-inline:3px}
+.model-panel-light .model-light-heading span:first-child{grid-row:1}
+.model-panel-light .model-light-heading span:nth-child(2){grid-row:2}

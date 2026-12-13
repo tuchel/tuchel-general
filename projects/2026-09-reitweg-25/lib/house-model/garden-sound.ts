@@ -89,6 +89,7 @@ export function springMorning(ctx:BaseAudioContext,seed=Date.now()){
   start:(until?:number)=>{const t0=ctx.currentTime;for(const s of Object.keys(SPECIES) as Species[])next[s]=t0+SPECIES[s].first(r);next.bee=t0+between(r,2,6);next.gust=t0;
    out.gain.setTargetAtTime(.9,t0,.8);air.start(t0);leaves.start(t0);flutter.start(t0);
    if(until!==undefined)plan(until);else{plan(t0+2);timer=setInterval(()=>plan(ctx.currentTime+2),500);}},
+  volume:(amount:number)=>out.gain.setTargetAtTime(amount,ctx.currentTime,.4),
   stop:()=>{if(timer)clearInterval(timer);out.gain.setTargetAtTime(0,ctx.currentTime,.3);},
  };
 }

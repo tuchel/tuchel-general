@@ -35,7 +35,7 @@ assert(near/nearN>.1,`cloud shadows within 450 m (${(near/nearN*100).toFixed(0)}
 const speed=Math.hypot(...CLOUDS.wind);assert(speed>=5&&speed<=10,`wind ${speed.toFixed(1)} m/s`);
 assert(CLOUDS.wind[0]>0&&CLOUDS.wind[1]<0,'clouds travel east-north-east');
 const clouds=fs.readFileSync('lib/house-model/clouds.ts','utf8');
-assert(/wind\.value\.set\(CLOUDS\.start\[0\]-CLOUDS\.wind\[0\]\*seconds/.test(clouds),'the sampling offset moves against the wind, so the clouds move with it');
+assert(/wind\.value\.set\(CLOUDS\.start\[0\]-flow\[0\]\*seconds/.test(clouds)&&clouds.includes('flow:readonly number[]=CLOUDS.wind'),'the sampling offset moves against the wind, so the clouds move with it');
 // The sky texture gives the horizon most of its rows (rows follow the square root of the sine of elevation): the lowest
 // 10° get two fifths, and at 5° elevation a row spans under 0.1°.
 const row=e=>Math.sqrt(Math.sin(e*Math.PI/180));
@@ -74,6 +74,6 @@ assert(/intensity\*=sunScale/.test(scene),'the traced sun is dimmed by cloud ove
  assert(/setClouds:\(on:boolean\)=>\{if\(!clouds\?\.setEnabled\(on\)\)return false;cloudsAll=true;return true;\}/.test(lighting),'the sky light follows once the sky is re-baked');
  assert(/setClouds:\(on:boolean\)=>\{if\(!lighting\?\.setClouds\(on\)\)return;clearTimeout\(cloudSettle\);cloudSettle=setTimeout\(\(\)=>\{void motionTrace\?\.relight\(\);probes\?\.request\(\);live\?\.relight\(\);changed\(\);\},SUN_SETTLE\);changed\(\);\}/.test(viewer),'room reflections and the traced image follow');
  const page=fs.readFileSync('components/studio/model/house-model.tsx','utf8'),panels=fs.readFileSync('components/studio/model/model-panels.tsx','utf8');
- assert(/\[clouds,setClouds\]=useState\(false\)/.test(page)&&/api\.current\?\.setClouds\(clouds\)/.test(page),'off by default, kept across a change of detail');
- assert(/clouds=\{tiers\[quality\]\.clouds\?clouds:undefined\}/.test(page)&&/p\.clouds!==undefined&&<Toggle on=\{p\.clouds\}.*onChange=\{p\.onClouds\}/.test(panels),'a Clouds toggle in More, where the detail setting has clouds');}
+ assert(/\[clouds,setClouds\]=useState\(false\)/.test(page)&&/api\.current\?\.setClouds\(drifting\)/.test(page),'off by default, kept across a change of detail');
+ assert(/clouds=\{!liveMode&&tiers\[quality\]\.clouds\?clouds:undefined\}/.test(page)&&/p\.clouds!==undefined&&<Toggle on=\{p\.clouds\}.*onChange=\{p\.onClouds\}/.test(panels),'a Clouds toggle in More, where the detail setting has clouds');}
 console.log(`Passed: cumulus from ${CLOUDS.base} to ${CLOUDS.top} m covering ${CLOUDS.coverage*100}% of the sky, drifting ${speed.toFixed(1)} m/s with the breeze; ${(row(10)*100).toFixed(0)}% of the sky texture's rows for the lowest 10°; cloud shadows ${CLOUDS.shadow.span/1000} km across at ${texel.toFixed(1)} m a texel; off by default, with a Clouds toggle in More.`);

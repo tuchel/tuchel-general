@@ -48,6 +48,8 @@ import {mistAmount,AIR_GLOW} from './mist';
 import {gardenLightPoints,GARDEN_LIGHTS} from './garden-lights';
 import {snowDrifts} from './snow-drift';
 import {snowSlabs} from './snow-slab';
+import {hearth} from './hearth';
+import {defaultWorld,fireLevel,type World} from './scenes';
 import {christmasTree} from './christmas-tree';
 import {buildPoolCover} from './pool-cover';
 import {createWalker,type WalkInput} from './walk';
@@ -68,6 +70,7 @@ export type ViewerOptions={
  extremeOnPhone?:boolean;
  /** Moving frames at one fixed half size, sharpened (device-tier.ts, SMOOTH_MOTION). */
  smooth?:boolean;
+ onPlanets?:(names:string[])=>void;
  onSelect:(region:Region)=>void;onReady:()=>void;onError:()=>void;
  onCapture?:(state:CaptureState)=>void;
  /** The viewer asks to leave an eye-level view (Escape) or reset (Home). */
@@ -242,8 +245,10 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  // and with it the pool's mirror. By the date whatever the view, as the Christmas tree.
  const poolCover=realistic?buildPoolCover():undefined;if(poolCover)model.root.getObjectByName('flush-in-ground-pool')?.add(poolCover);
  const poolWater=batches.meshes.filter(b=>materialsOf(b).some(m=>m.userData.water));let poolShut=false;
+ let world=defaultWorld;
+ const groundSnow=()=>world.weather?.snow??(snowing?1:snowOn(study.day));
  const winterPool=()=>{
-  const shut=!!poolCover&&study.enabled&&(snowing||snowOn(study.day)>0);if(poolCover)poolCover.visible=shut;
+  const shut=!!poolCover&&study.enabled&&groundSnow()>0;if(poolCover)poolCover.visible=shut;
   if(!shut&&!poolShut)return;
   if(shut)poolWater.forEach(b=>{b.visible=false;});else batches.sync(model.stateOf(level,renovations));
   if(shut!==poolShut){poolShut=shut;renderer.shadowMap.needsUpdate=true;}
@@ -297,12 +302,52 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  };
  // Mist lies at daybreak under an open sky (mist.ts), once there is a post chain to draw it; the horizon's colour is the air's.
  let mistFor:((r:LightReading)=>void)|undefined;
- const snowNow=()=>study.enabled&&level==='exterior'?snowing?1:snowOn(study.day):0;
+ const snowNow=()=>study.enabled&&level==='exterior'?groundSnow():0;
+ let stars:ReturnType<typeof import('./night-sky').nightSky>|undefined,loadingStars=false;
+ let decor:ReturnType<typeof import('./season-details').seasonDetails>|undefined,loadingDecor=false;
+ let fire:ReturnType<typeof hearth>|undefined;
+ const displayWorld=()=>{
+  const reading=lighting?.reading;if(!reading)return;
+  const outside=level==='exterior',night=outside&&reading.elevation< -5;
+  if(night&&!stars&&!loadingStars){
+   loadingStars=true;
+   void import('./night-sky').then(m=>{
+    if(disposed)return;
+    stars=m.nightSky();scene.add(stars.group);displayWorld();changed();
+   }).catch(error=>{loadingStars=false;console.warn('Night sky',error);});
+  }
+  if(stars){
+   stars.group.visible=night;
+   const {moon,apparentElevation,date}=reading;
+   const cover=snowing||raining?1:world.weather?.cover??0;
+   const bodies=night?stars.set(date,study.day,apparentElevation,new T.Vector3(...sunDirection(moon.azimuth,moon.elevation)),moon.lit,cover,world.lines):[];
+   options.onPlanets?.(bodies);
+  }
+  const dressed=['spring','autumn','winter','christmas'].includes(world.mode);
+  if(dressed&&!decor&&!loadingDecor){
+   loadingDecor=true;
+   void import('./season-details').then(m=>{
+    if(disposed)return;
+    decor=m.seasonDetails();scene.add(decor.group);displayWorld();changed();
+   }).catch(error=>{loadingDecor=false;console.warn('Seasonal details',error);});
+  }
+  if(decor){
+   decor.group.visible=dressed&&outside;
+   decor.show(world.mode,renovations.garage,renovations.nook,reading.exposure,renovations.east);
+  }
+  if(world.fire&&!fire){fire=hearth();scene.add(fire.group);}
+  if(fire){fire.group.visible=!!world.fire&&outside;fire.reset();}
+  for(const door of model.summerDoors){
+   if(world.mode==='summer'&&outside)door.position.fromArray(door.userData.travel);
+   else door.position.set(0,0,0);
+  }
+ };
+ const wetTarget=()=>raining?1:world.mode==='autumn'?.58:world.mode==='spring'?.24:0;
  const relight=()=>{
   motionTrace?.hold();
   const lies=lighting?snowNow():0;if(!settling){snow.amount=lies;slabs?.show(lies>0);drifts?.show(snow.amount);}
-  const r=lighting?.apply(study,lies,snowing||raining?1:0);if(r)mistFor?.(r);if(r)festive?.show(study.enabled&&(snowing||snowOn(study.day)===1),r.exposure,r.dusk);
-  winterPool();
+  const r=lighting?.apply(study,lies,snowing||raining?1:world.weather?.cover??0);if(r)mistFor?.(r);if(r)festive?.show(study.enabled&&(world.mode==='christmas'||(world.mode==='manual'&&(snowing||snowOn(study.day)===1))),r.exposure,r.dusk);
+  winterPool();displayWorld();
   return r;
  };
  const applyState=()=>{
@@ -310,7 +355,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   snow.cover(snowCovers(renovations));
   {const covers=snowCovers(renovations);drifts?.build((x,z)=>!model.footprints.indoors(x,z)&&!(renovations.kitchen&&insideEntrancePolygon(x,z,winterGardenOutline))&&!underCover(covers,x,.5,z));}
   if(lighting&&!settling&&snowNow()!==snow.amount)relight();slabs?.show(snow.amount>0);drifts?.show(snow.amount);
-  stage.visible=level!=='basement';showNeighbors();showSims();renderer.shadowMap.needsUpdate=true;
+  displayWorld();stage.visible=level!=='basement';showNeighbors();showSims();renderer.shadowMap.needsUpdate=true;
   bake?.request();bounce?.request();probes?.request();motionTrace?.invalidate();live?.invalidate();invalidate();
  };
  applyState();
@@ -348,7 +393,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const makePost=(...a:Parameters<typeof createPost>)=>gpu?.tsl&&gpu.NodeMaterial&&gpu.QuadMesh?shows=createPostGPU(...a,{tsl:gpu.tsl,ao:gpu.ao,bloom:gpu.bloom,NodeMaterial:gpu.NodeMaterial,QuadMesh:gpu.QuadMesh}):createPost(...a);
  const post=realistic?makePost(renderer,scene,camera,{lamps:()=>lighting?.reading?.dusk??0,samples:tier.samples,crisp:tier.crisp||built.steerMotion,sharpen:()=>tier.crisp,ao:tier.ao,bloom:tier.bloom,lens:tier.lens&&lighting?{sun:lighting.sun}:undefined,contact:tier.weathered,mist:tier.weathered,wetMirror:tier.wetMirror,glowLamps:tier.lampGlow?lampsOutdoors():undefined,temporal:tier.temporal&&new URLSearchParams(location.search).get('taa')!=='off',hdr:()=>(gpu?bright&&!plain&&!captures?.active&&!captures?.recording:screen&&renderer.outputColorSpace===DisplayP3ColorSpace)?HDR.peak:0,afterScene:occlusion?(r,c)=>occlusion.test(r,c):undefined}):undefined;
  if(post){mistFor=r=>{if(scene.fog){
-  const outdoors=study.enabled&&level==='exterior',lies=outdoors&&!snowing&&!raining?mistAmount(r.apparentElevation,study.minutes,study.day):0;
+  const outdoors=study.enabled&&level==='exterior',lies=outdoors&&!snowing&&!raining?Math.max(world.mode==='autumn'?.38:0,mistAmount(r.apparentElevation,study.minutes,study.day)):0;
   // The lamps' glow hangs in mist, rain and falling snow, and faintly in any night's air (mist.ts).
   post.setMist(lies,scene.fog.color,outdoors?r.dusk*Math.max(lies,snowing||raining?1:0,AIR_GLOW.clear):0);}};if(lighting?.reading)mistFor(lighting.reading);}
  // Extreme: the pool mirrors the scene (pool-reflection.ts).
@@ -434,7 +479,11 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  };
  const view=(key:Viewpoint|Place,instant=false)=>{
   steer?.forget();captures?.stop();
-  if(key in places)standAt(key as Place,places[key as Place]);
+  if(world.mode==='christmas'&&key==='dining'){
+   standAt(key,renovations.nook?{position:[1.19,1.62,5.13],target:[3.32,1.02,6.61]}:{position:[1.25,1.62,3.17],target:[3.32,1.02,1.34]});
+  }else if(world.mode==='christmas'&&key==='living'){
+   standAt(key,{position:renovations.nook?[1.35,1.6,7.85]:[3.45,1.62,5.92],target:[4.1,1.09,8.6]});
+  }else if(key in places)standAt(key as Place,places[key as Place]);
   else{
    const wasEye=!!place;leaveEyeLevel();
    rig.frame(framing(key as Viewpoint),instant||wasEye);if(wasEye)fadeIn();
@@ -519,7 +568,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   // Photographs and recordings leave the canvas as files and video, in sRGB; the live view uses the wide gamut.
   const space=wide&&!captures?.active&&!captures?.recording?DisplayP3ColorSpace:T.SRGBColorSpace;if(renderer.outputColorSpace!==space){renderer.outputColorSpace=space;needsFrame=true;}
   if(captures?.tick(now))return;
-  if(captures?.breezing){waterTime.value=captures.waterSeconds;if(captures?.breezeOn)lighting?.drift(captures.waterSeconds);}
+  if(captures?.breezing){waterTime.value=captures.waterSeconds;if(world.weather)lighting?.drift(captures.waterSeconds,world.weather.wind);else if(captures?.breezeOn)lighting?.drift(captures.waterSeconds);}
   // A finished or cancelled film hands the camera back.
   if(film&&!captures?.recording){film=undefined;controls.enabled=!rig.eyeLevel;}
   moving=rig.update(now);
@@ -554,8 +603,13 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    if(snow.amount===to){settling=false;renderer.shadowMap.needsUpdate=true;}
    post?.reset();needsFrame=true;
   }
-  if(wet.value!==(raining?1:0)){
-   const to=raining?1:0,step=Math.min(now-wetAt,500)/1000/RAINFALL.ease;wetAt=now;wet.value=Math.abs(to-wet.value)<=step?to:wet.value+Math.sign(to-wet.value)*step;
+  const seconds=world.fire?(Date.now()-world.fire)/1000:0;
+  const burning=fire?.group.visible&&world.fire?fireLevel(seconds):0;
+  if(fire?.group.visible&&fire.tick(seconds,rig.camera,lighting?.exposure??1,reduced,renovations.east)){post?.reset();needsFrame=true;}
+  if(stars?.group.visible&&stars.tick(rig.camera,now/1000,!reduced&&!captures?.active,canvas.height)){post?.reset();needsFrame=true;}
+  captures?.listen(rig.camera,burning,world.mode==='winter'||world.mode==='christmas'?0:lighting?.reading?.daylight??1);
+  if(wet.value!==wetTarget()){
+   const to=wetTarget(),step=Math.min(now-wetAt,500)/1000/RAINFALL.ease;wetAt=now;wet.value=Math.abs(to-wet.value)<=step?to:wet.value+Math.sign(to-wet.value)*step;
    post?.reset();needsFrame=true;
   }
   if(lighting&&baked('sky',()=>lighting.update(camera,now))){post?.reset();needsFrame=true;}
@@ -585,7 +639,9 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   // planes, which the tracer cannot, so it stays live.
   if(captures?.active)live?.release();
   // Nor does the tracer know snow (photographic-scene.ts): while it lies, the view stays live.
-  if(live&&post&&!budget.busy&&still&&!refine&&!needsFrame&&level!=='upper'&&!captures?.active&&!snow.amount&&!raining&&!wet.value&&!interfaceOpen&&!elsewhere&&now-lastChange>LIVE_TRACE.rest&&live.wanted){
+  // The static path tracer cannot represent the moving fire or the camera-relative sky.
+  const special=!!(stars?.group.visible||fire?.group.visible||decor?.group.visible);
+  if(!special&&live&&post&&!budget.busy&&still&&!refine&&!needsFrame&&level!=='upper'&&!captures?.active&&!snow.amount&&!raining&&!wet.value&&!interfaceOpen&&!elsewhere&&now-lastChange>LIVE_TRACE.rest&&live.wanted){
    if(!resting){resting=true;perf?.rest(now);}
    const traced=live.step();
    perf?.trace(now,traced,{ready:live.ready,finished:!live.wanted});
@@ -606,14 +662,15 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   // Flakes fall over a resting view without the scene being drawn again: the settled image is shown once more and
   // they are drawn on it.
   const falling=!!post?.depth&&level==='exterior'&&!captures?.active,flakes=falling&&snowing&&flakesReady?snowfall:undefined,drops=falling&&raining&&dropsReady?rainfall:undefined;
-  if((snow.amount>0||raining)&&!smoke)lightFire();
+  const chimney=world.mode==='manual'?Math.max(snow.amount,burning):burning;
+  if((chimney>0||snow.amount>0||raining)&&!smoke)lightFire();
   // The flue's vapour comes and goes over a couple of seconds with the rain; with snow it follows the snow.
   steam=Math.max(snow.amount,raining?Math.min(1,steam+delta/2):Math.max(0,steam-delta/2));
-  const plume=falling&&smokeReady&&(snow.amount>0||steam>0)?smoke:undefined;
+  const plume=falling&&smokeReady&&(chimney>0||steam>0)?smoke:undefined;
   const fall=()=>{
    if(!post?.depth||!(flakes||drops||plume))return;
    snowSeconds+=delta;smokeSeconds+=delta;
-   if(plume&&snow.amount>0)plume.draw(renderer,rig.camera,post.depth,smokeSeconds,lighting?.reading?.daylight??1,snow.amount);
+   if(plume&&chimney>0)plume.draw(renderer,rig.camera,post.depth,smokeSeconds,lighting?.reading?.daylight??1,chimney);
    if(plume&&steam>0)vapour?.draw(renderer,rig.camera,post.depth,smokeSeconds,lighting?.reading?.daylight??1,steam);
    flakes?.draw(renderer,rig.camera,post.depth,snowSeconds,lighting?.reading?.daylight??1,lighting?.reading?.dusk??0);
    drops?.draw(renderer,rig.camera,post.depth,snowSeconds,lighting?.reading?.daylight??1);
@@ -639,8 +696,8 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    probes?.setCamera(rig.camera);
    cullTrees(low,accelerated&&!gpu&&!mirror&&canTrim());
    // The moving trace's scene knows no snow, rain or wet ground either: its light is left out while they last.
-   const traced=snow.amount||raining||wet.value?undefined:motionTrace;
-   const mirrored=mirror?timed('mirror',()=>mirror.render(low&&!!gpu)):undefined;const renderPost=()=>post.render(still,renderer.toneMappingExposure,indoorOf(room),{eyeLevel:rig.eyeLevel,carry:carrying&&live&&level!=='upper'&&!snow.amount&&!raining&&!wet.value?live.generation:undefined,moving:!!traced?.valid&&!still});
+   const traced=special||snow.amount||raining||wet.value?undefined:motionTrace;
+   const mirrored=mirror?timed('mirror',()=>mirror.render(low&&!!gpu)):undefined;const renderPost=()=>post.render(still,renderer.toneMappingExposure,indoorOf(room),{eyeLevel:rig.eyeLevel,carry:!special&&carrying&&live&&level!=='upper'&&!snow.amount&&!raining&&!wet.value?live.generation:undefined,moving:!!traced?.valid&&!still});
    drawOverview(()=>{if(perf&&gpu)timed('render',renderPost);else renderPost();});
    // The mirror is drawn on every second moving frame, and costs about what a step of the trace does (3 ms each, M3
    // Max, frames timed one by one): the trace steps on the frames between, so both kinds cost the same. With the pool
@@ -843,19 +900,27 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   setLevel:(l:Level)=>{steer?.forget();captures?.stop();leaveEyeLevel();const floorChanged=l!==level;level=l;if(floorChanged)applyState();if(floorChanged)controls.target.y=l==='basement'?-2:l==='upper'?3.1:1;rig.project();changed();},
   setRenovations:(state:RenovationState)=>{if(state.oakDoorsOpen===renovations.oakDoorsOpen&&(Object.keys(renovations) as (keyof RenovationState)[]).every(k=>state[k]===renovations[k]))return;captures?.stop();renovations={...state};applyState();},
   // The trees and the snow follow the date (seasonTrees, relight); with the sun study off the trees stand in midsummer leaf.
-  setSun:(next:SunStudy):LightReading|undefined=>{if(!lighting)return;if(next.enabled===study.enabled&&next.day===study.day&&next.minutes===study.minutes)return lighting.reading;study=next;const r=relight(),day=study.enabled?study.day:initialSunStudy.day;if(foliage&&day!==season){season=day;seasonTrees(scene,foliage,day);renderer.shadowMap.needsUpdate=true;motionTrace?.invalidate();live?.invalidate();}fitShadowToView();clearTimeout(sunSettle);sunSettle=setTimeout(()=>{void motionTrace?.relight();bounce?.request();probes?.request();live?.relight();changed();},SUN_SETTLE);changed();return r;},
+  setWorld:(next:World)=>{
+   if(!lighting||world===next)return;
+   world=next;wetAt=performance.now();
+   post?.keepDepth(snowing||raining||!!world.fire);
+   captures?.wind(reduced?undefined:next.weather?.wind??(next.mode==='summer'?[2.6,1.4]:undefined));
+   relight();renderer.shadowMap.needsUpdate=true;
+   probes?.request();live?.invalidate();motionTrace?.invalidate();changed();
+  },
+  setSun:(next:SunStudy):LightReading|undefined=>{if(!lighting)return;if(next.enabled===study.enabled&&next.day===study.day&&next.minutes===study.minutes&&next.instant===study.instant)return lighting.reading;study=next;const r=relight(),day=study.enabled?study.day:initialSunStudy.day;if(foliage&&day!==season){season=day;seasonTrees(scene,foliage,day);renderer.shadowMap.needsUpdate=true;motionTrace?.invalidate();live?.invalidate();}fitShadowToView();clearTimeout(sunSettle);sunSettle=setTimeout(()=>{void motionTrace?.relight();bounce?.request();probes?.request();live?.relight();changed();},SUN_SETTLE);changed();return r;},
   /** Snow mode on or off: snow falls, lies whatever the date, and the sky closes (snowfall.ts). The flakes are built and
    * their shader compiled, in the background, the first time. */
   setSnowing:(on:boolean)=>{
    if(!lighting||on===snowing)return;
-   snowing=on;settling=true;settledAt=performance.now();post?.keepDepth(on||raining);relight();
+   snowing=on;settling=true;settledAt=performance.now();post?.keepDepth(on||raining||!!world.fire);relight();
    if(on&&!snowfall){const made=snowfall=createSnowfall(bake?.cover,lampsOutdoors(),falls);void renderer.compileAsync(made.points,camera).catch(()=>{}).then(()=>{flakesReady=true;changed();});}
    clearTimeout(sunSettle);sunSettle=setTimeout(()=>{void motionTrace?.relight();bounce?.request();probes?.request();live?.relight();changed();},SUN_SETTLE);changed();
   },
   /** Rain mode on or off: rain falls, the sky closes and the ground wets (rainfall.ts). */
   setRaining:(on:boolean)=>{
    if(!lighting||on===raining)return;
-   raining=on;wetAt=performance.now();post?.keepDepth(on||snowing);relight();
+   raining=on;wetAt=performance.now();post?.keepDepth(on||snowing||!!world.fire);relight();
    if(on&&!rainfall){const made=rainfall=createRainfall(bake?.cover,falls);void renderer.compileAsync(made.points,camera).catch(()=>{}).then(()=>{dropsReady=true;changed();});}
    clearTimeout(sunSettle);sunSettle=setTimeout(()=>{void motionTrace?.relight();bounce?.request();probes?.request();live?.relight();changed();},SUN_SETTLE);changed();
   },
@@ -896,6 +961,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   snapshot:rig.snapshot,
   restore:(s:Parameters<typeof rig.restore>[0])=>{rig.restore(s);changed();},
   dispose:()=>{
+   for(const effect of [stars,decor,fire])if(effect){scene.remove(effect.group);effect.dispose();}
    disposed=true;motionTrace?.dispose();screen?.dispose();snowfall?.dispose();rainfall?.dispose();smoke?.dispose();vapour?.dispose();wet.value=0;slabs?.dispose();drifts?.dispose();festive?.dispose();cancelAnimationFrame(frame);touches();perf?.dispose();occlusion?.dispose();steer?.dispose();probes?.dispose();window.removeEventListener('keydown',walkDown);window.removeEventListener('keyup',walkUp);window.removeEventListener('blur',walkBlur);window.removeEventListener('blur',away);window.removeEventListener('focus',back);clearTimeout(sunSettle);clearTimeout(cloudSettle);captures?.dispose();live?.dispose();mirror?.dispose();observer.disconnect();visibility.disconnect();controls.dispose();
    canvas.removeEventListener('webglcontextlost',lost);canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointerup',up);canvas.removeEventListener('pointercancel',up);canvas.removeEventListener('wheel',wheel);canvas.removeEventListener('keydown',key);
    leaves?.dispose();meadow.dispose();poolTrees?.dispose();poolGrass?.dispose();bake?.dispose();bounce?.dispose();clouds?.dispose();grass?.dispose();post?.dispose();lighting?.dispose();textures?.dispose();environment?.dispose();

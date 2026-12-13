@@ -18,8 +18,9 @@ export const sheets:Record<Sheet,{src:string;title:string;crop:[number,number,nu
 };
 /** The sheet each place stands on, and the side of its dot the name sits (clear of the way it looks). */
 const placeSheets:Record<Place,[Sheet,Side]>={
+ fireside:['ground','below'],stargaze:['grounds','right'],
  lane:['grounds','above'],entrance:['grounds','above'],pool:['grounds','left'],court:['grounds','below'],
- living:['ground','below'],dining:['ground','left'],kitchen:['ground','left'],gardenBedroom:['ground','below'],
+ living:['ground','left'],dining:['ground','left'],kitchen:['ground','left'],gardenBedroom:['ground','below'],
  yoga:['ground','right'],wellness:['ground','right'],
  kid1:['upper','left'],kid2:['upper','above-left'],gallery:['upper','below'],bedroom:['upper','above-left'],
  guestStudy:['upper','right'],kitchenette:['upper','right'],guest:['upper','right'],
