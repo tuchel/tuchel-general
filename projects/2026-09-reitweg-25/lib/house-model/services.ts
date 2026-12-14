@@ -86,7 +86,7 @@ export type Unit=ReturnType<typeof unit>;
 export type Pipe={id:string;side:'S'|'R'|'D';path:XYZ[];length:number;users:string[];flow:number;bore:number;
  outside:number;insulation:number;velocity:number;gradient:number;loss:number;fittings:number;note:string};
 const density=999.8,viscosity=.00135;
-function hydraulics(flow:number,bore:number){
+export function hydraulics(flow:number,bore:number){
  const d=bore/1000,velocity=flow/3.6e6/(Math.PI*d*d/4);
  const re=density*velocity*d/viscosity;
  const friction=re<2300?64/re:.25/Math.log10(.0000015/(3.7*d)+5.74/re**.9)**2;

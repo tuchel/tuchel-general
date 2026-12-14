@@ -231,7 +231,10 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  }
 
  // One draw per material and visibility pattern.
- const batches=batchStatic({root:model.root,states:model.stateCount,apply:model.applyState,rendered:model.rendered,externalRoots:[model.trees,...model.toggled,...(setting?[setting.vegetation]:[])]},plans[tier.quality==='extreme'?'detailed':tier.quality]);
+ // Keep only the two loose desks and stacks in the service aisle movable.
+ const loose:T.Object3D[]=[];
+ model.root.traverse(o=>{if(o.userData.coolingDesk||o.userData.coolingBooks)loose.push(o);});
+ const batches=batchStatic({root:model.root,states:model.stateCount,apply:model.applyState,rendered:model.rendered,externalRoots:[model.trees,...model.toggled,...loose,...(setting?[setting.vegetation]:[])]},plans[tier.quality==='extreme'?'detailed':tier.quality]);
  if(retained&&options.session){
   const reused=options.session.reuse(batches.meshes);
   if(perf)canvas.dataset.reusedBatches=String(reused);
@@ -256,7 +259,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const pickables:T.Object3D[]=[...batches.meshes.filter(b=>b.userData.region)];
  model.root.traverse(o=>{if(o instanceof T.InstancedMesh&&o.userData.region)pickables.push(o);});
  let level:Level='exterior',renovations=renovationState(),place:Place|'inspection'|undefined;
- let services:{group:T.Group;animate?:(now:number)=>void}|undefined;
+ let services:{group:T.Group;clearFurniture?:boolean;animate?:(now:number)=>void}|undefined;
  let onProjection:((camera:T.Camera,canvas:HTMLCanvasElement)=>void)|undefined;
  const bake=realistic&&tier.skyBake?bakeSkyVisibility(renderer,batches.meshes.filter(b=>[b.material].flat().every(m=>!m.transparent&&m.userData.photo!=='lawn')),[model.root,stage],tier.sunBounce?.55:.7,batches.meshes.filter(b=>materialsOf(b).every(m=>m.transparent&&!m.userData.water)),gpu?.tsl&&gpu.NodeMaterial?{tsl:gpu.tsl,NodeMaterial:gpu.NodeMaterial}:undefined):undefined;
  // Sunlight bounced indoors: the house itself, without trees and planting.
@@ -875,8 +878,14 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   view,focus,saveImage,
   // Temporary service geometry is independent of the compiled house and static tracer.
   services:(layer:NonNullable<typeof services>)=>{
+   const restore=layer.clearFurniture?loose.map(o=>{
+    const visible=o.visible;
+    o.visible=false;
+    return ()=>{o.visible=visible;};
+   }):[];
+   if(textures)finishSurfaces(layer.group,textures,waterTime);
    services=layer;scene.add(layer.group);changed();
-   return ()=>{scene.remove(layer.group);services=undefined;if(!disposed)changed();};
+   return ()=>{restore.forEach(reset=>reset());scene.remove(layer.group);services=undefined;if(!disposed)changed();};
   },
   serviceDetail:(target:number[],position:number[],width:number)=>{
    captures?.stop();steer?.forget();leaveEyeLevel();

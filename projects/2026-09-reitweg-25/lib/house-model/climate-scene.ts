@@ -1,4 +1,7 @@
 import * as T from 'three';
+import {fitOut} from './joinery';
+import {drawJoinery} from './joinery-scene';
+import type {RenovationState} from './renovation-data';
 import {network,HEIGHT,BAY,ACCESS} from './services';
 import {cassette} from './cassette';
 import {type ZoneResult,type Study,type System} from './climate';
@@ -14,13 +17,17 @@ export function heatColor(watts:number){
 
 /** Coordinated design study in viewer metres. See scripts/scan-house-services.mjs.
  * Only the finished face uses normal depth testing. Other layers see through walls. */
-export function climateScene(mode:Layer,st:Study,r:ZoneResult,system:System,index:number,winter:boolean,extent:'branch'|'circuit'|'all'='branch'){
+export function climateScene(mode:Layer,st:Study,r:ZoneResult,system:System,index:number,winter:boolean,extent:'branch'|'circuit'|'all'='branch',fitted?:Partial<RenovationState>){
  const group=new T.Group(),pins:Pin[]=[];
  group.name='Cooling study';
  const finished=mode==='Finished';
  const net=network(st),u=net.units.find(q=>q.id===r.id)!;
  const branches=net.pipes.filter(p=>p.users.includes(r.id));
  const supply=branches.find(p=>p.id==='S-'+r.id)!;
+ const plan=fitted?fitOut(st,fitted,net):undefined,fit=plan?.[r.id];
+ if(plan&&fit&&mode!=='Thermal'&&mode!=='Summer day'){
+  return {group,pins,net,branches,unit:u,supply,system,fit,clearFurniture:true,peakFlow:fit.air,...drawJoinery(group,pins,mode,fit,plan,extent)};
+ }
  const instances:T.InstancedMesh[]=[];
  const box=new T.BoxGeometry(),tube=new T.CylinderGeometry(1,1,1,10),cap=new T.SphereGeometry(1,10,8),arrow=new T.ConeGeometry(.072,.2,8);
  const materials=new Map<string,T.Material>();
@@ -165,7 +172,7 @@ export function climateScene(mode:Layer,st:Study,r:ZoneResult,system:System,inde
    label(local([active,.63,.25]),'Supply',blue);label(local([active,.04,.25]),'Return',amber);
   }
  }
- return {group,animate,pins,at,eye,frame,peakFlow,unit:u,net,branches,supply,detail,system,
+ return {fit,group,animate,pins,at,eye,frame,peakFlow,unit:u,net,branches,supply,detail,system,
   dispose(){
    const geos=new Set<T.BufferGeometry>([box,tube,cap,arrow]);
    for(const batch of instances){geos.add(batch.geometry);batch.dispose();}
