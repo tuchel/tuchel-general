@@ -70,3 +70,10 @@
 .cool-bottom[data-compact]{max-width:236px}
 .cool-mini{text-align:center;font-weight:bold}
 .cool-sheet .cool-grid{grid-template-columns:1.3fr 1fr .94fr 1fr}
+.cool-reserve{margin:12px 0;padding:12px 14px;background:#e9f0ea;border-radius:14px}
+.cool-reserve strong{font:19px Georgia,serif}
+.cool-reserve input{min-width:40px;flex:1;height:36px}
+.cool-reserve div{display:flex;border-top:1px solid #c9d9ce;padding-top:8px}
+.cool-reserve span{flex:1;color:#4a6258;font-size:12px}
+.cool-reserve span b{display:block;font:21px Georgia,serif;color:#153c32}
+.cool-reserve p{margin-bottom:0;font-size:12px}

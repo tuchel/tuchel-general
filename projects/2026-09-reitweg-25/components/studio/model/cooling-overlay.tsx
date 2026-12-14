@@ -6,7 +6,7 @@ import {Vector3} from 'three';
 import type {HouseViewer} from '@/lib/house-model/viewer';
 import type {Level} from '@/lib/house-model/site-data';
 import {renovationState,type RenovationState} from '@/lib/house-model/renovation-data';
-import {study,comfort,designWeek,plant,terminal,systems,type System} from '@/lib/house-model/climate';
+import {study,comfort,designWeek,plant,terminal,systems,groundSystems,winterReserve,type System} from '@/lib/house-model/climate';
 import {climateScene,layers,type Layer} from '@/lib/house-model/climate-scene';
 import './cooling.css';
 
@@ -18,7 +18,9 @@ const targets=['70° / 75°F','75° / 80°F'];
 type Props={schematic:boolean;viewer:HouseViewer;level:Level;changes:RenovationState;onClose:()=>void};
 
 export default function CoolingOverlay({schematic,viewer,level,changes,onClose}:Props){
- const [scheme,pick]=useState<System>(systems[0]),[mode,show]=useState<Layer>('X-ray');
+ const [scheme,pick]=useState<System>(groundSystems[0]),[mode,show]=useState<Layer>('X-ray');
+ const [all,includeAll]=useState(false),[output,setOutput]=useState(20);
+ const choices=all?systems:groundSystems;
  const [room,choose]=useState('west'),[building,setBuilding]=useState('current');
  const [shade,setShade]=useState(true),[leaky,setLeaky]=useState(false),[eco,setEco]=useState(false);
  const [offsets,setOffsets]=useState<Record<string,number>>({});
@@ -26,14 +28,15 @@ export default function CoolingOverlay({schematic,viewer,level,changes,onClose}:
  const [minimal,minimize]=useState(false);
  const [reset,recenter]=useState(0),[open,setOpen]=useState(false);
  const selected=useMemo(()=>building==='current'?{...changes,oakDoorsOpen:false}:{...renovationState(),kitchen:building==='oak',oakCorner:building==='oak'},[building,changes]);
- const pair=useMemo(()=>[study(selected,false,shade,leaky,offsets),study(selected,true,shade,leaky,offsets)],[selected,shade,leaky,offsets]);
+ const pair=useMemo(()=>(all?[false,true]:[false]).map(economy=>study(selected,economy,shade,leaky,offsets)),[all,selected,shade,leaky,offsets]);
  const st=pair[+eco],r=st.rooms.find(a=>a.id===room)??st.rooms[0],i=st.rooms.indexOf(r);
  const daily=mode==='Summer day',thermal=mode==='Thermal',winter=thermal&&heat;
  // Use the hottest coincident day, keeping the full 24 hours in chronological order.
  const index=st.peakAt-st.peakAt%24+hour;
  const h=r.hours[index],term=terminal(r,h,scheme),offset=offsets[r.id]??0;
  const scene=useMemo(()=>climateScene(mode,st,r,scheme,index,winter),[mode,st,r,scheme,index,winter]);
- const sizing=useMemo(()=>systems.map(s=>({...plant(st,s),s})),[st]);
+ const sizing=useMemo(()=>choices.map(s=>({...plant(st,s),s})),[st,choices]);
+ const reserve=winterReserve(st,output);
  const selectedPlant=sizing.find(a=>a.s===scheme)!;
  const pins=useRef<HTMLDivElement>(null);
  const camera=useRef<Parameters<HouseViewer['trackInspection']>[0]>(()=>{});
@@ -98,8 +101,8 @@ export default function CoolingOverlay({schematic,viewer,level,changes,onClose}:
    :<span key={n} style={{background:p.color}}>{p.text}</span>)}</div>
   <div className="cool-top cool-paper">
    <div className="cool-row"><strong><Fan size={17}/> Cooling</strong>
-    <select aria-label="System" value={scheme.id} onChange={e=>pick(systems.find(s=>s.id===e.target.value)!)}>
-     {systems.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}
+    <select aria-label="System" value={scheme.id} onChange={e=>pick(choices.find(s=>s.id===e.target.value)!)}>
+     {choices.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}
     </select>
     <button aria-label="Recenter cooling view" onClick={()=>recenter(n=>n+1)}><LocateFixed size={18}/></button>
     <button aria-label="Close cooling" onClick={onClose}><X size={20}/></button>
@@ -139,18 +142,31 @@ export default function CoolingOverlay({schematic,viewer,level,changes,onClose}:
        <div className="cool-grid cool-head"><span>Night / day</span><span>Day peak</span><span>Night</span><span>Peak time</span></div>
        {pair.map((p,j)=><button key={j} className="cool-grid" aria-pressed={eco===!!j} onClick={()=>setEco(!!j)}><b>{targets[j]}</b><span>{kw(p.day)}</span><span>{kw(p.night)}</span><span>{time(p.peakAt)}</span></button>)}
        <p>Night runs 22:00–07:00 with a three-hour pull-down. Coincident peaks include drying to 55% relative humidity. Winter space heat at −14°C is <b>{kw(st.heat)}</b>.</p>
+       {scheme.source==='ground'&&<section className="cool-reserve" aria-label="Winter reserve">
+        <strong>Winter reserve</strong>
+        <label>Heat pump <input type="range" aria-label="Delivered heating output" min="12" max="44" step="1" value={output} aria-valuetext={output+' kW'} onChange={e=>setOutput(+e.target.value)}/><b>{output} kW</b></label>
+        <div aria-live="polite">
+         <span>Extra at −14°C<b>{kw(reserve.design)}</b></span>
+         <span>Extra at −18°C<b>{kw(reserve.cold)}</b></span>
+        </div>
+        <p>Test net heating output at both temperatures. A boiler or electric heater could cover these gaps. Check hot water and {kw(st.peak)} summer cooling separately.</p>
+       </section>}
        <label>{r.name}<select aria-label="Zone adjustment" value={offset} onChange={e=>setOffsets({...offsets,[r.id]:Number(e.target.value)})}>
         {[-2,-1,0,1,2].map(n=><option key={n} value={n}>{n===0?'House setting':(n>0?'+':'')+n+'°F'}</option>)}
        </select></label>
        <p>{r.area.toFixed(1)} m² floor · {r.glazing.toFixed(1)} m² glass · {kw(r.heat)} winter loss. {r.detail}</p>
        <p>At {time(hour)} for {scheme.name.toLowerCase()}, {Math.round(h.solar)} W solar gain, {Math.round(h.sensible)} W sensible cooling and {Math.round(h.latent)} W drying. {Math.round(term.watts)} W radiant and {Math.round(term.flow)} m³/h airflow. Check moisture capacity separately.</p>
        <h3>Installed cost scenarios</h3>
-       <p>Gross allowances in thousands of euros. Includes concealment, plant, routes and 15–30% contingency. Excludes screens and subsidies. No contractor bids yet.</p>
+       <p>Gross allowances in thousands of euros. Includes concealment, plant, routes and 15–30% contingency. Excludes screens and subsidies. Prices and bores assume full heating duty without backup. No contractor bids yet.</p>
        {sizing.map(({s,low,high})=><button key={s.id} className="cool-option" aria-pressed={s===scheme} onClick={()=>pick(s)}><b>{s.name}</b><span>€{low}–{high}k</span></button>)}
        <p>{scheme.idea}</p><p>{scheme.risk}</p>
        {scheme.source==='ground'&&<p>Trial total bore length {Math.round(selectedPlant.depths[0])}–{Math.round(selectedPlant.depths[1])} m at 55–35 W/m extracted. Subject to local approval and long-term thermal modeling.</p>}
        {scheme.source!=='split'&&<p>At a 5 K water temperature difference allow {selectedPlant.flow.toFixed(1)} m³/h on the cooling loop. Confirm domestic hot water, pool duty, emitter temperatures and power supply before retiring gas.</p>}
        <p>{selectedPlant.terminals} outlet allowances at 450 m³/h each. Combined peak airflow {Math.round(selectedPlant.air)} m³/h. Bedroom target ≤25 dB(A) at the pillow at night. Verify with a full-size mock-up.</p>
+       <label><input type="checkbox" checked={all} onChange={e=>{
+        includeAll(e.target.checked);
+        if(!e.target.checked){setEco(false);if(scheme.source!=='ground')pick(groundSystems[0]);}
+       }}/> Include earlier systems and warmer targets</label>
        <details><summary>Basis & limitations</summary>
         <p>Plan areas and estimated exposures. Hourly air and thermal mass balance, local July sun, clear skies, 18°C dew point. Transmission through walls, roof and glass uses {leaky?'0.50 / 0.35 / 1.90':'0.30 / 0.22 / 1.40'} W/m²K, plus 10% for thermal bridges and {leaky?'0.8':'0.5'} air changes per hour.</p>
         <p>Temperatures are targets. Survey the envelope, chases, drainage, structural clearances and utilities before selecting plant. Individual routes and opening sizes are concepts. Bathrooms use dry-side service zones. Excludes sauna operation, garage, wine storage and unoccupied plant rooms.</p>

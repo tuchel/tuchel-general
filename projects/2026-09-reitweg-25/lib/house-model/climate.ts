@@ -133,7 +133,7 @@ export function study(c:Changes,economy=false,shade=true,leaky=false,offsets:Rec
   return {...z,heat:heatLoss(z,-14,leaky),hours:hoursZ,peak:Math.max(...hoursZ.map(h=>h.total))};
  });
  const peak=Math.max(...hours),peakAt=hours.indexOf(peak);
- return {rooms,hours,peak,peakAt,day:Math.max(...hours.filter((_,i)=>i%24>=7&&i%24<22)),heat:rooms.reduce((s,r)=>s+r.heat,0),night:Math.max(...hours.filter((_,i)=>i%24<7||i%24>=22))};
+ return {rooms,leaky,hours,peak,peakAt,day:Math.max(...hours.filter((_,i)=>i%24>=7&&i%24<22)),heat:rooms.reduce((s,r)=>s+r.heat,0),night:Math.max(...hours.filter((_,i)=>i%24<7||i%24>=22))};
 }
 export type Study=ReturnType<typeof study>;
 export type ZoneResult=Study['rooms'][number];
@@ -161,6 +161,25 @@ export const systems=[
   risk:'Find two continuous air paths per wing. Check fire separations, cross-talk, balancing and access. The low basement and exposed rafters make this the highest spatial risk.'}
 ] as const;
 export type System=typeof systems[number];
+export const groundSystems=systems.filter(s=>s.source==='ground');
+
+// Net heat available to the rooms at each test condition, independent of
+// summer capacity. Keep the ground field and cost case at the full load.
+export function winterReserve(st:Study,outputKW:number){
+ const cold=st.rooms.reduce((sum,z)=>sum+heatLoss(z,-18,st.leaky),0);
+ return {design:Math.max(0,st.heat-outputKW*1000),cold:Math.max(0,cold-outputKW*1000)};
+}
+
+// The pump leads. Only the coincident shortfall calls for another source.
+// Count hours of demand, not boiler runtime or burner starts.
+export function backupDuty(loadKW:number[],outputKW:number){
+ let hours=0,kWh=0,peak=0;
+ for(const load of loadKW){
+  const gap=load-outputKW;
+  if(gap>0){hours++;kWh+=gap;peak=Math.max(peak,gap);}
+ }
+ return {hours,kWh,peak};
+}
 // Nominal surface test at 55% RH. Assume an 18 °C minimum surface and
 // a 2 K condensation margin. A real controller must use measured dew point.
 export function terminal(z:Zone,h:Reading,s:System){

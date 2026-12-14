@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 
 await build({entryPoints:['lib/house-model/climate.ts'],outfile:'tmp/year.mjs',bundle:true,platform:'node',format:'esm'});
-const {study,systems,terminal,plant,calculate,weather,designWeek,heatLoss,comfort}=await import('../tmp/year.mjs');
+const {study,systems,terminal,plant,calculate,weather,designWeek,heatLoss,comfort,backupDuty,winterReserve}=await import('../tmp/year.mjs');
 const raw=await readFile(process.argv[2]);
 assert.equal(createHash('sha256').update(raw).digest('hex'),'9338d6eed3eab91481ba49ddc6110ee43421bcc26897ca5e7a86c7947c95e833');
 const year=raw.toString().split('***')[1].trim().split('\n').map((row,i)=>{
@@ -17,21 +17,39 @@ assert.equal(year.length,8760);
 const sum=xs=>xs.reduce((a,b)=>a+b,0);
 const hotWater=6*45*35*1.163*365*1.2/1000; // kWh heat per year, includes 20% storage and distribution
 const results=[];
+const winter=process.argv.includes('--winter');
 for(const [name,c,shade,leak] of [
  ['Existing',{},true,false],['Oak Corner',{kitchen:true,oakCorner:true},true,false],
  ['Oak + glazing',{kitchen:true,oakCorner:true,masterWindows:true,east:true,skylights:true,nookWindow:true},true,false],
- ['Glass roof',{kitchen:true},true,false],['No screens',{},false,false],['High loss',{},true,true]
+ ['Glass roof',{kitchen:true},true,false],['No screens',{},false,false],['High loss',{},true,true],
+ ['High loss + Oak',{kitchen:true,oakCorner:true},true,true]
 ]){
- for(const eco of [false,true]){
+ if(!winter&&name==='High loss + Oak')continue;
+ if(winter&&(!shade||name==='Glass roof'))continue;
+ for(const eco of winter?[false]:[false,true]){
   const st=study(c,eco,shade,leak);
+  const spaceKW=year.map(()=>0);
   const rooms=st.rooms.map(r=>{
    const annual=calculate(r,year.slice(-168).concat(year),eco,shade,leak,0,true).slice(168);
+   if(winter)annual.forEach((h,i)=>spaceKW[i]+=h.heating/1000);
    const flows=systems.map(s=>Math.max(...r.hours.map(h=>terminal(r,h,s).flow)));
    return {id:r.id,name:r.name,area:r.area,glass:r.glazing,heat:r.heat,cool:r.peak,flows,
     annualHeat:sum(annual.map(h=>h.heating))/1000,annualCool:sum(annual.map(h=>h.total))/1000,
     dry:sum(annual.map(h=>h.latent))/1000,nightAir:Math.max(...r.hours.filter(h=>h.hour>=22||h.hour<7).map(h=>terminal(r,h,systems[0]).flow))};
   });
   const heat=sum(rooms.map(r=>r.annualHeat)),cool=sum(rooms.map(r=>r.annualCool));
+  if(winter){
+   assert.ok(Math.abs(sum(spaceKW)-heat)<1e-6);
+   const trials=[14,16,18,20,22,24,26,28,30].map(outputKW=>{
+    const duty=backupDuty(spaceKW,outputKW);
+    const {design,cold}=winterReserve(st,outputKW);
+    assert.ok(duty.kWh>=0&&duty.kWh<=heat);
+    return {outputKW,...duty,designGapKW:design/1000,coldGapKW:cold/1000};
+   });
+   results.push({name,heat,cool,hotWater,heatLoadKW:st.heat/1000,coolingPeakKW:st.peak/1000,
+    coldLoadKW:winterReserve(st,0).cold/1000,trials,spaceKW});
+   continue;
+  }
   const options=systems.map(s=>{
    const source=s.source==='ground';
    const electric=cool/s.seer+(s.spf?heat/s.spf+hotWater/(source?3.2:2.6):0);

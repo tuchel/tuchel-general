@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {build} from 'esbuild';
 await build({entryPoints:['lib/house-model/climate.ts'],outfile:'tmp/climate.mjs',bundle:true,platform:'node',format:'esm'});
-const {study,zones,heatLoss,designWeek,systems,calculate,humidity,comfort,plant}=await import('../tmp/climate.mjs');
+const {study,zones,heatLoss,designWeek,systems,calculate,humidity,comfort,plant,groundSystems,winterReserve,backupDuty}=await import('../tmp/climate.mjs');
 const base=study({},false,true),easy=study({},true,true);
 assert.equal(comfort(22,false),(70-32)/1.8);
 assert.equal(comfort(7,false),(75-32)/1.8);
@@ -66,3 +66,14 @@ for(const layer of layers)for(const system of systems)for(const room of house.ro
  v.dispose();
 }
 console.log('Room-level transmission, annual changeover, 22 zones × six systems × seven scene layers verified.');
+
+assert.deepEqual(groundSystems.map(s=>s.id),['ground','hybrid']);
+const oak=study({kitchen:true,oakCorner:true});
+const testReserve=winterReserve(oak,20);
+assert.equal(testReserve.design,oak.heat-20000);
+assert.ok(Math.abs(testReserve.cold-7934)<1);
+assert.ok(winterReserve(study({kitchen:true,oakCorner:true},false,true,true),20).cold>22000);
+assert.deepEqual(winterReserve(base,30),{design:0,cold:0});
+assert.deepEqual(backupDuty([0,19,20,21.5,28],20),{hours:2,kWh:9.5,peak:8});
+assert.deepEqual(backupDuty([0,19,20],20),{hours:0,kWh:0,peak:0});
+console.log('Ground shortlist, winter reserve and coincident backup duty checked.');

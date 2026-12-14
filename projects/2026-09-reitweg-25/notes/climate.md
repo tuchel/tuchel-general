@@ -41,3 +41,19 @@ All costs are planning inputs in gross thousands of euros. Per system, add sourc
 As a scale check only, the [PyPSA technology table](https://github.com/PyPSA/technology-data/blob/master/outputs/costs_2025.csv) reports Danish existing-house specific investments of €1,196/kW air and €1,937/kW ground. Its scope and geography differ from a German bespoke retrofit. At 21.9 kW this yields about €26k and €42k. It does not validate the project ranges. Its annual heating factors 3.5 and 3.85 imply less advantage for ground than the 3.3 and 4.3 cases tested here.
 
 Heat pump electricity equals annual heat divided by the seasonal factor plus hot water divided by 2.6 air or 3.2 ground and cooling divided by the option's seasonal cooling ratio. Daily domestic hot water assumes six people at 45 L each with a 35 K lift and 20% losses. Splits keep a 90% gas boiler. Tariff scenarios €0.35/kWh electricity and €0.12/kWh gas plus €240 gas standing charge. No solar credit, maintenance, reheat, peak backup or pool energy. Trial ground length = design heating × (1 − 1/4) divided by 35–55 W/m. Drilling rights, sustainable annual extraction and summer heat rejection remain unverified. See the [Bavarian environmental atlas](https://www.umweltatlas.bayern.de/) before commissioning a site study.
+
+## Ground-source shortlist and winter reserve
+
+The initial comparison uses ground source with concealed coils, with or without radiant assistance, at 70°F overnight and 75°F during the day. The earlier choices remain available in Compare. The winter slider tests a net **space-heating** output at −14°C and −18°C. Cost and bore estimates still represent full heating duty. Radiant assistance changes room airflow. It gives no credit against the building heat loss or summer heat rejection.
+
+Use the same verified weather file to calculate the annual backup scenarios.
+
+```sh
+node scripts/climate-year.mjs tmp/TRY13.dat --winter > tmp/winter.json
+```
+
+For each hour, sum the simultaneous room heating loads, subtract the available pump output and count only positive differences. Each one-hour interval contributes the difference in kWh. Five envelope cases test nine constant outputs from 14 to 30 kW. Hours with a shortfall differ from burner run hours. At 20 kW, Oak Corner needs 99.49 kWh of additional space heat over 54 hours in the regional year. The high-loss Oak case needs 5,645 kWh over 1,467 hours. No allowance for hot-water priority, pool heat, equipment faults, source temperature drift, minimum firing rate or cycling. Check the actual pump curve at the measured water and brine temperatures.
+
+At €0.35/kWh direct electric and €0.12/kWh gas divided by 90% efficiency, each kWh supplied by gas saves about €0.217 in variable costs. A €240 avoidable annual gas fee alone requires about 1,108 kWh of backup heat to break even. Include incremental service, flue work and connection costs. If another use keeps the gas account active, remove the unavoidable fee from both sides. Confirm site eligibility and incentives before retaining a fossil backup.
+
+For Oak Corner, a peak-only drilling allowance falls by (25.188 − 20) × 750 / (55 to 35) ≈ 71–111 m at heating coefficient of performance 4. The annual ground extraction for space and hot water would fall by only 99.49 × (1 − 1 / 4.3) ≈ 76 kWh out of 39,260 kWh. A trial cooling coefficient of performance of 4 implies peak rejection of 18.887 × 1.25 ≈ 23.6 kW. A ground response simulation must check both directions and long-term temperatures before reducing bore length.
