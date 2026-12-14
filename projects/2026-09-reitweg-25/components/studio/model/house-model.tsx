@@ -18,6 +18,7 @@ import {detectQuality,qualityFromParam,isPhone,tiers,type Quality} from '@/lib/h
 import {PHOTO_LIMIT} from '@/lib/house-model/photo-size';
 import type {HouseViewer} from '@/lib/house-model/viewer';
 
+const CoolingOverlay=lazy(()=>import('./cooling-overlay'));
 const InspectionOverlay=lazy(()=>import('./inspection-overlay'));
 
 type Panel='views'|'floor'|'changes'|'light'|'more';
@@ -103,6 +104,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  const setDate=(day:number,minutes:number)=>{if(liveMode||day!==sun.day)manual();setSun({day,minutes});if(snowing&&snowOn(day)<=.05){summer.current=undefined;setSnowing(false);}};
  // A place's caption is taken down once the walker leaves where it starts (the viewer reports it), until a place is
  // chosen again.
+ const [cooling,setCooling]=useState<HouseViewer|null>(null);
  const [inspecting,setInspecting]=useState<HouseViewer|null>(null);
  const [wandered,setWandered]=useState(false);
  const [panel,setPanel]=useState<Panel|null>(null),[region,setRegion]=useState<Region|null>(null),[about,setAbout]=useState(false);
@@ -163,13 +165,13 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   // eslint-disable-next-line react-hooks/exhaustive-deps
  },[ready]);
  useEffect(()=>{if(ready)api.current?.setRenovations(changes);},[ready,changes]);
- useEffect(()=>{if(ready)api.current?.setWorld(world);},[ready,world]);
- useEffect(()=>{if(ready)api.current?.setSun({enabled:true,...sun});},[ready,sun]);
- useEffect(()=>{if(ready)api.current?.setClouds(drifting);},[ready,drifting]);
+ useEffect(()=>{if(ready)api.current?.setWorld(cooling?defaultWorld:world);},[ready,world,cooling]);
+ useEffect(()=>{if(ready&&!cooling)api.current?.setSun({enabled:true,...sun});},[ready,sun,cooling]);
+ useEffect(()=>{if(ready)api.current?.setClouds(!cooling&&drifting);},[ready,drifting,cooling]);
  useEffect(()=>{if(ready)api.current?.setNeighbors(neighbors);},[ready,neighbors]);
- useEffect(()=>{if(ready)api.current?.setSims(sims);},[ready,sims]);
- useEffect(()=>{if(ready)api.current?.setSnowing(snowing);},[ready,snowing]);
- useEffect(()=>{if(ready)api.current?.setRaining(raining);},[ready,raining]);
+ useEffect(()=>{if(ready)api.current?.setSims(!cooling&&sims);},[ready,sims,cooling]);
+ useEffect(()=>{if(ready)api.current?.setSnowing(!cooling&&snowing);},[ready,snowing,cooling]);
+ useEffect(()=>{if(ready)api.current?.setRaining(!cooling&&raining);},[ready,raining,cooling]);
  // Extreme's path tracing waits while a panel or the About dialog is open, so menus stay quick.
  useEffect(()=>{if(ready)api.current?.setInterface(!!panel||about);},[ready,panel,about]);
  useEffect(()=>{
@@ -239,7 +241,9 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
    <div ref={host} className="model-canvas"/>
    {!ready&&!failed&&<div className="model-loading" role="status"><Box size={30} aria-hidden/><span>{realistic?'Building the house and its setting…':'Assembling the house…'}</span></div>}
    {failed&&<div className="model-error" role="alert"><h3>The 3D view couldn’t start.</h3><p>Reload the model, or open the original plans.</p><button className="btn" onClick={reloadPage}>Reload model</button>{onNavigate&&<button className="text-btn" onClick={()=>onNavigate('plans')}>Open the plans</button>}</div>}
-   {inspecting&&ready?<Suspense fallback={<div className="model-loading">Opening inspection…</div>}>
+   {cooling&&ready?<Suspense fallback={<div className="model-loading">Calculating room loads…</div>}>
+    <CoolingOverlay schematic={!realistic} viewer={cooling} level={level} changes={changes} onClose={()=>setCooling(null)}/>
+   </Suspense>:inspecting&&ready?<Suspense fallback={<div className="model-loading">Opening inspection…</div>}>
     <InspectionOverlay viewer={inspecting} level={level} changes={changes} schematic={!realistic} onClose={()=>setInspecting(null)}/>
    </Suspense>:<>
    <div className="model-top">
@@ -273,7 +277,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
      <SceneControls world={world} choose={chooseScene} error={bernried.error} day={sun.day} dark={reading.elevation< -5} planets={planets}
       lines={()=>setWorld(prev=>({...prev,lines:!prev.lines}))} visit={v=>{chooseView(v);setPanel(null);}} fire={fire}
       sound={capture.sound} onSound={()=>void api.current?.captures?.sound(!capture.sound)}/></>}
-    {panel==='more'&&<MorePanel onInspect={ready&&!busy?()=>{setPanel(null);setRegion(null);setInspecting(api.current);}:undefined} quality={quality} detected={detected} computer={computer} onQuality={chooseQuality} smooth={smooth} onSmooth={quality==='extreme'&&computer?chooseSmooth:undefined} capture={capture} heavy={tiers[quality].photographic} eyeLevel={!!place} clouds={!liveMode&&tiers[quality].clouds?clouds:undefined} onClouds={setClouds} neighbors={neighbors} onNeighbors={setNeighbors} sims={sims} onSims={setSims}
+    {panel==='more'&&<MorePanel onCooling={ready&&!busy?()=>{setPanel(null);setRegion(null);setCooling(api.current);}:undefined} onInspect={ready&&!busy?()=>{setPanel(null);setRegion(null);setInspecting(api.current);}:undefined} quality={quality} detected={detected} computer={computer} onQuality={chooseQuality} smooth={smooth} onSmooth={quality==='extreme'&&computer?chooseSmooth:undefined} capture={capture} heavy={tiers[quality].photographic} eyeLevel={!!place} clouds={!liveMode&&tiers[quality].clouds?clouds:undefined} onClouds={setClouds} neighbors={neighbors} onNeighbors={setNeighbors} sims={sims} onSims={setSims}
      onSave={limit=>{setPanel(null);void api.current?.saveImage(limit);}} onPhotograph={pano=>{setPanel(null);void api.current?.captures?.photograph(pano);}} onFilm={()=>{setPanel(null);if(place)chooseView('courtyard');api.current?.captures?.film();}}
      onExport={()=>{setPanel(null);void api.current?.captures?.exportModel();}} onBreeze={on=>api.current?.captures?.breeze(on)} onSound={on=>void api.current?.captures?.sound(on)} onAbout={()=>{setPanel(null);setAbout(true);}}/>}
    </section>}

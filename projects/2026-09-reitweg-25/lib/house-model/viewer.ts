@@ -256,6 +256,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const pickables:T.Object3D[]=[...batches.meshes.filter(b=>b.userData.region)];
  model.root.traverse(o=>{if(o instanceof T.InstancedMesh&&o.userData.region)pickables.push(o);});
  let level:Level='exterior',renovations=renovationState(),place:Place|'inspection'|undefined;
+ let services:{group:T.Group;animate?:(now:number)=>void}|undefined;
  let onProjection:((camera:T.Camera,canvas:HTMLCanvasElement)=>void)|undefined;
  const bake=realistic&&tier.skyBake?bakeSkyVisibility(renderer,batches.meshes.filter(b=>[b.material].flat().every(m=>!m.transparent&&m.userData.photo!=='lawn')),[model.root,stage],tier.sunBounce?.55:.7,batches.meshes.filter(b=>materialsOf(b).every(m=>m.transparent&&!m.userData.water)),gpu?.tsl&&gpu.NodeMaterial?{tsl:gpu.tsl,NodeMaterial:gpu.NodeMaterial}:undefined):undefined;
  // Sunlight bounced indoors: the house itself, without trees and planting.
@@ -591,6 +592,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   const orbiting=!captures?.active&&!film&&orbit.busy(now);
   if(tier.living&&!reduced&&captures){const to=moving?1:0;if(stir!==to){stir=to>stir?Math.min(1,stir+delta/STIR.rise):Math.max(0,stir-delta/STIR.fall);captures.stir(stir);if(stir>0)needsFrame=true;else changed();}}
   // The figures walk on every frame; the view redraws whole each time, at full resolution, without path tracing.
+  if(services?.animate&&!reduced){services.animate(now);post?.reset();needsFrame=true;}
   if(sims?.group.visible&&!captures?.active){
    sims.routines.step(delta);
    // Tests can read how far into their routines the figures are, in whole seconds.
@@ -640,7 +642,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   if(captures?.active)live?.release();
   // Nor does the tracer know snow (photographic-scene.ts): while it lies, the view stays live.
   // The static path tracer cannot represent the moving fire or the camera-relative sky.
-  const special=!!(stars?.group.visible||fire?.group.visible||decor?.group.visible);
+  const special=!!(services||stars?.group.visible||fire?.group.visible||decor?.group.visible);
   if(!special&&live&&post&&!budget.busy&&still&&!refine&&!needsFrame&&level!=='upper'&&!captures?.active&&!snow.amount&&!raining&&!wet.value&&!interfaceOpen&&!elsewhere&&now-lastChange>LIVE_TRACE.rest&&live.wanted){
    if(!resting){resting=true;perf?.rest(now);}
    const traced=live.step();
@@ -871,6 +873,23 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
 
  return {
   view,focus,saveImage,
+  // Temporary service geometry is independent of the compiled house and static tracer.
+  services:(layer:NonNullable<typeof services>)=>{
+   services=layer;scene.add(layer.group);changed();
+   return ()=>{scene.remove(layer.group);services=undefined;if(!disposed)changed();};
+  },
+  serviceDetail:(target:number[],position:number[])=>{
+   captures?.stop();steer?.forget();leaveEyeLevel();
+   standAt('inspection',{target,position});
+   // Leave both the high slot and the plinth clear of the controls.
+   rig.fitEye(T.MathUtils.clamp(.54*Math.tan(T.MathUtils.degToRad(rig.lens.fov)/2)/.55,.52,1));changed();
+  },
+  serviceFrame:(x:number,y:number,z:number,span:number,angle:number)=>{
+   leaveEyeLevel();
+   rig.frame({target:new T.Vector3(x,y,z),direction:new T.Vector3(14*Math.sin(angle),27,14*Math.cos(angle)),span,exterior:false},true);
+   canvas.setAttribute('aria-label','Cooling study. Drag to orbit, pinch or scroll to zoom.');
+   fitShadowToView();changed();
+  },
   // Inspection borrows the active rig and restores even a walk away from a saved viewpoint.
   trackInspection:(draw:NonNullable<typeof onProjection>)=>{
    const pose=rig.snapshot(),label=canvas.getAttribute('aria-label'),start=place;
