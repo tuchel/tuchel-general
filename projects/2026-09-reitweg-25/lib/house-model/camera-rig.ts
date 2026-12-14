@@ -44,6 +44,7 @@ export function createCameraRig(camera:T.PerspectiveCamera|T.OrthographicCamera,
   return {target:f.target.clone(),offset:new T.Spherical().setFromVector3(f.direction.clone().normalize().multiplyScalar(distance)),span:f.span};
  };
  const place=(p:Pose)=>{controls.target.copy(p.target);camera.position.copy(p.target).add(new T.Vector3().setFromSpherical(p.offset));span=p.span;camera.lookAt(controls.target);project();};
+ let eyeMinimum=1;
  const look={yaw:0,pitch:0};
  return {
   get eyeLevel(){return eye;},
@@ -62,17 +63,18 @@ export function createCameraRig(camera:T.PerspectiveCamera|T.OrthographicCamera,
   },
   /** Eye-level views cut rather than fly, so the camera never passes through walls. */
   enterEyeLevel:(position:T.Vector3,target:T.Vector3)=>{
-   transition=null;eye=true;controls.enabled=false;lens.zoom=1;
+   transition=null;eye=true;controls.enabled=false;eyeMinimum=lens.zoom=1;
    lens.position.copy(position);lens.lookAt(target);
    const e=new T.Euler().setFromQuaternion(lens.quaternion,'YXZ');look.yaw=e.y;look.pitch=e.x;
    project();
   },
+  fitEye:(zoom:number)=>{eyeMinimum=lens.zoom=zoom;project();},
   lookBy:(dx:number,dy:number)=>{
    look.yaw-=dx;look.pitch=T.MathUtils.clamp(look.pitch-dy,-1.35,1.35);
    lens.quaternion.setFromEuler(new T.Euler(look.pitch,look.yaw,0,'YXZ'));
   },
   zoomBy:(factor:number)=>{
-   if(eye){lens.zoom=T.MathUtils.clamp(lens.zoom*factor,1,2.6);lens.updateProjectionMatrix();return;}
+   if(eye){lens.zoom=T.MathUtils.clamp(lens.zoom*factor,eyeMinimum,2.6);lens.updateProjectionMatrix();return;}
    if(camera instanceof T.OrthographicCamera){camera.zoom=T.MathUtils.clamp(camera.zoom*factor,.45,5);camera.updateProjectionMatrix();return;}
    const offset=camera.position.clone().sub(controls.target),d=T.MathUtils.clamp(offset.length()/factor,controls.minDistance,controls.maxDistance);
    camera.position.copy(controls.target).add(offset.setLength(d));project();
