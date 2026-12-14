@@ -878,15 +878,17 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    services=layer;scene.add(layer.group);changed();
    return ()=>{scene.remove(layer.group);services=undefined;if(!disposed)changed();};
   },
-  serviceDetail:(target:number[],position:number[])=>{
+  serviceDetail:(target:number[],position:number[],width:number)=>{
    captures?.stop();steer?.forget();leaveEyeLevel();
    standAt('inspection',{target,position});
    // Leave both the high slot and the plinth clear of the controls.
-   rig.fitEye(T.MathUtils.clamp(.54*Math.tan(T.MathUtils.degToRad(rig.lens.fov)/2)/.55,.52,1));changed();
+   const v=Math.tan(T.MathUtils.degToRad(rig.lens.fov)/2);
+   const clear=Math.hypot(target[0]-position[0],target[2]-position[2])-.26;
+   rig.fitEye(Math.min(1,.54*v/.55,1.72*v*rig.lens.aspect*clear/width));changed();
   },
-  serviceFrame:(x:number,y:number,z:number,span:number,angle:number)=>{
+  serviceFrame:(x:number,y:number,z:number,span:number,angle:number,detail=false)=>{
    leaveEyeLevel();
-   rig.frame({target:new T.Vector3(x,y,z),direction:new T.Vector3(14*Math.sin(angle),27,14*Math.cos(angle)),span,exterior:false},true);
+   rig.frame({target:new T.Vector3(x,y,z),direction:new T.Vector3(14*Math.sin(angle),detail?6.2:27,14*Math.cos(angle)),span,exterior:false},true);
    canvas.setAttribute('aria-label','Cooling study. Drag to orbit, pinch or scroll to zoom.');
    fitShadowToView();changed();
   },
