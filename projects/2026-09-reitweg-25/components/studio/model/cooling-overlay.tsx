@@ -18,6 +18,8 @@ const targets=['70° / 75°F','75° / 80°F'];
 type Props={schematic:boolean;viewer:HouseViewer;level:Level;changes:RenovationState;onClose:()=>void};
 
 export default function CoolingOverlay({schematic,viewer,level,changes,onClose}:Props){
+ const [extent,setExtent]=useState<'branch'|'circuit'|'all'>('branch');
+ const [schedule,inspect]=useState(false);
  const [scheme,pick]=useState<System>(groundSystems[0]),[mode,show]=useState<Layer>('X-ray');
  const [all,includeAll]=useState(false),[output,setOutput]=useState(20);
  const choices=all?systems:groundSystems;
@@ -34,10 +36,11 @@ export default function CoolingOverlay({schematic,viewer,level,changes,onClose}:
  // Use the hottest coincident day, keeping the full 24 hours in chronological order.
  const index=st.peakAt-st.peakAt%24+hour;
  const h=r.hours[index],term=terminal(r,h,scheme),offset=offsets[r.id]??0;
- const scene=useMemo(()=>climateScene(mode,st,r,scheme,index,winter),[mode,st,r,scheme,index,winter]);
+ const scene=useMemo(()=>climateScene(mode,st,r,scheme,index,winter,extent),[mode,st,r,scheme,index,winter,extent]);
  const sizing=useMemo(()=>choices.map(s=>({...plant(st,s),s})),[st,choices]);
  const reserve=winterReserve(st,output);
  const selectedPlant=sizing.find(a=>a.s===scheme)!;
+ const {unit:u,supply,net}=scene;
  const pins=useRef<HTMLDivElement>(null);
  const camera=useRef<Parameters<HouseViewer['trackInspection']>[0]>(()=>{});
  useLayoutEffect(()=>{
@@ -69,32 +72,35 @@ export default function CoolingOverlay({schematic,viewer,level,changes,onClose}:
  const finished=mode==='Finished';
  useLayoutEffect(()=>{
   viewer.setLevel(finished&&r.floor!=='basement'&&!(schematic&&r.floor==='upper')?'exterior':r.floor);
-  if(finished)viewer.serviceDetail(scene.at,scene.eye);
-  else viewer.serviceFrame(x,y,z,span,angle);
+  if(finished)viewer.serviceDetail(scene.at,scene.eye,u.width);
+  else viewer.serviceFrame(x,y,z,span,angle,scene.detail);
   // The room owns the camera. Preserve the user's orbit while changing the hour or load.
   // eslint-disable-next-line react-hooks/exhaustive-deps
- },[viewer,mode,schematic,r.id,finished,x,y,z,span,angle,reset]);
+ },[viewer,mode,schematic,r.id,finished,x,y,z,span,angle,reset,u.width]);
  const minute=daily?hour*60+30:870;
  const day=199+Math.floor(index/24);
  useEffect(()=>{viewer.setSun({enabled:true,day,minutes:minute});},[viewer,day,minute]);
  useEffect(()=>{
-  if(!daily||!playing||open)return;
+  if(!daily||!playing||open||schedule)return;
   const timer=setInterval(()=>setHour(t=>(t+1)%24),1600);
   return ()=>clearInterval(timer);
- },[daily,playing,open]);
+ },[daily,playing,open,schedule]);
  useEffect(()=>{
-  const close=(e:KeyboardEvent)=>{if(!open&&e.key==='Escape'&&!(e.target instanceof HTMLSelectElement))onClose();};
+  const close=(e:KeyboardEvent)=>{if(!open&&!schedule&&e.key==='Escape'&&!(e.target instanceof HTMLSelectElement))onClose();};
   window.addEventListener('keydown',close);
   return ()=>window.removeEventListener('keydown',close);
- },[onClose,open]);
+ },[onClose,open,schedule]);
  const next=(dir:number)=>choose(st.rooms[(i+dir+st.rooms.length)%st.rooms.length].id);
- const slot=Math.ceil(scene.slot*1000);
- const note=finished?(scene.transom?'Lintel study · ':'Joinery study · ')+slot+' mm equivalent supply gap at 2.5 m/s.'+(slot>45?' Split across longer runs.':'')
-  :mode==='Airflow'?Math.round(scene.peakFlow)+' m³/h peak air · blue supply, copper return. Illustrative paths.'
-  :mode==='Service'?'Allow 0.9 m clear for removal. Check access, drain fall and leak shutoff.'
-  :mode==='Distribution'?(scheme.delivery==='duct'?'Blue supply · copper return air · central drains':scheme.delivery==='dx'?'Blue & copper refrigerant pair · violet drain':'Blue flow · copper return · violet drain')+' · routes unverified'
-  :thermal||daily?'Load per floor area · teal <15, ochre 15–35, orange 35–60, plum ≥60 W/m².'
-  :r.detail;
+ const distribution=mode==='Distribution';
+ const earlier=scheme.delivery==='duct'||scheme.delivery==='dx';
+ const dims=Math.round(1000*u.width)+' × 690 × 380 mm';
+ const note=thermal||daily?'Load per floor area · teal <15, ochre 15–35, orange 35–60, plum ≥60 W/m².'
+  :earlier?'Cost comparison only. The geometry shows the two-pipe ground-source reference.'
+  :finished?u.location+' · '+dims
+  :mode==='Airflow'?Math.round(u.air)+' m³/h peak · '+u.outletSpeed.toFixed(2)+' m/s through supply slots. Illustrative paths.'
+  :mode==='Service'?'750 mm front withdrawal zone. '+u.check
+  :distribution?'Blue supply · copper return · violet drain. Insulated tube Ø'+(supply.outside+2*supply.insulation)+' mm at the unit.'
+  :'Front row · '+dims+' · '+kw(u.coil)+' wet coil · '+Math.round(u.water)+' L/h';
  return <section className="cooling" aria-label="Cooling study">
   <div ref={pins} className="cool-pins">{scene.pins.map((p,n)=>p.room?
    <button key={n} style={{background:p.color}} aria-pressed={r.id===p.room} aria-label={st.rooms.find(a=>a.id===p.room)?.name+' '+p.text} onClick={()=>choose(p.room!)}>{p.text}</button>
@@ -123,10 +129,40 @@ export default function CoolingOverlay({schematic,viewer,level,changes,onClose}:
     <b>{time(hour)}</b><input aria-label="Summer hour" type="range" min="0" max="23" value={hour} onChange={e=>{play(false);setHour(+e.target.value);}}/>
     <span>{f(designWeek[index].temp)} out · {f(comfort(hour,eco)+offset/1.8)} set</span>
    </div>}
+   {distribution&&<div className="cool-row cool-route">{(['branch','circuit','all'] as const).map((id,i)=><button key={id} aria-pressed={extent===id} onClick={()=>setExtent(id)}>{['Branch','To plant','All lines'][i]}</button>)}</div>}
    <p>{note}</p>
    <div className="cool-row cool-totals">
     <span>{winter?'Zone loss':daily||thermal?'Zone now':'Zone peak'}<b>{kw(winter?r.heat:thermal||daily?h.total:r.peak)}</b></span>
     <span>{winter?'House loss':daily||thermal?'House now':'House peak'}<b>{kw(winter?st.heat:thermal||daily?st.hours[index]:st.peak)}</b></span>
+    <Dialog.Root open={schedule} onOpenChange={inspect}>
+     <Dialog.Trigger className="cool-switch">Details</Dialog.Trigger>
+     <Dialog.Portal>
+      <Dialog.Overlay className="cool-scrim"/>
+      <Dialog.Content className="cool-sheet cool-paper cool-data">
+       <header className="cool-row"><Dialog.Title>{r.name}</Dialog.Title><Dialog.Close aria-label="Close details"><X size={20}/></Dialog.Close></header>
+       <Dialog.Description>Hydronic design study · {u.location}</Dialog.Description>
+       <div className="cool-metrics">
+        <span>Width × height × depth<b>{dims}</b></span><span>Coil duty<b>{kw(u.coil)}</b></span>
+        <span>Air · peak / night<b>{Math.ceil(u.air)} / {Math.ceil(u.night)} m³/h</b></span><span>Water at 6 / 11°C<b>{Math.ceil(u.water)} L/h</b></span>
+       </div>
+       <p>{u.check} Allow 750 mm in front to remove the filter. Confirm actual doors, wall heating, sleeves and drain levels on site.</p>
+       {net.chases.filter(c=>c.id===u.id).map(c=><p key={c.y}>{c.y>3?'Upper':'Ground'} floor pipe enclosure {Math.round(c.w*1000)} × {Math.round(c.d*1000)} mm, {(c.h).toFixed(2)} m high. Allow for finishing and access at bends.</p>)}
+       <h3>Inside the joinery</h3>
+       <p>{u.fans} fan positions on 170 mm centers. Select each for {Math.ceil(u.air/u.fans)} m³/h at a trial 120 Pa. The four-row coil has {u.circuits} circuit{u.circuits>1?'s':''} with {u.coilLength.toFixed(1)} m of Ø{u.tubeOD} mm tube each and {(u.coilLoss/1000).toFixed(1)} kPa drop. The grille needs {u.inletSpeed.toFixed(2)} m/s at the return and {u.outletSpeed.toFixed(2)} m/s at the supply.</p>
+       <p>Allow {kw(u.reheat)} of trim heat and {u.litres.toFixed(2)} L/h condensate. Test {u.leaving.toFixed(1)}°C minimum leaving air. Require a wet-coil selection, sound test and confirmation of humidity control. The custom unit has no certified performance yet. {u.leaving<9&&<strong>Cold air approaches within {(u.leaving-6).toFixed(1)} K of the water. Prove dehumidification at part load.</strong>}</p>
+       <h3>Branch to plant</h3>
+       <p>Supply and return total {u.length.toFixed(1)} m. The circuit needs an estimated {(u.head/1000).toFixed(1)} kPa including the coil and a 20 kPa valve allowance. Target valve Kv {(u.water/1000/Math.sqrt(.2)).toFixed(2)} m³/h. Gravity route {u.drainLength.toFixed(1)} m to a proposed handoff. Check fall and trap depth.</p>
+       <table><thead><tr><th>Line</th><th>OD + wrap¹</th><th>Run</th><th>Flow</th><th>Loss²</th></tr></thead>
+        <tbody>{scene.branches.map(p=><tr key={p.id}><td>{p.id}</td><td>{p.outside} + {p.insulation}</td><td>{p.length.toFixed(2)}</td><td>{p.side==='D'?p.flow.toFixed(2):Math.round(p.flow)}</td><td>{p.side==='D'?'Fall':Math.round(p.gradient)}</td></tr>)}</tbody>
+       </table>
+       <p>¹ Outside diameter and radial insulation in mm. Length in m, flow in L/h. ² Straight pipe in Pa/m. S supply, R return, D condensate.</p>
+       <h3>Shared plant</h3>
+       <p>{(net.peakFlow/1000).toFixed(2)} m³/h simultaneous for {kw(net.peakFlow*5.815)} gross coil duty, {(net.head/1000).toFixed(1)} kPa to {net.units.find(q=>q.id===net.critical)?.name.toLowerCase()} before plant losses. Allow full cooling on radiant lockout. Verify the buried connection, electrical service, heat rejection and low basement headroom.</p>
+       <p>Model checks flag the dining bench and entrance storage for alteration. Check the kitchen cupboards with a glass roof. Changes to glazing, loads or finishes require a fresh fit check. Radiant circuits, ground loops and final waste connections need measured site data.</p>
+       <Dialog.Close className="cool-compare">Back to room</Dialog.Close>
+      </Dialog.Content>
+     </Dialog.Portal>
+    </Dialog.Root>
     <Dialog.Root open={open} onOpenChange={setOpen}>
      <Dialog.Trigger className="cool-compare"><SlidersHorizontal size={15}/>Compare</Dialog.Trigger>
      <Dialog.Portal>
@@ -154,29 +190,29 @@ export default function CoolingOverlay({schematic,viewer,level,changes,onClose}:
        <label>{r.name}<select aria-label="Zone adjustment" value={offset} onChange={e=>setOffsets({...offsets,[r.id]:Number(e.target.value)})}>
         {[-2,-1,0,1,2].map(n=><option key={n} value={n}>{n===0?'House setting':(n>0?'+':'')+n+'°F'}</option>)}
        </select></label>
-       <p>{r.area.toFixed(1)} m² floor · {r.glazing.toFixed(1)} m² glass · {kw(r.heat)} winter loss. {r.detail}</p>
+       <p>{r.area.toFixed(1)} m² floor · {r.glazing.toFixed(1)} m² glass · {kw(r.heat)} winter loss. {u.location}. {u.check}</p>
        <p>At {time(hour)} for {scheme.name.toLowerCase()}, {Math.round(h.solar)} W solar gain, {Math.round(h.sensible)} W sensible cooling and {Math.round(h.latent)} W drying. {Math.round(term.watts)} W radiant and {Math.round(term.flow)} m³/h airflow. Check moisture capacity separately.</p>
        <h3>Installed cost scenarios</h3>
-       <p>Gross allowances in thousands of euros. Includes concealment, plant, routes and 15–30% contingency. Excludes screens and subsidies. Prices and bores assume full heating duty without backup. No contractor bids yet.</p>
+       <p>Earlier allowances in thousands of euros. Reprice custom units and building work. Includes concealment, plant, routes and 15–30% contingency. Excludes screens and subsidies. Prices and bores assume full heating duty without backup. No contractor bids yet.</p>
        {sizing.map(({s,low,high})=><button key={s.id} className="cool-option" aria-pressed={s===scheme} onClick={()=>pick(s)}><b>{s.name}</b><span>€{low}–{high}k</span></button>)}
        <p>{scheme.idea}</p><p>{scheme.risk}</p>
        {scheme.source==='ground'&&<p>Trial total bore length {Math.round(selectedPlant.depths[0])}–{Math.round(selectedPlant.depths[1])} m at 55–35 W/m extracted. Subject to local approval and long-term thermal modeling.</p>}
-       {scheme.source!=='split'&&<p>At a 5 K water temperature difference allow {selectedPlant.flow.toFixed(1)} m³/h on the cooling loop. Confirm domestic hot water, pool duty, emitter temperatures and power supply before retiring gas.</p>}
-       <p>{selectedPlant.terminals} outlet allowances at 450 m³/h each. Combined peak airflow {Math.round(selectedPlant.air)} m³/h. Bedroom target ≤25 dB(A) at the pillow at night. Verify with a full-size mock-up.</p>
+       {scheme.source!=='split'&&<p>At a 5 K temperature difference the concealed coil design needs {(net.peakFlow/1000).toFixed(2)} m³/h including drying, trim and fan heat. Confirm domestic hot water, pool duty, emitter temperatures and power supply before retiring gas.</p>}
+       <p>{earlier?selectedPlant.terminals+' outlet allowances at 450 m³/h each.':net.units.length+' custom fan coils sized for loss of radiant cooling.'} Combined peak airflow for this scheme {Math.round(selectedPlant.air)} m³/h. Bedroom target ≤25 dB(A) at the pillow at night. Verify with a full-size mock-up.</p>
        <label><input type="checkbox" checked={all} onChange={e=>{
         includeAll(e.target.checked);
         if(!e.target.checked){setEco(false);if(scheme.source!=='ground')pick(groundSystems[0]);}
        }}/> Include earlier systems and warmer targets</label>
        <details><summary>Basis & limitations</summary>
         <p>Plan areas and estimated exposures. Hourly air and thermal mass balance, local July sun, clear skies, 18°C dew point. Transmission through walls, roof and glass uses {leaky?'0.50 / 0.35 / 1.90':'0.30 / 0.22 / 1.40'} W/m²K, plus 10% for thermal bridges and {leaky?'0.8':'0.5'} air changes per hour.</p>
-        <p>Temperatures are targets. Survey the envelope, chases, drainage, structural clearances and utilities before selecting plant. Individual routes and opening sizes are concepts. Bathrooms use dry-side service zones. Excludes sauna operation, garage, wine storage and unoccupied plant rooms.</p>
+        <p>Temperatures are targets. Survey the envelope, chases, drainage, structural clearances and utilities before selecting plant. These are proposed routes. Confirm wet-room electrical zones, receiver inverts and access. Excludes sauna operation, garage, wine storage and unoccupied plant rooms.</p>
        </details>
        <Dialog.Close className="cool-compare">View {scheme.name.toLowerCase()}</Dialog.Close>
       </Dialog.Content>
      </Dialog.Portal>
     </Dialog.Root>
    </div>
-   <small>Concept · {targets[+eco]} night / day{Object.values(offsets).some(Boolean)?' + room settings':''} · {shade?'shaded':'no screens'}</small></>}
+   <small>Study · {targets[+eco]} night / day{Object.values(offsets).some(Boolean)?' + room settings':''} · {shade?'shaded':'no screens'}</small></>}
    {minimal&&<div className="cool-mini">{r.name} · {kw(winter?r.heat:thermal||daily?h.total:r.peak)}</div>}
   </div>
  </section>;

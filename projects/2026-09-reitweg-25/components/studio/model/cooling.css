@@ -77,3 +77,18 @@
 .cool-reserve span{flex:1;color:#4a6258;font-size:12px}
 .cool-reserve span b{display:block;font:21px Georgia,serif;color:#153c32}
 .cool-reserve p{margin-bottom:0;font-size:12px}
+.cool-route{padding:4px 5px}
+.cool-route button{flex:1;background:#e7eee8;height:34px;font-size:12px}
+.cool-metrics{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;padding:14px 11px;background:#e9f0ea;border-radius:13px;color:#52665b;font-size:12px}
+.cool-metrics b{display:block;font:17px Georgia,serif;color:#163c32}
+.cool-data table{width:100%;border-collapse:collapse;font:12px/1.35 Arial,sans-serif;font-variant-numeric:tabular-nums}
+.cool-data th,.cool-data td{text-align:right;padding:7px 3px;border-bottom:1px solid #dde6dd}
+.cool-data :is(td,th):first-child{text-align:left;overflow-wrap:anywhere;max-width:92px}
+.cool-data h2{font-size:23px}
+@media(max-width:410px){
+ .cool-totals{gap:2px;padding:5px 0 0}
+ .cool-totals :is(button,span){font-size:11px}
+ .cool-totals b{font-size:17px}
+ .cool-totals .cool-compare svg{display:none}
+ .cool-data table{font-size:11px}
+}

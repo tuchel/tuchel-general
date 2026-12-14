@@ -1,21 +1,27 @@
 import * as T from 'three';
-import {terminal,type ZoneResult,type Study,type System} from './climate';
+import {network,HEIGHT,BAY,ACCESS} from './services';
+import {cassette} from './cassette';
+import {type ZoneResult,type Study,type System} from './climate';
 
 export const layers=['Finished','X-ray','Distribution','Airflow','Thermal','Service','Summer day'] as const;
 export type Layer=typeof layers[number];
 export type Pin={point:T.Vector3;text:string;room?:string;color?:string};
 type Point=[number,number,number];
-const blue='#0088c7',amber='#c95625',green='#00876e',ink='#1b383b',oak='#b48559';
+const blue='#0088c7',amber='#c95625',green='#00876e',ink='#1b383b';
 export function heatColor(watts:number){
  return watts<15?'#277773':watts<35?'#ac6514':watts<60?'#bf482c':'#943254';
 }
 
-/** Isolated schematic, in viewer meters. Sized for review, not clash-checked.
+/** Coordinated design study in viewer metres. See scripts/scan-house-services.mjs.
  * Only the finished face uses normal depth testing. Other layers see through walls. */
-export function climateScene(mode:Layer,st:Study,r:ZoneResult,system:System,index:number,winter:boolean){
+export function climateScene(mode:Layer,st:Study,r:ZoneResult,system:System,index:number,winter:boolean,extent:'branch'|'circuit'|'all'='branch'){
  const group=new T.Group(),pins:Pin[]=[];
  group.name='Cooling study';
- const finished=mode==='Finished',duct=system.delivery==='duct';
+ const finished=mode==='Finished';
+ const net=network(st),u=net.units.find(q=>q.id===r.id)!;
+ const branches=net.pipes.filter(p=>p.users.includes(r.id));
+ const supply=branches.find(p=>p.id==='S-'+r.id)!;
+ const instances:T.InstancedMesh[]=[];
  const box=new T.BoxGeometry(),tube=new T.CylinderGeometry(1,1,1,10),cap=new T.SphereGeometry(1,10,8),arrow=new T.ConeGeometry(.072,.2,8);
  const materials=new Map<string,T.Material>();
  function part(parent:T.Group,geometry:T.BufferGeometry,c:string,p:Point,size:Point,alpha=1){
@@ -39,16 +45,16 @@ export function climateScene(mode:Layer,st:Study,r:ZoneResult,system:System,inde
   });
  };
  const label=(p:Point,text:string,color?:string,room?:string)=>pins.push({point:new T.Vector3(...p),text,color,room});
- const [x,z]=r.unit,y=r.floor==='ground'?.16:r.floor==='upper'?3.1:-2.3;
- const angle=T.MathUtils.degToRad(r.angle),front=new T.Group();front.position.set(x,y,z);front.rotation.y=angle;group.add(front);
+ const {x,z,y,angle,width,hand}=u;
+ const base=r.floor==='upper'?3.10:r.floor==='ground'?.16:-2.30;
+ const front=new T.Group();front.position.set(x,y,z);front.rotation.y=angle;group.add(front);
  const local=(p:Point)=>front.localToWorld(new T.Vector3(...p)).toArray();
- const peakFlow=Math.max(...r.hours.map(h=>terminal(r,h,system).flow));
- const wide=['living','winter','gallery','entry','spa','hobby'].includes(r.id);
- const transom=r.wet||['master','living','winter','hall','dining','kitchen','yoga','spa'].includes(r.id);
- const width=wide?2.35:r.wet?.84:1.43,top=r.floor==='basement'?1.88:r.wing?1.95:2.2;
+ const peakFlow=u.air,mid=hand*(width-BAY)/2,active=mid+hand*BAY/2;
  const markers=mode==='Thermal'||mode==='Summer day';
- const frame={x,y:y+1,z,angle:angle-.33,span:5.8};
- const at:Point=[x,y+(transom?top-.32:1.18),z],eye=local([0,1.48,r.wet?1.38:wide?2.62:2.16]);
+ const frame={x:u.center[0],y:base+.4,z:u.center[2],angle:0,span:r.wing?23:26};
+ const at:Point=[...u.center],eye=local([mid,HEIGHT/2+Math.min(.22,(base+1.40-y-HEIGHT/2)*.28),Math.min(2.5,.72+width*.65)]);
+ const detail=mode!=='Distribution'&&!markers;
+ if(detail){frame.y=at[1];frame.angle=angle;frame.span=mode==='X-ray'?Math.max(1.22,width*1.22):Math.max(1.9,width*1.55);}
  let animate:((now:number)=>void)|undefined;
  if(markers){
   // Discs denote sampling locations, never the boundaries of a thermal simulation.
@@ -56,114 +62,113 @@ export function climateScene(mode:Layer,st:Study,r:ZoneResult,system:System,inde
    const value=winter?a.heat:a.hours[index].total;
    const color=heatColor(value/a.area),radius=Math.min(2.6,Math.sqrt(a.area)*.36);
    const [u,v]=a.center;
-   part(group,tube,color,[u,y+.24,v],[radius,.08,radius],a===r?.84:.57);
-   label([u,y+.43,v],(value/1000).toFixed(2)+' kW',color,a.id);
+   part(group,tube,color,[u,base+.24,v],[radius,.08,radius],a===r?.84:.57);
+   label([u,base+.43,v],(value/1000).toFixed(2)+' kW',color,a.id);
   }
   frame.x=r.wing?-21:r.id==='entry'?-10:0;frame.z=r.wing?9:0;frame.span=r.wing?23:26;frame.angle=0;
  }else if(mode==='Distribution'){
-  const split=system.source==='split',ground=system.source==='ground';
-  const plant:Point=[-3.5,-1.4,-6.9],annex:Point=[-22,-1.4,14],source:Point=ground?[-13,-.3,-7]:split&&r.wing?[-27,.8,7]:[-10.7,.8,-4.3];
-  const block=(point:Point,c:string)=>part(group,box,c,point,[1.45,1.42,.93],.96);
-  if(ground){
-   for(let i=0;i<3;i++){
-    const a=source[0]-i*5;
-    pipe(group,[[a,-4,source[2]],[a,-.5,source[2]],source],green,.13);
+  const view=extent==='all'?net.pipes:extent==='circuit'?branches:branches.filter(p=>p.id.slice(2)===u.id);
+  const bounds=new T.Box3();
+  for(const p of view){
+   const color=p.side==='S'?blue:p.side==='R'?amber:'#9860bf';
+   const chosen=p.users.includes(r.id);
+   pipe(group,p.path,color,(p.outside/2+p.insulation)/1000,chosen?1:.49);
+   for(const pt of p.path)bounds.expandByPoint(new T.Vector3(...pt));
+   if(chosen&&p.side==='S'&&extent==='branch')label(p.path[0],'Tee · Ø'+p.outside+' mm',blue);
+   if(chosen&&p.side==='D'&&(extent==='branch'||p.id.includes('out-')))label(p.path.at(-1)!,extent==='branch'&&u.y>=0?'Drain junction':'Verify waste','#744691');
+  }
+  if(extent!=='branch')label(net.pipes[0].path[0],'Plant unions',green);
+  label(at,u.name,ink);
+  const size=bounds.getSize(new T.Vector3()),target=bounds.getCenter(new T.Vector3());
+  frame.x=target.x;frame.z=target.z;frame.y=target.y;
+  frame.span=Math.max(3.1,size.x+2.1,size.z+2.1,size.y+1.8);frame.angle=-.14;
+ }
+ if(!markers){
+  if(finished||mode==='Distribution'||mode==='Service'){
+   for(const c of net.chases){
+    if(c.id!==u.id&&(mode!=='Distribution'||extent!=='all'))continue;
+    for(const side of [-1,1]){
+     const alpha=finished?1:.14;
+     part(group,box,'#b88658',[c.x+side*(c.w-.015)/2,c.y,c.z],[.015,c.h,c.d],alpha);
+     part(group,box,'#bd9165',[c.x,c.y,c.z+side*(c.d-.015)/2],[c.w-.03,c.h,.015],alpha);
+    }
    }
-   label([source[0]-5,0,source[2]],'Borefield study',green);
-  }else{
-   block(source,green);
-   for(const dx of [-.35,.35])part(group,cap,ink,[source[0]+dx,source[1],source[2]+.46],[.28,.28,.04]);
-   label([source[0],1.9,source[2]],split?'Condenser':'Heat pump',green);
   }
-  if(!split){
-   block(plant,ink);label([plant[0],-.3,plant[2]],'Plant');
-   pipe(group,[source,[source[0],-1.4,plant[2]],plant],green,.088);
-   if(r.wing){
-    block(annex,ink);label([-22,-.4,14],'Guest branch');
-    pipe(group,[plant,[-3.5,-1.4,2],[-22,-1.4,2],annex],green,.09);
-   }
+  // Local stock parts, with one instance batch per shape and material.
+  const showFace=finished||mode==='Airflow';
+  const runs=new Map<string,{geo:T.BufferGeometry;color:string;poses:T.Matrix4[]}>();
+  const bend=new T.TorusGeometry(.0127,u.tubeOD/2000,6,12,Math.PI),cross=new T.TorusGeometry(.011,u.tubeOD/2000,6,12,Math.PI);
+  const pose=new T.Object3D();
+  for(const p of cassette(u,branches)){
+   if(p.key.startsWith('Oak')!==showFace)continue;
+   if(!showFace&&p.key==='Filter'&&mode!=='Service')continue;
+   // Section through the front coil row so the turns and fan wheel are legible.
+   if(mode==='X-ray'&&((['Tube','Bend','Cross bend'].includes(p.key)&&p.center[2]<46)||p.key==='Fan deck'||(p.key==='Fan rail'&&p.center[2]>0)))continue;
+   pose.rotation.set(0,0,0);
+   pose.position.set(...p.center).multiplyScalar(.001);
+   pose.scale.set(...p.size).multiplyScalar(.001);
+   let geo:T.BufferGeometry=box;
+   if(p.key==='Bend'||p.key==='Cross bend'){
+    const across=p.key==='Cross bend';
+    geo=across?cross:bend;
+    pose.scale.setScalar(1);
+    pose.rotation.z=-Math.PI/2*hand*p.turn!;
+    if(across)pose.rotation.x=Math.PI/2;
+   }else if(p.axis){
+    geo=tube;
+    const [w,h,d]=p.size,diam=p.axis==='X'?h:w;
+    pose.scale.set(diam/2000,(p.axis==='X'?w:p.axis==='Z'?d:h)/1000,diam/2000);
+    if(p.axis==='X')pose.rotation.z=Math.PI/2;
+    if(p.axis==='Z')pose.rotation.x=Math.PI/2;
+   }else if(p.key==='Rotor')pose.rotation.y=-p.turn!*hand;
+   const key=geo.uuid+p.finish;
+   if(!runs.has(key))runs.set(key,{geo,color:p.finish,poses:[]});
+   pose.updateMatrix();runs.get(key)!.poses.push(pose.matrix.clone());
   }
-  const origin=split?source:r.wing?annex:plant;
-  const sx=r.wing?-21:z< -3?-.82:2.9,sz=r.wing?8:z< -3?-5.3:1.18;
-  const end:Point=[x,y+top-.22,z];
-  for(const i of [-1,1]){
-   const shift=i*(duct?.23:.12),h=end[1]+shift;
-   pipe(group,[origin,[sx+shift,origin[1],origin[2]],[sx+shift,origin[1],sz],[sx+shift,h,sz],[sx+shift,h,z],[x,h,z]],i===1?blue:amber,duct?.15:.065);
+  for(const {geo,color,poses} of runs.values()){
+   const mat=finished?new T.MeshStandardMaterial({color,roughness:.72}):new T.MeshBasicMaterial({color,transparent:true,depthTest:false,depthWrite:false,toneMapped:false});
+   materials.set(geo.uuid+color,mat);
+   const batch=new T.InstancedMesh(geo,mat,poses.length);
+   poses.forEach((m,i)=>batch.setMatrixAt(i,m));instances.push(batch);front.add(batch);
+   batch.renderOrder=color==='#40332a'?101:color==='#698883'?103:112;
   }
-  if(!duct){
-   pipe(group,[end,[x,end[1]-.3,sz],[sx,end[1]-.5,sz],[sx,-2,sz]],'#8865ba',.055);
-   label([sx,-2,sz],'Drain?','#67408f');
+  if(!runs.size||showFace){bend.dispose();cross.dispose();}
+  else {if(!instances.some(o=>o.geometry===cross))cross.dispose();}
+  if(showFace)part(front,box,'#261d16',[active,.34,.152],[u.face,.64,.015]);
+  if(mode==='X-ray'){
+   label(local([active,.78,.04]),u.fans+' fan bays',ink);
+   label(local([active,-.11,.09]),u.circuits+' circuit'+(u.circuits>1?'s':''),amber);
+   label(local([-hand*.09,.62,.1]),'Ø'+supply.outside+' mm',blue);
   }
-  block(end,blue);label([x,end[1]+1.1,z],r.name,blue);
-  const west=Math.min(source[0]-(ground?10:0),x,r.wing?-23:0),east=Math.max(x,split?source[0]:0);
-  frame.x=(west+east)/2;frame.z=(z+Math.min(origin[2],source[2]))/2;frame.y=0;
-  frame.span=Math.max(19,east-west+9,r.wing?34:Math.abs(z-source[2])+10);frame.angle=-.27;
- }else if(finished){
-  const gap=Math.min(.14,Math.max(.018,peakFlow/3600/2.5/(width-.05)));
-  if(transom){
-   // A short horizontal mock-up of the reveal. The return has its own
-   // separate run, to be coordinated with the door and actual wall build-up.
-   part(front,box,oak,[0,top+.02,-.125],[width,.28,.27]);
-   part(front,box,'#211e19',[0,top-.047,.015],[width-.05,gap,.025]);
-   part(front,box,'#473827',[0,top+.09,.015],[width-.05,.026,.02]);
-  }else{
-  const linen=r.id==='west'||r.id==='east';
-  // Flush reversible joinery mock-up with a recessed reveal and a slatted plinth.
-  part(front,box,oak,[0,top/2,-.25],[width,top,.5]);
-  for(const side of [-1,1]){
-   part(front,box,linen?'#c98e75':'#d3b48e',[side*width*.244,top/2-.02,.01],[width*.459,top-.63,.027]);
-   part(front,cap,'#a5723c',[side*.048,top/2,.047],[.022,.022,.026]);
-  }
-
-  part(front,box,'#271e16',[0,top-.22,.014],[width-.04,gap,.032]);
-  part(front,box,'#302720',[0,.15,.014],[width-.06,.215,.03]);
-  const count=Math.floor(width/.034);
-  for(let i=1;i<count;i++)part(front,box,oak,[(i/count-.5)*(width-.05),.15,.044],[.017,.218,.036]);
-  }
- }else{
-  const level=transom?top-.047:top-.25;
-  part(front,box,ink,[0,level,-.16],[width-.1,.36,.55],.88);
-  part(front,box,blue,[0,level,.134],[width-.2,.09,.06]);
-  part(front,box,amber,[0,.2,.02],[width-.1,.19,.1]);
   if(mode==='Service'){
-   part(front,box,green,[0,top/2,.51],[width,top,.92],.24);
-   part(front,box,green,[0,level,.64],[width-.18,.29,.04],.9);
-   label(local([0,level+.25,.6]),duct?'Damper access':'Filter removal',green);
-   label(local([0,.2,1]),'0.9 m access');
-  }else if(mode==='X-ray'){
-   part(front,box,green,[0,top/2,-.27],[width,top,.57],.13);
-   pipe(front,[[0,.2,0],[0,.2,-.35],[0,level,-.35]],amber,duct?.11:.082);
-   if(!duct){
-    for(let i=0;i<3;i++)pipe(front,[[width*.28,level,-.1],[width/2+i*.09,level,-.1],[width/2+i*.09,0,-.1]], [blue,amber,'#8865ba'][i],.033);
-   }
-   if(system.delivery==='radiant'&&!r.wet&&r.id!=='winter'){
-    const path:Point[]=[];
-    for(let i=0;i<9;i++)for(const s of [i%2,1-i%2])path.push([-width*.6-s*.86,.23+.17*i,-.26]);
-    pipe(front,path,green,.025);
-   }
-   label(local([0,level+.21,.1]),duct?'Supply damper':r.wet?'Dry-side feed':'Concealed coil',blue);
-   label(local([0,.2,.05]),r.wet?'Transfer path':'Room return',amber);
-  }else{
+   part(front,box,green,[mid,HEIGHT/2,.19+ACCESS/2],[width,HEIGHT,ACCESS],.19);
+   part(front,box,green,[active,.22,.52],[u.face,.30,.022],.83);
+   label(local([active,.34,.51]),'Filter withdrawal',green);
+   label(local([mid,.04,.94]),'750 mm clear');
+  }
+  if(mode==='Airflow'){
    const movers:{curve:T.CatmullRomCurve3;mesh:T.Mesh;offset:number}[]=[];
    const axis=new T.Vector3(0,1,0);
-   for(const i of [-1,0,1]){
-    for(const supply of [true,false]){
-     const color=supply?blue:amber,b=i*width*.26;
-     const points:Point[]=supply?[[b,level,0],[b,level+.06,.75],[b*1.55,level-.05,1.5],[b*2,1.2,2.35]]:
-      [[b*2,.72,2.35],[b*1.6,.41,1.5],[b,.25,.65],[b,.2,0]];
-     const curve=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)));
-     pipe(front,curve.getPoints(12).map(p=>p.toArray()),color,.018,.7);
-     movers.push({curve,mesh:part(front,arrow,color,[0,0,0],[1,1,1]),offset:(i+1)*.13});
-    }
+   for(const i of [-1,0,1])for(const supply of [true,false]){
+    const color=supply?blue:amber,b=active+i*u.face*.30;
+    const path:Point[]=supply?[[b,.575,.19],[b,.575,.42],[b, .59,.75],[b,.64,1.23]]:
+     [[b,.10,1.20],[b,.14,.84],[b,.2,.50],[b,.22,.19]];
+    const curve=new T.CatmullRomCurve3(path.map(p=>new T.Vector3(...p)));
+    pipe(front,curve.getPoints(8).map(p=>p.toArray()),color,.008,.76);
+    movers.push({curve,mesh:part(front,arrow,color,[0,0,0],[.45,.55,.45]),offset:(i+1)*.13});
    }
    animate=now=>{for(const m of movers){
     const u=(now/2300+m.offset)%1;
     m.curve.getPointAt(u,m.mesh.position);m.mesh.quaternion.setFromUnitVectors(axis,m.curve.getTangentAt(u));
    }};
    animate(600);
-   label(local([0,level+.1,0]),'Supply',blue);label(local([0,.1,.2]),r.wet?'Transfer':'Return',amber);
+   label(local([active,.63,.25]),'Supply',blue);label(local([active,.04,.25]),'Return',amber);
   }
  }
- return {group,animate,pins,at,eye,frame,peakFlow,transom,slot:peakFlow/3600/2.5/(width-.05),
-  dispose(){for(const g of [box,tube,cap,arrow])g.dispose();materials.forEach(m=>m.dispose());}};
+ return {group,animate,pins,at,eye,frame,peakFlow,unit:u,net,branches,supply,detail,system,
+  dispose(){
+   const geos=new Set<T.BufferGeometry>([box,tube,cap,arrow]);
+   for(const batch of instances){geos.add(batch.geometry);batch.dispose();}
+   geos.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());
+  }};
 }
