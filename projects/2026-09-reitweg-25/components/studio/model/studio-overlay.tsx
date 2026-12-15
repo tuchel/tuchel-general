@@ -1,17 +1,17 @@
 'use client';
-import {Fragment,useEffect,useLayoutEffect,useMemo,useRef,useState,type PointerEvent as ReactPointerEvent,type ReactNode,type Ref} from 'react';
+import {Fragment,useEffect,useLayoutEffect,useMemo,useRef,useState,type PointerEvent as ReactPointerEvent,type CSSProperties,type ReactNode,type Ref} from 'react';
 import {Plane,Raycaster,Vector2,Vector3,type Camera,type Object3D} from 'three';
-import {ArrowUpRight,BookOpen,BrickWall,Check,ClipboardList,Columns2,Copy,Eye,FileText,Info,Map as MapIcon,PlayCircle,Plus,RefreshCw,RotateCcw,RotateCw,Save,Scale,Share2,ShoppingBag,Trash2,X} from 'lucide-react';
+import {ArrowUpRight,BookOpen,BrickWall,Check,Mail,Columns2,Copy,Eye,FileText,Info,Map as MapIcon,PlayCircle,Plus,RefreshCw,RotateCcw,RotateCw,Save,Scale,Share2,ShoppingBag,Trash2,X} from 'lucide-react';
 import type {HouseViewer} from '@/lib/house-model/viewer';
 import type {Level} from '@/lib/house-model/site-data';
 import {fromStudio,toStudio} from '@/lib/house-model/studio-frame';
-import {CUSTOM,STUDIO_CEILING,comparisonOf,comparisons,facts,products,vendors,type Link,type Product} from '@/lib/house-model/studio-catalogue';
+import {CUSTOM,STUDIO_CEILING,facts,products,vendors,type Fact,type Link,type Product} from '@/lib/house-model/studio-catalogue';
 import {STUDIO_FLOOR,basket,clampItem,clashes,coverage,decodeLayout,encodeLayout,freeSpot,headroom,kindOf,kinds,loadBought,loadLayout,loadOpen,loadSaved,newId,productOf,saveLayout,sizeOf,startingLayout,storeBought,storeOpen,storeSaved,studioPlan,studioScene,toWall,zoneOf,type Custom,type Item,type Kind,type Saved} from '@/lib/house-model/studio';
 import './studio.css';
 
 
 type Props={viewer:HouseViewer;level:Level;onClose:()=>void};
-type Menu='plan'|'compare'|'shop'|'layouts'|'wall'|'add';
+type Menu='plan'|'shop'|'layouts'|'add';
 type Marks={hit:Set<string>;tight:Set<string>};
 const [X0,Z0,X1,Z1]=studioPlan.bounds,W=X1-X0,H=Z1-Z0;
 const cm=(v:number)=>v>=1?v.toFixed(2).replace(/0$/,'')+' m':v<.1?+(v*100).toFixed(1)+' cm':Math.round(v*100)+' cm';
@@ -96,21 +96,35 @@ function Photo({p,className=''}:{p:Product;className?:string}){
  </div>;
 }
 
-/** One product as a card in the Add carousel: its photo, what it is, and a button to put it in the room. */
-function ProductCard({p,onAdd,onInfo,count}:{p:Product;onAdd:()=>void;onInfo:()=>void;count:number}){
- const room=headroom({id:'',product:p.id,x:0,z:0,turn:0});
- return <article className="studio-card">
+/** The rows a kind's cards line up when comparing: size, height against the ceiling, then up to four published facts. */
+const preferred:Fact[]=['weight','springs','adjust','user','warranty','frame','storage'];
+const specRows=(k:Kind)=>{const list=products.filter(p=>p.kind===k);return preferred.filter(f=>list.some(p=>p.facts?.[f])).slice(0,4);};
+const factLabel=Object.fromEntries(facts) as Record<Fact,string>;
+
+/** One product as a card in the Add menu: its photo and what it is. With `rows`, its key specs line up with the cards
+ * beside it, so the carousel doubles as the comparison. */
+function ProductCard({p,rows,count,swapping,onAdd,onUse,onInfo}:{p:Product;rows?:Fact[];count:number;swapping?:Item;onAdd:()=>void;onUse:()=>void;onInfo:()=>void}){
+ const ceiling=ceilingLine(p),current=swapping?.product===p.id;
+ return <article className="studio-card" data-current={current||undefined}>
   <button className="studio-card-look" onClick={onInfo} aria-label={'Details for '+p.brand+' '+p.model}>
    <Photo p={p}/>
    {count>0&&<span className="studio-tag studio-card-count">{count} in layout</span>}
    <small>{p.brand}</small>
    <b>{p.model}</b>
-   <span>{cm(p.size[0])} × {cm(p.size[1])} · {cm(p.size[2])} high</span>
-   {!room.ok&&<em>Too tall for the {cm(STUDIO_CEILING)} ceiling</em>}
+   {!rows&&<span>{cm(p.size[0])} × {cm(p.size[1])} · {cm(p.size[2])} high</span>}
+   {!rows&&!ceiling.ok&&<em>Too tall for the {cm(STUDIO_CEILING)} ceiling</em>}
   </button>
+  {rows&&<>
+   <div className="studio-card-spec"><small>Size</small><span>{cm(p.size[0])} × {cm(p.size[1])}</span></div>
+   <div className="studio-card-spec"><small>Height</small><span className={ceiling.ok?undefined:'studio-bad'}>{cm(p.size[2])}{ceiling.ok?'':' · too tall'}{p.standing&&ceiling.ok?' · standing work fits':''}</span></div>
+   {rows.map(f=><div key={f} className="studio-card-spec"><small>{factLabel[f]}</small><span>{p.facts?.[f]??<i className="studio-na">Not published</i>}</span></div>)}
+  </>}
   <div className="studio-card-actions">
-   <button className="studio-pill" onClick={onInfo} aria-label={'More about '+p.model}><Info size={15}/>Details</button>
-   <button className="studio-pill studio-go" onClick={onAdd} aria-label={'Add '+p.brand+' '+p.model}><Plus size={15}/>Add</button>
+   {swapping?current?<span className="studio-tag">Selected now</span>
+    :<><button className="studio-pill studio-go" onClick={onUse} aria-label={'Use '+p.brand+' '+p.model+' instead'}><RefreshCw size={14}/>Use this</button>
+     <button className="studio-pill studio-card-plus" onClick={onAdd} aria-label={'Add another: '+p.brand+' '+p.model}><Plus size={15}/></button></>
+    :<><button className="studio-pill" onClick={onInfo} aria-label={'More about '+p.model}><Info size={15}/>Details</button>
+     <button className="studio-pill studio-go" onClick={onAdd} aria-label={'Add '+p.brand+' '+p.model}><Plus size={15}/>Add</button></>}
   </div>
  </article>;
 }
@@ -137,7 +151,7 @@ function Card({label,className='',onClose,children,actions}:{label:string;classN
 
 /** Everything about one product: its photo, what the maker publishes, spec sheets, guides and videos, where to buy it. */
 function Details({p,onClose,onAdd,onUse,onCompare,count}:{p:Product;onClose:()=>void;onAdd:()=>void;onUse?:()=>void;onCompare?:()=>void;count:number}){
- const ceiling=ceilingLine(p),known=facts.filter(([k])=>p.facts?.[k]),group=comparisonOf(p.kind);
+ const ceiling=ceilingLine(p),known=facts.filter(([k])=>p.facts?.[k]),others=products.filter(x=>x.kind===p.kind).length;
  const docs:Link[]=p.links??[];
  return <Card label={single(p.kind)} className="studio-details" onClose={onClose}>
   <div className="studio-scroll">
@@ -162,49 +176,11 @@ function Details({p,onClose,onAdd,onUse,onCompare,count}:{p:Product;onClose:()=>
    <p className="studio-lead">Photos, figures and pages are the maker’s or the shop’s own. No prices: each shop quotes on request.</p>
   </div>
   <div className="studio-details-actions">
-   {group&&products.filter(x=>group.kinds.includes(x.kind)).length>1&&<button className="studio-pill" onClick={onCompare}><Scale size={16}/>Compare {group.label.toLowerCase()}</button>}
+   {others>1&&<button className="studio-pill" onClick={onCompare}><Scale size={16}/>Compare {kinds[p.kind].label.toLowerCase()}</button>}
    {onUse?<button className="studio-pill studio-go" onClick={onUse}><Check size={16}/>Use this one</button>
     :<button className="studio-pill studio-go" onClick={onAdd}><Plus size={16}/>Add to the room</button>}
   </div>
  </Card>;
-}
-
-/** One kind of machine, the makers side by side, with their photos. */
-function Comparison({group,setGroup,items,chosen,onInfo,onAdd,onUse}:{group:string;setGroup:(g:string)=>void;items:Item[];chosen?:Item;
- onInfo:(id:string)=>void;onAdd:(id:string)=>void;onUse:(id:string)=>void}){
- const g=comparisons.find(c=>c.id===group)??comparisons[0],list=products.filter(p=>g.kinds.includes(p.kind));
- const rows=facts.filter(([k])=>list.some(p=>p.facts?.[k]));
- const count=(id:string)=>items.filter(i=>i.product===id).length;
- const swapping=chosen&&g.kinds.includes(kindOf(chosen))?chosen:undefined;
- return <>
-  <div className="studio-chips" role="group" aria-label="Kind of equipment">
-   {comparisons.map(c=><button key={c.id} aria-pressed={c.id===g.id} onClick={()=>setGroup(c.id)}>{c.label}</button>)}
-  </div>
-  <div className="studio-table-wrap">
-   <table className="studio-spec">
-    <thead><tr><th/>{list.map(p=><th key={p.id} scope="col">
-     <button onClick={()=>onInfo(p.id)} aria-label={'Details for '+p.brand+' '+p.model}><Photo p={p}/><small>{p.brand}</small><b>{p.model}</b></button>
-     {count(p.id)>0&&<span className="studio-tag">{count(p.id)} in your layout</span>}
-    </th>)}</tr></thead>
-    <tbody>
-     <tr className="studio-spec-go"><th/>{list.map(p=><td key={p.id}>{swapping?
-      swapping.product===p.id?<span className="studio-tag">Selected now</span>
-      :<button className="studio-pill studio-go" onClick={()=>onUse(p.id)} aria-label={'Use '+p.brand+' '+p.model+' instead'}><RefreshCw size={14}/>Use this one</button>
-      :<button className="studio-pill studio-go" onClick={()=>onAdd(p.id)} aria-label={'Add '+p.brand+' '+p.model}><Plus size={15}/>Add</button>}</td>)}</tr>
-     <tr><th scope="row">Size</th>{list.map(p=><td key={p.id}>{cm(p.size[0])} × {cm(p.size[1])}</td>)}</tr>
-     <tr><th scope="row">Height</th>{list.map(p=><td key={p.id}>{cm(p.size[2])}{p.estimated&&' (est.)'}</td>)}</tr>
-     <tr><th scope="row">Ceiling here</th>{list.map(p=>{const c=ceilingLine(p);return <td key={p.id} className={c.ok?'studio-ok':'studio-bad'}>{c.text}</td>;})}</tr>
-     {rows.map(([k,label])=><tr key={k}><th scope="row">{label}</th>{list.map(p=><td key={p.id}>{p.facts?.[k]??<span className="studio-na">Not published</span>}</td>)}</tr>)}
-     <tr><th scope="row">Where to buy</th>{list.map(p=><td key={p.id}>{shopsOf(p).map(({vendor,url},i)=><Fragment key={vendor.id}>{i>0&&' · '}{url?<a href={url} target="_blank" rel="noreferrer">{vendor.name}</a>:vendor.name}</Fragment>)}</td>)}</tr>
-     <tr><th scope="row">Look closer</th>{list.map(p=><td key={p.id} className="studio-spec-links">
-      {p.url&&<a href={p.url} target="_blank" rel="noreferrer">Maker’s page</a>}
-      {(p.links??[]).map(l=><a key={l.label+l.url} href={l.url} target="_blank" rel="noreferrer">{l.label.replace(/^Balanced Body 2026 /,'').replace(/^Ask Merrithew for its /,'Request ')}</a>)}
-     </td>)}</tr>
-    </tbody>
-   </table>
-  </div>
-  <p className="studio-lead">Photos and figures are the makers’ and shops’ own. “Not published” means the maker does not give it; ask the shop.</p>
- </>;
 }
 
 /** Bianca's own piece: a name and a size. */
@@ -230,6 +206,8 @@ function stats(list:Item[],open=false){
 const single=(k:Kind)=>kinds[k].label.replace(/s( with tower)?$/,'$1');
 /** The Add menu's chips: each kind that has products, then Bianca's own piece. */
 const addKinds=(Object.keys(kinds) as Kind[]).filter(k=>k==='custom'||products.some(p=>p.kind===k));
+/** Where “Send to James” addresses its email. Empty: the mail app opens with the list and James fills in the To line. */
+const SEND_TO='';
 const snap=(v:number)=>Math.round(v*20)/20;
 const ray=new Raycaster(),ndc=new Vector2(),floorPlane=new Plane(new Vector3(0,1,0),-STUDIO_FLOOR),onFloor=new Vector3();
 type Drag={id:string;mode:'move'|'turn';dx:number;dz:number;moved:boolean;from:'plan'|'room';x0:number;y0:number};
@@ -255,7 +233,7 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
  const [menu,setMenu]=useState<Menu|undefined>();
  const [eye,setEye]=useState(false),[zones,showZones]=useState(false);
  const [pair,setPair]=useState<string[]>([]),[showing,show]=useState<string|undefined>();
- const [info,setInfo]=useState<string|undefined>(),[group,setGroup]=useState(comparisons[0].id),[addKind,setAddKind]=useState<Kind>('reformer');
+ const [info,setInfo]=useState<string|undefined>(),[addKind,setAddKind]=useState<Kind>('reformer'),[specs,showSpecs]=useState(false),[swapping,setSwapping]=useState(false);
  const scene=useMemo(()=>studioScene(),[]);
  const layer=useRef<HTMLDivElement>(null),handle=useRef<HTMLButtonElement>(null),label=useRef<HTMLDivElement>(null),plan=useRef<SVGSVGElement>(null);
  const view=useRef<{camera?:Camera;canvas?:HTMLCanvasElement}>({});
@@ -292,13 +270,13 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
  const update=(id:string,change:(i:Item)=>Item)=>setItems(list=>list.map(i=>i.id===id?change(i):i));
  const turnBy=(deg:number)=>{if(selected)update(selected,i=>({...i,turn:((i.turn+deg)%360+360)%360}));};
  const add=(product:string,custom?:Custom)=>{const item=freeSpot(product,items,custom,open);setItems(list=>[...list,item]);select(item.id);setMenu(undefined);setInfo(undefined);show(undefined);};
- const compare=(product:string)=>{const c=comparisonOf(productOf({id:'',product,x:0,z:0,turn:0}).kind);if(c)setGroup(c.id);setInfo(undefined);setMenu('compare');};
+ const compare=(product:string)=>{setAddKind(productOf({id:'',product,x:0,z:0,turn:0}).kind);showSpecs(true);setSwapping(false);setInfo(undefined);setMenu('add');};
  const duplicate=()=>{if(!chosen)return;const copy=freeSpot(chosen.product,items,chosen.custom,open);setItems(list=>[...list,{...copy,turn:kinds[kindOf(chosen)].wall?copy.turn:chosen.turn}]);select(copy.id);};
  const remove=()=>{setItems(list=>list.filter(i=>i.id!==selected));select(undefined);};
  const swap=(product:string)=>{if(selected)update(selected,i=>{const next={...i,product};return kinds[kindOf(next)].wall?toWall(next,open):next;});};
  const reset=()=>{setItems(startingLayout());setOpen(false);setName('');select(undefined);};
- const toggle=(m:Menu)=>{setMenu(now=>now===m?undefined:m);setInfo(undefined);};
- const swapMenu=()=>{if(!chosen)return;const c=comparisonOf(kindOf(chosen));if(c&&products.filter(p=>c.kinds.includes(p.kind)).length>1){setGroup(c.id);setMenu('compare');}else{setAddKind(kindOf(chosen));setMenu('add');}};
+ const toggle=(m:Menu)=>{setMenu(now=>now===m?undefined:m);setInfo(undefined);setSwapping(false);};
+ const swapMenu=()=>{if(!chosen)return;setAddKind(kindOf(chosen));showSpecs(true);setSwapping(true);setInfo(undefined);setMenu('add');};
  useEffect(()=>{
   const key=(e:KeyboardEvent)=>{
    if(e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement||e.target instanceof HTMLTextAreaElement)return;
@@ -339,7 +317,7 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
    // The piece is taken from the orbit controls: the view holds still while it moves.
    e.stopPropagation();e.preventDefault();tap.current=null;
    drag.current={id:item.id,mode:'move',dx:item.x-at[0],dz:item.z-at[1],moved:false,from:'room',x0:e.clientX,y0:e.clientY};
-   select(item.id);setMenu(m=>m==='add'||m==='compare'?undefined:m);
+   select(item.id);setMenu(m=>m==='add'?undefined:m);
   },
   move(e){
    const d=drag.current;if(!d||d.from!=='room')return;
@@ -412,21 +390,27 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
   }catch(e){if((e as Error).name!=='AbortError')window.prompt('Copy this link',link);}
  };
  const togglePair=(id:string)=>{setPair(p=>p.includes(id)?p.filter(x=>x!==id):[...p.slice(-1),id]);show(undefined);};
- const setWall=(next:boolean)=>setOpen(next);
+ const setWall=(next:boolean)=>{setOpen(next);setNote(next?'Middle wall and fireplace out; one steel post carries the beam. A structural engineer would size the post and beam, and the chimney flue would need closing.':'Middle wall back up.');};
 
  const cart=useMemo(()=>basket(items),[items]);
  const own=items.filter(i=>i.product===CUSTOM);
- const listText=()=>cart.map(({shop,lines})=>vendors[shop].name+(vendors[shop].url?' ('+vendors[shop].url+')':'')+'\n'+lines.map(l=>{const url=l.product.shop?.[shop]??l.product.url;return '  '+l.count+' × '+l.product.brand+' '+l.product.model+(url?' – '+url:'');}).join('\n')).join('\n\n')
-  +(own.length?'\n\nOwn pieces\n'+own.map(i=>'  '+productOf(i).model).join('\n'):'');
- const copyList=async()=>{const text=(name?name+'\n\n':'')+listText();try{await navigator.clipboard.writeText(text);setNote('Shopping list copied.');}catch{window.prompt('Copy the list',text);}};
+ // The list goes to James by email: every piece and how many, by shop, and a link that opens the layout.
+ const mailList=()=>{
+  const url=new URL(window.location.href);url.search='';url.searchParams.set('pilates',encodeLayout(name||'Pilates studio',items,open));
+  const body=[(name||'Pilates studio')+': '+pieces(items.length),'',
+   ...cart.flatMap(({shop,lines})=>[vendors[shop].name,...lines.map(l=>'  '+l.count+' × '+l.product.brand+' '+l.product.model),'']),
+   ...(own.length?['Own pieces',...own.map(i=>'  1 × '+productOf(i).model),'']:[]),
+   'Open the layout: '+url.toString()].join('\n');
+  return 'mailto:'+SEND_TO+'?subject='+encodeURIComponent('Pilates studio: '+(name||'shopping list'))+'&body='+encodeURIComponent(body);
+ };
  const toggleBought=(id:string)=>{const next=bought.includes(id)?bought.filter(b=>b!==id):[...bought,id];setBought(next);storeBought(next);};
 
  const infoProduct=info?products.find(p=>p.id===info):undefined;
  const room=chosen&&headroom(chosen),about=chosen&&productOf(chosen);
- const sheet=menu==='add'||menu==='compare'||!!infoProduct;
+ const sheet=menu==='add'||!!infoProduct;
  const count=(id:string)=>items.filter(i=>i.product===id).length;
  const buying=items.filter(i=>i.product!==CUSTOM).length;
- const rail:[Menu,string,typeof MapIcon,number?][]=[['plan','Plan',MapIcon],['compare','Compare',Scale],['shop','Shopping list',ShoppingBag,buying],['layouts','Layouts',Columns2],['wall','Middle wall',BrickWall]];
+ const rail:[Menu,string,typeof MapIcon,number?][]=[['plan','Plan',MapIcon],['shop','Shopping list',ShoppingBag,buying],['layouts','Layouts',Columns2]];
  const fit=chosen&&room?marks.hit.has(chosen.id)?{tone:'bad',text:'Runs into a wall or another piece'}
   :!room.ok?{tone:'bad',text:(room.standing?'Standing work needs ':'Stands ')+cm(room.need)+'; the ceiling is '+cm(STUDIO_CEILING)}
   :marks.tight.has(chosen.id)?{tone:'warn',text:'Tight: little room to work around it'}
@@ -453,6 +437,9 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
    {rail.map(([id,text,Icon,badge])=><button key={id} className="studio-thumb-button" aria-expanded={menu===id} aria-label={text} onClick={()=>toggle(id)}>
     <Icon size={21}/>{!!badge&&<i className="studio-badge">{badge}</i>}<span className="studio-tip">{text}</span>
    </button>)}
+   <button className="studio-thumb-button studio-wall-button" aria-pressed={open} aria-label={open?'Put the middle wall back':'Take out the middle wall'} onClick={()=>setWall(!open)}>
+    <BrickWall size={21}/>{open&&<i className="studio-wall-gone" aria-hidden/>}<span className="studio-tip">{open?'Middle wall out · tap to put it back':'Take out the middle wall'}</span>
+   </button>
    <button className="studio-thumb-button studio-fab" aria-expanded={menu==='add'} aria-label="Add equipment" onClick={()=>toggle('add')}><Plus size={30}/><span className="studio-tip">Add equipment</span></button>
   </nav>
 
@@ -482,15 +469,6 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
    </div>
   </Card>}
 
-  {menu==='wall'&&<Card label="Middle wall" className="studio-menu" onClose={()=>setMenu(undefined)}>
-   <div className="studio-segment" role="group" aria-label="Middle wall">
-    <button aria-pressed={!open} onClick={()=>setWall(false)}>Wall up</button>
-    <button aria-pressed={open} onClick={()=>setWall(true)}>Open, one post</button>
-   </div>
-   <p className="studio-lead">{open?'The wall between the yoga and wellness rooms and the fireplace against it are out; one steel post carries the beam. A structural engineer would size the post and beam, and the chimney flue would need closing.'
-    :'Take out the wall between the yoga room and the wellness room, and the fireplace against it, to make one studio. A steel post stays where the wall was.'}</p>
-  </Card>}
-
   {menu==='shop'&&<Card label="Shopping list" className="studio-menu" onClose={()=>setMenu(undefined)}>
    <div className="studio-scroll">
     <p className="studio-lead">Everything in {name?'“'+name+'”':'this layout'}, by shop. Every shop here delivers to Bernried. Ask each for a quote and a delivery date.</p>
@@ -507,7 +485,7 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
     </div>)}
     {own.length>0&&<div className="studio-shop"><h3>Your own pieces</h3>{own.map(i=><div key={i.id} className="studio-line"><span><b>{productOf(i).model}</b><small>{dims(sizeOf(i))}</small></span></div>)}</div>}
    </div>
-   {cart.length>0&&<button className="studio-wide studio-go" onClick={copyList}><ClipboardList size={18}/>Copy the list</button>}
+   {(cart.length>0||own.length>0)&&<a className="studio-wide studio-go studio-send" href={mailList()}><Mail size={18}/>Send to James</a>}
   </Card>}
 
   {menu==='layouts'&&<Card label="Layouts" className="studio-menu" onClose={()=>setMenu(undefined)}>
@@ -547,25 +525,21 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
    </div>
   </Card>}
 
-  {menu==='add'&&!infoProduct&&<Card label="Add equipment" className="studio-sheet" onClose={()=>setMenu(undefined)}>
+  {menu==='add'&&!infoProduct&&<Card label={swapping&&chosen?'Swap '+productOf(chosen).model:'Add equipment'} className="studio-sheet" onClose={()=>setMenu(undefined)}
+   actions={addKind!=='custom'&&products.filter(p=>p.kind===addKind).length>1&&<button className="studio-pill studio-compare-switch" aria-pressed={specs} onClick={()=>showSpecs(!specs)}><Scale size={15}/>Compare</button>}>
    <div className="studio-chips" role="group" aria-label="Kind of equipment">
-    {addKinds.map(k=><button key={k} aria-pressed={k===addKind} onClick={()=>setAddKind(k)}>{k==='custom'?'Your own':kinds[k].label}</button>)}
+    {addKinds.map(k=><button key={k} aria-pressed={k===addKind} onClick={()=>{setAddKind(k);if(swapping&&chosen&&k!==kindOf(chosen))setSwapping(false);}}>{k==='custom'?'Your own':kinds[k].label}</button>)}
    </div>
    {addKind==='custom'?<div className="studio-scroll"><p className="studio-lead">A piece of your own: a bench, a speaker, a Bosu. Give it a name and a size.</p><CustomForm onDone={c=>add(CUSTOM,c)}/></div>
-    :<div className="studio-carousel">
-     {products.filter(p=>p.kind===addKind).map(p=><ProductCard key={p.id} p={p} count={count(p.id)} onAdd={()=>add(p.id)} onInfo={()=>setInfo(p.id)}/>)}
-     {(()=>{const c=comparisonOf(addKind);return c&&products.filter(p=>c.kinds.includes(p.kind)).length>1&&<button className="studio-card studio-card-compare" onClick={()=>{setGroup(c.id);setMenu('compare');}}><Scale size={22}/><b>Compare {c.label.toLowerCase()}</b><span>Side by side: size, springs, weight, warranty</span></button>;})()}
+    :<div className="studio-carousel" data-specs={specs||undefined} style={{'--rows':specs?specRows(addKind).length+4:2} as CSSProperties}>
+     {products.filter(p=>p.kind===addKind).map(p=><ProductCard key={p.id} p={p} rows={specs?specRows(addKind):undefined} count={count(p.id)}
+      swapping={swapping&&chosen&&kindOf(chosen)===addKind?chosen:undefined} onAdd={()=>add(p.id)} onUse={()=>{swap(p.id);setMenu(undefined);setSwapping(false);}} onInfo={()=>setInfo(p.id)}/>)}
     </div>}
-  </Card>}
-
-  {menu==='compare'&&!infoProduct&&<Card label="Compare" className="studio-sheet studio-sheet-tall" onClose={()=>setMenu(undefined)}>
-   <div className="studio-scroll">
-    <Comparison group={group} setGroup={setGroup} items={items} chosen={chosen} onInfo={setInfo} onAdd={id=>add(id)} onUse={id=>{swap(id);setMenu(undefined);}}/>
-   </div>
+   {specs&&addKind!=='custom'&&<p className="studio-foot">Makers’ and shops’ own figures. Tap a card for spec sheets and videos.</p>}
   </Card>}
 
   {infoProduct&&<Details p={infoProduct} count={count(infoProduct.id)} onClose={()=>setInfo(undefined)}
    onAdd={()=>add(infoProduct.id)} onCompare={()=>compare(infoProduct.id)}
-   onUse={chosen&&kindOf(chosen)===infoProduct.kind&&chosen.product!==infoProduct.id?()=>{swap(infoProduct.id);setInfo(undefined);setMenu(undefined);}:undefined}/>}
+   onUse={swapping&&chosen&&kindOf(chosen)===infoProduct.kind&&chosen.product!==infoProduct.id?()=>{swap(infoProduct.id);setInfo(undefined);setMenu(undefined);setSwapping(false);}:undefined}/>}
  </div>;
 }
