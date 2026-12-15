@@ -308,7 +308,9 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
   const garageDoor=passable(box(ground,ax+ux*t-uz*.12,.16,az+uz*t+ux*.12,.05,2.04,GARAGE_DOOR[1]-GARAGE_DOOR[0]-.02,m.wood));garageDoor.name='garage-corridor-door';garageDoor.rotation.y=Math.atan2(ux,uz);}
  // Two opaque boarded garage doors on the west façade.
  facade(ground,p(116,535),p(93,766),[{from:.7,to:3.3,sill:0,head:2.05,kind:'garage'},{from:3.85,to:6.35,sill:0,head:2.05,kind:'garage'}],'guest');
- for(const a of [[106,766,350,790],[210,781,198,893],[92,929,193,940],[236,945,338,956],[80,987,183,997],[189,981,188,1000],[145,1000,143,1052],[80,1078,145,1082]])wall(ground,...a as [number,number,number,number]);
+ for(const a of [[106,766,350,790],[210,781,198,893],[92,929,193,940],[80,987,183,997],[189,981,188,1000],[145,1000,143,1052],[80,1078,145,1082]])wall(ground,...a as [number,number,number,number]);
+ // The middle wall between the yoga room and the wellness room, in a group of its own so the Pilates studio can open it.
+ {const middle=new T.Group();middle.name='guest-middle-wall';middle.userData.studioWall=true;ground.add(middle);wall(middle,236,945,338,956);}
  // Guest WC door on its east wall, open against the WC's north wall.
  panel(188,949,160,951,.16,2.05,.045,m.wood).name='guest-wc-door';
  // The sauna's glass front opens onto the wellness room beside a black steel column (10064ED8).

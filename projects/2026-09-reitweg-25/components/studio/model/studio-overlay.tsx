@@ -1,15 +1,15 @@
 'use client';
-import {useEffect,useLayoutEffect,useMemo,useRef,useState,type PointerEvent as ReactPointerEvent,type Ref} from 'react';
-import {ArrowUpRight,Check,ClipboardList,Columns2,Copy,Eye,LayoutGrid,Map as MapIcon,Plus,RotateCcw,RotateCw,Save,Share2,ShoppingBag,Trash2,X} from 'lucide-react';
+import {Fragment,useEffect,useLayoutEffect,useMemo,useRef,useState,type PointerEvent as ReactPointerEvent,type Ref} from 'react';
+import {ArrowUpRight,BookOpen,Check,ClipboardList,Columns2,Copy,Eye,FileText,Info,LayoutGrid,Map as MapIcon,PlayCircle,Plus,RotateCcw,RotateCw,Save,Scale,Share2,ShoppingBag,Trash2,X} from 'lucide-react';
 import type {HouseViewer} from '@/lib/house-model/viewer';
 import type {Level} from '@/lib/house-model/site-data';
 import {fromStudio} from '@/lib/house-model/studio-frame';
-import {CUSTOM,STUDIO_CEILING,products,vendors,type Product} from '@/lib/house-model/studio-catalogue';
-import {basket,clampItem,clashes,coverage,decodeLayout,encodeLayout,freeSpot,groups,headroom,kindOf,kinds,loadBought,loadLayout,loadSaved,newId,productOf,saveLayout,sizeOf,startingLayout,storeBought,storeSaved,studioPlan,studioScene,toWall,zoneOf,type Custom,type Item,type Kind,type Saved} from '@/lib/house-model/studio';
+import {CUSTOM,STUDIO_CEILING,comparisonOf,comparisons,facts,products,vendors,type Link,type Product} from '@/lib/house-model/studio-catalogue';
+import {basket,clampItem,clashes,coverage,decodeLayout,encodeLayout,freeSpot,groups,headroom,kindOf,kinds,loadBought,loadLayout,loadOpen,loadSaved,newId,productOf,saveLayout,sizeOf,startingLayout,storeBought,storeOpen,storeSaved,studioPlan,studioScene,toWall,zoneOf,type Custom,type Item,type Kind,type Saved} from '@/lib/house-model/studio';
 import './studio.css';
 
 type Props={viewer:HouseViewer;level:Level;onClose:()=>void};
-type Tab='plan'|'shop'|'layouts';
+type Tab='plan'|'compare'|'shop'|'layouts';
 type Marks={hit:Set<string>;tight:Set<string>};
 const [X0,Z0,X1,Z1]=studioPlan.bounds,W=X1-X0,H=Z1-Z0;
 const cm=(v:number)=>v>=1?v.toFixed(2).replace(/0$/,'')+' m':v<.1?+(v*100).toFixed(1)+' cm':Math.round(v*100)+' cm';
@@ -19,12 +19,13 @@ const pieces=(n:number)=>n+(n===1?' piece':' pieces');
 const machine=(k:Kind)=>kinds[k].group==='Machines';
 /** Room names on the plan, in the studio frame. */
 const roomLabels:[string,number,number][]=[['Entrée',-23.05,12.75],['Yoga room',-19.55,9.4],['Wellness',-19.55,14.95]];
-const fixedLabels=(()=>{
+const labelsOf=(list:{name:string;poly:[number,number][]}[])=>{
  const byName=new Map<string,[number,number,number,number]>();
- for(const f of studioPlan.fixed){const b=byName.get(f.name)??[Infinity,Infinity,-Infinity,-Infinity];
+ for(const f of list){const b=byName.get(f.name)??[Infinity,Infinity,-Infinity,-Infinity];
   for(const [x,z] of f.poly){b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],z);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],z);}byName.set(f.name,b);}
- return [...byName].filter(([n])=>n!=='Column'&&n!=='Garden door').map(([name,[a,b,c,d]])=>({name,x:(a+c)/2,z:(b+d)/2}));
-})();
+ return [...byName].filter(([n])=>n!=='Column'&&n!=='Garden door'&&n!=='Middle wall').map(([name,[a,b,c,d]])=>({name,x:(a+c)/2,z:(b+d)/2}));
+};
+const fixedLabels=labelsOf(studioPlan.fixed),openingLabels=labelsOf(studioPlan.opening);
 
 /** A top view of a piece at its true size (metres), its details placed on the kind's own drawing. */
 function Glyph({kind,size}:{kind:Kind;size:[number,number,number]}){
@@ -49,10 +50,10 @@ function Thumb({kind,size}:{kind:Kind;size:[number,number,number]}){
  return <svg className="studio-thumb" viewBox={`${-s/2} ${-s/2} ${s} ${s}`} aria-hidden><Glyph kind={kind} size={size}/></svg>;
 }
 
-type PlanProps={items:Item[];marks:Marks;selected?:string;zones?:boolean;svgRef?:Ref<SVGSVGElement>;
+type PlanProps={items:Item[];marks:Marks;open?:boolean;selected?:string;zones?:boolean;svgRef?:Ref<SVGSVGElement>;
  onGrab?:(e:ReactPointerEvent,item:Item,mode:'move'|'turn')=>void;onMove?:(e:ReactPointerEvent)=>void;onDrop?:()=>void;onEmpty?:()=>void};
 /** The floor plan: walls and fixed fittings cut from the model, then the pieces. Interactive when given handlers. */
-function Plan({items,marks,selected,zones,svgRef,onGrab,onMove,onDrop,onEmpty}:PlanProps){
+function Plan({items,marks,open,selected,zones,svgRef,onGrab,onMove,onDrop,onEmpty}:PlanProps){
  return <svg ref={svgRef} className="studio-plan" viewBox={`${X0} ${Z0} ${W} ${H}`} role={onGrab?'application':'img'}
   aria-label={onGrab?'Plan of the guest wing ground floor. Drag equipment to move it.':'Plan of a layout'}
   onPointerMove={onMove} onPointerUp={onDrop} onPointerCancel={onDrop} onPointerDown={onEmpty}>
@@ -61,6 +62,8 @@ function Plan({items,marks,selected,zones,svgRef,onGrab,onMove,onDrop,onEmpty}:P
   {items.filter(i=>zones||i.id===selected).map(i=><polygon key={'z'+i.id} className="studio-zone" data-tight={marks.tight.has(i.id)||undefined} points={points(zoneOf(i))}/>)}
   {studioPlan.fixed.map((f,i)=><polygon key={i} className={'studio-fixed'+(f.name==='Garden door'?' studio-door':'')} points={points(f.poly)}/>)}
   {studioPlan.walls.map((w,i)=><polygon key={i} className="studio-wall" points={points(w)}/>)}
+  {studioPlan.opening.map((o,i)=><polygon key={'o'+i} className={open?'studio-wall-open':o.name==='Middle wall'?'studio-wall':'studio-fixed'} points={points(o.poly)}/>)}
+  {!open&&openingLabels.map(f=><text key={f.name} className="studio-fixed-label" x={f.x} y={f.z}>{f.name}</text>)}
   {fixedLabels.map(f=><text key={f.name} className="studio-fixed-label" x={f.x} y={f.z}>{f.name}</text>)}
   {items.map(item=>{
    const size=sizeOf(item),[w,d]=size,on=item.id===selected;
@@ -77,17 +80,98 @@ function Plan({items,marks,selected,zones,svgRef,onGrab,onMove,onDrop,onEmpty}:P
 }
 
 /** One product in the catalogue or the model comparison. */
-function ProductCard({p,onPick,current}:{p:Product;onPick:()=>void;current?:boolean}){
+function ProductCard({p,onPick,onInfo,current}:{p:Product;onPick:()=>void;onInfo:()=>void;current?:boolean}){
  const room=headroom({id:'',product:p.id,x:0,z:0,turn:0});
  return <div className="studio-product" data-current={current||undefined}>
   <Thumb kind={p.kind} size={p.size}/>
-  <div>
+  <button className="studio-product-text" onClick={onInfo} aria-label={'Details for '+p.brand+' '+p.model}>
    <small>{p.brand}</small>
    <b>{p.model}</b>
    <span>{dims(p.size)}{p.estimated&&' · '+p.estimated+' estimated'}</span>
    <span>{p.vendors.map(v=>vendors[v].name).join(' · ')}{!room.ok&&<em> · too tall for the {cm(STUDIO_CEILING)} ceiling</em>}</span>
-  </div>
+   <span className="studio-more"><Info size={12}/>Details, spec sheets, videos</span>
+  </button>
   <button className="studio-pill" onClick={onPick} aria-label={(current?'Using ':'Use ')+p.brand+' '+p.model}>{current?<Check size={16}/>:<Plus size={16}/>}</button>
+ </div>;
+}
+
+const linkIcons={specs:FileText,guide:BookOpen,video:PlayCircle};
+/** Where a product can be bought: its own page at each shop, or the shop's range. */
+const shopsOf=(p:Product)=>p.vendors.map(v=>({vendor:vendors[v],url:p.shop?.[v]??vendors[v].url}));
+/** What the ceiling means for a product, in a few words. */
+function ceilingLine(p:Product){
+ const room=headroom({id:'',product:p.id,x:0,z:0,turn:0});
+ return {ok:room.ok,text:(room.standing?'Standing work needs '+cm(room.need):cm(room.need)+' high')+(room.ok?': fits':': too tall')};
+}
+function LinkRow({href,icon:Icon,children}:{href:string;icon:typeof FileText;children:React.ReactNode}){
+ return <a className="studio-doc" href={href} target="_blank" rel="noreferrer"><Icon size={16}/><span>{children}</span><ArrowUpRight size={14}/></a>;
+}
+
+/** Everything about one product: what the maker publishes, its spec sheets, guides and videos, and where to buy it. */
+function Details({p,onClose,onAdd,onUse,onCompare,count}:{p:Product;onClose:()=>void;onAdd:()=>void;onUse?:()=>void;onCompare?:()=>void;count:number}){
+ const ceiling=ceilingLine(p),known=facts.filter(([k])=>p.facts?.[k]),group=comparisonOf(p.kind);
+ const docs:Link[]=p.links??[];
+ return <div className="studio-catalogue studio-details" role="dialog" aria-label={p.brand+' '+p.model}>
+  <div className="studio-catalogue-head"><b>{kinds[p.kind].label.replace(/s$/,'')}</b><button aria-label="Close" onClick={onClose}><X size={19}/></button></div>
+  <div className="studio-scroll">
+   <div className="studio-details-head">
+    <Thumb kind={p.kind} size={p.size}/>
+    <div><small>{p.brand}</small><b>{p.model}</b>{count>0&&<span className="studio-tag">{count} in this layout</span>}</div>
+   </div>
+   <p className="studio-details-note">{p.note}</p>
+   <dl className="studio-facts">
+    <dt>Size</dt><dd>{cm(p.size[0])} across × {cm(p.size[1])} long</dd>
+    <dt>Height</dt><dd>{cm(p.size[2])}{p.estimated&&' ('+p.estimated+' estimated)'}</dd>
+    <dt>Ceiling here</dt><dd className={ceiling.ok?'studio-ok':'studio-bad'}>{ceiling.text} under {cm(STUDIO_CEILING)}</dd>
+    {known.map(([k,label])=><Fragment key={k}><dt>{label}</dt><dd>{p.facts![k]}</dd></Fragment>)}
+   </dl>
+   <h3 className="studio-subhead">Look closer</h3>
+   {p.url&&<LinkRow href={p.url} icon={ArrowUpRight}>Maker’s page</LinkRow>}
+   {docs.map(l=><LinkRow key={l.label+l.url} href={l.url} icon={linkIcons[l.type]}>{l.label}</LinkRow>)}
+   {!p.url&&!docs.length&&<p className="studio-lead">Made to measure or bought locally: no maker’s page.</p>}
+   <h3 className="studio-subhead">Where to buy</h3>
+   {shopsOf(p).map(({vendor,url})=>url?<LinkRow key={vendor.id} href={url} icon={ShoppingBag}><b>{vendor.name}</b><small>{vendor.where}</small></LinkRow>
+    :<div key={vendor.id} className="studio-doc"><ShoppingBag size={16}/><span><b>{vendor.name}</b><small>{vendor.where}</small></span></div>)}
+   <p className="studio-lead">Figures are the maker’s or the shop’s own. No prices: each shop quotes on request.</p>
+  </div>
+  <div className="studio-details-actions">
+   {group&&products.filter(x=>group.kinds.includes(x.kind)).length>1&&<button className="studio-pill" onClick={onCompare}><Scale size={16}/>Compare {group.label.toLowerCase()}</button>}
+   {onUse?<button className="studio-pill studio-go" onClick={onUse}><Check size={16}/>Use this one</button>
+    :<button className="studio-pill studio-go" onClick={onAdd}><Plus size={16}/>Add to plan</button>}
+  </div>
+ </div>;
+}
+
+/** One kind of machine, the makers side by side. */
+function Comparison({group,setGroup,items,onInfo,onAdd}:{group:string;setGroup:(g:string)=>void;items:Item[];onInfo:(id:string)=>void;onAdd:(id:string)=>void}){
+ const g=comparisons.find(c=>c.id===group)??comparisons[0],list=products.filter(p=>g.kinds.includes(p.kind));
+ const rows=facts.filter(([k])=>list.some(p=>p.facts?.[k]));
+ const count=(id:string)=>items.filter(i=>i.product===id).length;
+ return <div className="studio-scroll">
+  <div className="studio-chips" role="group" aria-label="Kind of equipment">
+   {comparisons.map(c=><button key={c.id} aria-pressed={c.id===g.id} onClick={()=>setGroup(c.id)}>{c.label}</button>)}
+  </div>
+  <div className="studio-table-wrap">
+   <table className="studio-spec">
+    <thead><tr><th/>{list.map(p=><th key={p.id} scope="col">
+     <button onClick={()=>onInfo(p.id)} aria-label={'Details for '+p.brand+' '+p.model}><Thumb kind={p.kind} size={p.size}/><small>{p.brand}</small><b>{p.model}</b></button>
+     {count(p.id)>0&&<span className="studio-tag">{count(p.id)} in layout</span>}
+    </th>)}</tr></thead>
+    <tbody>
+     <tr><th scope="row">Size</th>{list.map(p=><td key={p.id}>{cm(p.size[0])} × {cm(p.size[1])}</td>)}</tr>
+     <tr><th scope="row">Height</th>{list.map(p=><td key={p.id}>{cm(p.size[2])}{p.estimated&&' (est.)'}</td>)}</tr>
+     <tr><th scope="row">Ceiling here</th>{list.map(p=>{const c=ceilingLine(p);return <td key={p.id} className={c.ok?'studio-ok':'studio-bad'}>{c.text}</td>;})}</tr>
+     {rows.map(([k,label])=><tr key={k}><th scope="row">{label}</th>{list.map(p=><td key={p.id}>{p.facts?.[k]??<span className="studio-na">Not published</span>}</td>)}</tr>)}
+     <tr><th scope="row">Where to buy</th>{list.map(p=><td key={p.id}>{shopsOf(p).map(({vendor,url},i)=><Fragment key={vendor.id}>{i>0&&' · '}{url?<a href={url} target="_blank" rel="noreferrer">{vendor.name}</a>:vendor.name}</Fragment>)}</td>)}</tr>
+     <tr><th scope="row">Look closer</th>{list.map(p=><td key={p.id} className="studio-spec-links">
+      {p.url&&<a href={p.url} target="_blank" rel="noreferrer">Maker’s page</a>}
+      {(p.links??[]).map(l=><a key={l.label+l.url} href={l.url} target="_blank" rel="noreferrer">{l.label.replace(/^Balanced Body 2026 /,'').replace(/^Ask Merrithew for its /,'Request ')}</a>)}
+     </td>)}</tr>
+     <tr><th/>{list.map(p=><td key={p.id}><button className="studio-pill studio-go" onClick={()=>onAdd(p.id)} aria-label={'Add '+p.brand+' '+p.model+' to the plan'}><Plus size={15}/>Add</button></td>)}</tr>
+    </tbody>
+   </table>
+  </div>
+  <p className="studio-lead">Figures are the makers’ and shops’ own. “Not published” means the maker does not give it; ask the shop. Tap a name for its spec sheets, guides and videos.</p>
  </div>;
 }
 
@@ -104,8 +188,8 @@ function CustomForm({onDone,initial,label='Add'}:{onDone:(c:Custom)=>void;initia
  </form>;
 }
 
-function stats(list:Item[]){
- const c=coverage(list),m=clashes(list);
+function stats(list:Item[],open=false){
+ const c=coverage(list),m=clashes(list,open);
  return {count:list.length,machines:list.filter(i=>machine(kindOf(i))).length,...c,hit:m.hit.size,tight:m.tight.size,shops:basket(list).length};
 }
 
@@ -115,13 +199,14 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
   const code=new URLSearchParams(window.location.search).get('pilates'),shared=code?decodeLayout(code):undefined;
   let saved=loadSaved();const mine=loadLayout();
   if(shared){
-   saved=[{id:newId(),name:'My layout before the link',items:mine,saved:Date.now()},...saved].slice(0,40);storeSaved(saved);
+   saved=[{id:newId(),name:'My layout before the link',items:mine,saved:Date.now(),open:loadOpen()},...saved].slice(0,40);storeSaved(saved);
    const url=new URL(window.location.href);url.searchParams.set('pilates','');window.history.replaceState(null,'',url);
   }
-  return {items:shared?.items??mine,name:shared?.name??'',saved,shared:shared?.name};
+  return {items:shared?.items??mine,open:shared?shared.open:loadOpen(),name:shared?.name??'',saved,shared:shared?.name};
  });
  const [items,setItems]=useState<Item[]>(start.items);
  const [name,setName]=useState(start.name);
+ const [open,setOpen]=useState(start.open);
  const [saved,setSaved]=useState<Saved[]>(start.saved);
  const [bought,setBought]=useState<string[]>(loadBought);
  const [note,setNote]=useState<string|undefined>(start.shared&&'Opened “'+start.shared+'” from a link. Your own layout is saved under Layouts.');
@@ -129,14 +214,15 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
  const [tab,setTab]=useState<Tab>('plan');
  const [adding,setAdding]=useState(false),[eye,setEye]=useState(false),[zones,showZones]=useState(false),[models,showModels]=useState(false);
  const [pair,setPair]=useState<string[]>([]),[showing,show]=useState<string|undefined>();
+ const [info,setInfo]=useState<string|undefined>(),[group,setGroup]=useState(comparisons[0].id);
  const scene=useMemo(()=>studioScene(),[]);
  const plan=useRef<SVGSVGElement>(null);
  const drag=useRef<{id:string;mode:'move'|'turn';dx:number;dz:number;moved:boolean}|null>(null);
- const marks=useMemo(()=>clashes(items),[items]);
+ const marks=useMemo(()=>clashes(items,open),[items,open]);
  const chosen=items.find(i=>i.id===selected);
- const comparing=useMemo(()=>pair.length===2?pair.map(id=>id==='current'?{id,name:name||'This layout',items,saved:0}:saved.find(s=>s.id===id)).filter((s):s is Saved=>!!s):[],[pair,name,items,saved]);
- const compared=useMemo(()=>comparing.map(s=>({...stats(s.items),marks:clashes(s.items)})),[comparing]);
- const shown=comparing.find(s=>s.id===showing)?.items??items;
+ const comparing=useMemo(()=>pair.length===2?pair.map(id=>id==='current'?{id,name:name||'This layout',items,saved:0,open}:saved.find(s=>s.id===id)).filter((s):s is Saved=>!!s):[],[pair,name,items,saved,open]);
+ const compared=useMemo(()=>comparing.map(s=>({...stats(s.items,!!s.open),marks:clashes(s.items,!!s.open)})),[comparing]);
+ const shownLayout=comparing.find(s=>s.id===showing),shown=shownLayout?.items??items,shownOpen=shownLayout?!!shownLayout.open:open;
 
  // The studio shows the guest wing's ground floor without today's movable furniture (the reformer Change's included).
  useLayoutEffect(()=>{
@@ -146,6 +232,8 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
  },[viewer,level,scene]);
  useLayoutEffect(()=>{scene.sync(shown,shown===items?selected:undefined);viewer.servicesChanged();},[scene,shown,items,selected,viewer]);
  useEffect(()=>{saveLayout(items);},[items]);
+ useEffect(()=>{storeOpen(open);},[open]);
+ useLayoutEffect(()=>{viewer.studioWall(shownOpen);},[viewer,shownOpen]);
  useEffect(()=>{if(!note)return;const t=setTimeout(()=>setNote(undefined),6000);return ()=>clearTimeout(t);},[note]);
  // The camera: from the south above the wing, the plan's way up; or standing in the yoga room.
  useLayoutEffect(()=>{
@@ -160,15 +248,16 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
 
  const update=(id:string,change:(i:Item)=>Item)=>setItems(list=>list.map(i=>i.id===id?change(i):i));
  const turnBy=(deg:number)=>{if(selected)update(selected,i=>({...i,turn:((i.turn+deg)%360+360)%360}));};
- const add=(product:string,custom?:Custom)=>{const item=freeSpot(product,items,custom);setItems(list=>[...list,item]);select(item.id);setAdding(false);setTab('plan');show(undefined);};
- const duplicate=()=>{if(!chosen)return;const copy=freeSpot(chosen.product,items,chosen.custom);setItems(list=>[...list,{...copy,turn:kinds[kindOf(chosen)].wall?copy.turn:chosen.turn}]);select(copy.id);};
+ const add=(product:string,custom?:Custom)=>{const item=freeSpot(product,items,custom,open);setItems(list=>[...list,item]);select(item.id);setAdding(false);setInfo(undefined);setTab('plan');show(undefined);};
+ const compare=(product:string)=>{const c=comparisonOf(productOf({id:'',product,x:0,z:0,turn:0}).kind);if(c)setGroup(c.id);setInfo(undefined);setAdding(false);setTab('compare');};
+ const duplicate=()=>{if(!chosen)return;const copy=freeSpot(chosen.product,items,chosen.custom,open);setItems(list=>[...list,{...copy,turn:kinds[kindOf(chosen)].wall?copy.turn:chosen.turn}]);select(copy.id);};
  const remove=()=>{setItems(list=>list.filter(i=>i.id!==selected));select(undefined);};
- const swap=(product:string)=>{if(selected)update(selected,i=>{const next={...i,product};return kinds[kindOf(next)].wall?toWall(next):next;});};
- const reset=()=>{setItems(startingLayout());setName('');select(undefined);};
+ const swap=(product:string)=>{if(selected)update(selected,i=>{const next={...i,product};return kinds[kindOf(next)].wall?toWall(next,open):next;});};
+ const reset=()=>{setItems(startingLayout());setOpen(false);setName('');select(undefined);};
  useEffect(()=>{
   const key=(e:KeyboardEvent)=>{
    if(e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement)return;
-   if(e.key==='Escape'){if(adding)setAdding(false);else if(selected)select(undefined);else onClose();}
+   if(e.key==='Escape'){if(info)setInfo(undefined);else if(adding)setAdding(false);else if(selected)select(undefined);else onClose();}
    if(!selected)return;
    if(e.key==='Delete'||e.key==='Backspace'){setItems(list=>list.filter(i=>i.id!==selected));select(undefined);}
    if(e.key==='r'||e.key==='R')turnBy(e.shiftKey?-15:15);
@@ -190,18 +279,18 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
   if(d.mode==='move')update(d.id,i=>clampItem({...i,x:x+d.dx,z:z+d.dz}));
   else update(d.id,i=>{const a=Math.atan2(x-i.x,-(z-i.z))*180/Math.PI,step=e.shiftKey?1:15;return {...i,turn:((Math.round(a/step)*step)%360+360)%360};});
  };
- const drop=()=>{const d=drag.current;drag.current=null;if(d?.moved&&d.mode==='move')update(d.id,i=>kinds[kindOf(i)].wall?toWall(i):i);};
+ const drop=()=>{const d=drag.current;drag.current=null;if(d?.moved&&d.mode==='move')update(d.id,i=>kinds[kindOf(i)].wall?toWall(i,open):i);};
 
  // Layouts: save under a name (the same name updates it), open, share, compare two.
  const keep=(list:Saved[])=>{setSaved(list);storeSaved(list);};
  const saveAs=()=>{
   const label=name.trim()||'Layout '+(saved.length+1),existing=saved.find(s=>s.name===label);
-  keep(existing?saved.map(s=>s===existing?{...s,items,saved:Date.now()}:s):[{id:newId(),name:label,items,saved:Date.now()},...saved]);
+  keep(existing?saved.map(s=>s===existing?{...s,items,open,saved:Date.now()}:s):[{id:newId(),name:label,items,open,saved:Date.now()},...saved]);
   setName(label);setNote('Saved “'+label+'”.');
  };
- const open=(s:Saved)=>{setItems(s.items.map(i=>({...i,id:newId()})));setName(s.name);select(undefined);setPair([]);show(undefined);setTab('plan');};
- const share=async(label:string,list:Item[])=>{
-  const url=new URL(window.location.href);url.search='';url.searchParams.set('pilates',encodeLayout(label||'Pilates studio',list));
+ const openSaved=(s:Saved)=>{setItems(s.items.map(i=>({...i,id:newId()})));setOpen(!!s.open);setName(s.name);select(undefined);setPair([]);show(undefined);setTab('plan');};
+ const share=async(label:string,list:Item[],wallOpen:boolean)=>{
+  const url=new URL(window.location.href);url.search='';url.searchParams.set('pilates',encodeLayout(label||'Pilates studio',list,wallOpen));
   const link=url.toString();
   try{
    if(navigator.share&&window.matchMedia('(pointer: coarse)').matches){await navigator.share({title:label||'Pilates studio',url:link});return;}
@@ -212,11 +301,12 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
 
  const cart=useMemo(()=>basket(items),[items]);
  const own=items.filter(i=>i.product===CUSTOM);
- const listText=()=>cart.map(({shop,lines})=>vendors[shop].name+(vendors[shop].url?' ('+vendors[shop].url+')':'')+'\n'+lines.map(l=>'  '+l.count+' × '+l.product.brand+' '+l.product.model+(l.product.url?' – '+l.product.url:'')).join('\n')).join('\n\n')
+ const listText=()=>cart.map(({shop,lines})=>vendors[shop].name+(vendors[shop].url?' ('+vendors[shop].url+')':'')+'\n'+lines.map(l=>{const url=l.product.shop?.[shop]??l.product.url;return '  '+l.count+' × '+l.product.brand+' '+l.product.model+(url?' – '+url:'');}).join('\n')).join('\n\n')
   +(own.length?'\n\nOwn pieces\n'+own.map(i=>'  '+productOf(i).model).join('\n'):'');
  const copyList=async()=>{const text=(name?name+'\n\n':'')+listText();try{await navigator.clipboard.writeText(text);setNote('Shopping list copied.');}catch{window.prompt('Copy the list',text);}};
  const toggleBought=(id:string)=>{const next=bought.includes(id)?bought.filter(b=>b!==id):[...bought,id];setBought(next);storeBought(next);};
 
+ const infoProduct=info?products.find(p=>p.id===info):undefined;
  const room=chosen&&headroom(chosen),sameKind=chosen?products.filter(p=>p.kind===kindOf(chosen)):[],about=chosen&&productOf(chosen);
  return <div className="studio" data-eye={eye||undefined}>
   <div className="studio-bar">
@@ -231,14 +321,18 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
   <section className="studio-panel" aria-label="Pilates studio">
    <div className="studio-tabs" role="tablist">
     <button role="tab" aria-selected={tab==='plan'} onClick={()=>setTab('plan')}><LayoutGrid size={16}/>Plan</button>
+    <button role="tab" aria-selected={tab==='compare'} onClick={()=>setTab('compare')}><Scale size={16}/>Compare</button>
     <button role="tab" aria-selected={tab==='shop'} onClick={()=>setTab('shop')}><ShoppingBag size={16}/>Shopping<span className="studio-count">{items.filter(i=>i.product!==CUSTOM).length}</span></button>
     <button role="tab" aria-selected={tab==='layouts'} onClick={()=>setTab('layouts')}><Columns2 size={16}/>Layouts</button>
    </div>
 
    {tab==='plan'&&<>
     <div className="studio-plan-wrap">
-     <Plan items={items} selected={selected} zones={zones} marks={marks} svgRef={plan} onGrab={grab} onMove={move} onDrop={drop} onEmpty={()=>{if(!drag.current)select(undefined);}}/>
-     <label className="studio-switch"><input type="checkbox" checked={zones} onChange={e=>showZones(e.target.checked)}/>Working space</label>
+     <Plan items={items} open={open} selected={selected} zones={zones} marks={marks} svgRef={plan} onGrab={grab} onMove={move} onDrop={drop} onEmpty={()=>{if(!drag.current)select(undefined);}}/>
+     <div className="studio-switches">
+      <label className="studio-switch"><input type="checkbox" checked={zones} onChange={e=>showZones(e.target.checked)}/>Working space</label>
+      <label className="studio-switch" title="Take out the wall between the yoga room and the wellness room, and the fireplace against it"><input type="checkbox" checked={open} onChange={e=>{setOpen(e.target.checked);setNote(e.target.checked?'Middle wall and fireplace out: the yoga and wellness rooms are one space. A structural engineer would need to check the wall, and the chimney flue would need closing.':undefined);}}/>Open the middle wall</label>
+     </div>
     </div>
     {chosen&&about&&room?<div className="studio-selected" aria-live="polite">
      <div className="studio-selected-head">
@@ -257,16 +351,19 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
       {sameKind.length>1&&<button className="studio-pill" aria-expanded={models} onClick={()=>showModels(!models)}>Compare {sameKind.length} models</button>}
      </div>
      {models&&sameKind.length>1&&<div className="studio-models">
-      {sameKind.map(p=><ProductCard key={p.id} p={p} current={p.id===chosen.product} onPick={()=>swap(p.id)}/>)}
+      {sameKind.map(p=><ProductCard key={p.id} p={p} current={p.id===chosen.product} onPick={()=>swap(p.id)} onInfo={()=>setInfo(p.id)}/>)}
      </div>}
      {chosen.product===CUSTOM&&<CustomForm key={chosen.id} initial={chosen.custom} label="Update" onDone={c=>update(chosen.id,i=>({...i,custom:c}))}/>}
-     {about.url?<a className="studio-link" href={about.url} target="_blank" rel="noreferrer">{about.note} Maker’s page<ArrowUpRight size={13}/></a>:<p className="studio-link">{about.note}</p>}
+     <p className="studio-link">{about.note}</p>
+     {chosen.product!==CUSTOM&&<button className="studio-pill studio-details-open" onClick={()=>setInfo(about.id)}><Info size={15}/>Details, spec sheets, videos</button>}
     </div>:<div className="studio-selected studio-hint">
      <div><b>{name||'This layout'} · {pieces(items.length)}</b><span>Drag to move · drag the dot to turn · tap for details</span></div>
      <button className="studio-pill" onClick={reset} title="Back to one reformer and a mat">Start over</button>
     </div>}
     <button className="studio-add" onClick={()=>setAdding(true)}><Plus size={18}/>Add equipment</button>
    </>}
+
+   {tab==='compare'&&<Comparison group={group} setGroup={setGroup} items={items} onInfo={setInfo} onAdd={id=>add(id)}/>}
 
    {tab==='shop'&&<div className="studio-scroll">
     <p className="studio-lead">Everything in {name?'“'+name+'”':'this layout'}, by shop. Every shop here delivers to Bernried. Ask each for a quote and a delivery date.</p>
@@ -278,7 +375,7 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
       <input type="checkbox" checked={bought.includes(p.id)} onChange={()=>toggleBought(p.id)} aria-label={'Bought '+p.model}/>
       <Thumb kind={p.kind} size={p.size}/>
       <span><b>{count} × {p.model}</b><small>{p.brand} · {dims(p.size)}{p.vendors.length>1&&' · also at '+p.vendors.slice(1).map(v=>vendors[v].name).join(', ')}</small></span>
-      {p.url&&<a href={p.url} target="_blank" rel="noreferrer" aria-label={'Maker’s page for '+p.model}><ArrowUpRight size={15}/></a>}
+      <button className="studio-line-info" onClick={e=>{e.preventDefault();setInfo(p.id);}} aria-label={'Details for '+p.model}><Info size={16}/></button>
      </label>)}
     </div>)}
     {own.length>0&&<div className="studio-shop"><h3>Your own pieces</h3>{own.map(i=><div key={i.id} className="studio-line"><span><b>{productOf(i).model}</b><small>{dims(sizeOf(i))}</small></span></div>)}</div>}
@@ -289,23 +386,23 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
     <form className="studio-save" onSubmit={e=>{e.preventDefault();saveAs();}}>
      <input aria-label="Layout name" placeholder="Name this layout" value={name} maxLength={60} onChange={e=>setName(e.target.value)}/>
      <button className="studio-pill studio-go" type="submit"><Save size={16}/>Save</button>
-     <button className="studio-pill" type="button" onClick={()=>share(name,items)} aria-label="Share this layout" title="Share a link"><Share2 size={16}/></button>
+     <button className="studio-pill" type="button" onClick={()=>share(name,items,open)} aria-label="Share this layout" title="Share a link"><Share2 size={16}/></button>
     </form>
     <p className="studio-lead">Layouts stay on this device. Share sends a link that opens the layout on any phone or computer. Tick two to compare.</p>
     <div className="studio-saved">
-     {[{id:'current',name:(name||'This layout')+' (open now)',items,saved:0},...saved].map(s=><div key={s.id} className="studio-row" data-picked={pair.includes(s.id)||undefined}>
+     {[{id:'current',name:(name||'This layout')+' (open now)',items,saved:0,open},...saved].map(s=><div key={s.id} className="studio-row" data-picked={pair.includes(s.id)||undefined}>
       <input type="checkbox" checked={pair.includes(s.id)} onChange={()=>togglePair(s.id)} aria-label={'Compare '+s.name}/>
-      <div><b>{s.name}</b><small>{pieces(s.items.length)}{s.saved?' · '+new Date(s.saved).toLocaleDateString():''}</small></div>
+      <div><b>{s.name}</b><small>{pieces(s.items.length)}{s.open?' · wall open':''}{s.saved?' · '+new Date(s.saved).toLocaleDateString():''}</small></div>
       {s.id!=='current'&&<>
-       <button className="studio-pill" onClick={()=>open(s)}>Open</button>
-       <button aria-label={'Share '+s.name} onClick={()=>share(s.name,s.items)}><Share2 size={16}/></button>
+       <button className="studio-pill" onClick={()=>openSaved(s)}>Open</button>
+       <button aria-label={'Share '+s.name} onClick={()=>share(s.name,s.items,!!s.open)}><Share2 size={16}/></button>
        <button aria-label={'Delete '+s.name} onClick={()=>{keep(saved.filter(x=>x!==s));setPair(p=>p.filter(x=>x!==s.id));}}><Trash2 size={16}/></button>
       </>}
      </div>)}
     </div>
     {comparing.length===2&&<div className="studio-compare">
      <div className="studio-compare-plans">{comparing.map((s,k)=><button key={s.id} aria-pressed={shown===s.items} onClick={()=>show(showing===s.id?undefined:s.id)}>
-      <Plan items={s.items} marks={compared[k].marks}/><span>{'AB'[k]} · {s.name}</span>
+      <Plan items={s.items} open={!!s.open} marks={compared[k].marks}/><span>{'AB'[k]} · {s.name}</span>
      </button>)}</div>
      <p className="studio-lead">Tap a plan to see it in 3D; tap it again to go back.</p>
      <table><thead><tr><th/>{comparing.map((s,k)=><th key={s.id}>{'AB'[k]}</th>)}</tr></thead><tbody>
@@ -314,6 +411,7 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
       <tr><td>Floor under equipment</td>{compared.map((c,k)=><td key={k}>{c.body.toFixed(1)} m²</td>)}</tr>
       <tr><td>With working space</td>{compared.map((c,k)=><td key={k}>{c.zone.toFixed(1)} m²</td>)}</tr>
       <tr><td>Clashes · tight spots</td>{compared.map((c,k)=><td key={k}>{c.hit} · {c.tight}</td>)}</tr>
+      <tr><td>Middle wall</td>{comparing.map((s,k)=><td key={k}>{s.open?'Open':'Up'}</td>)}</tr>
       <tr><td>Shops</td>{compared.map((c,k)=><td key={k}>{c.shops}</td>)}</tr>
      </tbody></table>
     </div>}
@@ -324,12 +422,15 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
     <div className="studio-scroll">
      {groups.map(g=><div key={g}>{(Object.keys(kinds) as Kind[]).filter(k=>k!=='custom'&&kinds[k].group===g).map(k=><div key={k} className="studio-group">
       <h3>{kinds[k].label}</h3>
-      {products.filter(p=>p.kind===k).map(p=><ProductCard key={p.id} p={p} onPick={()=>add(p.id)}/>)}
+      {products.filter(p=>p.kind===k).map(p=><ProductCard key={p.id} p={p} onPick={()=>add(p.id)} onInfo={()=>setInfo(p.id)}/>)}
      </div>)}</div>)}
      <div className="studio-group"><h3>Your own piece</h3><CustomForm onDone={c=>add(CUSTOM,c)}/></div>
      <p className="studio-lead">Sizes are the makers’ published figures. No prices: each shop quotes on request.</p>
     </div>
    </div>}
+   {infoProduct&&<Details p={infoProduct} count={items.filter(i=>i.product===infoProduct.id).length} onClose={()=>setInfo(undefined)}
+    onAdd={()=>add(infoProduct.id)} onCompare={()=>compare(infoProduct.id)}
+    onUse={chosen&&!adding&&tab==='plan'&&kindOf(chosen)===infoProduct.kind&&chosen.product!==infoProduct.id?()=>{swap(infoProduct.id);setInfo(undefined);}:undefined}/>}
   </section>
  </div>;
 }
