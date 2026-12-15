@@ -1,8 +1,10 @@
 # Reitweg 25 | Concealed cooling coordination P01
 
+The viewer now opens on [Fitted cooling P02](fitted-cooling.md). The figures and routes below describe the original comparison layout only.
+
 ## How to read the study
 
-Open **More → Cooling**. Choose a room and switch between the installed face, the front coil section, air paths and the space needed to withdraw the filters. Under **Distribution**, follow the branch, the complete circuit or all insulated lines. **Details** gives dimensions, coil and valve duties and every upstream section. Thermal and summer layers still show the net room demand. They do not represent a capacity test.
+Open **More → Cooling → Compare → Installation → Original pipe study**. Choose a room and switch between the installed face, the front coil section, air paths and the space needed to withdraw the filters. Under **Distribution**, follow the branch, the complete circuit or all insulated lines. **Details** gives dimensions, coil and valve duties and every upstream section. Thermal and summer layers still show the net room demand. They do not represent a capacity test.
 
 This is a proposed custom hydronic design for engineering review. No manufacturer has selected the equipment. Dimensions come from the registered digital house, with no measured services survey. Hold fabrication, purchasing, drilling, wet-area and structural decisions pending site verification by the TGA engineer and relevant trades. The numbers below describe the closed, shaded reference study at 70°F by night and 75°F by day.
 

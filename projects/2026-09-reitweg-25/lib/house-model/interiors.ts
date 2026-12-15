@@ -42,7 +42,7 @@ export function furnishHouse(ground:T.Group,upper:T.Group,basement:T.Group,mater
  function sink(g:T.Group,x=0,z=0,y=.95){box(g,x,y,z,.5,.08,.37,m.white,true);box(g,x,y+.045,z,.39,.02,.27,m.grey,true);rod(g,[x,y,z+.22],[x,y+.31,z+.22],.024,m.charcoal);rod(g,[x,y+.31,z+.22],[x,y+.31,z+.04],.024,m.charcoal);}
  function tub(g:T.Group){const shape=new T.Shape();shape.absellipse(0,0,.43,.9,0,Math.PI*2,false,0);const hole=new T.Path();hole.absellipse(0,0,.35,.78,0,Math.PI*2,true,0);shape.holes.push(hole);const geo=new T.ExtrudeGeometry(shape,{depth:.45,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.035,bevelThickness:.035,curveSegments:32});geo.rotateX(-Math.PI/2);mesh(g,geo,m.white,0,.12,0);mesh(g,cyl,m.white,0,.12,0,.35,.05,.78);rod(g,[-.58,0,0],[-.58,.78,0],.025,m.brass);rod(g,[-.58,.78,0],[-.27,.78,0],.025,m.brass);}
  function vanity(g:T.Group,w=1.8,double=true){box(g,0,.79,0,w,.075,.52,m.oak);box(g,0,.16,0,w,.05,.46,m.oak);for(const x of [-w/2+.035,w/2-.035])for(const z of [-.22,.22])box(g,x,0,z,.03,.83,.03,m.charcoal);for(const x of double?[-w*.25,w*.25]:[0]){box(g,x,.865,0,double?.5:.45,.12,.4,m.white,true);box(g,x,.97,0,.34,.008,.26,m.grey);rod(g,[x,.89,.24],[x,1.13,.24],.018,m.brass);rod(g,[x,1.13,.24],[x,1.13,.05],.018,m.brass);}}
- function desk(g:T.Group,w=2.6){box(g,0,.73,0,w,.07,.62,m.oak);for(const x of [-w/2+.28,w/2-.28]){box(g,x,0,0,.45,.73,.52,m.white);for(const y of [.15,.32,.49])box(g,x,y,-.267,.39,.009,.015,m.grey);}chair(g,0,-.75,Math.PI,m.charcoal);box(g,.35,.8,0,.48,.04,.3,m.charcoal);box(g,.35,.84,.19,.48,.29,.025,m.charcoal);}
+ function desk(g:T.Group,w=2.6){g.userData.coolingDesk=true;box(g,0,.73,0,w,.07,.62,m.oak);for(const x of [-w/2+.28,w/2-.28]){box(g,x,0,0,.45,.73,.52,m.white);for(const y of [.15,.32,.49])box(g,x,y,-.267,.39,.009,.015,m.grey);}chair(g,0,-.75,Math.PI,m.charcoal);box(g,.35,.8,0,.48,.04,.3,m.charcoal);box(g,.35,.84,.19,.48,.29,.025,m.charcoal);}
  /** An L-shaped couch with its outer corner at the origin: the long leg runs along +x with its back at z = 0 (seats
   * facing −z), the short leg along −z with its back at x = 0 (seats facing +x); 0.95 m deep, an arm at each open end. */
  function lCouch(g:T.Group,long:number,short:number,mat:T.Material,accents:T.Material[]){
@@ -67,11 +67,11 @@ export function furnishHouse(ground:T.Group,upper:T.Group,basement:T.Group,mater
   const cut=left+chaise,middle=(right-arm-cut)/2;
   for(const x of [left+.05,cut-.05,cut+.05,right-.05])for(const z of [-.06,x<cut?-deep+.06:-D+.06])box(g,x,0,z,.04,.025,.04,m.charcoal);
   for(const x of [left+arm/2,right-arm/2])box(g,x,.02,-D/2,arm,H-.02,D,mat,true);
-  const module=(x0:number,x1:number,depth:number)=>{const x=(x0+x1)/2,w=x1-x0-.01;
+  const seatModule=(x0:number,x1:number,depth:number)=>{const x=(x0+x1)/2,w=x1-x0-.01;
    box(g,x,.02,-depth/2,w,base-.02,depth-.01,mat,true);// the base
    box(g,x,base,-(back+depth)/2,w-.02,seat-base,depth-back-.02,mat,true);// the seat cushion
    box(g,x,.02,-.075,w,.5,.15,mat,true);box(g,x,.38,-.225,w-.02,H-.38,.15,mat,true);};// the frame and the back bolster
-  module(left+arm,cut,deep);module(cut,cut+middle,D);module(cut+middle,right-arm,D);
+  seatModule(left+arm,cut,deep);seatModule(cut,cut+middle,D);seatModule(cut+middle,right-arm,D);
  }
  function plant(g:T.Group){round(g,0,0,0,.24,.43,m.rust);for(let i=0;i<7;i++){const a=i*2.4,x=Math.cos(a)*.35,z=Math.sin(a)*.35;rod(g,[0,.35,0],[x,1+i*.07,z],.018,m.leaf);const leaf=mesh(g,ball,m.leaf,x,1+i*.07,z,.16,.26,.08);leaf.rotation.z=a;}}
  /** The kitchen's sage joinery (owner photographs, Dec 2026): framed doors and drawer fronts of vertical tongue-and-groove

@@ -663,7 +663,8 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
   for(let z=from;z<to;){const t=.022+rand()*.03;if(rafters.some(r=>Math.abs(r-z)<.11)||rand()<.04){z+=.06;continue;}
    const deep=.14+rand()*.06,back=front-.02-deep,h=Math.min(.17+rand()*.08,(back-kx)*slope+top-.035-.045);if(h>.1)parts[Math.floor(rand()*colours.length)].push(new T.BoxGeometry(deep,h,t-.003).translate(back+deep/2,shelf+h/2,z+t/2));z+=t;}
   parts.forEach((list,k)=>{if(!list.length)return;const o=new T.Mesh(mergeGeometries(list),colours[k]);list.forEach(g=>g.dispose());o.name='gallery-books';o.castShadow=o.receiveShadow=true;books.add(o);});
-  for(let z=from+.25;z<to-.2;z+=.62+rand()*.2){const stack=new T.Group();stack.name='gallery-book-stack';upper.add(stack);const pile:T.BufferGeometry[][]=colours.map(()=>[]);
+  const looseBooks=new T.Group();looseBooks.userData.coolingBooks=true;upper.add(looseBooks);
+  for(let z=from+.25;z<to-.2;z+=.62+rand()*.2){const stack=new T.Group();stack.name='gallery-book-stack';(z<.53?looseBooks:upper).add(stack);const pile:T.BufferGeometry[][]=colours.map(()=>[]);
    const x=front+.08+rand()*.12;let y=3.07;const high=3.07+.15+rand()*.2;while(y<high){const w=.2+rand()*.1,d=.15+rand()*.08,t=.018+rand()*.03,turn=(rand()-.5)*.25;
     pile[Math.floor(rand()*colours.length)].push(new T.BoxGeometry(d,t,w).rotateY(turn).translate(x+(rand()-.5)*.02,y+t/2,z+(rand()-.5)*.02));y+=t;}
    pile.forEach((list,k)=>{if(!list.length)return;const o=new T.Mesh(mergeGeometries(list),colours[k]);list.forEach(g=>g.dispose());o.castShadow=o.receiveShadow=true;stack.add(o);});}
