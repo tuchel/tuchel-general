@@ -51,8 +51,8 @@ const span = Math.max(1, READINGS.length - 1);
 const BASE = LATEST.close;
 export const RANGE = { lo: Math.floor((BASE * 0.65) / 5) * 5, hi: Math.ceil((BASE * 1.35) / 5) * 5, step: 0.25 };
 export const NEXT = nextSession(LATEST.date);
-/** NEXT's actual close, when it is posted but its FRED market data is not in yet. */
-const ACTUAL = PRICES.find((p) => p.date === NEXT && !p.intraday);
+/** NEXT's actual close when posted but not yet scored, else its latest intraday price. */
+const ACTUAL = PRICES.find((p) => p.date === NEXT && !p.intraday) ?? PRICES.find((p) => p.date === NEXT);
 /** The latest posted close, which can run ahead of the latest full reading while FRED catches up. */
 const LAST = [...PRICES].reverse().find((p) => !p.intraday) ?? { date: LATEST.date, close: LATEST.close };
 export type Scenario = { next: WhatIf; curve: WhatIf[]; ndx: number };
@@ -388,7 +388,8 @@ export function TuchelParts({ mode }: { mode?: RenderMode }) {
 }
 
 const PRESETS = [-10, -5, 0, 5, 10];
-const snap = (p: number) => Math.min(RANGE.hi, Math.max(RANGE.lo, Math.round(p / RANGE.step) * RANGE.step));
+/** Clamp to the range and round to the cent, so Flat is exactly the latest close. */
+const snap = (p: number) => Math.min(RANGE.hi, Math.max(RANGE.lo, Math.round(p * 100) / 100));
 const signed = (v: number, f: (n: number) => string) => (Math.abs(v) < 0.5 ? '—' : `${v > 0 ? '+' : '−'}${f(Math.abs(v))}`);
 
 /** The next-close controls: a price, a ladder coloured by where each price lands, and the held inputs. */
@@ -424,7 +425,7 @@ function WhatIfBar({ s, price, setPrice, mood, setMood, ndxMove, setNdxMove }: {
             const p = snap(BASE * (1 + k / 100));
             return <button key={k} type="button" aria-pressed={Math.abs(p - price) < 0.01} onClick={() => setPrice(p)}>{k === 0 ? 'Flat' : `${k > 0 ? '+' : '−'}${Math.abs(k)}%`}</button>;
           })}
-          {ACTUAL && <button type="button" className="wi-actual" aria-pressed={Math.abs(snap(ACTUAL.close) - price) < 0.01} onClick={() => setPrice(snap(ACTUAL.close))}>{day(NEXT)} actual, {usd(ACTUAL.close)}</button>}
+          {ACTUAL && <button type="button" className="wi-actual" aria-pressed={Math.abs(snap(ACTUAL.close) - price) < 0.01} onClick={() => setPrice(snap(ACTUAL.close))}>{day(NEXT)} {ACTUAL.intraday ? `at ${ACTUAL.intraday}` : 'actual'}, {usd(ACTUAL.close)}</button>}
         </div>
       </div>
       <div className="wi-ladder">
@@ -544,7 +545,7 @@ export function TuchelPanel() {
           <tbody>
             {parts.map(([name, value, rank]) => <tr key={name}><th scope="row">{name}</th><td>{value}</td><td>{rank}</td></tr>)}
             <tr className="ti-sum"><th scope="row">Execution credit</th><td>mean of the first two percentiles</td><td>{n0(r.credit)}</td></tr>
-            <tr><th scope="row">Market mood</th><td>CNN Fear &amp; Greed Index, {moodName(r.mood)}; VIX {fix(r.vix, 2)}</td><td>{fix(r.mood, 1)}</td></tr>
+            <tr><th scope="row">Market mood</th><td>CNN Fear &amp; Greed Index, {moodName(r.mood)}; VIX {Number.isFinite(r.vix) ? fix(r.vix, 2) : 'not yet posted'}</td><td>{fix(r.mood, 1)}</td></tr>
             <tr className="ti-sum"><th scope="row">Score</th><td>mean of credit and mood</td><td>{n0(r.score)}</td></tr>
           </tbody>
         </table>
