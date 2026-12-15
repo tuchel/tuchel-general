@@ -217,7 +217,7 @@ export function studioScene(){
     const kind=kindOf(item),key=item.product;
     let m=made.get(item.id);
     if(m&&m.key!==key){group.remove(m.node);m=undefined;}
-    if(!m){const node=new T.Group(),inner=new T.Group();node.name='studio-'+item.product;builders[kind](inner,p);node.add(inner);group.add(node);m={key,node};made.set(item.id,m);}
+    if(!m){const node=new T.Group(),inner=new T.Group();node.name='studio-'+item.product;node.userData.studioId=item.id;builders[kind](inner,p);node.add(inner);group.add(node);m={key,node};made.set(item.id,m);}
     // Drawn at the kind's size, then scaled to the product's (or Bianca's own) measurements.
     const [w,d,h]=sizeOf(item),[bw,bd,bh]=kinds[kind].size;m.node.children[0].scale.set(w/bw,h/bh,d/bd);
     place(m.node,item.x,item.z,item.turn);
