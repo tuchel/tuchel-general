@@ -19,6 +19,7 @@ import {PHOTO_LIMIT} from '@/lib/house-model/photo-size';
 import type {HouseViewer} from '@/lib/house-model/viewer';
 
 const CoolingOverlay=lazy(()=>import('./cooling-overlay'));
+const StudioOverlay=lazy(()=>import('./studio-overlay'));
 const InspectionOverlay=lazy(()=>import('./inspection-overlay'));
 
 type Panel='views'|'floor'|'changes'|'light'|'more';
@@ -106,6 +107,9 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  // chosen again.
  const [cooling,setCooling]=useState<HouseViewer|null>(null);
  const [inspecting,setInspecting]=useState<HouseViewer|null>(null);
+ // Pilates Design Studio; `?pilates` opens it once the model is ready.
+ const [studio,setStudio]=useState<HouseViewer|null>(null);
+ const askedStudio=useRef(typeof window!=='undefined'&&new URLSearchParams(window.location.search).has('pilates'));
  const [wandered,setWandered]=useState(false);
  const [panel,setPanel]=useState<Panel|null>(null),[region,setRegion]=useState<Region|null>(null),[about,setAbout]=useState(false);
  // Touch screens walk with thumbsticks; keyboards with W A S D.
@@ -129,7 +133,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   const asked=new URLSearchParams(window.location.search).get('renderer'),own=asked!=='webgpu'&&asked!=='webgl'&&quality==='extreme'&&computer&&!plain;
   let drawn=false;
   const fail=()=>{
-   setInspecting(null);
+   setInspecting(null);setStudio(null);
    if(drawn&&own){setPlain(true);setReady(false);return;}
    const lighter:Quality|undefined=quality==='extreme'?'detailed':quality==='detailed'?'balanced':undefined;
    if(!lighter){setFailed(true);return;}
@@ -172,6 +176,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  useEffect(()=>{if(ready)api.current?.setSims(!cooling&&sims);},[ready,sims,cooling]);
  useEffect(()=>{if(ready)api.current?.setSnowing(!cooling&&snowing);},[ready,snowing,cooling]);
  useEffect(()=>{if(ready)api.current?.setRaining(!cooling&&raining);},[ready,raining,cooling]);
+ useEffect(()=>{if(ready&&askedStudio.current&&api.current){askedStudio.current=false;setStudio(api.current);}},[ready]);
  // Extreme's path tracing waits while a panel or the About dialog is open, so menus stay quick.
  useEffect(()=>{if(ready)api.current?.setInterface(!!panel||about);},[ready,panel,about]);
  useEffect(()=>{
@@ -243,6 +248,8 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
    {failed&&<div className="model-error" role="alert"><h3>The 3D view couldn’t start.</h3><p>Reload the model, or open the original plans.</p><button className="btn" onClick={reloadPage}>Reload model</button>{onNavigate&&<button className="text-btn" onClick={()=>onNavigate('plans')}>Open the plans</button>}</div>}
    {cooling&&ready?<Suspense fallback={<div className="model-loading">Calculating room loads…</div>}>
     <CoolingOverlay schematic={!realistic} viewer={cooling} level={level} changes={changes} onClose={()=>setCooling(null)}/>
+   </Suspense>:studio&&ready?<Suspense fallback={<div className="model-loading">Opening the studio…</div>}>
+    <StudioOverlay viewer={studio} level={level} onClose={()=>setStudio(null)}/>
    </Suspense>:inspecting&&ready?<Suspense fallback={<div className="model-loading">Opening inspection…</div>}>
     <InspectionOverlay viewer={inspecting} level={level} changes={changes} schematic={!realistic} onClose={()=>setInspecting(null)}/>
    </Suspense>:<>
@@ -277,7 +284,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
      <SceneControls world={world} choose={chooseScene} error={bernried.error} day={sun.day} dark={reading.elevation< -5} planets={planets}
       lines={()=>setWorld(prev=>({...prev,lines:!prev.lines}))} visit={v=>{chooseView(v);setPanel(null);}} fire={fire}
       sound={capture.sound} onSound={()=>void api.current?.captures?.sound(!capture.sound)}/></>}
-    {panel==='more'&&<MorePanel onCooling={ready&&!busy?()=>{setPanel(null);setRegion(null);setCooling(api.current);}:undefined} onInspect={ready&&!busy?()=>{setPanel(null);setRegion(null);setInspecting(api.current);}:undefined} quality={quality} detected={detected} computer={computer} onQuality={chooseQuality} smooth={smooth} onSmooth={quality==='extreme'&&computer?chooseSmooth:undefined} capture={capture} heavy={tiers[quality].photographic} eyeLevel={!!place} clouds={!liveMode&&tiers[quality].clouds?clouds:undefined} onClouds={setClouds} neighbors={neighbors} onNeighbors={setNeighbors} sims={sims} onSims={setSims}
+    {panel==='more'&&<MorePanel onStudio={ready&&!busy?()=>{setPanel(null);setRegion(null);setStudio(api.current);}:undefined} onCooling={ready&&!busy?()=>{setPanel(null);setRegion(null);setCooling(api.current);}:undefined} onInspect={ready&&!busy?()=>{setPanel(null);setRegion(null);setInspecting(api.current);}:undefined} quality={quality} detected={detected} computer={computer} onQuality={chooseQuality} smooth={smooth} onSmooth={quality==='extreme'&&computer?chooseSmooth:undefined} capture={capture} heavy={tiers[quality].photographic} eyeLevel={!!place} clouds={!liveMode&&tiers[quality].clouds?clouds:undefined} onClouds={setClouds} neighbors={neighbors} onNeighbors={setNeighbors} sims={sims} onSims={setSims}
      onSave={limit=>{setPanel(null);void api.current?.saveImage(limit);}} onPhotograph={pano=>{setPanel(null);void api.current?.captures?.photograph(pano);}} onFilm={()=>{setPanel(null);if(place)chooseView('courtyard');api.current?.captures?.film();}}
      onExport={()=>{setPanel(null);void api.current?.captures?.exportModel();}} onBreeze={on=>api.current?.captures?.breeze(on)} onSound={on=>void api.current?.captures?.sound(on)} onAbout={()=>{setPanel(null);setAbout(true);}}/>}
    </section>}

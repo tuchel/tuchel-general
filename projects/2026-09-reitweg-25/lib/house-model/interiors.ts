@@ -343,13 +343,15 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
   const lean=place(ground,1037.5,557.5,Math.PI/2);lean.name='hall-canvas';const canvas=group(lean,.35,.89,.12);canvas.rotation.x=.08;box(canvas,0,0,0,1.25,1.55,.035,m.oak);box(canvas,0,.03,-.019,1.19,1.49,.004,material('#d8dbc4','#bcc192',.9));}
  // Garage: worktop wall, shoe shelves, coat rail, door insides and openers as photographed (garage-fitout.ts).
  garageFitout(ground,material);
- // Guest yoga room, rust lounge modules and glazed sauna.
- g=place(ground,256,865,-.093);g.name='yoga-mat';g.userData.replacedBy='reformer';rug(g,.72,1.8,m.grey);round(g,.05,.04,-.63,.17,.55,m.rust).rotation.x=Math.PI/2;
+ // Guest yoga room, rust lounge modules and glazed sauna. The Pilates Design Studio (studio.ts) hides the movable
+ // pieces through their own group, which no Change switches.
+ const clearable=group(ground,0,0,0);clearable.name='studio-clearable';clearable.userData.studioLoose=true;
+ g=place(clearable,256,865,-.093);g.name='yoga-mat';g.userData.replacedBy='reformer';rug(g,.72,1.8,m.grey);round(g,.05,.04,-.63,.17,.55,m.rust).rotation.x=Math.PI/2;
  // Pilates Reformer (James's concept A, 2026-11-30): a 2.41 × 0.70 m studio reformer along the stair wall, head to the
  // north, 0.6 m off the west and north walls, leaving a 1.41 m walkway at its foot from the Entrée and wellness doors to
  // the garden door. The mat moves east beside it, 0.81 m clear. Only the model's own materials.
- g=place(ground,292.05,868.45,-.093);g.name='reformer-yoga-mat';g.userData.addedBy='reformer';rug(g,.72,1.8,m.grey);round(g,.05,.04,-.63,.17,.55,m.rust).rotation.x=Math.PI/2;
- {const r=place(ground,240.94,847.88,-.093);r.name='pilates-reformer';r.userData.addedBy='reformer';
+ g=place(clearable,292.05,868.45,-.093);g.name='reformer-yoga-mat';g.userData.addedBy='reformer';rug(g,.72,1.8,m.grey);round(g,.05,.04,-.63,.17,.55,m.rust).rotation.x=Math.PI/2;
+ {const r=place(clearable,240.94,847.88,-.093);r.name='pilates-reformer';r.userData.addedBy='reformer';
   // Local frame: x across (0.70 m), z along (2.41 m), head end at z −1.205 (north), foot end at +1.205.
   const L=2.41,half=L/2,top=.3,maple=m.pine,steel=nickel,pad=m.charcoal;
   // Maple frame: two side rails and two end boards on low black feet.
@@ -386,7 +388,7 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
    rod(r,[x,top+.53,zr+.03],[x+s*.03,top+.3,zr+.02],.008,m.charcoal);
    const loop=mesh(r,new T.TorusGeometry(.06,.012,6,16),pad,x+s*.03,top+.22,zr+.02);loop.rotation.y=Math.PI/2;
    box(r,x+s*.03,top+.28,zr+.02,.015,.04,.02,steel);}}
- g=place(ground,245,1117,-.093);sofa(g,0,1.28,2.1,0,m.rust);sofa(g,.86,-.15,1.75,Math.PI/2,m.rust,false);table(group(g,-.24,0,-.24),.73,.73,.31,m.charcoal);
+ g=place(clearable,245,1117,-.093);g.name='wellness-lounge';sofa(g,0,1.28,2.1,0,m.rust);sofa(g,.86,-.15,1.75,Math.PI/2,m.rust,false);table(group(g,-.24,0,-.24),.73,.73,.31,m.charcoal);
  // Full corner sauna, 2.1 m high: timber lining, stepped L benches, glazed front and stone heater.
  // Clay-plastered walls and ceiling inside; timber only on the benches and the spruce front frame (IMG_1582).
  g=place(ground,127,1143,-.093);g.name='guest-corner-sauna';
