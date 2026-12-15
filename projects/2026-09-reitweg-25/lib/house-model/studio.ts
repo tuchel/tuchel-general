@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {planPoint} from './site-data';
 import {STUDIO_BOUNDS,STUDIO_TURN,fromStudio,toStudio} from './studio-frame';
-import {studioFixed,studioOpening,studioWalls} from './studio-floor';
+import {studioFixed,studioOpening,studioPost,studioWalls} from './studio-floor';
 import {CUSTOM,STUDIO_CEILING,productById,zones,type Product} from './studio-catalogue';
 
 /** Pilates Design Studio: equipment Bianca places on the guest wing's ground floor (Entrée, yoga and wellness rooms).
@@ -32,7 +32,7 @@ export const groups:Group[]=['Machines','Mats & props','Room'];
 export const STUDIO_FLOOR=.16;
 /** `opening`: the wall between the yoga room and the wellness room and the fireplace against it, which a layout may take
  * out (`open`). */
-export const studioPlan={bounds:STUDIO_BOUNDS,walls:studioWalls,opening:studioOpening,fixed:studioFixed};
+export const studioPlan={bounds:STUDIO_BOUNDS,walls:studioWalls,opening:studioOpening,post:studioPost,fixed:studioFixed};
 const middleWall=studioOpening.filter(o=>o.name==='Middle wall').map(o=>o.poly);
 
 /** What an item is: its product, or a stand-in for Bianca's own piece. */
@@ -243,7 +243,8 @@ export function overlaps(a:Poly,b:Poly,slack=.01){
 }
 const fixedPolys:Poly[]=[...studioWalls,...studioFixed.map(f=>f.poly)],closedPolys:Poly[]=[...fixedPolys,...studioOpening.map(o=>o.poly)];
 /** Walls and fittings, with or without the middle wall. */
-const obstaclesFor=(open:boolean)=>open?fixedPolys:closedPolys;
+const openPolys:Poly[]=[...fixedPolys,...studioPost];
+const obstaclesFor=(open:boolean)=>open?openPolys:closedPolys;
 /** Items that run into a wall, a fixed fitting or another item (`hit`), and items whose working space does (`tight`):
  * another piece's body inside it, or a wall or fitting. Mats may share working space; bodies may not. */
 export function clashes(items:Item[],open=false){
