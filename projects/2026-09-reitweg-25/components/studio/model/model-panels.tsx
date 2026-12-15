@@ -1,6 +1,6 @@
 'use client';
 import {useMemo,useState,type CSSProperties} from 'react';
-import {Sun,Sunrise,Sunset,Moon,Snowflake,CloudRain,Wind,Volume2,VolumeX,Cloud,CloudOff,Building2,Users,Gauge,Fan,ClipboardCheck,Download,Box,Info,type LucideIcon} from 'lucide-react';
+import {Sun,Sunrise,Sunset,Moon,Snowflake,CloudRain,Wind,Volume2,VolumeX,Cloud,CloudOff,Building2,Users,Gauge,Fan,ClipboardCheck,PersonStanding,Download,Box,Info,type LucideIcon} from 'lucide-react';
 import {Slider} from '@/components/ui/slider';
 import {viewpoints,type Level,type Viewpoint} from '@/lib/house-model/site-data';
 import type {Place,CaptureState} from '@/lib/house-model/experience-data';
@@ -86,6 +86,7 @@ export function LightPanel({snowCover,instant,day,minutes,onChange,snowing,onSno
 export type MoreActions={
  onCooling?:()=>void;
  onInspect?:()=>void;
+ onStudio?:()=>void;
  quality:Quality;detected:Quality;onQuality:(q:Quality)=>void;
  /** On a computer Extreme is chosen like any setting; on a phone, past a warning. */
  computer:boolean;
@@ -128,7 +129,8 @@ export function MorePanel(p:MoreActions){
   </div>
   {extras}
   <span className="model-more-label">Show</span>
-  <div className="model-more-toggles" data-four={[realistic,realistic,p.clouds!==undefined,true,true,!!p.onSmooth,!!p.onInspect,!!p.onCooling].filter(Boolean).length===4||undefined}>
+  <div className="model-more-toggles" data-four={[realistic,realistic,p.clouds!==undefined,true,true,!!p.onSmooth,!!p.onInspect,!!p.onCooling,!!p.onStudio].filter(Boolean).length===4||undefined}>
+   {p.onStudio&&<button className="model-toggle" onClick={p.onStudio} title="Plan the Pilates and yoga studio in the guest wing"><PersonStanding size={18} aria-hidden/><span>Studio</span></button>}
    {p.onCooling&&<button className="model-toggle" onClick={p.onCooling} title="Heating, cooling and concealed systems"><Fan size={18} aria-hidden/><span>Cooling</span></button>}
    {p.onInspect&&<button className="model-toggle" onClick={p.onInspect} title="Explore inspection findings and photographs"><ClipboardCheck size={18} aria-hidden/><span>Inspection</span></button>}
    {realistic&&<Toggle on={p.capture.breeze} icon={Wind} label="Breeze" title="Leaves, grass and water move" onChange={p.onBreeze}/>}
