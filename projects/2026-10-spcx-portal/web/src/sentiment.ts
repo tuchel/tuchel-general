@@ -1,6 +1,7 @@
 /**
  * Market series behind the Tuchel Indicator, one row per SPCX trading day:
  * date, CNN Fear & Greed Index (0–100, rounded to 0.1), Nasdaq-100 close, VIX close.
+ * VIX is shown but not scored, so a day whose VIX FRED has not posted yet carries '-' and is still scored.
  * The daily refresh appends a row; see ../../notes/sources.md for the URLs and the check.
  * A day whose row is missing gets no reading, and the page shows the last day that has one.
  */
@@ -144,10 +145,11 @@ const ROWS = `
 2026-12-09 27.9 26852.44 20.73
 2026-12-10 24.5 25980.12 26.23
 2026-12-11 27.8 26312.85 23.25
+2026-12-14 23.9 25951.63 -
 `;
 
 export type MarketDay = { date: string; mood: number; ndx: number; vix: number };
 export const MARKET: MarketDay[] = ROWS.trim().split('\n').map((l) => {
   const [date, mood, ndx, vix] = l.split(' ');
-  return { date, mood: Number(mood), ndx: Number(ndx), vix: Number(vix) };
+  return { date, mood: Number(mood), ndx: Number(ndx), vix: vix === '-' ? NaN : Number(vix) };
 });
