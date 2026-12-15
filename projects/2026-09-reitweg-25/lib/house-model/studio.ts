@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {planPoint} from './site-data';
 import {STUDIO_BOUNDS,STUDIO_TURN,fromStudio,toStudio} from './studio-frame';
-import {studioFixed,studioWalls} from './studio-floor';
+import {studioFixed,studioOpening,studioWalls} from './studio-floor';
 import {CUSTOM,STUDIO_CEILING,productById,zones,type Product} from './studio-catalogue';
 
 /** Pilates Design Studio: equipment Bianca places on the guest wing's ground floor (Entrée, yoga and wellness rooms).
@@ -30,7 +30,10 @@ export const kinds:Record<Kind,{label:string;group:Group;size:[number,number,num
 };
 export const groups:Group[]=['Machines','Mats & props','Room'];
 export const STUDIO_FLOOR=.16;
-export const studioPlan={bounds:STUDIO_BOUNDS,walls:studioWalls,fixed:studioFixed};
+/** `opening`: the wall between the yoga room and the wellness room and the fireplace against it, which a layout may take
+ * out (`open`). */
+export const studioPlan={bounds:STUDIO_BOUNDS,walls:studioWalls,opening:studioOpening,fixed:studioFixed};
+const middleWall=studioOpening.filter(o=>o.name==='Middle wall').map(o=>o.poly);
 
 /** What an item is: its product, or a stand-in for Bianca's own piece. */
 export function productOf(item:Item):Product{
@@ -73,29 +76,31 @@ export const cleanLayout=(list:unknown):Item[]=>Array.isArray(list)?list.slice(0
 
 // ---- Saved layouts, the shopping list and the share link ---------------------------------------------------------
 
-export type Saved={id:string;name:string;items:Item[];saved:number};
-const KEYS={current:'reitweg-studio-current-v1',saved:'reitweg-studio-saved-v1',bought:'reitweg-studio-bought-v1'};
+export type Saved={id:string;name:string;items:Item[];saved:number;open?:boolean};
+const KEYS={open:'reitweg-studio-open-v1',current:'reitweg-studio-current-v1',saved:'reitweg-studio-saved-v1',bought:'reitweg-studio-bought-v1'};
 const read=<T,>(key:string,fallback:T):T=>{try{const v=localStorage.getItem(key);return v?JSON.parse(v) as T:fallback;}catch{return fallback;}};
 const write=(key:string,value:unknown)=>{try{localStorage.setItem(key,JSON.stringify(value));}catch{/* storage blocked or full */}};
 export const loadLayout=():Item[]=>{const items=cleanLayout(read(KEYS.current,null));return items.length||read(KEYS.current,null)?items:startingLayout();};
 export const saveLayout=(items:Item[])=>write(KEYS.current,items);
 export const loadSaved=():Saved[]=>read<Saved[]>(KEYS.saved,[]).filter(s=>s&&s.id&&s.name).map(s=>({...s,items:cleanLayout(s.items)}));
 export const storeSaved=(list:Saved[])=>write(KEYS.saved,list);
+export const loadOpen=():boolean=>read<unknown>(KEYS.open,false)===true;
+export const storeOpen=(open:boolean)=>write(KEYS.open,open);
 export const loadBought=():string[]=>read<string[]>(KEYS.bought,[]);
 export const storeBought=(ids:string[])=>write(KEYS.bought,ids);
 
 /** The layout in a link: compact JSON in URL-safe base64, readable on any device without an account. */
-export function encodeLayout(name:string,items:Item[]){
+export function encodeLayout(name:string,items:Item[],open=false){
  const rows=items.map(i=>[i.product,+i.x.toFixed(2),+i.z.toFixed(2),Math.round(i.turn),...(i.custom?[i.custom.name,i.custom.w,i.custom.l,i.custom.h]:[])]);
- const bytes=new TextEncoder().encode(JSON.stringify({n:name,i:rows}));
+ const bytes=new TextEncoder().encode(JSON.stringify({n:name,i:rows,...(open?{o:1}:{})}));
  let bin='';bytes.forEach(b=>{bin+=String.fromCharCode(b);});
  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
-export function decodeLayout(code:string):{name:string;items:Item[]}|undefined{
+export function decodeLayout(code:string):{name:string;items:Item[];open:boolean}|undefined{
  try{
   const bin=atob(code.replace(/-/g,'+').replace(/_/g,'/')),data=JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))));
   const items=cleanLayout((data.i as unknown[][]).map(([product,x,z,turn,name,w,l,h])=>({product,x,z,turn,...(name!==undefined?{custom:{name,w,l,h}}:{})})));
-  return items.length?{name:String(data.n||'Shared layout').slice(0,60),items}:undefined;
+  return items.length?{name:String(data.n||'Shared layout').slice(0,60),items,open:data.o===1}:undefined;
  }catch{return undefined;}
 }
 
@@ -236,11 +241,13 @@ export function overlaps(a:Poly,b:Poly,slack=.01){
  }
  return true;
 }
-const obstacles:Poly[]=[...studioWalls,...studioFixed.map(f=>f.poly)];
+const fixedPolys:Poly[]=[...studioWalls,...studioFixed.map(f=>f.poly)],closedPolys:Poly[]=[...fixedPolys,...studioOpening.map(o=>o.poly)];
+/** Walls and fittings, with or without the middle wall. */
+const obstaclesFor=(open:boolean)=>open?fixedPolys:closedPolys;
 /** Items that run into a wall, a fixed fitting or another item (`hit`), and items whose working space does (`tight`):
  * another piece's body inside it, or a wall or fitting. Mats may share working space; bodies may not. */
-export function clashes(items:Item[]){
- const feet=items.map(i=>footprint(i)),grown=items.map(zoneOf),hit=new Set<string>(),tight=new Set<string>();
+export function clashes(items:Item[],open=false){
+ const obstacles=obstaclesFor(open),feet=items.map(i=>footprint(i)),grown=items.map(zoneOf),hit=new Set<string>(),tight=new Set<string>();
  items.forEach((item,i)=>{
   if(obstacles.some(o=>overlaps(feet[i],o)))hit.add(item.id);
   else if(obstacles.some(o=>overlaps(grown[i],o,.02)))tight.add(item.id);
@@ -253,20 +260,20 @@ export function clashes(items:Item[]){
  return {hit,tight};
 }
 /** A clear spot for a new item: the first on a 25 cm grid, from the middle of the yoga room outward. */
-export function freeSpot(product:string,items:Item[],custom?:Custom):Item{
- const feet=items.map(i=>footprint(i)),[x0,z0,x1,z1]=STUDIO_BOUNDS,start:[number,number]=[-19.6,11.1],spots:[number,number][]=[];
+export function freeSpot(product:string,items:Item[],custom?:Custom,open=false):Item{
+ const obstacles=obstaclesFor(open),feet=items.map(i=>footprint(i)),[x0,z0,x1,z1]=STUDIO_BOUNDS,start:[number,number]=[-19.6,11.1],spots:[number,number][]=[];
  for(let x=x0+.3;x<x1-.3;x+=.25)for(let z=z0+.3;z<z1-.3;z+=.25)spots.push([x,z]);
  spots.sort((a,b)=>Math.hypot(a[0]-start[0],a[1]-start[1])-Math.hypot(b[0]-start[0],b[1]-start[1]));
  for(const turn of [0,90])for(const [x,z] of spots){
   const item=clampItem({id:newId(),product,x,z,turn,...(custom?{custom}:{})}),f=footprint(item);
-  if(!obstacles.some(o=>overlaps(f,o,0))&&!feet.some(o=>overlaps(f,o,-.1)))return kinds[kindOf(item)].wall?toWall(item):item;
+  if(!obstacles.some(o=>overlaps(f,o,0))&&!feet.some(o=>overlaps(f,o,-.1)))return kinds[kindOf(item)].wall?toWall(item,open):item;
  }
  return clampItem({id:newId(),product,x:start[0],z:start[1],turn:0,...(custom?{custom}:{})});
 }
 /** Wall pieces (mirror, spring wall, shelf) turn their back to the nearest wall face within 60 cm and stand against it. */
-export function toWall(item:Item):Item{
+export function toWall(item:Item,open=false):Item{
  const [,d]=sizeOf(item);let best:Item|undefined,gap=.6;
- for(const w of studioWalls){
+ for(const w of open?studioWalls:[...studioWalls,...middleWall]){
   const xs=w.map(p=>p[0]),zs=w.map(p=>p[1]),ax=Math.min(...xs),bx=Math.max(...xs),az=Math.min(...zs),bz=Math.max(...zs);
   // Faces of the wall's box with their outward normals.
   for(const [nx,nz,fx,fz,lo,hi,along] of [[0,-1,0,az,ax,bx,'x'],[0,1,0,bz,ax,bx,'x'],[-1,0,ax,0,az,bz,'z'],[1,0,bx,0,az,bz,'z']] as const){

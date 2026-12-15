@@ -233,7 +233,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  // One draw per material and visibility pattern.
  // Keep only the two loose desks and stacks in the service aisle, and the furniture the Pilates studio clears, movable.
  const loose:T.Object3D[]=[];
- model.root.traverse(o=>{if(o.userData.coolingDesk||o.userData.coolingBooks||o.userData.studioLoose)loose.push(o);});
+ model.root.traverse(o=>{if(o.userData.coolingDesk||o.userData.coolingBooks||o.userData.studioLoose||o.userData.studioWall)loose.push(o);});
  const batches=batchStatic({root:model.root,states:model.stateCount,apply:model.applyState,rendered:model.rendered,externalRoots:[model.trees,...model.toggled,...loose,...(setting?[setting.vegetation]:[])]},plans[tier.quality==='extreme'?'detailed':tier.quality]);
  if(retained&&options.session){
   const reused=options.session.reuse(batches.meshes);
@@ -878,9 +878,10 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   view,focus,saveImage,
   // Temporary service geometry is independent of the compiled house and static tracer.
   services:(layer:NonNullable<typeof services>)=>{
-   const restore=loose.filter(o=>o.userData.studioLoose?layer.clearStudio:layer.clearFurniture).map(o=>{
+   // The studio's middle wall stays up until the studio opens it (studioWall below); it comes back with the rest.
+   const restore=loose.filter(o=>o.userData.studioLoose||o.userData.studioWall?layer.clearStudio:layer.clearFurniture).map(o=>{
     const visible=o.visible;
-    o.visible=false;
+    if(!o.userData.studioWall)o.visible=false;
     return ()=>{o.visible=visible;};
    });
    if(textures)finishSurfaces(layer.group,textures,waterTime);
@@ -897,6 +898,12 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   },
   // A service layer that changes in place (the studio's equipment) asks for a fresh frame and shadows.
   servicesChanged:()=>{renderer.shadowMap.needsUpdate=true;changed();},
+  /** Opens or closes the guest wing's middle wall while the studio is showing (restored when the studio closes). */
+  studioWall:(open:boolean)=>{
+   let moved=false;for(const o of loose)if(o.userData.studioWall&&o.visible===open){o.visible=!open;moved=true;}
+   // The wall shaded the floor in the sky and room bakes too, so they are baked again.
+   if(moved){renderer.shadowMap.needsUpdate=true;bake?.request();bounce?.request();probes?.request();motionTrace?.invalidate();live?.invalidate();}changed();
+  },
   serviceFrame:(x:number,y:number,z:number,span:number,angle:number,detail=false,label='Cooling study')=>{
    leaveEyeLevel();
    rig.frame({target:new T.Vector3(x,y,z),direction:new T.Vector3(14*Math.sin(angle),detail?6.2:27,14*Math.cos(angle)),span,exterior:false},true);
