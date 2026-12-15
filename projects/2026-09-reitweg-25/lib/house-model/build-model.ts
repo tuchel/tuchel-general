@@ -310,7 +310,11 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  facade(ground,p(116,535),p(93,766),[{from:.7,to:3.3,sill:0,head:2.05,kind:'garage'},{from:3.85,to:6.35,sill:0,head:2.05,kind:'garage'}],'guest');
  for(const a of [[106,766,350,790],[210,781,198,893],[92,929,193,940],[80,987,183,997],[189,981,188,1000],[145,1000,143,1052],[80,1078,145,1082]])wall(ground,...a as [number,number,number,number]);
  // The middle wall between the yoga room and the wellness room, in a group of its own so the Pilates studio can open it.
- {const middle=new T.Group();middle.name='guest-middle-wall';middle.userData.studioWall=true;ground.add(middle);wall(middle,236,945,338,956);}
+ {const middle=new T.Group();middle.name='guest-middle-wall';middle.userData.studioWall=true;ground.add(middle);wall(middle,236,945,338,956);
+  // With the wall out, a single steel post at its middle carries the floor above, like the wellness room's column; shown
+  // only by the studio (studioPost). It stays visible here so static batching keeps it; the viewer hides it.
+  const post=new T.Group();post.name='guest-middle-post';post.userData.studioPost=true;ground.add(post);
+  const [px,pz]=p(287,950.5),column=add(cylinderGeo,m.dark,post);column.scale.set(.07,2.67,.07);column.position.set(px,.12+1.335,pz);column.name='guest-middle-post-column';column.userData.base=.12;column.userData.height=2.67;cutWalls.push(column);}
  // Guest WC door on its east wall, open against the WC's north wall.
  panel(188,949,160,951,.16,2.05,.045,m.wood).name='guest-wc-door';
  // The sauna's glass front opens onto the wellness room beside a black steel column (10064ED8).

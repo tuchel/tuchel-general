@@ -63,6 +63,7 @@ function Plan({items,marks,open,selected,zones,svgRef,onGrab,onMove,onDrop,onEmp
   {studioPlan.fixed.map((f,i)=><polygon key={i} className={'studio-fixed'+(f.name==='Garden door'?' studio-door':'')} points={points(f.poly)}/>)}
   {studioPlan.walls.map((w,i)=><polygon key={i} className="studio-wall" points={points(w)}/>)}
   {studioPlan.opening.map((o,i)=><polygon key={'o'+i} className={open?'studio-wall-open':o.name==='Middle wall'?'studio-wall':'studio-fixed'} points={points(o.poly)}/>)}
+  {open&&studioPlan.post.map((w,i)=><polygon key={'p'+i} className="studio-wall" points={points(w)}/>)}
   {!open&&openingLabels.map(f=><text key={f.name} className="studio-fixed-label" x={f.x} y={f.z}>{f.name}</text>)}
   {fixedLabels.map(f=><text key={f.name} className="studio-fixed-label" x={f.x} y={f.z}>{f.name}</text>)}
   {items.map(item=>{
@@ -331,7 +332,7 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
      <Plan items={items} open={open} selected={selected} zones={zones} marks={marks} svgRef={plan} onGrab={grab} onMove={move} onDrop={drop} onEmpty={()=>{if(!drag.current)select(undefined);}}/>
      <div className="studio-switches">
       <label className="studio-switch"><input type="checkbox" checked={zones} onChange={e=>showZones(e.target.checked)}/>Working space</label>
-      <label className="studio-switch" title="Take out the wall between the yoga room and the wellness room, and the fireplace against it"><input type="checkbox" checked={open} onChange={e=>{setOpen(e.target.checked);setNote(e.target.checked?'Middle wall and fireplace out: the yoga and wellness rooms are one space. A structural engineer would need to check the wall, and the chimney flue would need closing.':undefined);}}/>Open the middle wall</label>
+      <label className="studio-switch" title="Take out the wall between the yoga room and the wellness room, and the fireplace against it"><input type="checkbox" checked={open} onChange={e=>{setOpen(e.target.checked);setNote(e.target.checked?'Middle wall and fireplace out, one steel post in their place: the yoga and wellness rooms are one space. A structural engineer would need to size the post and beam, and the chimney flue would need closing.':undefined);}}/>Open the middle wall</label>
      </div>
     </div>
     {chosen&&about&&room?<div className="studio-selected" aria-live="polite">

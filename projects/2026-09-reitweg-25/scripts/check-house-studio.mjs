@@ -19,6 +19,10 @@ const middle=model.root.getObjectByName('guest-middle-wall');
 assert(middle?.userData.studioWall&&middle.children.length===1,'the middle wall is in its own group');
 assert(!middle.userData.addedBy&&!middle.userData.replacedBy,'no Change switches the middle wall');
 assert(model.root.getObjectByName('wellness-fireplace').userData.studioWall,'the fireplace against it opens with it');
+const post=model.root.getObjectByName('guest-middle-post');
+{const real=buildHouseModel(true),trim=real.root.getObjectByName('guest-middle-wall-skirting');
+ assert(trim?.userData.studioWall&&trim.isGroup&&trim.children.length===1,'the middle wall\'s skirting sits in a tagged group, so it hides with the wall');}
+assert(post?.userData.studioPost&&post.children.length===1,'a single post, in its own group, for the open wall');
 const ceiling=new T.Box3().setFromObject(model.root.getObjectByName('guest-ground-ceiling'));
 assert(Math.abs(ceiling.min.y-.16-C.STUDIO_CEILING)<.01,'ceiling height matches the model ('+(ceiling.min.y-.16).toFixed(2)+')');
 
@@ -66,6 +70,10 @@ assert(mirror.turn===180&&mirror.z>20.3,'a mirror near the south wall turns its 
 const spot=S.freeSpot('ys-cadillac',start);
 assert.equal(S.clashes([...start,spot]).hit.size,0,'a new piece lands clear of the rest');
 // Across the middle wall: a reformer straddling it clashes only while the wall is up.
+assert.equal(S.studioPlan.post.length,1,'the plan has the post');
+{const [px,pz]=S.studioPlan.post[0].reduce((a,p)=>[a[0]+p[0]/S.studioPlan.post[0].length,a[1]+p[1]/S.studioPlan.post[0].length],[0,0]);
+ assert(px>-19.1&&px<-18.7&&Math.abs(pz-13.45)<.1,'the post stands in the middle of the old wall ('+px.toFixed(2)+', '+pz.toFixed(2)+')');
+ assert(S.clashes([{id:'p',product:'bb-exo',x:px,z:pz,turn:0}],true).hit.has('p'),'a chair on the post clashes');}
 const across={id:'x',product:'bb-allegro2',x:-17.95+(-.4),z:13.45,turn:0};
 assert(S.clashes([across]).hit.has('x'),'a reformer through the middle wall clashes');
 assert(!S.clashes([across],true).hit.has('x'),'with the wall open it fits');
