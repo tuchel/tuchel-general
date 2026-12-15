@@ -405,8 +405,23 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
  g=place(ground,140,982,-.093);g.name='guest-wc-trough';box(g,0,.72,0,2.3,.16,.42,m.marble);box(g,0,.86,-.02,2,.012,.3,m.charcoal);for(const x of [-.5,.5]){rod(g,[x,.88,.2],[x,1.1,.2],.018,m.brass);rod(g,[x,1.1,.2],[x,1.1,.06],.018,m.brass);}
  // Shower room beside the WC.
  g=place(ground,114,1038,-.093);g.name='guest-shower';box(g,0,.015,0,1.45,.04,1.95,m.white,true);rod(g,[-.68,.08,0],[-.68,2,0],.023,m.charcoal);rod(g,[-.68,2,0],[-.4,2,0],.023,m.charcoal);box(g,-.4,1.97,0,.22,.03,.22,m.charcoal);
- // Wellness fireplace: black firebox in a spruce surround on the yoga partition's south face (IMG_1583).
- g=place(ground,280,970,-.093);g.name='wellness-fireplace';box(g,0,0,0,2.3,.4,.9,m.charcoal);box(g,0,.4,-.05,2.3,1.45,.8,m.pine);box(g,0,.55,.36,1.1,.7,.02,m.charcoal);box(g,0,1.85,0,2.36,.06,.92,m.pine);
+ // Wellness fireplace (James's photo from the sauna, 2026-12-15): a low spruce hearth platform with a black top along
+ // the yoga partition's south face, wall to wall; on it an open black steel firebox, closed at the back and west, open
+ // to the front and east under a steel lintel; above, a pale spruce hood whose front slopes back to the ceiling.
+ // Local frame: x east, z south, the partition face at z −0.45, the east wall at x +1.29, the partition's end at −1.28.
+ g=place(ground,280,970,-.093);g.name='wellness-fireplace';
+ {const x0=-.68,x1=.62,w=x1-x0,cx=(x0+x1)/2,back=-.45,top=.33,lintel=1.15,ceiling=2.63;
+  box(g,0,0,.05,2.57,.3,1,m.pine);box(g,0,.3,.05,2.57,.03,1,m.charcoal);
+  box(g,cx,top,back+.02,w,lintel-top,.04,m.charcoal);box(g,x0+.02,top,-.1,.04,lintel-top,.7,m.charcoal);box(g,cx,lintel-.15,-.1,w,.15,.7,m.charcoal);
+  // The hood narrows as it rises: its front slopes back and its east side draws in; the west side stays plumb.
+  const frustum=new T.BoxGeometry(1,1,1),pos=frustum.attributes.position;
+  for(let i=0;i<pos.count;i++){const up=pos.getY(i)>0,east=pos.getX(i)>0,front=pos.getZ(i)>0;
+   pos.setXYZ(i,east?(up?x1-.2:x1):(up?x0+.03:x0),up?ceiling:lintel,front?(up?-.1:.25):back);}
+  frustum.computeVertexNormals();
+  const hood=new T.Mesh(frustum,m.pine);hood.name='wellness-fireplace-hood';hood.castShadow=true;hood.receiveShadow=true;g.add(hood);}
+ // Kettlebells on a rubber mat in front of the hearth; loose, so the Pilates studio clears them.
+ g=place(clearable,275.45,999.36,-.093);g.name='wellness-kettlebells';rug(g,1.7,.5,m.grey);
+ for(let i=0;i<9;i++){const r=.075+(i%3)*.012,x=-.72+i*.18;mesh(g,ball,m.charcoal,x,.02+r,0,r,r,r);rod(g,[x-.05,.02+r*1.6,0],[x-.05,.02+r*2.5,0],.025,m.charcoal);rod(g,[x+.05,.02+r*1.6,0],[x+.05,.02+r*2.5,0],.025,m.charcoal);rod(g,[x-.06,.02+r*2.5,0],[x+.06,.02+r*2.5,0],.025,m.charcoal);}
  const courtyardStart=ground.children.length;
  // Existing covered courtyard has a long built-in lounge, rather than the proposed dining layout.
  g=place(ground,620,693);sofa(g,0,0,4.8,Math.PI,m.grey,false);for(const x of [-.5,.5])round(g,x,0,1.25,.2,.42,m.oak);
