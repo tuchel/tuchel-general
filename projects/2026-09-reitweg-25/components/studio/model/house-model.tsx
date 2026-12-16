@@ -178,10 +178,11 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  useEffect(()=>{if(ready)api.current?.setSims(!cooling&&sims);},[ready,sims,cooling]);
  useEffect(()=>{if(ready)api.current?.setSnowing(!cooling&&snowing);},[ready,snowing,cooling]);
  useEffect(()=>{if(ready)api.current?.setRaining(!cooling&&raining);},[ready,raining,cooling]);
- // The studio opens on Christmas Day at midday: snow on the ground, the garlands up, full daylight.
+ // The studio opens on Christmas Eve at midday: snow on the ground (by the date), the garlands up, full daylight. Snow
+ // falls only while it flies in (the overlay's onSnowing).
  const openStudio=()=>{
   summer.current=undefined;bernried.clear();
-  setWorld({mode:'christmas',fire:Date.now(),lines:false});setSnowing(true);setRaining(false);
+  setWorld({mode:'christmas',fire:Date.now(),lines:false});setRaining(false);
   setSun({day:scenes.christmas.day,minutes:STUDIO_MIDDAY});
   setStudio(api.current);
  };
@@ -259,7 +260,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
    {cooling&&ready?<Suspense fallback={<div className="model-loading">Calculating room loads…</div>}>
     <CoolingOverlay schematic={!realistic} viewer={cooling} level={level} changes={changes} onClose={()=>setCooling(null)}/>
    </Suspense>:studio&&ready?<Suspense fallback={<div className="model-loading">Opening the studio…</div>}>
-    <StudioOverlay viewer={studio} level={level} onClose={()=>setStudio(null)}/>
+    <StudioOverlay viewer={studio} level={level} onClose={()=>setStudio(null)} onSnowing={setSnowing}/>
    </Suspense>:inspecting&&ready?<Suspense fallback={<div className="model-loading">Opening inspection…</div>}>
     <InspectionOverlay viewer={inspecting} level={level} changes={changes} schematic={!realistic} onClose={()=>setInspecting(null)}/>
    </Suspense>:<>
