@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Safari bars test</title>
+<style>
+/* Each variant is one way of putting a full-screen picture under iPhone Safari's status bar and toolbar.
+   Magenta = Safari's fallback (root background). Stripes = the picture reached behind the bar. */
+html{background:#f0f}
+body{margin:0;font:15px/1.35 -apple-system,system-ui,sans-serif}
+canvas{display:block;width:100%}
+.card{position:fixed;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,86vw);padding:14px 16px;border-radius:18px;background:#fffffff2;box-shadow:0 8px 30px #0004}
+.card h1{font-size:20px;margin:0 0 4px}.card p{margin:0 0 8px}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.links a{display:block;padding:10px 0;text-align:center;border-radius:10px;background:#e8ece8;color:#123;text-decoration:none;font-weight:600}
+.links a.on{background:#2e7f72;color:#fff}
+pre{margin:0;font-size:11px;white-space:pre-wrap;color:#444}
+/* A, B, F: fixed picture */
+.v-a canvas,.v-b canvas,.v-f canvas{position:fixed;left:0;top:0;height:100lvh}
+.v-b .shell{position:fixed;inset:0;visibility:hidden;pointer-events:none}.v-b canvas{visibility:visible}
+/* C, D, F: the document is a little taller than the screen, so the page can move */
+.v-c,.v-d,.v-f{min-height:calc(100lvh + 80px)}
+.v-c canvas,.v-d canvas{position:absolute;left:0;top:0;height:calc(100lvh + 80px)}
+/* E: the picture is the page background itself */
+html.v-e{background:repeating-linear-gradient(#e33 0 40px,#fc3 40px 80px,#3a5 80px 120px,#38f 120px 160px)}
+</style>
+</head>
+<body>
+<div class="shell"><canvas id="c"></canvas></div>
+<div class="card">
+ <h1 id="t"></h1>
+ <p id="d"></p>
+ <p>Coloured stripes behind the clock and behind Safari's bottom bar mean it works. Magenta or grey there means it doesn't. Try each letter, then send screenshots of the ones that work.</p>
+ <div class="links" id="l"></div>
+ <pre id="m"></pre>
+</div>
+<script>
+const V={a:'Fixed picture',b:'Fixed, hidden shell (as now)',c:'Page scrolls',d:'Page nudged 1px',e:'Page background',f:'Fixed + page can scroll'};
+const D={a:'A fixed full-screen picture, nothing else.',b:'What the model does since PR 506.',c:'The picture is part of a page slightly taller than the screen. Try scrolling a little.',d:'Like C, but scrolled 1px down on load.',e:'No picture element: the stripes are the page background.',f:'A fixed picture over a page that can scroll a little.'};
+const v=(new URLSearchParams(location.search).get('v')||'a').toLowerCase();
+document.documentElement.classList.add('v-'+v);document.body.classList.add('v-'+v);
+t.textContent=v.toUpperCase()+' · '+(V[v]||'?');d.textContent=D[v]||'';
+l.innerHTML=Object.keys(V).map(k=>`<a href="?v=${k}" class="${k===v?'on':''}">${k.toUpperCase()}</a>`).join('');
+const cv=document.getElementById('c');
+if(v==='e')cv.style.display='none';
+const cols=['#e33','#fc3','#3a5','#38f'];
+function draw(){
+ const r=cv.getBoundingClientRect(),s=devicePixelRatio;cv.width=Math.round(r.width*s);cv.height=Math.round(r.height*s);
+ const g=cv.getContext('2d');g.scale(s,s);
+ for(let y=0,i=0;y<r.height;y+=40,i++){g.fillStyle=cols[i%4];g.fillRect(0,y,r.width,40);}
+ const p=n=>{const e=document.createElement('div');e.style.cssText=`position:absolute;height:${n};width:1px`;document.body.append(e);const h=e.getBoundingClientRect().height;e.remove();return h};
+ m.textContent=`screen ${screen.width}×${screen.height}  inner ${innerWidth}×${innerHeight}\nvisualViewport ${Math.round(visualViewport.height)}  lvh ${p('100lvh')}  svh ${p('100svh')}  dvh ${p('100dvh')}\npicture top ${Math.round(r.top)} height ${Math.round(r.height)}  scrollY ${scrollY}\n${navigator.userAgent.replace(/^.*?\(/,'(')}`;
+}
+draw();addEventListener('resize',draw);addEventListener('scroll',draw);
+if(v==='d'){const nudge=()=>scrollTo(0,1);nudge();addEventListener('load',()=>setTimeout(nudge,50));}
+</script>
+</body>
+</html>
