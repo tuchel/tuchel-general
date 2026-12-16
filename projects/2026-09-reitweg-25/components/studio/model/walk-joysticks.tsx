@@ -20,11 +20,12 @@ function Stick({label,onMove}:{label:string;onMove:(v:Vec)=>void}){
   onPointerUp={end} onPointerCancel={end}><span ref={knob}/></div>;
 }
 
-/** Two thumbsticks for eye-level views on touch screens: walk on the left, look on the right. */
-export function WalkJoysticks({onChange}:{onChange:(move:Vec,look:Vec)=>void}){
+/** Two thumbsticks for eye-level views on touch screens: walk on the left, look on the right (`lookStick` false: walk
+ * only, and dragging the view looks around). */
+export function WalkJoysticks({onChange,lookStick=true,className=''}:{onChange:(move:Vec,look:Vec)=>void;lookStick?:boolean;className?:string}){
  const move=useRef<Vec>({x:0,y:0}),look=useRef<Vec>({x:0,y:0});
- return <div className="model-sticks">
+ return <div className={'model-sticks '+className}>
   <Stick label="Walk" onMove={v=>{move.current=v;onChange(move.current,look.current);}}/>
-  <Stick label="Look around" onMove={v=>{look.current=v;onChange(move.current,look.current);}}/>
+  {lookStick&&<Stick label="Look around" onMove={v=>{look.current=v;onChange(move.current,look.current);}}/>}
  </div>;
 }

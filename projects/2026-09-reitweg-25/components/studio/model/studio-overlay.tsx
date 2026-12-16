@@ -7,6 +7,7 @@ import type {Level} from '@/lib/house-model/site-data';
 import {fromStudio,toStudio} from '@/lib/house-model/studio-frame';
 import {CUSTOM,STUDIO_CEILING,facts,products,vendors,type Fact,type Link,type Product} from '@/lib/house-model/studio-catalogue';
 import {STUDIO_FLOOR,basket,clampItem,clashes,coverage,decodeLayout,encodeLayout,freeSpot,headroom,kindOf,kinds,loadBought,loadLayout,loadOpen,loadSaved,newId,productOf,saveLayout,sizeOf,startingLayout,storeBought,storeOpen,storeSaved,studioPlan,studioScene,toWall,zoneOf,type Custom,type Item,type Kind,type Saved} from '@/lib/house-model/studio';
+import {WalkJoysticks} from './walk-joysticks';
 import './studio.css';
 
 
@@ -231,6 +232,7 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
  const [note,setNote]=useState<string|undefined>(start.shared&&'Opened “'+start.shared+'” from a link. Your own layout is saved under Layouts.');
  const [selected,select]=useState<string|undefined>();
  const [menu,setMenu]=useState<Menu|undefined>();
+ const [touch]=useState(()=>window.matchMedia('(pointer: coarse)').matches);
  const [eye,setEye]=useState(false),[zones,showZones]=useState(false);
  const [pair,setPair]=useState<string[]>([]),[showing,show]=useState<string|undefined>();
  const [info,setInfo]=useState<string|undefined>(),[addKind,setAddKind]=useState<Kind>('reformer'),[specs,showSpecs]=useState(false),[swapping,setSwapping]=useState(false);
@@ -258,7 +260,8 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
  useEffect(()=>{if(!note)return;const t=setTimeout(()=>setNote(undefined),7000);return ()=>clearTimeout(t);},[note]);
  // The camera: above the wing, the whole floor in view with room for the buttons; or standing in the yoga room.
  useLayoutEffect(()=>{
-  if(eye){viewer.view('yoga');return;}
+  // Inside: the whole house, nothing cut away, standing in the yoga room and free to walk.
+  if(eye){viewer.setLevel('exterior');viewer.view('yoga');return;}
   viewer.setLevel('ground');
   // From the south, the plan's way up: the long wing runs up the screen. The floor sits a little left of the buttons
   // and, on a phone, above the piece's card.
@@ -459,7 +462,8 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
    </div>
    {chosen.product===CUSTOM&&<CustomForm key={chosen.id} initial={chosen.custom} label="Update" onDone={c=>update(chosen.id,i=>({...i,custom:c}))}/>}
   </section>}
-  {!chosen&&!menu&&!infoProduct&&!shownLayout&&<p className="studio-hint">{eye?'Drag to look around. Press a piece to move it.':'Press a piece and slide it to move it. Tap + to add equipment.'}</p>}
+  {eye&&touch&&!chosen&&!sheet&&<WalkJoysticks className="studio-sticks" lookStick={false} onChange={(move,look)=>viewer.joystick(move,look)}/>}
+  {!chosen&&!menu&&!infoProduct&&!shownLayout&&!(eye&&touch)&&<p className="studio-hint">{eye?(touch?'Walk with the stick, drag to look around. Press a piece to move it.':'Walk with W A S D, drag to look around. Press a piece to move it.'):'Press a piece and slide it to move it. Tap + to add equipment.'}</p>}
 
   {menu==='plan'&&<Card label="Plan" className="studio-menu studio-menu-plan" onClose={()=>setMenu(undefined)}>
    <Plan items={items} open={open} selected={selected} zones={zones} marks={marks} svgRef={plan} onGrab={grab} onMove={planMove} onDrop={drop} onEmpty={()=>{if(!drag.current)select(undefined);}}/>
