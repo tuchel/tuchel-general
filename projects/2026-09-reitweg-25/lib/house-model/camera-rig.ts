@@ -53,13 +53,13 @@ export function createCameraRig(camera:T.PerspectiveCamera|T.OrthographicCamera,
   lens,
   get moving(){return !!transition;},
   resize:(w:number,h:number)=>{width=Math.max(1,w);height=Math.max(1,h);project();},
-  /** Frames a view; overview-to-overview moves travel around the target on a sphere. */
-  frame:(f:Framing,instant=false)=>{
+  /** Frames a view; overview-to-overview moves travel around the target on a sphere, over `duration` ms. */
+  frame:(f:Framing,instant=false,duration=900)=>{
    eye=false;controls.enabled=true;camera.zoom=1;exterior=f.exterior;
    const to=poseFor(f);
    if(instant||reduced){transition=null;place(to);return;}
    const from=pose();from.offset.theta=to.offset.theta+Math.atan2(Math.sin(from.offset.theta-to.offset.theta),Math.cos(from.offset.theta-to.offset.theta));
-   transition={start:performance.now(),duration:900,from,to};
+   transition={start:performance.now(),duration,from,to};
   },
   /** Eye-level views cut rather than fly, so the camera never passes through walls. */
   enterEyeLevel:(position:T.Vector3,target:T.Vector3)=>{

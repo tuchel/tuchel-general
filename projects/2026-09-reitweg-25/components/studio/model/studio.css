@@ -228,3 +228,59 @@ a.studio-doc:hover{background:#e4ebe1}
 .studio .studio-wall-button[aria-pressed=true]{background:#24352b;color:white;border-color:#24352b}
 .studio-wall-gone{position:absolute;inset:13px;pointer-events:none;background:linear-gradient(135deg,transparent 46%,currentColor 46%,currentColor 54%,transparent 54%)}
 .studio .studio-sticks{z-index:auto;bottom:var(--bottom);left:var(--left);right:auto}
+/* The title reopens the Christmas welcome. */
+.studio .studio-title{display:flex;flex-direction:column;align-items:flex-start;height:auto;border-radius:10px;padding:2px 6px 2px 2px;text-align:left;flex:0 1 auto}
+/* Christmas welcome: a card over falling snow. */
+.studio-welcome{position:absolute;inset:0;z-index:20;pointer-events:auto;display:grid;place-items:center;overflow:hidden;
+ padding:calc(var(--top) + 4px) var(--right) var(--bottom) var(--left);animation:studio-welcome-in .5s ease-out}
+/* The backdrop is wrapping paper in two halves, tied with a gold ribbon; they part to show the house. */
+.studio-welcome-paper{position:absolute;top:0;bottom:0;width:50.5%;transition:transform 1s cubic-bezier(.6,0,.3,1) .15s;
+ background:radial-gradient(circle at 12px 12px,#e8c46a55 1.6px,transparent 2.2px) 0 0/34px 34px,radial-gradient(circle at 29px 29px,#ffffff30 1.2px,transparent 1.8px) 0 0/34px 34px,
+  radial-gradient(120% 90% at 50% 0%,#1f4a3a,#0f241d 75%) fixed}
+.studio-welcome-paper[data-side=left]{left:0;box-shadow:inset -14px 0 0 #d9b25a,inset -15px 0 0 #b98f3a}
+.studio-welcome-paper[data-side=right]{right:0;box-shadow:inset 14px 0 0 #d9b25a,inset 15px 0 0 #b98f3a}
+.studio-welcome[data-leaving] .studio-welcome-paper[data-side=left]{transform:translateX(-104%)}
+.studio-welcome[data-leaving] .studio-welcome-paper[data-side=right]{transform:translateX(104%)}
+.studio-welcome-card{transition:transform .45s cubic-bezier(.5,0,.7,.4),opacity .4s}
+.studio-welcome[data-leaving] .studio-welcome-card{transform:scale(.4) translateY(30%);opacity:0}
+.studio-welcome-snow{transition:opacity .6s}.studio-welcome[data-leaving] .studio-welcome-snow{opacity:0}
+.studio-welcome[data-leaving]{pointer-events:none}
+/* The bar and buttons wait until the flight has landed. */
+.studio[data-intro=wait] .studio-bar,.studio[data-intro=wait] .studio-rail,.studio[data-intro=fly] .studio-bar,.studio[data-intro=fly] .studio-rail{opacity:0;transform:translateY(-8px);pointer-events:none}
+.studio .studio-bar,.studio .studio-rail{transition:opacity .7s ease-out,transform .7s ease-out}
+.studio[data-intro=fly] :is(.studio-note,.studio-hint),.studio[data-intro=wait] :is(.studio-note,.studio-hint){visibility:hidden}
+.studio-sparkle{position:absolute;left:50%;top:46%;width:0;height:0;pointer-events:none;z-index:15}
+.studio-sparkle svg{position:absolute;left:0;top:0;opacity:0;animation:studio-star 1.3s ease-out forwards;filter:drop-shadow(0 0 4px #f3d27acc)}
+.studio-sparkle p{position:absolute;left:0;top:0;margin:0;transform:translate(-50%,-50%);white-space:nowrap;padding:10px 18px;border-radius:30px;
+ background:#fffdf6ee;color:#b8323a;font:italic 600 19px/1.2 Georgia,'Times New Roman',serif;box-shadow:0 10px 30px #0004;animation:studio-hello 1.6s ease-in-out forwards}
+@keyframes studio-star{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}25%{opacity:1}100%{opacity:0;transform:translate(calc(var(--x) - 50%),calc(var(--y) - 50%)) scale(1) rotate(160deg)}}
+@keyframes studio-hello{0%{opacity:0;transform:translate(-50%,-30%) scale(.9)}20%,70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-70%)}}
+.studio-welcome-snow{position:absolute;inset:0;pointer-events:none}
+.studio-welcome-snow span{position:absolute;top:-24px;opacity:.85;transform-origin:center;scale:1.6;animation:studio-snow linear infinite}
+.studio-welcome-card{position:relative;width:min(440px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;border-radius:24px;
+ background:linear-gradient(#fffdf6,#fbf6ea);box-shadow:0 24px 80px #0008,0 0 0 1px #ffffff40;color:#24352b;-webkit-overflow-scrolling:touch}
+.studio-welcome-garland{display:block;width:100%;height:auto;position:sticky;top:0;z-index:1;margin-bottom:-6px;
+ background:linear-gradient(#fffdf6 55%,#fffdf600)}
+.studio-welcome-bauble{animation:studio-sway 3.2s ease-in-out infinite alternate}
+.studio-welcome-body{padding:6px 24px 22px;text-align:center}
+.studio-welcome-kicker{margin:0;color:#b8323a;font:italic 600 15px/1.2 Georgia,'Times New Roman',serif;letter-spacing:.02em}
+.studio-welcome h2{margin:4px 0 8px;font:700 25px/1.15 Georgia,'Times New Roman',serif;color:#1f4a3a}
+.studio-welcome-lede{margin:0 auto;max-width:34em;font-size:14px;line-height:1.5;color:#3c4b41}
+.studio-welcome-gift{display:block;width:104px;margin:10px auto 4px;animation:studio-bob 2.6s ease-in-out infinite alternate}
+.studio-welcome-steps{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px;text-align:left}
+.studio-welcome-steps li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:#f1ede0}
+.studio-welcome-steps b{font-size:14px;color:#1f4a3a}
+.studio-welcome-steps p{margin:2px 0 0;font-size:13px;line-height:1.4;color:#4b584f}
+.studio-welcome-num{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#c8323a;color:white;font-weight:700;font-size:13px;margin-top:1px}
+.studio-welcome-steps li:nth-child(even) .studio-welcome-num{background:#2e7f72}
+.studio-welcome-sign{margin:16px 0 14px;font:italic 15px/1.45 Georgia,'Times New Roman',serif;color:#3c4b41}
+.studio-welcome-sign span{font-size:20px;color:#b8323a}
+.studio .studio-welcome-go{width:100%;height:50px;border-radius:14px;background:#c8323a;color:white;font-size:16px;font-weight:700;box-shadow:0 8px 22px #c8323a55}
+.studio .studio-welcome-go:hover{background:#b02a32}
+@keyframes studio-snow{to{transform:translate(var(--drift),calc(100vh + 48px)) rotate(200deg)}}
+@keyframes studio-sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes studio-bob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+@keyframes studio-welcome-in{from{opacity:0}to{opacity:1}}
+@media (min-width:760px){.studio-welcome-card{width:min(640px,100%)}.studio-welcome-body{padding:6px 36px 28px}.studio-welcome h2{font-size:30px}
+ .studio-welcome-steps{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.studio-welcome,.studio-welcome *,.studio-sparkle *{animation:none!important;transition:none!important}.studio-welcome-snow,.studio-sparkle{display:none}}

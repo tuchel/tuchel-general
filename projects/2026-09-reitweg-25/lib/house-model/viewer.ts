@@ -906,9 +906,10 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    // The wall shaded the floor in the sky and room bakes too, so they are baked again.
    if(moved){renderer.shadowMap.needsUpdate=true;bake?.request();bounce?.request();probes?.request();motionTrace?.invalidate();live?.invalidate();}changed();
   },
-  serviceFrame:(x:number,y:number,z:number,span:number,angle:number,detail=false,label='Cooling study')=>{
+  /** Frames a service layer from above; `fly` > 0 travels there over that many ms instead of cutting. */
+  serviceFrame:(x:number,y:number,z:number,span:number,angle:number,detail=false,label='Cooling study',fly=0)=>{
    leaveEyeLevel();
-   rig.frame({target:new T.Vector3(x,y,z),direction:new T.Vector3(14*Math.sin(angle),detail?6.2:27,14*Math.cos(angle)),span,exterior:false},true);
+   rig.frame({target:new T.Vector3(x,y,z),direction:new T.Vector3(14*Math.sin(angle),detail?6.2:27,14*Math.cos(angle)),span,exterior:false},!fly,fly||undefined);
    canvas.setAttribute('aria-label',label+'. Drag to orbit, pinch or scroll to zoom.');
    fitShadowToView();changed();
   },

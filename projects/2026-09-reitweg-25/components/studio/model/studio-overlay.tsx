@@ -8,6 +8,9 @@ import {fromStudio,toStudio} from '@/lib/house-model/studio-frame';
 import {CUSTOM,STUDIO_CEILING,facts,products,vendors,type Fact,type Link,type Product} from '@/lib/house-model/studio-catalogue';
 import {STUDIO_FLOOR,basket,clampItem,clashes,coverage,decodeLayout,encodeLayout,freeSpot,headroom,kindOf,kinds,loadBought,loadLayout,loadOpen,loadSaved,newId,productOf,saveLayout,sizeOf,startingLayout,storeBought,storeOpen,storeSaved,studioPlan,studioScene,toWall,zoneOf,type Custom,type Item,type Kind,type Saved} from '@/lib/house-model/studio';
 import {WalkJoysticks} from './walk-joysticks';
+import {StudioSparkle,StudioWelcome,welcomeSeen} from './studio-welcome';
+/** The flight down from above the house to the studio after the welcome, in ms. */
+const FLY=2600;
 import './studio.css';
 
 
@@ -233,6 +236,10 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
  const [selected,select]=useState<string|undefined>();
  const [menu,setMenu]=useState<Menu|undefined>();
  const [touch]=useState(()=>window.matchMedia('(pointer: coarse)').matches);
+ const [welcome,setWelcome]=useState(()=>!welcomeSeen());
+ // Behind the welcome the camera waits high over the snowy house; tapping through flies down to the guest wing and lifts
+ // the roof off ('fly'), then the studio's buttons arrive with a burst of stars ('sparkle').
+ const [intro,setIntro]=useState<'wait'|'fly'|'sparkle'|undefined>(()=>welcomeSeen()?undefined:'wait');
  const [eye,setEye]=useState(false),[zones,showZones]=useState(false);
  const [pair,setPair]=useState<string[]>([]),[showing,show]=useState<string|undefined>();
  const [info,setInfo]=useState<string|undefined>(),[addKind,setAddKind]=useState<Kind>('reformer'),[specs,showSpecs]=useState(false),[swapping,setSwapping]=useState(false);
@@ -261,14 +268,20 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
  // The camera: above the wing, the whole floor in view with room for the buttons; or standing in the yoga room.
  useLayoutEffect(()=>{
   // Inside: the whole house, nothing cut away, standing in the yoga room and free to walk.
-  if(eye){viewer.setLevel('exterior');viewer.view('yoga');return;}
-  viewer.setLevel('ground');
+  if(eye&&!intro){viewer.setLevel('exterior');viewer.view('yoga');return;}
   // From the south, the plan's way up: the long wing runs up the screen. The floor sits a little left of the buttons
   // and, on a phone, above the piece's card.
   const tall=window.innerHeight>window.innerWidth*1.1;
-  const [x,z]=fromStudio((X0+X1)/2+.55,(Z0+Z1)/2+(tall?.9:-.2)),[ax,az]=fromStudio(0,1);
-  viewer.serviceFrame(x,.6,z,H*(tall?.95:1.15),Math.atan2(ax,az),false,'Pilates studio');
- },[viewer,eye]);
+  const [x,z]=fromStudio((X0+X1)/2+.55,(Z0+Z1)/2+(tall?.9:-.2)),[ax,az]=fromStudio(0,1),angle=Math.atan2(ax,az),span=H*(tall?.95:1.15);
+  if(intro==='wait'){viewer.setLevel('exterior');viewer.serviceFrame(x,.6,z,span*3.6,angle+.75,false,'Pilates studio');return;}
+  if(intro==='fly'){
+   viewer.setLevel('exterior');viewer.serviceFrame(x,.6,z,span,angle,false,'Pilates studio',FLY);
+   const t=setTimeout(()=>setIntro('sparkle'),FLY);return ()=>clearTimeout(t);
+  }
+  viewer.setLevel('ground');
+  viewer.serviceFrame(x,.6,z,span,angle,false,'Pilates studio');
+  if(intro==='sparkle'){const t=setTimeout(()=>setIntro(undefined),1600);return ()=>clearTimeout(t);}
+ },[viewer,eye,intro]);
 
  const update=(id:string,change:(i:Item)=>Item)=>setItems(list=>list.map(i=>i.id===id?change(i):i));
  const turnBy=(deg:number)=>{if(selected)update(selected,i=>({...i,turn:((i.turn+deg)%360+360)%360}));};
@@ -419,15 +432,17 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
   :marks.tight.has(chosen.id)?{tone:'warn',text:'Tight: little room to work around it'}
   :{tone:'ok',text:'Fits, with room to work around it'}:undefined;
 
- return <div className="studio" ref={layer} data-eye={eye||undefined} data-sheet={sheet||undefined} data-menu={menu}>
+ return <div className="studio" ref={layer} data-intro={intro} data-eye={eye||undefined} data-sheet={sheet||undefined} data-menu={menu}>
   <header className="studio-bar">
    <button className="studio-close" aria-label="Exit studio" title="Exit studio" onClick={onClose}><X size={20}/></button>
-   <div className="studio-title"><b>Pilates Studio</b><small>{name||'This layout'} · {pieces(items.length)}</small></div>
+   <button className="studio-title" title="About this studio" onClick={()=>{setWelcome(true);setEye(false);setIntro('wait');}}><b>Pilates Studio</b><small>{name||'This layout'} · {pieces(items.length)}</small></button>
    <div className="studio-views" role="group" aria-label="View">
     <button aria-pressed={!eye} onClick={()=>setEye(false)} title="From above"><MapIcon size={17}/><span>Above</span></button>
     <button aria-pressed={eye} onClick={()=>setEye(true)} title="Stand inside the yoga room"><Eye size={17}/><span>Inside</span></button>
    </div>
   </header>
+  {welcome&&<StudioWelcome onStart={()=>setIntro(i=>i&&'fly')} onGone={()=>setWelcome(false)}/>}
+  {intro==='sparkle'&&<StudioSparkle/>}
   {note&&<div className="studio-note" role="status">{note}</div>}
   {shownLayout&&<div className="studio-note studio-showing" role="status">Showing “{shownLayout.name}” <button className="studio-pill" onClick={()=>show(undefined)}>Back to mine</button></div>}
 
