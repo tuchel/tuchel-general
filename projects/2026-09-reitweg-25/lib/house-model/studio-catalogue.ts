@@ -9,6 +9,8 @@ export const vendors:Record<string,Vendor>={
  galaxus:{id:'galaxus',name:'Galaxus',where:'Online shop · delivers in Germany',url:'https://www.galaxus.de'},
  manduka:{id:'manduka',name:'Manduka',where:'Maker’s EU online store',url:'https://eu.manduka.com/collections/yoga-mats-pro-series'},
  ikea:{id:'ikea',name:'IKEA',where:'Munich-area stores · home delivery',url:'https://www.ikea.com/de/de/'},
+ smow:{id:'smow',name:'smow',where:'German design shop and USM Haller dealer · free delivery in Germany',url:'https://www.smow.com/home/usm-haller-storage-unit-open.html'},
+ connox:{id:'connox',name:'Connox',where:'German online design shop · String stockist',url:'https://www.connox.com/categories/furniture/shelves/string-shelfsystem-oak.html'},
  local:{id:'local',name:'Local trades',where:'A glazier or garden centre near Bernried',url:''},
 };
 
@@ -18,7 +20,9 @@ export const vendors:Record<string,Vendor>={
 export type Product={id:string;
  /** The maker's or shop's own product photo, shown in Add, Compare and the details sheet (hotlinked; the drawn plan
   * symbol stands in when it does not load). */
- photo?:string;kind:Kind;brand:string;model:string;size:[number,number,number];vendors:string[];url:string;note:string;estimated?:string;standing?:number;
+ photo?:string;
+ /** The surface drawn in 3D where a kind comes in more than one (prop shelves): oak unless white or dark. */
+ finish?:'white'|'dark';kind:Kind;brand:string;model:string;size:[number,number,number];vendors:string[];url:string;note:string;estimated?:string;standing?:number;
  /** What the maker or shop publishes, for the details sheet and the comparisons. A fact left out is not published. */
  facts?:Partial<Record<Fact,string>>;
  /** Spec sheets, guides and videos beyond the maker's page (`url`), and the product's own page at a shop (`shop`). */
@@ -67,7 +71,17 @@ export const products:Product[]=[
  {id:'manduka-pro',photo:'https://eu.manduka.com/cdn/shop/files/111011880-PRO71-CAFFE_02.1.jpg?v=1781856176&width=900',kind:'yogaMat',brand:'Manduka',model:'PRO yoga mat',size:[.66,1.8,.006],vendors:['manduka'],url:'https://eu.manduka.com/products/manduka-pro-yoga-mat',note:'6 mm dense yoga mat.',facts:{weight:'3.4 kg',frame:'PVC, 6 mm; made in Germany; OEKO-TEX certified',warranty:'Lifetime'},shop:{manduka:'https://eu.manduka.com/products/manduka-pro-yoga-mat'}},
  {id:'bb-springboard',photo:'https://checkout.pilates.com/cdn/shop/products/product05_8e9b2aa4-f09a-4717-81af-3de8587cd5ae.jpg?v=1662743538',kind:'springWall',brand:'Balanced Body',model:'Pilates Springboard',size:[.51,.2,1.83],vendors:['sissel'],url:'https://checkout.pilates.com/products/pilates-springboard',note:'Wall-mounted board with springs and bars for standing and mat work.',estimated:'depth from the wall',facts:{frame:'Maple-faced board, maple roll-down bar and footbar',springs:'4: 2 regular, 2 long; 22 hook points',storage:'Screws to the wall studs'},
  links:[bbCatalogue(27),{type:'video',label:'Video',url:'https://player.vimeo.com/video/1187087527'}]},
- {id:'ikea-kallax',photo:'https://www.ikea.com/de/de/images/products/kallax-regal-weiss__0644757_pe702939_s5.jpg',kind:'propShelf',brand:'IKEA',model:'KALLAX shelf, 2 × 4',size:[.77,.39,1.47],vendors:['ikea'],url:'https://www.ikea.com/de/de/p/kallax-regal-weiss-80275887/',note:'Cubbies for rings, balls, blocks and bands.'},
+ {id:'ikea-kallax',finish:'white',photo:'https://www.ikea.com/de/de/images/products/kallax-regal-weiss__0644757_pe702939_s5.jpg',kind:'propShelf',brand:'IKEA',model:'KALLAX shelf, 2 × 4',size:[.77,.39,1.47],vendors:['ikea'],url:'https://www.ikea.com/de/de/p/kallax-regal-weiss-80275887/',note:'Cubbies for rings, balls, blocks and bands.'},
+ {id:'usm-haller-tall',finish:'white',photo:'https://www.smow.com/pics/w414/d39ec525/uh-008-000/usm-haller-aktenregal-m-offen-reinweiss.jpg',kind:'propShelf',brand:'USM Haller',model:'Storage unit, open, 5 high',size:[.78,.38,1.79],vendors:['smow'],url:'https://www.smow.com/home/usm-haller-storage-unit-open.html',shop:{smow:'https://www.smow.com/home/usm-haller-storage-unit-open.html'},
+  note:'Swiss steel modular shelf: five open compartments for rings, balls, blocks and rollers. Grows sideways or upward later.',
+  facts:{frame:'Chrome-plated steel tubes and brass balls; powder-coated steel panels',adjust:'Extends in every direction with more modules',storage:'5 open compartments, 75 cm wide and 35 cm deep'}},
+ {id:'usm-haller-high',finish:'dark',photo:'https://www.smow.com/pics/w414/11f825d5/uh-012-000/usm-haller-highboard-m-offen-graphitschwarz.jpg',kind:'propShelf',brand:'USM Haller',model:'Highboard M, open',size:[.78,.38,1.09],vendors:['smow'],url:'https://smow.com/work/usm-haller-highboard-m-open.html',shop:{smow:'https://smow.com/work/usm-haller-highboard-m-open.html'},
+  note:'Hip-high version: three open compartments, with a top for towels and a speaker.',
+  facts:{frame:'Chrome-plated steel tubes and brass balls; powder-coated steel panels',adjust:'Extends in every direction with more modules',storage:'3 open compartments, 75 cm wide and 35 cm deep'}},
+ {id:'string-floor-oak',photo:'https://media.fds.fi/product_image/7830-05-3_landscape.jpg',kind:'propShelf',brand:'String',model:'String System, oak, floor-standing',size:[.8,.3,2],vendors:['connox'],url:'https://www.stringfurniture.com/en-la/series/system/shelves',estimated:'overall width (78 cm shelves between the panels)',
+  shop:{connox:'https://www.connox.com/de/products/string-regalboden-78-x-30-cm-3er-set'},
+  note:'Swedish shelving: two 200 cm steel floor panels with oak shelves, set at any heights. Screws to the floor.',
+  facts:{frame:'Powder-coated steel floor panels, 200 × 30 cm; oak-veneer shelves 78 × 30 cm',user:'150 kg per pair of panels',adjust:'Shelves hook in at any of the panel’s rungs',comes:'Panels and shelves sold separately: 2 panels, 3-shelf packs'}},
  {id:'studio-mirror',kind:'mirror',brand:'Made to measure',model:'Studio mirror',size:[1.8,.05,1.9],vendors:['local'],url:'',note:'Safety-backed mirror glass on the wall; any size.'},
  {id:'plant',kind:'plant',brand:'Garden centre',model:'Large plant',size:[.5,.5,1.5],vendors:['local'],url:'',note:'An olive tree or fig in a planter.'},
 ];
