@@ -14,7 +14,8 @@ const FLY=2600;
 import './studio.css';
 
 
-type Props={viewer:HouseViewer;level:Level;onClose:()=>void};
+/** `onSnowing`: snow falls during the fly-in and stops for editing (it still lies, by the Christmas date). */
+type Props={viewer:HouseViewer;level:Level;onClose:()=>void;onSnowing:(on:boolean)=>void};
 type Menu='plan'|'shop'|'layouts'|'add';
 type Marks={hit:Set<string>;tight:Set<string>};
 const [X0,Z0,X1,Z1]=studioPlan.bounds,W=X1-X0,H=Z1-Z0;
@@ -216,7 +217,7 @@ const snap=(v:number)=>Math.round(v*20)/20;
 const ray=new Raycaster(),ndc=new Vector2(),floorPlane=new Plane(new Vector3(0,1,0),-STUDIO_FLOOR),onFloor=new Vector3();
 type Drag={id:string;mode:'move'|'turn';dx:number;dz:number;moved:boolean;from:'plan'|'room';x0:number;y0:number};
 
-export default function StudioOverlay({viewer,level,onClose}:Props){
+export default function StudioOverlay({viewer,level,onClose,onSnowing}:Props){
  // A layout in the link (`?pilates=<code>`) opens in place of the working one, which is kept as a saved layout.
  const [start]=useState(()=>{
   const code=new URLSearchParams(window.location.search).get('pilates'),shared=code?decodeLayout(code):undefined;
@@ -265,6 +266,9 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
  useEffect(()=>{storeOpen(open);},[open]);
  useLayoutEffect(()=>{viewer.studioWall(shownOpen);},[viewer,shownOpen]);
  useEffect(()=>{if(!note)return;const t=setTimeout(()=>setNote(undefined),7000);return ()=>clearTimeout(t);},[note]);
+ // Snow falls through the welcome and the fly-in, then stops while she edits.
+ // eslint-disable-next-line react-hooks/exhaustive-deps
+ useEffect(()=>{onSnowing(!!intro);},[!!intro]);
  // Christmas snow lies and falls round the open floor while the studio is up.
  useEffect(()=>{viewer.snowInCutaway(true);return ()=>viewer.snowInCutaway(false);},[viewer]);
  // The camera: above the wing, the whole floor in view with room for the buttons; or standing in the yoga room.
