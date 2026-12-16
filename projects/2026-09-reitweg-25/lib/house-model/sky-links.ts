@@ -15,8 +15,8 @@ export function createLinker(positions:Float32Array,batch:Uint16Array,grid:LinkG
  const corners=indices??Uint32Array.from(batch,(_,i)=>i);
  const {min,cell,nx,ny,nz}=grid,ray=new T.Ray(),axes=[new T.Vector3(1,0,0),new T.Vector3(0,1,0),new T.Vector3(0,0,1)];
  /** Grid order: x fastest, then z, then y, as the sky volume's layers. `cover`: filled with what stands over the grid
-  * (coverSize), from the same triangles. */
- return (visible:Uint8Array,cover?:Uint8Array)=>{
+  * (coverSize), from the same triangles, or from those `coverVisible` names (the whole house while a floor is cut away). */
+ return (visible:Uint8Array,cover?:Uint8Array,coverVisible=visible)=>{
   const keep=visibleIndices(corners,batch,visible,0,panes);
   const geometry=(index:Uint32Array)=>{
    const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(positions,3));g.setIndex(new T.BufferAttribute(index,1));return g;
@@ -35,12 +35,14 @@ export function createLinker(positions:Float32Array,batch:Uint16Array,grid:LinkG
    links[k]=bits;
   }
   if(cover){
-   const glass=visibleIndices(corners,batch,visible,panes);
+   const over=coverVisible===visible?keep:visibleIndices(corners,batch,coverVisible,0,panes);
+   const roofs=over===keep?bvh:over.length?new MeshBVH(geometry(over),{strategy:SAH}):undefined;
+   const glass=visibleIndices(corners,batch,coverVisible,panes);
    const glazing=glass.length?new MeshBVH(geometry(glass)):undefined;
    const top=min[1]+ny*cell,down=new T.Vector3(0,-1,0);ray.direction.copy(down);
    for(let j=0;j<=nz;j++)for(let i=0;i<(nx+1)*2;i++)for(let c=0;c<2;c++){
     ray.origin.set(min[0]+(i+.5)*COVER.cell,top+1,min[2]+(j*2+c+.5)*COVER.cell);
-    const y=Math.max(bvh.raycastFirst(ray,T.DoubleSide,0,ny*cell+1)?.point.y??min[1],glazing?.raycastFirst(ray,T.DoubleSide,0,ny*cell+1)?.point.y??min[1]);
+    const y=Math.max(roofs?.raycastFirst(ray,T.DoubleSide,0,ny*cell+1)?.point.y??min[1],glazing?.raycastFirst(ray,T.DoubleSide,0,ny*cell+1)?.point.y??min[1]);
     cover[(j*(nx+1)*2+i)*4+c]=Math.round(T.MathUtils.clamp((y-min[1])/(ny*cell),0,1)*255);
    }
   }

@@ -237,6 +237,9 @@ export function bakeSkyVisibility(renderer:T.WebGLRenderer,occluders:T.Mesh[],re
  type Entry={key:string;reach?:Uint8Array;complete:boolean;atlas?:Uint16Array;save?:boolean};
  const cache:(Entry|undefined)[]=[];
  let current:Entry|undefined,geometryKey='',linkedLate=false;
+ // What stands over the grid for the snow (COVER) is the whole house's, even while a floor is cut away: the visibility
+ // last seen from outside stands in for the roofs the cut hides.
+ let outdoors=true;const outside=new WeakMap<T.Object3D,boolean>();
  const install=(entry:Entry)=>{
   if(entry.reach){links.image.data=entry.reach;links.needsUpdate=true;}
   uniforms.uSkyLinked.value=entry.reach?1:0;
@@ -280,12 +283,16 @@ export function bakeSkyVisibility(renderer:T.WebGLRenderer,occluders:T.Mesh[],re
    };
   }
   const visible=Uint8Array.from(linked,o=>shown(o)?1:0);
-  linker.postMessage({kind:'visible',visible,job:++job});
+  if(outdoors)linked.forEach((o,i)=>outside.set(o,!!visible[i]));
+  const cover=outdoors?undefined:Uint8Array.from(linked,(o,i)=>outside.get(o)??!!visible[i]?1:0);
+  linker.postMessage({kind:'visible',visible,cover,job:++job});
  };
  return {
   probes:nx*ny*nz,
   /** The uniforms that read the height standing over a point from the links' last layer (sky-links.ts, COVER). */
   cover:{uSkyReach:uniforms.uSkyReach,uSkyMin:uniforms.uSkyMin,uSkyGrid:uniforms.uSkyGrid,uSkyCell:uniforms.uSkyCell,uSkyLinked:uniforms.uSkyLinked},
+  /** Whether the house is seen whole (not cut away at a floor); set before `request`. */
+  set outdoors(v:boolean){outdoors=v;},
   request:()=>{
    const all=[...occluders,...panes];
    const revision=all.map(o=>{
