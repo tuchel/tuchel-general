@@ -26,6 +26,8 @@ type Panel='views'|'floor'|'changes'|'light'|'more';
 const panelTitles:Record<Panel,string>={views:'Views',floor:'Floor',changes:'Renovations',light:'Light',more:'More'};
 /** A June morning: the sun in the east, over the east lawn. */
 const START={day:initialSunStudy.day,minutes:initialSunStudy.minutes};
+/** 12:30, when the studio opens. */
+const STUDIO_MIDDAY=750;
 /** Snow mode can be asked for in the address, ?snow=on; out of season it opens on `SNOW_DAY`, the 15th of January. */
 const SNOW_DAY=15,asksForSnow=()=>typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('snow')==='on';
 /** Rain mode likewise, ?rain=on, on whatever date. */
@@ -176,7 +178,15 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  useEffect(()=>{if(ready)api.current?.setSims(!cooling&&sims);},[ready,sims,cooling]);
  useEffect(()=>{if(ready)api.current?.setSnowing(!cooling&&snowing);},[ready,snowing,cooling]);
  useEffect(()=>{if(ready)api.current?.setRaining(!cooling&&raining);},[ready,raining,cooling]);
- useEffect(()=>{if(ready&&askedStudio.current&&api.current){askedStudio.current=false;setStudio(api.current);}},[ready]);
+ // The studio opens on Christmas Day at midday: snow on the ground, the garlands up, full daylight.
+ const openStudio=()=>{
+  summer.current=undefined;bernried.clear();
+  setWorld({mode:'christmas',fire:Date.now(),lines:false});setSnowing(true);setRaining(false);
+  setSun({day:scenes.christmas.day,minutes:STUDIO_MIDDAY});
+  setStudio(api.current);
+ };
+ // eslint-disable-next-line react-hooks/exhaustive-deps
+ useEffect(()=>{if(ready&&askedStudio.current&&api.current){askedStudio.current=false;openStudio();}},[ready]);
  // Extreme's path tracing waits while a panel or the About dialog is open, so menus stay quick.
  useEffect(()=>{if(ready)api.current?.setInterface(!!panel||about);},[ready,panel,about]);
  useEffect(()=>{
@@ -284,7 +294,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
      <SceneControls world={world} choose={chooseScene} error={bernried.error} day={sun.day} dark={reading.elevation< -5} planets={planets}
       lines={()=>setWorld(prev=>({...prev,lines:!prev.lines}))} visit={v=>{chooseView(v);setPanel(null);}} fire={fire}
       sound={capture.sound} onSound={()=>void api.current?.captures?.sound(!capture.sound)}/></>}
-    {panel==='more'&&<MorePanel onStudio={ready&&!busy?()=>{setPanel(null);setRegion(null);setStudio(api.current);}:undefined} onCooling={ready&&!busy?()=>{setPanel(null);setRegion(null);setCooling(api.current);}:undefined} onInspect={ready&&!busy?()=>{setPanel(null);setRegion(null);setInspecting(api.current);}:undefined} quality={quality} detected={detected} computer={computer} onQuality={chooseQuality} smooth={smooth} onSmooth={quality==='extreme'&&computer?chooseSmooth:undefined} capture={capture} heavy={tiers[quality].photographic} eyeLevel={!!place} clouds={!liveMode&&tiers[quality].clouds?clouds:undefined} onClouds={setClouds} neighbors={neighbors} onNeighbors={setNeighbors} sims={sims} onSims={setSims}
+    {panel==='more'&&<MorePanel onStudio={ready&&!busy?()=>{setPanel(null);setRegion(null);openStudio();}:undefined} onCooling={ready&&!busy?()=>{setPanel(null);setRegion(null);setCooling(api.current);}:undefined} onInspect={ready&&!busy?()=>{setPanel(null);setRegion(null);setInspecting(api.current);}:undefined} quality={quality} detected={detected} computer={computer} onQuality={chooseQuality} smooth={smooth} onSmooth={quality==='extreme'&&computer?chooseSmooth:undefined} capture={capture} heavy={tiers[quality].photographic} eyeLevel={!!place} clouds={!liveMode&&tiers[quality].clouds?clouds:undefined} onClouds={setClouds} neighbors={neighbors} onNeighbors={setNeighbors} sims={sims} onSims={setSims}
      onSave={limit=>{setPanel(null);void api.current?.saveImage(limit);}} onPhotograph={pano=>{setPanel(null);void api.current?.captures?.photograph(pano);}} onFilm={()=>{setPanel(null);if(place)chooseView('courtyard');api.current?.captures?.film();}}
      onExport={()=>{setPanel(null);void api.current?.captures?.exportModel();}} onBreeze={on=>api.current?.captures?.breeze(on)} onSound={on=>void api.current?.captures?.sound(on)} onAbout={()=>{setPanel(null);setAbout(true);}}/>}
    </section>}
