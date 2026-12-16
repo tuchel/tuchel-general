@@ -224,8 +224,16 @@ body:has(.house-model-page) .topbar{display:none!important}
     Reserve up to 64px above for the status bar and the rest below for the toolbar. */
  .model-canvas{
   --extra:clamp(0px,calc(var(--phone-height,100dvh) - 100dvh),40dvh);
-  position:fixed;top:max(-64px,calc(var(--extra) / -2));bottom:auto;height:calc(100dvh + var(--extra))
+  position:fixed;top:max(-64px,calc(var(--extra) / -2));bottom:auto;height:calc(100dvh + var(--extra));
+  /* Safari 26+ paints its bars solid in the colour of a fixed layer touching the screen edge. A hidden layer is
+     skipped, so the bars stay see-through; the canvas inside stays visible. */
+  visibility:hidden
  }
+ .model-canvas>*{visibility:visible}
+ /* The page shell was that fixed layer (#dfe5e1 bands). Keep it see-through; its children take the touches. */
+ .house-model-page{background:transparent;pointer-events:none}
+ .house-model-page>*{pointer-events:auto}
+ html:has(.house-model-page),body:has(.house-model-page){background:#dfe5e1}
  .model-top{top:calc(12px + env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));gap:8px}
  .model-back{display:grid}
  .model-caption{max-width:none;flex:1;min-width:0;padding:9px 12px 10px;font-size:12px}
