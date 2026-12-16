@@ -94,7 +94,7 @@
 .studio .studio-chips button{height:30px;padding:0 11px;font-size:12.5px;background:#ffffffb0;min-width:0;white-space:nowrap}
 .studio-carousel{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 10px;margin:0 -10px;padding:2px 10px 2px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .studio-card{flex:none;width:172px;scroll-snap-align:start;display:flex;flex-direction:column;background:white;border-radius:16px;padding:6px;box-shadow:0 1px 4px #18271e18}
-.studio .studio-card-look{position:relative;flex-direction:column;align-items:stretch;text-align:left;height:auto;border-radius:12px;gap:1px;line-height:1.25;padding:0}
+.studio .studio-card-look{position:relative;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;height:auto;border-radius:12px;gap:1px;line-height:1.25;padding:0}
 .studio .studio-card-look:hover{background:transparent}
 .studio-card-look .studio-photo{margin-bottom:5px;aspect-ratio:3/2}
 .studio-card-look b{font-size:13px;line-height:1.2}

@@ -160,7 +160,7 @@ function reformer(g:T.Group,p:Palette,L=2.41){
  box(g,0,top,half-.15,.58,.035,.24,p.pad);
  for(const s of [-1,1]){box(g,s*.33,top-.1,-half+.04,.04,.62,.04,p.steel);ball(g,s*.33,top+.5,-half+.07,.035,p.pad);}
 }
-const builders:Record<Kind,(g:T.Group,p:Palette)=>void>={
+const builders:Record<Kind,(g:T.Group,p:Palette,product:Product)=>void>={
  reformer:(g,p)=>reformer(g,p),
  towerReformer:(g,p)=>{reformer(g,p);const z=-1.17;
   for(const x of [-.33,.33])box(g,x,0,z,.06,2.05,.06,p.steel);box(g,0,2.0,z,.72,.05,.06,p.steel);
@@ -190,7 +190,8 @@ const builders:Record<Kind,(g:T.Group,p:Palette)=>void>={
   rod(g,[-.55,1.2,-.05],[-.55,1.,.15],.018,p.steel);rod(g,[.55,1.2,-.05],[.55,1.,.15],.018,p.steel);rod(g,[-.55,1.,.15],[.55,1.,.15],.028,p.pad);
   for(const s of [-1,1])rod(g,[s*.35,1.8,-.06],[s*.35,.9,-.04],.012,p.springs[3]);box(g,0,0,.05,1.2,.02,.3,p.mat);},
  mirror:(g,p)=>{box(g,0,.05,0,1.8,1.9,.03,p.oak);box(g,0,.09,.012,1.72,1.82,.012,p.mirror);},
- propShelf:(g,p)=>{for(const x of [-.6,.6])box(g,x,0,0,.03,1.6,.4,p.oak);for(const y of [0,.4,.8,1.2,1.57])box(g,0,y,0,1.2,.03,.4,p.oak);
+ propShelf:(g,p,product)=>{const shelf=product.finish==='white'?p.white:product.finish==='dark'?p.pad:p.oak;
+  for(const x of [-.6,.6])box(g,x,0,0,.03,1.6,.4,shelf);for(const y of [0,.4,.8,1.2,1.57])box(g,0,y,0,1.2,.03,.4,shelf);
   ball(g,-.35,.6,0,.18,p.yoga);ball(g,.1,.53,0,.1,p.springs[3]);ball(g,.3,.53,0,.1,p.springs[3]);
   for(let i=0;i<4;i++)box(g,-.4+i*.12,.83,0,.1,.15,.23,p.maple);
   const ring=new T.Mesh(new T.TorusGeometry(.17,.02,8,24),p.pad);ring.position.set(.3,1.4,0);g.add(ring);
@@ -217,7 +218,7 @@ export function studioScene(){
     const kind=kindOf(item),key=item.product;
     let m=made.get(item.id);
     if(m&&m.key!==key){group.remove(m.node);m=undefined;}
-    if(!m){const node=new T.Group(),inner=new T.Group();node.name='studio-'+item.product;node.userData.studioId=item.id;builders[kind](inner,p);node.add(inner);group.add(node);m={key,node};made.set(item.id,m);}
+    if(!m){const node=new T.Group(),inner=new T.Group();node.name='studio-'+item.product;node.userData.studioId=item.id;builders[kind](inner,p,productOf(item));node.add(inner);group.add(node);m={key,node};made.set(item.id,m);}
     // Drawn at the kind's size, then scaled to the product's (or Bianca's own) measurements.
     const [w,d,h]=sizeOf(item),[bw,bd,bh]=kinds[kind].size;m.node.children[0].scale.set(w/bw,h/bh,d/bd);
     place(m.node,item.x,item.z,item.turn);
