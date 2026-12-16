@@ -227,3 +227,4 @@ a.studio-doc:hover{background:#e4ebe1}
 @media(min-width:701px){.studio-carousel[data-specs]{grid-auto-columns:196px}}
 .studio .studio-wall-button[aria-pressed=true]{background:#24352b;color:white;border-color:#24352b}
 .studio-wall-gone{position:absolute;inset:13px;pointer-events:none;background:linear-gradient(135deg,transparent 46%,currentColor 46%,currentColor 54%,transparent 54%)}
+.studio .studio-sticks{z-index:auto;bottom:var(--bottom);left:var(--left);right:auto}
