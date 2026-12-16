@@ -265,6 +265,8 @@ export default function StudioOverlay({viewer,level,onClose}:Props){
  useEffect(()=>{storeOpen(open);},[open]);
  useLayoutEffect(()=>{viewer.studioWall(shownOpen);},[viewer,shownOpen]);
  useEffect(()=>{if(!note)return;const t=setTimeout(()=>setNote(undefined),7000);return ()=>clearTimeout(t);},[note]);
+ // Christmas snow lies and falls round the open floor while the studio is up.
+ useEffect(()=>{viewer.snowInCutaway(true);return ()=>viewer.snowInCutaway(false);},[viewer]);
  // The camera: above the wing, the whole floor in view with room for the buttons; or standing in the yoga room.
  useLayoutEffect(()=>{
   // Inside: the whole house, nothing cut away, standing in the yoga room and free to walk.
