@@ -115,7 +115,7 @@ export function TuchelIndicator({ mode, scenario = HELD_SCENARIO, onPrice }: { m
         learn: low.mean !== undefined && sellMean !== undefined
           ? `Scores under 25 were followed by a mean ${pct(low.mean)} move in the close over ${HORIZON} trading days (${low.complete} days); the ${sells.length} scores above 55 by ${pct(sellMean)}.`
           : `The score has ranged from ${n0(Math.min(...READINGS.map((r) => r.score)))} to ${n0(high.score)} over ${READINGS.length} trading days.`,
-        scrutinize: `At mood ${n0(next.mood)} no next close from $${RANGE.lo} to $${RANGE.hi} takes the score outside ${n0(curve[0].score)} to ${n0(curve[curve.length - 1].score)}; two of the three credit readings are percentiles, which flatten near 100. The gauge has read ${side(LATEST)} since ${day(runStart.date)}.`,
+        scrutinize: `At mood ${n0(next.mood)} no next close from $${RANGE.lo} to $${RANGE.hi} takes the score outside ${n0(curve[0].score)} to ${n0(curve[curve.length - 1].score)}; the gauge has read ${side(LATEST)} since ${day(runStart.date)}.`,
       }}
       note={`Not investment advice. The what-if adds one hypothetical day and ranks it as a real one would be; analyst targets, the market's target premium and the latest quarter's revenue are held. The grey line is the score under the formula used until Dec 17, 2026, before the share of targets below the price joined execution credit. Past readings never change; the first is trading day ${WARMUP + 1}. Bands are CNN's for its index, applied to the score. The map's path darkens with time, as along the history's axis.`}
       keyItems={[
