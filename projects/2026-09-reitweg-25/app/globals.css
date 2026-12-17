@@ -217,6 +217,19 @@ body:has(.house-model-page) .topbar{display:none!important}
 .model-about li{margin:6px 0}
 .model-about .button-row{display:flex;gap:18px;margin-bottom:18px}
 @media(prefers-reduced-motion:reduce){.model-loading svg,.model-snow[aria-pressed="true"] svg{animation:none}.model-compass span{transition:none}}
+/* iPhone Safari keeps its status bar and toolbar solid over a page that never scrolls (tested on James's iPhone,
+   Dec 2026: only a page taller than the screen showed through). So there the model is a page of its own: the canvas
+   is a block --bars-runway taller than the screen, scrolled down by that runway on load (house-model.tsx), and every
+   control is fixed to the screen as before. html takes a sky colour for a bar Safari still paints solid. */
+html[data-bars="scroll"],html[data-bars="scroll"] body{background:#a3b4b8}
+html[data-bars="scroll"] body{min-height:calc(var(--bars-runway) + var(--bars-screen))}
+@media(max-width:767px),(max-width:950px) and (max-height:500px){
+ html[data-bars="scroll"] .house-model-page{position:absolute;top:0;bottom:auto;height:calc(var(--bars-runway) + var(--bars-screen));background:transparent}
+ html[data-bars="scroll"] .model-stage{overflow:visible}
+ html[data-bars="scroll"] .model-canvas{position:absolute;inset:0;height:auto}
+ html[data-bars="scroll"] .model-stage>:not(.model-canvas){position:fixed}
+ html[data-bars="scroll"] .model-stage *{overscroll-behavior:contain}
+}
 @media(max-width:767px),(max-width:950px) and (max-height:500px){
  body:has(.house-model-page) .studio-sidebar{display:none!important}
  .house-model-page{left:0;z-index:80;height:100dvh;bottom:auto}
@@ -224,16 +237,8 @@ body:has(.house-model-page) .topbar{display:none!important}
     Reserve up to 64px above for the status bar and the rest below for the toolbar. */
  .model-canvas{
   --extra:clamp(0px,calc(var(--phone-height,100dvh) - 100dvh),40dvh);
-  position:fixed;top:max(-64px,calc(var(--extra) / -2));bottom:auto;height:calc(100dvh + var(--extra));
-  /* Safari 26+ paints its bars solid in the colour of a fixed layer touching the screen edge. A hidden layer is
-     skipped, so the bars stay see-through; the canvas inside stays visible. */
-  visibility:hidden
+  position:fixed;top:max(-64px,calc(var(--extra) / -2));bottom:auto;height:calc(100dvh + var(--extra))
  }
- .model-canvas>*{visibility:visible}
- /* The page shell was that fixed layer (#dfe5e1 bands). Keep it see-through; its children take the touches. */
- .house-model-page{background:transparent;pointer-events:none}
- .house-model-page>*{pointer-events:auto}
- html:has(.house-model-page),body:has(.house-model-page){background:#dfe5e1}
  .model-top{top:calc(12px + env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));gap:8px}
  .model-back{display:grid}
  .model-caption{max-width:none;flex:1;min-width:0;padding:9px 12px 10px;font-size:12px}
