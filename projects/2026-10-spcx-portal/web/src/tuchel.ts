@@ -2,19 +2,26 @@
  * The Tuchel Indicator: how much credit the market gives SpaceX's results, set against the
  * market's own mood. Both run 0–100; the score is their mean, read on CNN's Fear & Greed bands.
  *
- * Execution credit is the mean of two percentile ranks, each against every trading day
- * since the IPO up to that day (so a past reading never changes when new days arrive):
- *   1. price ÷ the median analyst target in force,
- *   2. SPCX ÷ the Nasdaq-100 (the move that is SpaceX's own).
+ * Execution credit is the mean of three readings:
+ *   1. the price's position among analyst targets: the share of targets in force that sit below the
+ *      close once each is marked down by the market-wide target premium (FactSet's bottom-up S&P 500
+ *      target over the index). 50 means SPCX is priced against its targets as the market is against
+ *      its own. This is a level, not a rank against SPCX's past, so it carries the outlook forward;
+ *   2. price ÷ the median analyst target in force, as a percentile rank;
+ *   3. SPCX ÷ the Nasdaq-100 (the move that is SpaceX's own), as a percentile rank.
+ * Each rank is against every trading day since the IPO up to that day, and the position has no
+ * window at all, so a past reading never changes when new days arrive.
  * Price ÷ the latest reported quarter's revenue (the run-rate sales multiple) is ranked and shown
  * but not averaged: it steps down for good at each revenue jump, so it acted as a quarter flag
  * that held credit down (method audit, 2026-12-08; see notes/sources.md).
  * Market mood is the CNN Fear & Greed Index as published.
  *
  * The formula is fixed. Do not tune weights, bands, or inputs to past prices.
+ * It last changed on Dec 17, 2026, when the position reading was added, and by James's decision that day
+ * it is not reopened until the Q4 2026 and Q1 2027 results have both been reported (notes/sources.md).
  */
 import { FIRMS, PRICES, QUARTERS } from './data.ts';
-import { MARKET, SHARES } from './sentiment.ts';
+import { MARKET, PREMIUM, SHARES } from './sentiment.ts';
 import { median } from './targets.ts';
 
 /** Trading days of history a percentile needs before the first reading. */
@@ -58,6 +65,17 @@ function targets(date: string) {
   });
 }
 
+/** Share of targets below `close` once each is divided by 1 + premium; ties count half. 0–100. */
+function position(close: number, ts: number[], premium: number): number {
+  const v = close * (1 + premium);
+  let below = 0;
+  let equal = 0;
+  for (const x of ts) { if (x < v) below++; else if (x === v) equal++; }
+  return (100 * (below + equal / 2)) / ts.length;
+}
+/** The market-wide target premium in force on a day: the latest weekly figure dated on or before it. */
+const premiumOn = (date: string) => PREMIUM.filter((w) => w.date <= date).at(-1)?.premium;
+
 export type Part = { value: number; rank: number };
 export type Reading = {
   date: string;
@@ -66,6 +84,10 @@ export type Reading = {
   mood: number;
   score: number;
   verdict: (typeof BANDS)[number];
+  /** The score under the two-rank credit in use before the position reading was added. */
+  was: { credit: number; score: number };
+  /** Position among targets: `value` is the price at which it would read 50; `premium` the market's. */
+  position: Part & { premium: number; below: number };
   /** Price ÷ median target; SPCX ÷ Nasdaq-100; market value ÷ (latest quarter × 4). */
   target: Part & { median: number; firms: number };
   relative: Part;
@@ -82,20 +104,24 @@ const days = PRICES.filter((p) => !p.intraday && market.has(p.date)).map((p) => 
   const ts = targets(p.date);
   const q = reported(p.date);
   const med = ts.length ? median(ts) : NaN;
-  return { ...p, m, med, firms: ts.length, q, toTarget: p.close / med, rel: p.close / m.ndx, perSales: p.close / q.revenue };
+  return { ...p, m, ts, med, firms: ts.length, q, premium: premiumOn(p.date), toTarget: p.close / med, rel: p.close / m.ndx, perSales: p.close / q.revenue };
 }).filter((d) => Number.isFinite(d.toTarget));
 
 export const READINGS: Reading[] = days.flatMap((d, i) => {
-  if (i < WARMUP) return [];
+  if (i < WARMUP || d.premium === undefined) return [];
   const upTo = days.slice(0, i + 1);
   const target = rank(upTo.map((x) => x.toTarget));
   const relative = rank(upTo.map((x) => x.rel));
   const sales = rank(upTo.map((x) => x.perSales));
-  const credit = (target + relative) / 2;
+  const pos = position(d.close, d.ts, d.premium);
+  const credit = (pos + target + relative) / 3;
   const score = (credit + d.m.mood) / 2;
+  const was = (target + relative) / 2;
   const later = days[i + HORIZON];
   return [{
     date: d.date, close: d.close, credit, mood: d.m.mood, score, verdict: verdict(score),
+    was: { credit: was, score: (was + d.m.mood) / 2 },
+    position: { value: d.med / (1 + d.premium), rank: pos, premium: d.premium, below: d.ts.filter((x) => x < d.close * (1 + d.premium!)).length },
     target: { value: d.toTarget, rank: target, median: d.med, firms: d.firms },
     relative: { value: d.rel, rank: relative },
     sales: { value: (d.close * SHARES.count) / (d.q.revenue * 4e6), rank: sales, quarter: d.q.label },
@@ -119,21 +145,22 @@ export const RECORD = BANDS.map((b) => {
 
 /** The latest day's inputs, which a what-if holds unless the reader moves them. */
 const lastDay = days[days.length - 1];
-export const HELD = { ndx: lastDay.m.ndx, median: lastDay.med, quarter: lastDay.q.label };
+export const HELD = { ndx: lastDay.m.ndx, median: lastDay.med, quarter: lastDay.q.label, premium: lastDay.premium! };
 const series = { target: days.map((d) => d.toTarget), relative: days.map((d) => d.rel), sales: days.map((d) => d.perSales) };
 
-export type WhatIf = { close: number; target: number; relative: number; sales: number; credit: number; mood: number; score: number };
+export type WhatIf = { close: number; position: number; target: number; relative: number; sales: number; credit: number; mood: number; score: number; was: number };
 /**
  * A hypothetical next trading day, ranked exactly as a real one would be: against every day so far
- * plus itself. Analyst targets and the latest quarter's revenue are held; the Nasdaq-100 and the
+ * plus itself. Analyst targets, the market's target premium and the latest quarter's revenue are held; the Nasdaq-100 and the
  * mood are whatever the reader sets. Nothing here changes a past reading.
  */
 export function whatIf(close: number, mood: number, ndx: number): WhatIf {
   const target = rank([...series.target, close / lastDay.med]);
   const relative = rank([...series.relative, close / ndx]);
   const sales = rank([...series.sales, close / lastDay.q.revenue]);
-  const credit = (target + relative) / 2;
-  return { close, target, relative, sales, credit, mood, score: (credit + mood) / 2 };
+  const pos = position(close, lastDay.ts, lastDay.premium!);
+  const credit = (pos + target + relative) / 3;
+  return { close, position: pos, target, relative, sales, credit, mood, score: (credit + mood) / 2, was: ((target + relative) / 2 + mood) / 2 };
 }
 
 /** The next weekday after a date (exchange holidays aside), for placing the what-if on the time axis. */

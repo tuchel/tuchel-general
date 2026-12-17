@@ -12,9 +12,10 @@ import {
   AxisX, AxisY, Bars, Dots, Figure, Line, Rules, Texts, c, d3,
   type Bar, type Dot, type Label, type RenderMode, type Rule, type Tip,
 } from '../../../../shared/charts/src/index.ts';
-import { PRICES, QUARTERS } from './data.ts';
+import { PRICES, Q1_27_GUIDE, QUARTERS } from './data.ts';
 import { BANDS, HELD, HORIZON, LATEST, READINGS, RECORD, WARMUP, moodName, nextSession, verdict, whatIf, type Reading, type WhatIf } from './tuchel.ts';
 import { MARKET_SRC, SHARES } from './sentiment.ts';
+import { CONSENSUS, OUTLOOK_SRC, SINCE_RESULTS, closeOn } from './outlook.ts';
 
 const t = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
 const day = (iso: string) => new Date(t(iso)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
@@ -61,7 +62,7 @@ export const curveFor = (mood: number, ndx: number) =>
 /** A flat close with mood and the Nasdaq-100 held is the latest reading itself, so the default circle sits exactly on it. */
 const nextAt = (price: number, mood: number, ndx: number): WhatIf =>
   price === BASE && mood === LATEST.mood && ndx === HELD.ndx
-    ? { close: BASE, target: LATEST.target.rank, relative: LATEST.relative.rank, sales: LATEST.sales.rank, credit: LATEST.credit, mood: LATEST.mood, score: LATEST.score }
+    ? { close: BASE, position: LATEST.position.rank, was: LATEST.was.score, target: LATEST.target.rank, relative: LATEST.relative.rank, sales: LATEST.sales.rank, credit: LATEST.credit, mood: LATEST.mood, score: LATEST.score }
     : whatIf(price, mood, ndx);
 const HELD_SCENARIO: Scenario = { next: nextAt(BASE, LATEST.mood, HELD.ndx), curve: curveFor(LATEST.mood, HELD.ndx), ndx: HELD.ndx };
 /** The price on the curve whose value is nearest `v`; ties go to the price nearest the current one. */
@@ -108,17 +109,18 @@ export function TuchelIndicator({ mode, scenario = HELD_SCENARIO, onPrice }: { m
         `, ${LATEST.verdict.label.toLowerCase()}: execution credit `, { value: LATEST.credit, format: n0, from: 50 },
         ', market mood ', { value: LATEST.mood, format: n0, from: 50 },
       ]}
-      dek={`Execution credit is how richly SPCX is priced against analyst targets and the Nasdaq-100, as a percentile of every day since the IPO. Market mood is the CNN Fear & Greed Index. Both run 0 to 100; the score is their mean. Daily, ${day(first.date)} to ${day(LATEST.date)}, 2026, with a what-if next close.`}
+      dek={`Execution credit is how richly SPCX is priced: where the price sits among analyst targets, and how high it stands against those targets and the Nasdaq-100 compared with every day since the IPO. Market mood is the CNN Fear & Greed Index. Both run 0 to 100; the score is their mean. Daily, ${day(first.date)} to ${day(LATEST.date)}, 2026, with a what-if next close.`}
       takeaways={{
         look: `The ringed point past ${day(LATEST.date)}: a close of ${usd(next.close)} would read ${n0(next.score)}, ${nv.label.toLowerCase()}, against ${n0(LATEST.score)} today; the highest score so far was ${n0(high.score)} on ${day(high.date)}.`,
         learn: low.mean !== undefined && sellMean !== undefined
           ? `Scores under 25 were followed by a mean ${pct(low.mean)} move in the close over ${HORIZON} trading days (${low.complete} days); the ${sells.length} scores above 55 by ${pct(sellMean)}.`
           : `The score has ranged from ${n0(Math.min(...READINGS.map((r) => r.score)))} to ${n0(high.score)} over ${READINGS.length} trading days.`,
-        scrutinize: `At mood ${n0(next.mood)} no next close takes the score outside ${n0(curve[0].score)} to ${n0(curve[curve.length - 1].score)}, because credit is a percentile capped at 100; the gauge has read ${side(LATEST)} since ${day(runStart.date)}.`,
+        scrutinize: `At mood ${n0(next.mood)} no next close from $${RANGE.lo} to $${RANGE.hi} takes the score outside ${n0(curve[0].score)} to ${n0(curve[curve.length - 1].score)}; the gauge has read ${side(LATEST)} since ${day(runStart.date)}.`,
       }}
-      note={`Not investment advice. The what-if adds one hypothetical day and ranks it as a real one would be; analyst targets and the latest quarter's revenue are held. Past readings never change; the first is trading day ${WARMUP + 1}. Bands are CNN's for its index, applied to the score. The map's path darkens with time, as along the history's axis.`}
+      note={`Not investment advice. The what-if adds one hypothetical day and ranks it as a real one would be; analyst targets, the market's target premium and the latest quarter's revenue are held. The grey line is the score under the formula used until Dec 17, 2026, before the share of targets below the price joined execution credit. Past readings never change; the first is trading day ${WARMUP + 1}. Bands are CNN's for its index, applied to the score. The map's path darkens with time, as along the history's axis.`}
       keyItems={[
         { label: 'Score', color: c('ink'), shape: 'line' },
+        { label: 'Score, formula before Dec 17', color: c('other'), shape: 'line' },
         { label: 'Execution credit', color: c('series1'), shape: 'line' },
         { label: 'Market mood', color: c('series2'), shape: 'line' },
         { label: 'What-if next close', color: c('ink'), shape: 'ring' },
@@ -264,6 +266,7 @@ export function TuchelIndicator({ mode, scenario = HELD_SCENARIO, onPrice }: { m
             <Texts data={[...zones, ...titles, ...bandNames, ...pNames]} />
             {series('credit', (r) => r.credit, c('series1'), 1.25)}
             {series('mood', (r) => r.mood, c('series2'), 1.25)}
+            {series('was', (r) => r.was.score, c('other'), 1.5)}
             {series('score', (r) => r.score, c('ink'), 2)}
             <Line spec={{ id: 'p-curve', points: curve.map((w) => [px(w.close), py(w.score)] as const), stroke: c('ink'), width: 1.75 }} />
             <Rules data={[...hGhost, ...track]} />
@@ -289,11 +292,15 @@ export function TuchelIndicator({ mode, scenario = HELD_SCENARIO, onPrice }: { m
 
 const fix = (v: number, d: number) => v.toFixed(d);
 
-/** The inputs to execution credit; the first two are averaged, sales is shown alongside. */
-const PARTS: Array<{ id: 'target' | 'relative' | 'sales'; name: string; mid: string; color: 'series3' | 'series4' | 'series5'; why: string }> = [
+/** The inputs to execution credit; the first three are averaged, sales is shown alongside. */
+const PARTS: Array<{ id: 'position' | 'target' | 'relative' | 'sales'; name: string; mid: string; color: 'series2' | 'series3' | 'series4' | 'series5'; why: string }> = [
+  {
+    id: 'position', name: 'Analyst targets below the price', mid: 'analyst targets below the price', color: 'series2',
+    why: 'The share of analyst targets that sit below the share price, after each target is marked down by how far Wall Street’s targets for the S&P 500 sit above that index. At 50 SpaceX is priced against its targets as the market is against its own. This is a level, not a comparison with SpaceX’s past, so it can read low at a six-month high if the outlook has moved further than the price.',
+  },
   {
     id: 'target', name: 'Price against analyst targets', mid: 'price against analyst targets', color: 'series3',
-    why: 'The share price divided by the middle analyst target. Analysts set targets from the business’s results and outlook, so a price far below them means the market is giving less credit than the people who study the company closely.',
+    why: 'The share price divided by the middle analyst target, ranked against every day since the IPO. It shows whether the gap to the targets is wide or narrow by SpaceX’s own record.',
   },
   {
     id: 'relative', name: 'SpaceX against the market', mid: 'SpaceX against the market', color: 'series4',
@@ -313,7 +320,8 @@ const RELEASES = QUARTERS.flatMap((q) => {
   return before && after ? [{ q, before, after }] : [];
 });
 const lastRelease = RELEASES.at(-1);
-const lowest = PARTS.reduce((a, p) => (LATEST[p.id].rank < LATEST[a.id].rank ? p : a));
+const RANKED = PARTS.filter((p) => p.id !== 'position');
+const lowest = RANKED.reduce((a, p) => (LATEST[p.id].rank < LATEST[a.id].rank ? p : a));
 
 /** Each input's percentile rank over time, with their mean. */
 export function TuchelParts({ mode }: { mode?: RenderMode }) {
@@ -331,14 +339,14 @@ export function TuchelParts({ mode }: { mode?: RenderMode }) {
       mode={mode}
       headline={[
         'Execution credit is ', { value: LATEST.credit, format: n0, from: 50 },
-        `: ${PARTS.map((p) => `${p.mid} ranks ${n0(LATEST[p.id].rank)}`).join(', ')}`,
+        `: ${PARTS.map((p) => `${p.mid} ${n0(LATEST[p.id].rank)}`).join(', ')}`,
       ]}
-      dek={`Percentile rank of each input against every trading day since the IPO, 0 to 100, and their mean. Daily, ${day(first.date)} to ${day(LATEST.date)}, 2026.`}
+      dek={`Each input on a 0 to 100 scale, and the mean of the first three. The share of targets below the price is a level; the others are percentile ranks against every trading day since the IPO. Daily, ${day(first.date)} to ${day(LATEST.date)}, 2026.`}
       takeaways={{
         look: `The right-hand end of the lines, ${day(LATEST.date)}: ${PARTS.map((p) => `${p.mid} at ${n0(LATEST[p.id].rank)}`).join(', ')}.`,
         learn: lastRelease
           ? `After ${lastRelease.q.label} results the sales rank went from ${n0(lastRelease.before.sales.rank)} to ${n0(lastRelease.after.sales.rank)} in one day, as revenue came in ${(lastRelease.q.revenue / QUARTERS[QUARTERS.indexOf(lastRelease.q) - 1].revenue).toFixed(1)} times the quarter before.`
-          : `The three ranks move together most days and part at earnings, when the sales rank steps.`,
+          : `The ranks move together most days and part at earnings, when the sales rank steps.`,
         scrutinize: `Each rank compares a day only with the ${READINGS.length + WARMUP} trading days since the IPO, so ${lowest.mid} at ${n0(LATEST[lowest.id].rank)} means low for these months, not cheap in any absolute sense.`,
       }}
       note="The sales rank steps the day after each earnings release, when a new quarter's revenue replaces the last."
@@ -346,9 +354,9 @@ export function TuchelParts({ mode }: { mode?: RenderMode }) {
         { label: 'Execution credit (mean)', color: c('series1'), shape: 'line' },
         ...PARTS.map((p) => ({ label: p.name, color: c(p.color), shape: 'line' as const })),
       ]}
-      label={`Line chart of the three inputs to execution credit as percentile ranks from ${day(first.date)} to ${day(LATEST.date)}, 2026, with their mean, which ends at ${n0(LATEST.credit)}.`}
+      label={`Line chart of the ${PARTS.length} inputs to execution credit on a 0 to 100 scale from ${day(first.date)} to ${day(LATEST.date)}, 2026, with their mean, which ends at ${n0(LATEST.credit)}.`}
       data={{
-        caption: 'Percentile ranks by day',
+        caption: 'Inputs by day',
         columns: ['Date', ...PARTS.map((p) => p.name), 'Execution credit'],
         rows: [...READINGS].reverse().map((r) => [day(r.date), ...PARTS.map((p) => n0(r[p.id].rank)), n0(r.credit)]),
       }}
@@ -455,6 +463,7 @@ function WhatIfBar({ s, price, setPrice, mood, setMood, ndxMove, setNdxMove }: {
 function WhatMoves({ s }: { s: Scenario }) {
   const n = s.next;
   const rows: Array<[string, number, number, boolean?]> = [
+    ['Analyst targets below the price', LATEST.position.rank, n.position],
     ['Price against analyst targets', LATEST.target.rank, n.target],
     ['SpaceX against the market', LATEST.relative.rank, n.relative],
     ['Price against sales (not averaged)', LATEST.sales.rank, n.sales],
@@ -465,6 +474,8 @@ function WhatMoves({ s }: { s: Scenario }) {
   const cuts = s.curve.flatMap((w, i) => (i && verdict(s.curve[i - 1].score).id !== verdict(w.score).id ? [{ p: w.close, label: verdict(w.score).label }] : []));
   const top = verdict(s.curve[s.curve.length - 1].score);
   const bottom = verdict(s.curve[0].score);
+  // The first close past the what-if range that would read sell at this mood, if any up to three times the latest close.
+  const beyond = d3.range(RANGE.hi, BASE * 3, RANGE.step).find((p) => verdict(whatIf(p, n.mood, s.ndx).score).id === 'sell');
   return (
     <>
       <h3 className="ti-h">What moves at {usd(n.close)}</h3>
@@ -479,8 +490,35 @@ function WhatMoves({ s }: { s: Scenario }) {
       <p className="more-note">
         At mood {n0(n.mood)}, a next close between ${RANGE.lo} and ${RANGE.hi} reads from {n0(s.curve[0].score)} ({bottom.label.toLowerCase()}) to {n0(s.curve[s.curve.length - 1].score)} ({top.label.toLowerCase()})
         {cuts.length ? `; ${cuts.map((c2) => `${c2.label.toLowerCase()} from ${usd(c2.p)}`).join(', ')}` : ''}.
-        {top.id !== 'sell' && top.id !== 'strong-sell' ? ' Sell is out of reach on price alone: credit is a percentile, so it tops out at 100, and the score is half mood.' : ''}
-        {' '}Analyst targets (median ${HELD.median}) and {HELD.quarter} revenue are held.
+        {top.id !== 'sell' && top.id !== 'strong-sell' ? (beyond ? ` Sell begins beyond this range, from ${usd(beyond)}.` : ' Sell is out of reach on price alone at this mood: the score is half mood.') : ''}
+        {' '}Analyst targets (median ${HELD.median}), the market's target premium ({(HELD.premium * 100).toFixed(1)}%) and {HELD.quarter} revenue are held.
+      </p>
+    </>
+  );
+}
+
+/** Analysts' revenue outlook and what price and targets have done since the last results. Shown, not scored. */
+function Outlook() {
+  const s = SINCE_RESULTS;
+  const now = CONSENSUS[CONSENSUS.length - 1];
+  const bn = (v: number) => `$${v.toFixed(1)}B`;
+  const multiple = (k: (typeof CONSENSUS)[number]) => (closeOn(k.asOf) * SHARES.count) / (k.fy27.mean * 1e9);
+  return (
+    <>
+      <h3 className="ti-h">Revenue outlook</h3>
+      <p className="ti-lede">What analysts expect SpaceX to sell, and how that has changed. It is shown for context and is not in the score: only {CONSENSUS.length} dated readings exist, and a jump in expected revenue is not the same as a jump in what the shares are worth.</p>
+      <table className="cov ti-table">
+        <thead><tr><th scope="col">As of</th><th scope="col">Close</th><th scope="col">2026 revenue, mean estimate</th><th scope="col">2027 revenue, mean estimate</th><th scope="col">Market value ÷ 2027 revenue</th></tr></thead>
+        <tbody>
+          {[...CONSENSUS].reverse().map((k) => (
+            <tr key={k.asOf}><th scope="row">{day(k.asOf)}</th><td>{usd(closeOn(k.asOf))}</td><td>{bn(k.fy26.mean)} ({k.fy26.analysts} analysts)</td><td>{bn(k.fy27.mean)} ({k.fy27.analysts})</td><td>{fix(multiple(k), 1)}×</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="more-note">
+        Estimates for 2027 run from {bn(now.fy27.low)} to {bn(now.fy27.high)}. Since {s.quarter} results on {day(s.from)}, the close has moved {pct(s.price)} and the median analyst target {pct(s.median)}; {s.raised} targets were raised and {s.cut} cut.
+        {now.q1_27 ? ` Management guided first-quarter 2027 revenue to $${Q1_27_GUIDE.low / 1000}–${Q1_27_GUIDE.high / 1000}B; analysts' mean for that quarter is ${bn(now.q1_27.mean)} (${now.q1_27.analysts} analysts).` : ''}
+        {' '}Source: <a href={OUTLOOK_SRC.url}>{OUTLOOK_SRC.label}</a>, as the page stood on each date.
       </p>
     </>
   );
@@ -497,6 +535,7 @@ export function TuchelPanel() {
   const curve = useMemo(() => curveFor(mood, ndx), [mood, ndx]);
   const scenario: Scenario = useMemo(() => ({ next: nextAt(price, mood, ndx), curve, ndx }), [price, mood, ndx, curve]);
   const parts: Array<[string, string, string]> = [
+    ['Analyst targets below the price', `${r.position.below} of ${r.target.firms}, each target marked down ${fix(r.position.premium * 100, 1)}%; reads 50 at ${usd(r.position.value)}`, n0(r.position.rank)],
     ['Price against analyst targets', `${fix(r.target.value, 2)} (${usd(r.close)} against $${r.target.median}, ${r.target.firms} firms)`, n0(r.target.rank)],
     ['SpaceX against the market', 'SPCX close ÷ Nasdaq-100 close', n0(r.relative.rank)],
     ['Price against sales (not averaged)', `${fix(r.sales.value, 1)}× (market value ÷ four times ${r.sales.quarter} revenue)`, n0(r.sales.rank)],
@@ -527,12 +566,12 @@ export function TuchelPanel() {
         <WhatMoves s={scenario} />
 
         <h3 className="ti-h">What execution credit measures</h3>
-        <p className="ti-lede">How much the market is paying for SpaceX's results, compared with every other day since the IPO. It asks the question two ways and averages the answers. The sales multiple is shown beside them but not averaged, because it steps down permanently each time revenue jumps.</p>
+        <p className="ti-lede">How much the market is paying for SpaceX's results, read three ways and averaged. One reading is a level: where the price sits among analyst targets. Two compare today with every other day since the IPO. The sales multiple is shown beside them but not averaged, because it steps down permanently each time revenue jumps.</p>
         <dl className="ti-why">
           {PARTS.map((p) => <div key={p.id}><dt>{p.name}</dt><dd>{p.why}</dd></div>)}
         </dl>
         <p className="more-note">
-          Each is ranked from 0, the lowest day since the IPO, to 100, the highest. Targets and the market comparison are averaged because each has a blind spot: targets move slowly, and the market comparison ignores the business's own numbers.
+          The share of targets below the price runs from 0, under every target, to 100, above them all; the market's target premium is <a href={MARKET_SRC.premium.url}>FactSet's weekly figure</a>, {fix(r.position.premium * 100, 1)}% now. The other inputs are ranked from 0, the lowest day since the IPO, to 100, the highest. The three are averaged because each has a blind spot: ranks only know SpaceX's own short record, targets move slowly, and the market comparison ignores the business's own numbers. The formula last changed on Dec 17, 2026, and stays fixed through the next two quarterly reports.
         </p>
         <details className="ti-sub">
           <summary><span className="ti-more"><span className="ti-more-open">Show each input over time</span><span className="ti-more-close">Hide the inputs</span></span></summary>
@@ -541,14 +580,16 @@ export function TuchelPanel() {
 
         <h3 className="ti-h">What is in the reading</h3>
         <table className="cov ti-table">
-          <thead><tr><th scope="col">Part</th><th scope="col">Value on {day(r.date)}</th><th scope="col">Percentile since IPO</th></tr></thead>
+          <thead><tr><th scope="col">Part</th><th scope="col">Value on {day(r.date)}</th><th scope="col">Reading, 0 to 100</th></tr></thead>
           <tbody>
             {parts.map(([name, value, rank]) => <tr key={name}><th scope="row">{name}</th><td>{value}</td><td>{rank}</td></tr>)}
-            <tr className="ti-sum"><th scope="row">Execution credit</th><td>mean of the first two percentiles</td><td>{n0(r.credit)}</td></tr>
+            <tr className="ti-sum"><th scope="row">Execution credit</th><td>mean of the first three readings</td><td>{n0(r.credit)}</td></tr>
             <tr><th scope="row">Market mood</th><td>CNN Fear &amp; Greed Index, {moodName(r.mood)}; VIX {Number.isFinite(r.vix) ? fix(r.vix, 2) : 'not yet posted'}</td><td>{fix(r.mood, 1)}</td></tr>
             <tr className="ti-sum"><th scope="row">Score</th><td>mean of credit and mood</td><td>{n0(r.score)}</td></tr>
           </tbody>
         </table>
+
+        <Outlook />
 
         <h3 className="ti-h">What followed each reading</h3>
         <table className="cov ti-table">
