@@ -83,6 +83,10 @@ export type ViewerOptions={
   * stand in for any missing. */
  cars?:Promise<CarModels|undefined>;
  onMaterials?:(status:'loading'|'ready')=>void;
+ /** iPhone Safari paints its status bar solid: the mean colour of the drawn row `edge.row()` CSS pixels from the canvas
+  * top, as a CSS colour, at most every 300 ms after a new frame, so the bar can take the colour of the view below it.
+  * WebGL only. */
+ edge?:{row:()=>number;colour:(css:string)=>void};
  /** `?renderer=webgpu`: three's WebGPU renderer and its environment filter, loaded by the caller. Drawn with it are the
   * presets whose every shader it can build; so far that is Model. */
  webgpu?:WebGPUKit;
@@ -558,6 +562,19 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    perf.end(moving);
   }}
   if(screen&&renderer.info.render.frame!==shown){shown=renderer.info.render.frame;screen.present();}
+  if(options.edge&&!gpu&&renderer.info.render.frame!==edgeFrame&&now-edgeAt>300){edgeFrame=renderer.info.render.frame;edgeAt=now;sampleEdge(options.edge);}
+ };
+ // Read right after drawing, while the drawn frame is still in the default framebuffer.
+ let edgeFrame=-1,edgeAt=-Infinity,edgeRow:Uint8Array|undefined;
+ const sampleEdge=(edge:NonNullable<ViewerOptions['edge']>)=>{
+  const gl=renderer.getContext(),w=gl.drawingBufferWidth,h=gl.drawingBufferHeight,scale=h/Math.max(1,canvas.clientHeight);
+  const y=h-1-Math.min(h-1,Math.max(0,Math.round(edge.row()*scale)));
+  if(!edgeRow||edgeRow.length!==w*4)edgeRow=new Uint8Array(w*4);
+  renderer.setRenderTarget(null);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.readPixels(0,y,w,1,gl.RGBA,gl.UNSIGNED_BYTE,edgeRow);
+  let r=0,g=0,b=0;for(let i=0;i<edgeRow.length;i+=4){r+=edgeRow[i];g+=edgeRow[i+1];b+=edgeRow[i+2];}
+  if(r+g+b===0)return;// a frame not drawn yet, while the scene is still being built
+  const n=w*255,f=(v:number)=>(v/n).toFixed(3);
+  edge.colour(renderer.outputColorSpace===DisplayP3ColorSpace?`color(display-p3 ${f(r)} ${f(g)} ${f(b)})`:`rgb(${Math.round(r/w)} ${Math.round(g/w)} ${Math.round(b/w)})`);
  };
  // Both the plain model and the photographic scene share this scope.
  // Never replace the canonical scene during a shadow update or capture.

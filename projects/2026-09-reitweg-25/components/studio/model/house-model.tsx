@@ -33,6 +33,15 @@ const SNOW_DAY=15,asksForSnow=()=>typeof window!=='undefined'&&new URLSearchPara
 /** Rain mode likewise, ?rain=on, on whatever date. */
 const asksForRain=()=>typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('rain')==='on'&&!asksForSnow();
 
+/** iPhone Safari in a browser tab: the model is laid out as a scrolling page there (globals.css, data-bars). */
+const safariBars=()=>typeof window!=='undefined'&&/iPhone/.test(navigator.userAgent)&&matchMedia('(display-mode: browser)').matches;
+/** The status bar stays solid at rest, painted in the page colour and that of a pinned strip at the top edge; both take
+ * the colour of the view just below the bar (viewer.ts, `edge`). */
+const barColour=(css:string)=>{
+ document.documentElement.style.backgroundColor=css;document.body.style.backgroundColor=css;
+ const strip=document.querySelector<HTMLElement>('.model-bar-tint');if(strip)strip.style.backgroundColor=css;
+};
+
 /** Within the design studio `onNavigate` leads to its other pages; on its own (the public site) the model is the whole site. */
 export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void}){
  const host=useRef<HTMLDivElement>(null),compass=useRef<HTMLSpanElement>(null),api=useRef<HouseViewer|null>(null),saved=useRef<ReturnType<HouseViewer['snapshot']>|null>(null);
@@ -40,11 +49,12 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  // iPhone screen dimensions can stay in portrait order after rotation.
  useEffect(()=>{
   const canvas=host.current;
-  if(!canvas||!/iPhone/.test(navigator.userAgent)||!matchMedia('(display-mode: browser)').matches)return;
+  if(!canvas||!safariBars())return;
   // Safari shows the page behind its bars only when the page scrolls (globals.css, data-bars), so the model sits
   // in a page a runway taller than the screen, scrolled down by that runway.
   const root=document.documentElement,RUNWAY=64;
   root.dataset.bars='scroll';root.style.setProperty('--bars-runway',RUNWAY+'px');
+  const strip=document.createElement('div');strip.className='model-bar-tint';strip.setAttribute('aria-hidden','true');document.body.appendChild(strip);
   const fit=()=>{
    const side=innerWidth>innerHeight?Math.min:Math.max,tall=side(screen.width,screen.height);
    canvas.style.setProperty('--phone-height',tall+'px');
@@ -68,6 +78,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   return()=>{
    clearTimeout(late);window.removeEventListener('resize',fit);window.removeEventListener('pageshow',fit);
    document.removeEventListener('touchmove',hold);
+   strip.remove();root.style.backgroundColor='';document.body.style.backgroundColor='';
    delete root.dataset.bars;root.style.removeProperty('--bars-runway');root.style.removeProperty('--bars-screen');
   };
  },[]);
@@ -88,6 +99,8 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  const [fellBack,setFellBack]=useState<Quality|false>(false);
  const [level,setLevel]=useState<Level>('exterior'),[view,setView]=useState<ViewKey|null>('courtyard'),levelRef=useRef<Level>('exterior');
  useEffect(()=>{levelRef.current=level;},[level]);
+ // The bar takes the view's colour only once the model is drawn, not the blank canvas before.
+ const shown=useRef(false);useEffect(()=>{shown.current=ready;},[ready]);
  useEffect(()=>{if(!fellBack||!ready)return;const t=setTimeout(()=>setFellBack(false),9000);return()=>clearTimeout(t);},[fellBack,ready]);
  const [changes,setChanges]=useState<RenovationState>(()=>{
   const ids=typeof window==='undefined'?[]:new URLSearchParams(window.location.search).get('renovations')?.split(',')||[];
@@ -177,6 +190,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
    try{
     api.current=createHouseViewer(host.current,{
      quality,extremeOnPhone:quality==='extreme'&&!computer,smooth:currentSmooth.current,session,cars,webgpu,onSelect:r=>{setRegion(r);setPanel(null);},onReady:()=>setReady(true),onError:fail,onCapture:setCapture,onPlanets:setPlanets,onMaterials:setMaterials,
+     edge:safariBars()?{row:()=>-(host.current?.getBoundingClientRect().top??0),colour:css=>{if(shown.current)barColour(css);}}:undefined,
      onWander:setWandered,onHeading:deg=>{if(compass.current)compass.current.style.transform=`rotate(${deg}deg)`;},
      onRequest:()=>{const next=levelRef.current==='exterior'?'courtyard':'top';setView(next);setRegion(null);api.current?.view(next);},
     });

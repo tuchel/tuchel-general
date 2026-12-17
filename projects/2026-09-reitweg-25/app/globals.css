@@ -223,6 +223,9 @@ body:has(.house-model-page) .topbar{display:none!important}
    control is fixed to the screen as before. html takes a sky colour for a bar Safari still paints solid. */
 html[data-bars="scroll"],html[data-bars="scroll"] body{background:#a3b4b8}
 html[data-bars="scroll"] body{min-height:calc(var(--bars-runway) + var(--bars-screen))}
+/* Pinned to the top edge so Safari paints the status bar in its colour, the view's own just below the bar; it pokes
+   4px into the screen, where it matches the view anyway. */
+.model-bar-tint{position:fixed;z-index:1;left:0;right:0;top:-8px;height:12px;pointer-events:none;background:#a3b4b8}
 @media(max-width:767px),(max-width:950px) and (max-height:500px){
  html[data-bars="scroll"] .house-model-page{position:absolute;top:0;bottom:auto;height:calc(var(--bars-runway) + var(--bars-screen));background:transparent}
  html[data-bars="scroll"] .model-stage{overflow:visible}
