@@ -48,6 +48,7 @@ export const SRC = {
   hsbcNov: { label: 'TradingView (Benzinga), analyst actions: HSBC Hold, $150, Nov 20, 2026', url: 'https://www.tradingview.com/news/tradingview:0ea8dbf3599d0:0-jefferies-initiates-coverage-of-spacex-at-buy-sets-price-target-at-210/' },
   crInit: { label: 'TIKR, China Renaissance initiates SpaceX at Buy, $194.20, Nov 5, 2026', url: 'https://www.tikr.com/blog/could-spacex-actually-climb-52-or-is-china-renaissance-totally-wrong' },
   susqInit: { label: 'CoinGape, Susquehanna initiates SpaceX at Neutral, $170, Jun 23, 2026', url: 'https://coingape.com/news/stocks/spacex-stock-gets-neutral-rating-with-170-target-as-shares-fall-below-debut-price/' },
+  wolfeInit: { label: 'StreetInsider, Wolfe Research starts SpaceX (SPCX) at Outperform, $175 target (Emilee Deutchman), Jun 12, 2026', url: 'https://www.streetinsider.com/Analyst+Comments/Wolfe+Research+Starts+SpaceX+%28SPCX%29+at+Outperform/26637674.html' },
   wellsDec: { label: '24/7 Wall St., Wells Fargo\'s Ken Gawrelski cuts SpaceX target to $240 from $274, keeps Overweight, Dec 14, 2026', url: 'https://247wallst.com/investing/2026/12/14/wells-fargos-ken-gawrelski-just-cut-his-spacex-target-to-240-the-stock-is-up-11-in-a-week-anyway-as-goldman-sachs-sees-trillion-dollar-opportunities/' },
   cfraDec: { label: 'MarketBeat, SpaceX upgraded to Buy at CFRA, $175 target (research note Wednesday Dec 9), Dec 10, 2026', url: 'https://www.marketbeat.com/instant-alerts/analyst-spacex-nasdaq-spcx-upgraded-to-buy-at-cfra-2026-12-10/' },
   bnpInit: { label: 'MarketBeat, SpaceX stock picked up by analysts at BNP Paribas Exane (Underperform, $100), Dec 9, 2026', url: 'https://www.marketbeat.com/instant-alerts/analyst-spacex-nasdaq-spcx-stock-picked-up-by-analysts-at-bnp-paribas-exane-2026-12-09/' },
@@ -278,6 +279,7 @@ const CLOSES = `
 2026-12-11 144.76
 2026-12-14 146.95
 2026-12-15 149.25
+2026-12-16 147.21
 `;
 
 /** `intraday` marks a price taken during the session, before the close. */
@@ -340,6 +342,7 @@ export const FIRMS: Firm[] = [
   { firm: 'China Renaissance', rating: 'Buy', points: [pt('2026-11-05', 194.2, SRC.crInit)] },
   { firm: 'HSBC', rating: 'Hold', points: [pt('2026-11-20', 150, SRC.hsbcNov)] },
   { firm: 'BNP Paribas Exane', rating: 'Underperform', points: [pt('2026-12-09', 100, SRC.bnpInit)] },
+  { firm: 'Wolfe Research', rating: 'Outperform', points: [pt('2026-06-12', 175, SRC.wolfeInit)] },
   { firm: 'Jefferies', rating: 'Buy', points: [pt('2026-11-23', 210, SRC.jefferiesInit, { horizon: '2027-11-23' }), pt('2026-12-01', 210, SRC.jefferiesDec)] },
 ];
 
