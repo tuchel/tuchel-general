@@ -41,12 +41,35 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  useEffect(()=>{
   const canvas=host.current;
   if(!canvas||!/iPhone/.test(navigator.userAgent)||!matchMedia('(display-mode: browser)').matches)return;
+  // Safari shows the page behind its bars only when the page scrolls (globals.css, data-bars), so the model sits
+  // in a page a runway taller than the screen, scrolled down by that runway.
+  const root=document.documentElement,RUNWAY=64;
+  root.dataset.bars='scroll';root.style.setProperty('--bars-runway',RUNWAY+'px');
   const fit=()=>{
-   const side=innerWidth>innerHeight?Math.min:Math.max;
-   canvas.style.setProperty('--phone-height',side(screen.width,screen.height)+'px');
+   const side=innerWidth>innerHeight?Math.min:Math.max,tall=side(screen.width,screen.height);
+   canvas.style.setProperty('--phone-height',tall+'px');
+   root.style.setProperty('--bars-screen',Math.max(tall,innerHeight)+'px');
+   if(Math.abs(scrollY-RUNWAY)>1)scrollTo(0,RUNWAY);
   };
-  fit();window.addEventListener('resize',fit);
-  return()=>window.removeEventListener('resize',fit);
+  // The page itself never moves: a swipe may scroll only a panel that has more to show, never the page. (The
+  // canvas takes its touches already, touch-action:none.)
+  const hold=(e:TouchEvent)=>{
+   const at=e.target instanceof Element?e.target:null;
+   if(at?.closest('input,textarea,select,[role="slider"]'))return;
+   for(let el=at;el&&el!==document.body;el=el.parentElement){
+    const c=getComputedStyle(el),can=(o:string)=>o==='auto'||o==='scroll';
+    if(can(c.overflowY)&&el.scrollHeight>el.clientHeight+1||can(c.overflowX)&&el.scrollWidth>el.clientWidth+1)return;
+   }
+   if(e.cancelable)e.preventDefault();
+  };
+  fit();const late=setTimeout(fit,300);
+  window.addEventListener('resize',fit);window.addEventListener('pageshow',fit);
+  document.addEventListener('touchmove',hold,{passive:false});
+  return()=>{
+   clearTimeout(late);window.removeEventListener('resize',fit);window.removeEventListener('pageshow',fit);
+   document.removeEventListener('touchmove',hold);
+   delete root.dataset.bars;root.style.removeProperty('--bars-runway');root.style.removeProperty('--bars-screen');
+  };
  },[]);
  // The model page renders only in the browser, so presets and URL choices are read at mount.
  const [detected]=useState<Quality>(()=>typeof window==='undefined'?'model':detectQuality());
