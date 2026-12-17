@@ -12,6 +12,7 @@ export const MARKET_SRC = {
   ndx: { label: 'FRED, Nasdaq-100 Index (NASDAQ100)', url: 'https://fred.stlouisfed.org/series/NASDAQ100' },
   vix: { label: 'FRED, CBOE Volatility Index (VIXCLS)', url: 'https://fred.stlouisfed.org/series/VIXCLS' },
   shares: { label: 'StockAnalysis, SPCX statistics (shares outstanding)', url: 'https://stockanalysis.com/stocks/spcx/statistics/' },
+  premium: { label: 'FactSet, Earnings Insight (weekly): bottom-up target price for the S&P 500', url: 'https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121126.pdf' },
 } satisfies Record<string, Source>;
 
 /** Shares outstanding, used only to print the sales multiple; the percentile does not depend on it. */
@@ -152,4 +153,38 @@ export type MarketDay = { date: string; mood: number; ndx: number; vix: number }
 export const MARKET: MarketDay[] = ROWS.trim().split('\n').map((l) => {
   const [date, mood, ndx, vix] = l.split(' ');
   return { date, mood: Number(mood), ndx: Number(ndx), vix: vix === '-' ? NaN : Number(vix) };
+});
+
+/**
+ * How far Wall Street's targets sit above the market as a whole: FactSet's weekly Earnings Insight gives
+ * the bottom-up target price for the S&P 500 and the index close it compares with. One row per issue:
+ * report date, target, close. The premium is target ÷ close − 1 and applies from the report date until
+ * the next issue. Issues for Aug 14, Aug 21 and Nov 27 were not retrieved; the one before stays in force.
+ */
+const PREMIUM_ROWS = `
+2026-07-10 8988.75 7543.64
+2026-07-17 9066.31 7533.77
+2026-07-24 9071.60 7498.96
+2026-07-31 9060.03 7437.63
+2026-08-07 9105.91 7709.96
+2026-08-28 9204.34 7730.99
+2026-09-04 9240.59 7747.71
+2026-09-11 9251.61 7591.70
+2026-09-18 9260.67 7637.76
+2026-09-25 9275.04 7704.13
+2026-10-02 9280.66 7651.54
+2026-10-09 9290.58 7765.36
+2026-10-16 9317.90 7744.06
+2026-10-23 9314.37 7663.43
+2026-10-30 9327.80 7720.39
+2026-11-06 9306.85 7353.73
+2026-11-13 9275.09 7592.40
+2026-11-20 9099.54 7175.83
+2026-12-04 9066.01 7405.98
+2026-12-11 9045.40 7046.57
+`;
+export type PremiumWeek = { date: string; premium: number };
+export const PREMIUM: PremiumWeek[] = PREMIUM_ROWS.trim().split('\n').map((l) => {
+  const [date, target, close] = l.split(' ');
+  return { date, premium: Number(target) / Number(close) - 1 };
 });
