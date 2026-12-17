@@ -203,11 +203,14 @@ a:hover { text-decoration-color: currentColor; }
 .wi-ladder input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--chart-signal); }
 .wi-ticks { position: relative; height: 16px; margin-top: 6px; font-size: 11px; color: var(--slate); font-variant-numeric: tabular-nums; }
 .wi-ticks span { position: absolute; transform: translateX(-50%); }
+.wi-ticks span[data-end="hi"] { transform: translateX(-100%); }
+.wi-ticks span[data-end="lo"] { transform: none; }
 .wi-assume { display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: center; font-size: 12.5px; color: var(--ink-2); }
 .wi-assume label { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
 .wi-assume input[type="range"] { width: 130px; accent-color: var(--chart-series-2); }
 .wi-assume input.wi-ndx { accent-color: var(--slate); }
 .wi-assume b { min-width: 5.5em; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.wi-reach { margin-left: auto; font-size: 12px; color: var(--slate); }
 .ti-drag rect { touch-action: none; }
 .ti-ghost { pointer-events: none; }
 .ti-moves td { text-align: right; font-variant-numeric: tabular-nums; }
@@ -218,4 +221,4 @@ a:hover { text-decoration-color: currentColor; }
   .wi-presets { grid-column: 1 / -1; }
   .wi-assume input[type="range"] { width: 110px; }
 }
-@media (max-width: 640px) { .wi-cuts { display: none; } .wi-ladder { padding-top: 0; } }
+@media (max-width: 640px) { .wi-cuts { display: none; } .wi-ladder { padding-top: 0; } .wi-ladder input[type="range"] { top: -8px; } }

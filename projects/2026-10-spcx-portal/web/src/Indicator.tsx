@@ -47,24 +47,45 @@ function tip(r: Reading): Tip {
 const ramp = (f: number) => `color-mix(in srgb, ${c('series1')} ${Math.round(18 + 82 * f)}%, ${c('halo')})`;
 const span = Math.max(1, READINGS.length - 1);
 
-/** The what-if's price range: about a third either side of the latest close, on $5 marks. */
 /** The what-if always starts on the latest scored point, so by default its circle sits on that point. */
 const BASE = LATEST.close;
-export const RANGE = { lo: Math.floor((BASE * 0.65) / 5) * 5, hi: Math.ceil((BASE * 1.35) / 5) * 5, step: 0.25 };
+const STEP = 0.25;
+/** The widest the what-if's price range can go: half to twice the latest close, on $5 marks. */
+const LIMIT = { lo: Math.floor((BASE * 0.5) / 5) * 5, hi: Math.ceil((BASE * 2) / 5) * 5 };
+export type Range = { lo: number; hi: number };
 export const NEXT = nextSession(LATEST.date);
 /** NEXT's actual close when posted but not yet scored, else its latest intraday price. */
 const ACTUAL = PRICES.find((p) => p.date === NEXT && !p.intraday) ?? PRICES.find((p) => p.date === NEXT);
 /** The latest posted close, which can run ahead of the latest full reading while FRED catches up. */
 const LAST = [...PRICES].reverse().find((p) => !p.intraday) ?? { date: LATEST.date, close: LATEST.close };
-export type Scenario = { next: WhatIf; curve: WhatIf[]; ndx: number };
-export const curveFor = (mood: number, ndx: number) =>
-  d3.range(RANGE.lo, RANGE.hi + RANGE.step / 2, RANGE.step).map((p) => whatIf(p, mood, ndx));
+export type Scenario = { next: WhatIf; curve: WhatIf[]; ndx: number; range: Range };
+/** Every next close the what-if can take at this mood, lowest first. */
+const reachFor = (mood: number, ndx: number) => d3.range(LIMIT.lo, LIMIT.hi + STEP / 2, STEP).map((p) => whatIf(p, mood, ndx));
+/** The closes at which the reading changes band. */
+const cutsOf = (curve: WhatIf[]) =>
+  curve.flatMap((w, i) => (i && verdict(curve[i - 1].score).id !== verdict(w.score).id ? [{ p: w.close, label: verdict(w.score).label, up: w.score > curve[i - 1].score }] : []));
+/**
+ * The what-if's price range moves with the mood and the Nasdaq-100: a quarter either side of the latest close,
+ * widened so that every band a price can reach shows with room past its edge, and to take in the chosen price.
+ */
+function rangeFor(reach: WhatIf[], price: number): Range {
+  const pad = BASE * 0.1;
+  const cuts = cutsOf(reach).map((cut) => cut.p);
+  const lo = Math.min(BASE * 0.75, price, ...cuts.map((v) => v - pad));
+  const hi = Math.max(BASE * 1.25, price, ...cuts.map((v) => v + pad));
+  return { lo: Math.max(LIMIT.lo, Math.floor(lo / 5) * 5), hi: Math.min(LIMIT.hi, Math.ceil(hi / 5) * 5) };
+}
+const within = (reach: WhatIf[], r: Range) => reach.filter((w) => w.close >= r.lo && w.close <= r.hi);
+/** Price marks for a range: every $20, or every $40 once the range is wide. */
+const priceMarks = (r: Range) => { const k = r.hi - r.lo > 160 ? 40 : 20; return d3.range(Math.ceil(r.lo / k) * k, r.hi + 1, k); };
 /** A flat close with mood and the Nasdaq-100 held is the latest reading itself, so the default circle sits exactly on it. */
 const nextAt = (price: number, mood: number, ndx: number): WhatIf =>
   price === BASE && mood === LATEST.mood && ndx === HELD.ndx
     ? { close: BASE, position: LATEST.position.rank, was: LATEST.was.score, target: LATEST.target.rank, relative: LATEST.relative.rank, sales: LATEST.sales.rank, credit: LATEST.credit, mood: LATEST.mood, score: LATEST.score }
     : whatIf(price, mood, ndx);
-const HELD_SCENARIO: Scenario = { next: nextAt(BASE, LATEST.mood, HELD.ndx), curve: curveFor(LATEST.mood, HELD.ndx), ndx: HELD.ndx };
+const HELD_REACH = reachFor(LATEST.mood, HELD.ndx);
+const HELD_RANGE = rangeFor(HELD_REACH, BASE);
+const HELD_SCENARIO: Scenario = { next: nextAt(BASE, LATEST.mood, HELD.ndx), curve: within(HELD_REACH, HELD_RANGE), ndx: HELD.ndx, range: HELD_RANGE };
 /** The price on the curve whose value is nearest `v`; ties go to the price nearest the current one. */
 const nearest = (curve: WhatIf[], f: (w: WhatIf) => number, v: number, now: number) =>
   curve.reduce((a, w) => (Math.abs(f(w) - v) + Math.abs(w.close - now) * 1e-6 < Math.abs(f(a) - v) + Math.abs(a.close - now) * 1e-6 ? w : a)).close;
@@ -98,7 +119,7 @@ function dragProps(onPrice: ((p: number) => void) | undefined, toPrice: (x: numb
 }
 
 export function TuchelIndicator({ mode, scenario = HELD_SCENARIO, onPrice }: { mode?: RenderMode; scenario?: Scenario; onPrice?: (p: number) => void }) {
-  const { next, curve } = scenario;
+  const { next, curve, range } = scenario;
   const nv = verdict(next.score);
   return (
     <Figure
@@ -115,7 +136,7 @@ export function TuchelIndicator({ mode, scenario = HELD_SCENARIO, onPrice }: { m
         learn: low.mean !== undefined && sellMean !== undefined
           ? `Scores under 25 were followed by a mean ${pct(low.mean)} move in the close over ${HORIZON} trading days (${low.complete} days); the ${sells.length} scores above 55 by ${pct(sellMean)}.`
           : `The score has ranged from ${n0(Math.min(...READINGS.map((r) => r.score)))} to ${n0(high.score)} over ${READINGS.length} trading days.`,
-        scrutinize: `At mood ${n0(next.mood)} no next close from $${RANGE.lo} to $${RANGE.hi} takes the score outside ${n0(curve[0].score)} to ${n0(curve[curve.length - 1].score)}; the gauge has read ${side(LATEST)} since ${day(runStart.date)}.`,
+        scrutinize: `At mood ${n0(next.mood)} no next close from $${range.lo} to $${range.hi} takes the score outside ${n0(curve[0].score)} to ${n0(curve[curve.length - 1].score)}; the gauge has read ${side(LATEST)} since ${day(runStart.date)}.`,
       }}
       note={`Not investment advice. The what-if adds one hypothetical day and ranks it as a real one would be; analyst targets, the market's target premium and the latest quarter's revenue are held. The grey line is the score under the formula used until Dec 17, 2026, before the share of targets below the price joined execution credit. Past readings never change; the first is trading day ${WARMUP + 1}. Bands are CNN's for its index, applied to the score. The map's path darkens with time, as along the history's axis.`}
       keyItems={[
@@ -125,7 +146,7 @@ export function TuchelIndicator({ mode, scenario = HELD_SCENARIO, onPrice }: { m
         { label: 'Market mood', color: c('series2'), shape: 'line' },
         { label: 'What-if next close', color: c('ink'), shape: 'ring' },
       ]}
-      label={`Three panels. The score, execution credit and market mood since ${day(first.date)}, with a what-if next close; a map of credit against mood; and the score at every next close from $${RANGE.lo} to $${RANGE.hi}. The latest score is ${n0(LATEST.score)}, ${LATEST.verdict.label.toLowerCase()}; a close of ${usd(next.close)} would read ${n0(next.score)}.`}
+      label={`Three panels. The score, execution credit and market mood since ${day(first.date)}, with a what-if next close; a map of credit against mood; and the score at every next close from $${range.lo} to $${range.hi}. The latest score is ${n0(LATEST.score)}, ${LATEST.verdict.label.toLowerCase()}; a close of ${usd(next.close)} would read ${n0(next.score)}.`}
       data={{
         caption: 'Daily readings',
         columns: ['Date', 'Close ($)', 'Execution credit', 'Market mood', 'Score', 'Reading', `Close ${HORIZON} trading days later`],
@@ -205,7 +226,7 @@ export function TuchelIndicator({ mode, scenario = HELD_SCENARIO, onPrice }: { m
           label: `${day(r.date)}: ${r.verdict.label}, score ${n0(r.score)}, credit ${n0(r.credit)}, mood ${n0(r.mood)}`, tip: tip(r), keys: [`d${i}`],
         }));
         const ty = my(next.mood);
-        const marks = d3.range(Math.ceil(RANGE.lo / 10) * 10, RANGE.hi + 1, 10);
+        const marks = d3.range(Math.ceil(range.lo / 10) * 10, range.hi + 1, 10);
         const track: Rule[] = [
           { id: 'track', x1: mx(lo.credit), x2: mx(hi.credit), y1: ty, y2: ty, stroke: c('ink'), width: 6, opacity: 0.12 },
           ...marks.map((v) => { const w = whatIf(v, next.mood, scenario.ndx); return { id: `tk${v}`, x1: mx(w.credit), x2: mx(w.credit), y1: ty - 5, y2: ty + 5, stroke: c('ink2') }; }),
@@ -215,7 +236,7 @@ export function TuchelIndicator({ mode, scenario = HELD_SCENARIO, onPrice }: { m
         // Price names on the track, each kept clear of the one before.
         const trackNames: Label[] = [];
         let lastX = -1e9;
-        for (const v of marks.filter((m) => m % 20 === 0)) {
+        for (const v of priceMarks(range)) {
           const x = mx(whatIf(v, next.mood, scenario.ndx).credit);
           if (x - lastX < 38 || x < mx(0) + 24) continue;
           // Leave room for the latest day's name when it drops below its point onto this row.
@@ -233,10 +254,10 @@ export function TuchelIndicator({ mode, scenario = HELD_SCENARIO, onPrice }: { m
         ];
 
         // ---- Score at every next close.
-        const px = d3.scaleLinear().domain([RANGE.lo, RANGE.hi]).range([p.x0, p.x1]);
+        const px = d3.scaleLinear().domain([range.lo, range.hi]).range([p.x0, p.x1]);
         const py = d3.scaleLinear().domain([0, 100]).range([p.bot, p.top]);
         const pBands: Bar[] = BANDS.filter((b) => b.id !== 'hold').map((b) => ({ id: `pb-${b.id}`, x: p.x0, w: p.x1 - p.x0, y: py(b.to), h: py(b.from) - py(b.to), fill: tint(b.id), opacity: tintO(b.id) }));
-        const priceTicks = d3.range(Math.ceil(RANGE.lo / 20) * 20, RANGE.hi + 1, 20);
+        const priceTicks = priceMarks(range);
         const pRules: Rule[] = [
           { id: 'p-close', x1: px(LATEST.close), x2: px(LATEST.close), y1: p.top, y2: p.bot, stroke: c('slate'), dash: '2 3' },
           { id: 'p-pick', x1: px(next.close), x2: px(next.close), y1: py(next.score), y2: p.bot, stroke: c('ink'), opacity: 0.35 },
@@ -396,8 +417,29 @@ export function TuchelParts({ mode }: { mode?: RenderMode }) {
 }
 
 const PRESETS = [-10, -5, 0, 5, 10];
-/** Clamp to the range and round to the cent, so Flat is exactly the latest close. */
-const snap = (p: number) => Math.min(RANGE.hi, Math.max(RANGE.lo, Math.round(p * 100) / 100));
+/** Clamp to the widest range and round to the cent, so Flat is exactly the latest close. */
+const snap = (p: number) => Math.min(LIMIT.hi, Math.max(LIMIT.lo, Math.round(p * 100) / 100));
+/**
+ * The bands past either end of the range at this mood: `from` is where one begins when some price reaches it,
+ * looking down to $0.25 and up to five times the latest close, where every analyst target sits below the price.
+ */
+function pastEnds(s: Scenario): Array<{ label: string; from?: number; above: boolean }> {
+  const at = (v: number) => BANDS.indexOf(verdict(whatIf(v, s.next.mood, s.ndx).score));
+  const out: Array<{ label: string; from?: number; above: boolean }> = [];
+  for (const above of [false, true]) {
+    const end = BANDS.indexOf(verdict(s.curve[above ? s.curve.length - 1 : 0].score));
+    const band = BANDS[end + (above ? 1 : -1)];
+    if (!band) continue;
+    const past = (v: number) => (above ? at(v) > end : at(v) < end);
+    let near = above ? s.range.hi : s.range.lo;
+    let far = above ? BASE * 5 : STEP;
+    if (!past(far)) { out.push({ label: band.label, above }); continue; }
+    // The score never falls as the price rises, so halve the gap down to one price step.
+    while (Math.abs(far - near) > STEP) { const mid = Math.round((near + far) / 2 / STEP) * STEP; if (past(mid)) far = mid; else near = mid; }
+    out.push({ label: band.label, from: far, above });
+  }
+  return out;
+}
 const signed = (v: number, f: (n: number) => string) => (Math.abs(v) < 0.5 ? '—' : `${v > 0 ? '+' : '−'}${f(Math.abs(v))}`);
 
 /** The next-close controls: a price, a ladder coloured by where each price lands, and the held inputs. */
@@ -406,20 +448,25 @@ function WhatIfBar({ s, price, setPrice, mood, setMood, ndxMove, setNdxMove }: {
   mood: number; setMood: (m: number) => void; ndxMove: number; setNdxMove: (m: number) => void;
 }) {
   const [draft, setDraft] = useState<string | null>(null);
-  const at = (p: number) => `${((p - RANGE.lo) / (RANGE.hi - RANGE.lo)) * 100}%`;
+  const { lo, hi } = s.range;
+  const at = (p: number) => `${((p - lo) / (hi - lo)) * 100}%`;
   const v = verdict(s.next.score);
   const vs = side({ verdict: v } as Reading);
   const move = price / BASE - 1;
   const held = Math.abs(mood - LATEST.mood) < 0.05 && ndxMove === 0;
-  const cuts = s.curve.flatMap((w, i) => (i && verdict(s.curve[i - 1].score).id !== verdict(w.score).id ? [{ p: w.close, label: verdict(w.score).label, up: w.score > s.curve[i - 1].score }] : []));
-  const shownCuts = cuts.filter((cut, i) => i === 0 || cut.p - cuts[i - 1].p > (RANGE.hi - RANGE.lo) * 0.14);
+  const cuts = cutsOf(s.curve);
+  const shownCuts = cuts.filter((cut, i) => i === 0 || cut.p - cuts[i - 1].p > (hi - lo) * 0.14);
+  const ends = pastEnds(s);
+  const unreached = ends.filter((e) => e.from === undefined).map((e) => e.label.toLowerCase());
+  const outside = ends.filter((e) => e.from !== undefined).map((e) => `${e.label.toLowerCase()} ${e.above ? 'from' : 'below'} $${e.from!.toFixed(0)}`);
+  const reachNote = [...(unreached.length ? [`No price reaches ${unreached.join(' or ')} at mood ${n0(mood)}`] : []), ...outside].join('; ');
   const commit = () => { if (draft !== null) { const n = parseFloat(draft); if (Number.isFinite(n)) setPrice(snap(n)); setDraft(null); } };
   return (
     <div className="wi" role="group" aria-label="What-if next close">
       <div className="wi-top">
         <label className="wi-px">
           <span className="wi-l">Next close, {day(NEXT)}</span>
-          <span className="wi-in">$<input type="number" inputMode="decimal" step="0.01" min={RANGE.lo} max={RANGE.hi}
+          <span className="wi-in">$<input type="number" inputMode="decimal" step="0.01" min={LIMIT.lo} max={LIMIT.hi}
             value={draft ?? price.toFixed(2)} onChange={(e) => setDraft(e.target.value)} onBlur={commit}
             onKeyDown={(e) => { if (e.key === 'Enter') commit(); }} /></span>
         </label>
@@ -444,16 +491,17 @@ function WhatIfBar({ s, price, setPrice, mood, setMood, ndxMove, setNdxMove }: {
           {s.curve.map((w) => <i key={w.close} data-band={verdict(w.score).id} />)}
           <span className="wi-now" style={{ left: at(BASE) }} />
         </div>
-        <input type="range" min={RANGE.lo} max={RANGE.hi} step={RANGE.step} value={price} onChange={(e) => { setDraft(null); setPrice(+e.target.value); }}
+        <input type="range" min={lo} max={hi} step={STEP} value={price} onChange={(e) => { setDraft(null); setPrice(+e.target.value); }}
           aria-label="Next close" aria-valuetext={`${usd(price)}, reads ${n0(s.next.score)}, ${v.label}`} />
         <div className="wi-ticks" aria-hidden="true">
-          {d3.range(Math.ceil(RANGE.lo / 20) * 20, RANGE.hi + 1, 20).map((p) => <span key={p} style={{ left: at(p) }}>${p}</span>)}
+          {priceMarks(s.range).map((p) => <span key={p} data-end={p === hi ? 'hi' : p === lo ? 'lo' : undefined} style={{ left: at(p) }}>${p}</span>)}
         </div>
       </div>
       <div className="wi-assume">
         <label>Market mood <input type="range" min={0} max={100} step={1} value={mood} onChange={(e) => setMood(+e.target.value)} className="wi-mood" /><b>{n0(mood)}{Math.abs(mood - LATEST.mood) < 0.05 ? ', held' : ''}</b></label>
         <label>Nasdaq-100 <input type="range" min={-5} max={5} step={0.5} value={ndxMove} onChange={(e) => setNdxMove(+e.target.value)} className="wi-ndx" /><b>{ndxMove === 0 ? 'flat, held' : `${ndxMove > 0 ? '+' : '−'}${Math.abs(ndxMove)}%`}</b></label>
         {!held && <button type="button" onClick={() => { setMood(LATEST.mood); setNdxMove(0); }}>Hold both at {day(LATEST.date)}</button>}
+        {reachNote && <span className="wi-reach">{reachNote.charAt(0).toUpperCase() + reachNote.slice(1)}</span>}
       </div>
     </div>
   );
@@ -471,11 +519,10 @@ function WhatMoves({ s }: { s: Scenario }) {
     ['Market mood', LATEST.mood, n.mood],
     ['Score', LATEST.score, n.score, true],
   ];
-  const cuts = s.curve.flatMap((w, i) => (i && verdict(s.curve[i - 1].score).id !== verdict(w.score).id ? [{ p: w.close, label: verdict(w.score).label }] : []));
+  const cuts = cutsOf(s.curve);
   const top = verdict(s.curve[s.curve.length - 1].score);
   const bottom = verdict(s.curve[0].score);
-  // The first close past the what-if range that would read sell at this mood, if any up to three times the latest close.
-  const beyond = d3.range(RANGE.hi, BASE * 3, RANGE.step).find((p) => verdict(whatIf(p, n.mood, s.ndx).score).id === 'sell');
+  const ends = pastEnds(s);
   return (
     <>
       <h3 className="ti-h">What moves at {usd(n.close)}</h3>
@@ -488,9 +535,11 @@ function WhatMoves({ s }: { s: Scenario }) {
         </tbody>
       </table>
       <p className="more-note">
-        At mood {n0(n.mood)}, a next close between ${RANGE.lo} and ${RANGE.hi} reads from {n0(s.curve[0].score)} ({bottom.label.toLowerCase()}) to {n0(s.curve[s.curve.length - 1].score)} ({top.label.toLowerCase()})
+        At mood {n0(n.mood)}, a next close between ${s.range.lo} and ${s.range.hi} reads from {n0(s.curve[0].score)} ({bottom.label.toLowerCase()}) to {n0(s.curve[s.curve.length - 1].score)} ({top.label.toLowerCase()})
         {cuts.length ? `; ${cuts.map((c2) => `${c2.label.toLowerCase()} from ${usd(c2.p)}`).join(', ')}` : ''}.
-        {top.id !== 'sell' && top.id !== 'strong-sell' ? (beyond ? ` Sell begins beyond this range, from ${usd(beyond)}.` : ' Sell is out of reach on price alone at this mood: the score is half mood.') : ''}
+        {ends.map((e) => (e.from !== undefined
+          ? ` ${e.label} begins ${e.above ? `above this range, from ${usd(e.from)}` : `below this range, under ${usd(e.from + STEP)}`}.`
+          : ` No price reaches ${e.label.toLowerCase()} at this mood, because mood is half the score.`)).join('')}
         {' '}Analyst targets (median ${HELD.median}), the market's target premium ({(HELD.premium * 100).toFixed(1)}%) and {HELD.quarter} revenue are held.
       </p>
     </>
@@ -532,8 +581,10 @@ export function TuchelPanel() {
   const [mood, setMood] = useState(LATEST.mood);
   const [ndxMove, setNdxMove] = useState(0);
   const ndx = HELD.ndx * (1 + ndxMove / 100);
-  const curve = useMemo(() => curveFor(mood, ndx), [mood, ndx]);
-  const scenario: Scenario = useMemo(() => ({ next: nextAt(price, mood, ndx), curve, ndx }), [price, mood, ndx, curve]);
+  const reach = useMemo(() => reachFor(mood, ndx), [mood, ndx]);
+  const { lo, hi } = rangeFor(reach, price);
+  const curve = useMemo(() => within(reach, { lo, hi }), [reach, lo, hi]);
+  const scenario: Scenario = useMemo(() => ({ next: nextAt(price, mood, ndx), curve, ndx, range: { lo, hi } }), [price, mood, ndx, curve, lo, hi]);
   const parts: Array<[string, string, string]> = [
     ['Analyst targets below the price', `${r.position.below} of ${r.target.firms}, each target marked down ${fix(r.position.premium * 100, 1)}%; reads 50 at ${usd(r.position.value)}`, n0(r.position.rank)],
     ['Price against analyst targets', `${fix(r.target.value, 2)} (${usd(r.close)} against $${r.target.median}, ${r.target.firms} firms)`, n0(r.target.rank)],
@@ -562,7 +613,7 @@ export function TuchelPanel() {
       </summary>
       <div className="ti-body">
         <WhatIfBar s={scenario} price={price} setPrice={(p) => setPrice(snap(p))} mood={mood} setMood={setMood} ndxMove={ndxMove} setNdxMove={setNdxMove} />
-        <TuchelIndicator scenario={scenario} onPrice={(p) => setPrice(snap(p))} />
+        <TuchelIndicator scenario={scenario} onPrice={(p) => setPrice(snap(Math.min(hi, Math.max(lo, p))))} />
         <WhatMoves s={scenario} />
 
         <h3 className="ti-h">What execution credit measures</h3>
