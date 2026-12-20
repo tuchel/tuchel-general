@@ -83,6 +83,8 @@ for(const name of ['south-bedroom-bed-against-west-wall','south-bedroom-four-pos
  bed.visible=shown;}
 // With the four-poster on, the television and its stand go; off, they stay.
 {const tv=model.root.getObjectByName('south-bedroom-television');assert(tv,'south bedroom television present');assert.equal(tv.userData.replacedBy,'fourPoster','the four-poster takes the television out');}
+{const closet=model.root.getObjectByName('entry-storage-clear-of-courtyard-door'),art=model.root.getObjectByName('entry-art-wall');assert.equal(closet.userData.replacedBy,'artWall','the art wall takes the entrance closet out');assert(art&&art.userData.addedBy==='artWall','the art wall adds its canvas');
+ const a=new T.Box3().setFromObject(art),c=new T.Box3().setFromObject(closet);assert(a.min.x>c.min.x&&a.max.x<c.max.x&&a.max.z<=3.44&&a.min.z>3.3,'the canvas hangs flat on the closet wall, within its length');}
 const mainSlab=model.root.getObjectByName('main-floor-with-atrium');assert(mainSlab);
 for(const [x,z] of [[1035,540],[1035,630],[978,530]]){const [px,pz]=p(x,z);assert.equal(crosses([px+UPPER_PLAN_X_OFFSET,5,pz],[px+UPPER_PLAN_X_OFFSET,2,pz],[mainSlab]).length,0,'full main atrium is an open slab cutout');}
 for(const [x,z] of [[930,550],[1140,550],[1050,440]]){const [px,pz]=p(x,z);assert(crosses([px+UPPER_PLAN_X_OFFSET,5,pz],[px+UPPER_PLAN_X_OFFSET,2,pz],[mainSlab]).length>0,'main gallery remains around atrium');}
