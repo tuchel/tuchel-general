@@ -303,7 +303,7 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
  // door; open cubbies over the drawers and the niche, under a deep top band. Module widths are read off the photo's
  // perspective; heights, pulls and contents are estimates.
  {const x0=-12.56,x1=-8.66,L=x1-x0,H=2.35,D=.6,kick=.07,band=2.25,shelf=1.83,f=-D/2,side=.04,div=.025;
-  const run=group(ground,(x0+x1)/2,.16,3.44-D/2);run.name='entry-storage-clear-of-courtyard-door';
+  const run=group(ground,(x0+x1)/2,.16,3.44-D/2);run.name='entry-storage-clear-of-courtyard-door';run.userData.replacedBy='artWall';
   const spruce=material('#e3d3b3','#dcb98c',.7);spruce.userData.photo='oak';const knot=material('#8a7560','#7a5230',.8);
   const seam=material('#a99272','#7a5a36',.9),bronze=material('#6e665c','#3a2f26',.45);bronze.metalness=.6;
   box(run,0,0,D/2-.01,L,H,.02,spruce);box(run,0,band,0,L,H-band,D,spruce);box(run,0,0,.02,L-.02,kick,D-.04,seam);
@@ -332,7 +332,17 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
    a=b;});
   // A small spruce bench against the same wall, just west of the closet.
   const seat=group(ground,x0-.12-.55,.16,3.44-.19);seat.name='entry-closet-bench';
-  box(seat,0,.405,0,1.1,.045,.38,spruce);for(const dx of [-.53,.53])box(seat,dx,0,0,.04,.405,.38,spruce);box(seat,0,.1,.16,1.02,.06,.04,spruce);}
+  box(seat,0,.405,0,1.1,.045,.38,spruce);for(const dx of [-.53,.53])box(seat,dx,0,0,.04,.405,.38,spruce);box(seat,0,.1,.16,1.02,.06,.04,spruce);
+  // Entrance Art Wall (James, 2026-12-20): with the closet out, one large colour-field canvas hangs centred on the bare
+  // wall, 2.8 × 1.7 m from 0.6 m above the floor. Two stacked fields, deep ultramarine over burnt orange, each with a
+  // softer inner block, on a raw linen ground with a thin vermilion seam between them: a nod to the big abstract
+  // paintings of the 1950s, not a copy of any one work. Gallery-wrapped, 4.5 cm deep, hung flat on the wall.
+  {const art=group(ground,(x0+x1)/2,.16,3.44-.03);art.name='entry-art-wall';art.userData.addedBy='artWall';
+   const W=2.8,Hc=1.7,y0=.6,fz=-.0235,paint=(c:string,r=.85)=>material(c,c,r);
+   const linen=paint('#d9cfbc',.95),blue=paint('#1f2f6b'),blueSoft=paint('#2c3f86'),orange=paint('#c25a24'),orangeSoft=paint('#d4722f'),seam=paint('#b8321f',.8);
+   box(art,0,y0,0,W,Hc,.045,linen);
+   const field=(y:number,h:number,outer:T.Material,inner:T.Material)=>{box(art,0,y,fz,W-.24,h,.003,outer);box(art,0,y+.1,fz-.002,W-.5,h-.2,.003,inner);};
+   field(y0+.66,Hc-.78,blue,blueSoft);field(y0+.12,.46,orange,orangeSoft);box(art,0,y0+.6,fz,W-.24,.025,.003,seam);}}
  plant(place(ground,781,600));
  // A long dark elm sideboard of drawers against the dining-room wall, clear of the doorway at its south end, a large pale
  // green canvas leaning on the wall above it (owner photograph from the hall).
