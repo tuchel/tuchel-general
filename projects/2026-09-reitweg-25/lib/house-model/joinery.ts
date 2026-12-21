@@ -24,7 +24,7 @@ const bay=(front:XYZ,angle:number,...size:XYZ):Site=>({front,angle,size});
 function locations(changes:Partial<RenovationState>):Record<string,Spec>{
  const W:XYZ=[-4.88,3.29,-1.31],E:XYZ=[3.16,3.29,-2.875],G=guest(-2.74,3.29,2.86);
  const child=(side:1|-1):Spec=>({
-  ...bay([side*4.56,3.07,-4.54],-side*east,1600,450,540),hand:side,pan:180,
+  ...bay([side*4.56,3.07,-4.54],-side*east,1600,450,540),hand:side,pan:180,bevel:300,
   location:(side<0?'West':'East')+' eave · matched oak cabinet',
   check:'Mirrored service doors face the room. The valve bay sits at the south end. Check roof window reach, the door swing and noise at the pillow.',
   way:side<0?[[-5.01,3.29,-1.31],W]:[[5.01,3.29,E[2]],E]
@@ -32,11 +32,11 @@ function locations(changes:Partial<RenovationState>):Record<string,Spec>{
  const sh=changes.guestSuite;
  return {
   west:child(-1),east:child(1),
-  gallery:{...bay([-4.56,3.07,-1.31],east,3200,450,540),pair:true,pan:155,
+  gallery:{...bay([-4.56,3.07,-1.31],east,3200,450,540),pair:true,pan:155,bevel:300,
    location:'West bookshelf · two air sections',check:'Keep the full wardrobe. Aim one outlet toward each end of the gallery. Test throw over the stair void and temperature at the dressing doors.',way:[W]},
-  master:{...bay([4.56,3.07,5],west,1720,520,540),hand:-1,pan:240,bevel:75,
+  master:{...bay([4.56,3.07,5],west,1720,520,540),hand:-1,pan:240,bevel:380,
    location:'East eave · low oak console',check:'Raise the drain pan and keep services behind the dressing cabinets. Check the TV, curtains and the drain invert at the WC.',way:[[5.01,3.29,E[2]],E]},
-  southBath:{...bay([-4.73,3.07,8.60],east,1500,450,390),hand:1,pan:220,
+  southBath:{...bay([-4.73,3.07,8.60],east,1500,450,390),hand:1,pan:220,bevel:300,
    location:'West eave · beyond the bathtub',check:'Keep the pull-out path south of the tub. Verify splash limits, electrical protection, roof window access and a trapped local waste before placing any live equipment.',way:[[-5.04,3.29,-1.31],W],localDrain:true},
   northBath:{...bay([.955,5.22,-2.75],0,1310,470,510),
    location:'Gallery side · over shared bathroom',check:'Service above the door. Provide separate bathroom grilles, acoustic separation and independent extraction. Verify the lintel.',way:[[3.16,5.39,-3],E],localDrain:true},
@@ -197,7 +197,7 @@ export function parts(a:Fit){
  for(let j=0;j<n;j++){
   const sign=n===1?a.hand:j===0?1:-1;
   const x=(j-(n-1)/2)*each-sign*(a.bar?95:155),end=x+sign*(bank/2+36);
-  add('Back liner',[x,mh/2,-md+22],[bank+58,mh-60-(a.bevel??0),6],'#455552');
+  add('Back liner',[x,30+(mh-60-(a.bevel??0))/2,-md+22],[bank+58,mh-60-(a.bevel??0),6],'#455552');
   add('Pan',[x,a.pan,z],[bank+54,3,104],'#966eaf');
   for(const side of [-1,1]){
    add('Pan rim',[x,a.pan+8,z+side*51],[bank+54,16,2],'#966eaf');
