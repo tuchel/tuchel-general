@@ -3,7 +3,7 @@ import * as T from 'three';
 import {build} from 'esbuild';
 // The front garage (renovation option): a two-car garage on the lane in the south corner, doors to the north, under a
 // slate roof at the guest wing's pitch; a bin room for four bins opening to the lane, reached from the drive by a cobbled
-// path; a 2 m fence and gates on the road line across the notch; the well garden cleared to open lawn with cherries in
+// path; a 1.2 m fence and gates on the road line across the notch; the well garden cleared to open lawn with cherries in
 // bloom.
 await build({entryPoints:['lib/house-model/landscape-context.ts','lib/house-model/build-model.ts','lib/house-model/renovation-data.ts','lib/house-model/front-garage.ts','lib/house-model/site-data.ts','lib/house-model/entrance-garden.ts','lib/house-model/front-garden.ts'],outdir:'tmp/garage-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external'});
 const {buildHouseModel}=await import('../tmp/garage-check/build-model.mjs');
@@ -194,13 +194,13 @@ for(const realistic of [false,true]){
  else root.traverse(o=>{if(o.isMesh&&visible(o)&&o.userData.gardenTree?.[2]==='cherry'&&o.name==='tree-crown')bloom.push(o.material.color.toArray());});
  assert(bloom.length,'cherry crowns drawn');
  for(const [r,g,b] of bloom)assert(r>g*1.05&&b>g&&r>.3,`a blossom pink crown (${[r,g,b].map(n=>n.toFixed(2))})`);
- // The road line: a fence no taller than 2 m (permit-free under BayBO Art. 57(1)7a) across the notch, with a sliding drive
+ // The road line: a fence no taller than 1.2 m (the local ordinance's limit for a front fence) across the notch, with a sliding drive
  // gate and a pedestrian gate the walker passes; the old recessed wall and its returns are gone.
  for(let u=.3;u<ROAD_LENGTH-.2;u+=.25){const [x,z]=roadPoint(u,.08),hit=first(new T.Vector3(x,4,z),new T.Vector3(x,0,z),root);
-  assert(hit&&hit.point.y<=2.001&&hit.point.y>1.8,`fence ${hit?.point.y.toFixed(2)} m tall at ${u.toFixed(2)} m along the notch`);}
+  assert(hit&&hit.point.y<=1.201&&hit.point.y>1.1,`fence ${hit?.point.y.toFixed(2)} m tall at ${u.toFixed(2)} m along the notch`);}
  // The fence runs the whole west line: from the plot's north-west corner to the notch, and along the lane to its south-west
  // corner wherever the garage and bin room are not.
- {const fenceAt=(x,z)=>{const hit=first(new T.Vector3(x,4,z),new T.Vector3(x,0,z),root);return hit&&hit.point.y<=2.001&&hit.point.y>1.8;};
+ {const fenceAt=(x,z)=>{const hit=first(new T.Vector3(x,4,z),new T.Vector3(x,0,z),root);return hit&&hit.point.y<=1.201&&hit.point.y>1.1;};
   const [nx,nz]=sitePoint(441,220),[mx,mz]=sitePoint(336,399),len=Math.hypot(mx-nx,mz-nz),inward=[(mz-nz)/len,-(mx-nx)/len];
   // The first 1.3 m from the corner stand under the north hedge.
   for(let t=.1;t<=.99;t+=.01){const p=[nx+(mx-nx)*t+.08*inward[0],nz+(mz-nz)*t+.08*inward[1]];assert(fenceAt(...p),`the fence runs north to the corner, at ${p.map(q=>q.toFixed(2))}`);}

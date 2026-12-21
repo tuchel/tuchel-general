@@ -6,7 +6,7 @@ import {passable} from './walk';
 
 /** The front garage (a renovation option): a two-car garage on the lane in the plot's south-west corner, its doors facing
  * north to a straight drive from a new gate; a slate roof at the guest wing's pitch, eaves along the lane; a bin room for
- * four bins beside it, opening to the lane and, by a cobbled path, to the drive; a 2 m timber fence with a sliding drive
+ * four bins beside it, opening to the lane and, by a cobbled path, to the drive; a 1.2 m timber fence with a sliding drive
  * gate and a pedestrian gate on the road line across the notch. A concept on the grounds plan, not a survey.
  *
  * Along the lane south of the notch, positions are (m, v): m metres into the plot from the road line, v metres along it
@@ -169,19 +169,20 @@ export function buildFrontGarage(material:MaterialFactory){
   box(bin,-.36,.36,.05,1,-.29,.29,body);box(bin,-.4,.37,1,1.07,-.3,.3,body);box(bin,-.42,-.37,.85,.9,-.22,.22,body);
   for(const z of [-.24,.24]){const w=mesh(bin,new T.CylinderGeometry(.1,.1,.05,16).rotateX(Math.PI/2),wheel);w.position.set(-.34,.1,z);}});
 
- // The fence: 2 m of the arrival wall's slats along the whole west boundary. From the plot's north-west corner to the
+ // The fence: the arrival wall's slats along the whole west boundary, 1.2 m tall to the top of its cap, the most the local
+ // ordinance allows for a front fence. From the plot's north-west corner to the
  // notch; on the road line across the notch, with a sliding drive gate 4 m wide and a pedestrian gate beside a letterbox
  // and bell; along the lane either side of the garage and bin room; and from the lane's south corner along the
  // neighbour's boundary to where the hedge begins.
- const {boards,box:post,metal}=timberBoards(material),TOP=1.955,FENCE=.08;
+ const {boards,box:post,metal}=timberBoards(material),TOP=1.155,FENCE=.08;
  const run=(a:[number,number],b:[number,number])=>{const g=new T.Group();g.position.set(a[0],0,a[1]);g.rotation.y=-Math.atan2(b[1]-a[1],b[0]-a[0]);group.add(g);return g;};
  const north=run(NW,N);north.name='garage-fence';boards(north,0,Math.hypot(N[0]-NW[0],N[1]-NW[1]),TOP,-FENCE);
  const notch=run(roadPoint(0),roadPoint(ROAD_LENGTH));notch.name='garage-fence';
  for(const [lo,hi] of [[0,DRIVE_GATE[0]],[DRIVE_GATE[1],PEDESTRIAN_GATE[0]],[PEDESTRIAN_GATE[1],ROAD_LENGTH]])boards(notch,lo,hi,TOP,FENCE);
  for(const [[lo,hi],name] of [[DRIVE_GATE,'garage-drive-gate'],[PEDESTRIAN_GATE,'garage-pedestrian-gate']] as const){
   for(const u of [lo,hi])post(notch,u,0,FENCE,.09,TOP+.045,.3,metal);
-  const leaf=new T.Group();leaf.name=name;notch.add(leaf);boards(leaf,lo+.045,hi-.045,TOP,FENCE);post(leaf,hi-.18,.92,FENCE-.17,.045,.27,.04,metal);passable(leaf);}
- post(notch,PEDESTRIAN_GATE[0]-.45,.88,FENCE-.16,.31,.36,.06,metal).name='garage-letterbox';
+  const leaf=new T.Group();leaf.name=name;notch.add(leaf);boards(leaf,lo+.045,hi-.045,TOP,FENCE);post(leaf,hi-.18,.82,FENCE-.17,.045,.27,.04,metal);passable(leaf);}
+ post(notch,PEDESTRIAN_GATE[0]-.45,.76,FENCE-.16,.31,.36,.06,metal).name='garage-letterbox';
  const laneFence=run(garagePoint(0,LANE_LENGTH),garagePoint(0,0));laneFence.name='garage-fence';
  for(const [lo,hi] of [[0,LANE_LENGTH-BIN_ROOM.v1],[LANE_LENGTH-GARAGE.v0,LANE_LENGTH]])boards(laneFence,lo,hi,TOP,FENCE);
  const east=[SW[0]+(1599-199)*12/181,SW[1]+(1016-849)*12/181],toEast=Math.hypot(east[0]-SW[0],east[1]-SW[1]);
