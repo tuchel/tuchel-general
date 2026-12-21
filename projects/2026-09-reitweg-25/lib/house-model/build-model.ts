@@ -795,7 +795,8 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  trees.add(buildEntranceShrubs(ENTRANCE_SHRUBS,foliage));
  const frontGarden=buildFrontGarden(foliage);trees.add(frontGarden.planting);site.add(frontGarden.ground);
  // The front garage clears the well garden to lawn, and the last of the south hedge by the lane.
- originals.garage!.push(frontGarden.planting,frontGarden.ground,trees.getObjectByName('south-hedge-by-the-lane')!);
+ originals.garage!.push(frontGarden.planting,frontGarden.ground,trees.getObjectByName('south-hedge-by-the-lane')!,trees.getObjectByName('roadside-hedge-by-the-garage')!);
+ additions.garage!.push(trees.getObjectByName('south-hedge-behind-the-bin-room')!);
  // It also turns the drive's south end to lawn with a rose bed; the drive's cobbles there go with its originals.
  const roses=buildRoseGarden(foliage);roses.visible=false;site.add(roses);additions.garage!.push(roses);
  trees.add(buildEastGarden(foliage));

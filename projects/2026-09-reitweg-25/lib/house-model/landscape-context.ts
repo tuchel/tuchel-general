@@ -5,7 +5,7 @@ import {alpineTerrain} from './alpine-terrain';
 import {buildTrees,buildHedge,foliageMaterials,type TreeSpec} from './foliage';
 import {NEIGHBORS} from './neighbors';
 import {distantWoods} from './forests';
-import {GARAGE_FRONTAGE} from './front-garage';
+import {GARAGE_FRONTAGE,GARAGE,BIN_ROOM,garagePoint} from './front-garage';
 
 /** Photo-led context, not surveyed terrain or a geographic mountain model.
  * Near vegetation has real depth; compressed distant ridges reproduce the quiet
@@ -108,6 +108,16 @@ export function boundaryHedge(foliage?:ReturnType<typeof foliageMaterials>){
  const toLane=Math.hypot(d.x-c.x,d.y-c.y),cut={x:d.x+(c.x-d.x)*2/toLane,y:d.y+(c.y-d.y)*2/toLane};
  const byLane=buildHedge([[cut,d]],{width:1.25,height:1.35,inset:.62},foliage);byLane.name='south-hedge-by-the-lane';
  group.add(buildHedge([[a,gable]],{width:1.25,height:TALL_HEDGE.height,inset:.62},foliage),buildHedge([[gable,b]],{width:1.25,height:NORTH_HEDGE,inset:.62},foliage),buildHedge([[b,c],[c,cut]],{width:1.25,height:1.35,inset:.62},foliage),byLane);
+ // Clipped hedges on the road line either side of the walled notch, a little taller than its wall (owner's photos,
+ // Dec 2026): north from the notch to the plot's north-west corner, and south from the notch to the south-west corner.
+ // Where the front garage and its bin room stand on the road line, that stretch gives way to them.
+ const [notchN,notchS]=[plotOutline[7],plotOutline[4]].map(([x,y])=>({x,y})),at=(v:number)=>{const [x,y]=garagePoint(0,v);return {x,y};};
+ const ROADSIDE={width:.9,height:1.8,inset:.5};
+ const roadside=buildHedge([[notchN,a],[d,at(BIN_ROOM.v1+.1)],[at(GARAGE.v0-.1),notchS]],ROADSIDE,foliage);roadside.name='roadside-hedge';
+ const byGarage=buildHedge([[at(BIN_ROOM.v1+.1),at(GARAGE.v0-.1)]],ROADSIDE,foliage);byGarage.name='roadside-hedge-by-the-garage';
+ // With the garage, the south hedge's last 2 m come back narrower, clear of the bin room's back wall.
+ const behindBins=buildHedge([[cut,d]],{width:.85,height:1.35,inset:.45},foliage);behindBins.name='south-hedge-behind-the-bin-room';behindBins.visible=false;
+ group.add(roadside,byGarage,behindBins);
  return group;
 }
 
