@@ -3,7 +3,7 @@ import * as T from 'three';
 import {build} from 'esbuild';
 // The front garage (renovation option): a two-car garage on the lane in the south corner, doors to the north, under a
 // slate roof at the guest wing's pitch; a bin room for four bins opening to the lane, reached from the drive by a cobbled
-// path; a 1.2 m fence and gates on the road line, 1.8 m hedges beside it, across the notch; the well garden cleared to open lawn with cherries in
+// path; a 1.2 m fence and gates on the road line across the notch, 1.8 m hedges either side; the well garden cleared to open lawn with cherries in
 // bloom.
 await build({entryPoints:['lib/house-model/landscape-context.ts','lib/house-model/build-model.ts','lib/house-model/renovation-data.ts','lib/house-model/front-garage.ts','lib/house-model/site-data.ts','lib/house-model/entrance-garden.ts','lib/house-model/front-garden.ts'],outdir:'tmp/garage-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external'});
 const {buildHouseModel}=await import('../tmp/garage-check/build-model.mjs');
