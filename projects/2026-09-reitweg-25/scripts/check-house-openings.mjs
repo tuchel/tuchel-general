@@ -60,10 +60,12 @@ glass('guest north window sill 0.95 m',...guestNorth,5.4,slab+1,guest);
 // Guest roof windows: about 1.2 m further north, 1.9 m apart.
 {const zs=[];root.traverseVisible(o=>{if(o.name==='open-roof-window'){const v=o.getWorldPosition(new T.Vector3());if(v.x<-12)zs.push(v.z);}});zs.sort((a,b)=>a-b);
  assert.equal(zs.length,3,'three guest roof windows');[8.6,10.45,12.3].forEach((z,i)=>assert(Math.abs(zs[i]-z)<.4,`guest roof window at z ${zs[i].toFixed(2)}, photographed ${z}`));}
-// The link: an oak entrance door and an oak side panel, not glass; the north glazing on posts 2.2 m apart; the
-// courtyard door's head at 2.3 m, like the north glazing opposite.
+// The link: one solid spruce front door at the west corner, then a glazed side light; the north glazing on posts 2.2 m
+// apart; the courtyard door's head at 2.3 m, like the north glazing opposite.
 const courtyard=p(625,620),linkNorth=[p(478,574),p(811,574)],linkSouth=[p(464,667),p(811,667)];
-for(const t of [.3,1]){const r=probe(...linkNorth,t,slab+1.2,courtyard);assert(r==='oak-door',`the entrance is oak at ${t} m along (${r})`);}
+for(const t of [.3,.6,.9]){const r=probe(...linkNorth,t,slab+1.5,courtyard);assert(r==='front-door',`the front door is solid at ${t} m along (${r})`);}
+glass('front door side light',...linkNorth,1.6,slab+1.2,courtyard);
+{let tone;root.traverse(o=>{if(o.name==='front-door')tone=o.material.color;});assert(tone&&tone.getHSL({},T.SRGBColorSpace).l>.6,'the front door is pale spruce');}
 for(const t of [2,4.2,6.41])solid(`a glazing post at ${t} m along`,...linkNorth,t,slab+1.2,courtyard);
 glass('north glazing between posts',...linkNorth,2.6,slab+1.2,courtyard);
 solid('courtyard door head 2.3 m',...linkSouth,7.9,slab+2.45,courtyard);glass('courtyard door glass up to 2.2 m',...linkSouth,7.4,slab+2.2,courtyard);
