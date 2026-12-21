@@ -17,7 +17,7 @@ assert(!clearable.userData.addedBy&&!clearable.userData.replacedBy,'no Change sw
 // The middle wall between the yoga and wellness rooms sits alone in a group the studio can hide, and its skirting with it.
 const middle=model.root.getObjectByName('guest-middle-wall');
 assert(middle?.userData.studioWall&&middle.children.length===1,'the middle wall is in its own group');
-assert(!middle.userData.addedBy&&!middle.userData.replacedBy,'no Change switches the middle wall');
+assert.equal(middle.userData.replacedBy,'guestOpen','the Open Yoga & Wellness Rooms change takes the wall out too');
 assert(model.root.getObjectByName('wellness-fireplace').userData.studioWall,'the fireplace against it opens with it');
 const post=model.root.getObjectByName('guest-middle-post');
 {const real=buildHouseModel(true),trim=real.root.getObjectByName('guest-middle-wall-skirting');

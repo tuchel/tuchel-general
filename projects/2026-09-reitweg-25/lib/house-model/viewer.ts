@@ -365,8 +365,15 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   winterPool();displayWorld();
   return r;
  };
+ // The Pilates studio's middle-wall switch, while it is open, wins over the Changes (which also take the wall out).
+ let studioOpen:boolean|undefined;
+ const studioWallShown=()=>{if(studioOpen===undefined)return false;const open=studioOpen;let moved=false;
+  for(const o of loose){if(o.userData.studioWall&&o.visible===open){o.visible=!open;moved=true;}if(o.userData.studioPost&&o.visible!==open){o.visible=open;moved=true;}}
+  return moved;};
+ // The wall shaded the floor in the sky and room bakes too, so they are baked again.
+ const renovationsMoved=()=>{renderer.shadowMap.needsUpdate=true;bake?.request();bounce?.request();probes?.request();motionTrace?.invalidate();live?.invalidate();};
  const applyState=()=>{
-  model.setLevel(level,renovations);batches.sync(model.stateOf(level,renovations));winterPool();
+  model.setLevel(level,renovations);studioWallShown();batches.sync(model.stateOf(level,renovations));winterPool();
   snow.cover(snowCovers(renovations));
   {const covers=snowCovers(renovations);drifts?.build((x,z)=>!model.footprints.indoors(x,z)&&!(renovations.kitchen&&insideEntrancePolygon(x,z,winterGardenOutline))&&!underCover(covers,x,.5,z));}
   if(lighting&&!settling&&snowNow()!==snow.amount)relight();showSlabs();drifts?.show(snow.amount);
@@ -904,11 +911,12 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   // Temporary service geometry is independent of the compiled house and static tracer.
   services:(layer:NonNullable<typeof services>)=>{
    // The studio's middle wall stays up until the studio opens it (studioWall below); it comes back with the rest.
-   const restore=loose.filter(o=>o.userData.studioLoose||o.userData.studioWall||o.userData.studioPost?layer.clearStudio:layer.clearFurniture).map(o=>{
-    const visible=o.visible;
-    if(!o.userData.studioWall&&!o.userData.studioPost)o.visible=false;
+   // When it closes, the wall and post go back to what the Changes say (Open Yoga & Wellness Rooms).
+   const restore=loose.filter(o=>o.userData.studioLoose?layer.clearStudio:!o.userData.studioWall&&!o.userData.studioPost&&layer.clearFurniture).map(o=>{
+    const visible=o.visible;o.visible=false;
     return ()=>{o.visible=visible;};
    });
+   if(layer.clearStudio)restore.push(()=>{if(studioOpen===undefined)return;studioOpen=undefined;model.setRenovations(renovations);renovationsMoved();});
    if(textures)finishSurfaces(layer.group,textures,waterTime);
    services=layer;scene.add(layer.group);changed();
    return ()=>{restore.forEach(reset=>reset());scene.remove(layer.group);services=undefined;if(!disposed)changed();};
@@ -924,11 +932,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   // A service layer that changes in place (the studio's equipment) asks for a fresh frame and shadows.
   servicesChanged:()=>{renderer.shadowMap.needsUpdate=true;changed();},
   /** Opens or closes the guest wing's middle wall while the studio is showing (restored when the studio closes). */
-  studioWall:(open:boolean)=>{
-   let moved=false;for(const o of loose){if(o.userData.studioWall&&o.visible===open){o.visible=!open;moved=true;}if(o.userData.studioPost&&o.visible!==open){o.visible=open;moved=true;}}
-   // The wall shaded the floor in the sky and room bakes too, so they are baked again.
-   if(moved){renderer.shadowMap.needsUpdate=true;bake?.request();bounce?.request();probes?.request();motionTrace?.invalidate();live?.invalidate();}changed();
-  },
+  studioWall:(open:boolean)=>{studioOpen=open;if(studioWallShown())renovationsMoved();changed();},
   /** Frames a service layer from above; `fly` > 0 travels there over that many ms instead of cutting. */
   serviceFrame:(x:number,y:number,z:number,span:number,angle:number,detail=false,label='Cooling study',fly=0)=>{
    leaveEyeLevel();
