@@ -40,6 +40,8 @@ export const SPILL={radiance:.03,reach:4.5,spread:.6,height:.075,sill:.5};
 /** The garage passage's door in the guest wing's east wall (475,573)–(466,647): metres from its north corner. */
 import {GARAGE_DOOR} from './site-data';
 export {GARAGE_DOOR};
+/** The guest wing's east wall, (475,573)–(466,647) on the plan, carried on along its line to the link's south wall line. */
+const GUEST_EAST_END=p(466-9*20/74,667);
 export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:ReturnType<typeof foliageMaterials>,cars?:CarModels|false){
  const root=new T.Group(),ground=new T.Group(),upper=new T.Group(),basement=new T.Group(),roofs=new T.Group(),site=new T.Group(),trees=new T.Group();
  root.add(site,trees,ground,upper,basement,roofs);
@@ -289,7 +291,8 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  facade(ground,p(116,535),p(475,573),[{from:5,to:5.85,sill:.95,head:2.05},{from:6.15,to:7,sill:.95,head:2.05},{from:7.3,to:8.15,sill:.95,head:2.05}],'guest');
  // The door from the garage passage sits in the south half of the guest wing's east wall, 1.03–2.04 m from its north
  // corner (exposé ground plan; owner, 2026-12-10).
- facade(ground,p(475,573),p(466,647),[{from:GARAGE_DOOR[0],to:GARAGE_DOOR[1],sill:0,head:2.2,kind:'passage'}],'guest');
+ // The wall runs on past the door to the link's south wall, so no slot opens between the two beside the door.
+ facade(ground,p(475,573),GUEST_EAST_END,[{from:GARAGE_DOOR[0],to:GARAGE_DOOR[1],sill:0,head:2.2,kind:'passage'}],'guest');
  // The walls the link meets at either end are plastered on its side, round their passages (photographs from the hall
  // and the link's east end): the main house's west wall and the guest wing's east wall.
  if(realistic){const inLink=p(625,620),linkFace=(a:number[],b:number[],t0:number,t1:number,y0:number,y1:number)=>{const len=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/len,uz=(b[1]-a[1])/len,mx=a[0]+ux*(t0+t1)/2,mz=a[1]+uz*(t0+t1)/2;
@@ -297,7 +300,7 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
   const north=p(0,574)[1]+.345,south=p(0,667)[1]-.345,main=[W,north],mainEnd=[W,south];
   linkFace(main,mainEnd,0,2.31-north,.16,2.75);linkFace(main,mainEnd,3.28-north,south-north,.16,2.75);linkFace(main,mainEnd,2.31-north,3.28-north,2.42,2.75);
   const [ga,gb]=[p(475,573),p(466,647)],start=(north-ga[1])/(gb[1]-ga[1])*Math.hypot(gb[0]-ga[0],gb[1]-ga[1]);
-  const glen=Math.hypot(gb[0]-ga[0],gb[1]-ga[1]);linkFace(ga,gb,start,GARAGE_DOOR[0],.16,2.75);linkFace(ga,gb,GARAGE_DOOR[1],glen,.16,2.75);linkFace(ga,gb,GARAGE_DOOR[0],GARAGE_DOOR[1],2.32,2.75);}
+  const end=(south-ga[1])/(gb[1]-ga[1])*Math.hypot(gb[0]-ga[0],gb[1]-ga[1]);linkFace(ga,gb,start,GARAGE_DOOR[0],.16,2.75);linkFace(ga,gb,GARAGE_DOOR[1],end,.16,2.75);linkFace(ga,gb,GARAGE_DOOR[0],GARAGE_DOOR[1],2.32,2.75);}
  // Garage south wall toward the loggia, cladding outside and plaster inside.
  facade(ground,p(367,671),p(464,667),[],'courtyard');
  // Where it meets the wall facing the garage doors, the corner is plastered on the garage side (owner photographs).
@@ -830,6 +833,13 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
   // Where the main roof's eave, fascia and gutter reach over the link, a plastered bulkhead boxes them in at its east end.
   const profile=new T.Shape([[north,2.73],[south,2.73],[south,foot+.02],[mid,ridge+.02],[north,foot+.02]].map(([z,y])=>new T.Vector2(-z,y)));
   const bulkhead=add(new T.ExtrudeGeometry(profile,{depth:.66,bevelEnabled:false}).rotateY(Math.PI/2).translate(-6.66,0,0),m.plaster,ceilings);bulkhead.name='link-ceiling';bulkhead.castShadow=false;passable(bulkhead);
+  // At its west end the pitched ceiling meets the guest wing's east wall above the wall head, where the guest roof's eave
+  // and fascia reach into the link: the gable is plastered from the wall head up to the ceiling, standing just proud of
+  // the wall to box the eave in, along the wall's slant.
+  {const [ax,az]=p(475,573),[bx,bz]=p(466,647),len=Math.hypot(bx-ax,bz-az),ux=(bx-ax)/len,uz=(bz-az)/len,face=(z:number)=>{const t=(z-az+ux*.345)/uz;return ax+ux*t+uz*.345;};
+   const gable=new T.ExtrudeGeometry(profile,{depth:.5,bevelEnabled:false}).rotateY(Math.PI/2),pos=gable.getAttribute('position');
+   for(let i=0;i<pos.count;i++)pos.setX(i,pos.getX(i)+face(pos.getZ(i))-.3);pos.needsUpdate=true;gable.computeVertexNormals();
+   const west=add(gable,m.plaster,ceilings);west.name='link-ceiling';west.castShadow=false;passable(west);}
   for(const x of [-12.8,-9.2])box(ceilings,x,foot-.14,mid,.1,.14,south-north,m.dark).name='link-beam';
   box(ceilings,(west-6.75)/2,ridge-.08,mid,-6.75-west-.6,.03,.04,m.dark).name='link-light-track';
   for(let x=west+1;x<-6.75;x+=1.2){const spot=add(cylinderGeo,m.dark,ceilings);spot.scale.set(.035,.12,.035);spot.position.set(x,ridge-.16,mid);spot.name='link-spot';}}
