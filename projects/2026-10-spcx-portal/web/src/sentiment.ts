@@ -149,7 +149,8 @@ const ROWS = `
 2026-12-14 25.8 25951.63 24.61
 2026-12-15 24.0 25728.48 25.40
 2026-12-16 28.2 26252.68 23.77
-2026-12-17 32.0 27406.29 -
+2026-12-17 37.4 27406.29 20.38
+2026-12-18 38.6 27826.76 -
 `;
 
 export type MarketDay = { date: string; mood: number; ndx: number; vix: number };
@@ -185,6 +186,7 @@ const PREMIUM_ROWS = `
 2026-11-20 9099.54 7175.83
 2026-12-04 9066.01 7405.98
 2026-12-11 9045.40 7046.57
+2026-12-18 9006.76 7196.60
 `;
 export type PremiumWeek = { date: string; premium: number };
 export const PREMIUM: PremiumWeek[] = PREMIUM_ROWS.trim().split('\n').map((l) => {
