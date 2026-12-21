@@ -83,6 +83,10 @@ for(const name of ['south-bedroom-bed-against-west-wall','south-bedroom-four-pos
  bed.visible=shown;}
 // With the four-poster on, the television and its stand go; off, they stay.
 {const tv=model.root.getObjectByName('south-bedroom-television');assert(tv,'south bedroom television present');assert.equal(tv.userData.replacedBy,'fourPoster','the four-poster takes the television out');}
+// Open Yoga & Wellness Rooms takes out the guest wing's middle wall, its skirting and the wellness fireplace, and stands the post.
+{for(const name of ['guest-middle-wall','wellness-fireplace'])assert.equal(model.root.getObjectByName(name)?.userData.replacedBy,'guestOpen',`${name} goes with the open rooms`);
+ assert.equal(model.root.getObjectByName('guest-middle-post')?.userData.addedBy,'guestOpen','the open rooms add the post');
+ const skirting=model.root.getObjectByName('guest-middle-wall-skirting');if(skirting)assert.equal(skirting.userData.replacedBy,'guestOpen','and its skirting');}
 {const closet=model.root.getObjectByName('entry-storage-clear-of-courtyard-door'),art=model.root.getObjectByName('entry-art-wall');assert.equal(closet.userData.replacedBy,'artWall','the art wall takes the entrance closet out');assert(art&&art.userData.addedBy==='artWall','the art wall adds its canvas');
  const a=new T.Box3().setFromObject(art),c=new T.Box3().setFromObject(closet);assert(a.min.x>c.min.x&&a.max.x<c.max.x&&a.max.z<=3.44&&a.min.z>3.3,'the canvas hangs flat on the closet wall, within its length');}
 const mainSlab=model.root.getObjectByName('main-floor-with-atrium');assert(mainSlab);

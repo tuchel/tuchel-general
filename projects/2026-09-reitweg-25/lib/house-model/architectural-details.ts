@@ -82,7 +82,7 @@ export function architecturalDetails(ground:T.Group,ceilings:T.Group){
  // The studio's middle wall takes its skirting with it: a group of its own, since static batching groups a mesh under
  // its nearest tagged ancestor, never under the mesh itself.
  for(const wall of walls){
-  let parent=group;if(wall.parent?.userData.studioWall){parent=new T.Group();parent.name='guest-middle-wall-skirting';parent.userData.studioWall=true;group.add(parent);}
+  let parent=group;if(wall.parent?.userData.studioWall){parent=new T.Group();parent.name='guest-middle-wall-skirting';parent.userData.studioWall=true;parent.userData.replacedBy=wall.parent.userData.replacedBy;group.add(parent);}
   const trim=box(parent,wall.position.x,.14,wall.position.z,wall.scale.x,.075,.2,skirting);trim.rotation.copy(wall.rotation);
  }
  // Fine sewn edges catch light around photographed upholstered seat cushions.
