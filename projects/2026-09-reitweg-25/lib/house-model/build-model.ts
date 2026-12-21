@@ -70,6 +70,7 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  const boxGeo=new T.BoxGeometry(1,1,1);const sphereGeo=indexExact(new T.IcosahedronGeometry(1,2));const cylinderGeo=new T.CylinderGeometry(1,1,1,9);
  const add=(geo:T.BufferGeometry,mat:T.Material,parent:T.Group,region?:Region)=>{const mesh=new T.Mesh(geo,mat);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);if(region){mesh.userData.region=region;pickables.push(mesh)}return mesh;};
  const box=(parent:T.Group,x:number,y:number,z:number,w:number,h:number,d:number,mat:T.Material,region?:Region)=>{const mesh=add(boxGeo,mat,parent,region);mesh.position.set(x,y+h/2,z);mesh.scale.set(w,h,d);return mesh;};
+ const beam=(parent:T.Group,a:number[],b:number[],width:number,deep:number,mat:T.Material,region?:Region)=>{const start=new T.Vector3(...a),end=new T.Vector3(...b),len=start.distanceTo(end);const mesh=box(parent,0,0,0,deep,len,width,mat,region);mesh.position.copy(start.add(end).multiplyScalar(.5));mesh.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),end.sub(new T.Vector3(...a)).normalize());return mesh;};
  const segment=(parent:T.Group,a:number[],b:number[],width:number,mat:T.Material,region?:Region)=>{const start=new T.Vector3(...a),end=new T.Vector3(...b),len=start.distanceTo(end);const mesh=box(parent,0,0,0,width,len,width,mat,region);mesh.position.copy(start.add(end).multiplyScalar(.5));mesh.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),end.sub(new T.Vector3(...a)).normalize());return mesh;};
  // The basement stair runs beneath the open stair up, rising north like it (both plans): the hall floor, and the lawn and
  // soil under the house, are open over its flight, all but the top step, where it is entered from the hall.
@@ -558,7 +559,7 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
 
   box(g,0,ridge-.01,0,.15,.12,length,m.edge).name='roof-ridge-cap';
   // Inside, a plastered ceiling hangs a build-up below the slab, with plastered reveals and blinds at the roof windows,
-  // and pale spruce is exposed: in the main house rafters between the windows, a ridge beam and trusses over the atrium
+  // and pale spruce is exposed: in the main house rafters between the windows, a ridge beam and collar-tied rafter pairs over the atrium
   // placed clear of the windows (IMG_1558, IMG_1579); in the guest wing a ridge beam on posts with braces, the slopes
   // plain plaster (A58F5DA7, the owner's photographs of its upper rooms).
   if(realistic&&kind!=='link'){
@@ -577,29 +578,37 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
    // Windows sit at different heights, so one window's flanking rafter can pass another: it stops at that window's reveal.
    // Rafters run down into the knee walls and end behind them, before the upper floor and inside the outer walls: none
    // shows in a ground-floor room or out under the eaves (the guest wing's reach 2.8 m past its courtyard wall).
-   const floor=kind==='guest'?3.1:3.07,low=(ridge-.045-CEILING-.16-floor)*half/rise;
+   const floor=kind==='guest'?3.1:3.07;
    const outerWall=(side:number,z:number)=>{let near=Infinity;for(let i=0;i<local.length;i++){const [ax,az]=local[i],[bx,bz]=local[(i+1)%local.length];if((az>z)!==(bz>z)){const x=ax+(z-az)*(bx-ax)/(bz-az);if(x*side>0)near=Math.min(near,Math.abs(x));}}return near;};
+   // The rafters stand proud of the plaster, 12 cm wide and 22 cm deep below it, and meet at the ridge (owner photographs
+   // IMG_1558 and the bedrooms'); `drop` is how far a rafter's axis sits below the roof's top.
+   const cos=half/span,RAFTER=[.12,.24] as const,drop=.15/cos+CEILING+(RAFTER[1]/2-.02)/cos,low=(ridge-drop-RAFTER[1]/2/cos-floor)*half/rise;
    const rafter=(side:number,z:number)=>{
     if(kind==='guest'||Math.abs(z)>lined/2-.08)return;
     const foot=Math.min(half-.35,low,outerWall(side,z)-.25);
     // Reveals run square to the slope, so at the rafters' depth a window's edges sit nearer the ridge than on the roof.
-    const reach=.76*half/span,shift=(.125+CEILING)*half*rise/(span*span),cuts=skylights.filter(w=>w.side===side&&Math.abs(w.z-z)<.5).map(w=>[half*w.fraction-shift-reach,half*w.fraction-shift+reach]).sort((a,b)=>a[0]-b[0]);
-    let from=.12;for(const [a,b] of [...cuts,[foot,Infinity]]){const to=Math.min(a,foot);if(to>from+.2)segment(g,[side*from,ceiling(from)-.08,z],[side*to,ceiling(to)-.08,z],.15,m.spruce).name='roof-rafter';from=Math.max(from,b);}
+    const reach=.76*half/span,shift=drop*half*rise/(span*span),cuts=skylights.filter(w=>w.side===side&&Math.abs(w.z-z)<.5).map(w=>[half*w.fraction-shift-reach,half*w.fraction-shift+reach]).sort((a,b)=>a[0]-b[0]);
+    let from=0;for(const [a,b] of [...cuts,[foot,Infinity]]){const to=Math.min(a,foot);if(to>from+.2){beam(g,[side*from,ridge-rise*from/half-drop,z],[side*to,ridge-rise*to/half-drop,z],RAFTER[0],RAFTER[1],m.spruce).name='roof-rafter';}from=Math.max(from,b);}
    };
    const clear=(side:number,z:number)=>skylights.every(w=>w.side!==side||Math.abs(w.z-z)>.55);
    // Each roof window sits between two rafters (owner photos); the regular rafters keep clear of them.
    const flanks=skylights.flatMap(w=>[-1,1].map(d=>({side:w.side,z:w.z+d*.52}))).filter(f=>Math.abs(f.z)<length/2-.3);
    const free=(side:number,z:number)=>clear(side,z)&&flanks.every(f=>f.side!==side||Math.abs(f.z-z)>.45);
-   const atrium=kind==='main'?[-2.2,4]:[0,0],trusses:number[]=[];
-   for(let z=atrium[0];z<atrium[1];z+=.05)if(clear(-1,z)&&clear(1,z)&&(!trusses.length||z-trusses[trusses.length-1]>=1.3))trusses.push(z);
-   // Regular rafters run on over the atrium between the trusses (owner photographs of the gallery).
-   const truss=(z:number)=>trusses.some(t=>Math.abs(t-z)<.3);
-   for(let z=-length/2+.45;z<length/2-.3;z+=.9)for(const side of [-1,1])if(free(side,z)&&!truss(z))rafter(side,z);
-   for(const f of flanks)if(!truss(f.z))rafter(f.side,f.z);
-   for(const z of trusses){
-    const y=6.1,reach=(ridge-.045-CEILING-.1-y)*half/rise;
-    box(g,0,y-.1,z,reach*2,.2,.14,m.spruce);
-    for(const side of [-1,1]){rafter(side,z);segment(g,[side*reach*.3,y,z],[side*reach*.62,ceiling(reach*.62)-.12,z],.12,m.spruce);}
+   // Over the gallery and atrium, open to the ridge, rafters stand in pairs that meet at the ridge, each pair tied by a
+   // collar about a third of the way down, closing a triangle (IMG_1558). A pair stands only where it clears the roof
+   // windows of both slopes; the single rafters beside it give way.
+   const pairs:number[]=[],near=(side:number,z:number)=>skylights.some(w=>w.side===side&&Math.abs(w.z-z)<.42);
+   if(kind==='main'){
+    const spots=[...flanks.map(f=>f.z),...Array.from({length:Math.ceil((length-.75)/.9)},(_,i)=>-length/2+.45+i*.9)].filter(z=>z>-2.4&&z<4.1&&!near(-1,z)&&!near(1,z)).sort((x,y)=>x-y);
+    for(const z of spots){const last=pairs.length-1;if(last>=0&&z-pairs[last]<.4){const mid=(pairs[last]+z)/2;if(!near(-1,mid)&&!near(1,mid))pairs[last]=mid;}else pairs.push(z);}
+   }
+   const paired=(z:number)=>pairs.some(t=>Math.abs(t-z)<.3);
+   for(let z=-length/2+.45;z<length/2-.3;z+=.9)for(const side of [-1,1])if(free(side,z)&&!paired(z))rafter(side,z);
+   for(const f of flanks)if(!paired(f.z))rafter(f.side,f.z);
+   for(const z of pairs){
+    for(const side of [-1,1])rafter(side,z);
+    const y=6.15,reach=(ridge-y-.15/cos-CEILING)*half/rise;
+    box(g,0,y-.22,z,reach*2,.22,RAFTER[0]*.9,m.spruce).name='roof-collar-tie';
    }
    // The guest wing's frame stands west of the ridge, not under it (upper plan's post marks; owner photographs of the
    // study, gallery, bedroom and shower room): a purlin under the west slope 1.2 m from the ridge, on posts at the two
