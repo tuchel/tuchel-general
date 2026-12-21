@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {plotOutline,sitePoint as s,NORTH_TREES,EAST_TREES,TALL_HEDGE,NORTH_HEDGE} from './site-data';
+import {plotOutline,sitePoint as s,streetPoint,ROAD_WIDTH,NORTH_TREES,EAST_TREES,TALL_HEDGE,NORTH_HEDGE} from './site-data';
 import {alpineTerrain} from './alpine-terrain';
 import {buildTrees,buildHedge,foliageMaterials,type TreeSpec} from './foliage';
 import {NEIGHBORS} from './neighbors';
@@ -89,12 +89,14 @@ export function landscapeContext(options:{foliage?:ReturnType<typeof foliageMate
  // Meadow verges run beside the lane, clear of the cobbled inset and gates.
  const grassGeometry=new T.BufferGeometry();grassGeometry.setAttribute('position',new T.Float32BufferAttribute([-.028,0,0,.028,0,0,.014,.36,.08,-.028,0,0,.014,.36,.08,-.014,.36,.08,-.014,.36,.08,.014,.36,.08,0,.56,.19],3));grassGeometry.computeVertexNormals();
  const grassMat=new T.MeshStandardMaterial({color:'#778743',roughness:1,side:T.DoubleSide});const vergePoints:T.Vector2[]=[];
- for(let i=0;i<7500;i++){const side=i%2?-1:1,q=roadCenter.clone().addScaledVector(axis,-74+random()*150).addScaledVector(normal,side*(2.4+random()*1.65));if(side===1&&q.y>-11&&q.y<10)continue;vergePoints.push(q);}
+ // They follow the asphalt (streetPoint); on the house side they stop short of the hedges, the notch and the garden.
+ const notch=plotOutline.slice(4);
+ for(let i=0;i<7500;i++){const side=i%2?-1:1,along=-74+random()*150,q=new T.Vector2(...streetPoint(along,side*(ROAD_WIDTH/2+.2+random()*1.65)));if(side===1&&[plotOutline,notch].some(poly=>inside([q.x,q.y],poly)||edgeDistance([q.x,q.y],poly)<.4))continue;vergePoints.push(q);}
  const verge=new T.InstancedMesh(grassGeometry,grassMat,vergePoints.length);verge.name='meadow-grass';verge.receiveShadow=true;
  vergePoints.forEach((q,i)=>{dummy.position.set(q.x,.006,q.y);dummy.rotation.set(0,random()*Math.PI*2,0);dummy.scale.set(1,.35+random()*.55,1);dummy.updateMatrix();verge.setMatrixAt(i,dummy.matrix);const shade=.75+random()*.4;verge.setColorAt(i,color.setRGB(shade,shade,shade*.85));});vegetation.add(verge);
  // Slender curved-neck lamps from the street references.
  const iron=new T.MeshStandardMaterial({color:'#394640',metalness:.45,roughness:.68});
- for(const along of [-28,13,47]){const q=roadCenter.clone().addScaledVector(axis,along).addScaledVector(normal,-2.65);const curve=new T.CatmullRomCurve3([new T.Vector3(q.x,0,q.y),new T.Vector3(q.x,3.5,q.y),new T.Vector3(q.x+.08,4.1,q.y),new T.Vector3(q.x+.58,4.28,q.y),new T.Vector3(q.x+.9,4.04,q.y)]);const pole=new T.Mesh(new T.TubeGeometry(curve,24,.035,7,false),iron);pole.castShadow=true;group.add(pole);const shade=new T.Mesh(new T.ConeGeometry(.24,.22,16,1,true),iron);shade.position.set(q.x+.9,3.94,q.y);group.add(shade);}
+ for(const along of [-28,13,47]){const q=new T.Vector2(...streetPoint(along,-(ROAD_WIDTH/2+.45)));const curve=new T.CatmullRomCurve3([new T.Vector3(q.x,0,q.y),new T.Vector3(q.x,3.5,q.y),new T.Vector3(q.x+.08,4.1,q.y),new T.Vector3(q.x+.58,4.28,q.y),new T.Vector3(q.x+.9,4.04,q.y)]);const pole=new T.Mesh(new T.TubeGeometry(curve,24,.035,7,false),iron);pole.castShadow=true;group.add(pole);const shade=new T.Mesh(new T.ConeGeometry(.24,.22,16,1,true),iron);shade.position.set(q.x+.9,3.94,q.y);group.add(shade);}
  return {group,vegetation};
 }
 

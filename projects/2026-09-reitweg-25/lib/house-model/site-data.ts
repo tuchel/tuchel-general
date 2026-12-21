@@ -33,6 +33,29 @@ export const guestRoofFrame = (()=>{
 })();
 export const sitePoint = (x:number,z:number):Point => [(x-874)*(12/181),(z-531.5)*(12/181)];
 export const plotOutline:Point[] = [[441,220],[1717,417],[1599,1016],[199,849],[246,626],[346,610],[365,422],[336,399]].map(([x,z])=>sitePoint(x,z));
+/** The lane past the plot's west side. Its axis is the line the roadside avenue, verges and lamps are set out from (a
+ * straight line from the grounds plan). The asphalt, ROAD_WIDTH wide, does not run straight along it: its east edge
+ * follows the plot's road line 0.3 m out, past the hedges and across the walled notch's mouth (owner's photos, Dec 2026:
+ * a thin verge between the asphalt and the hedges, the notch's cobbles out to the asphalt). It bends by under 10° at the
+ * corners, and beyond the plot it holds its offset for 15 m, then eases back onto the axis over 30 m. */
+export const ROAD_WIDTH=4;
+const roadA=sitePoint(392,203),roadB=sitePoint(155,845),roadLength=Math.hypot(roadB[0]-roadA[0],roadB[1]-roadA[1]);
+export const ROAD_AXIS:Point=[(roadB[0]-roadA[0])/roadLength,(roadB[1]-roadA[1])/roadLength];
+/** Across the axis, toward the plot. */
+export const ROAD_NORMAL:Point=[ROAD_AXIS[1],-ROAD_AXIS[0]];
+export const ROAD_CENTER:Point=[(roadA[0]+roadB[0])/2,(roadA[1]+roadB[1])/2];
+const roadBends=([[441,220],[336,399],[246,626],[199,849]] as const).map(([x,z]):[number,number]=>{const [px,pz]=sitePoint(x,z),dx=px-ROAD_CENTER[0],dz=pz-ROAD_CENTER[1];
+ return [dx*ROAD_AXIS[0]+dz*ROAD_AXIS[1],dx*ROAD_NORMAL[0]+dz*ROAD_NORMAL[1]-.3-ROAD_WIDTH/2];});
+/** The asphalt's centre line: its offset across the axis (toward the plot) at `along` metres along the axis. */
+export const roadOffset=(along:number)=>{
+ const first=roadBends[0],last=roadBends[roadBends.length-1];
+ const ease=(beyond:number,held:number)=>held*(1-Math.min(1,Math.max(0,(beyond-15)/30))**2*(3-2*Math.min(1,Math.max(0,(beyond-15)/30))));
+ if(along<=first[0])return ease(first[0]-along,first[1]);
+ if(along>=last[0])return ease(along-last[0],last[1]);
+ for(let i=1;i<roadBends.length;i++)if(along<=roadBends[i][0]){const [a0,o0]=roadBends[i-1],[a1,o1]=roadBends[i];return o0+(o1-o0)*(along-a0)/(a1-a0);}
+ return last[1];};
+/** A point `across` metres from the asphalt's centre line (toward the plot), `along` metres along the axis. */
+export const streetPoint=(along:number,across=0):Point=>{const n=roadOffset(along)+across;return [ROAD_CENTER[0]+ROAD_AXIS[0]*along+ROAD_NORMAL[0]*n,ROAD_CENTER[1]+ROAD_AXIS[1]*along+ROAD_NORMAL[1]*n];};
 /** The north boundary hedge stands taller from the arrival wall to the main house's north gable (owner photographs and
  * aerial photograph): its height (m) as far east as x = until (world m), the gable's west end. */
 export const TALL_HEDGE={until:-6.1,height:3.2};

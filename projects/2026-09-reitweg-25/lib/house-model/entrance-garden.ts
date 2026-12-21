@@ -10,7 +10,9 @@ export const entranceWidth=1.35;
 // The driveway meets the walk at the guest-wing corner. Toward the street,
 // its northern edge skirts a planted island rather than filling the whole gap.
 export const drivewayFootprint=[s(359,489),[-31.9,-2.50],[-30.2,-1.82],[-28.5,-1.15],[-27.1,-.95],[-26.3,-1.22],[-26.1,-2.59],[-24.95,-2.88],[-24.65,-1.4],p(116,535),s(498,541),s(477,716),s(337,707)] as [number,number][];
-export const roadsideInset=[[336,399],[365,422],[346,610],[246,626]].map(([x,z])=>s(x,z));
+/** The walled notch, cobbled out over the road line to the asphalt 0.3 m beyond it (site-data: streetPoint). */
+export const roadsideInset=(()=>{const [n,a,b,south]=[[336,399],[365,422],[346,610],[246,626]].map(([x,z])=>s(x,z)),len=Math.hypot(south[0]-n[0],south[1]-n[1]),out=[-(south[1]-n[1])/len*.35,(south[0]-n[0])/len*.35];
+ return [[n[0]+out[0],n[1]+out[1]],n,a,b,south,[south[0]+out[0],south[1]+out[1]]] as [number,number][];})();
 export const drivewayIsland=[[-33.3,-4.40],[-31.6,-3.75],[-29.3,-2.90],[-27.2,-2.15],[-26.65,-1.7],[-27.1,-1.12],[-28.5,-1.32],[-30.2,-1.99],[-31.9,-2.67],[-33.3,-2.9]];
 /** Trees and a shrub along the walk that the owner's photographs show (the walk from the pedestrian gate in summer,
  * autumn and snow, the drive from both ends and from the guest roof, the frontage from the lane): world metres. Two
