@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {passable} from './walk';
-import {sitePoint as s} from './site-data';
+import {sitePoint as s,streetPoint,ROAD_WIDTH,ROAD_AXIS,ROAD_CENTER} from './site-data';
 
 type MaterialFactory=(pale:string,natural?:string)=>T.MeshStandardMaterial;
 /** The proposed boundary's language, the house's: upright slats in the main house's cladding colour and finish, both
@@ -46,8 +46,16 @@ export function buildFrontWall(material:MaterialFactory,renovated=false){
  box(g,2.98,.88,-.16,.31,.36,.06,metal); // inset mailbox/intercom, facing the road
  run([346,610],[246,626],lane);
  // Road and cobbled approach, just outside the source-plan boundary.
- const strip=(start:[number,number],end:[number,number],w:number,mat:T.Material,y:number)=>{const u=s(...start),v=s(...end);const m=box(group,(u[0]+v[0])/2,y,(u[1]+v[1])/2,Math.hypot(v[0]-u[0],v[1]-u[1]),.04,w,mat);m.rotation.y=-Math.atan2(v[1]-u[1],v[0]-u[0]);};
- strip([995,-1430],[-451,2487],4.4,road,-.055);
+ // The asphalt follows the road line (site-data: streetPoint), over the stretch the plan's straight strip covered.
+ {const ends=[s(995,-1430),s(-451,2487)].map(([x,z])=>(x-ROAD_CENTER[0])*ROAD_AXIS[0]+(z-ROAD_CENTER[1])*ROAD_AXIS[1]),from=Math.min(...ends),to=Math.max(...ends),steps=Math.ceil(to-from);
+  const position:number[]=[],uv:number[]=[],index:number[]=[];
+  for(let i=0;i<=steps;i++){const along=from+(to-from)*i/steps;for(const side of [-1,1]){const [x,z]=streetPoint(along,side*ROAD_WIDTH/2);position.push(x,-.015,z);uv.push((along-from)/(to-from),(side+1)/2);}
+   if(i)index.push(2*i-2,2*i-1,2*i,2*i-1,2*i+1,2*i);}
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(position,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(index);
+  // Wind the triangles so the surface faces up.
+  const [p0,p1,p2]=[0,3,6].map(i=>new T.Vector3().fromArray(position,i));
+  if(new T.Vector3().subVectors(p1,p0).cross(new T.Vector3().subVectors(p2,p0)).y<0)geo.setIndex(index.reverse());
+  geo.computeVertexNormals();const asphaltRoad=new T.Mesh(geo,road);asphaltRoad.name='lane-asphalt';asphaltRoad.receiveShadow=true;group.add(asphaltRoad);}
  // The complete recessed forecourt is cobbled by buildEntranceGarden,
  // shared by the existing and renovated walls.
  return group;

@@ -11,6 +11,10 @@ const {landscapeContext}=await import('../tmp/garage-check/landscape-context.mjs
 const {renovations,offered,renovationState}=await import('../tmp/garage-check/renovation-data.mjs');
 const {garagePoint,roadPoint,GARAGE,BIN_ROOM,BIN_PATH,DRIVE_GATE,PEDESTRIAN_GATE,ROAD_LENGTH,FORECOURT_LAWN,ROSE_GARDEN,ROSE_BEDS,ROSE_EDGING,ROSE_OPENINGS,GARAGE_BEDS,ISLAND_LAWN,ISLAND_STRIP}=await import('../tmp/garage-check/front-garage.mjs');
 const {sitePoint,viewpoints,treePositions}=await import('../tmp/garage-check/site-data.mjs');
+// The lane's asphalt runs 0.3 m outside the road line at the plot's road corners (owner's photos, Dec 2026), not over it.
+{const {ROAD_WIDTH,ROAD_AXIS,ROAD_NORMAL,ROAD_CENTER,roadOffset}=await import('../tmp/garage-check/site-data.mjs');
+ for(const p of [[441,220],[336,399],[246,626],[199,849]]){const [x,z]=sitePoint(...p),dx=x-ROAD_CENTER[0],dz=z-ROAD_CENTER[1],along=dx*ROAD_AXIS[0]+dz*ROAD_AXIS[1];
+  const gap=dx*ROAD_NORMAL[0]+dz*ROAD_NORMAL[1]-roadOffset(along)-ROAD_WIDTH/2;assert(gap>.2&&gap<.4,`asphalt ${gap.toFixed(2)} m clear of the road line at ${p}`);}}
 const {FRUIT_TREES,SHRUBS,CHERRIES}=await import('../tmp/garage-check/front-garden.mjs');
 const {drivewayFootprint,roadsideInset,insideEntrancePolygon}=await import('../tmp/garage-check/entrance-garden.mjs');
 
