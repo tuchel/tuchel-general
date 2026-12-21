@@ -45,18 +45,31 @@ async function authoredLevels(url:string){
  }
  return Promise.all(levels);
 }
+/** An image's pixels as straight (not premultiplied) RGBA. A surface's colour map keeps its roughness in alpha, and
+ * Safari's WebGPU can hand an image element to the GPU premultiplied (WebKit bug 293284: it does when `decode()` was
+ * called), which multiplies every colour by its roughness: oak, with roughness near a half, came out half as bright.
+ * ImageData is straight RGBA by definition, so every browser uploads it as it is. */
+function straightPixels(image:HTMLImageElement):ImageData{
+ const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;
+ const context=canvas.getContext('2d',{willReadFrequently:true})!;context.drawImage(image,0,0);
+ return context.getImageData(0,0,image.width,image.height);
+}
 export function loadSurfaceTextures(size:512|1024,renderer:T.WebGLRenderer,onLoad:(coverage:boolean)=>void,useScanned=false):SurfaceTextures{
  const loader=new T.TextureLoader(),cache=new Map<string,T.Texture>(),pending:Promise<unknown>[]=[];
+ // On WebGPU, colour maps whose alpha is roughness go up as ImageData (straightPixels). Leaves keep their images:
+ // their alpha is coverage, and straight pixels would lose the colour under fully clear texels.
+ const straight=!!(renderer as {isWebGPURenderer?:boolean}).isWebGPURenderer&&typeof document!=='undefined';
  const anisotropy=Math.min(8,renderer.capabilities?renderer.capabilities.getMaxAnisotropy():(renderer as unknown as {getMaxAnisotropy():number}).getMaxAnisotropy());
  const load=(url:string,srgb:boolean)=>{
   let tex=cache.get(url);if(tex)return tex;
   tex=new T.Texture();tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=anisotropy;if(srgb)tex.colorSpace=T.SRGBColorSpace;
   const target=tex;cache.set(url,tex);
   const tail=srgb&&/(?:leaves|oak|stone|roof)-\d+-color/.test(url)?authoredLevels(url).catch(()=>undefined):undefined;
-  pending.push(Promise.all([loader.loadAsync(url),tail]).then(([loaded,levels])=>{
-   const image=loaded.image as HTMLImageElement;target.image=image;
+  const raw=straight&&srgb&&!/\/(?:leaves|bark)-/.test(url);
+  pending.push(Promise.all([loader.loadAsync(url),tail]).then(([loaded,authored])=>{
+   const image=raw?straightPixels(loaded.image as HTMLImageElement):loaded.image as HTMLImageElement,levels=raw?authored?.map(straightPixels):authored;target.image=image;
    if(levels?.length===Math.log2(image.width)&&levels.every((m,i)=>m.width===image.width>>(i+1)&&m.height===m.width)){
-    // Both image sources are accepted by texSubImage2D and copyExternalImageToTexture.
+    // Image elements and ImageData are both accepted by texSubImage2D and copyExternalImageToTexture.
     target.mipmaps=[image,...levels] as unknown as T.Texture['mipmaps'];target.generateMipmaps=false;
    }
    target.needsUpdate=true;loaded.dispose();onLoad(srgb&&url.includes('/leaves-'));

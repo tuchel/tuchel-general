@@ -6,6 +6,7 @@ import {hasShaderFeature,materialsOf} from './shader-features';
  * are converted once to standard colour, roughness and normal maps. */
 type Standard={map:T.Texture;roughness:T.Texture;normal:T.Texture;metres:T.Vector2;slope:boolean};
 function pixels(texture:T.Texture){
+ if(texture.image instanceof ImageData)return texture.image;
  const image=texture.image as CanvasImageSource&{width:number;height:number};
  const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;
  const ctx=canvas.getContext('2d',{willReadFrequently:true})!;ctx.drawImage(image,0,0);
