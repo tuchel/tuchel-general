@@ -419,7 +419,7 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
  // the yoga partition's south face, wall to wall; on it an open black steel firebox, closed at the back and west, open
  // to the front and east under a steel lintel; above, a pale spruce hood whose front slopes back to the ceiling.
  // Local frame: x east, z south, the partition face at z −0.45, the east wall at x +1.29, the partition's end at −1.28.
- g=place(ground,280,970,-.093);g.name='wellness-fireplace';g.userData.studioWall=true;
+ g=place(ground,280,970,-.093);g.name='wellness-fireplace';g.userData.studioWall=true;g.userData.replacedBy='guestOpen';
  {const x0=-.68,x1=.62,w=x1-x0,cx=(x0+x1)/2,back=-.45,top=.33,lintel=1.15,ceiling=2.63;
   box(g,0,0,.05,2.57,.3,1,m.pine);box(g,0,.3,.05,2.57,.03,1,m.charcoal);
   box(g,cx,top,back+.02,w,lintel-top,.04,m.charcoal);box(g,x0+.02,top,-.1,.04,lintel-top,.7,m.charcoal);box(g,cx,lintel-.15,-.1,w,.15,.7,m.charcoal);

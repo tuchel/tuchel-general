@@ -19,7 +19,8 @@ const walls=[],fixed=[],opening=[],post=[];
 ground.traverse(o=>{
  if(!o.isMesh)return;
  let top=o;while(top.parent&&top.parent!==ground)top=top.parent;
- for(let v=o;v&&v!==ground;v=v.parent)if(v.visible===false||v.userData.studioLoose)return;
+ // The post is hidden with the Changes off (Open Yoga & Wellness Rooms adds it), but the plan keeps it for the open wall.
+ for(let v=o;v&&v!==ground;v=v.parent)if((v.visible===false&&!v.userData.studioPost)||v.userData.studioLoose)return;
  if(skip.test(top.name))return;
  const box=new T.Box3().setFromObject(o);if(box.min.y>1.2||box.max.y<.2)return;
  const middle=!!top.userData.studioWall||!!top.userData.studioPost,wall=!!o.userData.height&&o.userData.height>2&&(top===o||middle)&&!fixedNames[o.name];
