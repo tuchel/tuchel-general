@@ -49,6 +49,7 @@ export const SRC = {
   crInit: { label: 'TIKR, China Renaissance initiates SpaceX at Buy, $194.20, Nov 5, 2026', url: 'https://www.tikr.com/blog/could-spacex-actually-climb-52-or-is-china-renaissance-totally-wrong' },
   susqInit: { label: 'CoinGape, Susquehanna initiates SpaceX at Neutral, $170, Jun 23, 2026', url: 'https://coingape.com/news/stocks/spacex-stock-gets-neutral-rating-with-170-target-as-shares-fall-below-debut-price/' },
   wolfeInit: { label: 'StreetInsider, Wolfe Research starts SpaceX (SPCX) at Outperform, $175 target (Emilee Deutchman), Jun 12, 2026', url: 'https://www.streetinsider.com/Analyst+Comments/Wolfe+Research+Starts+SpaceX+%28SPCX%29+at+Outperform/26637674.html' },
+  cowenDec: { label: 'Coinpedia, TD Cowen\'s Gregory Williams reiterates Buy, 12-month SPCX target $224, Dec 18, 2026', url: 'https://coinpedia.org/news/is-spacex-a-good-stock-to-buy-td-cowen-shares-its-updated-2027-spcx-target/' },
   wellsDec: { label: '24/7 Wall St., Wells Fargo\'s Ken Gawrelski cuts SpaceX target to $240 from $274, keeps Overweight, Dec 14, 2026', url: 'https://247wallst.com/investing/2026/12/14/wells-fargos-ken-gawrelski-just-cut-his-spacex-target-to-240-the-stock-is-up-11-in-a-week-anyway-as-goldman-sachs-sees-trillion-dollar-opportunities/' },
   cfraDec: { label: 'MarketBeat, SpaceX upgraded to Buy at CFRA, $175 target (research note Wednesday Dec 9), Dec 10, 2026', url: 'https://www.marketbeat.com/instant-alerts/analyst-spacex-nasdaq-spcx-upgraded-to-buy-at-cfra-2026-12-10/' },
   bnpInit: { label: 'MarketBeat, SpaceX stock picked up by analysts at BNP Paribas Exane (Underperform, $100), Dec 9, 2026', url: 'https://www.marketbeat.com/instant-alerts/analyst-spacex-nasdaq-spcx-stock-picked-up-by-analysts-at-bnp-paribas-exane-2026-12-09/' },
@@ -291,7 +292,7 @@ export const PRICES: Close[] = [
     const [date, close] = l.split(' ');
     return { date, close: Number(close) };
   }),
-  { date: '2026-12-17', close: 152.03, intraday: '3:09 PM ET' },
+  { date: '2026-12-21', close: 154.59, intraday: '12:47 AM ET' },
 ];
 
 export type TargetPoint = {
@@ -328,7 +329,7 @@ export const FIRMS: Firm[] = [
   { firm: 'Bank of America', rating: 'Buy', points: [pt('2026-07-07', 235, SRC.coverage), pt('2026-10-22', 275, SRC.bofaQ3)] },
   { firm: 'UBS', rating: 'Buy', points: [pt('2026-07-07', 210, SRC.coverage), pt('2026-10-20', 210, SRC.q3MovesKucoin), pt('2026-10-21', 230, SRC.q3MovesKucoin)] },
   { firm: 'RBC Capital Markets', rating: 'Outperform', points: [pt('2026-07-07', 225, SRC.coverage)] },
-  { firm: 'TD Cowen', rating: 'Buy', points: [pt('2026-10-20', 200, SRC.q3Moves), pt('2026-10-21', 224, SRC.q3Moves)] },
+  { firm: 'TD Cowen', rating: 'Buy', points: [pt('2026-10-20', 200, SRC.q3Moves), pt('2026-10-21', 224, SRC.q3Moves), pt('2026-12-18', 224, SRC.cowenDec)] },
   { firm: 'Mizuho', rating: 'Outperform', points: [pt('2026-07-07', 200, SRC.coverage), pt('2026-10-21', 205, SRC.gsQ3)] },
   { firm: 'Stifel', rating: 'Buy', points: [pt('2026-10-20', 190, SRC.gsQ3), pt('2026-10-21', 190, SRC.gsQ3)] },
   { firm: 'Pivotal Research', rating: 'Buy', points: [pt('2026-09-08', 220, SRC.pivotalInit), pt('2026-10-20', 230, SRC.mbRatings), pt('2026-10-21', 260, SRC.mbRatings)] },
