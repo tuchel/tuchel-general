@@ -188,8 +188,6 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  // Scene: house, setting and ground.
  const foliage=realistic?foliageMaterials(tier.trees):undefined;let season=initialSunStudy.day,study=initialSunStudy;
  const setting=realistic?landscapeContext({foliage,density:tier.farWoodland}):undefined;
- // The mapped woods further out (forests.ts) read as forest edges from eye level; from above they would read as blocks.
- const woods=setting?.vegetation.getObjectByName('distant-woods');if(woods)woods.visible=false;
  const model=buildHouseModel(realistic,setting?.group,foliage,false);scene.add(model.root);
  const meadow=meadowView(model.root,!!gpu,!new URLSearchParams(location.search).has('fullScene'));
  // While the snow lies whole or falls, a Christmas tree stands in the family room (christmas-tree.ts).
@@ -198,11 +196,11 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  if(realistic){const p=stageGeometry.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,terrain(p.getX(i)));stageGeometry.computeVertexNormals();}
  const stageMaterial=new T.MeshStandardMaterial({color:realistic?'#a0b18d':'#edece5',roughness:1});if(realistic)stageMaterial.userData.photo='lawn';
  const stage=new T.Mesh(stageGeometry,stageMaterial);stage.position.y=realistic?-.035:-.53;stage.receiveShadow=true;stage.name='surrounding-ground';scene.add(stage);
- // From above, the country itself (open-country.ts) lies beyond the garden's setting, and the level ground ends there.
+ // Beyond the garden's setting lies the country itself (open-country.ts), and the level ground ends there.
  const country=setting&&foliage?openCountry(x=>terrain(x)-.035,foliage,tier.farWoodland):undefined,wholeStage=stage.geometry,nearStage=country?terrainWithPoolOpening(groundOpenings(),COUNTRY.from):undefined;
  if(nearStage){const p=nearStage.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,terrain(p.getX(i)));nearStage.computeVertexNormals();}
  if(country&&setting){scene.add(country.group);setting.vegetation.add(country.woods);}
- const fromAbove=(on:boolean)=>{if(!country||!nearStage)return;country.show(on);stage.geometry=country.visible?nearStage:wholeStage;};
+ const showCountry=()=>{if(!country||!nearStage)return;country.show(!!place||level==='exterior');stage.geometry=country.visible?nearStage:wholeStage;};
 
  // Light.
  let invalidate=()=>{};
@@ -388,7 +386,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   snow.cover(snowCovers(renovations));
   {const covers=snowCovers(renovations);drifts?.build((x,z)=>!model.footprints.indoors(x,z)&&!(renovations.kitchen&&insideEntrancePolygon(x,z,winterGardenOutline))&&!underCover(covers,x,.5,z));}
   if(lighting&&!settling&&snowNow()!==snow.amount)relight();showSlabs();drifts?.show(snow.amount);
-  displayWorld();stage.visible=level!=='basement';fromAbove(!place&&level==='exterior');showNeighbors();showSims();renderer.shadowMap.needsUpdate=true;
+  displayWorld();stage.visible=level!=='basement';showCountry();showNeighbors();showSims();renderer.shadowMap.needsUpdate=true;
   if(bake)bake.outdoors=level==='exterior';
   bake?.request();bounce?.request();probes?.request();motionTrace?.invalidate();live?.invalidate();invalidate();
  };
@@ -411,7 +409,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   }while(!coverage.prepare(4));
  };
  if(panorama){panorama.userData.changed=()=>{if(!disposed)invalidate();};void (panorama.userData.load as ()=>Promise<void>)().catch(()=>{});}
- void country?.load().then(()=>{if(disposed)return;clouds?.shade([country.group]);snowSurfaces([country.group]);fromAbove(!place&&level==='exterior');live?.invalidate();motionTrace?.invalidate();invalidate();},()=>{});
+ void country?.load().then(()=>{if(disposed)return;clouds?.shade([country.group]);snowSurfaces([country.group]);showCountry();live?.invalidate();motionTrace?.invalidate();invalidate();},()=>{});
  const horizon=accelerated&&panorama?horizonRange(panorama):undefined;
  let leaves:Awaited<ReturnType<typeof leafDraws>>;
  clouds?.shade([scene]);
@@ -509,9 +507,9 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   if(level==='basement')target.y=-2;
   return {target,direction:position.sub(target),span:v.span,exterior:level==='exterior',reach:'reach' in v?v.reach:undefined,fov:'fov' in v?v.fov:undefined};
  };
- const leaveEyeLevel=()=>{if(!place)return;place=undefined;if(woods)woods.visible=false;fromAbove(level==='exterior');pressed.clear();Object.assign(walkInput,{forward:0,strafe:0,run:false});lookRate.x=lookRate.y=0;room=roomTarget=1;lighting?.setRoom(1);if(grass){grass.hide();live?.invalidate();}fitShadowToView();};
+ const leaveEyeLevel=()=>{if(!place)return;place=undefined;showCountry();pressed.clear();Object.assign(walkInput,{forward:0,strafe:0,run:false});lookRate.x=lookRate.y=0;room=roomTarget=1;lighting?.setRoom(1);if(grass){grass.hide();live?.invalidate();}fitShadowToView();};
  const standAt=(id:Place|'inspection',p:{position:number[];target:number[]})=>{
-   place=id;if(woods)woods.visible=true;fromAbove(false);
+   place=id;showCountry();
    rig.enterEyeLevel(new T.Vector3(...p.position),new T.Vector3(...p.target));walker.reset();walkAnchor.copy(rig.lens.position);placeStart.copy(rig.lens.position);wandered=false;options.onWander?.(false);
    room=roomTarget=roomExposure(walker.openness());skyAnchor.copy(rig.lens.position);lighting?.setRoom(room);fitShadowToView();if(grass){grass.showAround(rig.lens.position);live?.invalidate();}fadeIn();
    canvas.setAttribute('aria-label','Eye-level view. W, A, S and D walk; Shift runs. Drag or use arrow keys to look around. Pinch or scroll to zoom. Escape returns to the overview.');

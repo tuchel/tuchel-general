@@ -200,7 +200,7 @@ function standTree(kind:StandKind|'mugo',far:boolean,seed:number){
   // Tiers of drooping branches every metre or so, thinning to a spire.
   for(let y=base+.3;y<H-1.4;y+=.85+r()*.35){const rr=reach(y),n=Math.max(3,Math.round(rr*2.4));
    for(let i=0;i<n;i++){const a=(i+r()*.6)/n*Math.PI*2;blobs.push({c:new T.Vector3(Math.cos(a)*rr*.55,y-rr*.18,Math.sin(a)*rr*.55),rad:Math.max(.32,rr*.5)*(.85+r()*.3),stretch:.5,lift:0});}}
-  for(let y=H-1.6;y<H-.3;y+=.4)blobs.push({c:new T.Vector3(0,y,0),rad:.32,stretch:1.6,lift:0});
+  for(let y=H-1.6;y<H-.3;y+=.4)blobs.push({c:new T.Vector3(0,y,0),rad:far?.14:.32,stretch:far?3:1.6,lift:0});
   wood.push(limb(new T.Vector3(0,-.3,0),new T.Vector3(0,H*.96,0),.32,.05,far?5:8));
  }else{
   // Leafy lobes round the crown, one at the top; a few clumps of each, pulled inside the crown's outline.
@@ -245,7 +245,8 @@ function standTree(kind:StandKind|'mugo',far:boolean,seed:number){
   const normal=birch?outward.clone().add(new T.Vector3(r()-.5,(r()-.5)*.4,r()-.5).multiplyScalar(.9)).normalize()
    :dir.clone().multiplyScalar(.5).addScaledVector(outward,.25).add(new T.Vector3(r()-.5,spruce?-.2:r()-.5,r()-.5).multiplyScalar(.7)).normalize();
   const shade=(.72+r()*.36)*(.5+.5*shadeAt(center,b.lift)),tint=new T.Color(shade,shade*(.96+r()*.08),shade*(.82+r()*.14));
-  card(center,normal,card0*(.8+r()*.45),birch?Math.PI+(r()-.5)*.6:r()*Math.PI*2,cell,r()<.5,crown,tint,out);placed++;
+  // Seen from afar a spruce's sprays shorten toward its tip, or the large cards square it off.
+  card(center,normal,card0*(.8+r()*.45)*(spruce&&far?Math.min(1.2,.14+1.9*reach(center.y)/R):1),birch?Math.PI+(r()-.5)*.6:r()*Math.PI*2,cell,r()<.5,crown,tint,out);placed++;
  }
  const leaves=new T.BufferGeometry();
  leaves.setAttribute('position',new T.Float32BufferAttribute(out.p,3));leaves.setAttribute('normal',new T.Float32BufferAttribute(out.n,3));
@@ -355,8 +356,8 @@ function drawnCount(mesh:T.InstancedMesh,total:number,casts:boolean){
 }
 
 /** Instances trees by archetype. Returns a group with one leaf and one bark draw per archetype; near modelled trees also
- * get a leaf-card crown for when they are too far away for single leaves to show (drawTrees). */
-export function buildTrees(specs:TreeSpec[],materials:FoliageMaterials,name:string){
+ * get a leaf-card crown for when they are too far away for single leaves to show (drawTrees). `shadows`: false for woods beyond the sun's shadow map. */
+export function buildTrees(specs:TreeSpec[],materials:FoliageMaterials,name:string,shadows=true){
  const group=new T.Group();group.name=name;
  const context=!name.startsWith('garden-trees');
  // Trees with a `part` go into a child group of that name, so they can be shown and hidden on their own; they share
@@ -405,10 +406,10 @@ export function buildTrees(specs:TreeSpec[],materials:FoliageMaterials,name:stri
   for(const c of [...crowns,...lod??[],...extra])c.userData.sway='leaf';
   const home=partOf(part);
   for(const mesh of [...crowns,bark,...lod??[],...extra]){
-   const casts=!lod?.includes(mesh)&&!extra.includes(mesh);
+   const main=!lod?.includes(mesh)&&!extra.includes(mesh),casts=main&&shadows;
    set.matrices.forEach((m,i)=>{mesh.setMatrixAt(i,m);if(mesh!==bark)mesh.setColorAt(i,set.colors[i]);});
    mesh.castShadow=casts;mesh.receiveShadow=true;mesh.computeBoundingSphere();drawnCount(mesh,list.length,casts);
-   if(!casts){mesh.userData.skipPhotographic=true;mesh.userData.drawn=0;mesh.count=0;}
+   if(!main){mesh.userData.skipPhotographic=true;mesh.userData.drawn=0;mesh.count=0;}
    home.add(mesh);
   }
   (home.userData.treeSets as TreeSet[]).push(set);

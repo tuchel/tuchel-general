@@ -7,10 +7,10 @@ import {build} from 'esbuild';
 // elevation angle, so the Alps rise to the south, from the Wendelstein (east-southeast) round to the Zugspitze
 // (south-southwest), at their real apparent heights. Published peaks (Wikidata coordinates and heights) meet the skyline
 // within 0.15°. The backdrop stays centred under the camera and lowers by the camera's height over each point's true
-// distance. Its picture is lit by the study's sun, with snow above the season's snow line. From above, the country
+// distance. Its picture is lit by the study's sun, with snow above the season's snow line. The country
 // around the garden (open-country.ts) stands on its own heights.
 await build({entryPoints:['alpine-terrain','sun-position','open-country'].map(n=>`lib/house-model/${n}.ts`),outdir:'tmp/horizon-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'error',loader:{'.json':'json'}});
-const {alpineTerrain,HORIZON,storedDistance,columnBearing,lightPanorama,snowLine}=await import('../tmp/horizon-check/alpine-terrain.mjs'),{SUN_SITE,sunDirection}=await import('../tmp/horizon-check/sun-position.mjs'),{COUNTRY,countryHeight}=await import('../tmp/horizon-check/open-country.mjs');
+const {alpineTerrain,HORIZON,storedDistance,columnBearing,lightPanorama,snowLine}=await import('../tmp/horizon-check/alpine-terrain.mjs'),{SUN_SITE,sunDirection}=await import('../tmp/horizon-check/sun-position.mjs'),{COUNTRY,WOODS,countryHeight}=await import('../tmp/horizon-check/open-country.mjs');
 const group=alpineTerrain(),mesh=group.getObjectByName('alpine-panorama'),EYE=1.65;
 mesh.userData.anchor(EYE);group.updateMatrixWorld(true);
 const R=6371000,rad=Math.PI/180,lat0=SUN_SITE.latitude*rad,lon0=SUN_SITE.longitude*rad,drop=d=>d*d*(1-HORIZON.refraction)/(2*R);
@@ -60,4 +60,12 @@ assert(countryHeight(200,-COUNTRY.from,0,ground)===ground(-COUNTRY.from)&&countr
 const heights=await stored('heights');assert.equal(heights.length,COUNTRY.posts**2*4);
 const at=(x,z)=>heights[(Math.round((z+COUNTRY.half)/(2*COUNTRY.half)*(COUNTRY.posts-1))*COUNTRY.posts+Math.round((x+COUNTRY.half)/(2*COUNTRY.half)*(COUNTRY.posts-1)))*4]*COUNTRY.step+COUNTRY.low;
 assert(at(1000,-300)<COUNTRY.lake&&at(-600,0)>0,'the lake lies east, higher land west');
+// Its woods: the trees stand from 120 m out, clear of the neighbors, and from the east roof window the tallest top out a few
+// degrees above eye level, as the owner's photographs show, with the mountains in view between them.
+{const list=new Int16Array(Uint8Array.from(Buffer.from(JSON.parse(fs.readFileSync('lib/house-model/country-woods.json','utf8')).trees,'base64')).buffer),eye=[4.26,5.05,2.8],tops=[];
+ const houses=JSON.parse(fs.readFileSync('lib/house-model/neighbors.json','utf8')).buildings.map(b=>b.footprint);
+ for(let i=0;i<list.length;i+=4){const x=list[i]/10,z=list[i+1]/10,d=Math.hypot(x-eye[0],z-eye[2]),bearing=Math.atan2(x-eye[0],eye[2]-z)*180/Math.PI;
+  assert(Math.hypot(x,z)>=119.9&&Math.hypot(x,z)<=350.1);assert(houses.every(f=>f.every((v,k)=>k%2||Math.hypot(v-x,f[k+1]-z)>5)),'clear of the neighbors');
+  if(list[i+3]&&bearing>95&&bearing<115)tops.push(Math.atan2(list[i+2]/10-WOODS.rooted+WOODS.spruce[1]-eye[1],d)*180/Math.PI);}
+ const highest=Math.max(...tops);assert(tops.length>50&&highest>2&&highest<7,`the spruces east top out ${highest.toFixed(1)}° above the roof window`);}
 console.log(`Passed: published peaks meet the skyline within 0.15° (${seen.join(', ')}); the highest land lies at ${top.toFixed(0)}°; nearer land is drawn in front; the camera's height lowers each point by its true distance; slopes brighten toward the sun and whiten in winter; the country meets the model's ground and falls to the lake.`);
