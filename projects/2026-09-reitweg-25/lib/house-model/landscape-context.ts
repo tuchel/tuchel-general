@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {random} from './kit';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {plotOutline,sitePoint as s,streetPoint,ROAD_WIDTH,NORTH_TREES,EAST_TREES,TALL_HEDGE,NORTH_HEDGE} from './site-data';
 import {alpineTerrain} from './alpine-terrain';
@@ -13,19 +14,19 @@ export function landscapeContext(options:{foliage?:ReturnType<typeof foliageMate
  const foliage=options.foliage??foliageMaterials(),density=options.density??1,specs:TreeSpec[]=[];
  const group=new T.Group();group.name='photo-led-landscape-setting';
  const vegetation=new T.Group();vegetation.name='setting-trees-and-hedges';group.add(vegetation);
- let seed=7142;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+ const rand=random(7142);
  const dummy=new T.Object3D(),color=new T.Color();
  // Mature broadleaf avenue: irregular spacing and leaning limbs over the lane.
  const roadStart=new T.Vector2(...s(392,203)),roadEnd=new T.Vector2(...s(155,845));
  const axis=roadEnd.clone().sub(roadStart).normalize(),normal=new T.Vector2(axis.y,-axis.x),roadCenter=roadStart.clone().lerp(roadEnd,.5);
  const avenue=new T.Group();avenue.name='mature-roadside-avenue';vegetation.add(avenue);
  for(let i=0;i<24;i++){
-  const along=-70+i*6.3+(random()-.5)*2,side=i%2?-1:1;
-  const q=roadCenter.clone().addScaledVector(axis,along).addScaledVector(normal,side*(4.25+random()*.6));
+  const along=-70+i*6.3+(rand()-.5)*2,side=i%2?-1:1;
+  const q=roadCenter.clone().addScaledVector(axis,along).addScaledVector(normal,side*(4.25+rand()*.6));
   // Keep the recessed gates and their approach clear on the house side.
   if(side===1&&q.y>-10&&q.y<10)continue;
-  const h=13+random()*4,r=4.8+random()*1.4;
-  random();// keeps the seeded sequence, so woodland positions stay as before
+  const h=13+rand()*4,r=4.8+rand()*1.4;
+  rand();// keeps the seeded sequence, so woodland positions stay as before
   // On the house side along the front garage's frontage, a tree stands where the bin room goes: shown without it.
   const byGarage=side===1&&q.y>GARAGE_FRONTAGE[0]&&q.y<GARAGE_FRONTAGE[1];
   specs.push({x:q.x-side*.6,z:q.y,r,height:h,seed:11003+i*359,kind:'broadleaf',part:byGarage?'avenue-by-the-garage':undefined});
@@ -35,16 +36,16 @@ export function landscapeContext(options:{foliage?:ReturnType<typeof foliageMate
  // (EAST_TREES) replace them, and they stay in the list, marked, only so the wooded edges below keep their places and seeds.
  const trees:{x:number;z:number;h:number;r:number;base:number;conifer:boolean;replaced?:boolean}[]=[];
  for(let i=0;i<88;i++){
-  const x=65+random()*70,z=-80+random()*150;
-  if(z>-17&&z<24&&random()<.79)continue;
+  const x=65+rand()*70,z=-80+rand()*150;
+  if(z>-17&&z<24&&rand()<.79)continue;
   const central=z>-17&&z<24;
-  trees.push({x,z,h:central?5+random()*5:9+random()*8,r:central?1.5+random():2.5+random()*2,base:-Math.min(5,(x-55)*.065),conifer:random()<.3,replaced:true});
+  trees.push({x,z,h:central?5+rand()*5:9+rand()*8,r:central?1.5+rand():2.5+rand()*2,base:-Math.min(5,(x-55)*.065),conifer:rand()<.3,replaced:true});
  }
- for(let i=0;i<54;i++){const z=-52+i*2.2;if(z>3&&z<12)continue;const x=79+random()*15;trees.push({x,z,h:8+random()*6,r:2.9+random()*1.9,base:-2,conifer:false,replaced:true});if(i%2===0)trees.push({x:x-3,z:z+1,h:4.5+random()*2,r:2.5+random(),base:-1.3,conifer:false,replaced:true});}
+ for(let i=0;i<54;i++){const z=-52+i*2.2;if(z>3&&z<12)continue;const x=79+rand()*15;trees.push({x,z,h:8+rand()*6,r:2.9+rand()*1.9,base:-2,conifer:false,replaced:true});if(i%2===0)trees.push({x:x-3,z:z+1,h:4.5+rand()*2,r:2.5+rand(),base:-1.3,conifer:false,replaced:true});}
  // A looser wooded edge outside the west/north garden, never a uniform circular ring.
- for(let i=0;i<38;i++){const along=-63+random()*126,q=roadCenter.clone().addScaledVector(axis,along).addScaledVector(normal,-(11+random()*17));trees.push({x:q.x,z:q.y,h:8+random()*9,r:2.5+random()*2.5,base:0,conifer:false});}
+ for(let i=0;i<38;i++){const along=-63+rand()*126,q=roadCenter.clone().addScaledVector(axis,along).addScaledVector(normal,-(11+rand()*17));trees.push({x:q.x,z:q.y,h:8+rand()*9,r:2.5+rand()*2.5,base:0,conifer:false});}
  // Continue the wooded lane into depth so its setting does not end at the lot.
- for(let i=0;i<65;i++){const along=76+random()*92,side=i%2?-1:1,q=roadCenter.clone().addScaledVector(axis,along).addScaledVector(normal,side*(5+random()*22));trees.push({x:q.x,z:q.y,h:10+random()*10,r:3+random()*3,base:0,conifer:false});}
+ for(let i=0;i<65;i++){const along=76+rand()*92,side=i%2?-1:1,q=roadCenter.clone().addScaledVector(axis,along).addScaledVector(normal,side*(5+rand()*22));trees.push({x:q.x,z:q.y,h:10+rand()*10,r:3+rand()*3,base:0,conifer:false});}
  const woodland=new T.Group();woodland.name='layered-park-woodland';vegetation.add(woodland);
  // Distant woodland uses large, sparse cards; lighter presets keep a deterministic share.
  trees.forEach((tree,i)=>{if(tree.replaced||((i*2654435761)>>>0)/4294967296>=density)return;specs.push({x:tree.x,z:tree.z,r:tree.r,height:tree.h,base:tree.base,seed:17013+i*31,kind:tree.conifer?'pine':'broadleaf',far:true});});
@@ -60,7 +61,7 @@ export function landscapeContext(options:{foliage?:ReturnType<typeof foliageMate
  // photographed; clear of the garden and the neighbours' houses. Lighter settings draw a deterministic share.
  const all=[...NORTH_TREES,...EAST_TREES],stand=all.filter(([x,z,,r],i)=>all.some(([x2,z2,,r2],j)=>j!==i&&Math.hypot(x-x2,z-z2)<r+r2+4));
  const houses=NEIGHBORS.buildings.map(b=>Array.from({length:b.footprint.length/2},(_,i):[number,number]=>[b.footprint[i*2],b.footprint[i*2+1]]));
- let lower=90217,placed=0;const next=()=>{lower=(lower*1664525+1013904223)>>>0;return lower/4294967296;};
+ const next=random(90217);let placed=0;
  for(let gx=-45;gx<=140;gx+=4.5)for(let gz=-100;gz<=100;gz+=4.5){
   const x=gx+(next()-.5)*3,z=gz+(next()-.5)*3,roll=next(),size=next(),shade=next();
   const near=stand.filter(([tx,tz,,r])=>Math.hypot(x-tx,z-tz)<r+3);if(!near.length)continue;
@@ -90,9 +91,9 @@ export function landscapeContext(options:{foliage?:ReturnType<typeof foliageMate
  const grassMat=new T.MeshStandardMaterial({color:'#778743',roughness:1,side:T.DoubleSide});const vergePoints:T.Vector2[]=[];
  // They follow the asphalt (streetPoint); on the house side they stop short of the hedges, the notch and the garden.
  const notch=plotOutline.slice(4);
- for(let i=0;i<7500;i++){const side=i%2?-1:1,along=-74+random()*150,q=new T.Vector2(...streetPoint(along,side*(ROAD_WIDTH/2+.2+random()*1.65)));if(side===1&&[plotOutline,notch].some(poly=>inside([q.x,q.y],poly)||edgeDistance([q.x,q.y],poly)<.4))continue;vergePoints.push(q);}
+ for(let i=0;i<7500;i++){const side=i%2?-1:1,along=-74+rand()*150,q=new T.Vector2(...streetPoint(along,side*(ROAD_WIDTH/2+.2+rand()*1.65)));if(side===1&&[plotOutline,notch].some(poly=>inside([q.x,q.y],poly)||edgeDistance([q.x,q.y],poly)<.4))continue;vergePoints.push(q);}
  const verge=new T.InstancedMesh(grassGeometry,grassMat,vergePoints.length);verge.name='meadow-grass';verge.receiveShadow=true;
- vergePoints.forEach((q,i)=>{dummy.position.set(q.x,.006,q.y);dummy.rotation.set(0,random()*Math.PI*2,0);dummy.scale.set(1,.35+random()*.55,1);dummy.updateMatrix();verge.setMatrixAt(i,dummy.matrix);const shade=.75+random()*.4;verge.setColorAt(i,color.setRGB(shade,shade,shade*.85));});vegetation.add(verge);
+ vergePoints.forEach((q,i)=>{dummy.position.set(q.x,.006,q.y);dummy.rotation.set(0,rand()*Math.PI*2,0);dummy.scale.set(1,.35+rand()*.55,1);dummy.updateMatrix();verge.setMatrixAt(i,dummy.matrix);const shade=.75+rand()*.4;verge.setColorAt(i,color.setRGB(shade,shade,shade*.85));});vegetation.add(verge);
  // Slender curved-neck lamps from the street references.
  const iron=new T.MeshStandardMaterial({color:'#394640',metalness:.45,roughness:.68});
  for(const along of [-28,13,47]){const q=new T.Vector2(...streetPoint(along,-(ROAD_WIDTH/2+.45)));const curve=new T.CatmullRomCurve3([new T.Vector3(q.x,0,q.y),new T.Vector3(q.x,3.5,q.y),new T.Vector3(q.x+.08,4.1,q.y),new T.Vector3(q.x+.58,4.28,q.y),new T.Vector3(q.x+.9,4.04,q.y)]);const pole=new T.Mesh(new T.TubeGeometry(curve,24,.035,7,false),iron);pole.castShadow=true;group.add(pole);const shade=new T.Mesh(new T.ConeGeometry(.24,.22,16,1,true),iron);shade.position.set(q.x+.9,3.94,q.y);group.add(shade);}

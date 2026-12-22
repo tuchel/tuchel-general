@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {solid,type Material} from './kit';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 /** The small things of a house that is lived in: fruit and a loaf on the island, a kettle on the range, mugs and a
@@ -8,7 +9,7 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
  * house's lamps (`userData.lamp`, lighting.ts). */
 export const LIVED_IN={shade:'#2b2013'};
 
-export function dressHouse(root:T.Object3D,material:(pale:string,natural?:string,roughness?:number)=>T.MeshStandardMaterial){
+export function dressHouse(root:T.Object3D,material:Material){
  const m={
   ceramic:material('#efece4','#ece8dd',.35),stoneware:material('#cfc8b8','#8f9a8c',.6),steel:material('#d0d3d2','#b9bdbd',.28),oak:material('#c4b69f','#a9804f',.7),
   paper:material('#f1eee6','#ece7da',.9),linen:material('#e9e2d2','#d9cfba',.95),bread:material('#d6c2a2','#b98a52',.9),glass:material('#dfe8e4','#c9d8d2',.1),
@@ -21,7 +22,7 @@ export function dressHouse(root:T.Object3D,material:(pale:string,natural?:string
  const unit=new T.BoxGeometry(1,1,1),soft=new RoundedBoxGeometry(1,1,1,2,.12),cyl=new T.CylinderGeometry(1,1,1,16),ball=new T.SphereGeometry(1,12,8);
  const bowlGeo=new T.CylinderGeometry(1,.55,1,20,1,true),shadeGeo=new T.CylinderGeometry(.62,1,1,20,1,true);
  const put=(g:T.Object3D,geo:T.BufferGeometry,mat:T.Material,x:number,y:number,z:number,w:number,h:number,d:number,turn=0)=>{
-  const o=new T.Mesh(geo,mat);o.position.set(x,y,z);o.scale.set(w,h,d);o.rotation.y=turn;o.castShadow=true;o.receiveShadow=true;g.add(o);return o;};
+  const o=solid(g,geo,mat,x,y,z,w,h,d);o.rotation.y=turn;return o;};
  const box=(g:T.Object3D,x:number,y:number,z:number,w:number,h:number,d:number,mat:T.Material,turn=0)=>put(g,unit,mat,x,y+h/2,z,w,h,d,turn);
  const round=(g:T.Object3D,x:number,y:number,z:number,r:number,h:number,mat:T.Material)=>put(g,cyl,mat,x,y+h/2,z,r,h,r);
  const bowl=(g:T.Object3D,x:number,y:number,z:number,r:number,mat:T.Material)=>{const o=put(g,bowlGeo,mat,x,y+r*.25,z,r,r*.5,r);(o.material as T.Material).side=T.DoubleSide;round(g,x,y,z,r*.56,.006,mat);return o;};

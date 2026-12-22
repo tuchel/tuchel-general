@@ -1,4 +1,5 @@
 import {GRASS_SHEEN} from './meadow';
+import {random} from './kit';
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import type {TreeKind} from './foliage';
@@ -57,7 +58,7 @@ export function buildEntranceGarden(realistic:boolean){
  const stepX=-16.0,stepZ=-2.22+(stepX+25.1)*1.17/11.05;
  const landing=ribbon([[stepX,stepZ],entranceRoute[2],entranceRoute[3]],entranceWidth);
  poly(landing,.044,.085,joints,'front-door-shallow-step');
- let seed=821;const rand=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;};
+ const rand=random(821);
  const dummy=new T.Object3D(),color=new T.Color(),cobbleGeometry=new T.BoxGeometry(.166,.032,.116),dx=.18,dz=.13;
  const paved=(x:number,z:number)=>insideEntrancePolygon(x,z,entranceFootprint)||insideEntrancePolygon(x,z,drivewayFootprint)||insideEntrancePolygon(x,z,roadsideInset);
  const planted=(x:number,z:number)=>[...GARAGE_BEDS,ISLAND_LAWN].some(bed=>insideEntrancePolygon(x,z,bed));

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {random} from './kit';
 import {sitePoint} from './site-data';
 
 // Where the owner's aerial photograph puts the pool and its deck (calibrated on the house and the neighbors' surveyed
@@ -33,11 +34,11 @@ export function buildPool(){
   box('pool-pale-edge',side*(8+rimWidth/2),-.035,0,rimWidth,.05,4+rimWidth*2,rim);
  }
  // Boards about 3.6 m long with staggered joints, parallel to each edge.
- let seed=25;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+ const rand=random(25);
  const boards=new T.InstancedMesh(geo,wood,400);
  boards.name='weathered-grey-pool-deck-boards';boards.castShadow=true;boards.receiveShadow=true;boards.userData.region='pool';
  const dummy=new T.Object3D();let k=0;
- function board(x:number,z:number,w:number,d:number){dummy.position.set(x,-.008,z);dummy.scale.set(w,.04,d);dummy.updateMatrix();boards.setMatrixAt(k,dummy.matrix);const tint=.83+random()*.3;boards.setColorAt(k++,new T.Color().setRGB(tint,tint,tint));}
+ function board(x:number,z:number,w:number,d:number){dummy.position.set(x,-.008,z);dummy.scale.set(w,.04,d);dummy.updateMatrix();boards.setMatrixAt(k,dummy.matrix);const tint=.83+rand()*.3;boards.setColorAt(k++,new T.Color().setRGB(tint,tint,tint));}
  const rows=Math.round(deckWidth/.145),row=deckWidth/rows;
  // Runs from a to b split into staggered boards; along x for the long sides, along z for the ends.
  const run=(a:number,b:number,offset:number,place:(mid:number,len:number)=>void)=>{for(let t=a-offset;t<b;t+=3.6){const lo=Math.max(a,t),hi=Math.min(b,t+3.6);if(hi-lo>.05)place((lo+hi)/2,hi-lo-.006);}};
