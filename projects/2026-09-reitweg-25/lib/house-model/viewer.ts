@@ -6,6 +6,7 @@ import {parkPlaces,type ParkPlace} from './park-places';
 import {TRACED} from './carry';
 import {farTreeSheet} from './far-trees';
 import {farBanks} from './far-banks';
+import {farShore} from './far-shore';
 import {leafDraws} from './leaf-draws';
 import {paceOrbit} from './orbit-pacing';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -207,10 +208,12 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const country=setting&&foliage?openCountry(x=>terrain(x)-.035,foliage,tier.farWoodland,park&&parkLand,farTrees):undefined,wholeStage=stage.geometry,nearStage=country?terrainWithPoolOpening(groundOpenings(),COUNTRY.from):undefined;
  if(nearStage){const p=nearStage.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,terrain(p.getX(i)));nearStage.computeVertexNormals();}
  if(country&&setting){scene.add(country.group);setting.vegetation.add(country.woods);}
- const banks=park&&farBanks();if(park&&banks)scene.add(park.group,banks.group);
+ const banks=country&&farBanks();if(banks)scene.add(banks.group);if(park)scene.add(park.group);
+ // The churches, villages and woods round the lake (far-shore.ts).
+ const lakeside=country&&farShore(farTrees,park&&parkLand.holds);if(lakeside)scene.add(lakeside.group);let placed=false;
  // Out in the park nothing traced is near enough to show (carry.ts, TRACED).
  const inPark=()=>!!park?.group.visible&&rig.eyeLevel&&Math.hypot(rig.camera.position.x,rig.camera.position.z)>TRACED.to;
- const showCountry=()=>{if(!country||!nearStage)return;country.show(!!place||level==='exterior');if(park){park.group.visible=park.ready&&country.visible;TRACED.shown.value=park.group.visible?1:0;}stage.geometry=country.visible?nearStage:wholeStage;};
+ const showCountry=()=>{if(!country||!nearStage)return;country.show(!!place||level==='exterior');lakeside!.group.visible=placed&&country.visible;banks!.show(country.visible);if(park){park.group.visible=park.ready&&country.visible;TRACED.shown.value=park.group.visible?1:0;}stage.geometry=country.visible?nearStage:wholeStage;};
 
  // Light.
  let invalidate=()=>{};
@@ -422,10 +425,11 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  void country?.load().then(async land=>{
   if(disposed)return;
   if(park){
-   await Promise.all([park.load(land),banks?.load(panorama),farTrees!.load()]);if(disposed)return;clouds?.shade([park.group]);snowSurfaces([park.group,banks!.group]);
+   await Promise.all([park.load(land),farTrees!.load()]);if(disposed)return;clouds?.shade([park.group]);snowSurfaces([park.group]);
    const start=new URLSearchParams(location.search).get('park')??wantPark;if(start&&start in parkPlaces)visitPark(start as ParkPlace);
   }
-  clouds?.shade([country.group]);snowSurfaces([country.group]);showCountry();live?.invalidate();invalidate();},()=>{});
+  clouds?.shade([country.group]);snowSurfaces([country.group]);showCountry();live?.invalidate();invalidate();
+  await Promise.all([lakeside!.load(),banks!.load(panorama)]);if(disposed)return;placed=true;clouds?.shade([lakeside!.group]);snowSurfaces([lakeside!.group,banks!.group]);showCountry();live?.invalidate();invalidate();},()=>{});
  const horizon=accelerated&&panorama?horizonRange(panorama):undefined;
  let leaves:Awaited<ReturnType<typeof leafDraws>>;
  clouds?.shade([scene]);
@@ -815,7 +819,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const clustered=accelerated&&new URLSearchParams(location.search).get('canopy')!=='original';
  const cullTrees=(low:boolean,trimWebGL=false)=>{
   if(!(rig.camera instanceof T.PerspectiveCamera))return;
-  treesAway=false;park?.update(rig.camera.position);banks?.update(rig.camera.position.y);
+  treesAway=false;park?.update(rig.camera.position);
   const height=renderer.getDrawingBufferSize(buffer).y*scaleFor(low),pixel=2*Math.tan(T.MathUtils.degToRad(rig.camera.fov/2))/Math.max(1,height)/rig.camera.zoom;
   const reflected=mirror?.prepare(low&&!!gpu);const counts=drawTrees(scene,reflected?[rig.camera,reflected]:[rig.camera],pixel,rig.camera,trimWebGL,clustered&&canTrim()&&!reflected);perf?.trees(counts);
  };
@@ -1043,7 +1047,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    relight();renderer.shadowMap.needsUpdate=true;
    probes?.request();live?.invalidate();changed();
   },
-  setSun:(next:SunStudy):LightReading|undefined=>{if(!lighting)return;if(next.enabled===study.enabled&&next.day===study.day&&next.minutes===study.minutes&&next.instant===study.instant)return lighting.reading;study=next;const r=relight(),day=study.enabled?study.day:initialSunStudy.day;if(foliage&&day!==season){season=day;seasonTrees(scene,foliage,day);country?.season(day);park?.season(day);model.meadow.season(day);renderer.shadowMap.needsUpdate=true;live?.invalidate();}fitShadowToView();clearTimeout(sunSettle);sunSettle=setTimeout(()=>{bounce?.request();probes?.request();live?.relight();changed();},SUN_SETTLE);changed();return r;},
+  setSun:(next:SunStudy):LightReading|undefined=>{if(!lighting)return;if(next.enabled===study.enabled&&next.day===study.day&&next.minutes===study.minutes&&next.instant===study.instant)return lighting.reading;study=next;const r=relight(),day=study.enabled?study.day:initialSunStudy.day;if(foliage&&day!==season){season=day;seasonTrees(scene,foliage,day);country?.season(day);lakeside?.season(day);park?.season(day);model.meadow.season(day);renderer.shadowMap.needsUpdate=true;live?.invalidate();}fitShadowToView();clearTimeout(sunSettle);sunSettle=setTimeout(()=>{bounce?.request();probes?.request();live?.relight();changed();},SUN_SETTLE);changed();return r;},
   /** Lets snow lie and fall around the cut-away ground floor (the Pilates studio). */
   snowInCutaway:(on:boolean)=>{if(on===cutawaySnow)return;cutawaySnow=on;settling=true;settledAt=performance.now();relight();changed();},
   /** Snow mode on or off: snow falls, lies whatever the date, and the sky closes (snowfall.ts). The flakes are built and
