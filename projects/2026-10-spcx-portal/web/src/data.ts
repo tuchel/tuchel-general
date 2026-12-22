@@ -55,6 +55,8 @@ export const SRC = {
   bnpInit: { label: 'MarketBeat, SpaceX stock picked up by analysts at BNP Paribas Exane (Underperform, $100), Dec 9, 2026', url: 'https://www.marketbeat.com/instant-alerts/analyst-spacex-nasdaq-spcx-stock-picked-up-by-analysts-at-bnp-paribas-exane-2026-12-09/' },
   lockupEnd: { label: 'TipRanks, Why SpaceX stock is rising ahead of final 180-day lockup expiration today, Dec 8, 2026', url: 'https://www.tipranks.com/news/why-spacex-stock-spcx-is-rising-ahead-of-final-180-day-lockup-expiration-today' },
   macquarieDec: { label: 'Quiver Quantitative, New analyst forecast: SPCX given $265 price target (Macquarie, Paul Golding), Dec 7, 2026', url: 'https://quiverquant.com/news/New+Analyst+Forecast:+$SPCX+Given+$265+Price+Target' },
+  flight16: { label: 'SpacePolicyOnline, Starship Flight 16 lifts off, booster returns for a catch, Dec 21, 2026', url: 'https://spacepolicyonline.com/news/starship-flight-16-lifts-off-booster-returns-for-a-catch/' },
+  freedomInit: { label: 'price-target.com, Freedom Broker initiates SpaceX at Buy, $220 price target (Lyaysyan Sedova), Dec 21, 2026', url: 'https://price-target.com/2026/12/21/180982/' },
   teslaTalksEnd: { label: 'TipRanks, Tesla and SpaceX end merger talks in regulatory filings, Dec 7, 2026', url: 'https://www.tipranks.com/news/spacex-stock-spcx-is-falling-in-pre-market-ahead-of-797-6-million-share-unlock-on-dec-8-what-investors-must-know' },
   fccStarmind: { label: 'TechCrunch, FCC approves SpaceX plan to put AI data centers in space, Nov 25, 2026', url: 'https://techcrunch.com/2026/11/25/fcc-approves-spacex-plan-to-put-ai-data-centers-in-space/' },
   cfraNov: { label: 'Motley Fool via Mitrade, CFRA keeps Sell and $115 target, Nov 17, 2026', url: 'https://www.mitrade.com/insights/news/live-news/article-8-2258831-20261117' },
@@ -147,6 +149,7 @@ export const EVENTS: KeyEvent[] = [
   { date: '2026-11-25', title: 'FCC clears orbital data centers', detail: 'Conditional approval for Starmind, up to 1 million data-center satellites; first due by 2033.', source: SRC.fccStarmind },
   { date: '2026-12-07', title: 'Tesla merger talks end', detail: 'Both companies said in filings they could not agree terms, including valuation.', source: SRC.teslaTalksEnd },
   { date: '2026-12-08', title: 'Last IPO lockup ends', detail: 'Up to 797.6 million shares became eligible for sale after the close; Musk stays locked until Jun 2027.', source: SRC.lockupEnd },
+  { date: '2026-12-21', title: 'Starship Flight 16; V3 booster caught', detail: 'Lifted off about 4:14 PM ET; first Version 3 Super Heavy caught by the tower. Ship catch was planned for Dec 22.', source: SRC.flight16 },
 ];
 
 /** Daily closing price, USD. Jun 12–Oct 15 from Yahoo Finance; Oct 16–20 from StockAnalysis. */
@@ -283,6 +286,7 @@ const CLOSES = `
 2026-12-16 147.21
 2026-12-17 152.41
 2026-12-18 154.00
+2026-12-21 151.77
 `;
 
 /** `intraday` marks a price taken during the session, before the close. */
@@ -292,7 +296,7 @@ export const PRICES: Close[] = [
     const [date, close] = l.split(' ');
     return { date, close: Number(close) };
   }),
-  { date: '2026-12-21', close: 154.59, intraday: '12:47 AM ET' },
+  { date: '2026-12-22', close: 150.32, intraday: '3:26 PM ET' },
 ];
 
 export type TargetPoint = {
@@ -346,6 +350,7 @@ export const FIRMS: Firm[] = [
   { firm: 'China Renaissance', rating: 'Buy', points: [pt('2026-11-05', 194.2, SRC.crInit)] },
   { firm: 'HSBC', rating: 'Hold', points: [pt('2026-11-20', 150, SRC.hsbcNov)] },
   { firm: 'BNP Paribas Exane', rating: 'Underperform', points: [pt('2026-12-09', 100, SRC.bnpInit)] },
+  { firm: 'Freedom Broker', rating: 'Buy', points: [pt('2026-12-21', 220, SRC.freedomInit)] },
   { firm: 'Wolfe Research', rating: 'Outperform', points: [pt('2026-06-12', 175, SRC.wolfeInit)] },
   { firm: 'Jefferies', rating: 'Buy', points: [pt('2026-11-23', 210, SRC.jefferiesInit, { horizon: '2027-11-23' }), pt('2026-12-01', 210, SRC.jefferiesDec)] },
 ];
