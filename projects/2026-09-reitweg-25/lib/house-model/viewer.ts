@@ -770,7 +770,9 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   }
   // Flakes fall over a resting view without the scene being drawn again: the settled image is shown once more and
   // they are drawn on it.
-  const falling=!!post?.depth&&outdoorLevel(),flakes=falling&&snowing&&flakesReady?snowfall:undefined,drops=falling&&raining&&dropsReady?rainfall:undefined;
+  // Until the sky bake has mapped the roofs, nothing stops the flakes at them: from a room, none are drawn yet.
+  const roofed=indoorOf(room)<.5||(bake?.cover.uSkyLinked.value??0)>.5;
+  const falling=!!post?.depth&&outdoorLevel()&&roofed,flakes=falling&&snowing&&flakesReady?snowfall:undefined,drops=falling&&raining&&dropsReady?rainfall:undefined;
   const chimney=world.mode==='manual'?Math.max(snow.amount,burning):burning;
   if((chimney>0||snow.amount>0||raining)&&!smoke)lightFire();
   // The flue's vapour comes and goes over a couple of seconds with the rain; with snow it follows the snow.
