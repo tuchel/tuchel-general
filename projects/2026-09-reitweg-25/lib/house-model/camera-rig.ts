@@ -11,7 +11,9 @@ const angle=(a:number,b:number,t:number)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-
 /** The overviews' lens, in degrees from top to bottom. Framing changes the distance and not the lens; a view that takes in
  * the far country brings a wider one of its own (`fov`), and the move to it opens the lens gradually. */
 const LENS=36;
-export function overviewFov(aspect:number,fov=LENS){return aspect>=1?fov:T.MathUtils.lerp(fov+16,fov,T.MathUtils.clamp((aspect-.45)/.55,0,1));}
+/** On a phone held upright the lens opens further, and more so for a view that starts wide, so the whole house still fits
+ * across the screen. */
+export function overviewFov(aspect:number,fov=LENS){return aspect>=1?fov:T.MathUtils.lerp(fov+16+1.55*(fov-LENS),fov,T.MathUtils.clamp((aspect-.45)/.55,0,1));}
 export function eyeLevelFov(aspect:number){
  if(aspect>=1)return 58;
  // Portrait phones keep about 50° horizontally rather than a narrow vertical slice.
