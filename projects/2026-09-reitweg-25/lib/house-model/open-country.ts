@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {random} from './kit';
 import {pixels} from './alpine-terrain';
+import {COUNTRY_EDGE} from './site-data';
 import {persistent} from './downloads';
 import {buildTrees,shedOn,type foliageMaterials,type TreeSpec} from './foliage';
 import {farTreeMaterial,farTreeMesh,farTreeTint,type FarTreeSheet} from './far-trees';
@@ -10,7 +11,7 @@ import woodland from './country-woods.json';
  * east, 42 m lower, on the land's own heights (treetops and roofs included, as the elevation model has them) and in the
  * satellite's colours (scripts/build-panorama.sh). Farther land is the panorama's (alpine-terrain.ts). From eye level the
  * model's own meadow and mapped woods stand there instead (viewer.ts). */
-export const COUNTRY={half:1360,posts:181,/** Height of a stored value: v × step + low (m). */step:.4,low:-45,/** The model's own ground ends this far from its middle, and the land's own heights begin over the next `ease`. */from:165,ease:110,lake:-42.2};
+export const COUNTRY={half:1360,posts:181,/** Height of a stored value: v × step + low (m). */step:.4,low:-45,/** The model's own ground ends this far from its middle, and the land's own heights begin over the next `ease`. */from:COUNTRY_EDGE,ease:110,lake:-42.2};
 /** Height of the land at a grid post from the stored heights, eased out of the model's ground. */
 export function countryHeight(stored:number,x:number,z:number,ground:(x:number)=>number){
  return T.MathUtils.lerp(ground(x),stored*COUNTRY.step+COUNTRY.low,T.MathUtils.smoothstep(Math.max(Math.abs(x),Math.abs(z)),COUNTRY.from,COUNTRY.from+COUNTRY.ease));

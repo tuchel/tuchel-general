@@ -8,7 +8,7 @@ import data from './neighbors.json';
 export const NEIGHBORS=data;
 
 /** Triangles of a planar ring of [x, y, z, ...], wound like the ring. */
-function triangulate(ring:number[],out:number[]){
+export function triangulate(ring:number[],out:number[]){
  const points=Array.from({length:ring.length/3},(_,i)=>new T.Vector3(ring[i*3],ring[i*3+1],ring[i*3+2]));
  const normal=new T.Vector3();
  points.forEach((p,i)=>{const q=points[(i+1)%points.length];normal.x+=(p.y-q.y)*(p.z+q.z);normal.y+=(p.z-q.z)*(p.x+q.x);normal.z+=(p.x-q.x)*(p.y+q.y);});
@@ -22,10 +22,11 @@ function triangulate(ring:number[],out:number[]){
  }
 }
 
-/** One mesh of the neighbors' walls and roofs, each building standing on `groundAt` under its footprint. */
-export function neighborHouses(groundAt:(x:number,z:number)=>number){
+/** One mesh of the neighbors' walls and roofs (`lots`: only these numbers; the setting has its own No. 27, neighbor-lot.ts), each building standing on `groundAt` under its footprint. */
+export function neighborHouses(groundAt:(x:number,z:number)=>number,lots?:readonly number[]){
  const positions:number[]=[];
  for(const b of data.buildings){
+  if(lots&&!lots.includes(b.lot))continue;
   const f=b.footprint,base=Math.min(...Array.from({length:f.length/2},(_,i)=>groundAt(f[i*2],f[i*2+1])))-.05,start=positions.length;
   for(const ring of [...b.walls,...b.roofs])triangulate(ring,positions);
   for(let i=start+1;i<positions.length;i+=3)positions[i]+=base;

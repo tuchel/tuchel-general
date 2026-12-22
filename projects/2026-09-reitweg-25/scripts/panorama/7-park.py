@@ -111,7 +111,8 @@ def lines(a):return [line(b) for b in(a.geoms if hasattr(a,'geoms') else [a]) if
 paths=[]
 for p,a in load('segment'):
  if p['subtype']!='road':continue
- c_=a.intersection(park.buffer(12))
+ # Reitweg whole, as it joins the lane past the house; of the rest, what the park holds
+ c_=a if p['class']=='residential' and 'Reitweg' in str(p.get('names')) else a.intersection(park.buffer(12))
  if c_.is_empty:continue
  wide={'footway':2.4,'path':1.6,'track':2.8}.get(p['class'],3.6);paths+=[[wide,*l] for l in lines(c_)]
 ring=[r1(v) for p in park.simplify(1).exterior.coords for v in p[:2]]

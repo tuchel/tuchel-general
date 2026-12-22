@@ -83,13 +83,13 @@ for(const [x,z] of [[7.8,-9.3],[11.7,-7.4]]){let stems=0;
  for(const [x,z,what] of [[7.3,-7.5,'the bedroom terrace'],[8.2,-4,'the bedroom terrace by the yew hedge'],[6.4,-1.5,'the strip along the wall'],[7.4,4,'the dining terrace'],[7.4,8,'the living-room terrace']]){
   const mat=under(x,z);assert.equal(mat?.userData.photo,'stone',`${what} is stone at (${x}, ${z})`);
   const l=mat.color.getHSL({h:0,s:0,l:0},T.SRGBColorSpace).l;assert(l<.6,`${what} is dark grey stone at (${x}, ${z}) (lightness ${l.toFixed(2)})`);}}
-// The mown path through the east meadow, as the east-meadow photograph shows it (camera fitted to the house): about
-// 1.5 m wide from the meadow's east end to the lawn by the mugo pine, which stands in mown lawn; meadow either side.
+// The one mown path through the east meadow, as the aerial photograph shows it and the photograph along it: about 2 m
+// wide, curving from the lawn by the mugo pine, which stands in mown lawn, past the round tree; meadow either side.
 {const tufts=root.getObjectByName('meadow-grass'),at=[];for(let i=0;i<tufts.count;i++){tufts.getMatrixAt(i,m);at.push(new T.Vector3().setFromMatrixPosition(m));}
- const a=[23.7,4.3],b=[37.4,6.6],len=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/len,uz=(b[1]-a[1])/len;
- const along=q=>(q.x-a[0])*ux+(q.z-a[1])*uz,across=q=>-(q.x-a[0])*uz+(q.z-a[1])*ux;
- const onPath=at.filter(q=>along(q)>1&&along(q)<22&&Math.abs(across(q))<.6);assert.equal(onPath.length,0,`no meadow on the mown path (${onPath.length} tufts)`);
- for(const [lo,hi,side] of [[-2.5,-.8,'north'],[.8,2.5,'south']])assert(at.filter(q=>along(q)>2&&along(q)<14&&across(q)>lo&&across(q)<hi).length>300,`meadow ${side} of the path`);
+ const path=[[24.7,5.6],[28.1,5.6],[31.7,6.4],[35,7.8],[38.2,8.4],[41,8.2],[44,6.6]],line=new T.CatmullRomCurve3(path.map(([x,z])=>new T.Vector3(x,0,z))).getPoints(60);
+ const onPath=at.filter(q=>line.some(p=>Math.hypot(p.x-q.x,p.z-q.z)<.6));assert.equal(onPath.length,0,`no meadow on the mown path (${onPath.length} tufts)`);
+ for(const [side,way] of [['north',-1],['south',1]])assert(path.every(([x,z])=>(way>0&&x===41)/* The branch to the deck opens here. */||at.filter(q=>Math.hypot(q.x-x,q.z-z-way*3.2)<1.2).length>30),`meadow ${side} of the path`);
+ const round=new T.Vector2((1450-874)*12/181,(625-531.5)*12/181);assert(line.some(p=>Math.hypot(p.x-round.x,p.z-round.y)<3),'the round tree stands beside the path');
  const byMugo=at.filter(q=>Math.hypot(q.x-21.1,q.z-6.4)<2.5);assert.equal(byMugo.length,0,`the mugo pine stands in mown lawn (${byMugo.length} meadow tufts around it)`);}
 // The southern meadow island, as photographed from the meadow's north end and placed on the aerial photograph: a bushy
 // pine about 4 m tall, its needles nearly to the grass; a pale boulder about 2.3 m long and 0.95 m high in front of it;
