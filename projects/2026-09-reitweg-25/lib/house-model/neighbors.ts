@@ -22,7 +22,7 @@ export function triangulate(ring:number[],out:number[]){
  }
 }
 
-/** One mesh of the neighbors' walls and roofs (`lots`: only these numbers; the setting draws No. 27 with its garden, neighbor-lot.ts), each building standing on `groundAt` under its footprint. */
+/** One mesh of the neighbors' walls and roofs (`lots`: only these numbers; the setting has its own No. 27, neighbor-lot.ts), each building standing on `groundAt` under its footprint. */
 export function neighborHouses(groundAt:(x:number,z:number)=>number,lots?:readonly number[]){
  const positions:number[]=[];
  for(const b of data.buildings){
