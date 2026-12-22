@@ -19,6 +19,10 @@ for(const surface of ['roof','lawn','stone','deck','cladding','oak']){
  const width=material.userData.surfaceUniforms.uSurfaceMetres.value;
  if(surface==='cladding')assert.deepEqual(width.toArray(),[2.1,1.57]);
 }
+// Glass seen from a room, and the pool's caustics in the traced image's colour pass, build as nodes too.
+{const glass=new T.MeshPhysicalMaterial({transparent:true,opacity:.38,roughness:.14}),liner=new T.MeshStandardMaterial();liner.userData.caustics=true;
+ for(const m of [glass,liner])finishSurfaces(new T.Mesh(new T.BoxGeometry(),m),sets,{value:0},true,true);
+ assert(glass.opacityNode&&typeof glass.setupLightingModel==='function','a pane changes the light it reflects');assert(liner.colorNode);}
 const tufts=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshStandardMaterial(),3);
 tufts.name='meadow-grass';tufts.geometry.setAttribute('plantNumber',new T.InstancedBufferAttribute(new Float32Array(3),1));
 const wind=atmosphere(tufts);assert(tufts.material.positionNode);wind.dispose();

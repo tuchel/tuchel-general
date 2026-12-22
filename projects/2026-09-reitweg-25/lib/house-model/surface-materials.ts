@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {addShaderFeature,after,before,materialsOf} from './shader-features';
+import {colourPass,colourPassNode} from './albedo-pass';
 
 import scannedSets from '../../public/assets/materials/scanned/manifest.json';
 
@@ -297,15 +298,27 @@ varying vec3 vSurfacePos;varying vec3 vSurfaceNormal;${projection}${weather?weat
  * wall and blended in, that laid a grey veil over every room behind a window); its reflection is added whole over what
  * is behind, which its opacity dims: a tenth or so seen square on, all of it at a glancing angle. `GLASS.ior` gives the
  * reflectance of a double-glazed unit's four faces together, about 8% square on. */
-export const GLASS={ior:1.8};
+export const GLASS={ior:1.8,/** Seen from a room, how much of the open sky's reflection is taken off a pane within `room` metres, fading out by `beyond`: its inner face looks at the dim room. */indoors:.88,room:12,beyond:18};
+/** How far the camera is indoors, 0–1 (lighting.ts, indoorOf); set before each frame. */
+export const glassRoom={value:0};
+let glassRoomNode:any; // eslint-disable-line @typescript-eslint/no-explicit-any
 export function fresnelGlass(material:T.MeshPhysicalMaterial,base=.12){
  Object.assign(material,{transmission:0,transparent:true,opacity:base,roughness:.03,metalness:0,depthWrite:false,envMapIntensity:1.35,ior:GLASS.ior});
  material.color.set('#000000');material.specularIntensity=1;material.side=T.DoubleSide;
  Object.assign(material,{blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor});
+ // The image light a pane reflects is the sky's: right from outside, a grey veil over the view from inside. A room that
+ // has been baked (room-probes.ts) puts its own reflection in its place, after this.
  addShaderFeature(material,{key:'fresnel-glass',compile:shader=>{
+  shader.uniforms.uGlassRoom=glassRoom;
+  shader.fragmentShader='uniform float uGlassRoom;\n'+after(shader.fragmentShader,'lights_fragment_maps',`
+   #if defined(USE_ENVMAP)&&defined(RE_IndirectSpecular)
+    radiance*=1.0-${GLASS.indoors.toFixed(2)}*uGlassRoom*(1.0-smoothstep(${GLASS.room.toFixed(1)},${GLASS.beyond.toFixed(1)},length(vViewPosition)));
+   #endif`);
   shader.fragmentShader=before(shader.fragmentShader,'opaque_fragment','diffuseColor.a=mix(diffuseColor.a,1.0,0.88*pow(1.0-abs(dot(normal,normalize(vViewPosition))),5.0));');
  },nodes:slots=>{
-  const {mix,materialOpacity,normalView,positionViewDirection}=slots.tsl;
+  const {mix,materialOpacity,normalView,positionViewDirection,positionView,smoothstep,uniform,renderGroup}=slots.tsl;
+  const room=glassRoomNode??=uniform(0).setGroup(renderGroup).onRenderUpdate(()=>glassRoom.value);
+  slots.indirect.push(context=>context.radiance.mulAssign(smoothstep(GLASS.room,GLASS.beyond,positionView.length()).oneMinus().mul(room).mul(GLASS.indoors).oneMinus()));
   slots.opacity=mix(slots.opacity??materialOpacity,1,normalView.dot(positionViewDirection).abs().oneMinus().pow(5).mul(.88));
  }});
 }
@@ -334,12 +347,12 @@ export function poolWater(material:T.MeshStandardMaterial,normal:T.Texture,time:
 
 /** Sunlight gathered by the pool's ripples into a moving net of light on its floor and walls (Extreme): brighter along
  * the net's lines and a little darker between, `strength` of the liner's own colour, drifting with the water. */
-export const CAUSTICS={strength:.55,scale:2.6};
+export const CAUSTICS={strength:.55,scale:2.6,/** Their share in the traced image's colours (albedo-pass.ts), which leave out the water over them. */traced:.4};
 export function poolCaustics(material:T.MeshStandardMaterial,time:{value:number}){
  addShaderFeature(material,{key:'pool-caustics',compile:shader=>{
-  shader.uniforms.uWaterTime=time;
+  shader.uniforms.uWaterTime=time;shader.uniforms.uCausticPass=colourPass;
   shader.vertexShader='varying vec3 vCausticPos;\n'+after(shader.vertexShader,'project_vertex','vCausticPos=(modelMatrix*vec4(transformed,1.0)).xyz;');
-  shader.fragmentShader=`uniform float uWaterTime;varying vec3 vCausticPos;
+  shader.fragmentShader=`uniform float uWaterTime;uniform float uCausticPass;varying vec3 vCausticPos;
 float causticNet(vec2 p,float t){
  // Five passes of a warped lattice; where its lines cross, the light piles up.
  vec2 i=p;float c=1.0;
@@ -348,7 +361,7 @@ float causticNet(vec2 p,float t){
 }\n`+shader.fragmentShader;
   shader.fragmentShader=after(shader.fragmentShader,'map_fragment',`
    {vec2 cp=mod(vec2(vCausticPos.x+vCausticPos.y*0.4,vCausticPos.z-vCausticPos.y*0.3)*${CAUSTICS.scale.toFixed(1)},6.2831853)-250.0;
-    diffuseColor.rgb*=1.0+${CAUSTICS.strength.toFixed(2)}*(clamp(causticNet(cp,uWaterTime*0.35+1.3)*2.2,0.0,1.6)-0.3);}`);
+    diffuseColor.rgb*=1.0+${CAUSTICS.strength.toFixed(2)}*mix(1.0,${CAUSTICS.traced.toFixed(2)},uCausticPass)*(clamp(causticNet(cp,uWaterTime*0.35+1.3)*2.2,0.0,1.6)-0.3);}`);
  },variant:'',nodes:slots=>{
   // The same net in WGSL.
   const {wgslFn,uniform,vec2,vec4,mod,clamp,positionWorld,materialColor}=slots.tsl,p=positionWorld;
@@ -356,8 +369,8 @@ float causticNet(vec2 p,float t){
    for(var n=0;n<5;n++){let k=t*(1.0-3.5/f32(n+1));i=p+vec2<f32>(cos(k-i.x)+sin(k+i.y),sin(k-i.y)+cos(k+i.x));c+=1.0/length(vec2<f32>(p.x/(sin(i.x+k)/0.005),p.y/(cos(i.y+k)/0.005)));}
    c/=5.0;c=1.17-pow(c,1.4);return pow(abs(c),8.0);}`);
   const cp=mod(vec2(p.x.add(p.y.mul(.4)),p.z.sub(p.y.mul(.3))).mul(CAUSTICS.scale),Math.PI*2).sub(250),t=uniform(0).onRenderUpdate(()=>time.value);
-  const base=vec4(slots.colour??materialColor);
-  slots.colour=vec4(base.rgb.mul(clamp(net({p:cp,t:t.mul(.35).add(1.3)}).mul(2.2),0,1.6).sub(.3).mul(CAUSTICS.strength).add(1)),base.a);
+  const base=vec4(slots.colour??materialColor),strength=colourPassNode(slots.tsl).mul(CAUSTICS.traced-1).add(1).mul(CAUSTICS.strength);
+  slots.colour=vec4(base.rgb.mul(clamp(net({p:cp,t:t.mul(.35).add(1.3)}).mul(2.2),0,1.6).sub(.3).mul(strength).add(1)),base.a);
  }});
 }
 /** Detailed materials: textured surfaces, clear glass, reflective water, calmer metals. `weathered`: what stands

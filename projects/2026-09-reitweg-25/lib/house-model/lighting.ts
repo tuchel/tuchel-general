@@ -98,6 +98,10 @@ const ROOM_BOOST=4.5;
 export const roomExposure=(openness:number)=>1+ROOM_BOOST*(1-T.MathUtils.smoothstep(openness,.03,.2));
 /** How far indoors a room exposure puts the camera: 0 outdoors, 1 in a closed room (the interior finish, look.ts). */
 export const indoorOf=(room:number)=>T.MathUtils.clamp((room-1)/ROOM_BOOST,0,1);
+/** The brightest the drawn sky gets. Its sun's disc is worth 60,800 before the sky's own glow round a low sun is added; a
+ * half-float image holds 65,504, and one pixel past that spread through the bloom as a black square over the sunset.
+ * Half as bright still blooms and flares, in the disc's own colour. */
+export const SUN_DISC=32000;
 /** The brightest haze, as a multiple of a white wall lit by the sun and sky of the moment. */
 export const HAZE_CAP=2;
 export type LightReading=ReturnType<typeof sunStudyReading>&{exposure:number;dusk:number;daylight:number;key:number};
@@ -138,13 +142,14 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
    }
    if(clouds){const cloud=clouds.toward(gpu.tsl,direction);colour=colour.mul(cloud.a).add(cloud.rgb);}
    if(env){colour=mix(vec3(dot(colour,vec3(.2126,.7152,.0722))),colour,saturation as never);colour=mix(colour,ground as never,smoothstep(0,-.06,direction.y));}
+   if(!env){const c=colour;colour=c.mul(float(SUN_DISC).div(max(max(c.r,c.g),max(c.b,1))).min(1));}
    material.colorNode=vec4(colour,1);
   }
   else s.material.onBeforeCompile=shader=>{
    if(env){shader.uniforms.uGround=ground;shader.uniforms.uEnvSaturation=saturation;shader.fragmentShader='uniform vec3 uGround;uniform float uEnvSaturation;\n'+shader.fragmentShader;}
    else{shader.uniforms.uMoon=moon;shader.fragmentShader='uniform vec4 uMoon;\n'+shader.fragmentShader;}
    if(clouds){shader.uniforms.uClouds={value:clouds.sky};shader.fragmentShader=shader.fragmentShader.replace('void main() {','uniform sampler2D uClouds;\n'+clouds.sample+'\nvoid main() {');}
-   shader.fragmentShader=shader.fragmentShader.replace('gl_FragColor = vec4( texColor, 1.0 );',nightSky+(env?'':celestial)+(clouds?'\n{vec4 cloud=cloudsToward(direction);texColor=texColor*cloud.a+cloud.rgb;}':'')+(env?'\ntexColor=mix(vec3(dot(texColor,vec3(0.2126,0.7152,0.0722))),texColor,uEnvSaturation);texColor=mix(texColor,uGround,smoothstep(0.0,-0.06,direction.y));':'')+'\ngl_FragColor = vec4( texColor, 1.0 );');
+   shader.fragmentShader=shader.fragmentShader.replace('gl_FragColor = vec4( texColor, 1.0 );',nightSky+(env?'':celestial)+(clouds?'\n{vec4 cloud=cloudsToward(direction);texColor=texColor*cloud.a+cloud.rgb;}':'')+(env?'\ntexColor=mix(vec3(dot(texColor,vec3(0.2126,0.7152,0.0722))),texColor,uEnvSaturation);texColor=mix(texColor,uGround,smoothstep(0.0,-0.06,direction.y));':`\ntexColor*=min(1.0,${SUN_DISC.toFixed(1)}/max(max(texColor.r,texColor.g),max(texColor.b,1.0)));`)+'\ngl_FragColor = vec4( texColor, 1.0 );');
   };
   if(!gpu)s.material.customProgramCacheKey=()=>(env?'reitweg-env-sky':'reitweg-sky')+(clouds?'-clouds':'');
   const u=valuesOf(s);u.turbidity.value=SKY.turbidity;u.rayleigh.value=SKY.rayleigh;u.mieCoefficient.value=SKY.mie;u.mieDirectionalG.value=SKY.g;u.showSunDisc.value=disc;u.cloudCoverage.value=clouds?0:SKY.clouds;

@@ -49,7 +49,7 @@ for(const [name,target] of Object.entries(targets)){
 }
 // Shader patches find their chunks in this three.js version.
 await build({entryPoints:['lib/house-model/surface-materials.ts'],outfile:'tmp/materials-check.mjs',bundle:true,platform:'node',format:'esm',packages:'external'});
-const {finishSurfaces}=await import('../tmp/materials-check.mjs');
+const {finishSurfaces,glassRoom,CAUSTICS}=await import('../tmp/materials-check.mjs');
 const tex=()=>new T.Texture(),textures={size:512,get:()=>({color:tex(),normal:tex()}),water:tex(),ready:Promise.resolve(),dispose(){}};
 const root=new T.Group(),oak=new T.MeshStandardMaterial({color:'#c6aa80'}),glass=new T.MeshPhysicalMaterial({transparent:true,opacity:.38,roughness:.14}),water=new T.MeshStandardMaterial({transparent:true,opacity:.8});
 oak.userData.photo='oak';water.userData.water=true;
@@ -66,5 +66,14 @@ bakeSunBounce([new T.Mesh(new T.BoxGeometry(4,.2,4).toNonIndexed(),oak)],[root],
 assert(compile(oak).fragmentShader.includes('uBounceLight'),'bounced sunlight reaches textured surfaces');
 assert.equal(glass.transmission,0,'glass has no transmission pass');assert(compile(glass).fragmentShader.includes('pow(1.0-abs(dot(normal'));
 assert(compile(water).fragmentShader.includes('uWaterNormal'));
+// Seen from a room, a pane near by leaves most of the open sky's reflection out; from outside it keeps all of it. What
+// a baked room reflects (room-probes.ts) is set later in the shader, so it stays whole.
+{const f=compile(glass).fragmentShader,[head,tail]=f.split('#include <lights_fragment_maps>');
+ assert(tail.trimStart().startsWith('#if defined(USE_ENVMAP)')&&/radiance\*=1\.0-0\.88\*uGlassRoom\*\(1\.0-smoothstep\(12\.0,18\.0,length\(vViewPosition\)\)\);/.test(tail)&&!head.includes('radiance*='),'the sky\'s reflection, before anything replaces it');
+ assert.equal(glassRoom.value,0,'whole until the camera is indoors');}
+// The pool's caustics are painted into the liner's colour. The traced image takes that colour from a pass that leaves the
+// water out, where their full strength read as white swirls: they are drawn fainter there.
+{const liner=new T.MeshStandardMaterial();liner.userData.caustics=true;finishSurfaces(new T.Mesh(new T.BoxGeometry(),liner),textures,{value:0},true);
+ const s=compile(liner);assert(s.fragmentShader.includes(`mix(1.0,${CAUSTICS.traced.toFixed(2)},uCausticPass)*(clamp(causticNet(`)&&s.uniforms.uCausticPass.value===0&&CAUSTICS.traced<.5,'fainter in the colour pass');}
 assert(root.children.every(m=>!m.material.transparent||!m.castShadow),'transparent surfaces cast no shadow');
 console.log('Passed: all generated and scanned (CC0, Extreme) surface sets present and square, mean colours near the photographed surfaces, surface/glass/water/bounce patches compile against three\'s chunks.');

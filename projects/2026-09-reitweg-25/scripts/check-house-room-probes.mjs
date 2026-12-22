@@ -64,4 +64,11 @@ for(const [i,room] of rooms.entries()){
  const viewer=fs.readFileSync('lib/house-model/viewer.ts','utf8');
  assert(/request:\(arrived=false\)=>\{dirty=true;if\(arrived\)stale=true;\}/.test(probes)&&/group\.visible=true;applyState\(\);probes\?\.request\(true\);/.test(viewer),'made ready again once the cars are shown');
  assert(/group\.visible=true;const made=post\?post\.compileAsync\(group\):renderer\.compileAsync\(group,camera,scene\);group\.visible=false;await made\.catch\(\(\)=>\{\}\);/.test(viewer),'and for the view while they are still hidden');}
+// A face draws the trees as its room sees them. A rest asks for no other frame, and the traced image then takes its
+// colours from the scene as it stands: the trees are set for the view first, or their colours land in the wrong places.
+{const viewer=fs.readFileSync('lib/house-model/viewer.ts','utf8');
+ assert(viewer.includes('lens=>{treesAway=true;drawTrees(scene,[lens],2/ROOM_PROBES.size,lens);}'),'a face leaves the trees arranged for a room');
+ const rest=viewer.slice(viewer.indexOf('const traced=live.step();')),set=rest.indexOf('if(treesAway)viewTrees(false);');
+ assert(set>0&&set<rest.indexOf('post.present(')&&set<rest.indexOf('post.carry('),'set for the view before the traced image shows');
+ assert(/const cullTrees=\(low:boolean,trimWebGL=false\)=>\{[^]{0,120}treesAway=false;/.test(viewer));}
 console.log(`Passed: ${rooms.length} rooms boxed by their walls (${rooms.map((r,i)=>{const s=boxes[i].box.getSize(new T.Vector3());return `${r.id} ${s.x.toFixed(1)}×${s.z.toFixed(1)}×${s.y.toFixed(1)}`;}).join(', ')} m); reflections line up with the wall they meet and survive the map's layout.`);

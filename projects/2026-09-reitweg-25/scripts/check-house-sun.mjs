@@ -39,7 +39,7 @@ assert(Math.abs(sunDirection(90+SUN_SITE.planNorthBearing,0)[0]-1)<1e-10,'east r
 console.log('Passed: five NOAA fixtures across seasons/day/night, CET/CEST including both transitions, and model north/east registration from the survey.');
 
 await build({entryPoints:['lib/house-model/lighting.ts'],outfile:'tmp/lighting-check.mjs',bundle:true,platform:'node',format:'esm',packages:'external'});
-const {createLighting,skyRadiance,HAZE_CAP}=await import('../tmp/lighting-check.mjs');
+const {createLighting,skyRadiance,HAZE_CAP,SUN_DISC}=await import('../tmp/lighting-check.mjs');
 const scene=new T.Scene(),root=new T.Group(),renderer={shadowMap:{needsUpdate:false}};
 const lighting=createLighting(renderer,scene,root,{shadowSize:1024});
 const noon=lighting.apply({enabled:true,day:172,minutes:780}),sun=lighting.sun;
@@ -60,6 +60,10 @@ assert(sunset.dusk>.3&&lamp.intensity>0,'interior lamps come on at dusk');
  toSun.lookAt(d.x,0,d.z);toSun.updateMatrixWorld();try{lighting.update(toSun,0);}catch{}
  const c=scene.fog.color,haze=.2126*c.r+.7152*c.g+.0722*c.b;
  assert(haze<=HAZE_CAP*golden.key/Math.PI*1.001,`golden hour haze toward the sun is ${(haze*Math.PI/golden.key).toFixed(1)} white walls bright`);assert(c.r>c.b,'and stays warm');}
+// The drawn sky's sun fits a half-float image with its bloom on top: past 65,504 it showed as a black square at sunset.
+{const visible=scene.getObjectByName('calculated-sun-sky').material,shader={uniforms:{},vertexShader:visible.vertexShader,fragmentShader:visible.fragmentShader};visible.onBeforeCompile(shader,null);
+ const end=shader.fragmentShader.slice(shader.fragmentShader.indexOf('gl_FragColor')-120);
+ assert(end.includes(`texColor*=min(1.0,${SUN_DISC.toFixed(1)}/max(max(texColor.r,texColor.g),max(texColor.b,1.0)));`)&&SUN_DISC*1.5<65504,'the sun is held within the image');}
 const night=lighting.apply({enabled:true,day:355,minutes:0});
 // Moonlight: the same light stands where the moon does, cool and far below sunlight; none with the moon down.
 {const found={};

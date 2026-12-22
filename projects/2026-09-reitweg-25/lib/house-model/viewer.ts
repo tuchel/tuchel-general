@@ -34,7 +34,7 @@ import {foliageMaterials,finishFoliage,detailLeaves,drawTrees,treeReflection,sea
 import {createTreeOcclusion} from './tree-occlusion';
 import {createMotionResolution,type MotionResolution} from './motion-resolution';
 import {createRoomProbes,ROOM_PROBES} from './room-probes';
-import {loadSurfaceTextures,finishSurfaces,wet} from './surface-materials';
+import {loadSurfaceTextures,finishSurfaces,glassRoom,wet} from './surface-materials';
 import {bakeSkyVisibility,SKY_BAKE} from './sky-visibility';
 import {bakeSunBounce} from './sun-bounce';
 import {eyeLevelGrass} from './grass';
@@ -273,8 +273,10 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  // wing's west roof slope among them.
  const bounce=realistic&&tier.sunBounce?bakeSunBounce(batches.meshes.filter(b=>(b.parent===model.root||model.toggled.includes(b.parent!))&&[b.material].flat().every(m=>!m.transparent&&!m.alphaTest&&m.userData.photo!=='lawn')),[model.root,stage],sun,tier.sunBounce,tier.bounces):undefined;
  // Extreme: each main room reflects itself (room-probes.ts), baked in the whole-house view, trees drawn for each face.
+ // `treesAway`: the trees stand as a room's face needed them, and must be set for the view before it is drawn again.
+ let treesAway=false;
  const probes=realistic&&tier.roomProbes?createRoomProbes(renderer,scene,[model.root],()=>batches.meshes.filter(b=>{for(let a:T.Object3D|null=b;a;a=a.parent)if(!a.visible)return false;return true;}),
-  lens=>drawTrees(scene,[lens],2/ROOM_PROBES.size,lens),gpu?.tsl&&gpu.NodeMaterial&&gpu.QuadMesh&&gpu.CubeRenderTarget?{tsl:gpu.tsl,NodeMaterial:gpu.NodeMaterial,QuadMesh:gpu.QuadMesh,CubeRenderTarget:gpu.CubeRenderTarget}:undefined):undefined;
+  lens=>{treesAway=true;drawTrees(scene,[lens],2/ROOM_PROBES.size,lens);},gpu?.tsl&&gpu.NodeMaterial&&gpu.QuadMesh&&gpu.CubeRenderTarget?{tsl:gpu.tsl,NodeMaterial:gpu.NodeMaterial,QuadMesh:gpu.QuadMesh,CubeRenderTarget:gpu.CubeRenderTarget}:undefined):undefined;
  let live:ReturnType<typeof createLiveTrace>|undefined=undefined;
  let motionTrace:ReturnType<typeof createMoveTrace>|undefined=undefined;
  // The neighbors' buildings (neighbors.ts), built the first time they are shown; with the setting, outside only.
@@ -687,6 +689,9 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    // finishes. Until this view has one, the last view's is carried in after a small move (carry.ts).
    const cleaned=!!traced?.denoised&&traced.demodulated,fading=fadeFrom>0&&now-fadeFrom<LIVE_TRACE.fade;
    if(now-presented>=LIVE_TRACE.present||!live.wanted||fading||(cleaned&&!fadeFrom)){
+    // The traced light is multiplied by the live view's surface colours (post.ts), drawn now: a rest asks for no other
+    // frame, so trees left as a room's reflection needed them would give their colours to the wrong places.
+    if(treesAway)viewTrees(false);
     if(cleaned&&traced){if(!fadeFrom)fadeFrom=carried||post.lightCarried>.5?now-LIVE_TRACE.fade:now;presented=now;timed('trace blend',()=>post.present(traced.texture,traceFade(now-fadeFrom),0,lighting!.exposure,indoorOf(room),traced.demodulated));post.keep(traced.texture,traced.demodulated,live.generation);}
     else if(post.carries(rig.camera,live.generation)){presented=now;carried=true;timed('trace blend',()=>post.carry(lighting!.exposure,indoorOf(room)));}
    }
@@ -730,8 +735,8 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    lighting?.turnShadow(jitter?still?post.accumulated:moved:0);
    if(jitter){const i=still?post.accumulated:moved,size=renderer.getDrawingBufferSize(buffer);const k=still?1:1/drawnScale;camera.setViewOffset(size.x,size.y,(halton(i,2)-.5)*k,(halton(i,3)-.5)*k,size.x,size.y);}
    if(motion&&captures?.breezeOn&&tier.photographic)renderer.shadowMap.needsUpdate=true;
-   probes?.setCamera(rig.camera);
-   cullTrees(low,accelerated&&!gpu&&!mirror&&canTrim());
+   probes?.setCamera(rig.camera);glassRoom.value=indoorOf(room);
+   viewTrees(low);
    // The moving trace's scene knows no snow, rain or wet ground either: its light is left out while they last.
    const traced=special||snow.amount||raining||wet.value?undefined:motionTrace;
    const mirrored=mirror?timed('mirror',()=>mirror.render(low&&!!gpu)):undefined;const renderPost=()=>post.render(still,renderer.toneMappingExposure,indoorOf(room),{eyeLevel:rig.eyeLevel,carry:!special&&carrying&&live&&level!=='upper'&&!snow.amount&&!raining&&!wet.value?live.generation:undefined,moving:!!traced?.valid&&!still});
@@ -760,10 +765,12 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const clustered=accelerated&&new URLSearchParams(location.search).get('canopy')!=='original';
  const cullTrees=(low:boolean,trimWebGL=false)=>{
   if(!(rig.camera instanceof T.PerspectiveCamera))return;
+  treesAway=false;
   const height=renderer.getDrawingBufferSize(buffer).y*scaleFor(low),pixel=2*Math.tan(T.MathUtils.degToRad(rig.camera.fov/2))/Math.max(1,height)/rig.camera.zoom;
   occlusion?.poll(rig.camera);
   const reflected=mirror?.prepare(low&&!!gpu);const counts=drawTrees(scene,reflected?[rig.camera,reflected]:[rig.camera],pixel,rig.camera,occlusion?.hidden,trimWebGL,clustered&&canTrim()&&!reflected);perf?.trees(counts);
  };
+ const viewTrees=(low:boolean)=>cullTrees(low,accelerated&&!gpu&&!mirror&&canTrim());
  // Shaders for the upper floor's section cut, every renovation, eye-level grass and the lamps compile in the
  // background after the first frame, so the first visit to each has no stall. Everything is shown for the moment the
  // materials are gathered, then put back exactly as it was. With a post stack they compile as its scene pass draws them,
