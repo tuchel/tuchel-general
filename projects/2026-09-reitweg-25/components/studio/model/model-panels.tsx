@@ -1,6 +1,6 @@
 'use client';
 import {useMemo,useState,type CSSProperties} from 'react';
-import {Sun,Sunrise,Sunset,Moon,Snowflake,CloudRain,Cloud,Radio,Stars,TreePine,Flame,Download,Box,ChevronRight} from 'lucide-react';
+import {Sun,Sunrise,Sunset,Moon,Sprout,TreeDeciduous,Leaf,Snowflake,CloudRain,Cloud,Radio,Stars,TreePine,Flame,Download,Box,ChevronRight,type LucideIcon} from 'lucide-react';
 import {Slider} from '@/components/ui/slider';
 import {viewpoints,type Level,type Viewpoint} from '@/lib/house-model/site-data';
 import type {Place,AirState} from '@/lib/house-model/experience-data';
@@ -56,8 +56,19 @@ const presets=(events:ReturnType<typeof sunDayEvents>)=>[
 ];
 export type Weather='clear'|'clouds'|'rain'|'snow'|'live';
 const weathers:[Weather,string,typeof Sun][]=[['clear','Clear',Sun],['clouds','Clouds',Cloud],['rain','Rain',CloudRain],['snow','Snow',Snowflake],['live','Live',Radio]];
-const seasons=['spring','summer','autumn','winter'] as const;
-/** When: the hour on a band of day and night, four marks on it as buttons, the season or an exact day, and the weather.
+const seasons=[['spring',Sprout],['summer',TreeDeciduous],['autumn',Leaf],['winter',Snowflake]] as const;
+type Mark={label:string;icon:LucideIcon;value:number;title:string;dark?:boolean};
+/** A slider whose band carries buttons: each stands where the thumb's middle (10 px wide) lands for its value, and once
+ * the thumb is there it is drawn as the thumb and lets the drag through. */
+function Band({name,className,min,max,step,value,marks,near,onChange,style}:{name:string;className:string;min:number;max:number;step:number;value:number;marks:Mark[];near:number;onChange:(v:number)=>void;style?:CSSProperties}){
+ const at=(v:number)=>{const p=(v-min)/(max-min);return `calc(${p*100}% + ${(.5-p)*10}px)`;};
+ return <div className={`model-band ${className}`} style={style}>
+  <Slider aria-label={name} min={min} max={max} step={step} value={[value]} onValueChange={v=>onChange(v[0])}/>
+  {marks.map(m=><button key={m.label} aria-label={m.title} title={m.title} aria-pressed={Math.abs(value-m.value)<near} data-dark={m.dark||undefined} style={{left:at(m.value)}} onClick={()=>onChange(m.value)}><m.icon size={16} aria-hidden/></button>)}
+ </div>;
+}
+/** When: the hour on a band of day and night and the day on a band of the year, each with four marks as buttons; and the
+ * weather.
  * `weather`: undefined where the picture quality draws none (Model); `offered`: the kinds this quality can draw. */
 export function LightPanel({instant,day,minutes,onChange,weather,offered,onWeather,scene,onScene,fire,onFire,children}:{instant?:number;day:number;minutes:number;onChange:(day:number,minutes:number)=>void;weather?:Weather;offered:Weather[];onWeather:(w:Weather)=>void;
  scene:string;onScene:(s:'christmas'|'stars'|'manual')=>void;fire:boolean;onFire:(lit:boolean)=>void;children?:React.ReactNode}){
@@ -65,16 +76,17 @@ export function LightPanel({instant,day,minutes,onChange,weather,offered,onWeath
  const direction=['north','northeast','east','southeast','south','southwest','west','northwest'][Math.round(reading.azimuth/45)%8];
  // "Now" at the house: the date and clock time in Bernried, whatever the viewer's time zone.
  const now=()=>{const local=localClock();onChange(local.day,local.minutes);};
- const sun=reading.apparentElevation< -.833?'Sun below the horizon':`Sun ${reading.apparentElevation.toFixed(0)}° high in the ${direction}`;
- const date=studyDate(day),season=seasons.reduce((a,b)=>{const far=(s:typeof a)=>{const d=Math.abs(scenes[s].day-day);return Math.min(d,365-d);};return far(b)<far(a)?b:a;});
+ const times=presets(events),mark=times.find(p=>Math.abs(minutes-p.minutes)<6)?.label,high=reading.apparentElevation.toFixed(0);
+ const sun=reading.apparentElevation< -.833?'Sun below the horizon':mark?`Sun ${high}°, ${direction}`:`Sun ${high}° high in the ${direction}`;
+ const date=studyDate(day),season=seasons.map(s=>s[0]).reduce((a,b)=>{const far=(s:typeof a)=>{const d=Math.abs(scenes[s].day-day);return Math.min(d,365-d);};return far(b)<far(a)?b:a;});
  return <div className="model-panel-body model-light">
-  <div className="model-light-heading"><strong>{clockLabel(reading.minutes)}</strong><span>{sun}</span><button className="model-link" onClick={now}>Now</button></div>
-  <div className="model-light-time" style={{'--sunrise':`${events.sunrise.minutes/1435*100}%`,'--sunset':`${events.sunset.minutes/1435*100}%`} as React.CSSProperties}>
-   <Slider aria-label="Time of day" min={0} max={1435} step={5} value={[minutes]} onValueChange={v=>onChange(day,v[0])}/>
-  </div>
-  <div className="model-tiles" role="group" aria-label="Time">{presets(events).map(p=><button key={p.label} title={clockLabel(p.minutes)} aria-pressed={Math.abs(minutes-p.minutes)<6} onClick={()=>onChange(day,p.minutes)}><p.icon size={18} aria-hidden/>{p.label}</button>)}</div>
-  <div className="model-label"><span>Season</span><input type="date" aria-label="Exact day" value={date.toISOString().slice(0,10)} onChange={e=>{const d=e.target.valueAsDate;if(d)onChange(Math.min(365,Math.max(1,Math.round((Date.UTC(date.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-Date.UTC(date.getUTCFullYear(),0,1))/86400000)+1)),minutes);}}/></div>
-  <div className="model-tiles model-tiles-low" role="group" aria-label="Season">{seasons.map(id=><button key={id} aria-pressed={season===id} onClick={()=>onChange(scenes[id].day,minutes)}>{scenes[id].label}</button>)}</div>
+  <div className="model-light-heading"><strong>{clockLabel(reading.minutes)}</strong><span>{mark&&<><b>{mark}</b>{' '}</>}{sun}</span><button className="model-link" onClick={now}>Now</button></div>
+  <Band name="Time of day" className="model-band-day" min={0} max={1435} step={5} value={minutes} near={6} onChange={v=>onChange(day,v)}
+   marks={times.map(p=>({label:p.label,icon:p.icon,value:p.minutes,title:`${p.label}, ${clockLabel(p.minutes)}`,dark:p.minutes>events.sunset.minutes}))}
+   style={{'--sunrise':`${events.sunrise.minutes/1435*100}%`,'--sunset':`${events.sunset.minutes/1435*100}%`} as CSSProperties}/>
+  <div className="model-label"><span>{scenes[season].label}</span><input type="date" aria-label="Exact day" value={date.toISOString().slice(0,10)} onChange={e=>{const d=e.target.valueAsDate;if(d)onChange(Math.min(365,Math.max(1,Math.round((Date.UTC(date.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-Date.UTC(date.getUTCFullYear(),0,1))/86400000)+1)),minutes);}}/></div>
+  <Band name="Day of the year" className="model-band-year" min={1} max={365} step={1} value={day} near={2} onChange={v=>onChange(v,minutes)}
+   marks={seasons.map(([id,icon])=>({label:scenes[id].label,icon,value:scenes[id].day,title:scenes[id].label}))}/>
   {weather&&<><div className="model-label"><span>Weather</span></div>
   <div className="model-tiles" role="group" aria-label="Weather">{weathers.filter(w=>offered.includes(w[0])).map(([id,label,Icon])=><button key={id} aria-pressed={weather===id} title={id==='live'?'The weather in Bernried now, with the time there':undefined} onClick={()=>onWeather(id)}><Icon size={18} aria-hidden/>{label}</button>)}</div>
   <div className="model-label"><span>Moments</span></div>
