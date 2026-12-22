@@ -115,6 +115,9 @@ export type WebGPUKit=Partial<LightingGPU>&{
 const SUN_SETTLE=150;
 /** A view is at rest once nothing has changed for this long (ms). */
 const REST=110;
+/** The resting picture is the average of this many frames while the fire burns: enough to smooth edges and shadows, few
+ * enough that the flames move. */
+const FIRE_AVERAGE=7;
 /** How far (m) the walker goes from where a place starts before its caption is taken down. */
 const WANDER=1;
 const OVERVIEW_LABEL='Interactive 3D model of Reitweg 25. Drag to orbit, pinch or scroll to zoom, click or tap a place to walk from it. Arrow keys rotate, plus and minus zoom, Home resets.';
@@ -484,7 +487,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  // `plain`: a still image is being drawn for a file, which holds no light above white.
  let plain=false;
  // Moving frames drawn in a row, for their jitter.
- let moved=0;
+ let moved=0,gathered=0;
  // Another app in front: tracing and the background bakes wait, so the rest of the computer keeps the processor and
  // graphics card. Returning carries on where they left off.
  let elsewhere=false;const away=()=>{elsewhere=true;},back=()=>{elsewhere=false;};
@@ -705,7 +708,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   }
   const seconds=world.fire?(Date.now()-world.fire)/1000:0;
   const burning=fire?.group.visible&&world.fire?fireLevel(seconds):0;
-  if(fire?.group.visible&&fire.tick(seconds,rig.camera,lighting?.exposure??1,reduced,renovations.east)){lighting?.setFire(fire.light);redraw();}
+  if(fire?.group.visible&&fire.tick(seconds,rig.camera,lighting?.exposure??1,reduced,renovations.east)){lighting?.setFire(fire.light);post?.ease(FIRE_AVERAGE);needsFrame=stale=true;}
   if(stars?.group.visible&&stars.tick(rig.camera,now/1000,!reduced,canvas.height))redraw();
   breeze?.listen(rig.camera,burning,world.mode==='winter'||world.mode==='christmas'?0:lighting?.reading?.daylight??1);
   if(wet.value!==wetTarget()){
@@ -790,9 +793,11 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    // Still frames are jittered by a part of a pixel and averaged; so are moving ones where they are blended into the
    // kept image (temporal.ts), which is how frames drawn smaller add up to full resolution.
    const jitter=still?post.accumulated>0:post.temporal;if(!still)moved=moved%16+1;
+   // Counted here, as the fire holds the average's own count down (ease) and would use the same few shifts over and over.
+   gathered=still&&jitter?gathered%32+1:0;const turn=still?gathered:moved;
    // The shadows' sampling pattern turns with the frames that are gathered (soft-shadows.ts).
-   lighting?.turnShadow(jitter?still?post.accumulated:moved:0);
-   if(jitter){const i=still?post.accumulated:moved,size=renderer.getDrawingBufferSize(buffer);const k=still?1:1/drawnScale;camera.setViewOffset(size.x,size.y,(halton(i,2)-.5)*k,(halton(i,3)-.5)*k,size.x,size.y);}
+   lighting?.turnShadow(jitter?turn:0);
+   if(jitter){const size=renderer.getDrawingBufferSize(buffer);const k=still?1:1/drawnScale;camera.setViewOffset(size.x,size.y,(halton(turn,2)-.5)*k,(halton(turn,3)-.5)*k,size.x,size.y);}
    if(motion&&breeze?.breezeOn&&tier.photographic)renderer.shadowMap.needsUpdate=true;
    probes?.setCamera(rig.camera);glassRoom.value=indoorOf(room);
    viewTrees(low);

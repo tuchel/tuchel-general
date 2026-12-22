@@ -44,6 +44,12 @@ assert(fire.tick(20.1,camera,1,false));
 assert(fire.light>0);
 fire.tick(1800,camera,1,false);
 assert.equal(fire.light,0);
+// The flames change the picture 24 times a second. They keep its average going instead of starting it over, or its edges and
+// shadows would never settle; each frame is still shifted by its own part of a pixel.
+{const v=fs.readFileSync('lib/house-model/viewer.ts','utf8'),line=v.split('\n').find(l=>l.includes('fire.tick('));
+ assert(line.includes('post?.ease(FIRE_AVERAGE)')&&!line.includes('redraw()'),'the fire eases the average');
+ assert(/gathered=still&&jitter\?gathered%32\+1:0/.test(v));
+ for(const f of ['post','post-gpu'])assert(/ease:[^\n]*Math\.min\([a-z.]*frames,most\)/.test(fs.readFileSync(`lib/house-model/${f}.ts`,'utf8')),f);}
 // No moment brings a light of its own into the scene: three builds every lit shader again when the number of lights
 // changes, which held the page 8 to 10 s each time the fire was lit or put out (M3 Max).
 const lightless=group=>group.traverse(o=>assert(!o.isLight,`${o.name||o.type}: a moment adds no light to the scene`));
