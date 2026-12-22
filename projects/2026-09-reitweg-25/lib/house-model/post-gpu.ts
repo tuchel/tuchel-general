@@ -10,7 +10,7 @@ import {MIST,AIR_GLOW} from './mist';
 import {WET_MIRROR} from './wet-reflections';
 import {wet} from './surface-materials';
 import {renderAlbedo,SHARP} from './albedo-pass';
-import {CARRY,LIGHT_CARRY,carryApplies,lightCarried} from './carry';
+import {CARRY,LAND,LIGHT_CARRY,carryApplies,lightCarried} from './carry';
 import {MOVING} from './move-trace';
 import {HDR} from './hdr';
 import type {Post,PostOptions,PostView} from './post';
@@ -437,7 +437,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
    const at=uv(),was=live.sample(at).rgb.toVar(),d=distanceAt(at).toVar(),{to,seen}=keptAt(at),from=select(moved.greaterThan(.5),to,at);
    const valid=select(moved.lessThan(.5),1,select(seen,smoothstep(0,LIGHT_CARRY.edge,min(min(to.x,to.y),min(to.x.oneMinus(),to.y.oneMinus()))),0));
    const light=image.sample(vec2(from.x,from.y.oneMinus())).rgb.mul(mix(vec3(1),max(surfaces.sample(at).rgb,vec3(SHARP.floor)),divided));
-   const aired=select(d.greaterThanEqual(farthest.mul(.999)),was,shafted(misted(vec4(mix(light,fogColour,smoothstep(fogRange.x,fogRange.y,d)),1))).rgb).toVar();
+   const aired=select(d.greaterThanEqual(LAND),was,shafted(misted(vec4(mix(light,fogColour,smoothstep(fogRange.x,fogRange.y,d)),1))).rgb).toVar();
    return ratio?vec4(clamp(aired.add(.004).div(was.add(.004)),LIGHT_CARRY.least,LIGHT_CARRY.most),1):vec4(mix(was,aired,amount.mul(valid)),1);
   })());
   return {image,live,surfaces,amount,divided,moved,fogColour,fogRange,get out(){return kept?settled[1]:separate!;},colours:undefined as T.WebGLRenderTarget|undefined,quad:drawn(false),ratio:drawn(true)};
@@ -476,7 +476,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
    // few have ended the frame keeps its own light.
    const spreadOf=(image:any)=>{let sum:any=vec4(0);for(let y=0;y<4;y++)for(let x=0;x<4;x++){const c=image.sample(at.add(vec2((x-1.5)*MOVING.spread+(y&1),(y-1.5)*MOVING.spread+(x&1)).mul(texel))).rgb;sum=sum.add(vec4(c,step(1e-6,max(c.r,max(c.g,c.b)))));}return sum;};
    const ended=spreadOf(sample).toVar(),was=spreadOf(frame).rgb.div(16),traced=mix(ended.rgb.div(max(ended.a,1)),fogColour,smoothstep(fogRange.x,fogRange.y,d));
-   const changed=select(d.greaterThanEqual(farthest.mul(.999)),vec3(1),mix(vec3(1),clamp(traced.add(.004).div(was.add(.004)),LIGHT_CARRY.least,LIGHT_CARRY.most),smoothstep(0,4,ended.a)));
+   const changed=select(d.greaterThanEqual(LAND),vec3(1),mix(vec3(1),clamp(traced.add(.004).div(was.add(.004)),LIGHT_CARRY.least,LIGHT_CARRY.most),smoothstep(0,4,ended.a)));
    return vec4(mix(changed,before.sample(clamp(to,0,1)).rgb,share.mul(inside)),1);
   })());
   return {

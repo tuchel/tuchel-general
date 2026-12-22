@@ -6,6 +6,7 @@ import {CLOUDS,type Clouds} from './clouds';
 import {SHADOW_RANGE,packShadow,softShadowFilter} from './soft-shadows';
 import {FIXTURE_LIGHTS,FITTINGS} from './ceiling-lights';
 import {roomLamps} from './room-lamps';
+import type {FarLight} from './alpine-terrain';
 
 /** One sky drives everything: the visible sky, image-based light and reflections,
  * sun colour and strength, haze and exposure. Sky scattering follows three's
@@ -198,30 +199,32 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
  // The upper rooms' and the garden bedroom's (ceiling-lights.ts) are lit inside the surfaces' shaders, not as more scene
  // lights: Safari's WebGPU drew nothing lit with 14 spot lights (room-lamps.ts).
  const rooms=roomLamps(root,[...DOWNLIGHTS,...(FITTINGS.mesh?FIXTURE_LIGHTS:[])]);lamps.add(rooms.traced);
- const spills:T.Material[]=[],lampMaterials:T.MeshStandardMaterial[]=[],lines:{material:T.LineBasicMaterial;base:T.Color}[]=[],backdrops:T.MeshBasicMaterial[]=[];
+ const spills:T.Material[]=[],lampMaterials:T.MeshStandardMaterial[]=[],lines:{material:T.LineBasicMaterial;base:T.Color}[]=[],backdrops:T.Object3D[]=[];
  root.traverse(o=>{
   const mats=(o as T.Mesh).material?(Array.isArray((o as T.Mesh).material)?(o as T.Mesh).material as T.Material[]:[(o as T.Mesh).material as T.Material]):[];
   for(const m of mats){
    if(m instanceof T.MeshStandardMaterial&&m.userData.lamp&&!lampMaterials.includes(m))lampMaterials.push(m);
    if(m.userData.lampSpill&&!spills.includes(m))spills.push(m);
    if(m instanceof T.LineBasicMaterial&&!lines.some(l=>l.material===m))lines.push({material:m,base:m.color.clone()});
-   if(o.userData.scenicBackdrop&&m instanceof T.MeshBasicMaterial&&!backdrops.includes(m))backdrops.push(m);
   }
+  if(o.userData.scenicBackdrop)backdrops.push(o);
  });
  const sunVector=new T.Vector3(),lightVector=new T.Vector3(),horizon=new T.Color(),view=new T.Vector3(),probe=new T.Vector3(),winterGround=new T.Color(...WINTER.ground);
  let reading:LightReading|undefined,room=1,viewAzimuth=NaN,cloudsAll=false;
  const updateFog=(azimuth:number)=>{
   if(!scene.fog)return;viewAzimuth=azimuth;
   probe.set(Math.cos(azimuth),.035,Math.sin(azimuth)).normalize();
-  skyRadiance(probe,sunVector,horizon);
+  hazeToward(probe,horizon);
+  scene.fog.color.copy(horizon);
+ };
+ /** The air's colour toward a direction near the horizon. */
+ const hazeToward=(direction:T.Vector3,out:T.Color,sunAt=sunVector,key=reading?.key??Infinity)=>{
+  skyRadiance(direction,sunAt,out);
   // Toward a low sun the horizon glows many times brighter than anything the sun still lights, and haze of that colour
   // whites out the tree line. Haze is lit by the same light as the ground: it is held to the brightness of a white wall
   // in that light (HAZE_CAP), keeping its colour.
-  const cap=HAZE_CAP*(reading?.key??Infinity)/Math.PI,lum=luminance(horizon);if(lum>cap)horizon.multiplyScalar(cap/lum);
-  scene.fog.color.copy(horizon);
-  // Distant ridges sit a little lighter than the sky behind them, as in the owner's photographs.
-  const peak=Math.max(horizon.r,horizon.g,horizon.b,1e-6);
-  for(const m of backdrops)m.color.setRGB(horizon.r*1.12/peak,horizon.g*1.12/peak,horizon.b*1.12/peak).multiplyScalar(peak*1.05);
+  const cap=HAZE_CAP*key/Math.PI,lum=luminance(out);if(lum>cap)out.multiplyScalar(cap/lum);
+  return out;
  };
  const apply=(study:SunStudy,snow=0,overcast=0):LightReading=>{
   const r=sunStudyReading(study);
@@ -259,6 +262,12 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
   clouds?.setSun(lightVector,sun.color.clone().multiplyScalar(sun.intensity),skyIrradiance(sunVector));cloudsAll=true;
   envDirty=true;renderer.shadowMap.needsUpdate=true;
   updateFog(Number.isFinite(viewAzimuth)?viewAzimuth:0);
+  // The Alps and the land before them (alpine-terrain.ts) are lit by the same sun, sky and air.
+  const share=T.MathUtils.lerp(1,WINTER.sun,snow)*T.MathUtils.lerp(1,OVERCAST.sun,overcast),moonrise=sun.color.clone().multiplyScalar(moonKey>0?sun.intensity:0);
+  const sunAt=sunVector.clone();
+  const far:FarLight={direction:lightVector.clone(),sky:skyIrradiance(sunVector),air:toward=>hazeToward(toward,new T.Color(),sunAt,key),day:study.enabled?study.day:172,snow,overcast,
+   sunlight:extra=>{const at=r.apparentElevation+extra,seen=T.MathUtils.smoothstep(at,-.833,1.5);return moonKey>0||!seen?moonrise.clone():sunTransmittance(at).multiplyScalar(SUN_SCALE*seen*share);}};
+  for(const o of backdrops)o.userData.light(far);
   return reading;
  };
  const refreshEnvironment=()=>{
@@ -283,6 +292,8 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
   setRoom:(value:number)=>{room=value;},
   /** Keeps haze matched to the horizon the camera faces; regenerates sky light when the sun moves. */
   update:(camera:T.Camera,now:number)=>{
+   // From above the view reaches past the garden's trees to the open country, so the near haze draws back with height.
+   if(scene.fog instanceof T.Fog){const rise=T.MathUtils.smoothstep(camera.position.y,8,26);scene.fog.near=140+360*rise;scene.fog.far=460+5500*rise;}
    camera.getWorldDirection(view);const azimuth=Math.atan2(view.z,view.x);
    let changed=false;
    // A new sun re-bakes the cloud sky a few bands a frame, then the sky light is regenerated; drifting clouds re-bake a

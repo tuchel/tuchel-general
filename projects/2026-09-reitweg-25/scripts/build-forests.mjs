@@ -6,7 +6,7 @@
 // outline). Outlines are simplified to 4 m, cut to a 1.4 km square about the house, and kept from 120 m out, where the
 // traced trees and their lower storey end. Woods tagged neither broadleaved nor mixed are taken as spruce, as the wood
 // beyond the east pasture is photographed. Each point carries the land's height above the house's ground from the
-// Terrain Tiles (zoom 11, tmp/terrain/, as for horizon.json).
+// Terrain Tiles (zoom 11, tmp/terrain/).
 import fs from 'node:fs';
 import {build} from 'esbuild';
 import sharp from 'sharp';

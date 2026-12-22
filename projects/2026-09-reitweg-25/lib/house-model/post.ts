@@ -10,7 +10,7 @@ import {DisplayP3ColorSpace} from 'three/addons/math/ColorSpaces.js';
 import {finish} from './look';
 import {LENS,DepthCapture,SunShafts,Meter,DepthOfField,focalLength,meterCorrection} from './lens';
 import {renderAlbedo,SHARP} from './albedo-pass';
-import {CARRY,carryApplies,LIGHT_CARRY,lightCarried,lightCarryGlsl} from './carry';
+import {CARRY,LAND,carryApplies,LIGHT_CARRY,lightCarried,lightCarryGlsl} from './carry';
 import {ContactShadows} from './contact-shadows';
 import {MistPass,MIST,AIR_GLOW,mistGlsl,glowGlsl} from './mist';
 import {MotionBlur} from './motion-blur';
@@ -116,7 +116,7 @@ class TracedBlend{
     // the live view's sky shows (the tracer sees the softer sky that lights the scene).
     if(hasDepth>0.5){
      float d=texture2D(depth,vUv).r;
-     t=d>=far*0.999?live:mix(t,fogColor,smoothstep(fogRange.x,fogRange.y,d));
+     t=d>=${LAND.toFixed(1)}?live:mix(t,fogColor,smoothstep(fogRange.x,fogRange.y,d));
      // Nor has it the morning's mist or the lamps' glow in the air (mist.ts), which the live view was drawn through.
      if(located>0.5&&d<far*0.999){vec4 ray=invProj*vec4(vUv*2.0-1.0,1.0,1.0);ray.xyz/=ray.w;vec3 eye=(camWorld*vec4(0.0,0.0,0.0,1.0)).xyz,point=(camWorld*vec4(ray.xyz*(d/-ray.z),1.0)).xyz;t=mistOver(t,eye,point,mist)+lampGlow(eye,normalize(point-eye),length(point-eye));}
     }
@@ -220,6 +220,8 @@ export function createPost(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camer
    denoise.fragmentShader=denoise.fragmentShader.replaceAll('sampleTexel.rgb','sampleTexel.rrr').replaceAll('texel.rgb','texel.rrr');
    blend.fragmentShader=blend.fragmentShader.replaceAll('texel.rgb','texel.rrr');
   }
+  // None far off, where 70 cm is less than a pixel and the depth too coarse to tell: it streaked the distant land.
+  ao.gtaoMaterial.fragmentShader=ao.gtaoMaterial.fragmentShader.replace('vec3 viewNormal =','if(viewPos.z<-110.0)discard;\n\t\t\tvec3 viewNormal =');
   ao.updateGtaoMaterial({radius:.7,distanceExponent:1.6,thickness:1.4,scale:1,samples:12,distanceFallOff:1});
   ao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:6,rings:2,samples:12});
   composer.addPass(new DepthHandoff(ao));composer.addPass(ao);
