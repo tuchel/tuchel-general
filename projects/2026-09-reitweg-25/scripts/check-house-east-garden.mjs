@@ -88,7 +88,7 @@ for(const [x,z] of [[7.8,-9.3],[11.7,-7.4]]){let stems=0;
 {const tufts=root.getObjectByName('meadow-grass'),at=[];for(let i=0;i<tufts.count;i++){tufts.getMatrixAt(i,m);at.push(new T.Vector3().setFromMatrixPosition(m));}
  const path=[[24.7,5.6],[28.1,5.6],[31.7,6.4],[35,7.8],[38.2,8.4],[41,8.2],[44,6.6]],line=new T.CatmullRomCurve3(path.map(([x,z])=>new T.Vector3(x,0,z))).getPoints(60);
  const onPath=at.filter(q=>line.some(p=>Math.hypot(p.x-q.x,p.z-q.z)<.6));assert.equal(onPath.length,0,`no meadow on the mown path (${onPath.length} tufts)`);
- for(const [side,way] of [['north',-1],['south',1]])assert(path.every(([x,z])=>at.filter(q=>Math.hypot(q.x-x,q.z-z-way*3.2)<1.2).length>30),`meadow ${side} of the path`);
+ for(const [side,way] of [['north',-1],['south',1]])assert(path.every(([x,z])=>(way>0&&x===41)/* The branch to the deck opens here. */||at.filter(q=>Math.hypot(q.x-x,q.z-z-way*3.2)<1.2).length>30),`meadow ${side} of the path`);
  const round=new T.Vector2((1450-874)*12/181,(625-531.5)*12/181);assert(line.some(p=>Math.hypot(p.x-round.x,p.z-round.y)<3),'the round tree stands beside the path');
  const byMugo=at.filter(q=>Math.hypot(q.x-21.1,q.z-6.4)<2.5);assert.equal(byMugo.length,0,`the mugo pine stands in mown lawn (${byMugo.length} meadow tufts around it)`);}
 // The southern meadow island, as photographed from the meadow's north end and placed on the aerial photograph: a bushy
