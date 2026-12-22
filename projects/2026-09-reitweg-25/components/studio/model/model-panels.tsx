@@ -101,6 +101,8 @@ export type MoreActions={
  neighbors:boolean;onNeighbors:(on:boolean)=>void;
  /** Whether the two figures wander the house and grounds (Sims Mode). */
  sims:boolean;onSims:(on:boolean)=>void;
+ /** Whether the map in the corner is shown. */
+ map:boolean;onMap:(on:boolean)=>void;
  /** Offered with Extreme on a computer. */
  smooth?:boolean;onSmooth?:(on:boolean)=>void;
 };
@@ -126,6 +128,7 @@ export function MorePanel(p:MoreActions){
   {study('Heating and cooling','Systems hidden in the house',p.onCooling)}
   {study('Inspection','Findings and photographs',p.onInspect)}
   <h3>Settings</h3>
+  <Switch on={p.map} label="Map" note="Where you are in the house, garden and park" onChange={p.onMap}/>
   <Switch on={p.neighbors} label="Neighbors’ houses" onChange={p.onNeighbors}/>
   {realistic&&<Switch on={p.air.breeze} label="Breeze" onChange={p.onBreeze}/>}
   {p.onSmooth&&<Switch on={!!p.smooth} label="Smooth motion" note="Softer while turning, sharp at rest" onChange={p.onSmooth}/>}

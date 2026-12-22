@@ -63,6 +63,7 @@ import {createPerfReadout} from './perf-readout';
 import {neighborHouses} from './neighbors';
 import {renovationState,type RenovationState} from './renovation-data';
 import type {createRoutines,loadSims} from './sims';
+import type {Where} from './mini-map';
 import {endStaleTouches} from './touches';
 import {HDR,hdrWanted} from './hdr';
 import {viewpoints,type Level,type Region,type Viewpoint} from './site-data';
@@ -80,6 +81,8 @@ export type ViewerOptions={
  /** The viewer asks to leave an eye-level view (Escape) or reset (Home). */
  onRequest?:(request:'exit'|'reset')=>void;
  onHeading?:(degrees:number)=>void;
+ /** Where the camera is, after each drawn frame (the map in the corner, mini-map.ts). */
+ onWhere?:(where:Where)=>void;
  /** True once the walker has left the start of an eye-level place (WANDER), where its caption no longer applies; false
   * on entering a place. */
  onWander?:(away:boolean)=>void;
@@ -579,6 +582,12 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   const deg=Math.atan2(b.x-a.x,b.y-a.y)*180/Math.PI;
   if(!(Math.abs(deg-heading)<.5)){heading=deg;options.onHeading(deg);}
  };
+ // Looking straight down, the way ahead is the top of the picture.
+ const reportWhere=()=>{
+  if(!options.onWhere)return;
+  const view=rig.camera,at=view.position;view.getWorldDirection(a);if(Math.hypot(a.x,a.z)<.05)a.set(0,1,0).applyQuaternion(view.quaternion);
+  options.onWhere({x:at.x,y:at.y,z:at.z,heading:Math.atan2(a.z,a.x),target:rig.eyeLevel?undefined:[controls.target.x,controls.target.z]});
+ };
  let moving=false;
  const render=(now:number)=>{
   if(disposed)return;frame=requestAnimationFrame(render);
@@ -765,7 +774,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    if(perf&&(flakes||drops||plume))timed('weather',fall);else fall();
   }else drawOverview(()=>timed('scene',()=>renderer.render(scene,rig.camera)));
   needsFrame=stale=false;
-  reportHeading();
+  reportHeading();reportWhere();
   onProjection?.(rig.camera,canvas);
   const programs=String(renderer.info.programs?.length??0);if(canvas.dataset.programs!==programs)canvas.dataset.programs=programs;
   if(!ready){

@@ -17,9 +17,11 @@ import {snowOn} from '@/lib/house-model/snow-season';
 import {rendererSession} from '@/lib/house-model/frame-resources';
 import {detectQuality,qualityFromParam,isPhone,tiers,type Quality} from '@/lib/house-model/device-tier';
 import type {HouseViewer} from '@/lib/house-model/viewer';
+import type {Where} from '@/lib/house-model/mini-map';
 
 const CoolingOverlay=lazy(()=>import('./cooling-overlay'));
 const StudioOverlay=lazy(()=>import('./studio-overlay'));
+const MiniMap=lazy(()=>import('./mini-map'));
 const InspectionOverlay=lazy(()=>import('./inspection-overlay'));
 
 type Panel='rooms'|'plans'|'light'|'more';
@@ -150,6 +152,9 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  const [wandered,setWandered]=useState(false);
  const [panel,setPanel]=useState<Panel|null>(null),[plan,setPlan]=useState<RenovationId|null>(null),[comparing,setComparing]=useState(false),[region,setRegion]=useState<Region|null>(null),[about,setAbout]=useState(false);
  // Touch screens walk with thumbsticks; keyboards with W A S D.
+ // The map in the corner, `?map=on`: the viewer reports each drawn frame's place, and the open map draws it.
+ const [map,setMap]=useState(()=>typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('map')==='on');
+ const where=useRef<Where|null>(null),drawMap=useRef<(()=>void)|null>(null);
  const [touch]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(pointer: coarse)').matches);
  const apply=(v:ViewKey,instant=false)=>{
   const viewer=api.current;if(!viewer)return;
@@ -187,6 +192,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
      quality,extremeOnPhone:extreme&&!computer,smooth:currentSmooth.current,session,cars,webgpu,onSelect:r=>{setRegion(r);setPanel(null);},onReady:()=>setReady(true),onError:fail,onAir:setAir,onPlanets:setPlanets,onMaterials:setMaterials,
      edge:safariBars()?{row:()=>-(host.current?.getBoundingClientRect().top??0),colour:css=>{if(shown.current)barColour(css);}}:undefined,
      onWander:setWandered,onHeading:deg=>{if(compass.current)compass.current.style.transform=`rotate(${deg}deg)`;},
+     onWhere:at=>{where.current=at;drawMap.current?.();},
      onRequest:()=>{const next=levelRef.current==='exterior'?'alps':'top';setView(next);setRegion(null);api.current?.view(next);},
     });
    }catch(error){console.warn('3D model',error);fail();}
@@ -284,6 +290,10 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   currentSmooth.current=on;api.current?.setSmooth(on);setSmooth(on);
   const url=new URL(window.location.href);if(on)url.searchParams.delete('motion');else url.searchParams.set('motion','steered');window.history.replaceState(null,'',url);
  };
+ const chooseMap=(on:boolean)=>{
+  setMap(on);
+  const url=new URL(window.location.href);if(on)url.searchParams.set('map','on');else url.searchParams.delete('map');window.history.replaceState(null,'',url);
+ };
  // A lost 3D view can refuse to restart inside the same page, so a reload loads the page afresh, keeping the renovations.
  const reloadPage=()=>{
   const url=new URL(window.location.href),on=Object.entries(changes).filter(([,value])=>value).map(([id])=>id);
@@ -323,6 +333,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
      <button className="model-round" aria-label="Menu" data-panel="more" aria-expanded={panel==='more'} onClick={()=>toggle('more')}><Menu size={20}/></button>
     </div>
    </div>
+   {map&&ready&&<Suspense fallback={null}><MiniMap where={where} draw={drawMap} level={level}/></Suspense>}
    {liveMode&&!panel&&!busy&&<div className="model-scene-status" role="status">Bernried · {world.weather?`${world.weather.temp.toFixed(1)} °C`:bernried.error?'Weather unavailable':'Updating…'}</div>}
    {busy&&<div className="model-status" role="status"><div><small>{air.message}</small></div><button onClick={()=>api.current?.breeze?.quiet()}>Close</button></div>}
    {panel&&<section className={'model-panel model-panel-'+panel} role="dialog" aria-label={panelTitles[panel]}>
@@ -333,7 +344,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
      scene={world.mode} onScene={chooseScene} fire={!!world.fire} onFire={lit=>{fire(lit);if(lit){chooseView('fireside');setPanel(null);}}}>
      <SceneControls world={world} error={bernried.error} day={sun.day} dark={reading.elevation< -5} planets={planets} lines={()=>setWorld(prev=>({...prev,lines:!prev.lines}))} visit={v=>{chooseView(v);setPanel(null);}} fire={fire}/>
     </LightPanel>}
-    {panel==='more'&&<MorePanel onStudio={ready&&!busy?()=>{setPanel(null);setRegion(null);openStudio();}:undefined} onCooling={ready&&!busy?()=>{setPanel(null);setRegion(null);setCooling(api.current);}:undefined} onInspect={ready&&!busy?()=>{setPanel(null);setRegion(null);setInspecting(api.current);}:undefined} quality={quality} detected={detected} computer={computer} onQuality={chooseQuality} smooth={smooth} onSmooth={quality==='extreme'&&computer?chooseSmooth:undefined} air={air} heavy={tiers[quality].photographic} neighbors={neighbors} onNeighbors={setNeighbors} sims={sims} onSims={setSims}
+    {panel==='more'&&<MorePanel onStudio={ready&&!busy?()=>{setPanel(null);setRegion(null);openStudio();}:undefined} onCooling={ready&&!busy?()=>{setPanel(null);setRegion(null);setCooling(api.current);}:undefined} onInspect={ready&&!busy?()=>{setPanel(null);setRegion(null);setInspecting(api.current);}:undefined} quality={quality} detected={detected} computer={computer} onQuality={chooseQuality} smooth={smooth} onSmooth={quality==='extreme'&&computer?chooseSmooth:undefined} air={air} heavy={tiers[quality].photographic} neighbors={neighbors} onNeighbors={setNeighbors} sims={sims} onSims={setSims} map={map} onMap={chooseMap}
      onSave={limit=>{setPanel(null);void api.current?.saveImage(limit);}} onBreeze={on=>api.current?.breeze?.breeze(on)} onSound={on=>void api.current?.breeze?.sound(on)} onAbout={()=>{setPanel(null);setAbout(true);}}/>}
    </section>}
    {place&&touch&&ready&&!panel&&<WalkJoysticks onChange={(move,look)=>api.current?.joystick(move,look)}/>}
