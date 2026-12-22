@@ -39,6 +39,7 @@ import {loadSurfaceTextures,finishSurfaces,glassRoom,wet} from './surface-materi
 import {bakeSkyVisibility,SKY_BAKE} from './sky-visibility';
 import {bakeSunBounce} from './sun-bounce';
 import {eyeLevelGrass} from './grass';
+import {GRASS_SHEEN} from './meadow';
 import {snow,snowOn,snowSurfaces,snowCovers,underCover} from './snow';
 import {insideEntrancePolygon} from './entrance-garden';
 import {winterGardenOutline} from './renovations';
@@ -188,12 +189,13 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const foliage=realistic?foliageMaterials(tier.trees):undefined;let season=initialSunStudy.day,study=initialSunStudy;
  const setting=realistic?landscapeContext({foliage,density:tier.farWoodland}):undefined;
  const model=buildHouseModel(realistic,setting?.group,foliage,false);scene.add(model.root);
+ if(realistic){model.meadow.season(season);if(tier.quality==='balanced')model.meadow.thin(.6);}
  const meadow=meadowView(model.root,!!gpu,!new URLSearchParams(location.search).has('fullScene'));
  // While the snow lies whole or falls, a Christmas tree stands in the family room (christmas-tree.ts).
  const festive=realistic?christmasTree():undefined;if(festive)model.root.getObjectByName('ground-floor')?.add(festive.group);
  const stageGeometry=terrainWithPoolOpening(groundOpenings()),terrain=(x:number)=>realistic?-5*T.MathUtils.smoothstep(x,55,140):0;
  if(realistic){const p=stageGeometry.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,terrain(p.getX(i)));stageGeometry.computeVertexNormals();}
- const stageMaterial=new T.MeshStandardMaterial({color:realistic?'#a0b18d':'#edece5',roughness:1});if(realistic)stageMaterial.userData.photo='lawn';
+ const stageMaterial=realistic?new T.MeshPhysicalMaterial({color:'#a0b18d',roughness:1,specularIntensity:GRASS_SHEEN}):new T.MeshStandardMaterial({color:'#edece5',roughness:1});if(realistic)stageMaterial.userData.photo='lawn';
  const stage=new T.Mesh(stageGeometry,stageMaterial);stage.position.y=realistic?-.035:-.53;stage.receiveShadow=true;stage.name='surrounding-ground';scene.add(stage);
  // Beyond the garden's setting lies the country itself (open-country.ts), and the level ground ends there.
  const country=setting&&foliage?openCountry(x=>terrain(x)-.035,foliage,tier.farWoodland):undefined,wholeStage=stage.geometry,nearStage=country?terrainWithPoolOpening(groundOpenings(),COUNTRY.from):undefined;
@@ -990,7 +992,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    relight();renderer.shadowMap.needsUpdate=true;
    probes?.request();live?.invalidate();motionTrace?.invalidate();changed();
   },
-  setSun:(next:SunStudy):LightReading|undefined=>{if(!lighting)return;if(next.enabled===study.enabled&&next.day===study.day&&next.minutes===study.minutes&&next.instant===study.instant)return lighting.reading;study=next;const r=relight(),day=study.enabled?study.day:initialSunStudy.day;if(foliage&&day!==season){season=day;seasonTrees(scene,foliage,day);renderer.shadowMap.needsUpdate=true;motionTrace?.invalidate();live?.invalidate();}fitShadowToView();clearTimeout(sunSettle);sunSettle=setTimeout(()=>{void motionTrace?.relight();bounce?.request();probes?.request();live?.relight();changed();},SUN_SETTLE);changed();return r;},
+  setSun:(next:SunStudy):LightReading|undefined=>{if(!lighting)return;if(next.enabled===study.enabled&&next.day===study.day&&next.minutes===study.minutes&&next.instant===study.instant)return lighting.reading;study=next;const r=relight(),day=study.enabled?study.day:initialSunStudy.day;if(foliage&&day!==season){season=day;seasonTrees(scene,foliage,day);model.meadow.season(day);renderer.shadowMap.needsUpdate=true;motionTrace?.invalidate();live?.invalidate();}fitShadowToView();clearTimeout(sunSettle);sunSettle=setTimeout(()=>{void motionTrace?.relight();bounce?.request();probes?.request();live?.relight();changed();},SUN_SETTLE);changed();return r;},
   /** Lets snow lie and fall around the cut-away ground floor (the Pilates studio). */
   snowInCutaway:(on:boolean)=>{if(on===cutawaySnow)return;cutawaySnow=on;settling=true;settledAt=performance.now();relight();changed();},
   /** Snow mode on or off: snow falls, lies whatever the date, and the sky closes (snowfall.ts). The flakes are built and

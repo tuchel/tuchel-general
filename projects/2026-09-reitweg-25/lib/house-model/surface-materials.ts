@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {addShaderFeature,after,before,materialsOf} from './shader-features';
 import {persistent} from './downloads';
+import {plotOutline} from './site-data';
 import {colourPass,colourPassNode} from './albedo-pass';
 
 import scannedSets from '../../public/assets/materials/scanned/manifest.json';
@@ -15,7 +16,7 @@ const onlySmall=new Set<string>(['linen','plaster','bark']);
 const painted:Record<Surface,string>={cladding:'#6e5946',roof:'#4d5453',oak:'#c6aa80',stone:'#cfccc0',lawn:'#a0b18d',deck:'#8c867b',linen:'#e7e0cc',plaster:'#e9e4d9'};
 /** What each texture is multiplied by to look like the owner's photographs of the house, measured as medians: the timber
  * loses half its colour, which came out red; the lawn gains some; the slates are a little lighter. */
-export const PHOTOGRAPHED:Partial<Record<Surface,[number,number,number]>>={cladding:[.72,1.03,1.68],lawn:[.95,1.04,.78],roof:[1.25,1.25,1.25]};
+export const PHOTOGRAPHED:Partial<Record<Surface,[number,number,number]>>={cladding:[.72,1.03,1.68],lawn:[.98,1.04,.9],roof:[1.25,1.25,1.25]};
 /** Added to a texture's roughness: dry blades shine less, and slates carry a sheen of the sky. */
 const ROUGHER:Partial<Record<Surface,number>>={roof:-.3};
 /** Relief (Extreme): a scanned surface's height map gives it depth seen at an angle. Board gaps, tile laps and stone
@@ -228,6 +229,23 @@ const RELIEF_WGSL=`fn reliefUv(uv:vec2<f32>,shift:vec2<f32>,dx:vec2<f32>,dy:vec2
  let over=was-last;let under=at-hole;
  return uv+shift*mix(last,at,clamp(over/max(over+under,1e-4),0.0,1.0));
 }`;
+/** What breaks up the grass. In the garden, the mower's lines: strips a metre wide, lighter and darker by turns, that run
+ * along the house and bend with the meadow's edge. In the fields beyond the hedges, broad drifts of straw and of deeper
+ * green, with the hay mower's wide swaths across them. The average stays what it was. `metres`: a strip, a swath. */
+export const LAWN={mown:.16,drift:.5,swath:.07,metres:[1.05,7] as const};
+const [plotNW,plotNE,plotSE,plotSW]=plotOutline;
+/** How far (x,z) is inside the garden's hedges, as shader text with vectors made by `v`. */
+const insideGarden=(v:string)=>[[plotNW,plotNE],[plotNE,plotSE],[plotSE,plotSW],[plotSW,plotNW]].map(([a,b])=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[-(b[1]-a[1])/l,(b[0]-a[0])/l];return `dot(at,${v}(${n[0].toFixed(5)},${n[1].toFixed(5)}))-(${(a[0]*n[0]+a[1]*n[1]).toFixed(4)})`;}).reduce((a,b)=>`min(${a},${b})`);
+const lawnTone=(v2:string,v3:string,float:string)=>`
+ ${float} garden=smoothstep(-0.4,0.4,${insideGarden(v2)});
+ ${float} strip=sin((at.x+1.3*sin(at.y*0.12)+0.12*grain)*${(Math.PI/LAWN.metres[0]).toFixed(4)});
+ ${float} swath=sin((at.x*0.34+at.y*0.94+2.0*sin(at.x*0.021))*${(Math.PI/LAWN.metres[1]).toFixed(4)});
+ ${float} broad=0.62*sin(at.x*0.047+1.9*sin(at.y*0.031+0.7))*sin(at.y*0.041+1.6*sin(at.x*0.027))+0.38*sin(at.x*0.117+1.4*sin(at.y*0.083))*sin(at.y*0.101+1.2*sin(at.x*0.071+2.0));
+ ${float} mown=clamp(strip*2.6,-1.0,1.0)*${LAWN.mown.toFixed(3)}*garden+clamp(swath*3.0,-1.0,1.0)*${LAWN.swath.toFixed(3)}*(1.0-garden);
+ ${float} ripe=clamp(broad+0.12*(grain-1.0),-1.0,1.0)*${LAWN.drift.toFixed(3)}*mix(1.0,0.3,garden);
+ return (1.0+mown*${v3}(1.0,0.85,0.7))*(1.0+ripe*${v3}(0.55,0.1,0.05));`;
+const LAWN_GLSL=`\nvec3 lawnTone(vec2 at,float grain){${lawnTone('vec2','vec3','float')}}`;
+const LAWN_WGSL=`fn lawnTone(at:vec2<f32>,grain:f32)->vec3<f32>{${lawnTone('vec2<f32>','vec3<f32>','let')}}`;
 /** World-projected albedo, roughness, relief and cavity for one surface set. */
 function surfaceFeature(material:T.MeshStandardMaterial,surface:Surface,textures:SurfaceTextures,weather?:Weathering,relief=false){
  const levels=RELIEF.height[surface],depth=relief&&textures.scanned&&levels?RELIEF.depth[surface]:0;
@@ -241,7 +259,7 @@ function surfaceFeature(material:T.MeshStandardMaterial,surface:Surface,textures
  // independently of its dry staining. Constants fold out for all other materials.
  const roof=textures.scanned&&surface==='roof',grass=textures.scanned&&surface==='lawn',wood=surface==='oak';
  if(grass)tint.multiplyScalar(1.065);
- const uniforms={uSurfaceColor:{value:set.color},uSurfaceNormal:{value:set.normal},uSurfaceMetres:{value:tile},uSurfaceTint:{value:tint},uSurfaceBump:{value:bump[surface]},uSurfaceSlope:{value:surface==='roof'?1:0},uLawn:{value:surface==='lawn'?1:0},uWet:wet,...(depth&&levels?{uSurfaceDepth:{value:new T.Vector3(depth,levels[0]/255,255/(levels[1]-levels[0]))}}:{})};
+ const uniforms={uSurfaceColor:{value:set.color},uSurfaceNormal:{value:set.normal},uSurfaceMetres:{value:tile},uSurfaceTint:{value:tint},uSurfaceBump:{value:bump[surface]},uSurfaceSlope:{value:surface==='roof'?1:0},uWet:wet,...(depth&&levels?{uSurfaceDepth:{value:new T.Vector3(depth,levels[0]/255,255/(levels[1]-levels[0]))}}:{})};
  // The texture carries the colour from here on; the bounced-light bake reads the average (sun-bounce.ts).
  material.userData.albedo=ref.clone().multiply(tint).multiplyScalar(grass?1/1.065:1);material.color.set('#ffffff');material.userData.surfaceUniforms=uniforms;const rougher=grass?.06:ROUGHER[surface]??0;material.userData.roughnessBias=rougher;
  const photographed=PHOTOGRAPHED[surface];if(photographed){tint.r*=photographed[0];tint.g*=photographed[1];tint.b*=photographed[2];}
@@ -257,8 +275,8 @@ function surfaceFeature(material:T.MeshStandardMaterial,surface:Surface,textures
     surfaceWorld=instanceMatrix*surfaceWorld;surfaceN=mat3(instanceMatrix)*surfaceN;
    #endif
    vSurfacePos=(modelMatrix*surfaceWorld).xyz;vSurfaceNormal=normalize(mat3(modelMatrix)*surfaceN);`);
-  shader.fragmentShader=`uniform sampler2D uSurfaceColor;uniform sampler2D uSurfaceNormal;uniform vec2 uSurfaceMetres;uniform vec3 uSurfaceTint;uniform float uSurfaceBump;uniform float uSurfaceSlope;uniform float uLawn;uniform float uWet;${depth?'uniform vec3 uSurfaceDepth;\n#define reliefHoleAt(uv) (1.0-clamp((textureGrad(uSurfaceNormal,uv,surfaceDx,surfaceDy).a-uSurfaceDepth.y)*uSurfaceDepth.z,0.0,1.0))':''}
-varying vec3 vSurfacePos;varying vec3 vSurfaceNormal;${projection}${weather?weatherNoise:''}\n`+shader.fragmentShader;
+  shader.fragmentShader=`uniform sampler2D uSurfaceColor;uniform sampler2D uSurfaceNormal;uniform vec2 uSurfaceMetres;uniform vec3 uSurfaceTint;uniform float uSurfaceBump;uniform float uSurfaceSlope;uniform float uWet;${depth?'uniform vec3 uSurfaceDepth;\n#define reliefHoleAt(uv) (1.0-clamp((textureGrad(uSurfaceNormal,uv,surfaceDx,surfaceDy).a-uSurfaceDepth.y)*uSurfaceDepth.z,0.0,1.0))':''}
+varying vec3 vSurfacePos;varying vec3 vSurfaceNormal;${projection}${weather?weatherNoise:''}${surface==='lawn'?LAWN_GLSL:''}\n`+shader.fragmentShader;
   shader.fragmentShader=after(shader.fragmentShader,'map_fragment',`
    vec3 surfaceTU,surfaceTV;vec3 surfaceN0=normalize(vSurfaceNormal);
    vec2 surfaceUv=surfaceUV(vSurfacePos,surfaceN0,surfaceTU,surfaceTV);
@@ -270,11 +288,10 @@ varying vec3 vSurfacePos;varying vec3 vSurfaceNormal;${projection}${weather?weat
    vec4 surfaceTexel=textureGrad(uSurfaceColor,surfaceUv,surfaceDx,surfaceDy);
    vec4 surfaceRelief=textureGrad(uSurfaceNormal,surfaceUv,surfaceDx,surfaceDy);
    vec3 surfaceAlbedo=surfaceTexel.rgb*uSurfaceTint;
-   if(uLawn>0.5){
-    // Broad, soft variation and mowing stripes break the tile repeat across the lawn.
+   ${surface==='lawn'?`{
     vec3 macro=texture(uSurfaceColor,vSurfacePos.xz/41.0).rgb/vec3(0.11,0.25,0.034);
-    surfaceAlbedo*=mix(vec3(1.0),clamp(macro,0.7,1.3),0.55)*(1.0+0.035*sin(vSurfacePos.x*2.86+vSurfacePos.z*0.35+macro.g));
-   }
+    surfaceAlbedo*=mix(vec3(1.0),clamp(macro,0.7,1.3),0.55)*lawnTone(vSurfacePos.xz,macro.g);
+   }`:''}
    float surfaceWeather=0.0,surfacePuddle=0.0,surfaceMirror=0.0;
    ${weather?weatherCode[weather]:''}
    diffuseColor.rgb*=surfaceAlbedo;
@@ -308,7 +325,7 @@ varying vec3 vSurfacePos;varying vec3 vSurfaceNormal;${projection}${weather?weat
   }
   const texel=texture(set.color,uv).grad(dx,dy),relief=texture(set.normal,uv).grad(dx,dy);
   let albedo=texel.rgb.mul(uniform(tint));
-  if(surface==='lawn'){const macro=texture(set.color,p.xz.div(41)).rgb.div(vec3(.11,.25,.034));albedo=albedo.mul(mix(vec3(1),clamp(macro,.7,1.3),.55)).mul(sin(p.x.mul(2.86).add(p.z.mul(.35)).add(macro.g)).mul(.035).add(1));}
+  if(surface==='lawn'){const macro=texture(set.color,p.xz.div(41)).rgb.div(vec3(.11,.25,.034));albedo=albedo.mul(mix(vec3(1),clamp(macro,.7,1.3),.55)).mul(slots.tsl.wgslFn(LAWN_WGSL)({at:p.xz,grain:macro.g}));}
   const aged=weather&&weatherNodes(slots.tsl,weather,{p,n,tu,tv,albedo});if(aged)albedo=aged.albedo;
   slots.colour=(slots.colour??materialColor).mul(albedo);slots.roughness=clamp((aged?texel.a.add(aged.rough):texel.a).add(rougher),.05,1);
   let slope=relief.rg.mul(2).sub(1).mul(bump[surface]);if(aged&&weather==='paving')slope=slope.mul(aged.puddle.mul(-.9).add(1));
