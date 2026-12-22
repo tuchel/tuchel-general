@@ -63,6 +63,8 @@ export const clockLabel=(minutes:number)=>`${String(Math.floor(minutes/60)).padS
 
 /** How high the sun stands in the morning and golden hours, in degrees. */
 const LOW_SUN=12;
+/** How far the sun is below the horizon at the dusk mark: the sky deep blue with the glow still on it, the lamps on. */
+const DUSK_SUN=-5;
 /** Daily events use UTC instants throughout, including days with clock changes.
  * Sunrise/set are the standard -0.833° solar-centre crossing (unobstructed
  * horizon). Peak is maximum geometric altitude, not maximum energy production. */
@@ -82,7 +84,7 @@ export function sunDayEvents(day:number){
  // is golden in March is already behind the wood in June. In deep winter the sun barely gets higher, so it is the
  // height two thirds of the way up.
  const low=Math.min(LOW_SUN,peak.elevation*2/3);
- const reaches=(a:number,b:number,rising:boolean)=>{for(let i=0;i<40;i++){const m=(a+b)/2;if((altitude(m)<low)===rising)a=m;else b=m;}return event((a+b)/2);};
- const morning=reaches(sunrise.date.getTime(),peak.date.getTime(),true),golden=reaches(peak.date.getTime(),sunset.date.getTime(),false);
- return {sunrise,morning,peak,golden,sunset,daylightMinutes:Math.round((sunset.date.getTime()-sunrise.date.getTime())/60000),zone:studyInstant(day,720).zone};
+ const reaches=(a:number,b:number,rising:boolean,height=low)=>{for(let i=0;i<40;i++){const m=(a+b)/2;if((altitude(m)<height)===rising)a=m;else b=m;}return event((a+b)/2);};
+ const morning=reaches(sunrise.date.getTime(),peak.date.getTime(),true),golden=reaches(peak.date.getTime(),sunset.date.getTime(),false),dusk=reaches(sunset.date.getTime(),end,false,DUSK_SUN);
+ return {sunrise,morning,peak,golden,sunset,dusk,daylightMinutes:Math.round((sunset.date.getTime()-sunrise.date.getTime())/60000),zone:studyInstant(day,720).zone};
 }
