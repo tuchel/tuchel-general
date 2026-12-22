@@ -55,7 +55,7 @@ import {gardenLightPoints,GARDEN_LIGHTS} from './garden-lights';
 import {snowDrifts} from './snow-drift';
 import {snowSlabs} from './snow-slab';
 import {hearth} from './hearth';
-import {defaultWorld,fireLevel,type World} from './scenes';
+import {defaultWorld,fireLevel,STARLIT_SKY,type World} from './scenes';
 import {christmasTree} from './christmas-tree';
 import {buildPoolCover} from './pool-cover';
 import {createWalker,type WalkInput} from './walk';
@@ -364,6 +364,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const displayWorld=()=>{
   const reading=lighting?.reading;if(!reading)return;
   const outside=level==='exterior',night=outside&&reading.elevation< -5;
+  lighting?.deepen(world.mode==='stars'?STARLIT_SKY:1);
   if(night&&!stars)void loadStars();
   if(stars){
    stars.group.visible=night;

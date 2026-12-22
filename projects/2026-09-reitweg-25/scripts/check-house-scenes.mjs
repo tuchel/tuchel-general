@@ -37,6 +37,9 @@ assert(dots.geometry.attributes.position.getX(1)>1,'stars remain legible on a na
 sky.tick(camera,1,false,2200);
 assert(Math.abs(dots.geometry.attributes.position.getX(1)-.5)<.001,'stars sharpen on a large screen');
 sky.dispose();
+// The moment darkens the sky that is seen, never the light it gives.
+{const l=fs.readFileSync('lib/house-model/lighting.ts','utf8'),v=fs.readFileSync('lib/house-model/viewer.ts','utf8');
+ assert(/env\?'':'\\ntexColor\*=uDeep;/.test(l)&&/if\(!env\)\{\n\s*colour=colour\.mul\(uniform\(1\)\.onRenderUpdate\(\(\)=>deep\.value\)\)/.test(l)&&v.includes("lighting?.deepen(world.mode==='stars'?STARLIT_SKY:1)"));}
 const {hearth}=await import('../tmp/scene-check/hearth.mjs');
 const fire=hearth();camera.position.copy(fire.group.position);
 assert(fire.tick(20,camera,1,false));assert(!fire.tick(20.001,camera,1,false));
