@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import * as T from 'three';
 import {build} from 'esbuild';
+await build({entryPoints:['lib/house-model/meadow.ts','lib/house-model/site-data.ts'],outdir:'tmp/meadow-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external'});
 await build({entryPoints:['lib/house-model/meadow-view.ts'],outfile:'tmp/meadow.mjs',bundle:true,platform:'node',format:'esm',packages:'external'});
 const {meadowView}=await import('../tmp/meadow.mjs');
 const scene=new T.Scene(),eye=new T.OrthographicCamera(-2,2,2,-2,.1,100);
@@ -37,4 +38,24 @@ view.dispose();console.log('Passed: padded meadow bounds, stable GPU wind IDs, c
   },box=>box.max.x<0);
   assert(plants.visible&&plants.count===4);pass.dispose();root.remove(plants);
  }
+}
+// The tall meadow (meadow.ts), as in the owner's June photographs: thick enough to hide the ground, waist to knee high,
+// gold over green, mown round, with small flowers in summer only.
+{
+ const {buildMeadow,meadowDepth,meadowYear,MEADOW,IN_FLOWER}=await import('../tmp/meadow-check/meadow.mjs'),{plotOutline}=await import('../tmp/meadow-check/site-data.mjs');
+ const field=buildMeadow(true),find=name=>field.group.children.filter(o=>o.name===name),[tufts]=find('meadow-grass'),flowers=find('meadow-flowers'),m=new T.Matrix4(),p=new T.Vector3();
+ let area=0;for(let x=10;x<56;x+=.25)for(let z=-14;z<32;z+=.25)if(meadowDepth(x,z)>0)area+=.0625;
+ assert(tufts.count/area>14&&tufts.count/area<18,`${(tufts.count/area).toFixed(1)} tufts a square metre`);
+ const triangles=[tufts,...flowers].reduce((n,o)=>n+o.count*o.geometry.index.count/3,0);assert(triangles<800000,`${triangles} triangles`);
+ const toHedge=(x,z)=>Math.min(...[0,1,2].map(i=>{const [ax,az]=plotOutline[i],[bx,bz]=plotOutline[i+1];return ((bx-ax)*(z-az)-(bz-az)*(x-ax))/Math.hypot(bx-ax,bz-az);}));
+ for(let i=0;i<tufts.count;i++){tufts.getMatrixAt(i,m);p.setFromMatrixPosition(m);assert(toHedge(p.x,p.z)>=MEADOW.hedge-1e-6,'a mown strip along the hedges');const h=m.getMaxScaleOnAxis();assert(h<2);}
+ // By the swing set the grass stands on every side, as photographed.
+ for(const [x,z] of [[44.4,-3.3],[47.5,-4.5],[41,-4],[45,1]])assert(meadowDepth(x,z)>.3,`tall grass by the swing set at ${x},${z}`);
+ const mean=day=>{field.season(day);const c=tufts.instanceColor.array;let r=0,g=0;for(let i=0;i<tufts.count;i++){r+=c[i*3];g+=c[i*3+1];}return r/g;};
+ assert(mean(118)<mean(172)&&mean(172)<mean(290)&&mean(290)<mean(15),'fresh green in spring, golden by summer, tawny in autumn, bleached in winter');
+ field.season(172);assert(flowers.every(f=>f.visible&&f.count>100));assert(field.group.scale.y>.95);field.season(15);assert(flowers.every(f=>!f.visible),'no flowers in January');field.season(118);assert(field.group.scale.y<.6,'half grown in April');
+ assert(meadowYear(1).every((v,i)=>Math.abs(v-meadowYear(366)[i])<1e-9),'the year closes');assert(IN_FLOWER[0]>100&&IN_FLOWER[1]<280);
+ assert([tufts,...flowers].every(o=>o.material.userData.photo==='foliage'),'grass is a plant, not pale plaster');
+ const full=tufts.count;field.thin(.5);assert.equal(tufts.count,Math.round(full/2));
+ console.log(`Passed: ${full} tufts over ${area.toFixed(0)} m² of meadow (${(triangles/1000).toFixed(0)}k triangles), mown round, golden or green by the season, in flower from May to September.`);
 }

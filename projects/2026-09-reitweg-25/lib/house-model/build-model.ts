@@ -7,6 +7,7 @@ import {garageCars} from './garage-cars';
 import type {CarModels} from './car-models';
 import {guestStair} from './guest-stair';
 import {buildGarden} from './garden';
+import {GRASS_SHEEN} from './meadow';
 import {buildEntranceGarden,ENTRANCE_TREES,ENTRANCE_SHRUBS} from './entrance-garden';
 import {buildGardenLights} from './garden-lights';
 import {buildPool,poolHole} from './pool';
@@ -54,8 +55,8 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  upper.position.x=UPPER_PLAN_X_OFFSET;basement.position.x=BASEMENT_PLAN_X_OFFSET;
  const garden=buildGarden(realistic);site.add(garden.group);
  const pickables:T.Object3D[]=[];const materials:T.MeshStandardMaterial[]=[];const edges:T.LineSegments[]=[];const cutWalls:T.Mesh[]=[];
- const material=(model:string,timber=model,roughness=.8)=>{const m=new T.MeshStandardMaterial({color:model,roughness});m.userData={model,timber};materials.push(m);return m;};
- const m={garage:material('#a6a397','#493c31'),wall:material('#e4e0d5','#6e5946'),plaster:material('#f0eee6','#e9e4d9'),roof:material('#c3c4bc','#4d5453'),edge:material('#999d92','#3c443f'),floor:material('#dfd7c6','#d5bd96'),stone:material('#d6d3c9','#b1afa4'),paving:material('#e4e0d6','#cfccc0'),soil:material('#c9c6b7','#a5a78b'),lawn:material('#acb89a','#a0b18d'),leaf:material('#899975','#798f68'),blossom:material('#eee1e4','#ecd0d8'),trunk:material('#b9b09b','#95836b'),wood:material('#c5b79e','#ad8d62'),fabric:material('#ece8dc','#e7e0cc'),dark:material('#707770','#4a514b'),water:material('#a8c8c7','#76abae',.14),
+ const material=(model:string,timber=model,roughness=.8,sheen=1)=>{const m=sheen<1?new T.MeshPhysicalMaterial({color:model,roughness,specularIntensity:sheen}):new T.MeshStandardMaterial({color:model,roughness});m.userData={model,timber};materials.push(m);return m;};
+ const m={garage:material('#a6a397','#493c31'),wall:material('#e4e0d5','#6e5946'),plaster:material('#f0eee6','#e9e4d9'),roof:material('#c3c4bc','#4d5453'),edge:material('#999d92','#3c443f'),floor:material('#dfd7c6','#d5bd96'),stone:material('#d6d3c9','#b1afa4'),paving:material('#e4e0d6','#cfccc0'),soil:material('#c9c6b7','#a5a78b'),lawn:material('#acb89a','#a0b18d',.8,GRASS_SHEEN),leaf:material('#899975','#798f68'),blossom:material('#eee1e4','#ecd0d8'),trunk:material('#b9b09b','#95836b'),wood:material('#c5b79e','#ad8d62'),fabric:material('#ece8dc','#e7e0cc'),dark:material('#707770','#4a514b'),water:material('#a8c8c7','#76abae',.14),
   // Roof timber is pale spruce (IMG_1558); upper walls and ceilings have their own plaster so the section view can cut them.
   spruce:material('#dcc7a4','#d69a5c',.7),
   // Large polished stone tiles in the hall, kitchen, dining room and entrance, a warm grey-beige at about a quarter of the
@@ -904,6 +905,6 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  };
  // Upper-floor rooms stay visible behind the roofs in the whole-house view.
  const rendered=(mesh:T.Object3D)=>{for(let o:T.Object3D|null=mesh;o;o=o.parent){if(o.visible||o===basement)continue;if(o===upper&&currentLevel==='exterior'&&mesh.userData.alsoExterior)continue;return false;}return true;};
- return {summerDoors,root,site,trees,upper,basement,ceilings,pickables,solidWalls:cutWalls.filter(o=>o.geometry===boxGeo),detail,setRenovations,setLevel,dispose,/** The house's parts in plan (main house, guest wing, link), and whether a point is inside one. */footprints:{outlines:[mainFootprint,guestOutline,linkOutline],indoors},stateCount:levels.length*combinations,stateOf,applyState,rendered,toggled,addCars};
+ return {summerDoors,meadow:garden.meadow,root,site,trees,upper,basement,ceilings,pickables,solidWalls:cutWalls.filter(o=>o.geometry===boxGeo),detail,setRenovations,setLevel,dispose,/** The house's parts in plan (main house, guest wing, link), and whether a point is inside one. */footprints:{outlines:[mainFootprint,guestOutline,linkOutline],indoors},stateCount:levels.length*combinations,stateOf,applyState,rendered,toggled,addCars};
 }
 export const levels:Level[]=['exterior','ground','upper','basement'];
