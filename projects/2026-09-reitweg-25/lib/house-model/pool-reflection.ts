@@ -118,4 +118,3 @@ export function createPoolReflection(renderer:T.WebGLRenderer,scene:T.Scene,came
   dispose:()=>target.dispose(),
  };
 }
-export type PoolReflection=ReturnType<typeof createPoolReflection>;

@@ -221,4 +221,3 @@ export function createPerfReadout(renderer:T.WebGLRenderer,host:HTMLElement,view
   dispose(){log.dispose();if(inspector&&previous)inspector.beginRender=previous;clearInterval(interval);panel.remove();dead=true;discard(current);for(const frame of pending)discard(frame);pending.length=0;renderer.info.autoReset=true;},
  };
 }
-export type PerfReadout=ReturnType<typeof createPerfReadout>;

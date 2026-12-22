@@ -23,7 +23,6 @@ import {createBreeze} from './breeze';
 import {meadowView} from './meadow-view';
 import {STIR} from './atmosphere';
 import {createLiveTrace,traceFade,LIVE_TRACE} from './live-trace';
-import {createMoveTrace,moveTraceAsked} from './move-trace';
 import {addAlbedoOutput} from './albedo-pass';
 import {createPoolReflection} from './pool-reflection';
 import {hasShaderFeature,materialsOf,drawWithNodes} from './shader-features';
@@ -283,7 +282,6 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const probes=realistic&&tier.roomProbes&&nodes?createRoomProbes(renderer,scene,[model.root],()=>batches.meshes.filter(b=>{for(let a:T.Object3D|null=b;a;a=a.parent)if(!a.visible)return false;return true;}),
   lens=>{treesAway=true;drawTrees(scene,[lens],2/ROOM_PROBES.size,lens);},nodes):undefined;
  let live:ReturnType<typeof createLiveTrace>|undefined=undefined;
- let motionTrace:ReturnType<typeof createMoveTrace>|undefined=undefined;
  // The neighbors' buildings (neighbors.ts), built the first time they are shown; with the setting, outside only.
  let neighbors:T.Mesh|undefined,neighborsOn=false;
  const showNeighbors=()=>{if(neighbors)neighbors.visible=neighborsOn&&level==='exterior';};
@@ -366,7 +364,6 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  };
  const wetTarget=()=>raining?1:world.mode==='autumn'?.58:world.mode==='spring'?.24:0;
  const relight=()=>{
-  motionTrace?.hold();
   const lies=lighting?snowNow():0;if(!settling){snow.amount=lies;showSlabs();drifts?.show(snow.amount);}
   const r=lighting?.apply(study,lies,snowing||raining?1:world.weather?.cover??0);if(r)mistFor?.(r);if(r)festive?.show(study.enabled&&(world.mode==='christmas'||(world.mode==='manual'&&(snowing||snowOn(study.day)===1))),r.exposure,r.dusk);
   winterPool();displayWorld();
@@ -378,7 +375,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   for(const o of loose){if(o.userData.studioWall&&o.visible===open){o.visible=!open;moved=true;}if(o.userData.studioPost&&o.visible!==open){o.visible=open;moved=true;}}
   return moved;};
  // The wall shaded the floor in the sky and room bakes too, so they are baked again.
- const renovationsMoved=()=>{renderer.shadowMap.needsUpdate=true;bake?.request();bounce?.request();probes?.request();motionTrace?.invalidate();live?.invalidate();};
+ const renovationsMoved=()=>{renderer.shadowMap.needsUpdate=true;bake?.request();bounce?.request();probes?.request();live?.invalidate();};
  const applyState=()=>{
   model.setLevel(level,renovations);studioWallShown();batches.sync(model.stateOf(level,renovations));winterPool();
   snow.cover(snowCovers(renovations));
@@ -386,7 +383,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   if(lighting&&!settling&&snowNow()!==snow.amount)relight();showSlabs();drifts?.show(snow.amount);
   displayWorld();stage.visible=level!=='basement';showCountry();showNeighbors();showSims();renderer.shadowMap.needsUpdate=true;
   if(bake)bake.outdoors=level==='exterior';
-  bake?.request();bounce?.request();probes?.request();motionTrace?.invalidate();live?.invalidate();invalidate();
+  bake?.request();bounce?.request();probes?.request();live?.invalidate();invalidate();
  };
  applyState();
  const grass=realistic&&tier.grass?eyeLevelGrass(scene,[...batches.meshes,stage]):undefined;
@@ -407,7 +404,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   }while(!coverage.prepare(4));
  };
  if(panorama){panorama.userData.changed=()=>{if(!disposed)invalidate();};void (panorama.userData.load as ()=>Promise<void>)().catch(()=>{});}
- void country?.load().then(()=>{if(disposed)return;clouds?.shade([country.group]);snowSurfaces([country.group]);showCountry();live?.invalidate();motionTrace?.invalidate();invalidate();},()=>{});
+ void country?.load().then(()=>{if(disposed)return;clouds?.shade([country.group]);snowSurfaces([country.group]);showCountry();live?.invalidate();invalidate();},()=>{});
  const horizon=accelerated&&panorama?horizonRange(panorama):undefined;
  let leaves:Awaited<ReturnType<typeof leafDraws>>;
  clouds?.shade([scene]);
@@ -439,9 +436,6 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  if(post)perf?.watch(post.passes);
  // Extreme: path tracing takes over the view while the camera rests.
  live=tier.liveTrace&&lighting&&shows&&camera instanceof T.PerspectiveCamera?createLiveTrace({renderer,scene,camera,lighting,waitForOrbit}):undefined;
- // Light traced while the view moves (move-trace.ts), on the renderer's own device.
- const tracing=gpu&&lighting&&camera instanceof T.PerspectiveCamera?moveTraceAsked(tier.moveTrace):undefined;
- motionTrace=tracing&&lighting&&camera instanceof T.PerspectiveCamera?createMoveTrace({renderer,scene,camera,lighting,asked:tracing,ready:()=>{canvas.dataset.moveTrace='ready';changed();}}):undefined;
  // Its surface colours sharpen the traced image (albedo-pass.ts); added before the shaders are compiled ahead.
  if(live)addAlbedoOutput(scene);
  const breeze=lighting?createBreeze(scene,{invalidate:()=>invalidate(),onState:s=>options.onAir?.(s)}):undefined;
@@ -729,20 +723,12 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    if(motion&&breeze?.breezeOn&&tier.photographic)renderer.shadowMap.needsUpdate=true;
    probes?.setCamera(rig.camera);glassRoom.value=indoorOf(room);
    viewTrees(low);
-   // The moving trace's scene knows no snow, rain or wet ground either: its light is left out while they last.
-   const traced=special||snow.amount||raining||wet.value?undefined:motionTrace;
-   let mirrored:ReturnType<NonNullable<typeof mirror>['render']>|undefined;const renderPost=()=>post.render(still,renderer.toneMappingExposure,indoorOf(room),{eyeLevel:rig.eyeLevel,carry:!special&&carrying&&live&&level!=='upper'&&!snow.amount&&!raining&&!wet.value?live.generation:undefined,moving:!!traced?.valid&&!still});
+   const renderPost=()=>post.render(still,renderer.toneMappingExposure,indoorOf(room),{eyeLevel:rig.eyeLevel,carry:!special&&carrying&&live&&level!=='upper'&&!snow.amount&&!raining&&!wet.value?live.generation:undefined});
    const renderView=()=>{
-    mirrored=mirror?timed('mirror',()=>mirror.render(low&&!!gpu)):undefined;
+    if(mirror)timed('mirror',()=>mirror.render(low&&!!gpu));
     drawOverview(()=>{if(perf&&gpu)timed('render',renderPost);else renderPost();});
    };
    if(steady){steady.draw(!stale&&!still&&!renderer.shadowMap.needsUpdate,renderView);if(perf)canvas.dataset.steady=steady.counts;}else renderView();
-   // The mirror is drawn on every second moving frame, and costs about what a step of the trace does (3 ms each, M3
-   // Max, frames timed one by one): the trace steps on the frames between, so both kinds cost the same. With the pool
-   // in view a sample then takes twice as many frames.
-   // Its light is for moving frames only: on a still view its grain, one sample a pixel at a time, showed as blotches
-   // on shaded walls, roofs and paving. A still view keeps its drawn light until the resting trace is in.
-   if(traced&&shows&&!(low&&mirrored)){const sample=traced.step(shows.traceFrom,still&&!probes?.baking,!still);if(sample)shows.traceDone(sample);}
    if(low)steer?.finish(performance.now());
    if(jitter)camera.clearViewOffset();
    if(perf&&(flakes||drops||plume))timed('weather',fall);else fall();
@@ -976,9 +962,9 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    post?.keepDepth(snowing||raining||!!world.fire);
    breeze?.wind(reduced?undefined:next.weather?.wind??(next.mode==='summer'?[2.6,1.4]:undefined));
    relight();renderer.shadowMap.needsUpdate=true;
-   probes?.request();live?.invalidate();motionTrace?.invalidate();changed();
+   probes?.request();live?.invalidate();changed();
   },
-  setSun:(next:SunStudy):LightReading|undefined=>{if(!lighting)return;if(next.enabled===study.enabled&&next.day===study.day&&next.minutes===study.minutes&&next.instant===study.instant)return lighting.reading;study=next;const r=relight(),day=study.enabled?study.day:initialSunStudy.day;if(foliage&&day!==season){season=day;seasonTrees(scene,foliage,day);model.meadow.season(day);renderer.shadowMap.needsUpdate=true;motionTrace?.invalidate();live?.invalidate();}fitShadowToView();clearTimeout(sunSettle);sunSettle=setTimeout(()=>{void motionTrace?.relight();bounce?.request();probes?.request();live?.relight();changed();},SUN_SETTLE);changed();return r;},
+  setSun:(next:SunStudy):LightReading|undefined=>{if(!lighting)return;if(next.enabled===study.enabled&&next.day===study.day&&next.minutes===study.minutes&&next.instant===study.instant)return lighting.reading;study=next;const r=relight(),day=study.enabled?study.day:initialSunStudy.day;if(foliage&&day!==season){season=day;seasonTrees(scene,foliage,day);model.meadow.season(day);renderer.shadowMap.needsUpdate=true;live?.invalidate();}fitShadowToView();clearTimeout(sunSettle);sunSettle=setTimeout(()=>{bounce?.request();probes?.request();live?.relight();changed();},SUN_SETTLE);changed();return r;},
   /** Lets snow lie and fall around the cut-away ground floor (the Pilates studio). */
   snowInCutaway:(on:boolean)=>{if(on===cutawaySnow)return;cutawaySnow=on;settling=true;settledAt=performance.now();relight();changed();},
   /** Snow mode on or off: snow falls, lies whatever the date, and the sky closes (snowfall.ts). The flakes are built and
@@ -987,22 +973,22 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    if(!lighting||on===snowing)return;
    snowing=on;settling=true;settledAt=performance.now();post?.keepDepth(on||raining||!!world.fire);relight();
    if(on&&!snowfall){const made=snowfall=createSnowfall(bake?.cover,lampsOutdoors(),falls);void renderer.compileAsync(made.points,camera).catch(()=>{}).then(()=>{flakesReady=true;changed();});}
-   clearTimeout(sunSettle);sunSettle=setTimeout(()=>{void motionTrace?.relight();bounce?.request();probes?.request();live?.relight();changed();},SUN_SETTLE);changed();
+   clearTimeout(sunSettle);sunSettle=setTimeout(()=>{bounce?.request();probes?.request();live?.relight();changed();},SUN_SETTLE);changed();
   },
   /** Rain mode on or off: rain falls, the sky closes and the ground wets (rainfall.ts). */
   setRaining:(on:boolean)=>{
    if(!lighting||on===raining)return;
    raining=on;wetAt=performance.now();post?.keepDepth(on||snowing||!!world.fire);relight();
    if(on&&!rainfall){const made=rainfall=createRainfall(bake?.cover,falls);void renderer.compileAsync(made.points,camera).catch(()=>{}).then(()=>{dropsReady=true;changed();});}
-   clearTimeout(sunSettle);sunSettle=setTimeout(()=>{void motionTrace?.relight();bounce?.request();probes?.request();live?.relight();changed();},SUN_SETTLE);changed();
+   clearTimeout(sunSettle);sunSettle=setTimeout(()=>{bounce?.request();probes?.request();live?.relight();changed();},SUN_SETTLE);changed();
   },
   /** Clouds and their shadows on or off (Extreme); room reflections and the traced image follow the re-baked sky. */
-  setClouds:(on:boolean)=>{if(!lighting?.setClouds(on))return;clearTimeout(cloudSettle);cloudSettle=setTimeout(()=>{void motionTrace?.relight();probes?.request();live?.relight();changed();},SUN_SETTLE);changed();},
+  setClouds:(on:boolean)=>{if(!lighting?.setClouds(on))return;clearTimeout(cloudSettle);cloudSettle=setTimeout(()=>{probes?.request();live?.relight();changed();},SUN_SETTLE);changed();},
   /** The neighbors' buildings on or off; their shadows and the traced image follow. */
   setNeighbors:(on:boolean)=>{
    if(on===neighborsOn)return;neighborsOn=on;
    if(on&&!neighbors){neighbors=neighborHouses(x=>stage.position.y+terrain(x));scene.add(neighbors);clouds?.shade([neighbors]);snowSurfaces([neighbors]);}
-   showNeighbors();renderer.shadowMap.needsUpdate=true;motionTrace?.invalidate();live?.invalidate();changed();
+   showNeighbors();renderer.shadowMap.needsUpdate=true;live?.invalidate();changed();
   },
   /** Sims Mode on or off: the two figures go about their routines in the house and garden, from the start (sims.ts). */
   setSims:(on:boolean)=>{
@@ -1034,7 +1020,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   restore:(s:Parameters<typeof rig.restore>[0])=>{rig.restore(s);changed();},
   dispose:()=>{
    for(const effect of [stars,decor,fire])if(effect){scene.remove(effect.group);effect.dispose();}
-   disposed=true;motionTrace?.dispose();snowfall?.dispose();rainfall?.dispose();smoke?.dispose();vapour?.dispose();wet.value=0;slabs?.dispose();drifts?.dispose();festive?.dispose();cancelAnimationFrame(frame);touches();perf?.dispose();probes?.dispose();window.removeEventListener('keydown',walkDown);window.removeEventListener('keyup',walkUp);window.removeEventListener('blur',walkBlur);window.removeEventListener('blur',away);window.removeEventListener('focus',back);clearTimeout(sunSettle);clearTimeout(cloudSettle);breeze?.dispose();live?.dispose();mirror?.dispose();observer.disconnect();visibility.disconnect();controls.dispose();
+   disposed=true;snowfall?.dispose();rainfall?.dispose();smoke?.dispose();vapour?.dispose();wet.value=0;slabs?.dispose();drifts?.dispose();festive?.dispose();cancelAnimationFrame(frame);touches();perf?.dispose();probes?.dispose();window.removeEventListener('keydown',walkDown);window.removeEventListener('keyup',walkUp);window.removeEventListener('blur',walkBlur);window.removeEventListener('blur',away);window.removeEventListener('focus',back);clearTimeout(sunSettle);clearTimeout(cloudSettle);breeze?.dispose();live?.dispose();mirror?.dispose();observer.disconnect();visibility.disconnect();controls.dispose();
    canvas.removeEventListener('webglcontextlost',lost);canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointerup',up);canvas.removeEventListener('pointercancel',up);canvas.removeEventListener('wheel',wheel);canvas.removeEventListener('keydown',key);
    steady?.dispose();leaves?.dispose();meadow.dispose();poolTrees?.dispose();poolGrass?.dispose();bake?.dispose();bounce?.dispose();clouds?.dispose();grass?.dispose();post?.dispose();lighting?.dispose();textures?.dispose();environment?.dispose();
    const geometries=new Set<T.BufferGeometry>(),materials=new Set<T.Material>();

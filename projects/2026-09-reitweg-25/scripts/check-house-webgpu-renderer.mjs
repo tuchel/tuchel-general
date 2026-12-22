@@ -147,10 +147,7 @@ const poolCode=fs.readFileSync('lib/house-model/pool-reflection.ts','utf8');
 assert(/image=texture\(target\.texture,vec2\(uv\.x,uv\.y\.oneMinus\(\)\)\)\.rgb;\s*slots\.indirect\.push\(context=>context\.radiance\.assign\(mix\(context\.radiance,image,ready\)\)\);/.test(poolCode)&&/mirror\.coordinateSystem=camera\.coordinateSystem;\s*clip\.multiplyScalar\(\(deep\?1:2\)\/clip\.dot\(q\)\);e\[2\]=clip\.x;e\[6\]=clip\.y;e\[10\]=deep\?clip\.z:clip\.z\+1;/.test(poolCode));
 // While the view moves the mirror image is redrawn every `pace` frames there and kept in between, with the view it was drawn for.
 assert(/pace:2/.test(poolCode)&&/const held=\(spare:boolean\)=>spare&&uniforms\.uMirrorReady\.value===1&&turn%POOL_MIRROR\.pace!==0;/.test(poolCode)&&/mirror\?\.prepare\(low&&!!gpu\)/.test(viewer)&&/mirror\.render\(low&&!!gpu\)/.test(viewer),'the pool mirror spared in motion');
-// A frame that draws the mirror cost about 3 ms more than one that keeps it (M3 Max, frames timed one by one), and a
-// step of the moving ray trace costs about the same: the trace steps only on the frames between, so both kinds of frame
-// cost the same (two steps there made those the dearer ones). With the pool out of view it steps every frame.
-assert(/if\(held\(spare\)\)\{turn\+\+;return false;\}/.test(poolCode)&&/uniforms\.uMirrorReady\.value=1;return true;/.test(poolCode)&&/mirrored=mirror\?timed\('mirror',\(\)=>mirror\.render\(low&&!!gpu\)\):undefined;/.test(viewer)&&/if\(traced&&shows&&!\(low&&mirrored\)\)\{const sample=traced\.step\(/.test(viewer),'the moving trace steps between the mirror\'s frames');
+assert(/if\(held\(spare\)\)\{turn\+\+;return false;\}/.test(poolCode)&&/uniforms\.uMirrorReady\.value=1;return true;/.test(poolCode),'it says whether it drew');
 // The net of light on the pool's floor, as nodes.
 assert(/key:'pool-caustics',variant:'',nodes:slots=>\{[\s\S]*?fn causticNet\(p:vec2<f32>,t:f32\)->f32/.test(surfaces));
 // Room reflections and the softened sun shadow, as nodes: the rooms' maps as layers read by octahedral direction, and
@@ -171,7 +168,7 @@ assert(/fn softDepthAt\(map:texture_depth_2d,p:vec2<i32>\)->f32/.test(softCode)&
 assert(/key:'leaf-detail',nodes:\(slots:NodeSlots\)=>\{[\s\S]*?\.element\(vertexIndex\.toFloat\(\)\.mod\(5\)\.toInt\(\)\)\)[\s\S]*?slots\.opacity=[\s\S]*?slots\.normal=normalize\(mix\(round,/.test(foliage));
 // The path tracer is lit by the sky read back from the renderer, on a device that was asked for the card's own buffer
 // limits.
-assert(/equirectGPU:async\(width=1024\)=>/.test(lighting)&&/requiredLimits:gpu\.limits/.test(viewer)&&/maxStorageBufferBindingSize:adapter\.limits\.maxStorageBufferBindingSize/.test(page));
+assert(/equirect:async\(width=1024\)=>/.test(lighting)&&/requiredLimits:gpu\.limits/.test(viewer)&&/maxStorageBufferBindingSize:adapter\.limits\.maxStorageBufferBindingSize/.test(page));
 // What lies outside the view is made ready with the rest, not at the first turn of the camera.
 assert(/object\.traverse\(o=>\{if\(o\.frustumCulled\)\{culled\.push\(o\);o\.frustumCulled=false;\}\}\);\s*const done=renderer\.compileAsync\(object,camera,scene\);renderer\.setRenderTarget\(previous\);for\(const o of culled\)o\.frustumCulled=true;/.test(chain));
 // Where the image chain draws the picture, the canvas keeps one sample to a pixel, as with WebGL.
@@ -181,9 +178,9 @@ assert(/new gpu\.WebGPURenderer\(\{[^}]*antialias:!realistic,/.test(viewer));
 const albedoCode=fs.readFileSync('lib/house-model/albedo-pass.ts','utf8');
 assert(/nodes:slots=>\{/.test(albedoCode)&&/slots\.output=\(colour:any\)=>select\(on\.greaterThan\(\.5\),vec4\(diffuseColor\.rgb,1\),before\?before\(colour\):colour\);/.test(albedoCode),'surface colours as nodes');
 assert(/present:\(image:T\.Texture,amount:number,/.test(chain)&&/renderAlbedo\(renderer,scene,camera,traced\.colours\)/.test(chain)&&/shafted\(misted\(vec4\(/.test(chain)&&!/present:\(\)=>\{\},/.test(chain),'traced image shown on WebGPU');
-// The tracer's sky comes from the renderer in use: the WebGPU renderer cannot read a target back at once.
+// The tracer's sky comes from the renderer in use, which cannot read a target back at once.
 const liveCode=fs.readFileSync('lib/house-model/live-trace.ts','utf8');
-assert(/isWebGPURenderer\?lighting\.equirectGPU\(\):lighting\.equirect\(\)/.test(liveCode)&&!/=lighting\.equirect\(\);/.test(liveCode),'the tracer\'s sky on WebGPU');
+assert(liveCode.includes('const sky=()=>lighting.equirect();'),'the tracer\'s sky on WebGPU');
 // The traced picture goes through the lens's focus at eye level, as the live one does.
 assert(chain.includes('showing=near&&focus?focus.render(traced.out):traced.out;')&&chain.includes('near=!!view?.eyeLevel;'),'the traced picture is focused at eye level');
 // A traced view's light is kept and carried (carry.ts): the kept image moved into a rested view near the traced one, and
@@ -196,44 +193,6 @@ assert(chain.includes('carries:(camera:T.Camera,generation:number)=>!!light&&lig
 {const view=fs.readFileSync('lib/house-model/viewer.ts','utf8');
  assert(view.includes("...(bright?{outputType:T.HalfFloatType}:{})")&&view.includes('const bright=tier.hdr&&!!gpu&&hdrWanted();')&&view.includes('hdr:()=>bright&&!plain?HDR.peak:0')&&view.includes('plain=true;renderer.outputColorSpace=T.SRGBColorSpace;')&&view.includes('}finally{plain=false;'),'the WebGPU canvas takes the extended range');
  assert(chain.includes('graded0.mul(clamp(pow(dot(seen.mul(balance),luma).mul(exposure).div(HDR.knee),HDR.curve),1,max(bright,1)))')&&chain.includes('bright.value=options.hdr?.()??0;'),'light above the knee is shown brighter');}
-// The moving trace is a part of Extreme that only the WebGPU renderer has, asked for with `&try=moveTrace`, and only
-// for moving frames: a still view neither traces nor takes its light.
-// `&moveTrace=WxHxBOUNCESxFRAMES` sets its size for a test.
-{const view=fs.readFileSync('lib/house-model/viewer.ts','utf8'),move=fs.readFileSync('lib/house-model/move-trace.ts','utf8');
- assert(/extreme:\{[^\n]*moveTrace:true/.test(tierCode)&&/detailed:\{[^\n]*moveTrace:false/.test(tierCode)&&/PHONE_EXTREME=\{[^\n]*moveTrace:false/.test(tierCode)&&/export const WEBGPU_PENDING=\['crisp','moveTrace'\] as const;/.test(tierCode),'a part of Extreme, asked for with &try=moveTrace');
- assert(view.includes('const tracing=gpu&&lighting&&camera instanceof T.PerspectiveCamera?moveTraceAsked(tier.moveTrace):undefined;')&&view.includes('{const sample=traced.step(shows.traceFrom,still&&!probes?.baking,!still);if(sample)shows.traceDone(sample);}')&&view.includes('?live.generation:undefined,moving:!!traced?.valid&&!still});')&&view.includes('motionTrace?.dispose();'),'only where asked for');
- assert(move.includes(".get('moveTrace')")&&move.includes('new WebGPUPathTracer(options.renderer as never)')&&!/^import .*(pathtracer|live-trace-webgpu|photographic-scene)/m.test(move),'on the renderer\'s own device, loaded only when asked for');
- // A sample is traced over several frames for the view it started from; what it changed against that view's frame,
- // both read broadly, becomes the kept ratio, blended with the one before where that saw the same place.
- assert(move.includes('if(!age){view.copy(camera);view.clearViewOffset();tracer.updateCamera();started(asked.width,asked.height);}')&&move.includes('if(++age<asked.frames)return;'),'one step a frame');
- assert(chain.includes('const ended=spreadOf(sample).toVar(),was=spreadOf(frame).rgb.div(16),traced=mix(ended.rgb.div(max(ended.a,1)),fogColour,smoothstep(fogRange.x,fogRange.y,d));')&&chain.includes('sum=sum.add(vec4(c,step(1e-6,max(c.r,max(c.g,c.b)))));')&&chain.includes('return vec4(mix(changed,before.sample(clamp(to,0,1)).rgb,share.mul(inside)),1);')&&chain.includes('[light.ratio,spare]=[spare,light.ratio];[light.depth,from.depth]=[from.depth,light.depth];'),'the kept ratio follows the moving trace');
- // It works beside the resting trace: whichever wrote the kept light last, a frame that may carry it does, and a new
- // sample is blended with the ratio before it whichever left that.
- assert(chain.includes('(light.generation===MOVING.generation?view?.moving:view?.carry!==undefined&&light.generation===view.carry)')&&chain.includes('share.value=light.generation===-1?0:MOVING.keep;'),'beside the resting trace');
- // For a test, `&moveTraceShow=` draws the sample, its frame or the ratio in place of the view; without it nothing changes.
- assert(chain.includes("const showing=new URLSearchParams(location.search).get('moveTraceShow');")&&chain.includes('if(!showing||light.generation!==MOVING.generation)return;')&&chain.includes('const lit=motion?.shown()??(relight&&carriedLight>0?relight.render(out):out);'),'a look at the parts');
- // The traced scene and its sky are taken once the view has been drawn, and follow the sun and the scene after that:
- // a sky read while the view was still being set up was dark, and all that stood in shade traced black.
-  // Its scene is prepared only while the view rests and the room maps are done, so motion after loading is not held up.
- assert(view.includes('traced.step(shows.traceFrom,still&&!probes?.baking,!still)'),'prepared at rest, traced in motion');
- // The traced scene knows no snow, rain or wet ground (as the resting trace, which stays off then): its light there
- // would tint white snow with the lawn's green and the roof's slate, in blotches.
- assert(view.includes('const traced=special||snow.amount||raining||wet.value?undefined:motionTrace;')&&view.includes('moving:!!traced?.valid&&!still})'),'no moving trace over snow or rain');
- // Nor does light traced under another sun, sky, season or snow belong on the frames after the change (a winter's
- // ratio turned June's roofs black): from the change until a sample traced under the new light is in, none is applied,
- // none is traced, and the kept ratio is dropped rather than blended on.
- assert(/const relight=\(\)=>\{\s*motionTrace\?\.hold\(\);/.test(view)&&/hold\(\)\{changes\+\+;stale=true;valid=false;age=0;\}/.test(move)&&/invalidate\(\)\{turn\+\+;release\(\);age=0;valid=false;\}/.test(move)&&move.includes('if(stale){if(rested)void this.relight();return;}')&&move.includes('if(mine===changes)stale=false;')&&move.includes('age=0;valid=true;return target.texture;'),'held from a change of light until traced anew');
- assert(chain.includes('if(light&&!view?.moving&&light.generation===MOVING.generation)light.generation=-1;'),'a ratio from before is dropped');
- assert(move.includes("if(!tracer){if(rested&&!preparing&&!disposed)void prepare()")&&move.includes('t.updateLights();t.updateEnvironment();')&&view.split('motionTrace?.relight();').length===view.split('live?.relight();').length&&view.split('motionTrace?.invalidate();').length===view.split('live?.invalidate();').length-4,'the sky as the view has it');
- // Not when the far landscape is moved under a camera that has travelled 4 m: that happens after every orbit, and
- // converting the scene again for it stalled frames for a second and then froze the page for 2.8 s (M3 Max). The
- // backdrop a few metres off changes nothing in the light a moving frame takes.
- assert(view.includes('panorama.userData.anchor(p.y);panoramaAt.copy(p);live?.invalidate();}'),'the moving trace keeps its scene when the far landscape is re-anchored');
- // Nor for the close grass, which comes and goes with every eye-level view: its scene leaves the blades out (the lawn
- // under them gives the same broad light), so changing view no longer converts it again, 0.9 s with the page held at
- // each change (M3 Max).
- assert(move.includes("leave:o=>o.name==='eye-level-grass'")&&fs.readFileSync('lib/house-model/grass.ts','utf8').includes("mesh.name='eye-level-grass'")&&/!options\.leave\?\.\(o\)/.test(fs.readFileSync('lib/house-model/photographic-scene.ts','utf8')),'the close grass is left out of the moving trace');
- assert(!/grass[^;]*;?[^;]*motionTrace\?\.invalidate\(\)|motionTrace\?\.invalidate\(\);grass/.test(view)&&view.includes('if(grass?.step()){live?.invalidate();changed();}'),'and does not start it over');}
 // The resting trace's surface colours (albedo-pass.ts) are drawn into a target of their own kind, for which three
 // prepares every material again: left to the first traced image, that was 49 materials in one frame, 4.9 s with the
 // page held (M3 Max, about 35 s after loading). They are made ready in the background instead (three yields between
@@ -248,12 +207,6 @@ assert(chain.includes('carries:(camera:T.Camera,generation:number)=>!!light&&lig
 {const chain=fs.readFileSync('lib/house-model/post-gpu.ts','utf8'),view=fs.readFileSync('lib/house-model/viewer.ts','utf8');
  assert(/extreme:\{[^\n]*crisp:true/.test(tierCode)&&/detailed:\{[^\n]*crisp:false/.test(tierCode)&&/PHONE_EXTREME=\{[^\n]*crisp:false/.test(tierCode)&&/WEBGPU_PENDING=\[[^\]]*'crisp'/.test(tierCode),'a part of Extreme, to ask for');
  assert(/export const CRISP=\{amount:[\d.]+\}/.test(chain)&&view.includes('crisp:tier.crisp')&&chain.includes('clamp(c.add(c.mul(4).sub(n).sub(s).sub(w).sub(e).mul(crisp)),min(c,min(min(n,s),min(w,e))),max(c,max(max(n,s),max(w,e))))')&&chain.includes('if(crisp)crisp.value=rest||options.sharpen?.()===false?0:CRISP.amount*Math.min(1,2*(1-drawnAt));'),'sharpened within its neighbours, in motion only');}
-// The moving trace is 224 by 140: its light is read broadly, so more paths added little, and on an M3 Max it then costs
-// 2.5 ms a frame, not 5. Its 16 taps shift by a pixel from row to row and column to column, so that neighbouring
-// pixels do not read separate sets of the sample (a grid showed).
-{const chain=fs.readFileSync('lib/house-model/post-gpu.ts','utf8'),move=fs.readFileSync('lib/house-model/move-trace.ts','utf8');
- assert(move.includes('export const MOVING={width:224,height:140,bounces:2,frames:8,spread:2,keep:.7,generation:-2};'),'a smaller trace');
- assert(chain.includes('vec2((x-1.5)*MOVING.spread+(y&1),(y-1.5)*MOVING.spread+(x&1))'),'taps of both parities');}
 // The sky bake draws 27 passes a direction, and a pass costs this renderer's script about three times WebGL's (6
 // directions a moving frame took 22 ms on an M3 Max): there it takes a third as many directions a frame.
 assert(fs.readFileSync('lib/house-model/sky-visibility.ts','utf8').includes('run(gpu?Math.max(1,Math.round(count/3)):count);'),'fewer directions a frame');

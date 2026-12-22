@@ -138,7 +138,6 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   setSnowing(on);if(on)setRaining(false);
  };
  // Rain or snow, not both: rain turned on stops the snow, and gives back the date the snow took.
- const letItRain=(on:boolean)=>{if(liveMode)manual();if(on&&snowing)letItSnow(false);setRaining(on);};
  const setDate=(day:number,minutes:number)=>{if(liveMode||day!==sun.day)manual();setSun({day,minutes});if(snowing&&snowOn(day)<=.05){summer.current=undefined;setSnowing(false);}};
  // A place's caption is taken down once the walker leaves where it starts (the viewer reports it), until a place is
  // chosen again.

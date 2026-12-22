@@ -1,6 +1,5 @@
 import * as T from 'three';
 import {Sky} from 'three/addons/objects/Sky.js';
-import {FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
 import {sunStudyReading,sunDirection,type SunStudy} from './sun-position';
 import {CLOUDS,type Clouds} from './clouds';
 import {SHADOW_RANGE,packShadow,softShadowFilter} from './soft-shadows';
@@ -308,22 +307,11 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
   drift:(seconds:number,flow?:readonly number[])=>clouds?.drift(seconds,flow),
   /** Sunlight reaching the house through the clouds (0–1). */
   get sunThroughClouds(){return clouds?clouds.atHouse():1;},
-  /** The sky without its sun disc as a float equirectangular texture, for the path tracer. Filtered: the WebGPU tracer
-   * keeps the sky's filtering, and its shader cannot sample a nearest-filtered sky. */
-  equirect:(width=1024)=>{
-   cubeCamera.update(renderer,envScene);
-   const height=width/2,target=new T.WebGLRenderTarget(width,height,{type:T.FloatType,depthBuffer:false});
-   const material=new T.ShaderMaterial({uniforms:{cube:{value:cubeTarget.texture}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.0,1.0);}',fragmentShader:'uniform samplerCube cube;varying vec2 vUv;void main(){float phi=(vUv.x-0.5)*6.283185307;float theta=(vUv.y-0.5)*3.141592654;vec3 d=vec3(cos(phi)*cos(theta),sin(theta),sin(phi)*cos(theta));gl_FragColor=vec4(textureCube(cube,d).rgb,1.0);}'});
-   const quad=new FullScreenQuad(material),previous=renderer.getRenderTarget();
-   renderer.setRenderTarget(target);quad.render(renderer);renderer.setRenderTarget(previous);
-   const data=new Float32Array(width*height*4);renderer.readRenderTargetPixels(target,0,0,width,height,data);
-   target.dispose();material.dispose();quad.dispose();
-   const texture=new T.DataTexture(data,width,height,T.RGBAFormat,T.FloatType);texture.mapping=T.EquirectangularReflectionMapping;texture.minFilter=texture.magFilter=T.LinearFilter;texture.needsUpdate=true;
-   return texture;
-  },
-  /** The same image from the WebGPU renderer, which reads its targets back a moment later. Each pixel's direction comes
-   * from its place on the target, whose rows that renderer reads top down: row 0 looks straight down, as above. */
-  equirectGPU:async(width=1024)=>{
+  /** The sky without its sun disc as a float equirectangular texture, for the path tracer, read back a moment after it
+   * is drawn. Each pixel's direction comes from its place on the target, whose rows the renderer reads top down: row 0
+   * looks straight down. Filtered: the tracer keeps the sky's filtering, and its shader cannot sample a
+   * nearest-filtered sky. */
+  equirect:async(width=1024)=>{
    const {tsl,NodeMaterial,QuadMesh}=gpu!,{cubeTexture,screenCoordinate,vec3,vec4,cos,sin}=tsl;
    cubeCamera.update(renderer,envScene);
    const height=width/2,target=new T.RenderTarget(width,height,{type:T.FloatType,depthBuffer:false}) as unknown as T.WebGLRenderTarget;

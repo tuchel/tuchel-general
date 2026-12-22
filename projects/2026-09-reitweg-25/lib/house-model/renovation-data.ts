@@ -1,4 +1,3 @@
-import type {Level,Viewpoint} from './site-data';
 export const renovations = [
  {id:'kitchen',title:'Winter Garden · As Permitted',detail:'The Winter Garden as approved in 2021: 7.70 × 8.81 m round the north-west corner, 3.40 m out from the west wall and 2.26 m from the north gable, at the kitchen’s floor level. Black post-and-transom glazing on a 1.10 m grid, 2.50 m high with transoms at 0.65 m and 2.10 m, and a full-height lift-and-slide door in the south end beside the house, under a glass roof falling 3° to the garden from an edge 2.65 m above the floor. The old corner stays as a T of wall; the west wall opens onto the garden dining under a lintel, and the north wall has a door to the breakfast end.',view:'arrival',center:[-5.7,-7.5],span:16},
  {id:'oakCorner',title:'Winter Garden · Oak Corner',detail:'Layout 2 keeps the east-wall range and pairs a 3 m sink island with a separate breakfast counter for three. Ten dine beside the west glass. The north and west doors stack away from the corner. The slate finish, shallow roof and two oak posts are a design study within the EP01 footprint.',view:'arrival',center:[-5.3,-6.9],span:14},
@@ -31,13 +30,11 @@ export const offered=renovations.filter(r=>!setAside.has(r.id));
  * the base changes follows any of them. The panel shows them as tiles, one on at a time. The Winter Gardens share one room
  * (`kitchen`); the aligned master windows are the glazed gable (`masterWindows`) narrowed to the windows below. */
 export const versionsOf:Partial<Record<RenovationId,readonly RenovationId[]>>={kitchen:['oakCorner','wideGlass','catslide'],masterWindows:['alignedGable']};
-export const winterGardenVersions:readonly RenovationId[]=versionsOf.kitchen!;
 const bases=Object.keys(versionsOf) as RenovationId[],allVersions=bases.flatMap(b=>versionsOf[b]!);
 const baseOf=(id:RenovationId)=>versionsOf[id]?id:bases.find(b=>versionsOf[b]!.includes(id));
 /** A state with at most one version of each base on, and that version's base on with it. */
 export const versionNormal=(state:RenovationState):RenovationState=>bases.reduce((s,base)=>{const versions=versionsOf[base]!,version=versions.find(id=>s[id]);
  return version?{...s,[base]:true,...Object.fromEntries(versions.map(id=>[id,id===version]))}:s;},state);
-export const winterGardenNormal=versionNormal;
 /** Whether a tile shows as on: a base (the permitted Winter Garden, the fully glazed gable) is on only while none of its versions is. */
 export const shownOn=(state:RenovationState,id:RenovationId)=>versionsOf[id]?state[id]&&!versionsOf[id]!.some(v=>state[v]):state[id];
 /** The state after a tile is pressed: any version turns the others of its base off. */
@@ -68,5 +65,3 @@ export const rowToggled=(state:RenovationState,row:ChangeRow):RenovationState=>r
 export const rowPicked=(state:RenovationState,row:ChangeRow,id:RenovationId):RenovationState=>shownOn(state,id)?state:toggled(state,id);
 /** How many rows are on. */
 export const rowsOn=(state:RenovationState)=>changeMenu.reduce((n,part)=>n+part.rows.filter(r=>rowOn(state,r)).length,0);
-export const renovationVisibleOn=(level:Level)=>level==='exterior'||level==='ground';
-export function renovationView(id:RenovationId):Viewpoint{return renovations.find(r=>r.id===id)!.view;}
