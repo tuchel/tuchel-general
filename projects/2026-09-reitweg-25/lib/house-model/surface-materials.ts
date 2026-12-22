@@ -60,6 +60,19 @@ function straightPixels(image:HTMLImageElement):ImageData{
  const context=canvas.getContext('2d',{willReadFrequently:true})!;context.drawImage(image,0,0);
  return context.getImageData(0,0,image.width,image.height);
 }
+/** The average color of each surface's image, which differs from the shade it was painted at. */
+const average:Record<string,string>={cladding:'#583924',roof:'#393b3e',oak:'#af8454',stone:'#c5beb0',lawn:'#678e37',deck:'#89867e',linen:'#ddd5c3',plaster:'#e7e0d0',bark:'#554b3d'};
+/** One pixel that stands in for a surface's image until it arrives: its plain color (with a middling roughness in alpha),
+ * or an even normal. Without it a slow connection shows a black house and lawn for as long as the images take. Leaves
+ * keep none, because their alpha is the shape of the leaf. */
+function standIn(url:string):ImageData|undefined{
+ if(typeof ImageData==='undefined')return;
+ const name=/([a-z]+)-\d+-(color|normal)/.exec(url);if(!name)return;
+ if(name[2]==='normal')return new ImageData(new Uint8ClampedArray([128,128,255,255]),1,1);
+ const paint=average[name[1]];if(!paint)return;
+ const c=new T.Color(paint).convertLinearToSRGB();
+ return new ImageData(new Uint8ClampedArray([c.r*255,c.g*255,c.b*255,190]),1,1);
+}
 export function loadSurfaceTextures(size:512|1024,renderer:T.WebGLRenderer,onLoad:(coverage:boolean)=>void,useScanned=false):SurfaceTextures{
  const loader=new T.TextureLoader(),cache=new Map<string,T.Texture>(),pending:Promise<unknown>[]=[];
  // On WebGPU, colour maps whose alpha is roughness go up as ImageData (straightPixels). Leaves keep their images:
@@ -69,11 +82,14 @@ export function loadSurfaceTextures(size:512|1024,renderer:T.WebGLRenderer,onLoa
  const load=(url:string,srgb:boolean)=>{
   let tex=cache.get(url);if(tex)return tex;
   tex=new T.Texture();tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=anisotropy;if(srgb)tex.colorSpace=T.SRGBColorSpace;
-  const target=tex;cache.set(url,tex);
+  const target=tex,plain=standIn(url);cache.set(url,tex);if(plain){tex.image=plain;tex.userData.standIn=true;tex.needsUpdate=true;}
   const tail=srgb&&/(?:leaves|oak|stone|roof)-\d+-color/.test(url)?authoredLevels(url).catch(()=>undefined):undefined;
   const raw=straight&&srgb&&!/\/(?:leaves|bark)-/.test(url);
   pending.push(Promise.all([loader.loadAsync(url),tail]).then(([loaded,authored])=>{
-   const image=raw?straightPixels(loaded.image as HTMLImageElement):loaded.image as HTMLImageElement,levels=raw?authored?.map(straightPixels):authored;target.image=image;
+   const image=raw?straightPixels(loaded.image as HTMLImageElement):loaded.image as HTMLImageElement,levels=raw?authored?.map(straightPixels):authored;
+   // The graphics card's copy has the size of the one pixel, so it is given back before the image goes up.
+   if(plain){target.dispose();target.userData.standIn=false;}
+   target.image=image;
    if(levels?.length===Math.log2(image.width)&&levels.every((m,i)=>m.width===image.width>>(i+1)&&m.height===m.width)){
     // Image elements and ImageData are both accepted by texSubImage2D and copyExternalImageToTexture.
     target.mipmaps=[image,...levels] as unknown as T.Texture['mipmaps'];target.generateMipmaps=false;

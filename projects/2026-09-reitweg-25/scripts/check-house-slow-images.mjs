@@ -1,0 +1,21 @@
+// Until a surface's images arrive the model wears plain colors, never black: each texture starts as one pixel.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {build} from 'esbuild';
+globalThis.ImageData??=class{constructor(data,width,height){Object.assign(this,{data,width,height});}};
+const outfile=new URL('../tmp/slow-images-check.mjs',import.meta.url).pathname;
+await build({entryPoints:[new URL('../lib/house-model/surface-materials.ts',import.meta.url).pathname],bundle:true,platform:'node',format:'esm',external:['three','three/*'],outfile,logLevel:'error'});
+const {loadSurfaceTextures}=await import(outfile),T=await import('three');
+T.TextureLoader.prototype.loadAsync=()=>new Promise(()=>{});globalThis.fetch=()=>new Promise(()=>{});
+const textures=loadSurfaceTextures(1024,{capabilities:{getMaxAnisotropy:()=>1}},()=>{});
+for(const name of ['cladding','roof','oak','stone','lawn','deck','linen','plaster','bark']){
+ const {color,normal}=textures.get(name);
+ for(const t of [color,normal])assert(t.image.width===1&&t.userData.standIn&&t.version>0,`${name} starts with a stand-in`);
+ const [r,g,b,a]=color.image.data;assert(Math.min(r,g,b)>25&&a>90,`${name} is not black: ${r} ${g} ${b}`);
+ assert.deepEqual([...normal.image.data],[128,128,255,255]);
+}
+assert(!textures.get('leaves').color.image,'leaves wait for their shapes');
+const source=file=>fs.readFileSync(new URL(`../lib/house-model/${file}`,import.meta.url),'utf8');
+assert(/target\.dispose\(\);target\.userData\.standIn=false/.test(source('surface-materials.ts')),'the one-pixel copy is given back before the image goes up');
+assert.equal(source('photographic-scene.ts').match(/color\.userData\.standIn\|\|normal\.userData\.standIn/g)?.length,2,'the ray tracer waits for the images');
+console.log('Passed: nine surfaces plain and not black while their images load, leaves wait, the ray tracer waits.');
