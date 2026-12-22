@@ -151,7 +151,7 @@ assert(/pace:2/.test(poolCode)&&/const held=\(spare:boolean\)=>spare&&uniforms\.
 // A frame that draws the mirror cost about 3 ms more than one that keeps it (M3 Max, frames timed one by one), and a
 // step of the moving ray trace costs about the same: the trace steps only on the frames between, so both kinds of frame
 // cost the same (two steps there made those the dearer ones). With the pool out of view it steps every frame.
-assert(/if\(held\(spare\)\)\{turn\+\+;return false;\}/.test(poolCode)&&/uniforms\.uMirrorReady\.value=1;return true;/.test(poolCode)&&/const mirrored=mirror\?timed\('mirror',\(\)=>mirror\.render\(low&&!!gpu\)\):undefined;/.test(viewer)&&/if\(traced&&shows&&!\(low&&mirrored\)\)\{const sample=traced\.step\(/.test(viewer),'the moving trace steps between the mirror\'s frames');
+assert(/if\(held\(spare\)\)\{turn\+\+;return false;\}/.test(poolCode)&&/uniforms\.uMirrorReady\.value=1;return true;/.test(poolCode)&&/mirrored=mirror\?timed\('mirror',\(\)=>mirror\.render\(low&&!!gpu\)\):undefined;/.test(viewer)&&/if\(traced&&shows&&!\(low&&mirrored\)\)\{const sample=traced\.step\(/.test(viewer),'the moving trace steps between the mirror\'s frames');
 // The net of light on the pool's floor, as nodes.
 assert(/key:'pool-caustics',[\s\S]*?\},variant:'',nodes:slots=>\{[\s\S]*?fn causticNet\(p:vec2<f32>,t:f32\)->f32/.test(surfaces));
 // Room reflections and the softened sun shadow, as nodes: the rooms' maps as layers read by octahedral direction, and
