@@ -6,6 +6,7 @@ import {MIST,AIR_GLOW} from './mist';
 import {wet} from './surface-materials';
 import {renderAlbedo,SHARP} from './albedo-pass';
 import {CARRY,LAND,LIGHT_CARRY,carryApplies,lightCarried} from './carry';
+import {TRACED} from './carry';
 import {HDR} from './hdr';
 import type {ImageOptions,Post,PostView} from './post';
 
@@ -459,13 +460,14 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
  const separate=kept?undefined:half();
  const traced=(()=>{
   const {Fn,uv,vec2,select,smoothstep}=gpu.tsl,image=texture(settled[0].texture),live=texture(settled[0].texture),surfaces=texture(settled[0].texture);
-  const amount=uniform(0),divided=uniform(0),moved=uniform(0),fogColour=uniform(new T.Color()),fogRange=uniform(new T.Vector2(1e9,1e9));
+  const parkland=uniform(0).onRenderUpdate(()=>TRACED.shown.value),amount=uniform(0),divided=uniform(0),moved=uniform(0),fogColour=uniform(new T.Color()),fogRange=uniform(new T.Vector2(1e9,1e9));
   const drawn=(ratio:boolean)=>quadOf(Fn(()=>{
    const at=uv(),was=live.sample(at).rgb.toVar(),d=distanceAt(at).toVar(),{to,seen}=keptAt(at),from=select(moved.greaterThan(.5),to,at);
    const valid=select(moved.lessThan(.5),1,select(seen,smoothstep(0,LIGHT_CARRY.edge,min(min(to.x,to.y),min(to.x.oneMinus(),to.y.oneMinus()))),0));
+   const home=smoothstep(TRACED.from,TRACED.to,placed.mul(vec4(viewAt(at,d),1)).xz.length()).mul(parkland).oneMinus();
    const light=image.sample(vec2(from.x,from.y.oneMinus())).rgb.mul(mix(vec3(1),max(surfaces.sample(at).rgb,vec3(SHARP.floor)),divided));
    const aired=select(d.greaterThanEqual(LAND),was,shafted(misted(vec4(mix(light,fogColour,smoothstep(fogRange.x,fogRange.y,d)),1))).rgb).toVar();
-   return ratio?vec4(clamp(aired.add(.004).div(was.add(.004)),LIGHT_CARRY.least,LIGHT_CARRY.most),1):vec4(mix(was,aired,amount.mul(valid)),1);
+   return ratio?vec4(mix(vec3(1),clamp(aired.add(.004).div(was.add(.004)),LIGHT_CARRY.least,LIGHT_CARRY.most),home),1):vec4(mix(was,aired,amount.mul(valid).mul(home)),1);
   })());
   return {image,live,surfaces,amount,divided,moved,fogColour,fogRange,get out(){return kept?settled[1]:separate!;},colours:undefined as T.WebGLRenderTarget|undefined,quad:drawn(false),ratio:drawn(true)};
  })();

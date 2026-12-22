@@ -1,10 +1,13 @@
 import * as T from 'three';
 import {random} from './kit';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {plotOutline,sitePoint as s,streetPoint,ROAD_WIDTH,NORTH_TREES,EAST_TREES,TALL_HEDGE,NORTH_HEDGE} from './site-data';
+import {plotOutline,sitePoint as s,streetPoint,ROAD_WIDTH,NORTH_TREES,EAST_TREES,TALL_HEDGE,NORTH_HEDGE,laneSwing,fromLane} from './site-data';
+import {fromPaths,sideRoads} from './lanes';
 import {alpineTerrain} from './alpine-terrain';
 import {buildTrees,buildHedge,foliageMaterials,type TreeSpec} from './foliage';
 import {NEIGHBORS} from './neighbors';
+import {neighborBoundaries} from './neighbor-boundaries';
+import {NEIGHBOR_LOT,neighborLot} from './neighbor-lot';
 import {GARAGE_FRONTAGE,GARAGE,BIN_ROOM,garagePoint} from './front-garage';
 
 /** Photo-led context, not surveyed terrain or a geographic mountain model.
@@ -19,22 +22,25 @@ export function landscapeContext(options:{foliage?:ReturnType<typeof foliageMate
  // Mature broadleaf avenue: irregular spacing and leaning limbs over the lane.
  const roadStart=new T.Vector2(...s(392,203)),roadEnd=new T.Vector2(...s(155,845));
  const axis=roadEnd.clone().sub(roadStart).normalize(),normal=new T.Vector2(axis.y,-axis.x),roadCenter=roadStart.clone().lerp(roadEnd,.5);
+ // No. 27's garden and its court's mouth on the lane stay clear of the trees set by rule.
+ const onLot=(x:number,z:number,by:number)=>[NEIGHBOR_LOT.outline,NEIGHBOR_LOT.forecourt].some((poly,i)=>inside([x,z],poly)||edgeDistance([x,z],poly)<(i?1:by));
  const avenue=new T.Group();avenue.name='mature-roadside-avenue';vegetation.add(avenue);
  for(let i=0;i<24;i++){
   const along=-70+i*6.3+(rand()-.5)*2,side=i%2?-1:1;
-  const q=roadCenter.clone().addScaledVector(axis,along).addScaledVector(normal,side*(4.25+rand()*.6));
+  const q=roadCenter.clone().addScaledVector(axis,along).addScaledVector(normal,side*(4.25+rand()*.6)+laneSwing(along));
   // Keep the recessed gates and their approach clear on the house side.
   if(side===1&&q.y>-10&&q.y<10)continue;
   const h=13+rand()*4,r=4.8+rand()*1.4;
   rand();// keeps the seeded sequence, so woodland positions stay as before
   // On the house side along the front garage's frontage, a tree stands where the bin room goes: shown without it.
   const byGarage=side===1&&q.y>GARAGE_FRONTAGE[0]&&q.y<GARAGE_FRONTAGE[1];
+  if(onLot(q.x-side*.6,q.y,0))continue;
   specs.push({x:q.x-side*.6,z:q.y,r,height:h,seed:11003+i*359,kind:'broadleaf',part:byGarage?'avenue-by-the-garage':undefined});
  }
  avenue.add(buildTrees(specs.splice(0),foliage,'avenue-trees'));
  // A park-edge woodland and a tree belt east of the lot stood here; the trees traced from the aerial photograph
  // (EAST_TREES) replace them, and they stay in the list, marked, only so the wooded edges below keep their places and seeds.
- const trees:{x:number;z:number;h:number;r:number;base:number;conifer:boolean;replaced?:boolean}[]=[];
+ const trees:{x:number;z:number;h:number;r:number;base:number;conifer:boolean;replaced?:boolean;onLot?:boolean}[]=[];
  for(let i=0;i<88;i++){
   const x=65+rand()*70,z=-80+rand()*150;
   if(z>-17&&z<24&&rand()<.79)continue;
@@ -43,12 +49,12 @@ export function landscapeContext(options:{foliage?:ReturnType<typeof foliageMate
  }
  for(let i=0;i<54;i++){const z=-52+i*2.2;if(z>3&&z<12)continue;const x=79+rand()*15;trees.push({x,z,h:8+rand()*6,r:2.9+rand()*1.9,base:-2,conifer:false,replaced:true});if(i%2===0)trees.push({x:x-3,z:z+1,h:4.5+rand()*2,r:2.5+rand(),base:-1.3,conifer:false,replaced:true});}
  // A looser wooded edge outside the west/north garden, never a uniform circular ring.
- for(let i=0;i<38;i++){const along=-63+rand()*126,q=roadCenter.clone().addScaledVector(axis,along).addScaledVector(normal,-(11+rand()*17));trees.push({x:q.x,z:q.y,h:8+rand()*9,r:2.5+rand()*2.5,base:0,conifer:false});}
- // Continue the wooded lane into depth so its setting does not end at the lot.
- for(let i=0;i<65;i++){const along=76+rand()*92,side=i%2?-1:1,q=roadCenter.clone().addScaledVector(axis,along).addScaledVector(normal,side*(5+rand()*22));trees.push({x:q.x,z:q.y,h:10+rand()*10,r:3+rand()*3,base:0,conifer:false});}
+ for(let i=0;i<38;i++){const along=-63+rand()*126,q=roadCenter.clone().addScaledVector(axis,along).addScaledVector(normal,-(11+rand()*17)+laneSwing(along));trees.push({x:q.x,z:q.y,h:8+rand()*9,r:2.5+rand()*2.5,base:0,conifer:false});}
+ // Continue the wooded lane into depth so its setting does not end at the lot, clear of No. 27's garden and court (`onLot`).
+ for(let i=0;i<65;i++){const along=76+rand()*92,side=i%2?-1:1,q=roadCenter.clone().addScaledVector(axis,along).addScaledVector(normal,side*(5+rand()*22)+laneSwing(along));trees.push({x:q.x,z:q.y,h:10+rand()*10,r:3+rand()*3,base:0,conifer:false,onLot:onLot(q.x,q.y,2.5)});}
  const woodland=new T.Group();woodland.name='layered-park-woodland';vegetation.add(woodland);
  // Distant woodland uses large, sparse cards; lighter presets keep a deterministic share.
- trees.forEach((tree,i)=>{if(tree.replaced||((i*2654435761)>>>0)/4294967296>=density)return;specs.push({x:tree.x,z:tree.z,r:tree.r,height:tree.h,base:tree.base,seed:17013+i*31,kind:tree.conifer?'pine':'broadleaf',far:true});});
+ trees.forEach((tree,i)=>{if(tree.replaced||tree.onLot||((i*2654435761)>>>0)/4294967296>=density)return;specs.push({x:tree.x,z:tree.z,r:tree.r,height:tree.h,base:tree.base,seed:17013+i*31,kind:tree.conifer?'pine':'broadleaf',far:true});});
  woodland.add(buildTrees(specs.splice(0),foliage,'woodland-trees'));
  // Trees traced from the aerial photograph: north of the boundary round Nos. 21 and 23, and east of the lot, each on
  // the ground as it falls away east (the surrounding ground's slope, viewer.ts).
@@ -68,22 +74,24 @@ export function landscapeContext(options:{foliage?:ReturnType<typeof foliageMate
   const under=near.some(([tx,tz,,r])=>Math.hypot(x-tx,z-tz)<r*.7);if(roll>.88)continue;
   const shrub=roll<(under?.5:.3),height=shrub?3+size*3:under?8+size*5:10+size*6,r=shrub?2+shade*1.5:3+shade*2;
   if(inside([x,z],plotOutline)||edgeDistance([x,z],plotOutline)<r+.5)continue;
-  if(houses.some(poly=>inside([x,z],poly)||edgeDistance([x,z],poly)<r+1.5))continue;
+  if(houses.some(poly=>inside([x,z],poly)||edgeDistance([x,z],poly)<r+1.5)||fromLane([x,z])<ROAD_WIDTH/2+1.2||fromPaths(x,z)<1.2)continue;
   if(((placed++*2654435761)>>>0)/4294967296>=density)continue;
   specs.push({x,z,r,height,seed:41017+Math.round(gx*7+gz*13),kind:'woodland',far:true,base:ground(x)});
  }
  const understory=new T.Group();understory.name='woodland-understory';vegetation.add(understory);
  understory.add(buildTrees(specs.splice(0),foliage,'woodland-understory-trees'));
  // The woodland floor in the canopy's shade, not mown lawn: darkest under the middle of each crown, and sunk out of
- // sight where a crown reaches over the garden. Toward its rim it takes the meadow's own colour (the lawn's average,
+ // sight where a crown reaches over the garden or the lane. Toward its rim it takes the meadow's own colour (the lawn's average,
  // surface-materials.ts), so that it ends in grass, not in a line; where crowns meet, the nearer trunk decides.
  const deep=new T.Color('#1d2615'),litter=new T.Color('#33401f'),meadowGreen=new T.Color(.133,.281,.034);
  const floor=mergeGeometries(stand.map(([x,z,,r])=>{const disc=new T.RingGeometry(0,r+1,24,6).rotateX(-Math.PI/2).translate(x,0,z),p=disc.attributes.position,colors:number[]=[];
-  for(let i=0;i<p.count;i++){const at:[number,number]=[p.getX(i),p.getZ(i)],garden=inside(at,plotOutline)||edgeDistance(at,plotOutline)<.7;
+  for(let i=0;i<p.count;i++){const at:[number,number]=[p.getX(i),p.getZ(i)],garden=inside(at,plotOutline)||edgeDistance(at,plotOutline)<.7||fromLane(at)<ROAD_WIDTH/2+1.4;
    p.setY(i,ground(at[0])-(garden?.5:.012));const t=Math.min(...stand.map(([x2,z2,,r2])=>Math.hypot(at[0]-x2,at[1]-z2)/(r2+1)));colors.push(...deep.clone().lerp(litter,Math.min(1,t/.6)).lerp(meadowGreen,T.MathUtils.smoothstep(t,.55,1)).toArray());}
   disc.setAttribute('color',new T.Float32BufferAttribute(colors,3));disc.deleteAttribute('uv');return disc;}))!;
  floor.computeVertexNormals();
  const shade=new T.Mesh(floor,new T.MeshStandardMaterial({vertexColors:true,roughness:1,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));shade.name='woodland-floor';shade.receiveShadow=true;understory.add(shade);
+ vegetation.add(neighborBoundaries(foliage),neighborLot(foliage));
+ group.add(sideRoads(ground));
  // Distant terrain has sloping faces and atmospheric depth, not silhouette cards.
  group.add(alpineTerrain());
  // Meadow verges run beside the lane, clear of the cobbled inset and gates.

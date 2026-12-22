@@ -36,26 +36,42 @@ export const plotOutline:Point[] = [[441,220],[1717,417],[1599,1016],[199,849],[
 /** The lane past the plot's west side. Its axis is the line the roadside avenue, verges and lamps are set out from (a
  * straight line from the grounds plan). The asphalt, ROAD_WIDTH wide, does not run straight along it: its east edge
  * follows the plot's road line 0.3 m out, past the hedges and across the walled notch's mouth (owner's photos, Dec 2026:
- * a thin verge between the asphalt and the hedges, the notch's cobbles out to the asphalt). It bends by under 10° at the
- * corners, and beyond the plot it holds its offset for 15 m, then eases back onto the axis over 30 m. */
+ * a thin verge between the asphalt and the hedges, the notch's cobbles out to the asphalt), bending by under 10° at the
+ * corners. Beyond the plot it follows the lane as mapped (MAPPED_LANE). */
 export const ROAD_WIDTH=4;
+/** How far each way (m) the model's own level ground reaches before the country's begins (open-country.ts). */
+export const COUNTRY_EDGE=165;
 const roadA=sitePoint(392,203),roadB=sitePoint(155,845),roadLength=Math.hypot(roadB[0]-roadA[0],roadB[1]-roadA[1]);
 export const ROAD_AXIS:Point=[(roadB[0]-roadA[0])/roadLength,(roadB[1]-roadA[1])/roadLength];
 /** Across the axis, toward the plot. */
 export const ROAD_NORMAL:Point=[ROAD_AXIS[1],-ROAD_AXIS[0]];
 export const ROAD_CENTER:Point=[(roadA[0]+roadB[0])/2,(roadA[1]+roadB[1])/2];
-const roadBends=([[441,220],[336,399],[246,626],[199,849]] as const).map(([x,z]):[number,number]=>{const [px,pz]=sitePoint(x,z),dx=px-ROAD_CENTER[0],dz=pz-ROAD_CENTER[1];
- return [dx*ROAD_AXIS[0]+dz*ROAD_AXIS[1],dx*ROAD_NORMAL[0]+dz*ROAD_NORMAL[1]-.3-ROAD_WIDTH/2];});
-/** The asphalt's centre line: its offset across the axis (toward the plot) at `along` metres along the axis. */
+/** The lane's centre line beyond the plot, north then south, from OpenStreetMap (by way of Overture Maps, release
+ * 2026-12-16), in the model's frame by the turn and shift that place the neighbors' buildings (neighbors.json, `fit`). It
+ * lies within 1 m of the photographs' road line at the plot's south-west corner; at the north-west corner, 3 m west. */
+export const MAPPED_LANE:{north:Point[];south:Point[]}={north:[[-18.9,-178.4],[-16.6,-130.2],[-9.3,-74.1],[-14.7,-53]],south:[[-48.05,46],[-48.9,64.3],[-44.8,149.1],[-38.3,199.6]]};
+const onRoad=([x,z]:Point):[number,number]=>{const dx=x-ROAD_CENTER[0],dz=z-ROAD_CENTER[1];return [dx*ROAD_AXIS[0]+dz*ROAD_AXIS[1],dx*ROAD_NORMAL[0]+dz*ROAD_NORMAL[1]];};
+const plotBends=([[441,220],[336,399],[246,626],[199,849]] as const).map(([x,z]):[number,number]=>{const [along,across]=onRoad(sitePoint(x,z));return [along,across-.3-ROAD_WIDTH/2];});
+const roadBends=[...MAPPED_LANE.north.map(onRoad),...plotBends,...MAPPED_LANE.south.map(onRoad)];
+/** The plot's stretch of the lane, in metres along the axis: its north-west and south-west corners. */
+export const PLOT_ROAD=[plotBends[0][0],plotBends[3][0]] as const;
+const bentOffset=(along:number)=>{
+ for(let i=1;i<roadBends.length;i++)if(along<=roadBends[i][0]||i===roadBends.length-1){const [a0,o0]=roadBends[i-1],[a1,o1]=roadBends[i];return o0+(o1-o0)*Math.min(1,Math.max(0,(along-a0)/(a1-a0)));}
+ return 0;};
+/** The asphalt's centre line: its offset across the axis (toward the plot) at `along` metres along the axis. Beyond the
+ * plot its bends are rounded over up to 24 m. */
 export const roadOffset=(along:number)=>{
- const first=roadBends[0],last=roadBends[roadBends.length-1];
- const ease=(beyond:number,held:number)=>held*(1-Math.min(1,Math.max(0,(beyond-15)/30))**2*(3-2*Math.min(1,Math.max(0,(beyond-15)/30))));
- if(along<=first[0])return ease(first[0]-along,first[1]);
- if(along>=last[0])return ease(along-last[0],last[1]);
- for(let i=1;i<roadBends.length;i++)if(along<=roadBends[i][0]){const [a0,o0]=roadBends[i-1],[a1,o1]=roadBends[i];return o0+(o1-o0)*(along-a0)/(a1-a0);}
- return last[1];};
+ const reach=Math.min(12,Math.max(0,PLOT_ROAD[0]-along,along-PLOT_ROAD[1]));if(!reach)return bentOffset(along);
+ let sum=0;for(let i=-6;i<=6;i++)sum+=bentOffset(along+reach*i/6);return sum/13;};
+/** How far the lane has swung from the axis since it left the plot: what stands along it beyond the plot moves with it. */
+export const laneSwing=(along:number)=>roadOffset(along)-roadOffset(Math.min(PLOT_ROAD[1],Math.max(PLOT_ROAD[0],along)));
+/** Beyond the plot the lane runs at up to 25° to the axis: what a metre square to the lane measures along the axis's normal. */
+const slant=(along:number)=>along<PLOT_ROAD[0]||along>PLOT_ROAD[1]?Math.hypot(1,(roadOffset(along+3)-roadOffset(along-3))/6):1;
+/** How far a point lies from the asphalt's centre line (m). */
+export const fromLane=(p:Point)=>{const [along,across]=onRoad(p);return Math.abs(across-roadOffset(along))/slant(along);};
 /** A point `across` metres from the asphalt's centre line (toward the plot), `along` metres along the axis. */
-export const streetPoint=(along:number,across=0):Point=>{const n=roadOffset(along)+across;return [ROAD_CENTER[0]+ROAD_AXIS[0]*along+ROAD_NORMAL[0]*n,ROAD_CENTER[1]+ROAD_AXIS[1]*along+ROAD_NORMAL[1]*n];};
+export const streetPoint=(along:number,across=0):Point=>{const n=roadOffset(along)+across*slant(along);
+ return [ROAD_CENTER[0]+ROAD_AXIS[0]*along+ROAD_NORMAL[0]*n,ROAD_CENTER[1]+ROAD_AXIS[1]*along+ROAD_NORMAL[1]*n];};
 /** The north boundary hedge stands taller from the arrival wall to the main house's north gable (owner photographs and
  * aerial photograph): its height (m) as far east as x = until (world m), the gable's west end. */
 export const TALL_HEDGE={until:-6.1,height:3.2};
@@ -63,31 +79,42 @@ export const TALL_HEDGE={until:-6.1,height:3.2};
  * north-west corner (against the fence at the north-east corner), the east meadow and the east terrace (cameras fitted to
  * the main house), against the neighbors' buildings behind it. */
 export const NORTH_HEDGE=1.9;
+/** The neighbors' boundaries where photographs show them; nothing stands where none does. Along the lane, in metres from
+ * the plot's corner (from the owner's photographs down the lane both ways, sized on No. 27's surveyed buildings, a 1.8 m
+ * hedge and the camera's height, to about 2 m). `across`: from the asphalt's centre line.
+ * No. 27, south of the plot: the hedge goes on from ours, taller, behind a wire fence, to the drive; beyond the drive
+ * another, taller still. No. 21, north of it: shrubs, then a wire fence in front of them as far as the bend. */
+export const NEIGHBOR_LANE={across:3.1,
+ south:{hedges:[{from:.5,to:9.6,height:2.45,width:1.2},{from:16,to:24.5,height:3.4,width:1.6}],fence:[.5,9.6]},
+ north:{shrubs:[1.5,17],fence:[17,37]}} as const;
+/** No. 27's shrubs round the plot's south-east corner: [x, z, crown radius, height], placed from the owner's aerial
+ * photograph (Dec 2026), as tall as the photographs from the east roof window and the meadow show them over the hedge. */
+export const CORNER_SHRUBS:[number,number,number,number][]=[[50.8,28.6,1.5,2.4],[47,37,1.9,3],[46.4,40.6,1.8,3],[43.4,35.4,1.8,2.8],[40.7,37.7,1.6,2.6],[37.9,40.5,1.9,2.4]];
 /** Trees traced from the owner's aerial photograph (north up, calibrated on the house and the neighbours' surveyed
  * buildings to about 2 m): [x, z, height, crown radius, kind], world metres. Heights from the owner's photographs: from
  * the east roof window the canopy's skyline caps each tree in view (camera fitted to the neighbours' buildings, the roof
  * verge and the north hedge to 8 px). Kinds as photographed: broadleaves grown in a wood, a silver birch, spruces.
  * North of the boundary: a spruce in No. 21's garden behind the main house's north gable, and the wood round and behind
- * Nos. 21 and 23; the silver birch behind No. 23's west end, under the wood's canopy from above, is placed from the roof
+ * Nos. 21 and 23, two of its trees set 3 m west of their crowns' middles so that their trunks stand beside the lane; the silver birch behind No. 23's west end, under the wood's canopy from above, is placed from the roof
  * window photograph (its bearing and height, at the house it stands behind). */
 export const NORTH_TREES:[number,number,number,number,StandKind][]=[
- [-3,-31,26,3,'spruce'],[18.5,-52,18,4.5,'woodland'],[20.5,-66.5,23.5,6.5,'woodland'],[7.5,-73.5,23,7.5,'woodland'],[-7,-74,26,8,'woodland'],
- [-17,-51,24,6.5,'woodland'],[-23,-38,22,6,'woodland'],[27.5,-65.5,23.5,6,'woodland'],[52.5,-72,24.5,8.5,'woodland'],[67,-57.5,26,9.5,'woodland'],[63.5,-40.5,23.5,7.5,'woodland'],
+ [-3,-31,26,3,'spruce'],[18.5,-52,18,4.5,'woodland'],[20.5,-66.5,23.5,6.5,'woodland'],[7.5,-76,23,7.5,'woodland'],[-4.5,-78,26,8,'woodland'],
+ [-19.8,-52.2,24,6.5,'woodland'],[-25.8,-39.4,22,6,'woodland'],[27.5,-65.5,23.5,6,'woodland'],[52.5,-72,24.5,8.5,'woodland'],[67,-57.5,26,9.5,'woodland'],[63.5,-40.5,23.5,7.5,'woodland'],
  [28,-50.5,18.5,6,'birch'],
 ];
 /** East of the garden: a dense wood beyond the north-east corner that ends about halfway down the east hedge, with a
- * silver birch at its foot; a large broadleaf and a few small spruces in the pasture; a clump beyond the south-east
- * corner. */
+ * silver birch at its foot; a large broadleaf and a few small spruces in the pasture; and along No. 27's
+ * edge three round trees standing alone (aerial photograph of Dec 2026). */
 export const EAST_TREES:[number,number,number,number,StandKind][]=[
  [55.5,-30,20.5,7.5,'woodland'],[68,-33,23.5,8.5,'woodland'],[79.5,-37.5,22,7.5,'woodland'],[61.5,-16,20,8,'woodland'],[75.5,-17,23,8.5,'woodland'],[85,-25,21,6,'woodland'],
  [69,-2.5,19,6.5,'woodland'],[59,1.5,19,5.5,'birch'],[54.5,7,14,3.5,'woodland'],[74,6,18,5.5,'woodland'],
  [102,-17.5,25,10.5,'woodland'],[125,-16.5,20,7.5,'woodland'],[101.5,-58.5,10,3,'spruce'],[116,-52,10,3,'spruce'],[108.5,-36.5,11,3.5,'woodland'],
- [49.5,51.5,14,7.5,'woodland'],[53,66,16,8.5,'woodland'],[48.5,84.5,13,6,'woodland'],
+ [50.7,56.1,14,6.4,'woodland'],[50.2,88.6,13,6,'woodland'],[49.2,148.4,11,5,'woodland'],
 ];
-/** Two small trees in the east meadow (aerial photograph), in site-plan units as treePositions: [x, z, radius, height,
- * kind]. The southern one is a bushy pine about 4 m tall, needled nearly to the grass, beside a boulder and a timber deck
+/** Two trees in the east meadow (aerial photograph), in site-plan units as treePositions: [x, z, radius, height,
+ * kind]. The northern one stands beside the mown path, its crown over it. The southern one is a bushy pine about 4 m tall, needled nearly to the grass, beside a boulder and a timber deck
  * (the owner's photograph from the meadow's north end). */
-export const MEADOW_TREES:[number,number,number,number,TreeKind?][]=[[1455,554,2,5],[1497,794,1.6,4.1,'mugo']];
+export const MEADOW_TREES:[number,number,number,number,TreeKind?][]=[[1450,625,2.9,5.6],[1497,794,1.6,4.1,'mugo']];
 /** Garden trees from the grounds plan, in site-plan units: [x, z, crown radius, height?, kind?, tint?, lean?]. Round the
  * main house they stand where the owner's photographs and the aerial photograph put them (cameras fitted to the house,
  * crossed bearings from two photographs, to about 1 m), as tall as photographed: a cherry about 1.8 m off the north

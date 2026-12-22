@@ -17,6 +17,8 @@ export type TierSettings={
  sunBounce:number;trees:TreeStyle;
  /** Path-traces the viewport while the camera rests. */
  liveTrace:boolean;
+ /** Bernrieder Park, from the garden to the lake (park.ts). */
+ park:boolean;
  /** A camera's behaviour: metered exposure, depth of field at eye level, sun shafts and film grain (lens.ts). */
  lens:boolean;
  /** Ray-marched cumulus with shadows on the ground (clouds.ts). */
@@ -57,17 +59,17 @@ export type TierSettings={
  cars:'modelled'|'none';
 };
 export const tiers:Record<Quality,TierSettings>={
- extreme:{quality:'extreme',bounces:4,steerMotion:true,roomProbes:true,pixelRatio:3,samples:4,shadowSize:4096,ao:true,bloom:true,refineFrames:32,textureSize:1024,farWoodland:1,grass:true,skyBake:true,photographic:true,sunBounce:32,trees:'leaves',liveTrace:true,lens:true,clouds:true,poolMirror:true,scanned:true,mist:true,weathered:true,wetMirror:true,temporal:true,lampGlow:true,relief:true,leafDetail:true,living:true,lightCarry:true,crisp:true,softShadows:true,hdr:true,motionScale:.7,cars:'modelled'},
- detailed:{quality:'detailed',bounces:4,steerMotion:false,roomProbes:false,pixelRatio:2,samples:4,shadowSize:4096,ao:true,bloom:true,refineFrames:24,textureSize:1024,farWoodland:1,grass:true,skyBake:true,photographic:true,sunBounce:32,trees:'leaves',liveTrace:false,lens:false,clouds:true,poolMirror:false,scanned:false,mist:true,weathered:false,wetMirror:false,temporal:false,lampGlow:false,relief:false,leafDetail:false,living:false,lightCarry:false,crisp:false,softShadows:false,hdr:false,motionScale:.7,cars:'modelled'},
- balanced:{quality:'balanced',bounces:4,steerMotion:false,roomProbes:false,pixelRatio:1.5,samples:2,shadowSize:2048,ao:true,bloom:false,refineFrames:8,textureSize:512,farWoodland:.45,grass:false,skyBake:true,photographic:false,sunBounce:24,trees:'hybrid',liveTrace:false,lens:false,clouds:false,poolMirror:false,scanned:false,mist:false,weathered:false,wetMirror:false,temporal:false,lampGlow:false,relief:false,leafDetail:false,living:false,lightCarry:false,crisp:false,softShadows:false,hdr:false,motionScale:1,cars:'none'},
- model:{quality:'model',bounces:1,steerMotion:false,roomProbes:false,pixelRatio:1.75,samples:4,shadowSize:2048,ao:false,bloom:false,refineFrames:0,textureSize:512,farWoodland:0,grass:false,skyBake:false,photographic:false,sunBounce:0,trees:'hybrid',liveTrace:false,lens:false,clouds:false,poolMirror:false,scanned:false,mist:false,weathered:false,wetMirror:false,temporal:false,lampGlow:false,relief:false,leafDetail:false,living:false,lightCarry:false,crisp:false,softShadows:false,hdr:false,motionScale:1,cars:'none'},
+ extreme:{quality:'extreme',park:true,bounces:4,steerMotion:true,roomProbes:true,pixelRatio:3,samples:4,shadowSize:4096,ao:true,bloom:true,refineFrames:32,textureSize:1024,farWoodland:1,grass:true,skyBake:true,photographic:true,sunBounce:32,trees:'leaves',liveTrace:true,lens:true,clouds:true,poolMirror:true,scanned:true,mist:true,weathered:true,wetMirror:true,temporal:true,lampGlow:true,relief:true,leafDetail:true,living:true,lightCarry:true,crisp:true,softShadows:true,hdr:true,motionScale:.7,cars:'modelled'},
+ detailed:{quality:'detailed',park:true,bounces:4,steerMotion:false,roomProbes:false,pixelRatio:2,samples:4,shadowSize:4096,ao:true,bloom:true,refineFrames:24,textureSize:1024,farWoodland:1,grass:true,skyBake:true,photographic:true,sunBounce:32,trees:'leaves',liveTrace:false,lens:false,clouds:true,poolMirror:false,scanned:false,mist:true,weathered:false,wetMirror:false,temporal:false,lampGlow:false,relief:false,leafDetail:false,living:false,lightCarry:false,crisp:false,softShadows:false,hdr:false,motionScale:.7,cars:'modelled'},
+ balanced:{quality:'balanced',park:false,bounces:4,steerMotion:false,roomProbes:false,pixelRatio:1.5,samples:2,shadowSize:2048,ao:true,bloom:false,refineFrames:8,textureSize:512,farWoodland:.45,grass:false,skyBake:true,photographic:false,sunBounce:24,trees:'hybrid',liveTrace:false,lens:false,clouds:false,poolMirror:false,scanned:false,mist:false,weathered:false,wetMirror:false,temporal:false,lampGlow:false,relief:false,leafDetail:false,living:false,lightCarry:false,crisp:false,softShadows:false,hdr:false,motionScale:1,cars:'none'},
+ model:{quality:'model',park:false,bounces:1,steerMotion:false,roomProbes:false,pixelRatio:1.75,samples:4,shadowSize:2048,ao:false,bloom:false,refineFrames:0,textureSize:512,farWoodland:0,grass:false,skyBake:false,photographic:false,sunBounce:0,trees:'hybrid',liveTrace:false,lens:false,clouds:false,poolMirror:false,scanned:false,mist:false,weathered:false,wetMirror:false,temporal:false,lampGlow:false,relief:false,leafDetail:false,living:false,lightCarry:false,crisp:false,softShadows:false,hdr:false,motionScale:1,cars:'none'},
 };
 /** Extreme on a phone, for someone who asked for it past the menu's warning: Extreme's scene, lens, weather and
  * surfaces, at what a phone's graphics memory holds. No path tracing, room reflections or mirroring wet ground, twice the screen's points at
  * most, Detailed-on-a-phone's shadow map and multisampling, and half the refining frames. */
-export const PHONE_EXTREME={pixelRatio:2,shadowSize:2048,samples:2,refineFrames:16,liveTrace:false,roomProbes:false,wetMirror:false,temporal:false,lampGlow:false,relief:false,leafDetail:false,living:false,lightCarry:false,crisp:false,softShadows:false,hdr:false,motionScale:.6} as const;
+export const PHONE_EXTREME={park:false,pixelRatio:2,shadowSize:2048,samples:2,refineFrames:16,liveTrace:false,roomProbes:false,wetMirror:false,temporal:false,lampGlow:false,relief:false,leafDetail:false,living:false,lightCarry:false,crisp:false,softShadows:false,hdr:false,motionScale:.6} as const;
 /** The settings a viewer runs with. Detailed on a phone keeps the scene, materials and light, but fits a phone
- * browser's graphics memory: a 2048 shadow map and 2× multisampling need about 160 MB less at phone size. Extreme is
+ * browser's graphics memory: a 2048 shadow map and 2× multisampling need about 160 MB less at phone size, and the park is left out. Extreme is
  * for a computer's graphics card; a phone given it runs Detailed, unless its user chose it past the warning
  * (`extremeOnPhone`, PHONE_EXTREME). */
 /** Extreme is drawn by the WebGPU renderer only; a browser without it gets Detailed. Parts of Extreme that wait: `&try=crisp`
@@ -81,7 +83,7 @@ export const lacking=(tier:TierSettings,without:string[]=[]):TierSettings=>({...
 export const forWebGPU=(tier:TierSettings,tried:string[]=[],without:string[]=[]):TierSettings=>lacking({...tier,...Object.fromEntries(WEBGPU_PENDING.filter(k=>!tried.includes(k)).map(k=>[k,false])),...(tier.quality==='extreme'?{samples:Math.min(tier.samples,2)}:{})},without);
 export function tierFor(quality:Quality,phone=isPhone(),extremeOnPhone=false):TierSettings{
  if(phone&&quality==='extreme'&&extremeOnPhone)return {...tiers.extreme,...PHONE_EXTREME};
- if(phone&&(quality==='detailed'||quality==='extreme'))return {...tiers.detailed,shadowSize:2048,samples:2,clouds:false,mist:false};
+ if(phone&&(quality==='detailed'||quality==='extreme'))return {...tiers.detailed,park:false,shadowSize:2048,samples:2,clouds:false,mist:false};
  return tiers[quality];
 }
 export function isPhone(){

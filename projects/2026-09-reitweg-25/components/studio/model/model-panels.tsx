@@ -9,14 +9,15 @@ import {sheets,mapMarkers,sheetOf,wholeViews,type Sheet} from '@/lib/house-model
 import {localClock,scenes} from '@/lib/house-model/scenes';
 import {sunDayEvents,clockLabel,studyDate,sunStudyReading} from '@/lib/house-model/sun-position';
 import type {Quality} from '@/lib/house-model/device-tier';
+import {parkPlaces,type ParkPlace} from '@/lib/house-model/park-places';
 import {PHOTO_LIMIT} from '@/lib/house-model/photo-size';
 
 export const floors:{id:Level;label:string;short:string}[]=[{id:'exterior',label:'Whole house',short:'House'},{id:'ground',label:'Ground floor',short:'Ground'},{id:'upper',label:'Upper floor',short:'Upper'},{id:'basement',label:'Basement',short:'Basement'}];
-export type ViewKey=Viewpoint|Place|`room:${string}`;
+export type ViewKey=Viewpoint|Place|'spot'|`room:${string}`|`park:${ParkPlace}`;
 const FLOOR_TABS:[Level,Sheet|undefined,string][]=[['exterior','grounds','Outside'],['ground','ground','Ground'],['upper','upper','Upper'],['basement',undefined,'Basement']];
 /** Where to go: one map a floor, with a pin for each place. A pin flies there and closes the panel; the button under the
  * map opens that floor from above. The basement has no map, so its rooms are a list. */
-export function RoomsPanel({level,view,onView,onLevel}:{level:Level;view:ViewKey|null;onView:(v:ViewKey)=>void;onLevel:(l:Level)=>void}){
+export function RoomsPanel({level,view,park,onView,onLevel}:{level:Level;/** Whether the park is drawn. */park:boolean;view:ViewKey|null;onView:(v:ViewKey)=>void;onLevel:(l:Level)=>void}){
  const here=view&&sheetOf(view),[floor,setFloor]=useState<Level>(()=>here?FLOOR_TABS.find(t=>t[1]===here)![0]:level);
  const sheet=FLOOR_TABS.find(t=>t[0]===floor)![1];
  return <div className="model-panel-body">
@@ -25,6 +26,7 @@ export function RoomsPanel({level,view,onView,onLevel}:{level:Level;view:ViewKey
    <button key={r.id} aria-pressed={view===`room:${r.id}`} onClick={()=>{onLevel(floor);onView(`room:${r.id}`);}}>{r.label.replace(/^.*· /,'').replace(/^./,c=>c.toUpperCase())}<ChevronRight size={16} aria-hidden/></button>)}</div>}
   <div className="model-buttons">{floor==='exterior'?wholeViews.map(id=><button key={id} aria-pressed={level==='exterior'&&view===id} onClick={()=>{if(level!=='exterior')onLevel('exterior');onView(id);}}>{viewpoints[id].label}</button>)
    :<button aria-pressed={level===floor&&view==='top'} onClick={()=>onLevel(floor)}>Whole {floor==='basement'?'basement':`${floor} floor`} from above</button>}</div>
+  {floor==='exterior'&&park&&<><h3>Bernried Park</h3><div className="model-buttons">{(Object.keys(parkPlaces) as ParkPlace[]).map(id=><button key={id} aria-pressed={view===`park:${id}`} onClick={()=>{if(level!=='exterior')onLevel('exterior');onView(`park:${id}`);}}>{parkPlaces[id].label}</button>)}</div></>}
  </div>;
 }
 
@@ -99,6 +101,8 @@ export type MoreActions={
  neighbors:boolean;onNeighbors:(on:boolean)=>void;
  /** Whether the two figures wander the house and grounds (Sims Mode). */
  sims:boolean;onSims:(on:boolean)=>void;
+ /** Whether the map in the corner is shown. */
+ map:boolean;onMap:(on:boolean)=>void;
  /** Offered with Extreme on a computer. */
  smooth?:boolean;onSmooth?:(on:boolean)=>void;
 };
@@ -124,7 +128,8 @@ export function MorePanel(p:MoreActions){
   {study('Heating and cooling','Systems hidden in the house',p.onCooling)}
   {study('Inspection','Findings and photographs',p.onInspect)}
   <h3>Settings</h3>
-  <Switch on={p.neighbors} label="Neighbors’ houses" onChange={p.onNeighbors}/>
+  <Switch on={p.map} label="Map" note="Where you are in the house, garden and park" onChange={p.onMap}/>
+  <Switch on={p.neighbors} label="Northern neighbors’ houses" onChange={p.onNeighbors}/>
   {realistic&&<Switch on={p.air.breeze} label="Breeze" onChange={p.onBreeze}/>}
   {p.onSmooth&&<Switch on={!!p.smooth} label="Smooth motion" note="Softer while turning, sharp at rest" onChange={p.onSmooth}/>}
   <div className="model-label"><span>Picture quality</span></div>

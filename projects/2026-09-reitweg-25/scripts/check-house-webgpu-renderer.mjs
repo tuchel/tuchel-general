@@ -98,7 +98,7 @@ const alps=fs.readFileSync('lib/house-model/alpine-terrain.ts','utf8');
 assert(/output\?:\(colour:any\)=>any/.test(features)&&/outputNode:slots\.output\?slots\.output\(tsl\.output\):null/.test(features));
 assert(/nodes:slots=>\{[\s\S]*?slots\.position=[^\n]*attribute\('panoramaLift','float'\)/.test(alps));
 // The WebGPU renderer calls onBeforeRender inside its shadow pass too: every tree still casts there.
-assert(/let casting=false;[\s\S]{0,120}mesh\.onBeforeRender=\(\)=>\{mesh\.count=casting\?total:mesh\.userData\.drawn as number;\};[\s\S]{0,160}mesh\.onAfterShadow=\(\)=>\{casting=false;\};/.test(foliage));
+assert(/mesh\.userData\.instances=total;[^\n]*\n let casting=false;[\s\S]{0,120}mesh\.onBeforeRender=\(\)=>\{mesh\.count=casting\?mesh\.userData\.instances as number:mesh\.userData\.drawn as number;\};[\s\S]{0,160}mesh\.onAfterShadow=\(\)=>\{casting=false;\};/.test(foliage));
 // A cutout's shadow is cut by its colour node's alpha once, not by the texture's alpha as well.
 assert(/r\._getShadowNodes=m=>\{const map=m\.map;if\(!m\.colorNode\|\|!map\)return nodes\(m\);m\.map=null;try\{return nodes\(m\);\}finally\{m\.map=map;\}\};/.test(viewer));
 // Lying snow: the same cover as nodes, laid over the vertices' and instances' tints, with the pool frozen.

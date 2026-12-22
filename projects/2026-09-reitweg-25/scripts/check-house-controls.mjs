@@ -6,9 +6,9 @@ await build({entryPoints:['components/studio/model/model-panels.tsx'],outfile:'t
 const {MorePanel}=await import('../tmp/controls.mjs');
 for(const quality of ['model','balanced','detailed','extreme']){
  for(const on of [true,false]){
-  const extreme=quality==='extreme',html=renderToStaticMarkup(createElement(MorePanel,{quality,computer:true,air:{},neighbors:on,sims:on,smooth:on,onSmooth:extreme?()=>{}:undefined}));
+  const extreme=quality==='extreme',html=renderToStaticMarkup(createElement(MorePanel,{quality,computer:true,air:{},neighbors:on,sims:on,map:on,smooth:on,onSmooth:extreme?()=>{}:undefined}));
   const buttons=html.match(/<button\b.*?<\/button>/g);
-  for(const label of ['Neighbors’ houses','People','Smooth motion']){
+  for(const label of ['Northern neighbors’ houses','People','Map','Smooth motion']){
    const toggle=buttons.find(b=>b.includes('>'+label));
    if(!extreme&&label==='Smooth motion')assert(!toggle);
    else assert(toggle?.includes('aria-checked="'+on+'"'),quality+' '+label);

@@ -2,7 +2,8 @@ import * as T from 'three';
 import {kit,random,type Material} from './kit';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {passable} from './walk';
-import {sitePoint as s,streetPoint,ROAD_WIDTH,ROAD_AXIS,ROAD_CENTER} from './site-data';
+import {ASPHALT,dressAsphalt} from './lanes';
+import {COUNTRY_EDGE,sitePoint as s,streetPoint,ROAD_WIDTH,ROAD_AXIS,ROAD_CENTER} from './site-data';
 
 /** The proposed boundary's language, the house's: upright slats in the main house's cladding colour and finish, both
  * faces, over a dark backing, under a slim dark cap. `boards` fills `lo`–`hi` along a group's x axis, `z` off its line,
@@ -28,8 +29,8 @@ export function timberBoards(material:Material,metal=material('#727970','#343d38
 export function buildFrontWall(material:Material,renovated=false){
  const group=new T.Group();group.name=renovated?'proposed-timber-roadside-wall':'existing-roadside-wall';
  const lane=new T.Group();lane.name=(renovated?'proposed':'existing')+'-wall-on-the-road-line';lane.userData.replacedBy='garage';group.add(lane);
- const render=material('#dedcd2','#d7d2bc'),cap=material('#aaa99f','#686b65'),metal=material('#727970','#343d38'),road=material('#aaa99f','#737264');
- const grain=new Uint8Array(128*128*4);const rand=random(433);for(let i=0;i<128*128;i++){const v=210+Math.round(rand()*45);grain.set([v,v,v,255],i*4);}const asphalt=new T.DataTexture(grain,128,128);asphalt.colorSpace=T.SRGBColorSpace;asphalt.wrapS=asphalt.wrapT=T.RepeatWrapping;asphalt.repeat.set(240,4);asphalt.magFilter=T.LinearFilter;asphalt.minFilter=T.LinearMipmapLinearFilter;asphalt.generateMipmaps=true;asphalt.needsUpdate=true;road.map=asphalt;road.bumpMap=asphalt;road.bumpScale=.006;
+ const render=material('#dedcd2','#d7d2bc'),cap=material('#aaa99f','#686b65'),metal=material('#727970','#343d38'),road=material('#aaa99f',ASPHALT);
+ dressAsphalt(road);
  const {boards,box}=timberBoards(material,metal);
  const run=(start:[number,number],end:[number,number],parent=group,height=1.25)=>{const a=s(...start),b=s(...end),len=Math.hypot(b[0]-a[0],b[1]-a[1]);const g=new T.Group();g.position.set(a[0],0,a[1]);g.rotation.y=-Math.atan2(b[1]-a[1],b[0]-a[0]);parent.add(g);if(renovated){boards(g,0,len);return g;}box(g,len/2,0,0,len,.18,.3,cap);box(g,len/2,.18,0,len,height-.18,.26,render);box(g,len/2,height,0,len+.04,.045,.33,cap);return g;};
  // North and south of the notch the road line is hedged (boundaryHedge), not walled; the wall wraps the notch alone.
@@ -45,10 +46,10 @@ export function buildFrontWall(material:Material,renovated=false){
  box(g,2.98,.88,-.16,.31,.36,.06,metal); // inset mailbox/intercom, facing the road
  run([346,610],[246,626],lane);
  // Road and cobbled approach, just outside the source-plan boundary.
- // The asphalt follows the road line (site-data: streetPoint), over the stretch the plan's straight strip covered.
- {const ends=[s(995,-1430),s(-451,2487)].map(([x,z])=>(x-ROAD_CENTER[0])*ROAD_AXIS[0]+(z-ROAD_CENTER[1])*ROAD_AXIS[1]),from=Math.min(...ends),to=Math.max(...ends),steps=Math.ceil(to-from);
+ // The asphalt follows the road line (site-data: streetPoint) to the edges of the level ground, where the country's own begins.
+ {const ends=[-COUNTRY_EDGE,COUNTRY_EDGE].map(z=>{let a=(z-ROAD_CENTER[1])/ROAD_AXIS[1];for(let i=0;i<20;i++)a+=(z-streetPoint(a)[1])/ROAD_AXIS[1];return a;}),from=Math.min(...ends),to=Math.max(...ends),steps=Math.ceil(to-from);
   const position:number[]=[],uv:number[]=[],index:number[]=[];
-  for(let i=0;i<=steps;i++){const along=from+(to-from)*i/steps;for(const side of [-1,1]){const [x,z]=streetPoint(along,side*ROAD_WIDTH/2);position.push(x,-.015,z);uv.push((along-from)/(to-from),(side+1)/2);}
+  for(let i=0;i<=steps;i++){const along=from+(to-from)*i/steps;for(const side of [-1,1]){const [x,z]=streetPoint(along,side*ROAD_WIDTH/2);position.push(x,-.015,z);uv.push(along-from,(side+1)/2);}
    if(i)index.push(2*i-2,2*i-1,2*i,2*i-1,2*i+1,2*i);}
   const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(position,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(index);
   // Wind the triangles so the surface faces up.

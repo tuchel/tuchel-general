@@ -368,19 +368,20 @@ const LEAF=.15;
 /** A modelled tree whose leaves would each cover fewer pixels than this is drawn as its leaf-card crown (drawTrees). */
 export const LEAF_PIXELS=1.5;
 /** One archetype's trees: where each stands, and the draws that show them (drawTrees). */
-type TreeSet={kind:TreeKind;matrices:T.Matrix4[];colors:T.Color[];summer:T.Color[];bare?:boolean;origins:T.Vector3[];centres:T.Vector3[];radii:number[];leaf:number[];crowns:T.InstancedMesh[];/** The modelled leaves, and the same for trees seen close (LEAF_CLOSE) and nearest (LEAF_EDGE). */solid?:T.InstancedMesh;close?:T.InstancedMesh;edged?:T.InstancedMesh;bark:T.InstancedMesh;/** The finer branches of a tree that sheds, shown bare. */boughs?:T.InstancedMesh;lod?:T.InstancedMesh[];order:Map<T.InstancedMesh,number[]>};
+type TreeSet={kind:TreeKind;matrices:T.Matrix4[];colors:T.Color[];summer:T.Color[];bare?:boolean;origins:T.Vector3[];centres:T.Vector3[];radii:number[];leaf:number[];crowns:T.InstancedMesh[];/** The modelled leaves, and the same for trees seen close (LEAF_CLOSE) and nearest (LEAF_EDGE). */solid?:T.InstancedMesh;close?:T.InstancedMesh;edged?:T.InstancedMesh;bark:T.InstancedMesh;/** The finer branches of a tree that sheds, shown bare. */boughs?:T.InstancedMesh;lod?:T.InstancedMesh[];order:Map<T.InstancedMesh,number[]>;/** Drawn only from `from` to `to` metres off, at most `cap` at a time (park.ts); `all` is what the buffers hold. */reach?:TreeReach;all?:Map<T.InstancedMesh,number[]>};
+export type TreeReach={from:number;to:number;cap:number};
 /** Draws `count` but casts shadows from every instance. The WebGPU renderer calls onBeforeRender inside its shadow pass
  * as well, after onBeforeShadow. */
 function drawnCount(mesh:T.InstancedMesh,total:number,casts:boolean){
  mesh.userData.instances=total;mesh.userData.drawn=total;
  let casting=false;
- mesh.onBeforeRender=()=>{mesh.count=casting?total:mesh.userData.drawn as number;};
- if(casts){mesh.onBeforeShadow=()=>{casting=true;mesh.count=total;};mesh.onAfterShadow=()=>{casting=false;};}
+ mesh.onBeforeRender=()=>{mesh.count=casting?mesh.userData.instances as number:mesh.userData.drawn as number;};
+ if(casts){mesh.onBeforeShadow=()=>{casting=true;mesh.count=mesh.userData.instances as number;};mesh.onAfterShadow=()=>{casting=false;};}
 }
 
 /** Instances trees by archetype. Returns a group with one leaf and one bark draw per archetype; near modelled trees also
  * get a leaf-card crown for when they are too far away for single leaves to show (drawTrees). `shadows`: false for woods beyond the sun's shadow map. */
-export function buildTrees(specs:TreeSpec[],materials:FoliageMaterials,name:string,shadows=true){
+export function buildTrees(specs:TreeSpec[],materials:FoliageMaterials,name:string,shadows=true,reach?:TreeReach){
  const group=new T.Group();group.name=name;
  const context=!name.startsWith('garden-trees');
  // Trees with a `part` go into a child group of that name, so they can be shown and hidden on their own; they share
@@ -412,7 +413,7 @@ export function buildTrees(specs:TreeSpec[],materials:FoliageMaterials,name:stri
    if(far.core){const core=new T.InstancedMesh(far.core,materials.core,list.length);core.name='tree-lod-core';lod.push(core);}
    if(far.leaves){const cards=new T.InstancedMesh(far.leaves,cardLeaves,list.length);cards.name='tree-lod-cards';cards.customDepthMaterial=cardDepth;lod.push(cards);}
   }
-  const set:TreeSet={kind,matrices:[],colors:[],summer:[],origins:[],centres:[],radii:[],leaf:[],crowns,solid,close,edged,bark,boughs:fine,lod,order:new Map()};
+  const set:TreeSet={kind,matrices:[],colors:[],summer:[],origins:[],centres:[],radii:[],leaf:[],crowns,solid,close,edged,bark,boughs:fine,lod,order:new Map(),...(reach?{reach,all:new Map()}:{})};
   for(const s of list){
    const r=random(s.seed);
    q.setFromAxisAngle(new T.Vector3(0,1,0),r()*Math.PI*2);
@@ -434,6 +435,11 @@ export function buildTrees(specs:TreeSpec[],materials:FoliageMaterials,name:stri
    set.matrices.forEach((m,i)=>{mesh.setMatrixAt(i,m);if(mesh!==bark&&mesh!==fine)mesh.setColorAt(i,set.colors[i]);});
    mesh.castShadow=casts;mesh.receiveShadow=true;mesh.computeBoundingSphere();drawnCount(mesh,list.length,casts);
    if(!main){mesh.userData.skipPhotographic=true;mesh.userData.drawn=0;mesh.count=0;}
+   if(reach){
+    // Buffers for the few within reach, not for the whole stand; `arrange` fills them.
+    const cap=Math.min(reach.cap,list.length);mesh.instanceMatrix=new T.InstancedBufferAttribute(new Float32Array(cap*16),16);if(mesh.instanceColor)mesh.instanceColor=new T.InstancedBufferAttribute(new Float32Array(cap*3),3);
+    mesh.frustumCulled=false;mesh.count=mesh.userData.drawn=mesh.userData.instances=0;mesh.userData.skipPhotographic=true;
+   }
    home.add(mesh);
   }
   (home.userData.treeSets as TreeSet[]).push(set);
@@ -472,7 +478,7 @@ export function seasonTrees(root:T.Object3D,materials:FoliageMaterials,day:numbe
   ((o.userData.treeSets??[]) as TreeSet[]).forEach((set,k)=>{
    if(EVERGREEN.includes(set.kind))return;
    set.summer.forEach((c,i)=>{const phase=(i*.618+k*.237+set.kind.length*.11)%1;if(twigs){set.colors[i].setScalar(.8+.5*phase);return;}const [r,g,b]=leafTint(set.kind,day,phase);set.colors[i].setRGB(c.r*r,c.g*g,c.b*b);});
-   set.order.clear();set.bare=bare;
+   set.order.clear();set.all?.clear();set.bare=bare;
    if(set.boughs){set.boughs.visible=set.boughs.userData.shown=bare;set.boughs.userData.skipPhotographic=!bare;set.boughs.userData.season=day;}
    for(const mesh of [...set.crowns,...set.lod??[],...(set.close?[set.close]:[]),...(set.edged?[set.edged]:[])]){
     const card=mesh.material===materials.fall.leaves,lod=!!set.lod?.includes(mesh);
@@ -511,6 +517,15 @@ function visibleParts(set:TreeSet,mesh:T.InstancedMesh,order:number[],drawn:numb
 }
 /** Writes each draw's instances in `order`, the drawn ones first; uploads only when the order changed. */
 function arrange(set:TreeSet,mesh:T.InstancedMesh,order:number[],drawn:number,tight?:T.Camera){
+ if(set.reach){
+  const held=Math.min(order.length,mesh.instanceMatrix.count),was=set.all!.get(mesh);drawn=Math.min(drawn,held);
+  mesh.userData.drawn=mesh.count=drawn;mesh.userData.instances=held;mesh.visible=(mesh.castShadow?held:drawn)>0&&mesh.userData.shown!==false;
+  if(was?.length===held&&set.order.get(mesh)?.length===drawn){let i=0;while(i<held&&was[i]===order[i])i++;if(i===held)return;}
+  const kept=order.slice(0,held);set.all!.set(mesh,kept);set.order.set(mesh,kept.slice(0,drawn));
+  kept.forEach((j,i)=>{mesh.setMatrixAt(i,set.matrices[j]);if(mesh.instanceColor)mesh.setColorAt(i,set.colors[j]);});
+  for(const a of [mesh.instanceMatrix,mesh.instanceColor])if(a){a.clearUpdateRanges();a.addUpdateRange(0,held*a.itemSize);a.needsUpdate=true;}
+  return;
+ }
  if(tight&&drawn){
   const kept=visibleParts(set,mesh,order,drawn,tight);
   if(kept!==drawn){order=tightOrder;drawn=kept;}
@@ -533,6 +548,8 @@ const from=new T.Vector3(),near:number[]=[],close:number[]=[],edged:number[]=[],
 function sequence(a:number[],b:number[],c:number[],d:number[]){
  order.length=0;order.push(...a,...b,...c,...d,...rest);return order;
 }
+/** Trees were added under `root` after it was first drawn. */
+export const treesAdded=(root:T.Object3D)=>{treeLists.delete(root);};
 /** Draws only the trees some camera in `cameras` can see; near modelled trees whose leaves would cover under LEAF_PIXELS
  * pixels, seen from `eye`'s camera with `pixel` radians a pixel, are drawn as their leaf-card crowns. Shadows
  * still come from every tree (drawnCount). Returns how many trees are drawn, and how. */
@@ -559,6 +576,7 @@ export function drawTrees(root:T.Object3D,cameras:T.Camera[],pixel:number,eye:T.
     if(!cards){cards=new Uint8Array(set.matrices.length);clusteredCrowns.set(set,cards);}
    }
    for(let i=0;i<set.matrices.length;i++){
+    if(set.reach){const off=set.origins[i].distanceTo(from);if(off<set.reach.from||off>=set.reach.to)continue;}
     sphere.set(set.centres[i],set.radii[i]);
     let seen=false;for(let j=0;j<cameras.length;j++)if(frusta[j].intersectsSphere(sphere)){seen=true;break;}
     if(!seen){rest.push(i);continue;}
@@ -682,16 +700,17 @@ export function buildHedge(runs:[T.Vector2Like,T.Vector2Like][],options:{width:n
 }
 
 /** A shell of leaf cards over small domed shrubs (roses in a bed), as a clipped hedge carries: [x, z, radius, height].
- * A shrub larger than a rose takes cards in proportion to its surface. */
-export function shrubLeaves(shrubs:[number,number,number,number][],materials:FoliageMaterials){
+ * A shrub larger than a rose takes cards in proportion to its surface; `size` draws them larger, fewer and evenly to
+ * the ground on tall ones. */
+export function shrubLeaves(shrubs:[number,number,number,number][],materials:FoliageMaterials,size=1){
  const r=random(613),out={p:[] as number[],n:[] as number[],uv:[] as number[],c:[] as number[]};
  for(const [x,z,rad,h] of shrubs){
-  const axis=new T.Vector3(x,h*.4,z),cards=rad>.5?Math.round(44*rad*(rad+h)/.3):44;
+  const axis=new T.Vector3(x,h*.4,z),cards=rad>.5?Math.round(44*rad*(rad+h)/.3/size):44;
   for(let i=0;i<cards;i++){
-   const theta=r()*Math.PI*2,up=Math.sqrt(r())*.95,round=Math.sqrt(1-up*up);
+   const theta=r()*Math.PI*2,up=(size>1?r():Math.sqrt(r()))*.95,round=Math.sqrt(1-up*up);
    const center=new T.Vector3(x+Math.cos(theta)*round*rad,.03+up*h,z+Math.sin(theta)*round*rad);
    const normal=center.clone().sub(axis).normalize().add(new T.Vector3(r()-.5,r()-.5,r()-.5).multiplyScalar(.7)).normalize();
-   const shade=.6+r()*.3;card(center,normal,.2+r()*.1,r()*Math.PI*2,cells.hedge,r()<.5,axis,new T.Color(shade,shade,shade*.9),out);
+   const shade=.6+r()*.3;card(center,normal,(.2+r()*.1)*size,r()*Math.PI*2,cells.hedge,r()<.5,axis,new T.Color(shade,shade,shade*.9),out);
   }
  }
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(out.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(out.n,3));g.setAttribute('uv',new T.Float32BufferAttribute(out.uv,2));g.setAttribute('color',new T.Float32BufferAttribute(out.c,3));
