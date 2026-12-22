@@ -58,6 +58,7 @@ import {defaultWorld,fireLevel,type World} from './scenes';
 import {christmasTree} from './christmas-tree';
 import {buildPoolCover} from './pool-cover';
 import {createWalker,type WalkInput} from './walk';
+import {createSpotFinder,type WalkSpot} from './walk-spot';
 import {forWebGPU,lacking,smoothMotion,tierFor,type Quality} from './device-tier';
 import {createPerfReadout} from './perf-readout';
 import {neighborHouses} from './neighbors';
@@ -89,6 +90,8 @@ export type ViewerOptions={
  /** Modelled cars for the garage (car-models.ts), still loading: they are added after the first frame; the traced cars
   * stand in for any missing. */
  cars?:Promise<CarModels|undefined>;
+ /** A click or tap in an overview found a place to stand (walk-spot.ts), or the last one no longer applies. */
+ onSpot?:(spot:WalkSpot|undefined)=>void;
  onMaterials?:(status:'loading'|'ready')=>void;
  /** iPhone Safari paints its status bar solid: the mean colour of the drawn row `edge.row()` CSS pixels from the canvas
   * top, as a CSS colour, at most every 300 ms after a new frame, so the bar can take the colour of the view below it.
@@ -112,6 +115,7 @@ const SUN_SETTLE=150;
 const REST=110;
 /** How far (m) the walker goes from where a place starts before its caption is taken down. */
 const WANDER=1;
+const OVERVIEW_LABEL='Interactive 3D model of Reitweg 25. Drag to orbit, pinch or scroll to zoom, click or tap a place to walk from it. Arrow keys rotate, plus and minus zoom, Home resets.';
 const halton=(i:number,b:number)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b);}return r;};
 const SITE_CENTER=new T.Vector3(-5,0,8),SITE_RADIUS=70;
 
@@ -150,7 +154,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   for(const k of Object.keys(canvas.dataset))if(k!=='engine')delete canvas.dataset[k];
   canvas.dataset.reused='true';
  }
- canvas.setAttribute('aria-label','Interactive 3D model of Reitweg 25. Drag to orbit, pinch or scroll to zoom. Arrow keys rotate, plus and minus zoom, Home resets.');
+ canvas.setAttribute('aria-label',OVERVIEW_LABEL);
  canvas.setAttribute('role','img');canvas.tabIndex=0;host.appendChild(canvas);
  // `?debug=perf`: what each pass costs the graphics card, what a frame costs the processor, how a trace progresses.
  let steer:MotionResolution|undefined;
@@ -281,7 +285,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  };
  const pickables:T.Object3D[]=[...batches.meshes.filter(b=>b.userData.region)];
  model.root.traverse(o=>{if(o instanceof T.InstancedMesh&&o.userData.region)pickables.push(o);});
- let level:Level='exterior',renovations=renovationState(),place:Place|'inspection'|undefined;
+ let level:Level='exterior',renovations=renovationState(),place:Place|'inspection'|'spot'|undefined;
  let services:{group:T.Group;clearFurniture?:boolean;clearStudio?:boolean;animate?:(now:number)=>void}|undefined;
  let onProjection:((camera:T.Camera,canvas:HTMLCanvasElement)=>void)|undefined;
  const bake=realistic&&tier.skyBake?bakeSkyVisibility(renderer,batches.meshes.filter(b=>[b.material].flat().every(m=>!m.transparent&&m.userData.photo!=='lawn')),[model.root,stage],tier.sunBounce?.55:.7,batches.meshes.filter(b=>materialsOf(b).every(m=>m.transparent&&!m.userData.water)),gpu?.tsl&&gpu.NodeMaterial?{tsl:gpu.tsl,NodeMaterial:gpu.NodeMaterial}:undefined):undefined;
@@ -431,6 +435,15 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  if(realistic)snowSurfaces([scene]);
  // Walking at eye level: W A S D (Shift to run) on computers, the joysticks on phones.
  const walker=createWalker(rig.lens,()=>[...batches.meshes,stage,...park?.walkable??[]]),walkInput:WalkInput={forward:0,strafe:0,run:false},lookRate={x:0,y:0};
+ // A clicked spot to walk from (walk-spot.ts), and whoever draws its marker over the view.
+ const spots=createSpotFinder(()=>[...batches.meshes,stage,...park?.walkable??[]],()=>[stage,...park?.walkable??[]]);
+ let spot:WalkSpot|undefined,onSpotMoved:((x:number,y:number,tilt:number)=>void)|undefined;
+ const showSpot=(next:WalkSpot|undefined)=>{if(next===spot)return;spot=next;options.onSpot?.(next);};
+ const moveSpot=()=>{
+  if(!spot||!onSpotMoved)return;
+  const rect=canvas.getBoundingClientRect(),p=new T.Vector3(...spot.feet).project(camera),down=-camera.getWorldDirection(new T.Vector3()).y;
+  onSpotMoved(rect.left+(p.x+1)/2*rect.width,rect.top+(1-p.y)/2*rect.height,down);
+ };
  const walkAnchor=new T.Vector3(),skyAnchor=new T.Vector3(),placeStart=new T.Vector3();let joystick=false,room=1,roomTarget=1,wandered=false;
 
  // Rain and snow fall as nodes there too (falling.ts).
@@ -509,14 +522,15 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   return {target,direction:position.sub(target),span:v.span,exterior:level==='exterior',reach:'reach' in v?v.reach:undefined,fov:'fov' in v?v.fov:undefined};
  };
  const leaveEyeLevel=()=>{if(!place)return;place=undefined;showCountry();pressed.clear();Object.assign(walkInput,{forward:0,strafe:0,run:false});lookRate.x=lookRate.y=0;room=roomTarget=1;lighting?.setRoom(1);if(grass){grass.hide();live?.invalidate();}fitShadowToView();};
- const standAt=(id:Place|'inspection',p:{position:number[];target:number[]})=>{
+ const standAt=(id:Place|'inspection'|'spot',p:{position:number[];target:number[]})=>{
+   showSpot(undefined);
    place=id;showCountry();
    rig.enterEyeLevel(new T.Vector3(...p.position),new T.Vector3(...p.target));walker.reset();walkAnchor.copy(rig.lens.position);placeStart.copy(rig.lens.position);wandered=false;options.onWander?.(false);
    room=roomTarget=roomExposure(walker.openness());skyAnchor.copy(rig.lens.position);lighting?.setRoom(room);fitShadowToView();if(grass){grass.showAround(rig.lens.position);live?.invalidate();}fadeIn();
    canvas.setAttribute('aria-label','Eye-level view. W, A, S and D walk; Shift runs. Drag or use arrow keys to look around. Pinch or scroll to zoom. Escape returns to the overview.');
  };
  const view=(key:Viewpoint|Place,instant=false)=>{
-  steer?.forget();
+  steer?.forget();showSpot(undefined);
   if(world.mode==='christmas'&&key==='dining'){
    standAt(key,renovations.nook?{position:[1.19,1.62,5.13],target:[3.32,1.02,6.61]}:{position:[1.25,1.62,3.17],target:[3.32,1.02,1.34]});
   }else if(world.mode==='christmas'&&key==='living'){
@@ -525,7 +539,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   else{
    const wasEye=!!place;leaveEyeLevel();
    rig.frame(framing(key as Viewpoint),instant||wasEye);if(wasEye)fadeIn();
-   canvas.setAttribute('aria-label','Interactive 3D model of Reitweg 25. Drag to orbit, pinch or scroll to zoom. Arrow keys rotate, plus and minus zoom, Home resets.');
+   canvas.setAttribute('aria-label',OVERVIEW_LABEL);
   }
   changed();
  };
@@ -535,11 +549,11 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   if(!park)return;if(!park.ready){wantPark=id;return;}
   const {at:[x,z],to:[a,b],up}=parkPlaces[id];standAt('court',{position:[x,park.groundAt(x,z)+1.65,z],target:[a,park.groundAt(a,b)+up,b]});
  };
- const focus=(x:number,z:number,y:number,span:number)=>{leaveEyeLevel();rig.frame({target:new T.Vector3(x,y,z),direction:new T.Vector3(-8,12,10),span,exterior:false});changed();};
+ const focus=(x:number,z:number,y:number,span:number)=>{showSpot(undefined);leaveEyeLevel();rig.frame({target:new T.Vector3(x,y,z),direction:new T.Vector3(-8,12,10),span,exterior:false});changed();};
 
  // Eye-level look-around and pinch; overview input is OrbitControls'.
- const pointers=new Map<number,[number,number]>();let pinch=0,press:[number,number]=[0,0];
- const down=(e:PointerEvent)=>{press=[e.clientX,e.clientY];if(!rig.eyeLevel)return;pointers.set(e.pointerId,[e.clientX,e.clientY]);canvas.setPointerCapture(e.pointerId);if(pointers.size===2){const [a,b]=[...pointers.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);}};
+ const pointers=new Map<number,[number,number]>();let pinch=0,press:[number,number]=[0,0],several=false;
+ const down=(e:PointerEvent)=>{several=!e.isPrimary;press=[e.clientX,e.clientY];if(!rig.eyeLevel)return;pointers.set(e.pointerId,[e.clientX,e.clientY]);canvas.setPointerCapture(e.pointerId);if(pointers.size===2){const [a,b]=[...pointers.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);}};
  const move=(e:PointerEvent)=>{
   if(!rig.eyeLevel||!pointers.has(e.pointerId))return;
   const last=pointers.get(e.pointerId)!;pointers.set(e.pointerId,[e.clientX,e.clientY]);
@@ -548,11 +562,14 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  };
  const up=(e:PointerEvent)=>{
   pointers.delete(e.pointerId);pinch=0;
-  if(onProjection||e.type==='pointercancel'||rig.eyeLevel||Math.hypot(e.clientX-press[0],e.clientY-press[1])>5)return;
+  if(onProjection||e.type==='pointercancel'||rig.eyeLevel||several||e.button!==0||Math.hypot(e.clientX-press[0],e.clientY-press[1])>(e.pointerType==='touch'?10:5))return;
   const rect=canvas.getBoundingClientRect(),ray=new T.Raycaster();
   ray.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);
   const hit=ray.intersectObjects(pickables,false).find(h=>{for(let o:T.Object3D|null=h.object;o;o=o.parent)if(!o.visible)return false;return true;});
-  if(hit)options.onSelect(hit.object.userData.region as Region);
+  const found=spots.pick(ray.ray,neighbors?.visible?[neighbors]:[]),region=hit?.object.userData.region as Region|undefined;
+  showSpot(found);
+  // A click on open ground asks for a walk; the house's parts name themselves as well.
+  if(region&&!(found&&region==='grounds'))options.onSelect(region);
  };
  const wheel=(e:WheelEvent)=>{if(!rig.eyeLevel)return;e.preventDefault();rig.zoomBy(e.deltaY<0?1.08:1/1.08);turned();};
  const key=(e:KeyboardEvent)=>{
@@ -775,7 +792,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   }else drawOverview(()=>timed('scene',()=>renderer.render(scene,rig.camera)));
   needsFrame=stale=false;
   reportHeading();reportWhere();
-  onProjection?.(rig.camera,canvas);
+  onProjection?.(rig.camera,canvas);moveSpot();
   const programs=String(renderer.info.programs?.length??0);if(canvas.dataset.programs!==programs)canvas.dataset.programs=programs;
   if(!ready){
    ready=true;canvas.dataset.modelReady='true';options.onReady();drawn();
@@ -934,6 +951,26 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  };
 
  return {
+  /** Reports where on the page the clicked spot is, now and as the view moves, and how steeply it is seen (0 level, 1 from
+   * straight above). Returns a stop. */
+  trackSpot:(moved:NonNullable<typeof onSpotMoved>)=>{onSpotMoved=moved;moveSpot();return ()=>{if(onSpotMoved===moved)onSpotMoved=undefined;};},
+  clearSpot:()=>showSpot(undefined),
+  /** The compass bearing of the view over the ground, in radians, 0 along +z. */
+  get yaw(){const d=rig.camera.getWorldDirection(new T.Vector3());return Math.atan2(d.x,d.z);},
+  /** The floor stood on at eye level. */
+  get floor():Level{const y=rig.lens.position.y-1.65;return y>2?'upper':y<-1.5?'basement':'ground';},
+  /** Stands at a clicked spot, in the whole house. */
+  walkFrom:(from:WalkSpot,yaw:number)=>{steer?.forget();standAt('spot',spots.stand(from,yaw));canvas.focus({preventScroll:true});changed();},
+  /** From eye level back to an overview of `to`, over where the walker stands and facing the same way: a cut to just above,
+   * so the camera never passes through a roof, then a pull back. */
+  flyOut:(to:Level)=>{
+   if(!rig.eyeLevel)return;
+   const look=rig.lens.getWorldDirection(new T.Vector3()).setY(0).normalize(),target=rig.lens.position.clone();target.y-=1.65;
+   steer?.forget();leaveEyeLevel();if(to!==level){level=to;applyState();}
+   const above=(span:number):Framing=>({target,direction:look.clone().negate().setY(1.1).setLength(90),span,exterior:false}),whole=to==='exterior';
+   rig.frame(above(whole?15:9),true);rig.frame(above(whole?46:22),false,1400);
+   fitShadowToView();fadeIn();canvas.setAttribute('aria-label',OVERVIEW_LABEL);changed();
+  },
   view,focus,saveImage,/** Undefined where the park is not drawn. */visitPark:park?visitPark:undefined,
   // Temporary service geometry is independent of the compiled house and static tracer.
   services:(layer:NonNullable<typeof services>)=>{
@@ -969,7 +1006,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   },
   // Inspection borrows the active rig and restores even a walk away from a saved viewpoint.
   trackInspection:(draw:NonNullable<typeof onProjection>)=>{
-   const pose=rig.snapshot(),label=canvas.getAttribute('aria-label'),start=place;
+   showSpot(undefined);const pose=rig.snapshot(),label=canvas.getAttribute('aria-label'),start=place;
    const eye=rig.lens.position.clone(),aim=rig.lens.getWorldDirection(new T.Vector3()).add(eye),zoom=rig.lens.zoom;
    onProjection=draw;changed();
    return ()=>{
@@ -993,8 +1030,8 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    changed();
   },
   zoom:(factor:number)=>{rig.zoomBy(factor);changed();},
-  setLevel:(l:Level)=>{steer?.forget();leaveEyeLevel();const floorChanged=l!==level;level=l;if(floorChanged)applyState();if(floorChanged)controls.target.y=l==='basement'?-2:l==='upper'?3.1:1;rig.project();changed();},
-  setRenovations:(state:RenovationState)=>{if(state.oakDoorsOpen===renovations.oakDoorsOpen&&(Object.keys(renovations) as (keyof RenovationState)[]).every(k=>state[k]===renovations[k]))return;renovations={...state};applyState();},
+  setLevel:(l:Level)=>{steer?.forget();showSpot(undefined);leaveEyeLevel();const floorChanged=l!==level;level=l;if(floorChanged)applyState();if(floorChanged)controls.target.y=l==='basement'?-2:l==='upper'?3.1:1;rig.project();changed();},
+  setRenovations:(state:RenovationState)=>{if(state.oakDoorsOpen===renovations.oakDoorsOpen&&(Object.keys(renovations) as (keyof RenovationState)[]).every(k=>state[k]===renovations[k]))return;renovations={...state};showSpot(undefined);applyState();},
   // The trees and the snow follow the date (seasonTrees, relight); with the sun study off the trees stand in midsummer leaf.
   setWorld:(next:World)=>{
    if(!lighting||world===next)return;
@@ -1059,6 +1096,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   snapshot:rig.snapshot,
   restore:(s:Parameters<typeof rig.restore>[0])=>{rig.restore(s);changed();},
   dispose:()=>{
+   showSpot(undefined);
    for(const effect of [stars,decor,fire])if(effect){scene.remove(effect.group);effect.dispose();}
    disposed=true;snowfall?.dispose();rainfall?.dispose();smoke?.dispose();vapour?.dispose();wet.value=0;slabs?.dispose();drifts?.dispose();festive?.dispose();cancelAnimationFrame(frame);touches();perf?.dispose();probes?.dispose();window.removeEventListener('keydown',walkDown);window.removeEventListener('keyup',walkUp);window.removeEventListener('blur',walkBlur);window.removeEventListener('blur',away);window.removeEventListener('focus',back);clearTimeout(sunSettle);clearTimeout(cloudSettle);breeze?.dispose();live?.dispose();mirror?.dispose();observer.disconnect();visibility.disconnect();controls.dispose();
    canvas.removeEventListener('webglcontextlost',lost);canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointerup',up);canvas.removeEventListener('pointercancel',up);canvas.removeEventListener('wheel',wheel);canvas.removeEventListener('keydown',key);
