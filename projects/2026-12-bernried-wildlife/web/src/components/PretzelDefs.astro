@@ -1,0 +1,15 @@
+---
+/** The drawing behind every Pretzel on a page. */
+const crust = 'M50 80C62 62 78 58 88 44C100 26 124 8 139 28C154 52 120 99 75 99C30 99 -4 52 11 28C26 8 50 26 62 44C72 58 88 62 100 80';
+---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="pretzel" viewBox="0 0 150 112">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d={crust} stroke="#6b2a10" stroke-width="16" /><path d={crust} stroke="#b4571c" stroke-width="12.5" />
+        <path d="M30 86C48 101 102 101 120 86" stroke="#6b2a10" stroke-width="19" /><path d="M30 85C48 99.500 102 99.500 120 85" stroke="#b4571c" stroke-width="15.500" />
+        <path d="M46 94C62 101 90 100 105 93" stroke="#ffe3ae" stroke-width="5.500" />
+        <path d="M14 34C24 14 44 24 56 40M95 40C106 24 126 14 136 34" stroke="#e39a4b" stroke-width="3" opacity=".9" />
+      </g>
+      <g fill="#fff">{[[22,22],[39,24],[52,36],[10,46],[17,62],[30,74],[128,22],[112,24],[98,36],[140,46],[133,62],[120,75],[70,52],[82,56],[60,88],[88,87],[44,84],[106,83]].map(([x, y], i) => <rect x={x} y={y} width="3.600" height="3.600" transform={`rotate(${i * 37} ${x} ${y})`} />)}</g>
+    </symbol>
+  </defs></svg>

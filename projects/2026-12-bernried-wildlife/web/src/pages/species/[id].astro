@@ -1,282 +1,227 @@
 ---
 import Base from '../../layouts/Base.astro';
-import SpeciesCard from '../../components/SpeciesCard.astro';
-import YearWheel from '../../components/YearWheel.astro';
-import AudioPlayer from '../../components/AudioPlayer.astro';
-import LocalMap from '../../components/LocalMap.astro';
-import BavariaMini from '../../components/BavariaMini.astro';
-import BavariaDefs from '../../components/BavariaDefs.astro';
-import { allSpecies, url, src, srcset, statusLabel, redList, BANDS, occMeta, type Species } from '../../lib/site';
-import { habitatById } from '../../data/habitats';
+import Pretzel from '../../components/Pretzel.astro';
+import PretzelDefs from '../../components/PretzelDefs.astro';
+import { neighbors, cutSrc, cutBox, ZONES, type Neighbor, type Zone } from '../../lib/neighbors';
+import { url, src, srcset, redList, yearWords, statusLabel, BANDS, groupOf, type Recording, type Photo } from '../../lib/site';
 import { spotById } from '../../data/places';
+import { LW, at, lakePath } from '../../lib/lake';
+import { bavariaPath, BAV_H, project } from '../../lib/bavaria';
+import { MONTHS } from '../../scripts/world/season';
 
 export async function getStaticPaths() {
-  const all = await allSpecies();
-  return all.map((s, i) => ({ params: { id: s.id }, props: { s, prev: all[(i - 1 + all.length) % all.length], next: all[(i + 1) % all.length] } }));
+  const all = await neighbors(), Z = Object.keys(ZONES) as Zone[];
+  const order = [...all].sort((a, b) => Z.indexOf(a.zone) - Z.indexOf(b.zone) || a.band - b.band || a.names.en.localeCompare(b.names.en));
+  return order.map((s, i) => {
+    const kin = all.filter((x) => x.id !== s.id && x.taxonomy.family === s.taxonomy.family).slice(0, 9);
+    const more = kin.length >= 4 ? [] : all.filter((x) => x.id !== s.id && x.taxonomy.order === s.taxonomy.order && x.taxonomy.family !== s.taxonomy.family).slice(0, 6 - kin.length);
+    return { params: { id: s.id }, props: { s, prev: order[(i + order.length - 1) % order.length], next: order[(i + 1) % order.length], kin: [...kin, ...more], strict: more.length === 0 } };
+  });
 }
-const { s, prev, next } = Astro.props as { s: Species; prev: Species; next: Species };
-const all = await allSpecies();
-const t = s.taxonomy;
+interface Props { s: Neighbor; prev: Neighbor; next: Neighbor; kin: Neighbor[]; strict: boolean }
+const { s, prev, next, kin, strict } = Astro.props;
+const { bg, ink } = s.cut;
+// Long names break where a reader would.
+const lines = (n: string) => {
+  if (n.length <= 13) return [n];
+  const parts = n.split(n.includes(' ') ? /(?<= )/ : /(?<=-)/).map((x) => x.trimEnd());
+  if (parts.length === 1) return [n];
+  let best = 1, d = 99; for (let k = 1; k < parts.length; k++) { const a = parts.slice(0, k).join(' ').length, b = parts.slice(k).join(' ').length, q = Math.abs(a - b); if (q < d) { d = q; best = k; } }
+  const j = (x: string[]) => x.reduce((a, b) => a + (a && !a.endsWith('-') ? ' ' : '') + b, '');
+  return [j(parts.slice(0, best)), j(parts.slice(best))];
+};
+const en = lines(s.names.en), de = lines(s.names.de);
+const words = yearWords(s.group), P = s.phenology;
+const labels = { ...words, ...(P.labels ?? {}) };
 const rl = redList(s);
-const rel = (o: Species) => (o.taxonomy.genus === t.genus ? 0 : o.taxonomy.family === t.family ? 1 : o.taxonomy.order === t.order ? 2 : 3);
-const relLabel = ['Same genus', 'Same family', 'Same order'];
-const relatives = all.filter((o) => o.id !== s.id && rel(o) < 3).sort((a, b) => rel(a) - rel(b) || Number(b.tier === 'full') - Number(a.tier === 'full') || a.names.en.localeCompare(b.names.en)).slice(0, 4);
-const hero = s.photos[0];
-const gallery = s.photos.slice(1);
-const fmt = (n: number) => n.toLocaleString('en-US');
-const range = ([a, b]: [number, number]) => (a === b ? `${a}` : `${a}–${b}`);
-const credit = (m: { author: string; licence: string; licenceUrl?: string; source: string; sourceName: string }) => ({ ...m });
-const snapshot = new Date(occMeta.snapshot + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const span = (s.cut.air || s.group === 'butterfly') && s.size.wingspanCm ? s.size.wingspanCm : s.size.lengthCm;
+const cm = (span[0] + span[1]) / 2, brezn = cm / 15;
+const spanWord = span === s.size.wingspanCm ? 'wingtip to wingtip' : 'long';
+const fmt = (n: number) => (n >= 100 ? `${(n / 100).toLocaleString('en-US', { maximumFractionDigits: 1 })} m` : `${n.toLocaleString('en-US')} cm`);
+const range = span[0] === span[1] ? fmt(span[0]) : span[1] >= 100 && span[0] >= 100 ? `${(span[0] / 100).toLocaleString('en-US', { maximumFractionDigits: 1 })} to ${fmt(span[1])}` : `${span[0] >= 100 ? fmt(span[0]) : span[0]} to ${fmt(span[1])}`;
+const howMany = brezn >= 0.93 ? (() => { const r = Math.round(brezn * 2) / 2; return r === 1 ? 'one pretzel' : `${r % 1 ? (Math.floor(r) ? Math.floor(r) + '½' : 'half') : r} pretzels`; })() : brezn > 0.6 ? 'most of a pretzel' : brezn > 0.4 ? 'half a pretzel' : brezn > 0.27 ? 'a third of a pretzel' : brezn > 0.2 ? 'a quarter of a pretzel' : 'one crossing of a pretzel';
+const loaves = Math.max(1, Math.round(brezn * 2) / 2);
+const scale = 100 / Math.max(cm, loaves * 15, 32); // percent of the stage per centimeter
+const cb = cutBox(s.cut, 1000);
+const photos = s.photos as Photo[];
+const notes = s.tier === 'full' ? [['Know it by', s.text.recognise!], ['Find it', s.text.find!], ['Tell someone', s.text.fact!]] : [['In short', s.text.note!]];
+const rec = s.audio as Recording | null;
+const lakeBox = `30 ${at(11.3, 48.003)[1].toFixed(0)} ${LW - 60} ${(at(11.3, 47.81)[1] - at(11.3, 48.003)[1]).toFixed(0)}`;
+const long = Math.max(...en.map((x) => x.length), ...de.map((x) => x.length));
+const band = BANDS[s.band - 1];
+const homeText = P.present.length === 12 ? 'Home all year' : statusLabel(s);
 ---
-<Base title={`${s.names.en} (${s.names.de})`} description={`${s.names.en}, ${s.names.de}, ${s.names.scientific}: how to recognize it, where and when to find it around Bernried am Starnberger See, its voice and its year.`} current="species">
-  <BavariaDefs />
-  <article class="sp" data-gallery>
-    <header class="sp-head wrap">
-      <div class="sp-title">
-        <p class="label"><a href={url('tree/') + `?focus=${s.id}`}>{t.familyCommon}</a> · {t.order}</p>
-        <h1 class="en">{s.names.en}</h1>
-        <p class="de-line names">
-          <span class="de" lang="de">{s.names.de}</span><button class="say" type="button" data-say={s.names.de} aria-label={`Hear ${s.names.de} said in German`}><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 6.200h2.300L8 3.500v9L4.800 9.800H2.500z" /><path d="M10.300 6c.9 1.200.9 2.800 0 4M12.200 4.300c1.800 2.200 1.800 5.200 0 7.400" /></svg></button>
-          {s.names.deLiteral && <span class="lit">“{s.names.deLiteral}”</span>}
-          <span class="pron">say {s.names.dePronunciation}</span>
-        </p>
-        {s.names.deNote && <p class="de-note">{s.names.deNote}</p>}
-        <p class="sci big">{s.names.scientific}</p>
-        <ul class="chips facts">
-          <li class="chip is-on">{statusLabel(s)}</li>
-          <li class="chip">{BANDS[s.band - 1].label}</li>
-          {rl && <li><a class="chip" href={s.standing!.url} rel="noopener" title={`Rote Liste Bayern: ${rl.de}`}>RL {rl.cat} · {rl.label}</a></li>}
-          {s.habitats.map((h) => <li><a class="chip" href={url(`habitats/${h}/`)}>{habitatById[h].name.replace(/^The /, '')}</a></li>)}
-        </ul>
-        <p class="status-note">{s.statusNote}</p>
+<Base title={`${s.names.en}, ${s.names.de}`} description={`${s.line} ${s.names.en} (${s.names.de}, ${s.names.scientific}) around Bernried am Starnberger See.`} color={bg} image={cutSrc(s.id, 1000)}>
+  <link slot="head" rel="preload" as="image" href={cutSrc(s.id, 1000)} />
+  <PretzelDefs />
+  <main class="p" style={`--bg:${bg};--ink:${ink}`} data-id={s.id} data-months={P.present.join(',')} data-prev={url(`species/${prev.id}/`)} data-next={url(`species/${next.id}/`)}>
+    <section class={`hero n${en.length + de.length} ${s.cut.w / s.cut.h > 1.5 ? 'wide' : s.cut.w / s.cut.h < 0.8 ? 'tall' : ''}`}>
+      <h1>
+        <span class="fit" data-max={en.length + de.length > 2 ? '.165' : '.27'} data-row={long > 13 && en.length > 1 ? '900' : undefined}>{en.map((l) => <span>{l}</span>)}</span>
+        <span class="fit de" lang="de" data-max={en.length + de.length > 2 ? '.165' : '.27'} data-row={de.length > 1 ? '900' : undefined}>{de.map((l) => <span>{l}</span>)}</span>
+      </h1>
+      <figure class="star" style={`--r:${(s.cut.w / s.cut.h).toFixed(3)}`}><img src={cutSrc(s.id, 1000)} width={cb.w} height={cb.h} alt={`${s.names.en}, cut out of a photograph`} style="view-transition-name:animal" fetchpriority="high" /></figure>
+      <div class="say">
+        <p class="line">{s.line}</p>
+        <p class="who"><span class="latin">{s.names.scientific}</span>{s.names.deLiteral && <span><span lang="de">{s.names.de}</span>: “{s.names.deLiteral}”</span>}<span>say {s.names.dePronunciation}</span></p>
       </div>
-      {hero && (
-        <figure class="plate hero">
-          <button class="plate-frame zoom" type="button" data-zoom={src(hero, 1400)} aria-label={`Enlarge photograph of ${s.names.en}`}>
-            <img src={src(hero, 700)} srcset={srcset(hero)} sizes="(max-width: 900px) 92vw, 46vw" width={hero.width} height={hero.height} alt={`${s.names.en} (${s.names.de})`} fetchpriority="high" />
-          </button>
-          <figcaption><span class="credit">© <a href={hero.source} rel="noopener">{hero.author}</a> · <a href={hero.licenceUrl} rel="license noopener">{hero.licence}</a></span></figcaption>
-        </figure>
-      )}
-    </header>
-
-    <div class="sp-body wrap">
-      <div class="sp-text">
-        {s.tier === 'full' ? (
-          <>
-            <section>
-              <h2 class="label">How to recognize it</h2>
-              <p class="lead">{s.text.recognise}</p>
-            </section>
-            <section>
-              <h2 class="label">Where and when near Bernried</h2>
-              <p>{s.text.find}</p>
-            </section>
-            <aside class="fact reveal">
-              <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30C14 26 18 18 30 8C28 20 22 28 12 31M8 30l-3 5M14 24l6 1M19 18l6 0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <p>{s.text.fact}</p>
-            </aside>
-          </>
-        ) : (
-          <section>
-            <h2 class="label">Field note</h2>
-            <p class="lead">{s.text.note}</p>
-            {s.voiceNote && <p class="voice-line"><span class="label">Voice</span> {s.voiceNote}</p>}
-          </section>
-        )}
-        <dl class="measures">
-          {!(s.group === 'butterfly' && s.size.wingspanCm) && <div><dt>Length</dt><dd>{range(s.size.lengthCm)} cm</dd></div>}
-          {s.size.wingspanCm && <div><dt>Wingspan</dt><dd>{range(s.size.wingspanCm)} cm</dd></div>}
-          <div><dt>Family</dt><dd><span lang="la">{t.family}</span></dd></div>
-          <div><dt>Records near Bernried</dt><dd>{fmt(s.occ.local.records)} <small>within {s.occ.local.radiusKm} km, GBIF</small></dd></div>
-        </dl>
+      <div class="facts">
+        <p class="home"><b class="now">{homeText}</b><span>{s.statusNote}</span></p>
       </div>
-      <aside class="sp-wheel reveal">
-        <h2 class="label">Through the year</h2>
-        <YearWheel species={s} />
-      </aside>
-    </div>
+      <a class="go back" href={url(`species/${prev.id}/`)} aria-label={`Previous: ${prev.names.en}`}><svg viewBox="0 0 24 24"><path d="M15 3 6 12l9 9" /></svg></a>
+      <a class="go on" href={url(`species/${next.id}/`)} aria-label={`Next: ${next.names.en}`}><svg viewBox="0 0 24 24"><path d="m9 3 9 9-9 9" /></svg></a>
+    </section>
 
-    {s.audio && (
-      <section class="wrap section voice">
-        <div class="section-head"><h2>Voice</h2>{s.voiceNote && <p class="aside">{s.voiceNote}</p>}</div>
-        <AudioPlayer species={s} />
-      </section>
-    )}
-    {!s.audio && s.voiceNote && s.tier === 'full' && (
-      <section class="wrap section voice">
-        <div class="section-head"><h2>Voice</h2><p class="aside">{s.voiceNote}</p></div>
+    {rec && (
+      <section class="call" data-audio={url(rec.file)} data-dur={rec.duration} style={`--sono:url(${url(rec.sonogram)})`}>
+        <button type="button" class="play" aria-label={`Play the ${s.names.en}`}><svg viewBox="0 0 48 48"><path class="a" d="M14 7v34l28-17z" /><path class="b" d="M11 8h9v32h-9zM28 8h9v32h-9z" /></svg></button>
+        <div class="sono" aria-hidden="true"><i></i><i class="hot"></i></div>
+        {s.voiceNote && <p class="voice">{s.voiceNote}</p>}
+        <p class="cr">Recording: {rec.author}, <a href={rec.source}>{rec.sourceName}</a>, <a href={rec.licenceUrl}>{rec.licence}</a>{(rec as any).excerpt ? ', excerpt' : ''}. Low notes at the bottom, high notes at the top.</p>
       </section>
     )}
 
-    {(s.plate || gallery.length > 0 || s.media.commissioned.length > 0) && (
-      <section class="wrap section">
-        <div class="section-head"><h2>Plates &amp; photographs</h2></div>
-        <div class="gallery">
-          {s.media.commissioned.map((c) => (
-            <figure class="plate">
-              <div class="plate-frame"><img src={url(c.src)} alt={c.caption ?? `${s.names.en}, commissioned plate`} loading="lazy" /></div>
-              <figcaption><span class="cap">{c.caption ?? 'Plate'}</span><span class="credit">{c.author}, {c.licence}{c.sourcePhoto && <>. Drawn from a photograph by {c.sourcePhoto.author}, <a href={c.sourcePhoto.source} rel="noopener">{c.sourcePhoto.licence}</a></>}</span></figcaption>
-            </figure>
-          ))}
-          {s.plate && (
-            <figure class="plate is-plate reveal">
-              <button class="plate-frame zoom" type="button" data-zoom={src(s.plate, 1200)} aria-label="Enlarge historical plate">
-                <img src={src(s.plate, 600)} srcset={srcset(s.plate)} sizes="(max-width: 700px) 92vw, 30vw" width={s.plate.width} height={s.plate.height} alt={`Historical plate showing ${s.names.en}${s.plate.work ? `, from ${s.plate.work}` : ''}`} loading="lazy" decoding="async" />
-              </button>
-              <figcaption>
-                <span class="cap">Historical plate{s.plate.work ? <>: <i>{s.plate.work}</i></> : ''}{s.plate.year ? `, ${s.plate.year}` : ''}</span>
-                <span class="credit">{s.plate.author ? `${s.plate.author}, ` : ''}<a href={s.plate.source} rel="noopener">{s.plate.sourceName}</a>, {s.plate.licenceUrl ? <a href={s.plate.licenceUrl} rel="license noopener">{s.plate.licence}</a> : s.plate.licence}</span>
-              </figcaption>
-            </figure>
-          )}
-          {gallery.map((p) => (
-            <figure class="plate reveal">
-              <button class="plate-frame zoom" type="button" data-zoom={src(p, 1400)} aria-label={`Enlarge photograph of ${s.names.en}`}>
-                <img src={src(p, 700)} srcset={srcset(p)} sizes="(max-width: 700px) 92vw, 30vw" width={p.width} height={p.height} alt={`${s.names.en} (${s.names.de})`} loading="lazy" decoding="async" />
-              </button>
-              <figcaption><span class="credit">© <a href={p.source} rel="noopener">{p.author}</a> · <a href={p.licenceUrl} rel="license noopener">{p.licence}</a></span></figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-    )}
+    <section class={`notes c${notes.length}`}>
+      {notes.map(([h, t]) => <div><h2>{h}</h2><p>{t}</p></div>)}
+      {!rec && s.voiceNote && <div class="mute"><h2>Voice</h2><p>{s.voiceNote}</p></div>}
+      {s.names.deNote && <div class="mute"><h2 lang="de">{s.names.de}</h2><p>{s.names.deNote}</p></div>}
+    </section>
 
-    {s.spots.length > 0 && <section class="wrap section">
-      <div class="section-head"><h2>Where to look</h2><a class="more" href={url('map/') + `?species=${s.id}`}>Open the local map</a></div>
-      <div class="where">
-        <div class="plate-frame mapframe"><LocalMap highlight={s.spots.map((x) => x.place)} id="sp-lm" /></div>
-        <ol class="spot-list">
-          {s.spots.map((sp) => {
-            const place = spotById[sp.place];
-            return (
-              <li>
-                <span class="n">{place.n}</span>
-                <div><h3>{place.name}</h3><p class="label">{place.kind}</p><p>{sp.note}</p></div>
-              </li>
-            );
-          })}
-        </ol>
-      </div>
-    </section>}
+    <section class="yr">
+      <h2 class="big">The year</h2>
+      <ol>
+        {MONTHS.map((m, i) => { const n = i + 1, on = P.present.includes(n), pk = P.peak.includes(n), t = [on ? (pk ? labels.peak : labels.present) : 'away', P.breeding.includes(n) && labels.breeding, P.voice.includes(n) && labels.voice, P.passage.includes(n) && labels.passage].filter(Boolean) as string[];
+          return <li class:list={[on && 'on', pk && 'pk']} data-m={n}><b>{m.slice(0, 3)}</b><i></i><span class="vh">{t.join(', ')}</span>{P.breeding.includes(n) && <em class="br" title={labels.breeding}></em>}{P.voice.includes(n) && <em class="vo" title={labels.voice}></em>}{P.passage.includes(n) && <em class="pa" title={labels.passage}></em>}</li>; })}
+      </ol>
+      <p class="key" aria-hidden="true"><span><i class="k1"></i>{labels.present}</span>{P.peak.length > 0 && <span><i class="k2"></i>{labels.peak}</span>}{P.breeding.length > 0 && <span><em class="br"></em>{labels.breeding}</span>}{P.voice.length > 0 && <span><em class="vo"></em>{labels.voice}</span>}{P.passage.length > 0 && <span><em class="pa"></em>{labels.passage}</span>}</p>
+    </section>
 
-    <section class="wrap section">
-      <div class="section-head"><h2>Across Bavaria</h2><a class="more" href={url('bavaria/') + `?species=${s.id}`}>Compare species on the Bavaria map</a></div>
-      <div class="bav">
-        <div class="plate-frame bavmap"><BavariaMini id={s.id} name={s.names.en} records={s.occ.bavaria.records} /></div>
-        <div class="bav-text">
-          <p class="lead"><strong>{fmt(s.occ.bavaria.records)}</strong> records in Bavaria since 2000, spread over <strong>{fmt(s.occ.bavaria.cells)}</strong> map squares about 6.5 km across.</p>
-          <p>Each dot is one square; larger dots mean more records. Dots show where people have reported the species, so cities and popular lakes stand out. Empty country is not proof of absence.</p>
-          <p class="credit">Occurrence data: <a href={`https://www.gbif.org/species/${s.occ.gbifKey}`} rel="noopener">GBIF.org</a>, snapshot of {snapshot}.</p>
-        </div>
+    <section class="size">
+      <div><h2 class="big">{howMany[0].toUpperCase() + howMany.slice(1)}</h2><p>{range} {spanWord}, measured in Bavarian pretzels of 15 cm.</p></div>
+      <div class="rule" style={`--k:${scale}`}>
+        <img src={cutSrc(s.id, 440)} alt="" loading="lazy" width={cb.w} height={cb.h} style={s.cut.w >= s.cut.h || span === s.size.wingspanCm ? `width:${(cm * scale * (s.cut.w >= s.cut.h ? 1 : s.cut.w / s.cut.h)).toFixed(1)}%` : `width:${(cm * scale * (s.cut.w / s.cut.h)).toFixed(1)}%`} />
+        <div class="row" style={`width:${(loaves * 15 * scale).toFixed(2)}%`}>{Array.from({ length: Math.ceil(loaves) }).map(() => <span style={`width:${(100 / loaves).toFixed(2)}%`}><Pretzel /></span>)}</div>
       </div>
     </section>
 
-    {relatives.length > 0 && (
-      <section class="wrap section">
-        <div class="section-head"><h2>Nearest relatives</h2><a class="more" href={url('tree/') + `?focus=${s.id}`}>See the family tree</a></div>
-        <ul class="card-grid rel">
-          {relatives.map((o) => <li class="reveal"><SpeciesCard species={o} note={relLabel[rel(o)] + (rel(o) === 0 ? ` · ${o.taxonomy.genus}` : rel(o) === 1 ? ` · ${o.taxonomy.familyCommon}` : ` · ${o.taxonomy.order}`)} /></li>)}
-        </ul>
+    <section class="where">
+      <div class="near">
+        <h2 class="big">{s.spots.length ? 'Look here' : 'Around the lake'}</h2>
+        {s.spots.length > 0 && <ol>{s.spots.map((q) => <li><a href={url(`map/#${q.place}`)}><b>{spotById[q.place]?.name ?? q.place}</b></a> {q.note}</li>)}</ol>}
+        <p class="odds"><b>{band.label}:</b> {band.note.toLowerCase()}. {s.occ.local.records > 0 ? `${s.occ.local.records.toLocaleString('en-US')} recorded within 12 km of Bernried since 2000.` : 'No public record within 12 km of Bernried since 2000.'}</p>
+        {rl && <p class="odds red"><b>{rl.label}</b> <span lang="de">{rl.de}</span> on the <a href={s.standing!.url}>Red List</a></p>}
+      </div>
+      <figure class="lake"><svg viewBox={lakeBox} role="img" aria-label={`Starnberger See${s.spots.length ? ' with ' + s.spots.map((q) => spotById[q.place]?.name).join(', ') : ''}`}><path d={lakePath} />{s.spots.map((q) => { const p = spotById[q.place]; if (!p) return null; const [x, y] = at(p.lon, p.lat); return <circle cx={x} cy={Math.min(y, at(11.3, 47.815)[1])} r="17" />; })}</svg><figcaption>Starnberger See</figcaption></figure>
+      <figure class="bav" data-occ={url(`data/occ/${s.id}.json`)}><svg viewBox={`-3 -3 206 ${(BAV_H + 6).toFixed(1)}`} aria-hidden="true"><path d={bavariaPath} /></svg><canvas role="img" aria-label={`${s.occ.bavaria.records.toLocaleString('en-US')} records in Bavaria since 2000`}></canvas><svg viewBox={`-3 -3 206 ${(BAV_H + 6).toFixed(1)}`} aria-hidden="true"><circle class="b" cx={project(11.29318, 47.86787)[0]} cy={project(11.29318, 47.86787)[1]} r="5" /></svg><figcaption>Bavaria: {s.occ.bavaria.records.toLocaleString('en-US')} records, <a href={`https://www.gbif.org/species/${s.occ.gbifKey}`}>GBIF</a></figcaption></figure>
+    </section>
+
+    <section class={`shots s${photos.length + (s.plate ? 1 : 0)}`}>
+      {photos.map((f) => <figure style={`--r:${(f.width / f.height).toFixed(3)}`}><img src={src(f, 700)} srcset={srcset(f)} sizes="(max-width: 899px) 90vw, 46vw" width={f.width} height={f.height} alt={`${s.names.en}, photograph by ${f.author}`} loading="lazy" /><figcaption>{f.author}, <a href={f.source}>{f.sourceName}</a>, <a href={f.licenceUrl}>{f.licence}</a></figcaption></figure>)}
+      {s.plate && <figure class="plate" style={`--r:${(s.plate.width / s.plate.height).toFixed(3)}`}><img src={src(s.plate, 600)} srcset={srcset(s.plate)} sizes="(max-width: 899px) 90vw, 40vw" width={s.plate.width} height={s.plate.height} alt={`${s.names.en}, historical plate`} loading="lazy" /><figcaption>{s.plate.author}{s.plate.work && <>, <i>{s.plate.work}</i></>}{s.plate.year && `, ${s.plate.year}`}, <a href={s.plate.source}>{s.plate.sourceName}</a>, <a href={s.plate.licenceUrl}>{s.plate.licence}</a></figcaption></figure>}
+    </section>
+
+    {kin.length > 0 && (
+      <section class="kin">
+        <h2 class="big">{strict ? 'The family' : 'Nearest relatives'}</h2>
+        <p>{s.taxonomy.familyCommon}, <span class="latin">{s.taxonomy.family}</span>, in the order <span class="latin">{s.taxonomy.order}</span></p>
+        <ul>{kin.map((k) => { const b = cutBox(k.cut, 200); return <li><a href={url(`species/${k.id}/`)} data-id={k.id}><img src={cutSrc(k.id, 440)} alt="" loading="lazy" width={b.w} height={b.h} /><b>{k.names.en}</b><i lang="de">{k.names.de}</i></a></li>; })}</ul>
       </section>
     )}
 
-    <section class="narrow section sources">
-      <details><summary class="label">Sources ({s.sources.length})</summary>
-      <ul>{s.sources.map((x) => <li><a href={x.url} rel="noopener">{x.title}</a></li>)}</ul></details>
-    </section>
+    <p class="src">Cut out from a photograph by {s.credit.author}, <a href={s.credit.source}>{s.credit.sourceName}</a>, <a href={s.credit.licenceUrl}>{s.credit.licence}</a>. Facts: {s.sources.map((x, i) => <>{i > 0 && ', '}<a href={x.url}>{x.title}</a></>)}. More under <a href={url('credits/')}>credits</a>.</p>
 
-    <nav class="wrap pager" aria-label="Species">
-      <a href={url(`species/${prev.id}/`)} rel="prev"><span class="label">Previous</span><span class="en">{prev.names.en}</span><span class="de" lang="de">{prev.names.de}</span></a>
-      <a href={url('species/')} class="all"><span class="label">All species</span></a>
-      <a href={url(`species/${next.id}/`)} rel="next"><span class="label">Next</span><span class="en">{next.names.en}</span><span class="de" lang="de">{next.names.de}</span></a>
+    <nav class="doors" aria-label="Next door">
+      <a href={url(`species/${prev.id}/`)} data-id={prev.id} style={`--bg:${prev.cut.bg};--ink:${prev.cut.ink}`}><img src={cutSrc(prev.id, 440)} alt="" loading="lazy" width={cutBox(prev.cut, 440).w} height={cutBox(prev.cut, 440).h} /><span>One door back<b>{prev.names.en}</b><i lang="de">{prev.names.de}</i></span></a>
+      <a href={url(`species/${next.id}/`)} data-id={next.id} style={`--bg:${next.cut.bg};--ink:${next.cut.ink}`}><img src={cutSrc(next.id, 440)} alt="" loading="lazy" width={cutBox(next.cut, 440).w} height={cutBox(next.cut, 440).h} /><span>Next door<b>{next.names.en}</b><i lang="de">{next.names.de}</i></span></a>
     </nav>
-    <dialog class="lightbox" aria-label="Enlarged image"><button type="button" aria-label="Close">×</button><img alt="" /></dialog>
-  </article>
+  </main>
+  <script>import '../../scripts/portrait';</script>
 </Base>
+<style is:global>
+  html { --bar: #0f1c45; }
+  .p { background: var(--bg); color: var(--ink); overflow: clip; }
+  .p > section { padding-inline: max(16px, 2.4vw); }
+  .big { font: 900 clamp(38px, 6vw, 92px)/0.86 var(--display); font-stretch: 84%; text-wrap: balance; }
+  .hero { position: relative; min-height: calc(100svh); padding-top: 78px; padding-bottom: 26px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 0 2vw; overflow: clip; }
+  .hero h1 { grid-column: 1 / -1; font-size: inherit; }
+  .hero .fit > span { padding-block: 0.01em; }
+  .hero .de { margin-top: 0.9vw; color: var(--bg); -webkit-text-stroke: 0; color: color-mix(in srgb, var(--ink) 58%, var(--bg)); }
+  .star { position: absolute; bottom: 22px; left: 50%; translate: -50% 0; z-index: 2; pointer-events: none; }
+  .star { --mw: min(50vw, 1000px); --mh: 62svh; } .n3 .star { --mh: 54svh; } .n4 .star { --mh: 48svh; } .star img { width: min(var(--mw), var(--mh) * var(--r)); height: auto; animation: arrive 0.9s cubic-bezier(0.25, 1.35, 0.4, 1) both; transform-origin: 50% 100%; }
+  .tall .star { --mh: 74svh; }
+  @keyframes arrive { from { transform: translateY(5%) scale(0.94) rotate(-2deg); } to { transform: none; } }
+  .say { max-width: 22vw; grid-area: 3 / 1; align-self: end; position: relative; z-index: 3; }
+  .line { font: 900 clamp(27px, 2.55vw, 44px)/0.98 var(--display); font-stretch: 78%; text-wrap: balance; }
+  .who { margin-top: 14px; display: grid; gap: 1px; font-weight: 600; } .who .latin { font-size: 1.2em; }
+  .facts { grid-area: 3 / 3; align-self: end; position: relative; z-index: 3; justify-self: end; max-width: min(300px, 21vw); }
+  .home { background: var(--ink); color: var(--bg); padding: 14px 17px 16px; border-radius: 18px 4px 18px 18px; line-height: 1.32; font-weight: 600; font-size: 16px; }
+  .home b { display: block; font: 900 23px/1 var(--display); font-stretch: 78%; margin-bottom: 5px; }
+  .go { position: absolute; z-index: 5; top: 50%; width: 54px; height: 54px; display: grid; place-items: center; background: var(--ink); color: var(--bg); border-radius: 50%; transition: scale 0.2s; } .go:hover { scale: 1.12; }
+  .go svg { width: 26px; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; } .go.back { left: max(12px, 1.4vw); } .go.on { right: max(12px, 1.4vw); }
 
-<style>
-  .sp-head { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; padding-top: clamp(1.8rem, 5vw, 4rem); }
-  .sp-title .label a { color: inherit; }
-  h1.en { margin-top: 0.7rem; font-size: clamp(2.6rem, 6.2vw, 5rem); }
-  .de-line { margin: 0.5rem 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.9rem; }
-  .de-line .de { font-size: clamp(1.7rem, 3.4vw, 2.5rem); line-height: 1.1; }
-  .de-line .lit { font-size: clamp(1.25rem, 2.2vw, 1.6rem); }
-  .de-line .pron { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.14em; }
-  .de-note { font-size: 0.95rem; color: var(--ink-soft); margin: 0.35rem 0 0; max-width: 30rem; font-style: italic; }
-  .sci.big { font-size: clamp(1.25rem, 2vw, 1.5rem); color: var(--ink-soft); margin: 0.7rem 0 1.3rem; }
-  .facts { margin-bottom: 0.8rem; }
-  .status-note { color: var(--ink-soft); font-size: 0.98rem; max-width: 30rem; margin: 0; }
-  .hero .plate-frame { transform: rotate(0.6deg); }
-  .zoom { display: block; width: 100%; font: inherit; cursor: zoom-in; text-align: left; }
-  .hero img { aspect-ratio: 3 / 2; object-fit: cover; }
+  .call { background: var(--ink); color: var(--bg); padding-block: 26px 22px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 26px; align-items: center; }
+  .play { width: 104px; height: 104px; border-radius: 50%; background: var(--bg); color: var(--ink); display: grid; place-items: center; transition: scale 0.25s cubic-bezier(0.3, 1.8, 0.5, 1); } .play:hover { scale: 1.06; }
+  .play svg { width: 48px; fill: currentColor; } .play .b, .playing .play .a { display: none; } .playing .play .b { display: block; }
+  .sono { position: relative; height: 170px; margin-right: calc(max(16px, 2.4vw) * -1); cursor: pointer; }
+  .sono i { position: absolute; inset: 0; background: var(--bg); opacity: 0.72; mask: var(--sono) 0 0 / 100% 100% no-repeat; -webkit-mask: var(--sono) 0 0 / 100% 100% no-repeat; }
+  .sono .hot { opacity: 1; background: var(--sun); clip-path: inset(0 calc(100% - var(--at, 0%)) 0 0); }
+  .sono::after { content: ''; position: absolute; top: 0; bottom: 0; left: var(--at, 0%); width: 3px; background: var(--sun); opacity: 0; } .playing .sono::after { opacity: 1; }
+  .voice { grid-column: 1 / -1; font: 800 clamp(20px, 2vw, 32px)/1.12 var(--display); font-stretch: 80%; max-width: 38em; }
+  .cr { grid-column: 1 / -1; font-size: 14px; opacity: 0.85; }
 
-  .sp-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(2rem, 6vw, 5rem); margin-top: clamp(2.5rem, 6vw, 4.5rem); align-items: start; }
-  .sp-text section { margin-bottom: 1.8rem; max-width: var(--measure); }
-  .sp-text h2.label { margin-bottom: 0.6rem; }
-  .sp-text p { font-size: 1.1rem; }
-  .sp-text .lead { font-size: 1.24rem; line-height: 1.5; }
-  .sp-text .lead::first-letter { font-family: var(--display); font-size: 3.5em; float: left; line-height: 0.82; padding: 0 0.09em 0 0; margin-top: -0.02em; color: var(--rust-deep); font-weight: 500; }
-  .fact { position: relative; max-width: var(--measure); margin: 2.2rem 0; padding: 1.3rem 1.5rem 1.3rem 4.2rem; background: color-mix(in srgb, var(--paper-light) 75%, transparent); border-block: 1px solid var(--rule); }
-  .fact svg { position: absolute; left: 1.1rem; top: 1.2rem; width: 2.2rem; color: var(--rust); }
-  .fact p { margin: 0; font-family: var(--display); font-size: 1.32rem; line-height: 1.38; font-style: italic; }
-  .measures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; margin: 0; max-width: var(--measure); }
-  .measures dt { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); }
-  .measures dd { margin: 0.1rem 0 0; font-family: var(--display); font-size: 1.45rem; font-weight: 500; line-height: 1.15; }
-  .measures small { display: block; font-family: var(--body); font-size: 0.72rem; color: var(--ink-soft); letter-spacing: 0.02em; }
-  .voice-line { font-size: 1rem !important; color: var(--ink-soft); }
-  .voice-line .label { margin-right: 0.5rem; }
-  .sp-wheel { position: sticky; top: 1.5rem; }
-  .sp-wheel h2 { text-align: center; margin-bottom: 0.8rem; }
+  .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 3vw; padding-block: clamp(36px, 5vw, 76px); }
+  .notes h2 { font: 900 clamp(26px, 2.4vw, 38px)/0.95 var(--display); font-stretch: 78%; margin-bottom: 10px; }
+  .notes p { font-size: clamp(17px, 1.35vw, 21px); line-height: 1.42; text-wrap: pretty; } .c1 { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } .c1 > div:first-child p { font-size: clamp(20px, 2vw, 30px); line-height: 1.3; }
 
-  .voice .section-head .aside { margin: 0; max-width: 34rem; }
-  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: clamp(1.2rem, 3vw, 2.4rem); align-items: start; }
-  .gallery .is-plate .plate-frame { background: #f1e7cf; }
-  .gallery img { max-height: 32rem; object-fit: contain; }
-  .gallery figure:nth-child(odd) .plate-frame { transform: rotate(-0.5deg); }
-  .gallery figure:nth-child(even) .plate-frame { transform: rotate(0.4deg); }
+  .yr { padding-bottom: clamp(36px, 5vw, 70px); }
+  .yr ol { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-top: 18px; align-items: end; }
+  .yr li { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 128px; }
+  .yr li b { order: 2; font: 800 clamp(11px, 1.2vw, 18px)/1 var(--display); font-stretch: 74%; margin-top: 7px; text-align: center; }
+  .yr li i { display: block; height: 7px; border-radius: 4px; background: var(--ink); opacity: 0.25; }
+  .yr .on i { height: 62px; opacity: 0.5; } .yr .pk i { height: 112px; opacity: 1; }
+  .yr .now b { background: var(--ink); color: var(--bg); border-radius: 6px; padding-block: 5px; margin-block: 2px -5px; }
+  .yr em { position: absolute; left: 50%; translate: -50% 0; bottom: 34px; width: 13px; height: 13px; background: var(--bg); } .yr li .vo { bottom: 52px; } .yr li .pa { bottom: 70px; } .yr li:not(.pk) .vo, .yr li:not(.pk) .pa { box-shadow: none; }
+  .br { border-radius: 50% 50% 50% 50% / 62% 62% 40% 40%; } .vo { clip-path: polygon(0 32%, 40% 32%, 100% 0, 100% 100%, 40% 68%, 0 68%); } .pa { clip-path: polygon(0 0, 100% 50%, 0 100%, 28% 50%); }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 18px; font-weight: 600; font-size: 16px; } .key span { display: inline-flex; align-items: center; gap: 8px; } .key i, .key em { position: static; translate: none; width: 15px; height: 15px; background: var(--ink); display: inline-block; } .key i { border-radius: 4px; } .k1 { opacity: 0.5; }
 
-  .where { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
-  .mapframe { max-width: 26rem; }
-  .spot-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
-  .spot-list li { display: grid; grid-template-columns: 2.2rem 1fr; gap: 0.9rem; }
-  .spot-list .n { width: 2rem; height: 2rem; border-radius: 50%; background: var(--rust-deep); color: var(--paper-light); display: grid; place-items: center; font-size: 0.9rem; font-weight: 600; margin-top: 0.15rem; }
-  .spot-list h3 { font-size: 1.5rem; font-weight: 500; }
-  .spot-list .label { margin: 0.15rem 0 0.35rem; }
-  .spot-list p { margin: 0; }
+  .size { background: var(--cream); color: var(--night); padding-block: clamp(30px, 4vw, 60px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 4vw; align-items: end; }
+  .size p { font-size: 18px; margin-top: 12px; font-weight: 600; max-width: 22em; }
+  .rule { display: grid; align-content: end; justify-items: start; }
+  .rule img { height: auto; max-height: 62svh; object-fit: contain; object-position: 0 100%; margin-bottom: 8px; }
+  .row { display: flex; width: 100%; overflow: clip; } .row span { flex: none; padding-inline: 0.3%; } .pretzel { display: block; width: 100%; }
 
-  .bav { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
-  .bavmap { background: #f6efdd; padding: 4%; }
-  .bav-text .lead { font-family: var(--display); font-size: 1.5rem; line-height: 1.3; }
-  .bav-text strong { font-weight: 600; color: var(--rust-deep); }
+  .where { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.62fr) minmax(0, 1fr); gap: 30px 4vw; padding-block: clamp(36px, 5vw, 76px); align-items: center; }
+  .where ol { margin-top: 20px; display: grid; gap: 12px; font-size: 18px; line-height: 1.35; } .where li b { font: 900 21px/1 var(--display); font-stretch: 78%; } .where li a { text-decoration-thickness: 3px; text-underline-offset: 4px; }
+  .odds { margin-top: 18px; font-size: 17px; } .odds b { font: 900 21px/1 var(--display); font-stretch: 78%; margin-right: 6px; }
+  .where svg { display: block; width: 100%; } .where path { fill: var(--ink); } .lake circle { fill: var(--sun); stroke: var(--bg); stroke-width: 6; }
+  .lake { justify-self: center; width: min(100%, 250px); }
+  .bav { position: relative; } .bav path { opacity: 0.2; } .bav canvas, .bav svg + canvas + svg { position: absolute; inset: 0 0 auto 0; width: 100%; } .bav .b { fill: none; stroke: var(--ink); stroke-width: 2.4; }
+  figcaption { font-size: 14px; line-height: 1.35; margin-top: 8px; font-weight: 500; }
 
-  .rel { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
-  .sources { text-align: center; margin-top: 1.6rem; }
-  .sources summary { cursor: pointer; display: inline-block; }
-  .sources ul { list-style: none; padding: 0; margin: 0.8rem 0 0; font-size: 0.92rem; display: grid; gap: 0.25rem; }
-  .pager { margin-top: clamp(3rem, 7vw, 5rem); display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: center; border-top: 1px solid var(--rule); padding-top: 1.4rem; }
-  .pager a { text-decoration: none; color: inherit; display: grid; }
-  .pager a[rel='next'] { text-align: right; }
-  .pager .en { font-family: var(--display); font-size: 1.5rem; line-height: 1.1; margin-top: 0.2rem; }
-  .pager .de { font-family: var(--display); color: var(--rust-deep); font-weight: 600; }
-  .pager a:hover .en { color: var(--rust-deep); }
-  .lightbox { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; overflow: visible; }
-  .lightbox::backdrop { background: rgba(30, 24, 16, 0.86); }
-  .lightbox img { max-width: 94vw; max-height: 92vh; border: 0.6rem solid var(--paper-light); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); }
-  @media (max-width: 700px) {
-    .lightbox[open] { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; background: #1e1810; overflow: auto; display: grid; place-items: center; overscroll-behavior: contain; }
-    .lightbox img { max-width: 100vw; max-height: 100dvh; border: 0; box-shadow: none; cursor: zoom-in; }
-    .lightbox.is-zoomed { place-items: start; }
-    .lightbox.is-zoomed img { max-width: none; max-height: none; width: 260vw; cursor: zoom-out; }
-    .lightbox button { position: fixed !important; right: 0.4rem !important; top: 0.4rem !important; z-index: 1; background: rgba(30, 24, 16, 0.6) !important; border-radius: 50% !important; width: 2.75rem; height: 2.75rem; }
-  }
-  .lightbox button { position: absolute; right: -0.4rem; top: -2.6rem; font-size: 2rem; line-height: 1; background: none; border: 0; color: var(--paper-light); cursor: pointer; padding: 0.3rem 0.6rem; }
+  .shots { display: flex; flex-wrap: wrap; gap: 10px; padding-block: 0 clamp(36px, 5vw, 70px); }
+  .shots figure { flex: var(--r) 1 calc(var(--r) * 215px); max-width: calc(var(--r) * 620px); } .shots img { width: 100%; height: auto; border-radius: 5px; }
+  .s1 figure { max-width: min(100%, calc(var(--r) * 74svh)); }
 
-  @media (max-width: 900px) {
-    .sp-head, .sp-body, .where, .bav { grid-template-columns: minmax(0, 1fr); }
-    .sp-head .hero { order: -1; }
-    .sp-wheel { position: static; }
-    .mapframe { max-width: 22rem; margin-inline: auto; }
-    .pager .en { font-size: 1.15rem; }
+  .kin { background: var(--ink); color: var(--bg); padding-block: clamp(30px, 4vw, 60px); } .kin > p { margin-top: 10px; font-size: 18px; }
+  .kin ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 190px), 1fr)); gap: 26px 18px; margin-top: 26px; } .kin a { text-decoration: none; display: grid; justify-items: start; }
+  .kin img { height: 130px; width: 100%; object-fit: contain; object-position: 0 100%; margin-bottom: 9px; transition: scale 0.3s cubic-bezier(0.3, 1.7, 0.5, 1); transform-origin: 20% 100%; } .kin a:hover img { scale: 1.1; }
+  .kin b { font: 900 19px/0.95 var(--display); font-stretch: 78%; } .kin i { font-style: normal; font-weight: 600; font-size: 16px; opacity: 0.85; }
+  .src { padding: 20px max(16px, 2.4vw); font-size: 14px; line-height: 1.5; max-width: 75em; }
+  .doors { display: grid; grid-template-columns: 1fr 1fr; }
+  .doors a { background: var(--bg); color: var(--ink); text-decoration: none; min-height: 330px; padding: 24px max(16px, 2.4vw) 28px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; position: relative; overflow: clip; font-weight: 600; }
+  .doors a:last-child { align-items: flex-end; text-align: right; }
+  .doors img { height: 210px; width: auto; max-width: 78%; object-fit: contain; margin-bottom: 14px; transition: scale 0.35s cubic-bezier(0.3, 1.7, 0.5, 1); } .doors a:hover img { scale: 1.08; }
+  .doors b { display: block; font: 900 clamp(24px, 3.4vw, 52px)/0.9 var(--display); font-stretch: 74%; margin-top: 4px; } .doors i { font-style: normal; }
+
+  @media (max-width: 899px) {
+    .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(200px, 1fr) auto auto; padding-top: 68px; gap: 0; padding-bottom: 18px; }
+    .star { position: relative; inset: auto; translate: none; justify-self: center; grid-area: 2 / 1; margin-top: -9vw; align-self: center; } .hero .star { --mw: 94vw; --mh: 45svh; } .hero.wide .star { --mw: 104vw; } .hero.tall .star { margin-top: -14vw; --mh: 52svh; }
+    .say { grid-area: 3 / 1; margin-top: 6px; max-width: none; } .facts { grid-area: 4 / 1; justify-self: stretch; max-width: none; margin-top: 14px; } .who { margin-top: 9px; font-size: 16px; }
+    .go { width: 46px; height: 46px; top: auto; bottom: calc(100% - 100%); display: none; }
+    .notes, .c1, .size, .where { grid-template-columns: minmax(0, 1fr); }
+    .play { width: 76px; height: 76px; } .play svg { width: 34px; } .sono { height: 110px; } .call { gap: 12px 16px; }
+    .yr ol { gap: 3px; } .yr li b { font-size: 11px; } .where { gap: 26px; } .lake { width: 46%; justify-self: start; }
+    .where { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr); } .near { grid-column: 1 / -1; } .lake { width: 100%; }
+    .doors a { min-height: 220px; } .doors img { height: 120px; }
   }
 </style>

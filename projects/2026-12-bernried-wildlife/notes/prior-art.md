@@ -13,3 +13,12 @@ Searched the web (December 2026) and `projects/` in this repo. Nothing in the re
 Also useful as sources rather than competitors: the annual *Ornithologischer Jahresbericht Landkreis Starnberg* (zobodat.at) and the Ramsar listing for the lake.
 
 Conclusion: no one offers a place-first, illustrated, bilingual, audio-visual guide to the wildlife of the western shore. The build goes ahead.
+
+## Wild Neighbors (redesign, December 2026)
+
+| Name | URL | Job it does | Gap this project fills |
+| --- | --- | --- | --- |
+| The Deep Sea (neal.fun) | https://neal.fun/deep-sea/ | One long scroll into the ocean with animals at the depth where they live. | The nearest relative of the descent. Global and generic, a plain blue field, no seasons, no sound, no place to go and look. |
+| Space Elevator (neal.fun) | https://neal.fun/space-elevator/ | The same idea upward through the atmosphere. | Shares the altitude readout; not about wildlife or a real location. |
+
+Conclusion: the vertical scroll is a known form. What is new here is one real village in cross-section, real photographs cut out and living in it, and a month bar that changes season and cast.
