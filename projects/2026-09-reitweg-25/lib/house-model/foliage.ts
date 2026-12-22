@@ -200,7 +200,7 @@ function standTree(kind:StandKind|'mugo',far:boolean,seed:number){
   // Tiers of drooping branches every metre or so, thinning to a spire.
   for(let y=base+.3;y<H-1.4;y+=.85+r()*.35){const rr=reach(y),n=Math.max(3,Math.round(rr*2.4));
    for(let i=0;i<n;i++){const a=(i+r()*.6)/n*Math.PI*2;blobs.push({c:new T.Vector3(Math.cos(a)*rr*.55,y-rr*.18,Math.sin(a)*rr*.55),rad:Math.max(.32,rr*.5)*(.85+r()*.3),stretch:.5,lift:0});}}
-  for(let y=H-1.6;y<H-.3;y+=.4)blobs.push({c:new T.Vector3(0,y,0),rad:.32,stretch:1.6,lift:0});
+  for(let y=H-1.6;y<H-.3;y+=.4)blobs.push({c:new T.Vector3(0,y,0),rad:far?.14:.32,stretch:far?3:1.6,lift:0});
   wood.push(limb(new T.Vector3(0,-.3,0),new T.Vector3(0,H*.96,0),.32,.05,far?5:8));
  }else{
   // Leafy lobes round the crown, one at the top; a few clumps of each, pulled inside the crown's outline.
