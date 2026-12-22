@@ -5,11 +5,11 @@ import {ArrowLeft,ArrowUpRight,Bird,Box,Layers,MapPin,Menu,Sun,X} from 'lucide-r
 import {Dialog} from 'radix-ui';
 import {defaultWorld,scenes,type World} from '@/lib/house-model/scenes';
 import {SceneControls,useBernried} from './scene-controls';
-import RenovationControls,{PlanStrip} from './renovation-controls';
+import RenovationControls from './renovation-controls';
 import {WalkJoysticks} from './walk-joysticks';
 import {WalkMarker} from './walk-marker';
 import {RoomsPanel,LightPanel,MorePanel,floors,type ViewKey,type Weather} from './model-panels';
-import {renovations,offered,offeredState,shownOn,toggled,renovationState,type RenovationState,type RenovationId} from '@/lib/house-model/renovation-data';
+import {renovations,offered,offeredState,shownOn,renovationState,type RenovationState,type RenovationId} from '@/lib/house-model/renovation-data';
 import {places,initialAir,type Place,type AirState} from '@/lib/house-model/experience-data';
 import {viewpoints,regions,sourceNotes,photoChecks,planPoint,UPPER_PLAN_X_OFFSET,BASEMENT_PLAN_X_OFFSET,type Level,type Region,type Viewpoint} from '@/lib/house-model/site-data';
 import {interiorRooms} from '@/lib/house-model/interior-data';
@@ -29,6 +29,8 @@ const InspectionOverlay=lazy(()=>import('./inspection-overlay'));
 type Panel='rooms'|'plans'|'light'|'more';
 const panelTitles:Record<Panel,string>={rooms:'Rooms',plans:'Plans',light:'Light',more:'Menu'};
 /** Late on a September afternoon: warm light on the roofs, long shadows on the meadow. */
+/** The narrow layouts of pages/globals.css, where a panel covers the house. */
+const PHONE='(max-width:767px),(max-width:950px) and (max-height:500px)';
 const START={day:initialSunStudy.day,minutes:initialSunStudy.minutes};
 /** 12:30, when the studio opens. */
 const STUDIO_MIDDAY=750;
@@ -156,7 +158,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  // A place clicked in an overview, offered as the start of a walk; and the walk taken from one.
  const [spot,setSpot]=useState<WalkSpot|undefined>(undefined);
  const walk=useRef<{spot:WalkSpot;yaw:number;/** Begun in a floor's section. */section:boolean}|null>(null);
- const [panel,setPanel]=useState<Panel|null>(null),[plan,setPlan]=useState<RenovationId|null>(null),[comparing,setComparing]=useState(false),[region,setRegion]=useState<Region|null>(null),[about,setAbout]=useState(false);
+ const [panel,setPanel]=useState<Panel|null>(null),[highlight,setHighlight]=useState<{id:RenovationId;level:Level;view:ViewKey|null;back:()=>void}|null>(null),[comparing,setComparing]=useState(false),[region,setRegion]=useState<Region|null>(null),[about,setAbout]=useState(false);
  // Touch screens walk with thumbsticks; keyboards with W A S D.
  // The map in the corner, `?map=on`: the viewer reports each drawn frame's place, and the open map draws it.
  const [map,setMap]=useState(()=>typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('map')==='on');
@@ -248,24 +250,24 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  },[panel,ready,about,cooling,studio,inspecting,quality,spot]);
 
  const chooseView=(v:ViewKey)=>{
-  setRegion(null);
+  setRegion(null);setHighlight(null);
   if(v in places&&level!=='exterior'){setLevel('exterior');api.current?.setLevel('exterior');}
   setView(v);apply(v);
  };
  const walkHere=()=>{
   const viewer=api.current;if(!viewer||!spot)return;
   walk.current={spot,yaw:viewer.yaw,section:level!=='exterior'};
-  setPlan(null);setComparing(false);setRegion(null);setLevel('exterior');viewer.setLevel('exterior');setView('spot');apply('spot');
+  setHighlight(null);setRegion(null);setLevel('exterior');viewer.setLevel('exterior');setView('spot');apply('spot');
  };
  // Out of a walk to the overview over where it ended: the whole house, or that floor's section if the walk began in one.
  const flyOut=()=>{
   const viewer=api.current;if(!viewer)return;
   const to:Level=view==='spot'&&walk.current?.section?viewer.floor:'exterior';
-  setRegion(null);setPlan(null);setComparing(false);setLevel(to);setView(null);viewer.flyOut(to);
+  setRegion(null);setHighlight(null);setLevel(to);setView(null);viewer.flyOut(to);
  };
  useEffect(()=>{fly.current=flyOut;});
  const chooseLevel=(l:Level)=>{
-  setRegion(null);setLevel(l);api.current?.setLevel(l);
+  setRegion(null);setHighlight(null);setLevel(l);api.current?.setLevel(l);
   const next:ViewKey=l==='exterior'?'alps':'top';setView(next);apply(next);
  };
  const chooseScene=(mode:World['mode'])=>{
@@ -281,9 +283,20 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   else if(level!=='exterior'||view==='stargaze')chooseLevel('exterior');
   if(mode!=='live')setPanel(null);
  };
- const focusRenovation=(id:RenovationId)=>{
-  setPlan(id);
-  setChanges(previous=>shownOn(previous,id)?previous:toggled(previous,id));setPanel(null);setRegion(null);
+ // A change seen up close, in a cutaway where it is indoors. Asked for by its button only: switching a plan on leaves the
+ // view alone. Leaving it goes back to where the first one was asked for.
+ const highlightPlan=(id:RenovationId)=>{
+  const viewer=api.current;if(!viewer)return;
+  const from=highlight??{level,view,back:viewer.keepView()};
+  showPlan(id);setHighlight({...from,id});
+  if(window.matchMedia(PHONE).matches)setPanel(null);
+ };
+ const leaveHighlight=()=>{
+  if(!highlight){chooseLevel('exterior');return;}
+  setRegion(null);setLevel(highlight.level);api.current?.setLevel(highlight.level);setView(highlight.view);highlight.back();setHighlight(null);
+ };
+ const showPlan=(id:RenovationId)=>{
+  setRegion(null);
   const r=renovations.find(item=>item.id===id)!;
   // The arrival wall, the front garage, the guest roof's windows, the master suite's gable and the roof's solar array are
   // seen from outside, each from its own overview.
@@ -303,7 +316,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   letItSnow(w==='snow');if(w!=='snow')setRaining(w==='rain');setClouds(w==='clouds');
  };
  const chooseQuality=(q:Quality)=>{
-  if(q===quality)return;saved.current=q!=='model'&&quality!=='model'&&!api.current?.eyeLevel?api.current?.snapshot()??null:null;setAir(initialAir);setReady(false);setFailed(false);setFellBack(false);setQuality(q);
+  if(q===quality)return;setHighlight(null);saved.current=q!=='model'&&quality!=='model'&&!api.current?.eyeLevel?api.current?.snapshot()??null:null;setAir(initialAir);setReady(false);setFailed(false);setFellBack(false);setQuality(q);
   // A phone's Extreme is not kept in the address: opened again, or reloaded by a browser short of memory, the page starts in the phone's own setting.
   const url=new URL(window.location.href);if(q===detected||(q==='extreme'&&!computer))url.searchParams.delete('quality');else url.searchParams.set('quality',q);window.history.replaceState(null,'',url);
  };
@@ -342,7 +355,6 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
    <div className="model-top">
     {onNavigate&&<button className="model-round model-back" aria-label="Back to the design studio" onClick={()=>onNavigate('studio')}><ArrowLeft size={20}/></button>}
     {caption&&!selected&&!(place&&wandered)&&<div className="model-caption" aria-live="polite"><strong>{caption.title}</strong>{caption.detail&&<span>{caption.detail}</span>}
-     {level!=='exterior'&&!room&&<button className="model-link" onClick={()=>chooseLevel('exterior')}>Back to the whole house</button>}
      {place&&!touch&&<small className="model-walk-hint">Walk with W A S D · Shift to run · drag to look</small>}
     </div>}
     {selected&&<div className="model-caption" aria-live="polite"><strong>{selected.title}</strong><span>{selected.detail}</span>
@@ -360,8 +372,8 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
    {busy&&<div className="model-status" role="status"><div><small>{air.message}</small></div><button onClick={()=>api.current?.breeze?.quiet()}>Close</button></div>}
    {panel&&<section className={'model-panel model-panel-'+panel} role="dialog" aria-label={panelTitles[panel]}>
     <header><h2>{panelTitles[panel]}</h2><button className="model-panel-close" aria-label="Close" onClick={()=>setPanel(null)}><X size={18}/></button></header>
-    {panel==='rooms'&&<RoomsPanel level={level} view={view} park={!!api.current?.visitPark} onView={v=>{chooseView(v);setPanel(null);setPlan(null);}} onLevel={l=>{chooseLevel(l);setPanel(null);setPlan(null);}}/>}
-    {panel==='plans'&&<RenovationControls value={changes} onChange={setChanges} onFocus={focusRenovation} ready={ready&&!failed}/>}
+    {panel==='rooms'&&<RoomsPanel level={level} view={view} park={!!api.current?.visitPark} onView={v=>{chooseView(v);setPanel(null);}} onLevel={l=>{chooseLevel(l);setPanel(null);}}/>}
+    {panel==='plans'&&<RenovationControls value={changes} onChange={setChanges} highlight={highlight?.id} onHighlight={id=>id?highlightPlan(id):leaveHighlight()} onCompare={setComparing} ready={ready&&!failed}/>}
     {panel==='light'&&<LightPanel instant={liveMode?bernried.clock.instant:undefined} day={sun.day} minutes={sun.minutes} onChange={setDate} weather={realistic?weather:undefined} offered={['clear',...(tiers[quality].clouds?['clouds' as const]:[]),'rain','snow','live']} onWeather={chooseWeather}
      scene={world.mode} onScene={chooseScene} fire={!!world.fire} onFire={lit=>{fire(lit);if(lit){chooseView('fireside');setPanel(null);}}}>
      <SceneControls world={world} error={bernried.error} day={sun.day} dark={reading.elevation< -5} planets={planets} lines={()=>setWorld(prev=>({...prev,lines:!prev.lines}))} visit={v=>{chooseView(v);setPanel(null);}} fire={fire}/>
@@ -371,7 +383,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
    </section>}
    {spot&&ready&&!panel&&api.current&&<WalkMarker spot={spot} viewer={api.current} onWalk={walkHere}/>}
    {place&&touch&&ready&&!panel&&<WalkJoysticks onChange={(move,look)=>api.current?.joystick(move,look)}/>}
-   {plan&&!panel&&!busy&&<PlanStrip key={plan} id={plan} value={changes} onChange={next=>{setChanges(next);}} onCompare={setComparing} onClose={()=>{setComparing(false);setPlan(null);}}/>}
+   {ready&&!busy&&(highlight||level!=='exterior')&&<button className="model-leave" onClick={leaveHighlight}><X size={17} aria-hidden/>{level!=='exterior'?'Close cutaway':'Back to your view'}</button>}
    <nav className="model-dock" aria-label="Model controls">
     <button data-panel="rooms" aria-expanded={panel==='rooms'} onClick={()=>toggle('rooms')} disabled={!ready}><MapPin size={20} aria-hidden/><span>Rooms</span></button>
     <button data-panel="plans" aria-expanded={panel==='plans'} onClick={()=>toggle('plans')} disabled={!ready}><Layers size={20} aria-hidden/><span>Plans</span>{activeCount>0&&<b aria-label={`${activeCount} on`}>{activeCount}</b>}</button>

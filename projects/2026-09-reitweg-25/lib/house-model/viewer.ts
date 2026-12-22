@@ -547,6 +547,19 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   if(!park)return;if(!park.ready){wantPark=id;return;}
   const {at:[x,z],to:[a,b],up}=parkPlaces[id];standAt('court',{position:[x,park.groundAt(x,z)+1.65,z],target:[a,park.groundAt(a,b)+up,b]});
  };
+ /** Remembers where the view stands, on foot too; the function returned goes back there. */
+ const keepView=()=>{
+  showSpot(undefined);const pose=rig.snapshot(),label=canvas.getAttribute('aria-label'),start=place;
+  const eye=rig.lens.position.clone(),aim=rig.lens.getWorldDirection(new T.Vector3()).add(eye),zoom=rig.lens.zoom;
+  return ()=>{
+   if(disposed)return;
+   showSpot(undefined);leaveEyeLevel();
+   if(start){standAt(start,{position:eye.toArray(),target:aim.toArray()});rig.lens.zoom=zoom;rig.project();}
+   else rig.restore(pose);
+   if(label)canvas.setAttribute('aria-label',label);
+   fitShadowToView();changed();
+  };
+ };
  const focus=(x:number,z:number,y:number,span:number)=>{showSpot(undefined);leaveEyeLevel();rig.frame({target:new T.Vector3(x,y,z),direction:new T.Vector3(-8,12,10),span,exterior:false});changed();};
 
  // Eye-level look-around and pinch; overview input is OrbitControls'.
@@ -970,7 +983,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    rig.frame(above(whole?15:9),true);rig.frame(above(whole?46:22),false,1400);
    fitShadowToView();fadeIn();canvas.setAttribute('aria-label',OVERVIEW_LABEL);changed();
   },
-  view,focus,saveImage,/** Undefined where the park is not drawn. */visitPark:park?visitPark:undefined,
+  view,focus,keepView,saveImage,/** Undefined where the park is not drawn. */visitPark:park?visitPark:undefined,
   // Temporary service geometry is independent of the compiled house and static tracer.
   services:(layer:NonNullable<typeof services>)=>{
    // The studio's middle wall stays up until the studio opens it (studioWall below); it comes back with the rest.
@@ -1005,18 +1018,8 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   },
   // Inspection borrows the active rig and restores even a walk away from a saved viewpoint.
   trackInspection:(draw:NonNullable<typeof onProjection>)=>{
-   showSpot(undefined);const pose=rig.snapshot(),label=canvas.getAttribute('aria-label'),start=place;
-   const eye=rig.lens.position.clone(),aim=rig.lens.getWorldDirection(new T.Vector3()).add(eye),zoom=rig.lens.zoom;
-   onProjection=draw;changed();
-   return ()=>{
-    onProjection=undefined;
-    if(disposed)return;
-    leaveEyeLevel();
-    if(start){standAt(start,{position:eye.toArray(),target:aim.toArray()});rig.lens.zoom=zoom;rig.project();}
-    else rig.restore(pose);
-    if(label)canvas.setAttribute('aria-label',label);
-    fitShadowToView();changed();
-   };
+   const back=keepView();onProjection=draw;changed();
+   return ()=>{onProjection=undefined;back();};
   },
   projectInspection:()=>{needsFrame=true;},
   inspect:(target:number[],position:number[],overview:boolean)=>{

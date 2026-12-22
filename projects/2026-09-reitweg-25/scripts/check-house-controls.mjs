@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import {build} from 'esbuild';
 import {createElement} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
@@ -26,10 +27,17 @@ assert(!light('clear',['clear','rain']).includes('Clouds')&&!light(undefined,[])
  assert.deepEqual(bands(at(15,1037)).map(on),[['Dusk'],['Winter']]);}
 for(const level of ['exterior','ground','upper','basement']){const html=renderToStaticMarkup(createElement(RoomsPanel,{level,view:null,onView(){},onLevel(){}}));assert.equal(html.match(/role="tab"/g).length,4);assert(level==='basement'?html.includes('Wine cellar'):html.includes('view-map-marker'));}
 await build({entryPoints:['components/studio/model/renovation-controls.tsx'],outfile:'tmp/plans.mjs',bundle:true,platform:'node',jsx:'automatic',format:'esm',packages:'external',alias:{'@':process.cwd()}});
-const plans=await import('../tmp/plans.mjs'),{changeMenu,renovationState}=await import('../lib/house-model/renovation-data.ts').catch(async()=>{await build({entryPoints:['lib/house-model/renovation-data.ts'],outfile:'tmp/plans-data.mjs',bundle:true,platform:'node',format:'esm',alias:{'@':process.cwd()}});return import('../tmp/plans-data.mjs');});
-const rows=changeMenu.flatMap(p=>p.rows),off=renovationState(),list=value=>renderToStaticMarkup(createElement(plans.default,{value,ready:true,onChange(){},onFocus(){}}));
+const plans=await import('../tmp/plans.mjs'),{changeMenu,renovationState,rowToggled}=await import('../lib/house-model/renovation-data.ts').catch(async()=>{await build({entryPoints:['lib/house-model/renovation-data.ts'],outfile:'tmp/plans-data.mjs',bundle:true,platform:'node',format:'esm',alias:{'@':process.cwd()}});return import('../tmp/plans-data.mjs');});
+const rows=changeMenu.flatMap(p=>p.rows),off=renovationState(),list=value=>renderToStaticMarkup(createElement(plans.default,{value,ready:true,onChange(){},onHighlight(){},onCompare(){}}));
 assert.equal(list(off).match(/class="plan-row"/g).length,rows.length);assert(!list(off).includes('plan-look')&&!list(off).includes('plan-count'),'no count with no plan on');
 const garden={...off,wideGlass:true,kitchen:true};assert.equal(list(garden).match(/plan-look/g).length,1);
-const strip=renderToStaticMarkup(createElement(plans.PlanStrip,{id:'wideGlass',value:garden,onChange(){},onCompare(){},onClose(){}}));for(const label of ['Large Panes','As Permitted','Oak Corner','Hold to compare','Turn off'])assert(strip.includes(label),label);
-assert.equal(renderToStaticMarkup(createElement(plans.PlanStrip,{id:'wideGlass',value:off,onChange(){},onCompare(){},onClose(){}})),'','no strip for a plan that is off');
+// A plan's versions stand under it in the list while it is on, and nowhere else; so do its Highlight button and Compare.
+for(const label of ['Large Panes','As Permitted','Oak Corner','Hold to compare','Turn all off'])assert(list(garden).includes(label)&&!list(off).includes(label),label);
+assert(!list(garden).includes('Doors open')&&list({...off,kitchen:true,oakCorner:true}).includes('Doors open'));
+{const on=renderToStaticMarkup(createElement(plans.default,{value:rowToggled(off,rows[0]),highlight:'wideGlass',ready:true,onChange(){},onHighlight(){},onCompare(){}}));
+ assert(/plan-look" aria-pressed="true"/.test(on),'the highlighted plan shows as such');}
+// Only the Highlight button moves the view, and the way out of a cutaway is always on screen.
+{const page=fs.readFileSync('components/studio/model/house-model.tsx','utf8');
+ assert(page.includes('<RenovationControls value={changes} onChange={setChanges} highlight={highlight?.id}'),'switching a plan leaves the view alone');
+ assert(/ready&&!busy&&\(highlight\|\|level!=='exterior'\)&&<button className="model-leave"/.test(page),'a button out of every cutaway');}
 console.log('Passed: menu, Rooms, Plans and Light rendered: offered only where they work, showing what is on, with a 1 MB picture.');
