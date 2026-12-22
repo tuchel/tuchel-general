@@ -1,4 +1,5 @@
 'use client';
+import {parkPlaces,type ParkPlace} from '@/lib/house-model/park-places';
 import {lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowLeft,ArrowUpRight,Box,Layers,MapPin,Menu,Sun,X} from 'lucide-react';
 import {Dialog} from 'radix-ui';
@@ -156,6 +157,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
    const r=interiorRooms.find(room=>`room:${room.id}`===v);if(!r)return;
    const [x,z]=planPoint(...r.center);viewer.focus(x+(r.level==='upper'?UPPER_PLAN_X_OFFSET:r.level==='basement'?BASEMENT_PLAN_X_OFFSET:0),z,r.level==='upper'?3.4:r.level==='basement'?-2:.4,r.span);return;
   }
+  if(v.startsWith('park:')){viewer.visitPark?.(v.slice(5) as ParkPlace);return;}
   viewer.view(v as Viewpoint|Place,instant);
  };
  // Keep the WebGL context across compatible preset changes. Motion changes stay in the viewer.
@@ -290,7 +292,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  };
  const toggle=(p:Panel)=>setPanel(current=>current===p?null:p);
  const activeCount=offered.filter(r=>shownOn(changes,r.id)).length,realistic=quality!=='model';
- const place=view&&view in places?places[view as Place]:undefined,room=view?.startsWith('room:')?interiorRooms.find(r=>`room:${r.id}`===view):undefined;
+ const place=view&&view in places?places[view as Place]:view?.startsWith('park:')?parkPlaces[view.slice(5) as ParkPlace]:undefined,room=view?.startsWith('room:')?interiorRooms.find(r=>`room:${r.id}`===view):undefined;
  const reading=sunStudyReading({enabled:true,...sun}),selected=region?regions[region]:undefined;
  const caption=place?{title:place.label,detail:place.caption}:room?{title:room.label,detail:room.detail}:view&&view in viewpoints?{title:level==='exterior'?viewpoints[view as Viewpoint].label:view==='top'?floors.find(f=>f.id===level)!.label:viewpoints[view as Viewpoint].label,detail:level==='exterior'?'':'Walls cut at window height'}:level!=='exterior'?{title:floors.find(f=>f.id===level)!.label,detail:'Walls cut at window height'}:undefined;
  const busy=!!air.message;
@@ -325,7 +327,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
    {busy&&<div className="model-status" role="status"><div><small>{air.message}</small></div><button onClick={()=>api.current?.breeze?.quiet()}>Close</button></div>}
    {panel&&<section className={'model-panel model-panel-'+panel} role="dialog" aria-label={panelTitles[panel]}>
     <header><h2>{panelTitles[panel]}</h2><button className="model-panel-close" aria-label="Close" onClick={()=>setPanel(null)}><X size={18}/></button></header>
-    {panel==='rooms'&&<RoomsPanel level={level} view={view} onView={v=>{chooseView(v);setPanel(null);setPlan(null);}} onLevel={l=>{chooseLevel(l);setPanel(null);setPlan(null);}}/>}
+    {panel==='rooms'&&<RoomsPanel level={level} view={view} park={!!api.current?.visitPark} onView={v=>{chooseView(v);setPanel(null);setPlan(null);}} onLevel={l=>{chooseLevel(l);setPanel(null);setPlan(null);}}/>}
     {panel==='plans'&&<RenovationControls value={changes} onChange={setChanges} onFocus={focusRenovation} ready={ready&&!failed}/>}
     {panel==='light'&&<LightPanel instant={liveMode?bernried.clock.instant:undefined} day={sun.day} minutes={sun.minutes} onChange={setDate} weather={realistic?weather:undefined} offered={['clear',...(tiers[quality].clouds?['clouds' as const]:[]),'rain','snow','live']} onWeather={chooseWeather}
      scene={world.mode} onScene={chooseScene} fire={!!world.fire} onFire={lit=>{fire(lit);if(lit){chooseView('fireside');setPanel(null);}}}>
@@ -353,6 +355,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
     <li>The two figures of Sims Mode are built from MakeHuman’s base mesh, skins and system assets (CC0) and clothes from the MakeHuman community (makehumancommunity.org): the shirt, short trousers, trilby and blouse by Elvaerwyn (CC BY); the bodice and skirt by MargaretToigo, the knee socks by Joel Palmius, the beard by grinsegold and the hair bun by RehmanPolanski (CC0).</li>
     <li>The neighbors’ buildings come from the Bavarian survey’s 3D building models (LoD2), © Bayerische Vermessungsverwaltung, geodaten.bayern.de, CC BY 4.0, shown as plain massing on the model’s ground.</li>
     <li>The distant land, the Alps included, stands at its true bearing and height as seen from the house, and the country around the garden on its own heights: Copernicus DEM GLO-30, produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. A few cut-off summits come from Terrain Tiles (Mapzen, on AWS Open Data): Austria terrain data © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich. Its colors contain modified Copernicus Sentinel data 2022–2025.</li>
+    <li>Bernried Park’s outline, paths, benches, jetty, shore and buildings come from <a href="https://overturemaps.org/" target="_blank" rel="noreferrer">Overture Maps</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>, ODbL. Its trees stand where, and as tall as, the canopy height map by Meta and the World Resources Institute (CC BY 4.0) has them; their species are a guess.</li>
     <li>Live Bernried uses <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> weather estimates for the town. Snow cover, skyglow and meteor showers are illustrative. <a href="/assets/sky-credits.txt" target="_blank" rel="noreferrer">Night sky credits</a></li>
     <li>Surfaces use tileable textures generated to match the photographed cladding, roof slates, oak, limestone and lawn. Sunlight follows the calculated sun for the address; sky light inside rooms is precomputed from the building’s openings.</li></ul>
    <div className="button-row"><a href="/assets/expose.pdf#page=18" target="_blank" rel="noreferrer">Original exposé ↗</a><a href="/assets/house-model-source-notes.json" target="_blank" rel="noreferrer">Model assumptions ↗</a></div>

@@ -1,7 +1,11 @@
 import * as T from 'three';
 import {overview,horizonRange} from './overview';
 import {COUNTRY,openCountry} from './open-country';
-import {createPark,parkLand,PARK_SPOTS} from './park';
+import {createPark,parkLand} from './park';
+import {parkPlaces,type ParkPlace} from './park-places';
+import {TRACED} from './carry';
+import {farTreeSheet} from './far-trees';
+import {farBanks} from './far-banks';
 import {leafDraws} from './leaf-draws';
 import {paceOrbit} from './orbit-pacing';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -190,14 +194,15 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const stageMaterial=realistic?new T.MeshPhysicalMaterial({color:'#a0b18d',roughness:1,specularIntensity:GRASS_SHEEN}):new T.MeshStandardMaterial({color:'#edece5',roughness:1});if(realistic)stageMaterial.userData.photo='lawn';
  const stage=new T.Mesh(stageGeometry,stageMaterial);stage.position.y=realistic?-.035:-.53;stage.receiveShadow=true;stage.name='surrounding-ground';scene.add(stage);
  // Beyond the garden's setting lies the country itself (open-country.ts), and the level ground ends there.
- // `?park` (test): Bernrieder Park between the house and the lake (park.ts); a spot's name starts there.
- const spot=new URLSearchParams(location.search).get('park');if(spot!==null)tier.liveTrace=false;
- const park=setting&&foliage&&spot!==null?createPark(scene,foliage,x=>terrain(x)-.035,tier.quality==='balanced',()=>textures):undefined;
- const country=setting&&foliage?openCountry(x=>terrain(x)-.035,foliage,tier.farWoodland,park&&parkLand):undefined,wholeStage=stage.geometry,nearStage=country?terrainWithPoolOpening(groundOpenings(),COUNTRY.from):undefined;
+ // Bernrieder Park between the house and the lake (park.ts); `?park=shore` starts at one of its places.
+ const farTrees=setting&&foliage&&tier.park?farTreeSheet():undefined,park=farTrees&&foliage?createPark(scene,foliage,x=>terrain(x)-.035,()=>textures,farTrees):undefined;
+ const country=setting&&foliage?openCountry(x=>terrain(x)-.035,foliage,tier.farWoodland,park&&parkLand,farTrees):undefined,wholeStage=stage.geometry,nearStage=country?terrainWithPoolOpening(groundOpenings(),COUNTRY.from):undefined;
  if(nearStage){const p=nearStage.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,terrain(p.getX(i)));nearStage.computeVertexNormals();}
  if(country&&setting){scene.add(country.group);setting.vegetation.add(country.woods);}
- if(park)scene.add(park.group);
- const showCountry=()=>{if(!country||!nearStage)return;country.show(!!place||level==='exterior');if(park)park.group.visible=park.ready&&country.visible;stage.geometry=country.visible?nearStage:wholeStage;};
+ const banks=park&&farBanks();if(park&&banks)scene.add(park.group,banks.group);
+ // Out in the park nothing traced is near enough to show (carry.ts, TRACED).
+ const inPark=()=>!!park?.group.visible&&rig.eyeLevel&&Math.hypot(rig.camera.position.x,rig.camera.position.z)>TRACED.to;
+ const showCountry=()=>{if(!country||!nearStage)return;country.show(!!place||level==='exterior');if(park){park.group.visible=park.ready&&country.visible;TRACED.shown.value=park.group.visible?1:0;}stage.geometry=country.visible?nearStage:wholeStage;};
 
  // Light.
  let invalidate=()=>{};
@@ -412,9 +417,8 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  void country?.load().then(async land=>{
   if(disposed)return;
   if(park){
-   await park.load(land);if(disposed)return;clouds?.shade([park.group]);snowSurfaces([park.group]);
-   const p=PARK_SPOTS[spot!];
-   if(p){const [x,z]=p.at,[a,b]=p.to;showCountry();standAt('court',{position:[x,park.groundAt(x,z)+1.65,z],target:[a,park.groundAt(a,b)+4,b]});}
+   await Promise.all([park.load(land),banks?.load(panorama),farTrees!.load()]);if(disposed)return;clouds?.shade([park.group]);snowSurfaces([park.group,banks!.group]);
+   const start=new URLSearchParams(location.search).get('park')??wantPark;if(start&&start in parkPlaces)visitPark(start as ParkPlace);
   }
   clouds?.shade([country.group]);snowSurfaces([country.group]);showCountry();live?.invalidate();invalidate();},()=>{});
  const horizon=accelerated&&panorama?horizonRange(panorama):undefined;
@@ -521,6 +525,12 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    canvas.setAttribute('aria-label','Interactive 3D model of Reitweg 25. Drag to orbit, pinch or scroll to zoom. Arrow keys rotate, plus and minus zoom, Home resets.');
   }
   changed();
+ };
+ let wantPark:ParkPlace|undefined;
+ /** Stands at a place in the park, once it is there. */
+ const visitPark=(id:ParkPlace)=>{
+  if(!park)return;if(!park.ready){wantPark=id;return;}
+  const {at:[x,z],to:[a,b],up}=parkPlaces[id];standAt('court',{position:[x,park.groundAt(x,z)+1.65,z],target:[a,park.groundAt(a,b)+up,b]});
  };
  const focus=(x:number,z:number,y:number,span:number)=>{leaveEyeLevel();rig.frame({target:new T.Vector3(x,y,z),direction:new T.Vector3(-8,12,10),span,exterior:false});changed();};
 
@@ -688,7 +698,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   // Nor does the tracer know snow (photographic-scene.ts): while it lies, the view stays live.
   // The static path tracer cannot represent the moving fire or the camera-relative sky.
   const special=!!(services||stars?.group.visible||fire?.group.visible||decor?.group.visible);
-  if(!special&&live&&shows&&!budget.busy&&still&&!refine&&!needsFrame&&level!=='upper'&&!snow.amount&&!raining&&!wet.value&&!interfaceOpen&&!elsewhere&&now-lastChange>LIVE_TRACE.rest&&live.wanted){
+  if(!special&&live&&!inPark()&&shows&&!budget.busy&&still&&!refine&&!needsFrame&&level!=='upper'&&!snow.amount&&!raining&&!wet.value&&!interfaceOpen&&!elsewhere&&now-lastChange>LIVE_TRACE.rest&&live.wanted){
    if(!resting){resting=true;perf?.rest(now);}
    const traced=live.step();
    perf?.trace(now,traced,{ready:live.ready,finished:!live.wanted});
@@ -744,7 +754,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    if(motion&&breeze?.breezeOn&&tier.photographic)renderer.shadowMap.needsUpdate=true;
    probes?.setCamera(rig.camera);glassRoom.value=indoorOf(room);
    viewTrees(low);
-   const renderPost=()=>post.render(still,renderer.toneMappingExposure,indoorOf(room),{eyeLevel:rig.eyeLevel,carry:!special&&carrying&&live&&level!=='upper'&&!snow.amount&&!raining&&!wet.value?live.generation:undefined});
+   const renderPost=()=>post.render(still,renderer.toneMappingExposure,indoorOf(room),{eyeLevel:rig.eyeLevel,carry:!special&&carrying&&live&&!inPark()&&level!=='upper'&&!snow.amount&&!raining&&!wet.value?live.generation:undefined});
    const renderView=()=>{
     if(mirror)timed('mirror',()=>mirror.render(low&&!!gpu));
     drawOverview(()=>{if(perf&&gpu)timed('render',renderPost);else renderPost();});
@@ -768,7 +778,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const clustered=accelerated&&new URLSearchParams(location.search).get('canopy')!=='original';
  const cullTrees=(low:boolean,trimWebGL=false)=>{
   if(!(rig.camera instanceof T.PerspectiveCamera))return;
-  treesAway=false;park?.update(rig.camera.position);
+  treesAway=false;park?.update(rig.camera.position);banks?.update(rig.camera.position.y);
   const height=renderer.getDrawingBufferSize(buffer).y*scaleFor(low),pixel=2*Math.tan(T.MathUtils.degToRad(rig.camera.fov/2))/Math.max(1,height)/rig.camera.zoom;
   const reflected=mirror?.prepare(low&&!!gpu);const counts=drawTrees(scene,reflected?[rig.camera,reflected]:[rig.camera],pixel,rig.camera,trimWebGL,clustered&&canTrim()&&!reflected);perf?.trees(counts);
  };
@@ -915,7 +925,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  };
 
  return {
-  view,focus,saveImage,
+  view,focus,saveImage,/** Undefined where the park is not drawn. */visitPark:park?visitPark:undefined,
   // Temporary service geometry is independent of the compiled house and static tracer.
   services:(layer:NonNullable<typeof services>)=>{
    // The studio's middle wall stays up until the studio opens it (studioWall below); it comes back with the rest.
@@ -985,7 +995,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    relight();renderer.shadowMap.needsUpdate=true;
    probes?.request();live?.invalidate();changed();
   },
-  setSun:(next:SunStudy):LightReading|undefined=>{if(!lighting)return;if(next.enabled===study.enabled&&next.day===study.day&&next.minutes===study.minutes&&next.instant===study.instant)return lighting.reading;study=next;const r=relight(),day=study.enabled?study.day:initialSunStudy.day;if(foliage&&day!==season){season=day;seasonTrees(scene,foliage,day);park?.season(day);model.meadow.season(day);renderer.shadowMap.needsUpdate=true;live?.invalidate();}fitShadowToView();clearTimeout(sunSettle);sunSettle=setTimeout(()=>{bounce?.request();probes?.request();live?.relight();changed();},SUN_SETTLE);changed();return r;},
+  setSun:(next:SunStudy):LightReading|undefined=>{if(!lighting)return;if(next.enabled===study.enabled&&next.day===study.day&&next.minutes===study.minutes&&next.instant===study.instant)return lighting.reading;study=next;const r=relight(),day=study.enabled?study.day:initialSunStudy.day;if(foliage&&day!==season){season=day;seasonTrees(scene,foliage,day);country?.season(day);park?.season(day);model.meadow.season(day);renderer.shadowMap.needsUpdate=true;live?.invalidate();}fitShadowToView();clearTimeout(sunSettle);sunSettle=setTimeout(()=>{bounce?.request();probes?.request();live?.relight();changed();},SUN_SETTLE);changed();return r;},
   /** Lets snow lie and fall around the cut-away ground floor (the Pilates studio). */
   snowInCutaway:(on:boolean)=>{if(on===cutawaySnow)return;cutawaySnow=on;settling=true;settledAt=performance.now();relight();changed();},
   /** Snow mode on or off: snow falls, lies whatever the date, and the sky closes (snowfall.ts). The flakes are built and

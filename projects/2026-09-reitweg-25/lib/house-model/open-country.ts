@@ -2,7 +2,8 @@ import * as T from 'three';
 import {random} from './kit';
 import {pixels} from './alpine-terrain';
 import {persistent} from './downloads';
-import {buildTrees,type foliageMaterials,type TreeSpec} from './foliage';
+import {buildTrees,shedOn,type foliageMaterials,type TreeSpec} from './foliage';
+import {farTreeMaterial,farTreeMesh,farTreeTint,type FarTreeSheet} from './far-trees';
 import woodland from './country-woods.json';
 
 /** The country around the garden as it is seen from above: fields, woods and village out to 1.36 km and the lake to the
@@ -33,7 +34,7 @@ export function crown(spruce:boolean){
 export const WOODS={near:350,spacing:8,reach:850,rooted:8,spruce:[21,32],broadleaf:[13,20]};
 /** Whether a tree within a wood is one of the spruces: they stand in groups. `roll` 0–1. */
 const isSpruce=(x:number,z:number,roll:number)=>Math.sin(x*.047+1.3)+Math.sin(z*.061+x*.02)+roll*2.4>1.55;
-export function openCountry(ground:(x:number)=>number,foliage:ReturnType<typeof foliageMaterials>,density=1,park?:{covers:(x:number,z:number)=>boolean;holds:(x:number,z:number)=>boolean}){
+export function openCountry(ground:(x:number)=>number,foliage:ReturnType<typeof foliageMaterials>,density=1,park?:{covers:(x:number,z:number)=>boolean;holds:(x:number,z:number)=>boolean},sheet?:FarTreeSheet){
  // Thinner woods read as single trees, so the lighter settings still draw most of them.
  density=Math.max(density,.75);
  const {half,posts,from}=COUNTRY,group=new T.Group();group.name='open-country';
@@ -59,11 +60,13 @@ export function openCountry(ground:(x:number)=>number,foliage:ReturnType<typeof 
   specs.push({x,z,base:T.MathUtils.lerp(ground(x),list[i+2]/10,eased)-WOODS.rooted*eased,...(list[i+3]&&isSpruce(x,z,(i*.381966)%1)?{height:T.MathUtils.lerp(...WOODS.spruce as [number,number],size),r:4.6+2*size,kind:'spruce',tint:[.62,.68,.66]}:{height:T.MathUtils.lerp(...WOODS.broadleaf as [number,number],size),r:5+2.5*size,kind:'woodland',tint:[.8,.84,.78]}),seed:61027+i*31,far:true});
  }
  const woods=buildTrees(specs,foliage,'country-woods',false);
- let loaded=false,outside=true;const show=()=>{group.visible=woods.visible=loaded&&outside;};show();
+ const dress:((day:number)=>void)[]=[];let loaded=false,outside=true,today=253;const show=()=>{group.visible=woods.visible=loaded&&outside;};show();
  return {
   group,/** The nearer woods, which follow the seasons with the garden's trees. */woods,
   /** Whether it stands in for the model's own meadow now. */
   get visible(){return group.visible;},
+  /** The farther woods in the colors of `day`. */
+  season:(day:number)=>{today=day;for(const d of dress)d(day);},
   /** Shown with the whole house, not with a single floor. */
   show:(on:boolean)=>{outside=on;show();},
   load:async()=>{
@@ -81,7 +84,16 @@ export function openCountry(ground:(x:number)=>number,foliage:ReturnType<typeof 
     const foot=countryHeight(heights[at],tx,tz,ground)-WOODS.rooted*T.MathUtils.smoothstep(out,from,from+COUNTRY.ease);
     trees[broad].push([new T.Matrix4().compose(new T.Vector3(tx,foot,tz),turn.setFromAxisAngle(up,rand()*6.28),new T.Vector3(wide,tall,wide)),new T.Color(broad?'#2a3c1a':'#1d2d17').multiplyScalar(.75+.5*shade)]);
    }
-   trees.forEach((list,broad)=>{
+   if(sheet){
+    const material=farTreeMaterial(sheet),at=new T.Vector3(),size=new T.Vector3(),tint=new T.Color();
+    trees.forEach((list,broad)=>{
+     const kind=broad?'woodland':'spruce',far=farTreeMesh(kind,list.length,material);far.mesh.name=broad?'country-broadleaves':'country-spruces';
+     list.forEach(([matrix],i)=>{matrix.decompose(at,turn,size);far.place.setXYZW(i,at.x,at.y,at.z,size.x/2);far.look.setW(i,size.y);});
+     far.mesh.geometry.boundingSphere=new T.Sphere(new T.Vector3(),WOODS.reach+80);far.mesh.geometry.instanceCount=list.length;group.add(far.mesh);
+     dress.push(day=>{if(broad)far.show(shedOn(day)>.5?'bare':'woodland');list.forEach((_,i)=>{farTreeTint(!broad,day,.75+.5*((i*.618034)%1),(i*.381966)%1,tint);far.look.setXYZ(i,tint.r,tint.g,tint.b);});far.look.needsUpdate=true;});
+    });
+    for(const d of dress)d(today);
+   }else trees.forEach((list,broad)=>{
     const wood=new T.InstancedMesh(crown(!broad),new T.MeshPhysicalMaterial({vertexColors:true,roughness:1,specularIntensity:0}),list.length);wood.name=broad?'country-broadleaves':'country-spruces';wood.userData.dynamic=true;
     list.forEach(([matrix,colour],i)=>{wood.setMatrixAt(i,matrix);wood.setColorAt(i,colour);});wood.computeBoundingSphere();group.add(wood);
    });
