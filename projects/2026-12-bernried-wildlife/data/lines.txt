@@ -1,0 +1,345 @@
+adonis-blue|Electric blue, and fussy about vetch.
+agile-frog|Two meters in a single leap.
+alpine-char|Left behind by the Ice Age. Stayed for the cold.
+alpine-newt|Plain orange below, midnight blue above.
+azure-damselfly|Holds her by the neck, for her own protection.
+banded-demoiselle|Dances over the stream until she says yes.
+bank-vole|The rustle at the foot of the hedge.
+barn-swallow|Ten thousand kilometers, back to the same beam.
+barnacle-goose|Dressed for the opera, address unknown.
+beautiful-demoiselle|If it moves in, the stream is clean.
+beech-marten|Knows what it did to your ignition cables.
+black-darter|The only one in black. Prefers bogs.
+black-headed-gull|Named for laughing. Changes its head for spring.
+black-kite|Tidies the lake, one dead fish at a time.
+black-necked-grebe|Red eyes, peaked crown, winters with friends.
+black-redstart|Sings before dawn, like gravel in a tin.
+black-stork|The shy stork. No chimneys, please.
+black-tailed-skimmer|Warms up on the jetty, then starts a fight.
+black-tern|In mourning dress, passing through in May.
+black-throated-loon|Superb under water. Hopeless on land.
+black-veined-white|Meets its friends at the puddle.
+black-woodpecker|Builds the houses everyone else moves into.
+blue-tailed-damselfly|Comes in five colors, if she's a she.
+blue-tit|Wears ultraviolet. You just can't see it.
+bog-fritillary|An Ice Age leftover with pearls along the edge.
+bog-hawker|Will only raise children in floating moss.
+bohemian-waxwing|Silk crest, wax tips, here for the berries.
+boreal-owl|Permanently surprised. Lives in a used woodpecker hole.
+brambling|Comes down from the north when the beechnuts are good.
+brandts-bat|Ginger-tinged twin of the whiskered bat.
+brant-goose|A sea goose, a long way from the sea.
+brimstone|Sits out minus twenty in the ivy.
+broad-bodied-chaser|First to move in when you dig a pond.
+brown-hare|The one throwing punches is usually her.
+brown-long-eared-bat|Folds its ears away to sleep.
+brown-rat|Swims well. Seen around the boathouse.
+brown-trout|The brook trout's big brother is the same fish.
+burbot|Saves its romance for the dead of winter.
+camberwell-beauty|Nearly a year old, which is ancient.
+canada-goose|Imported as an ornament. Did not stay one.
+carrion-crow|Walks the shoreline like it owns the place.
+caspian-gull|Small head, dark eye, all the way from the steppe.
+caspian-tern|The biggest tern on Earth, with a bill to match.
+chequered-skipper|Out in May, gone by the time you look it up.
+clouded-yellow|Flies in from the Mediterranean in good summers.
+coal-tit|Hides thousands of seeds. Remembers most.
+comma|Closes its wings and becomes a dead leaf.
+common-adder|Would much rather leave before you arrive.
+common-blackbird|Moved in from the forest two hundred years ago.
+common-bleak|Its scales once went into fake pearls.
+common-blue-damselfly|Can stay under water for half an hour.
+common-blue|Pays ants in sugar for security.
+common-bream|Follow the cloud of mud.
+common-buzzard|Often impersonated by jays.
+common-carp|Has a corner of the lake named after it.
+common-chaffinch|Linnaeus called him the bachelor.
+common-chiffchaff|Says its own name all day.
+common-clubtail|Black, yellow, and wide between the eyes.
+common-crane|Goes over in a V, talking the whole way.
+common-cuckoo|Never built a nest in her life.
+common-dace|Slim, silver, always near the inflow.
+common-darter|Still sunbathing in November.
+common-eider|A sea duck that took a wrong turn.
+common-firecrest|Five grams, and a crown on fire.
+common-frog|Spawns while there's still ice on the pond.
+common-goldeneye|You hear the wings before you see the bird.
+common-grasshopper-warbler|Sounds like a fishing reel. Goes on for minutes.
+common-greenshank|Stops to wade on the way from Scandinavia to Africa.
+common-gull|Not that common, and not fond of storms.
+common-house-martin|A thousand beakfuls of mud, one house.
+common-kestrel|The body works. The head stays perfectly still.
+common-kingfisher|The blue isn't paint. It's physics.
+common-linnet|Puts on crimson for spring.
+common-lizard|Skips the eggs, has the babies.
+common-minnow|Travels in crowds, darts as one.
+common-moorhen|The older kids help raise the next brood.
+common-noctule|Up at sunset, above the treetops.
+common-pipistrelle|Hundreds of midges a night. You're welcome.
+common-pochard|Sleeps all day, dines all night.
+common-quail|Everyone has heard it. Nobody has seen it.
+common-redstart|Shivers its red tail, whatever the weather.
+common-roach|Red eyes, and everybody's lunch.
+common-sandpiper|Cannot stop bobbing.
+common-scoter|All black, one yellow note on the bill.
+common-shelduck|Belongs on a mudflat. Came anyway.
+common-shrew|Must eat every few hours, or else.
+common-snipe|Invisible until you nearly step on it.
+common-starling|Does impressions. Mozart kept one.
+common-swift|Eats, drinks and sleeps up there.
+common-tern|Hover, fold, plunge.
+common-toad|Walks back to where it was born, roads or no roads.
+common-whitethroat|Scratchy singer of the thorn hedge.
+common-winter-damsel|Spends the winter as a grown-up, in the reeds.
+common-wood-pigeon|Both parents make the milk.
+cranberry-blue|No cranberries, no butterfly.
+dark-green-fritillary|Fast, orange, silver underneath.
+dark-whiteface|White face, dark suit, bog address.
+daubentons-bat|Skims the lake and scoops up supper with its feet.
+downy-emerald|Green eyes, always patrolling.
+dryad|Two blue eyes on a dark, dancing wing.
+duke-of-burgundy|A small duke with a taste for cowslips.
+dunlin|Dips at the shoreline like a sewing machine.
+dunnock|Looks plain. Has a complicated love life.
+dusky-large-blue|Raised by ants, who have no idea.
+edible-dormouse|Sleeps seven months. It says so in the name.
+egyptian-goose|Escaped from a park and never looked back.
+emerald-damselfly|Rests with its wings half open.
+emperor-dragonfly|Patrols the pond and takes no questions.
+eurasian-beaver|Back after a century away, and already remodeling.
+eurasian-bittern|Points its bill at the sky and becomes a reed.
+eurasian-blackcap|Black cap for him, brown cap for her.
+eurasian-bullfinch|Rose-red, soft-spoken, usually with his wife.
+eurasian-collared-dove|Walked in from the southeast and stayed.
+eurasian-coot|Quarrels first, thinks later.
+eurasian-curlew|A bubbling song the meadows are forgetting.
+eurasian-golden-oriole|Brilliant yellow, and still you won't find it.
+eurasian-hobby|Eats dragonflies without landing.
+eurasian-hoopoe|Looks made up. Isn't.
+eurasian-jay|Plants oaks by forgetting where it put the acorns.
+eurasian-magpie|Knows itself in the mirror.
+eurasian-nuthatch|Plasters the front door down to its own size.
+eurasian-otter|Was gone. Is quietly coming home.
+eurasian-penduline-tit|Weaves a hanging purse and lives in it.
+eurasian-pygmy-owl|Sparrow-sized, with a larder full of mice.
+eurasian-siskin|Hangs upside down in the alders to eat.
+eurasian-skylark|Ten minutes of song without landing.
+eurasian-sparrowhawk|She is nearly twice his size.
+eurasian-teal|Straight up off the water, no runway needed.
+eurasian-tree-sparrow|Chestnut cap, one black dot on the cheek.
+eurasian-treecreeper|Only climbs up. Flies down to start again.
+eurasian-wigeon|The duck that whistles.
+eurasian-woodcock|A pile of leaves with eyes in the back.
+eurasian-wren|Won the crown by cheating an eagle.
+european-badger|The house has been in the family for a century.
+european-bullhead|Can't float, so it hops.
+european-chub|Will eat a beetle, a berry or a small frog.
+european-crested-tit|Punk hair, married for life.
+european-eel|Born in the Sargasso Sea.
+european-golden-plover|Spangled with gold, resting on a plowed field.
+european-goldfinch|Picks a thistle apart with tweezers.
+european-greenfinch|Please wash the bird feeder.
+european-hedgehog|Asks only for a gap in your fence.
+european-herring-gull|The seaside gull, on an inland holiday.
+european-honey-buzzard|Digs up wasps' nests with its face armored.
+european-mole|Keeps a larder of live worms.
+european-perch|Hangs its eggs like lace over a branch.
+european-pied-flycatcher|Black tie in spring, brown by autumn.
+european-robin|Sings all winter, and means it as a warning.
+european-serin|Sounds like shaken glass.
+european-stonechat|Knocks two pebbles together. That's the call.
+european-tree-frog|Germany's original weatherman.
+european-turtle-dove|The purr that is leaving summer.
+false-heath-fritillary|Needs the meadow mown once, and late.
+feral-pigeon|Five thousand years with us, now freelancing.
+ferruginous-duck|Chestnut all over, white eye if he's a he.
+fieldfare|Defends its nest with precision droppings.
+four-spotted-chaser|Four spots, one favorite reed.
+gadwall|Steals its salad from the coots.
+garden-warbler|Doubles its weight, then crosses the Sahara.
+garganey|A white brushstroke over the eye.
+goldcrest|Weighs as much as a sheet of paper.
+golden-ringed-dragonfly|Spent five years in the sand to get here.
+goosander|Teeth on its bill, and good at group fishing.
+grass-snake|Incubates its eggs in your compost.
+great-cormorant|Hangs itself out to dry.
+great-crested-grebe|Proposes with a beakful of water weed.
+great-egret|Nearly lost to the hat trade.
+great-grey-shrike|Keeps its groceries on thorns.
+great-northern-loon|Heavy bones, sixty meters down.
+great-reed-warbler|A thrush-sized voice that croaks like a frog.
+great-spotted-woodpecker|Plays the best dead branch it can find.
+great-tit|If you can't place the call, it's this one.
+greater-scaup|Called the mountain duck. Lives at sea.
+greater-white-fronted-goose|White blaze, barred belly, Arctic address.
+green-hairstreak|Green without any green in it.
+green-sandpiper|Nests in secondhand thrush nests.
+green-veined-white|Smells of lemon when he's in love.
+green-woodpecker|A tongue so long it wraps around the skull.
+grey-headed-woodpecker|The green woodpecker's laugh, played sadly.
+grey-heron|Patience, on one leg.
+grey-phalarope|Blew in from the Arctic, spinning.
+grey-wagtail|Named gray. Is mostly yellow.
+greylag-goose|Followed Konrad Lorenz around.
+griffon-vulture|On a summer tour of the Alps.
+grizzled-skipper|A tiny chessboard, close to the ground.
+hawfinch|Cracks cherry stones for a living.
+heath-fritillary|Checkered, low-flying, loyal to one plant.
+hen-harrier|Glides low over the winter fields.
+high-brown-fritillary|Silver spots and a row of red-ringed pearls.
+holly-blue|Up one year, down the next. Blame a wasp.
+house-mouse|Lives wherever you do.
+house-sparrow|Has lived with us since the first farms.
+icterine-warbler|Lemon yellow, and mocks everybody.
+keeled-skimmer|Powder blue, for a patch of wet moss.
+large-heath|Pale and low over the cottongrass.
+large-red-damselfly|Often the first one out after winter.
+large-skipper|Built like a moth, driven like a race car.
+large-white-faced-darter|One yellow spot, protected across Europe.
+large-white|Tastes of mustard, on purpose.
+least-weasel|The smallest carnivore in the world.
+lesser-black-backed-gull|Off to Spain, stopping for fish.
+lesser-marbled-fritillary|Mother-of-pearl, over the meadowsweet.
+lesser-purple-emperor|Purple, but only from the right angle.
+lesser-spotted-woodpecker|A woodpecker the size of a sparrow.
+lesser-whitethroat|Ends every song with a rattle.
+little-egret|Black legs, yellow slippers.
+little-grebe|Leaves by sinking.
+little-gull|The smallest gull there is, dipping for flies.
+long-eared-owl|Stretches thin and pretends to be a trunk.
+long-tailed-duck|Down from the Arctic, tail like a needle.
+long-tailed-tit|Never seen alone. Sleeps in a row.
+mallard|Great-grandmother of nearly every farmyard duck.
+map-butterfly|Two generations, two outfits. Linnaeus was fooled.
+marbled-white|A chessboard on a thistle.
+marsh-fritillary|Grows up in a shared silk tent.
+marsh-frog|The laughter in the reeds.
+marsh-tit|Lives in the oaks, whatever its name says.
+marsh-warbler|Sings in dozens of other birds' voices.
+mazarine-blue|Dark violet, and mad about clover.
+meadow-brown|Flies even when the day is dull.
+meadow-pipit|The cuckoo's favorite babysitter.
+mediterranean-gull|Black hood, red bill, clean white wingtips.
+merlin|Europe's smallest falcon, flat out over the field.
+mistle-thrush|Plants mistletoe by wiping its beak.
+muskrat|Released near Prague in 1905. Kept going.
+mute-swan|Not mute. Just listen to the wings.
+nathusius-pipistrelle|Commutes from the Baltic, and weighs less than a letter.
+northern-goshawk|You notice the silence first.
+northern-lapwing|Wispy crest, wobbling wings, fewer every year.
+northern-pike|Waits. Then doesn't.
+northern-pintail|The best-dressed duck on the lake.
+northern-raven|The largest songbird in the world. Really.
+northern-shoveler|Brought its own spoon.
+northern-wheatear|Bows from every clod of earth.
+orange-tip|Lays one egg per plant. The children bite.
+ortolan-bunting|Very rare now, and only passing through.
+osprey|Feet first, eyes open.
+painted-lady|Six generations to complete one trip.
+pale-clouded-yellow|Has a small silver 8 on its wing.
+peacock-butterfly|Shows you four eyes, then hisses.
+pearl-bordered-fritillary|First pearls of the year.
+peregrine-falcon|Nothing alive is faster on the way down.
+pool-frog|Smallest of the green frogs, and co-author of the rest.
+purple-emperor|Lives in the treetops. Comes down for mud.
+pygmy-damselfly|One of its last German homes is right here.
+rainbow-trout|Came from America in the 1800s, and escaped.
+red-admiral|Navigates south by the sun.
+red-backed-shrike|Skewers bumblebees for later.
+red-breasted-merganser|Never once combed that crest.
+red-crested-pochard|Brings her water plants from the bottom.
+red-crossbill|Bill's on crooked. Works perfectly.
+red-eyed-damselfly|Every lily leaf is worth fighting over.
+red-footed-falcon|Rusty trousers, red shoes, a taste for insects.
+red-fox|Jumps best facing northeast.
+red-kite|Half the world's pairs live in Germany.
+red-necked-grebe|Eats its own feathers, for the fish bones.
+red-squirrel|Forgets a few nuts. Hence the hazels.
+red-throated-loon|The only loon that can take off from land.
+red-throated-pipit|From tundra to Africa, with one stop here.
+redpoll|Red forehead, small beard, always in a flock.
+redwing|The thin whistle overhead on October nights.
+reed-bunting|Sings like someone learning to count.
+reed-warbler|Its nest rides the reeds like a boat.
+ring-ouzel|A blackbird with a collar, on its way to the Alps.
+ringlet|Dark wings, so it can fly in drizzle.
+roe-deer|Leaves the baby in the grass, and comes back.
+rook|Bare-faced, and always behind the plow.
+rosy-starling|Pink. From the steppe. Some years.
+rough-legged-buzzard|Wears feathers down to the toes.
+rudd|Gold sides, red fins, sips from the surface.
+ruddy-darter|Blood red, narrow waist, black legs.
+ruddy-shelduck|The color of rust, from a flock of runaways.
+ruff|Grows a ridiculous collar to win arguments.
+sand-lizard|He goes green for the spring.
+sand-martin|Digs its home into a cliff of sand.
+scarce-chaser|Rare in Bavaria. A regular here.
+scarce-large-blue|Tricks an ant into carrying it home.
+scarlet-darter|A Mediterranean who likes our summers now.
+scotch-argus|One cloud, and it drops into the grass.
+sedge-warbler|Talks fast, sings faster.
+short-toed-treecreeper|Spirals up the oak, then starts over.
+siberian-winter-damsel|One of Germany's rarest, asleep in dry grass.
+silver-studded-blue|Grew up in an ants' nest.
+silver-washed-fritillary|Wears the emperor's cloak.
+slavonian-grebe|What English calls horns, German calls ears.
+slow-worm|Not a worm, not a snake, and blind only in German.
+small-copper|Will take on anyone who enters its flower.
+small-heath|Lands the moment the sun goes in.
+small-pearl-bordered-fritillary|Pearls again, this time for the fen.
+small-pincertail|Carries pincers at the back.
+small-tortoiseshell|Raised on nettles.
+small-white|The one in your cabbages. And everyone's.
+small-whiteface|A maiden of the moss.
+smew|White, cracked like ice.
+smooth-newt|Grows a wavy crest for the wedding.
+song-thrush|Says everything twice. Says everything twice.
+sooty-copper|He's soot. She's the copper.
+southern-hawker|Flies up to take a look at you.
+southern-skimmer|Sky blue to the very tip.
+southern-small-white|Arrived around 2008. Has a crescent moon on the wing.
+spearhead-bluet|Marked with a tiny spear.
+speckled-wood|Owns one sunbeam and defends it.
+spotted-flycatcher|One perch, one fly, repeat.
+spotted-nutcracker|Buries thousands of nuts and keeps the map.
+starnberg-whitefish|Sent to a king in 1425, packed in sand.
+stoat|Turns white for winter, all but the tail tip.
+stock-dove|Rents from the black woodpecker.
+stone-loach|Six whiskers under a stone.
+swallowtail|Goes to the hilltop to be seen.
+tawny-owl|"Tu-whit" is one owl. "Tu-whoo" is another.
+tawny-pipit|Sand-colored, on bare ground, in passing.
+tench|Once the doctor to other fish.
+three-spined-stickleback|He builds the nest and minds the kids.
+tree-pipit|Parachutes down, singing.
+tufted-duck|One of about 20,000 winter guests.
+vagrant-darter|Called a vagrant. Lives everywhere.
+variable-damselfly|Wears a tiny bat on its back.
+velvet-scoter|A sea duck that finds this lake deep enough.
+water-pipit|Goes down the mountain for winter.
+water-rail|That wasn't a piglet.
+wels-catfish|Can grow longer than you.
+western-clubtail|Rests on the gravel, pale as a lime.
+western-jackdaw|Pale eyes, mates for life.
+western-marsh-harrier|Tilts over the reeds on a shallow V.
+western-yellow-wagtail|Walks with the cows.
+whinchat|Once common here. Look twice.
+whiskered-bat|Sleeps behind the shutters.
+whiskered-tern|White cheeks, black cap, rare guest.
+white-bream|Often mistaken for its cousin.
+white-legged-damselfly|Feathered legs, for flirting.
+white-stork|No voice, so it claps.
+white-tailed-eagle|Two and a half meters of wing.
+white-throated-dipper|The only songbird that walks under water.
+white-wagtail|Nobody quite knows why it wags.
+willow-emerald-damselfly|Signs its name in willow bark.
+willow-tit|Chisels its own front door.
+willow-warbler|Under ten grams, over ten thousand kilometers.
+wood-mouse|Puts up its own signposts.
+wood-sandpiper|From northern bogs to Africa, via this puddle.
+woodlark|Soft voice, short tail, October.
+yellow-bellied-toad|Happy in a tire track.
+yellow-legged-gull|Holds the buoy like a throne.
+yellow-necked-mouse|Wears a yellow collar and climbs.
+yellow-spotted-emerald|Metal green, with gold down the side.
+yellowhammer|Sings "how, how, how I love you."

@@ -12,8 +12,9 @@ const species = await loadSpecies();
 
 const placesSrc = await fs.readFile(path.join(WEB, 'src/data/places.ts'), 'utf8');
 const spotIds = new Set([...placesSrc.matchAll(/\{ id: '([a-z]+)', name:/g)].map((m) => m[1]));
-const habitatSrc = await fs.readFile(path.join(WEB, 'src/data/habitats.ts'), 'utf8');
-const habitatIds = new Set([...habitatSrc.matchAll(/^\s+id: '([a-z]+)',$/gm)].map((m) => m[1]));
+const habitatIds = new Set(['lake', 'reed', 'park', 'forest', 'meadow', 'moor']);
+const cuts = await readJson(path.join(WEB, 'src/data/cutouts.json'), {});
+const lines = new Map((await fs.readFile(path.join(DATA, 'lines.txt'), 'utf8')).trim().split('\n').map((l) => [l.slice(0, l.indexOf('|')), l.slice(l.indexOf('|') + 1)]));
 
 const OPEN = /^(CC0|CC BY(-NC)?(-SA)?( \d\.\d)?( [a-z]{2})?$|Public domain)/i;
 const errors = [];
@@ -92,6 +93,16 @@ for (const s of species) {
     if (!c.author?.trim() || !c.licence?.trim()) e(`commissioned plate ${i + 1} lacks author or license`);
   }
 
+  // introduction line and cut-out
+  if (!lines.get(id)?.trim()) e('no introduction in data/lines.txt');
+  const c = cuts[id];
+  if (!c) e('no cut-out in cutouts.json');
+  else {
+    if (c.credit) await checkCredit(id, 'cut-out', c.credit);
+    else if (!m.photos?.[c.photo - 1]) e(`cut-out names photo ${c.photo}, which does not exist`);
+    for (const w of [160, 440, 1000]) if (!(await exists(`media/cut/${id}-${w}.webp`))) e(`cut-out file missing: ${id}-${w}.webp`);
+  }
+
   // occurrence snapshot
   if (!occ[id]?.bavaria) e('no occurrence snapshot');
   else if (!(await exists(`data/occ/${id}.json`))) e('occurrence grid file missing');
@@ -104,6 +115,8 @@ for (const id of spotIds) {
   if (!pl || !Number.isFinite(pl.lat) || !Number.isFinite(pl.lon) || !pl.osm) errors.push(`place "${id}" has no verified coordinates`);
 }
 for (const id of Object.keys(media)) if (!species.some((s) => s.id === id)) warnings.push(`media.json has an entry for unknown species "${id}"`);
+
+for (const id of [...lines.keys(), ...Object.keys(cuts)]) if (!species.some((s) => s.id === id)) errors.push(`lines.txt or cutouts.json has an entry for unknown species "${id}"`);
 
 for (const w of warnings) console.warn('warning:', w);
 if (errors.length) {

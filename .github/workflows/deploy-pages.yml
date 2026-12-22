@@ -132,7 +132,7 @@ jobs:
           npm test
           npm run build
 
-      - name: Install & build Bernried Field Journal
+      - name: Install & build Wild Neighbors (Bernried)
         working-directory: projects/2026-12-bernried-wildlife/web
         run: |
           npm ci
@@ -216,7 +216,7 @@ jobs:
                   <li><a href="reitweg-25/">Reitweg 25 Design Studio</a> — renovation concepts and interactive house model</li>
                   <li><a href="daycare-search/">Schools for Finn</a> — ranked daycare explorer from West Lake Hills</li>
                   <li><a href="spcx/">SPCX Portal</a> — SpaceX revenue, share price and analyst targets</li>
-                  <li><a href="bernried/">Bernried Field Journal</a> — illustrated guide to the birds of the Starnberger See shore</li>
+                  <li><a href="bernried/">Wild Neighbors</a> — the 345 wild animals in, over and under Bernried am Starnberger See</li>
                 </ul>
               </main>
             </body>
