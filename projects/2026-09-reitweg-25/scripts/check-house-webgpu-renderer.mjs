@@ -168,11 +168,9 @@ assert(/export function softShadowFilter\(tsl:any\)/.test(softCode)&&/builder\.m
 assert(/fn softDepthAt\(map:texture_depth_2d,p:vec2<i32>\)->f32/.test(softCode)&&!/map\.load\(/.test(softCode)&&/shared\.get\(shadow\)/.test(softCode),'one map node for the soft shadow');
 // Close leaves keep their veins, toothed outline and sheen: where on the blade comes from the vertex's number.
 assert(/key:'leaf-detail',[\s\S]*?\},nodes:\(slots:NodeSlots\)=>\{[\s\S]*?\.element\(vertexIndex\.toFloat\(\)\.mod\(5\)\.toInt\(\)\)\)[\s\S]*?slots\.opacity=[\s\S]*?slots\.normal=normalize\(mix\(round,/.test(foliage));
-// A photograph there is traced by the WebGPU tracer on the same renderer, lit by the sky read back from it, on a device
-// that was asked for the card's own buffer limits.
-const captures=fs.readFileSync('lib/house-model/experience.ts','utf8');
-assert(/env=options\.gpu\?await lighting\.equirectGPU\(\):lighting\.equirect\(\);/.test(captures)&&/await import\('three-gpu-pathtracer\/webgpu'\)/.test(captures)&&/addEventListener\('uncapturederror',failed\)/.test(captures));
-assert(/equirectGPU:async\(width=1024\)=>/.test(lighting)&&/requiredLimits:gpu\.limits/.test(viewer)&&/heavy:tier\.photographic,gpu:!!gpu,/.test(viewer)&&/maxStorageBufferBindingSize:adapter\.limits\.maxStorageBufferBindingSize/.test(page));
+// The path tracer is lit by the sky read back from the renderer, on a device that was asked for the card's own buffer
+// limits.
+assert(/equirectGPU:async\(width=1024\)=>/.test(lighting)&&/requiredLimits:gpu\.limits/.test(viewer)&&/maxStorageBufferBindingSize:adapter\.limits\.maxStorageBufferBindingSize/.test(page));
 // What lies outside the view is made ready with the rest, not at the first turn of the camera.
 assert(/object\.traverse\(o=>\{if\(o\.frustumCulled\)\{culled\.push\(o\);o\.frustumCulled=false;\}\}\);\s*const done=renderer\.compileAsync\(object,camera,scene\);renderer\.setRenderTarget\(previous\);for\(const o of culled\)o\.frustumCulled=true;/.test(chain));
 // Where the image chain draws the picture, the canvas keeps one sample to a pixel, as with WebGL.
@@ -192,13 +190,10 @@ assert(chain.includes('showing=near&&focus?focus.render(traced.out):traced.out;'
 assert(/import \{CARRY,LAND,LIGHT_CARRY,carryApplies,lightCarried\} from '\.\/carry';/.test(chain)&&!chain.includes('keep:()=>{},carries:()=>false,carry:()=>{}')&&!chain.includes('get lightCarried(){return 0;}'),'kept traced light is no stub');
 assert(chain.includes('clamp(aired.add(.004).div(was.add(.004)),LIGHT_CARRY.least,LIGHT_CARRY.most)')&&chain.includes('.level(LIGHT_CARRY.coarse-1)')&&chain.includes('.level(LIGHT_CARRY.fine-1)')&&chain.includes('expected.mul(CARRY.tolerance).add(.05)'),'the kept light is a held ratio, read coarse where the traced view did not see');
 assert(chain.includes('carries:(camera:T.Camera,generation:number)=>!!light&&light.generation===generation&&carryApplies(light.camera,camera)')&&chain.includes('lightCarried(light.camera,camera,light.reach)'),'carried within the same limits as WebGL');
-// A 360-degree panorama is traced there too: the tracer's equirectangular camera stands at the eye.
-{const captures=fs.readFileSync('lib/house-model/experience.ts','utf8');
- assert(!captures.includes('Panoramas are not yet made')&&captures.includes('gpuTracer.setScene(local.scene,renderCamera);')&&captures.includes('await webgl.setSceneAsync(local.scene,renderCamera);'),'panoramas on WebGPU');}
 // A screen that shows above white (hdr.ts): the WebGPU canvas itself is floating point with the extended range, and the
 // finish lifts the scene's light above the knee as the WebGL finish does.
 {const view=fs.readFileSync('lib/house-model/viewer.ts','utf8'),hdr=fs.readFileSync('lib/house-model/hdr.ts','utf8');
- assert(view.includes("...(gpu&&bright?{outputType:T.HalfFloatType}:{})")&&view.includes('const bright=tier.hdr&&hdrWanted(!!gpu);')&&view.includes('if(bright&&!gpu)void createHdrScreen(')&&view.includes('hdr:()=>(gpu?bright&&!plain&&!captures?.active&&!captures?.recording:screen&&renderer.outputColorSpace===DisplayP3ColorSpace)?HDR.peak:0')&&view.includes('plain=true;renderer.outputColorSpace=T.SRGBColorSpace;')&&view.includes('}finally{plain=false;'),'the WebGPU canvas takes the extended range');
+ assert(view.includes("...(gpu&&bright?{outputType:T.HalfFloatType}:{})")&&view.includes('const bright=tier.hdr&&hdrWanted(!!gpu);')&&view.includes('if(bright&&!gpu)void createHdrScreen(')&&view.includes('hdr:()=>(gpu?bright&&!plain:screen&&renderer.outputColorSpace===DisplayP3ColorSpace)?HDR.peak:0')&&view.includes('plain=true;renderer.outputColorSpace=T.SRGBColorSpace;')&&view.includes('}finally{plain=false;'),'the WebGPU canvas takes the extended range');
  assert(hdr.includes("&&(own||'gpu' in navigator&&'drawingBufferStorage' in WebGL2RenderingContext.prototype)"),'no copy needed there');
  assert(chain.includes('graded0.mul(clamp(pow(dot(seen.mul(balance),luma).mul(exposure).div(HDR.knee),HDR.curve),1,max(bright,1)))')&&chain.includes('bright.value=options.hdr?.()??0;'),'light above the knee is shown brighter');}
 // The moving trace is a part of Extreme that only the WebGPU renderer has, asked for with `&try=moveTrace`, and only

@@ -53,8 +53,8 @@ const bounce=fs.readFileSync('lib/house-model/sun-bounce-core.ts','utf8'),reflec
  const viewer=fs.readFileSync('lib/house-model/viewer.ts','utf8');
  assert(/const wide=!gpu&&tier\.quality==='extreme'&&window\.matchMedia\('\(color-gamut: p3\)'\)\.matches/.test(viewer),'Extreme on a P3 display only');
  assert(/ColorManagement\.define\(\{\[DisplayP3ColorSpace\]:DisplayP3ColorSpaceImpl\}\)/.test(viewer)&&/renderer\.outputColorSpace=wide\?DisplayP3ColorSpace:T\.SRGBColorSpace/.test(viewer),'the canvas draws in P3');
- // Photographs, recordings and saved images leave the canvas as files and video: they draw in sRGB.
- assert(/const space=wide&&!captures\?\.active&&!captures\?\.recording\?DisplayP3ColorSpace:T\.SRGBColorSpace;[^\n]*\n[^\n]*if\(captures\?\.tick\(now\)\)return;/.test(viewer),'captures draw in sRGB');
+ // A saved image leaves the canvas as a file: it draws in sRGB, and the next live frame takes the wide gamut again.
+ assert(/const space=wide\?DisplayP3ColorSpace:T\.SRGBColorSpace;/.test(viewer),'the live view goes back to P3');
  assert(/const saveImage=async\([^)]*\)=>\{[^]*?renderer\.outputColorSpace=T\.SRGBColorSpace;/.test(viewer),'a saved image draws in sRGB');
  assert((post.match(/output\.uniforms\.uP3\.value=renderer\.outputColorSpace===DisplayP3ColorSpace\?1:0/g)??[]).length===2,'the live and the traced image alike');}
 // Timber and rug take the photographed hue and saturation (IMG_1502): honey-orange spruce, a pink rug.

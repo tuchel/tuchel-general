@@ -8,14 +8,13 @@ import RenovationControls,{PlanStrip} from './renovation-controls';
 import {WalkJoysticks} from './walk-joysticks';
 import {RoomsPanel,LightPanel,MorePanel,floors,type ViewKey,type Weather} from './model-panels';
 import {renovations,offered,offeredState,shownOn,toggled,renovationState,type RenovationState,type RenovationId} from '@/lib/house-model/renovation-data';
-import {places,initialCapture,type Place,type CaptureState} from '@/lib/house-model/experience-data';
+import {places,initialAir,type Place,type AirState} from '@/lib/house-model/experience-data';
 import {viewpoints,regions,sourceNotes,photoChecks,planPoint,UPPER_PLAN_X_OFFSET,BASEMENT_PLAN_X_OFFSET,type Level,type Region,type Viewpoint} from '@/lib/house-model/site-data';
 import {interiorRooms} from '@/lib/house-model/interior-data';
 import {clockLabel,initialSunStudy,sunStudyReading} from '@/lib/house-model/sun-position';
 import {snowOn} from '@/lib/house-model/snow-season';
 import {rendererSession} from '@/lib/house-model/frame-resources';
 import {detectQuality,qualityFromParam,isPhone,tiers,type Quality} from '@/lib/house-model/device-tier';
-import {PHOTO_LIMIT} from '@/lib/house-model/photo-size';
 import type {HouseViewer} from '@/lib/house-model/viewer';
 
 const CoolingOverlay=lazy(()=>import('./cooling-overlay'));
@@ -107,7 +106,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   return offeredState(ids);
  });
  // Clouds start off, so the sun's light reads alone while the time of day is scanned.
- const [manualSun,setSun]=useState(()=>asksForSnow()?{...START,day:SNOW_DAY}:START),[clouds,setClouds]=useState(false),[neighbors,setNeighbors]=useState(false),[sims,setSims]=useState(false),[capture,setCapture]=useState<CaptureState>(initialCapture);
+ const [manualSun,setSun]=useState(()=>asksForSnow()?{...START,day:SNOW_DAY}:START),[clouds,setClouds]=useState(false),[neighbors,setNeighbors]=useState(false),[sims,setSims]=useState(false),[air,setAir]=useState<AirState>(initialAir);
  const [manualSnow,setSnowing]=useState(asksForSnow);
  const [manualRain,setRaining]=useState(asksForRain);
  const [settings,setWorld]=useState<World>(defaultWorld),[planets,setPlanets]=useState<string[]>([]);
@@ -189,7 +188,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
    drawn=!!webgpu;
    try{
     api.current=createHouseViewer(host.current,{
-     quality,extremeOnPhone:quality==='extreme'&&!computer,smooth:currentSmooth.current,session,cars,webgpu,onSelect:r=>{setRegion(r);setPanel(null);},onReady:()=>setReady(true),onError:fail,onCapture:setCapture,onPlanets:setPlanets,onMaterials:setMaterials,
+     quality,extremeOnPhone:quality==='extreme'&&!computer,smooth:currentSmooth.current,session,cars,webgpu,onSelect:r=>{setRegion(r);setPanel(null);},onReady:()=>setReady(true),onError:fail,onAir:setAir,onPlanets:setPlanets,onMaterials:setMaterials,
      edge:safariBars()?{row:()=>-(host.current?.getBoundingClientRect().top??0),colour:css=>{if(shown.current)barColour(css);}}:undefined,
      onWander:setWandered,onHeading:deg=>{if(compass.current)compass.current.style.transform=`rotate(${deg}deg)`;},
      onRequest:()=>{const next=levelRef.current==='exterior'?'alps':'top';setView(next);setRegion(null);api.current?.view(next);},
@@ -281,7 +280,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   letItSnow(w==='snow');if(w!=='snow')setRaining(w==='rain');setClouds(w==='clouds');
  };
  const chooseQuality=(q:Quality)=>{
-  if(q===quality)return;saved.current=q!=='model'&&quality!=='model'&&!api.current?.eyeLevel?api.current?.snapshot()??null:null;setCapture(initialCapture);setReady(false);setFailed(false);setFellBack(false);setQuality(q);
+  if(q===quality)return;saved.current=q!=='model'&&quality!=='model'&&!api.current?.eyeLevel?api.current?.snapshot()??null:null;setAir(initialAir);setReady(false);setFailed(false);setFellBack(false);setQuality(q);
   // A phone's Extreme is not kept in the address: opened again, or reloaded by a browser short of memory, the page starts in the phone's own setting.
   const url=new URL(window.location.href);if(q===detected||(q==='extreme'&&!computer))url.searchParams.delete('quality');else url.searchParams.set('quality',q);window.history.replaceState(null,'',url);
  };
@@ -300,7 +299,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  const place=view&&view in places?places[view as Place]:undefined,room=view?.startsWith('room:')?interiorRooms.find(r=>`room:${r.id}`===view):undefined;
  const reading=sunStudyReading({enabled:true,...sun}),selected=region?regions[region]:undefined;
  const caption=place?{title:place.label,detail:place.caption}:room?{title:room.label,detail:room.detail}:view&&view in viewpoints?{title:level==='exterior'?viewpoints[view as Viewpoint].label:view==='top'?floors.find(f=>f.id===level)!.label:viewpoints[view as Viewpoint].label,detail:level==='exterior'?'':'Walls cut at window height'}:level!=='exterior'?{title:floors.find(f=>f.id===level)!.label,detail:'Walls cut at window height'}:undefined;
- const busy=capture.busy||capture.render!=='idle'||capture.recording||!!capture.message;
+ const busy=!!air.message;
  return <div className="house-model-page">
   <div className="model-stage">
    <div ref={host} className="model-canvas"/>
@@ -329,11 +328,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
     </div>
    </div>
    {liveMode&&!panel&&!busy&&<div className="model-scene-status" role="status">Bernried · {world.weather?`${world.weather.temp.toFixed(1)} °C`:bernried.error?'Weather unavailable':'Updating…'}</div>}
-   {busy&&<div className="model-status" role="status"><div><strong>{capture.busy?'Preparing…':capture.render==='panorama'?'360° panorama':capture.render==='refining'?'Photograph':capture.recording?'Recording':'Model'}</strong><small>{capture.message}{capture.samples>0?` · ${capture.samples} samples`:''}</small></div>
-    {capture.samples>0&&<button onClick={()=>void api.current?.captures?.savePhoto()}>Save PNG</button>}
-    {capture.samples>0&&<button title="The largest size that fits in 1 MB" onClick={()=>void api.current?.captures?.savePhoto(PHOTO_LIMIT)}>1 MB PNG</button>}
-    <button onClick={()=>capture.recording?api.current?.captures?.film():api.current?.captures?.stop()}>{capture.busy?'Cancel':capture.recording?'Finish':'Close'}</button>
-   </div>}
+   {busy&&<div className="model-status" role="status"><div><small>{air.message}</small></div><button onClick={()=>api.current?.breeze?.quiet()}>Close</button></div>}
    {panel&&<section className={'model-panel model-panel-'+panel} role="dialog" aria-label={panelTitles[panel]}>
     <header><h2>{panelTitles[panel]}</h2><button className="model-panel-close" aria-label="Close" onClick={()=>setPanel(null)}><X size={18}/></button></header>
     {panel==='rooms'&&<RoomsPanel level={level} view={view} onView={v=>{chooseView(v);setPanel(null);setPlan(null);}} onLevel={l=>{chooseLevel(l);setPanel(null);setPlan(null);}}/>}
@@ -342,9 +337,8 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
      scene={world.mode} onScene={chooseScene} fire={!!world.fire} onFire={lit=>{fire(lit);if(lit){chooseView('fireside');setPanel(null);}}}>
      <SceneControls world={world} error={bernried.error} day={sun.day} dark={reading.elevation< -5} planets={planets} lines={()=>setWorld(prev=>({...prev,lines:!prev.lines}))} visit={v=>{chooseView(v);setPanel(null);}} fire={fire}/>
     </LightPanel>}
-    {panel==='more'&&<MorePanel onStudio={ready&&!busy?()=>{setPanel(null);setRegion(null);openStudio();}:undefined} onCooling={ready&&!busy?()=>{setPanel(null);setRegion(null);setCooling(api.current);}:undefined} onInspect={ready&&!busy?()=>{setPanel(null);setRegion(null);setInspecting(api.current);}:undefined} quality={quality} detected={detected} computer={computer} onQuality={chooseQuality} smooth={smooth} onSmooth={quality==='extreme'&&computer?chooseSmooth:undefined} capture={capture} heavy={tiers[quality].photographic} eyeLevel={!!place}  neighbors={neighbors} onNeighbors={setNeighbors} sims={sims} onSims={setSims}
-     onSave={limit=>{setPanel(null);void api.current?.saveImage(limit);}} onPhotograph={pano=>{setPanel(null);void api.current?.captures?.photograph(pano);}} onFilm={()=>{setPanel(null);if(place)chooseView('courtyard');api.current?.captures?.film();}}
-     onExport={()=>{setPanel(null);void api.current?.captures?.exportModel();}} onBreeze={on=>api.current?.captures?.breeze(on)} onSound={on=>void api.current?.captures?.sound(on)} onAbout={()=>{setPanel(null);setAbout(true);}}/>}
+    {panel==='more'&&<MorePanel onStudio={ready&&!busy?()=>{setPanel(null);setRegion(null);openStudio();}:undefined} onCooling={ready&&!busy?()=>{setPanel(null);setRegion(null);setCooling(api.current);}:undefined} onInspect={ready&&!busy?()=>{setPanel(null);setRegion(null);setInspecting(api.current);}:undefined} quality={quality} detected={detected} computer={computer} onQuality={chooseQuality} smooth={smooth} onSmooth={quality==='extreme'&&computer?chooseSmooth:undefined} air={air} heavy={tiers[quality].photographic} neighbors={neighbors} onNeighbors={setNeighbors} sims={sims} onSims={setSims}
+     onSave={limit=>{setPanel(null);void api.current?.saveImage(limit);}} onBreeze={on=>api.current?.breeze?.breeze(on)} onSound={on=>void api.current?.breeze?.sound(on)} onAbout={()=>{setPanel(null);setAbout(true);}}/>}
    </section>}
    {place&&touch&&ready&&!panel&&<WalkJoysticks onChange={(move,look)=>api.current?.joystick(move,look)}/>}
    {plan&&!panel&&!busy&&<PlanStrip key={plan} id={plan} value={changes} onChange={next=>{setChanges(next);}} onCompare={setComparing} onClose={()=>{setComparing(false);setPlan(null);}}/>}

@@ -19,7 +19,7 @@ assert(/const cleaned=!!traced\?\.denoised&&traced\.demodulated/.test(viewer)&&!
 assert(/const changed=\(\)=>\{[^}]*live\?\.reset\(\)/.test(viewer),'moving drops back to the live view');
 assert(/const applyState=\(\)=>\{[^]*?live\?\.invalidate\(\)[^]*?\};/.test(viewer),'a new floor or renovation rebuilds');
 assert(/setSun:[^\n]*live\?\.relight\(\)/.test(viewer),'a new sun re-lights');
-assert(/still&&!refine&&!needsFrame&&level!=='upper'&&!captures\?\.active/.test(viewer),'traces only a settled view, never the upper-floor section or during a photograph');
+assert(/still&&!refine&&!needsFrame&&level!=='upper'/.test(viewer),'traces only a settled view, never the upper-floor section');
 // The eye-level grass is placed around the walker; wherever it moves, the traced scene is rebuilt with it.
 assert.equal((viewer.match(/grass\.(showAround\(rig\.lens\.position\)|hide\(\));live\?\.invalidate\(\)/g)||[]).length,2,'grass shown or hidden rebuilds the traced scene');
 assert(/if\(grass\?\.step\(\)\)\{live\?\.invalidate\(\);/.test(viewer),'grass moved with the walker rebuilds it');
