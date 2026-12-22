@@ -17,13 +17,19 @@ export function neighborBoundaries(foliage:FoliageMaterials){
  // The fences stand on the lane side: before No. 27's hedge, and at the edge of No. 21's garden.
  const inFront=-(south.hedges[0].width/2+.2);
  group.add(wireFence(south.fence,m=>down(m,inFront),'neighbor-fence-south'),wireFence(north.fence,up,'neighbor-fence-north'));
- const rand=random(27021),mounds:[number,number,number,number][]=[];
- // Each shrub is two mounds grown together, the second lower, so that a row reads as loose bushes, not clipped balls.
- const shrub=(x:number,z:number,r:number,height:number)=>{const turn=rand()*Math.PI*2;mounds.push([x,z,r*.8,height],[x+Math.cos(turn)*r*.6,z+Math.sin(turn)*r*.6,r*.6,height*(.6+rand()*.2)]);};
- for(let m=north.shrubs[0];m<north.shrubs[1];m+=2.6){const [x,z]=up(m+rand()*.8,1.5+rand()*.9);shrub(x,z,1.4+rand()*.5,2+rand()*1.1);}
- for(let m=north.fence[0]+1;m<north.fence[1];m+=4){const [x,z]=up(m+rand(),2.1+rand()*.9);shrub(x,z,1.4+rand()*.5,2+rand()*1.3);}
- for(const s of CORNER_SHRUBS)shrub(...s);
- const planting=new T.Group();planting.name='neighbor-shrubs';group.add(planting);
+ const rand=random(27021),list:Shrub[]=[];
+ for(let m=north.shrubs[0];m<north.shrubs[1];m+=2.6){const [x,z]=up(m+rand()*.8,1.5+rand()*.9);list.push([x,z,1.4+rand()*.5,2+rand()*1.1]);}
+ for(let m=north.fence[0]+1;m<north.fence[1];m+=4){const [x,z]=up(m+rand(),2.1+rand()*.9);list.push([x,z,1.4+rand()*.5,2+rand()*1.3]);}
+ group.add(shrubs([...list,...CORNER_SHRUBS],foliage,27022,'neighbor-shrubs'));
+ return group;
+}
+
+/** [x, z, crown radius, height]. */
+type Shrub=readonly [number,number,number,number];
+/** Loose shrubs: each is two mounds grown together, the second lower, so that a row reads as bushes, not clipped balls. */
+export function shrubs(list:readonly Shrub[],foliage:FoliageMaterials,seed:number,name:string){
+ const rand=random(seed),mounds:[number,number,number,number][]=[],planting=new T.Group();planting.name=name;
+ for(const [x,z,r,height] of list){const turn=rand()*Math.PI*2;mounds.push([x,z,r*.8,height],[x+Math.cos(turn)*r*.6,z+Math.sin(turn)*r*.6,r*.6,height*(.6+rand()*.2)]);}
  const body=new T.MeshStandardMaterial({color:'#2c4420',roughness:1});body.userData.hedgeBody=true;
  for(const [x,z,r,h] of mounds){
   // An uneven dome a little inside the leaves.
@@ -32,18 +38,19 @@ export function neighborBoundaries(foliage:FoliageMaterials){
   form.computeVertexNormals();const mesh=new T.Mesh(form,body);mesh.position.set(x,0,z);mesh.name='neighbor-shrub';mesh.castShadow=mesh.receiveShadow=true;planting.add(mesh);
  }
  planting.add(shrubLeaves(mounds,foliage,2.2));
- return group;
+ return planting;
 }
 
-/** A green wire fence 1.1 m tall along `at`, `from` to `to` metres: posts about 2.5 m apart, wires across and upright. */
-function wireFence([from,to]:readonly [number,number],at:(m:number)=>Point,name:string){
+/** A green wire fence 1.1 m tall along `at`, `from` to `to` metres: posts about 2.5 m apart, wires across, and upright every
+ * `mesh` metres. */
+export function wireFence([from,to]:readonly [number,number],at:(m:number)=>Point,name:string,mesh=.1){
  const parts:T.BufferGeometry[]=[],bays=Math.ceil((to-from)/2.5),HEIGHT=1.1;
  for(let i=0;i<=bays;i++){
   const a=at(from+(to-from)*i/bays);parts.push(new T.BoxGeometry(.05,HEIGHT+.05,.05).translate(a[0],(HEIGHT+.05)/2,a[1]));
   if(i===bays)break;
   const b=at(from+(to-from)*(i+1)/bays),length=Math.hypot(b[0]-a[0],b[1]-a[1]),bay:T.BufferGeometry[]=[];
   for(let y=.1;y<=HEIGHT;y+=.2)bay.push(new T.BoxGeometry(length,.007,.007).translate(length/2,y,0));
-  for(let x=.1;x<length;x+=.1)bay.push(new T.BoxGeometry(.005,HEIGHT-.08,.005).translate(x,HEIGHT/2+.02,0));
+  for(let x=mesh;x<length;x+=mesh)bay.push(new T.BoxGeometry(.005,HEIGHT-.08,.005).translate(x,HEIGHT/2+.02,0));
   for(const g of bay)parts.push(g.rotateY(-Math.atan2(b[1]-a[1],b[0]-a[0])).translate(a[0],0,a[1]));
  }
  const fence=new T.Mesh(mergeGeometries(parts)!,new T.MeshStandardMaterial({color:'#2f3f33',roughness:.55,metalness:.3}));

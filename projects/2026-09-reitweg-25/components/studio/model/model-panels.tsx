@@ -126,7 +126,7 @@ export function MorePanel(p:MoreActions){
   {study('Heating and cooling','Systems hidden in the house',p.onCooling)}
   {study('Inspection','Findings and photographs',p.onInspect)}
   <h3>Settings</h3>
-  <Switch on={p.neighbors} label="Neighbors’ houses" onChange={p.onNeighbors}/>
+  <Switch on={p.neighbors} label="Northern neighbors’ houses" onChange={p.onNeighbors}/>
   {realistic&&<Switch on={p.air.breeze} label="Breeze" onChange={p.onBreeze}/>}
   {p.onSmooth&&<Switch on={!!p.smooth} label="Smooth motion" note="Softer while turning, sharp at rest" onChange={p.onSmooth}/>}
   <div className="model-label"><span>Picture quality</span></div>
