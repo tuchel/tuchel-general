@@ -29,7 +29,7 @@ for a in(-1,0,1):
   I=(gx.astype(int)+a)%m;J=(gy.astype(int)+b)%m;d=np.hypot(gx-(gx.astype(int)+a+jx[J,I]),gy-(gy.astype(int)+b+jy[J,I]))/(.75+.5*jr[J,I]);best=np.minimum(best,d)
 crown=1.35-.95*np.clip(best,0,1)**1.5
 soft=nd.gaussian_filter(rng.standard_normal((n,n)).astype('f4'),1.2);soft/=soft.std();patch=nd.gaussian_filter(rng.standard_normal((n,n)).astype('f4'),7);patch/=patch.std()
-f=wood*crown+(1-wood)*(1+land*(.05*soft+.05*patch));c*=f[...,None]
+f=wood*crown+(1-wood)*(1+land*(.05*soft+.05*patch));c*=(f*(1+turn*(1-wood)*(.95-.8*np.clip((near_-200)/900,0,1))))[...,None] # and as bright as the meadow beside it
 srgb=lambda v:np.where(v<=.0031308,v*12.92,1.055*v**(1/2.4)-.055)
 Image.fromarray((srgb(c.clip(0,1))*255+.5).astype('u1')).save('public/assets/alps/country.webp',quality=84,method=6)
 # heights: 181 x 181 posts, 0.4 m steps from -45 m
