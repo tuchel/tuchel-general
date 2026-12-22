@@ -191,7 +191,7 @@ assert(/isWebGPURenderer\?lighting\.equirectGPU\(\):lighting\.equirect\(\)/.test
 assert(chain.includes('showing=near&&focus?focus.render(traced.out):traced.out;')&&chain.includes('near=!!view?.eyeLevel;'),'the traced picture is focused at eye level');
 // A traced view's light is kept and carried (carry.ts): the kept image moved into a rested view near the traced one, and
 // its light over the live image, read as broad light only, multiplied into moving frames.
-assert(/import \{CARRY,LIGHT_CARRY,carryApplies,lightCarried\} from '\.\/carry';/.test(chain)&&!chain.includes('keep:()=>{},carries:()=>false,carry:()=>{}')&&!chain.includes('get lightCarried(){return 0;}'),'kept traced light is no stub');
+assert(/import \{CARRY,LAND,LIGHT_CARRY,carryApplies,lightCarried\} from '\.\/carry';/.test(chain)&&!chain.includes('keep:()=>{},carries:()=>false,carry:()=>{}')&&!chain.includes('get lightCarried(){return 0;}'),'kept traced light is no stub');
 assert(chain.includes('clamp(aired.add(.004).div(was.add(.004)),LIGHT_CARRY.least,LIGHT_CARRY.most)')&&chain.includes('.level(LIGHT_CARRY.coarse-1)')&&chain.includes('.level(LIGHT_CARRY.fine-1)')&&chain.includes('expected.mul(CARRY.tolerance).add(.05)'),'the kept light is a held ratio, read coarse where the traced view did not see');
 assert(chain.includes('carries:(camera:T.Camera,generation:number)=>!!light&&light.generation===generation&&carryApplies(light.camera,camera)')&&chain.includes('lightCarried(light.camera,camera,light.reach)'),'carried within the same limits as WebGL');
 // A 360-degree panorama is traced there too: the tracer's equirectangular camera stands at the eye.

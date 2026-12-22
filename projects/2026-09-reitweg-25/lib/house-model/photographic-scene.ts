@@ -119,6 +119,8 @@ export async function photographicScene(source:T.Scene,environment:T.Texture,sig
   // so every image was encoded as a data URL on the page's thread (60 to 130 ms each, M3 Max).
   const leaf=hasShaderFeature(m,'leaf-translucency'),held=m.userData;m.userData={};
   const c=(leaf?leafForTracer(m as T.MeshStandardMaterial):m.clone()) as T.MeshPhysicalMaterial;m.userData=held;c.onBeforeCompile=()=>{};c.customProgramCacheKey=()=>'';
+  // The Alps' wide picture is read at the mesh's own points (alpine-terrain.ts).
+  if(hasShaderFeature(m,'camera-anchored-panorama')){c.map=null;c.vertexColors=true;}
   const surface=surfaceOf(m);
   if(surface&&c instanceof T.MeshStandardMaterial){
    c.map=surface.map;c.roughnessMap=surface.roughness;c.normalMap=surface.normal;c.roughness=1;
@@ -179,7 +181,7 @@ export async function photographicScene(source:T.Scene,environment:T.Texture,sig
  };
  const keyOf=(mesh:T.Mesh)=>{
   const inst=mesh as T.InstancedMesh;
-  let key=`${mesh.geometry.uuid}|${materialsOf(mesh).map(m=>m.uuid+(ready(m)?'':'~')).join(',')}|${localBackdrop(mesh)?'local':mesh.matrixWorld.elements.map(e=>e.toFixed(4)).join(',')}`;
+  let key=`${mesh.geometry.uuid}|${mesh.userData.lit??''}|${materialsOf(mesh).map(m=>m.uuid+(ready(m)?'':'~')).join(',')}|${localBackdrop(mesh)?'local':mesh.matrixWorld.elements.map(e=>e.toFixed(4)).join(',')}`;
   if(inst.isInstancedMesh)key+=mesh.userData.instances!==undefined?`|trees ${mesh.userData.instances} ${mesh.userData.season??''}`:`|${inst.count} ${inst.instanceMatrix.version} ${inst.instanceColor?.version??0}`;
   return key;
  };

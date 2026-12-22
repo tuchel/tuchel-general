@@ -57,15 +57,16 @@ export function buildPool(){
 }
 
 /** The surrounding terrain also needs openings; otherwise it fills the sunken pool and the basement stairwell. */
-export function terrainWithPoolOpening(extra:[number,number][][]=[]){
+/** The model's level ground, `reach` metres each way, with the pool's opening and `extra` ones. */
+export function terrainWithPoolOpening(extra:[number,number][][]=[],reach=600){
  const {x,z,width:w,depth:d}=poolOpening,positions:number[]=[];
  const holes=[{x0:x-w/2,x1:x+w/2,z0:z-d/2,z1:z+d/2},...extra.map(points=>({x0:Math.min(...points.map(q=>q[0])),x1:Math.max(...points.map(q=>q[0])),z0:Math.min(...points.map(q=>q[1])),z1:Math.max(...points.map(q=>q[1]))}))];
- const xs=[...Array.from({length:81},(_,i)=>-600+i*15),...holes.flatMap(h=>[h.x0,h.x1])].sort((a,b)=>a-b);
+ const xs=[...Array.from({length:reach/7.5+1},(_,i)=>-reach+i*15),...holes.flatMap(h=>[h.x0,h.x1])].sort((a,b)=>a-b);
  function rect(a:number,b:number,c:number,e:number){if(e>c)positions.push(a,0,c,a,0,e,b,0,c,b,0,c,a,0,e,b,0,e);}
  for(let i=0;i<xs.length-1;i++){
-  const a=xs[i],b=xs[i+1];if(b<=a)continue;let from=-600;
+  const a=xs[i],b=xs[i+1];if(b<=a)continue;let from=-reach;
   for(const h of holes.filter(h=>a>=h.x0&&b<=h.x1).sort((p,q)=>p.z0-q.z0)){rect(a,b,from,h.z0);from=h.z1;}
-  rect(a,b,from,600);
+  rect(a,b,from,reach);
  }
  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));geo.computeVertexNormals();return geo;
 }
