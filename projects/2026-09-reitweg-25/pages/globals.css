@@ -102,11 +102,22 @@ body:has(.house-model-page){overscroll-behavior:none}
 .model-light-heading{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--model-muted)}
 .model-light-heading strong{font:400 19px Georgia,serif;color:var(--model-ink)}
 .model-light-heading .model-link{margin-left:auto}
-.model-light-time{margin-bottom:8px}
-.model-light-time [data-slot=slider]{min-height:44px}
-.model-light-time [data-slot=slider-track]{height:28px;border-radius:14px;background:linear-gradient(to right,#3e4c69 0,#3e4c69 calc(var(--sunrise) - 5%),#e9b284 var(--sunrise),#f5e7c3 calc(var(--sunrise) + 9%),#f5e7c3 calc(var(--sunset) - 9%),#e9a274 var(--sunset),#3e4c69 calc(var(--sunset) + 5%),#3e4c69)}
-.model-light-time [data-slot=slider-range]{background:transparent}
-.model-light-time [data-slot=slider-thumb]{width:10px;height:40px;border-radius:5px;border:1px solid #26382c99;box-shadow:0 1px 4px #1f302450}
+.model-light-heading b{margin-right:5px;font-weight:600;color:var(--model-ink)}
+.model-band{position:relative}
+.model-band [data-slot=slider]{min-height:44px}
+.model-band [data-slot=slider-track]{height:28px;border-radius:14px}
+.model-band-day [data-slot=slider-track]{background:linear-gradient(to right,#3e4c69 0,#3e4c69 calc(var(--sunrise) - 4%),#e9b284 var(--sunrise),#f5e7c3 calc(var(--sunrise) + 9%),#f5e7c3 calc(var(--sunset) - 9%),#e9a274 var(--sunset),#3e4c69 calc(var(--sunset) + 1%),#3e4c69)}
+.model-band-year [data-slot=slider-track]{background:linear-gradient(to right,#dbe6ee 0,#dbe6ee 12%,#d3e2b4 27%,#d3e2b4 36%,#a9c78c 48%,#a9c78c 62%,#e8b983 76%,#e8b983 84%,#dbe6ee 95%,#dbe6ee)}
+.model-band [data-slot=slider-range]{background:transparent}
+.model-band [data-slot=slider-thumb]{width:10px;height:40px;border-radius:5px;border:1px solid #26382c99;box-shadow:0 1px 4px #1f302450}
+.model-band [data-slot=slider]>span:has(>[data-slot=slider-thumb]){z-index:2}
+.model-band button{position:absolute;z-index:1;top:0;display:grid;place-items:center;width:24px;height:44px;margin-left:-12px;padding:0;border:0;background:none;color:#2f4034;cursor:pointer}
+.model-band button[data-dark]{color:#fff}
+.model-band button::before{content:"";position:absolute;inset:8px 0;border-radius:14px}
+.model-band button:hover::before{background:#ffffff66}
+.model-band button svg{position:relative}
+.model-band button[aria-pressed="true"]{z-index:3;color:var(--model-ink);pointer-events:none}
+.model-band button[aria-pressed="true"]::before{inset:2px -2px;background:#fff;border:1px solid #26382c99;box-shadow:0 1px 4px #1f302450}
 .model-list{display:grid;border-radius:12px;border:1px solid var(--model-line);background:#fff;overflow:hidden}
 .model-list button,.model-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:4px 14px;border:0;background:none;color:var(--model-ink);font-size:14px;text-align:left;cursor:pointer}
 .model-list button+button{border-top:1px solid var(--model-line)}
@@ -125,6 +136,7 @@ body:has(.house-model-page){overscroll-behavior:none}
 .model-warning p{margin:0 0 8px}.model-warning div{display:flex;gap:6px}
 .model-warning button{flex:1;min-height:44px;border-radius:12px;border:1px solid #d9c9a4;background:#fff;color:inherit;cursor:pointer}
 .model-caption .model-link{min-height:44px;margin:-4px 0 -12px}
+.plan-count{font-size:13px;font-weight:400}
 .plan-row{display:flex;align-items:center;margin:0 -8px}
 .plan-row button{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 8px;border:0;border-radius:12px;background:none;color:var(--model-ink);font-size:14px;line-height:1.25;text-align:left;cursor:pointer}
 .plan-row button:first-child{flex:1}
