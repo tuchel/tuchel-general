@@ -257,6 +257,10 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const slabs=realistic?snowSlabs(model.root,()=>bake?.cover):undefined;
  // Snow blown against the gable walls (snow-drift.ts), cut again when a renovation changes what stands by them.
  const drifts=realistic?snowDrifts(model.root,model.footprints.outlines):undefined;
+ // three draws only the far sides of walls into the sun's shadow map. A floor's edge or a corner of the room touches that
+ // side of the wall, too close to count as shaded, and drew a sunlit line along every joint. Solid things now cast from
+ // both sides.
+ for(const b of batches.meshes)for(const m of materialsOf(b))if(!m.transparent&&!m.alphaTest)m.shadowSide=T.DoubleSide;
  // While snow lies, or falls, the pool is drained and under its winter cover (pool-cover.ts): the water's batch is hidden,
  // and with it the pool's mirror. By the date whatever the view, as the Christmas tree.
  const poolCover=realistic?buildPoolCover():undefined;if(poolCover)model.root.getObjectByName('flush-in-ground-pool')?.add(poolCover);

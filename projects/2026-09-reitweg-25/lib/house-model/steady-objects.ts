@@ -9,7 +9,7 @@ import {materialsOf} from './shader-features';
  *
  * What moves by itself (the breeze, the pool's ripples) must keep its clock in three's `renderGroup`, which is written
  * once a frame for all objects of a shader. */
-export const STEADY={every:8};
+export const STEADY={every:30};
 
 // What three's needsRefresh answers: nothing, only what all objects share, or everything.
 const NONE=0,SHARED=1;
