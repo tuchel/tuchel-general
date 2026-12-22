@@ -3,7 +3,7 @@ import * as T from 'three';
 import {build} from 'esbuild';
 await build({entryPoints:['lib/house-model/build-model.ts','lib/house-model/entrance-garden.ts','lib/house-model/site-data.ts'],outdir:'tmp/entrance-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external'});
 const {buildHouseModel}=await import('../tmp/entrance-check/build-model.mjs');
-const {entranceRoute}=await import('../tmp/entrance-check/entrance-garden.mjs');
+const {entranceRoute,drivewayFootprint,insideEntrancePolygon}=await import('../tmp/entrance-check/entrance-garden.mjs');
 const {sitePoint}=await import('../tmp/entrance-check/site-data.mjs');
 for(const realistic of [false,true]){
  const model=buildHouseModel(realistic);model.root.updateMatrixWorld(true);
@@ -16,6 +16,10 @@ for(const realistic of [false,true]){
  for(let z=-2.25;z<=1;z+=.1)assert(hit(-25.35,z,[base,driveway]).length,'paved connection at building corner');
  assert.equal(hit(-30,-2.65,[base,driveway]).length,0,'grass island separates path and driveway near road');
  assert(hit(-30,-2.65,[walk.getObjectByName('entrance-planting-bed-3')]).length,'separating island has planted ground');
+ // At the paving's edge the stones are cut to it: whole and cut stones together cover the drive's rim, and none passes it.
+ {const cutStones=walk.getObjectByName('individual-driveway-cobbles-cut');assert(cutStones,'cut stones along the drive');const p=cutStones.geometry.attributes.position;let past=0;
+  for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);if(![[0,0],[.004,0],[-.004,0],[0,.004],[0,-.004]].some(([a,b])=>insideEntrancePolygon(x+a,z+b,drivewayFootprint)))past++;}
+  assert.equal(past,0,`${past} corners past the drive's edge`);}
  const forecourt=walk.getObjectByName('roadside-inset-cobble-base');assert(forecourt);
  for(const [x,z] of [[-34.8,-7.7],[-36.8,0],[-38.5,4.9]])assert(hit(x,z,[forecourt]).length,'entire roadside inset including former grass wedges is paved');
  assert.equal(walk.getObjectByName('individual-roadside-inset-cobbles').material,walk.getObjectByName('individual-entrance-cobbles').material,'roadside inset uses matching cobbles');

@@ -25,10 +25,11 @@ show(renovationState());
 const RINGS=[[0,4,55],[4,9,18],[9,16,5]],capacity=RINGS.reduce((n,[a,b,d])=>n+Math.round(Math.PI*(b*b-a*a)*d),0);
 const isLawn=o=>[o.material].flat().some(m=>m.userData.photo==='lawn');
 for(const o of surfaces){o.geometry.computeBoundsTree=computeBoundsTree;o.geometry.computeBoundsTree();o.raycast=acceleratedRaycast;}
+const inView=o=>o.visible&&(!o.parent||inView(o.parent));
 const rayByRay=eye=>{
  let seed=Math.floor(eye.x*131+eye.z*17)>>>0;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
  const ray=new T.Raycaster(),down=new T.Vector3(0,-1,0),out=[];ray.firstHitOnly=true;
- const near=surfaces.filter(o=>o.visible&&o.geometry.boundingSphere.center.distanceTo(eye)<o.geometry.boundingSphere.radius+18);
+ const near=surfaces.filter(o=>inView(o)&&o.geometry.boundingSphere.center.distanceTo(eye)<o.geometry.boundingSphere.radius+18);
  for(const [inner,outer,density] of RINGS){
   const count=Math.round(Math.PI*(outer*outer-inner*inner)*density);
   for(let i=0;i<count&&out.length<capacity;i++){
@@ -54,6 +55,8 @@ const same=(eye,where)=>{
 const eyes=Object.entries(places).map(([key,v])=>[key,new T.Vector3(...v.position)]),counts={};
 for(const [key,eye] of eyes)counts[key]=same(eye,key);
 assert(counts.court>1000&&counts.lane>1000,'grass grows in the courtyard and by the curb');
+// None on the drive's cobbles, whose hidden front-garage lawn lies just under them.
+{const eye=new T.Vector3(-31.5,1.7,2);same(eye,'the drive');const on=placed().filter(([x,,z])=>x>-31&&x<-26&&z>.3&&z<3.3).length;assert.equal(on,0,`${on} clumps on the drive's cobbles`);}
 show({...renovationState(),terrace:true});
 const terrace=new T.Vector3(7.5,1.65,5.8);
 const paved=same(terrace,'east terrace, paved');show(renovationState());assert(same(terrace,'east terrace, lawn')>paved,'the terrace takes the grass beneath it');
