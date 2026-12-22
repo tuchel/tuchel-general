@@ -1,5 +1,6 @@
 import {GRASS_SHEEN} from './meadow';
 import * as T from 'three';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import type {TreeKind} from './foliage';
 import {sitePoint as s,planPoint as p} from './site-data';
 import {GARAGE_APRON,BIN_PATH,BIN_PATH_WIDTH,OLD_WALL_LINE,FORECOURT_LAWN,GARAGE_BEDS,ISLAND_LAWN,garagePoint,meet} from './front-garage';
@@ -63,12 +64,26 @@ export function buildEntranceGarden(realistic:boolean){
  const corners=[[-.082,-.057],[.082,-.057],[.082,.057],[-.082,.057]];
  const lay=(stones:{x:number;z:number;y:number}[],name:string)=>{const cobbles=new T.InstancedMesh(cobbleGeometry,stone,stones.length);cobbles.name=name;cobbles.receiveShadow=true;cobbles.castShadow=realistic;
   stones.forEach((q,i)=>{dummy.position.set(q.x,q.y+(rand()-.5)*.004,q.z);dummy.rotation.set(0,(rand()-.5)*.025,0);dummy.scale.set(.97+rand()*.05,1,.97+rand()*.05);dummy.updateMatrix();cobbles.setMatrixAt(i,dummy.matrix);const light=.93+rand()*.13;color.setRGB(light,light,.96*light);cobbles.setColorAt(i,color);});return cobbles;};
+ // At an edge of the paving a stone is cut to it: what of the stone at `x`, `z` lies in `area`, [x, z] each. Its shade goes
+ // by its place, so that two areas that meet on one stone agree.
+ const cut=(x:number,z:number,area:number[][])=>{let piece=area;
+  for(const [axis,sign,at] of [[0,1,x-.083],[0,-1,x+.083],[1,1,z-.058],[1,-1,z+.058]]){const kept=(q:number[])=>(q[axis]-at)*sign>=0,out:number[][]=[];
+   piece.forEach((q,i)=>{const last=piece[(i+piece.length-1)%piece.length];if(kept(q)!==kept(last)){const t=(at-last[axis])/(q[axis]-last[axis]);out.push([last[0]+(q[0]-last[0])*t,last[1]+(q[1]-last[1])*t]);}if(kept(q))out.push(q);});piece=out;}
+  return Math.abs(T.ShapeUtils.area(piece.map(([a,b])=>new T.Vector2(a,b))))>.0008?piece:undefined;};
+ const cutStone=stone.clone();cutStone.vertexColors=true;
+ const layCut=(pieces:{x:number;z:number;y:number;piece:number[][]}[],name:string)=>{
+  const parts=pieces.map(({x,z,y,piece})=>{const g=new T.ExtrudeGeometry(new T.Shape(piece.map(([a,b])=>new T.Vector2(a,-b))),{depth:.032,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,y-.016,0);
+   const h=Math.sin(x*127.1+z*311.7)*43758.5453,light=.93+(h-Math.floor(h))*.13,n=g.attributes.position.count,tones=new Float32Array(n*3);for(let i=0;i<n;i++)tones.set([light,light,.96*light],i*3);g.setAttribute('color',new T.BufferAttribute(tones,3));return g;});
+  const mesh=new T.Mesh(mergeGeometries(parts)!,cutStone);parts.forEach(g=>g.dispose());mesh.name=name;mesh.receiveShadow=true;mesh.castShadow=realistic;return mesh;};
+ const whole=(x:number,z:number,inside:(x:number,z:number)=>boolean)=>inside(x,z)&&corners.every(([a,b])=>inside(x+a,z+b));
+ const garageAreas=[GARAGE_APRON,binPathFootprint,OLD_WALL_LINE] as [number,number][][],wider=(x:number,z:number)=>paved(x,z)||garageAreas.some(a=>insideEntrancePolygon(x,z,a));
  // One world-aligned bond and shared material make the join continuous.
  for(const [points,name,drive] of [[entranceFootprint,'individual-entrance-cobbles',false],[drivewayFootprint,'individual-driveway-cobbles',true],[roadsideInset,'individual-roadside-inset-cobbles',true]] as const){
   const minX=Math.min(...points.map(q=>q[0])),maxX=Math.max(...points.map(q=>q[0])),minZ=Math.min(...points.map(q=>q[1])),maxZ=Math.max(...points.map(q=>q[1]));
-  const stones:{x:number;z:number;y:number}[]=[];
-  for(let row=Math.floor(minZ/dz);row*dz<maxZ;row++)for(let col=Math.floor(minX/dx);col*dx<maxX;col++){
+  const stones:{x:number;z:number;y:number}[]=[],pieces:{x:number;z:number;y:number;piece:number[][]}[]=[];
+  for(let row=Math.floor(minZ/dz)-1;row*dz<maxZ+dz;row++)for(let col=Math.floor(minX/dx)-1;col*dx<maxX+dx;col++){
    const x=col*dx+(row%2)*dx/2,z=row*dz;
+   if(!whole(x,z,paved)){const piece=cut(x,z,points);if(piece)pieces.push({x,z,y:insideEntrancePolygon(x,z,landing)?.146:.061,piece});}
    if(!insideEntrancePolygon(x,z,points)||(drive&&insideEntrancePolygon(x,z,entranceFootprint)))continue;
    if(corners.every(([a,b])=>paved(x+a,z+b)))stones.push({x,z,y:insideEntrancePolygon(x,z,landing)?.146:.061});
   }
@@ -76,18 +91,22 @@ export function buildEntranceGarden(realistic:boolean){
   const lifted=(q:{x:number;z:number})=>drive&&(insideEntrancePolygon(q.x,q.z,FORECOURT_LAWN)||planted(q.x,q.z));
   group.add(lay(stones.filter(q=>!lifted(q)),name));
   if(stones.some(lifted))forecourt.add(lay(stones.filter(lifted),'forecourt-driveway-cobbles'));
+  // The garage's wider paving lays whole stones over some of the cut ones.
+  const gone=(q:{x:number;z:number})=>lifted(q)||whole(q.x,q.z,wider);
+  for(const [to,some,label] of [[group,pieces.filter(q=>!gone(q)),name],[forecourt,pieces.filter(gone),'forecourt-driveway-cobbles']] as const)if(some.length)to.add(layCut(some,label+'-cut'));
  }
  // The front garage's apron and bin path, and the old recessed wall's line, in the same bond: their own stones, and the
  // ones along the old edges that the wider paving now carries. Shown with the garage.
- {const garage=new T.Group();garage.name='garage-cobbles';garage.visible=false;group.add(garage);const areas=[GARAGE_APRON,binPathFootprint,OLD_WALL_LINE] as [number,number][][];
+ {const garage=new T.Group();garage.name='garage-cobbles';garage.visible=false;group.add(garage);const areas=garageAreas;
   for(const [points,name] of [[GARAGE_APRON,'garage-apron-cobble-base'],[binPathFootprint,'bin-path-cobble-base'],[OLD_WALL_LINE,'old-wall-line-cobble-base']] as const)garage.add(poly(points,.013,.03,joints,name));
-  const wider=(x:number,z:number)=>paved(x,z)||areas.some(a=>insideEntrancePolygon(x,z,a)),laid=(x:number,z:number)=>(paved(x,z)&&corners.every(([a,b])=>paved(x+a,z+b)));
-  const xs=areas.flat().map(q=>q[0]),zs=areas.flat().map(q=>q[1]),stones:{x:number;z:number;y:number}[]=[];
+  const laid=(x:number,z:number)=>(paved(x,z)&&corners.every(([a,b])=>paved(x+a,z+b)));
+  const xs=areas.flat().map(q=>q[0]),zs=areas.flat().map(q=>q[1]),stones:{x:number;z:number;y:number}[]=[],pieces:{x:number;z:number;y:number;piece:number[][]}[]=[];
   for(let row=Math.floor((Math.min(...zs)-.2)/dz);row*dz<Math.max(...zs)+.2;row++)for(let col=Math.floor((Math.min(...xs)-.2)/dx)-1;col*dx<Math.max(...xs)+.2;col++){
    const x=col*dx+(row%2)*dx/2,z=row*dz;
-   if(wider(x,z)&&!laid(x,z)&&!planted(x,z)&&corners.every(([a,b])=>wider(x+a,z+b)))stones.push({x,z,y:.061});
+   if(planted(x,z)||laid(x,z))continue;
+   if(whole(x,z,wider))stones.push({x,z,y:.061});else for(const area of areas){const piece=cut(x,z,area);if(piece)pieces.push({x,z,y:.061,piece});}
   }
-  garage.add(lay(stones.filter(q=>!insideEntrancePolygon(q.x,q.z,binPathFootprint)),'garage-apron-cobbles'),lay(stones.filter(q=>insideEntrancePolygon(q.x,q.z,binPathFootprint)),'bin-path-cobbles'));
+  garage.add(lay(stones.filter(q=>!insideEntrancePolygon(q.x,q.z,binPathFootprint)),'garage-apron-cobbles'),lay(stones.filter(q=>insideEntrancePolygon(q.x,q.z,binPathFootprint)),'bin-path-cobbles'),layCut(pieces,'garage-cobbles-cut'));
  }
  // A narrow wall-side bed and a deeper, scalloped lawn-side island.
  const wallBed=[[-24.4,-1.37],[-15.02,-.36],[-15.02,.91],[-24.4,-.08]];

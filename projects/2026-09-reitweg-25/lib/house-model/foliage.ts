@@ -24,6 +24,28 @@ const isStand=(kind:TreeKind):kind is StandKind|'mugo'=>kind==='woodland'||kind=
 export type TreeStyle='leaves'|'hybrid';
 function random(seed:number){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
 
+/** The solid crown a leafy tree shows from afar: `CROWN.leaf` clusters of leaves (metres at an archetype's reference size)
+ * drawn into its colour, each its own shade with a dark gap round it, instead of smooth balls. Clusters finer than a
+ * pixel fade to their mean, `CROWN.mean`, so a far wood neither sparkles nor changes brightness. */
+const CROWN={leaf:.2,low:.6,high:1.5,gap:.38,mean:.86};
+const crownLeaves={key:'crown-leaves',compile:(shader:T.WebGLProgramParametersWithUniforms)=>{
+ shader.vertexShader='varying vec3 vCrown;\n'+after(shader.vertexShader,'begin_vertex','vCrown=position;');
+ shader.fragmentShader='varying vec3 vCrown;\nvec3 crownHash(vec3 c){vec3 p=fract(c*vec3(.1031,.103,.0973));p+=dot(p,p.yxz+33.33);return fract((p.xxy+p.yxx)*p.zyx);}\n'+
+  after(shader.fragmentShader,'color_fragment',`{vec3 lp=vCrown*${(1/CROWN.leaf).toFixed(2)},li=floor(lp-.5);float lw=length(fwidth(lp)),first=9.0,second=9.0,tone=0.0;
+ for(int k=0;k<8;k++){vec3 cell=li+vec3(k&1,(k>>1)&1,(k>>2)&1),h=crownHash(cell),d=cell+.2+.6*h-lp;float e=dot(d,d);if(e<first){second=first;first=e;tone=h.x;}else second=min(second,e);}
+ float leaf=mix(${CROWN.low.toFixed(2)},${CROWN.high.toFixed(2)},tone)*mix(${CROWN.gap.toFixed(2)},1.0,smoothstep(0.0,.3,sqrt(second)-sqrt(first)));
+ diffuseColor.rgb*=mix(leaf,${CROWN.mean.toFixed(2)},smoothstep(.7,2.2,lw));}`);
+},nodes:(slots:NodeSlots)=>{
+ /* eslint-disable @typescript-eslint/no-explicit-any */
+ const {vec3,vec4,float,floor,fract,dot,mix,min,length,sqrt,smoothstep,select,fwidth,materialColor,positionGeometry}=slots.tsl;
+ const hash=(c:any)=>{const p0=fract(c.mul(vec3(.1031,.103,.0973))),p=p0.add(dot(p0,p0.yxz.add(33.33)));return fract(p.xxy.add(p.yxx).mul(p.zyx));};
+ const lp=positionGeometry.mul(1/CROWN.leaf),li=floor(lp.sub(.5));let first:any=float(9),second:any=float(9),tone:any=float(0);
+ for(let k=0;k<8;k++){const cell=li.add(vec3(k&1,k>>1&1,k>>2&1)),h=hash(cell),d=cell.add(.2).add(h.mul(.6)).sub(lp),e=dot(d,d).toVar(),nearer=e.lessThan(first).toVar();
+  second=select(nearer,first,min(second,e)).toVar();tone=select(nearer,h.x,tone).toVar();first=min(first,e).toVar();}
+ const leaf=mix(CROWN.low,CROWN.high,tone).mul(mix(CROWN.gap,1,smoothstep(0,.3,sqrt(second).sub(sqrt(first))))),base=vec4(slots.colour??materialColor);
+ slots.colour=vec4(base.rgb.mul(mix(leaf,CROWN.mean,smoothstep(.7,2.2,length(fwidth(lp))))),base.a);
+ /* eslint-enable @typescript-eslint/no-explicit-any */
+}};
 /** Materials start untextured so model code stays loadable in Node; textures arrive in finishFoliage. */
 export function foliageMaterials(style:TreeStyle='leaves'){
  // Leaves are darker and less glossy than the lawn beneath them; the tint deepens the atlas greens.
@@ -83,7 +105,7 @@ else if(uShed>0.0){vec2 g=vMapUv*${SHED.patches.toFixed(1)},i=floor(g),f=g-i;f=f
  // A silver birch's bark: the same bark set, lightened to its chalky white.
  const birchBark=bark.clone();birchBark.color.setRGB(2.3,2.3,2.2);
  // Solid crown core (hybrid) and modelled leaves: colour lives in the vertices.
- const core=new T.MeshStandardMaterial({color:'#ffffff',roughness:.95,vertexColors:true});core.userData.photo='foliage';
+ const core=new T.MeshStandardMaterial({color:'#ffffff',roughness:.95,vertexColors:true});core.userData.photo='foliage';if(style==='leaves')addShaderFeature(core,crownLeaves);
  // Modelled leaves, and the same twice again for trees seen close, which alone take the close detail (detailLeaves).
  const leafy=()=>{const m=new T.MeshStandardMaterial({color:'#ffffff',roughness:.78,envMapIntensity:.8,side:T.DoubleSide,vertexColors:true});m.userData.photo='foliage';addShaderFeature(m,translucency);return plainShadow(m);};
  const solid=leafy(),close=leafy(),edged=leafy();
@@ -114,11 +136,30 @@ function limb(a:T.Vector3,b:T.Vector3,r0:number,r1:number,segments:number){
  const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*Math.max(1,Math.round(r0*2*Math.PI/BARK_TILE)),uv.getY(i)*a.distanceTo(b)/BARK_TILE);
  return g;
 }
+type Bough=[from:T.Vector3,to:T.Vector3,thick:number];
+/** The finer branches a crown's leaves hide, shown once they are down (seasonTrees): side branches along each limb of
+ * `limbs`, leaning out and up, and shoots on those, straight three-sided sticks. A random sequence of their own leaves
+ * the summer tree as it was. */
+function boughs(limbs:Bough[],seed:number,far:boolean){
+ const r=random(seed+77),up=new T.Vector3(0,1,0),sticks:T.BufferGeometry[]=[];
+ const shoot=(from:T.Vector3,along:T.Vector3,length:number,thick:number,spread:number)=>{
+  const side=new T.Vector3(r()-.5,r()-.5,r()-.5).cross(along).normalize(),way=along.clone().multiplyScalar(Math.cos(spread)).addScaledVector(side,Math.sin(spread)).addScaledVector(up,.25).normalize(),to=from.clone().addScaledVector(way,length);
+  sticks.push(limb(from,to,thick,thick*.45,3));return {way,to};
+ };
+ for(const [a,b,thick] of limbs){
+  const along=b.clone().sub(a),length=along.length();along.normalize();
+  for(let i=0,n=far?3:5;i<n;i++){
+   const t=.3+.7*(i+r()*.8)/n,from=a.clone().lerp(b,Math.min(1,t)),reach=length*(.42+r()*.28),branch=shoot(from,along,reach,thick*.42,i===n-1?.25:.6+r()*.5);
+   for(let k=0,m=far?2:4;k<m;k++)shoot(from.clone().lerp(branch.to,.35+.65*(k+r()*.7)/m),branch.way,reach*(.38+r()*.3),thick*.2,.5+r()*.5);
+  }
+ }
+ const all=mergeGeometries(sticks.map(g=>g.toNonIndexed()))!;sticks.forEach(g=>g.dispose());return indexExact(all);
+}
 /** One archetype at reference size (10 m tall, 3.5 m crown radius); instances scale it. */
 function archetype(kind:TreeKind,far:boolean,seed:number,style:TreeStyle,context=false){
  if(isStand(kind))return standTree(kind,far,seed);
  const r=random(seed),H=REF_H,R=REF_R,crown=new T.Vector3(0,H-R*.95,0);
- const flat=kind==='pine'?.55:kind==='maple'?.78:1,clusters:T.Vector3[]=[],wood:T.BufferGeometry[]=[];
+ const flat=kind==='pine'?.55:kind==='maple'?.78:1,clusters:T.Vector3[]=[],wood:T.BufferGeometry[]=[],limbed:Bough[]=[];
  const trunkTop=new T.Vector3((r()-.5)*.3,H*.45,(r()-.5)*.3);
  // A maple forks low into three slim leaning stems; a cherry's short trunk forks into four limbs spreading upward; a
  // hawthorn grows five slim stems from the ground, leaning out under a broad crown; other trees carry one trunk into the
@@ -134,7 +175,7 @@ function archetype(kind:TreeKind,far:boolean,seed:number,style:TreeStyle,context
   const tip=new T.Vector3(Math.cos(a)*R*(.55+r()*.35),crown.y+(up-.5)*R*1.2*flat,Math.sin(a)*R*(.55+r()*.35));
   if(kind==='maple')tip.y+=Math.cos(a+seed)*.38;
   const mid=from.clone().lerp(tip,.55).add(new T.Vector3(0,.4,0));
-  const thin=kind==='maple'?.55:1;wood.push(limb(from,mid,.13*thin,.08*thin,far?4:6),limb(mid,tip,.08*thin,.03,far?3:5));
+  const thin=kind==='maple'?.55:1;wood.push(limb(from,mid,.13*thin,.08*thin,far?4:6),limb(mid,tip,.08*thin,.03,far?3:5));limbed.push([from,mid,.1*thin],[mid,tip,.07*thin]);
   clusters.push(tip,mid.clone().lerp(tip,.4));
  }
  for(let i=0;i<(far?8:26);i++){const th=r()*Math.PI*2,y=r()*1.8-.9,rad=Math.sqrt(1-y*y)*(.45+r()*.5);clusters.push(new T.Vector3(Math.cos(th)*rad*R,crown.y+y*R*.85*flat+(kind==='maple'?Math.cos(th+seed)*rad*.38:0),Math.sin(th)*rad*R));}
@@ -147,7 +188,7 @@ function archetype(kind:TreeKind,far:boolean,seed:number,style:TreeStyle,context
   leaves.setAttribute('position',new T.Float32BufferAttribute(out.p,3));leaves.setAttribute('normal',new T.Float32BufferAttribute(out.n,3));
   leaves.setAttribute('uv',new T.Float32BufferAttribute(out.uv,2));leaves.setAttribute('color',new T.Float32BufferAttribute(out.c,3));}
  const bark=mergeGeometries(wood.map(g=>g.toNonIndexed()));wood.forEach(g=>g.dispose());
- return {leaves:leaves&&indexExact(leaves),bark:indexExact(bark!),core:core&&indexExact(core),solid};
+ return {leaves:leaves&&indexExact(leaves),bark:indexExact(bark!),core:core&&indexExact(core),solid,boughs:EVERGREEN.includes(kind)?undefined:boughs(limbed,seed,far)};
 }
 const clamp01=(v:number)=>T.MathUtils.clamp(v,0,1);
 /** Hybrid crown: overlapping lumpy blobs, shaded darker toward the underside and centre, carry the
@@ -185,7 +226,7 @@ function hybridCrown(kind:TreeKind,far:boolean,r:()=>number,clusters:T.Vector3[]
  * real size, and the whole tree is scaled to top out exactly at the reference height, so an instance stands as tall as
  * asked. */
 function standTree(kind:StandKind|'mugo',far:boolean,seed:number){
- const r=random(seed),[H,R]=REF[kind],wood:T.BufferGeometry[]=[],out={p:[] as number[],n:[] as number[],uv:[] as number[],c:[] as number[]};
+ const r=random(seed),[H,R]=REF[kind],wood:T.BufferGeometry[]=[],limbed:Bough[]=[],out={p:[] as number[],n:[] as number[],uv:[] as number[],c:[] as number[]};
  const blobs:{c:T.Vector3;rad:number;stretch:number;lift:number}[]=[];
  const spruce=kind==='spruce',birch=kind==='birch',mugo=kind==='mugo',base=H*(spruce?.04:birch?.33:mugo?.02:.09),span=H-base;
  // The crown's radius at height y.
@@ -217,7 +258,7 @@ function standTree(kind:StandKind|'mugo',far:boolean,seed:number){
   if(!birch)for(let i=0;i<(far?4:6);i++){const a=r()*Math.PI*2,y=base+.4+r()*1.4;blobs.push({c:new T.Vector3(Math.cos(a),0,Math.sin(a)).multiplyScalar(reach(y)*.75).setY(y),rad:1.4+r()*.6,stretch:.7,lift:r()});}
   const top=new T.Vector3((r()-.5)*.4,base+span*(birch?.75:.4),(r()-.5)*.4);
   wood.push(limb(new T.Vector3(0,-.3,0),top,birch?.2:.38,birch?.07:.24,far?6:9));
-  for(const lobe of lobes){const from=new T.Vector3(0,0,0).lerp(top,.55+r()*.4),mid=from.clone().lerp(lobe,.5).add(new T.Vector3(0,.6,0));wood.push(limb(from,mid,birch?.07:.17,birch?.05:.1,far?4:6),limb(mid,lobe,birch?.05:.1,.04,far?3:5));}
+  for(const lobe of lobes){const from=new T.Vector3(0,0,0).lerp(top,.55+r()*.4),mid=from.clone().lerp(lobe,.5).add(new T.Vector3(0,.6,0));wood.push(limb(from,mid,birch?.07:.17,birch?.05:.1,far?4:6),limb(mid,lobe,birch?.05:.1,.04,far?3:5));limbed.push([from,mid,birch?.05:.13],[mid,lobe,birch?.045:.09]);}
  }
  // Shaded clumps: darker underneath and inside the crown, lighter where they face up and out.
  const green=new T.Color(spruce?'#34492c':mugo?'#46613a':birch?'#6a8a36':'#3d5c24'),crown=new T.Vector3(0,base+span*.5,0),parts:T.BufferGeometry[]=[];
@@ -254,9 +295,10 @@ function standTree(kind:StandKind|'mugo',far:boolean,seed:number){
  const core=mergeGeometries(parts)!;parts.forEach(g=>g.dispose());
  const bark=mergeGeometries(wood.map(g=>g.toNonIndexed()))!;wood.forEach(g=>g.dispose());
  // Top out exactly at H: the leaves, clumps and limbs together, from the ground up.
+ const bare=limbed.length?boughs(limbed,seed,far):undefined;
  const box=new T.Box3();for(const g of [leaves,core,bark]){g.computeBoundingBox();box.union(g.boundingBox!);}
- const fit=new T.Matrix4().makeScale(1,H/box.max.y,1);for(const g of [leaves,core,bark]){g.applyMatrix4(fit);g.computeBoundingBox();g.computeBoundingSphere();}
- return {leaves:indexExact(leaves),bark:indexExact(bark),core:indexExact(core),solid:undefined};
+ const fit=new T.Matrix4().makeScale(1,H/box.max.y,1);for(const g of [leaves,core,bark,...bare?[bare]:[]]){g.applyMatrix4(fit);g.computeBoundingBox();g.computeBoundingSphere();}
+ return {leaves:indexExact(leaves),bark:indexExact(bark),core:indexExact(core),solid:undefined,boughs:bare};
 }
 /** A modelled leaf's blade: stalk, left corner, the raised rib, tip, right corner (x across, y up, z along), and its
  * four triangles. */
@@ -345,7 +387,7 @@ const LEAF=.15;
 /** A modelled tree whose leaves would each cover fewer pixels than this is drawn as its leaf-card crown (drawTrees). */
 export const LEAF_PIXELS=1.5;
 /** One archetype's trees: where each stands, and the draws that show them (drawTrees). */
-type TreeSet={kind:TreeKind;matrices:T.Matrix4[];colors:T.Color[];summer:T.Color[];bare?:boolean;origins:T.Vector3[];centres:T.Vector3[];radii:number[];leaf:number[];crowns:T.InstancedMesh[];/** The modelled leaves, and the same for trees seen close (LEAF_CLOSE) and nearest (LEAF_EDGE). */solid?:T.InstancedMesh;close?:T.InstancedMesh;edged?:T.InstancedMesh;bark:T.InstancedMesh;lod?:T.InstancedMesh[];order:Map<T.InstancedMesh,number[]>};
+type TreeSet={kind:TreeKind;matrices:T.Matrix4[];colors:T.Color[];summer:T.Color[];bare?:boolean;origins:T.Vector3[];centres:T.Vector3[];radii:number[];leaf:number[];crowns:T.InstancedMesh[];/** The modelled leaves, and the same for trees seen close (LEAF_CLOSE) and nearest (LEAF_EDGE). */solid?:T.InstancedMesh;close?:T.InstancedMesh;edged?:T.InstancedMesh;bark:T.InstancedMesh;/** The finer branches of a tree that sheds, shown bare. */boughs?:T.InstancedMesh;lod?:T.InstancedMesh[];order:Map<T.InstancedMesh,number[]>};
 /** Draws `count` but casts shadows from every instance. The WebGPU renderer calls onBeforeRender inside its shadow pass
  * as well, after onBeforeShadow. */
 function drawnCount(mesh:T.InstancedMesh,total:number,casts:boolean){
@@ -372,10 +414,11 @@ export function buildTrees(specs:TreeSpec[],materials:FoliageMaterials,name:stri
   const seed=9173+Number(variant)*7919+kind.length*31,arch=archetype(kind,detail==='far',seed,materials.style,context);
   // Modelled trees keep a leaf-card crown of the same archetype for distance; it casts no shadow (the modelled tree
   // does) and the path tracer never sees it.
-  const far=arch.solid?archetype(kind,false,seed,'hybrid',context):undefined;far?.bark.dispose();
+  const far=arch.solid?archetype(kind,false,seed,'hybrid',context):undefined;far?.bark.dispose();far?.boughs?.dispose();
   const byPart=new Map<string,TreeSpec[]>();for(const s of all)(byPart.get(s.part??'')??byPart.set(s.part??'',[]).get(s.part??'')!).push(s);
   for(const [part,list] of byPart){
   const bark=new T.InstancedMesh(arch.bark,kind==='birch'?materials.birchBark:materials.bark,list.length);bark.name='tree-bark';
+  const fine=arch.boughs&&new T.InstancedMesh(arch.boughs,bark.material,list.length);if(fine){fine.name='tree-boughs';fine.visible=false;fine.userData.shown=false;fine.userData.skipPhotographic=true;}
   const crowns:T.InstancedMesh[]=[];
   const sheds=!EVERGREEN.includes(kind),cardLeaves=sheds?materials.fall.leaves:materials.leaves,cardDepth=sheds?materials.fall.depth:materials.depth;
   if(arch.leaves){const leaves=new T.InstancedMesh(arch.leaves,cardLeaves,list.length);leaves.name='tree-leaf-cards';leaves.customDepthMaterial=cardDepth;crowns.push(leaves);}
@@ -388,7 +431,7 @@ export function buildTrees(specs:TreeSpec[],materials:FoliageMaterials,name:stri
    if(far.core){const core=new T.InstancedMesh(far.core,materials.core,list.length);core.name='tree-lod-core';lod.push(core);}
    if(far.leaves){const cards=new T.InstancedMesh(far.leaves,cardLeaves,list.length);cards.name='tree-lod-cards';cards.customDepthMaterial=cardDepth;lod.push(cards);}
   }
-  const set:TreeSet={kind,matrices:[],colors:[],summer:[],origins:[],centres:[],radii:[],leaf:[],crowns,solid,close,edged,bark,lod,order:new Map()};
+  const set:TreeSet={kind,matrices:[],colors:[],summer:[],origins:[],centres:[],radii:[],leaf:[],crowns,solid,close,edged,bark,boughs:fine,lod,order:new Map()};
   for(const s of list){
    const r=random(s.seed);
    q.setFromAxisAngle(new T.Vector3(0,1,0),r()*Math.PI*2);
@@ -405,9 +448,9 @@ export function buildTrees(specs:TreeSpec[],materials:FoliageMaterials,name:stri
   const extra=close&&edged?[close,edged]:[];
   for(const c of [...crowns,...lod??[],...extra])c.userData.sway='leaf';
   const home=partOf(part);
-  for(const mesh of [...crowns,bark,...lod??[],...extra]){
+  for(const mesh of [...crowns,bark,...fine?[fine]:[],...lod??[],...extra]){
    const main=!lod?.includes(mesh)&&!extra.includes(mesh),casts=main&&shadows;
-   set.matrices.forEach((m,i)=>{mesh.setMatrixAt(i,m);if(mesh!==bark)mesh.setColorAt(i,set.colors[i]);});
+   set.matrices.forEach((m,i)=>{mesh.setMatrixAt(i,m);if(mesh!==bark&&mesh!==fine)mesh.setColorAt(i,set.colors[i]);});
    mesh.castShadow=casts;mesh.receiveShadow=true;mesh.computeBoundingSphere();drawnCount(mesh,list.length,casts);
    if(!main){mesh.userData.skipPhotographic=true;mesh.userData.drawn=0;mesh.count=0;}
    home.add(mesh);
@@ -449,6 +492,7 @@ export function seasonTrees(root:T.Object3D,materials:FoliageMaterials,day:numbe
    if(EVERGREEN.includes(set.kind))return;
    set.summer.forEach((c,i)=>{const phase=(i*.618+k*.237+set.kind.length*.11)%1;if(twigs){set.colors[i].setScalar(.8+.5*phase);return;}const [r,g,b]=leafTint(set.kind,day,phase);set.colors[i].setRGB(c.r*r,c.g*g,c.b*b);});
    set.order.clear();set.bare=bare;
+   if(set.boughs){set.boughs.visible=set.boughs.userData.shown=bare;set.boughs.userData.skipPhotographic=!bare;set.boughs.userData.season=day;}
    for(const mesh of [...set.crowns,...set.lod??[],...(set.close?[set.close]:[]),...(set.edged?[set.edged]:[])]){
     const card=mesh.material===materials.fall.leaves,lod=!!set.lod?.includes(mesh);
     if(!card)mesh.visible=!bare;else{mesh.visible=true;mesh.userData.skipPhotographic=bare||lod;if(lod)mesh.castShadow=bare;}
@@ -568,7 +612,7 @@ export function drawTrees(root:T.Object3D,cameras:T.Camera[],pixel:number,eye:T.
    const full=near.length+close.length+edged.length;
    sequence(near,close,edged,far);
    for(const c of set.crowns)arrange(set,c,order,c===set.solid?near.length:full,tight);
-   arrange(set,set.bark,order,full+far.length,tight);
+   arrange(set,set.bark,order,full+far.length,tight);if(set.boughs)arrange(set,set.boughs,order,full+far.length,tight);
    if(set.close)arrange(set,set.close,sequence(close,near,edged,far),close.length,tight);
    if(set.edged)arrange(set,set.edged,sequence(edged,near,close,far),edged.length,tight);
    if(set.lod){sequence(far,near,close,edged);for(const c of set.lod)arrange(set,c,order,far.length,tight);}
@@ -663,7 +707,7 @@ export function buildHedge(runs:[T.Vector2Like,T.Vector2Like][],options:{width:n
    }
   }
  }
- const bodyMaterial=new T.MeshStandardMaterial({color:'#526a3c',roughness:1});bodyMaterial.userData.hedgeBody=true;
+ const bodyMaterial=new T.MeshStandardMaterial({color:'#526a3c',roughness:1});bodyMaterial.userData.hedgeBody=true;if(materials?.style==='leaves')addShaderFeature(bodyMaterial,crownLeaves);
  const body=new T.Mesh(mergeGeometries(bodies)!,bodyMaterial);body.name='hedge-body';body.castShadow=true;body.receiveShadow=true;group.add(body);
  bodies.forEach(g=>g.dispose());
  if(materials&&out.p.length){
