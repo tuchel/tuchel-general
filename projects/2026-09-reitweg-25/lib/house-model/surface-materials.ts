@@ -12,6 +12,11 @@ const metres:Record<Surface,[number,number]>={cladding:[1.2,1.2],roof:[1.2,1.2],
 const onlySmall=new Set<string>(['linen','plaster','bark']);
 /** The colour each set was painted at; materials keep their own shade relative to it. */
 const painted:Record<Surface,string>={cladding:'#6e5946',roof:'#4d5453',oak:'#c6aa80',stone:'#cfccc0',lawn:'#a0b18d',deck:'#8c867b',linen:'#e7e0cc',plaster:'#e9e4d9'};
+/** What each texture is multiplied by to look like the owner's photographs of the house, measured as medians: the timber
+ * loses half its colour, which came out red; the lawn gains some; the slates are a little lighter. */
+export const PHOTOGRAPHED:Partial<Record<Surface,[number,number,number]>>={cladding:[.72,1.03,1.68],lawn:[.95,1.04,.78],roof:[1.25,1.25,1.25]};
+/** Added to a texture's roughness: dry blades shine less, and slates carry a sheen of the sky. */
+const ROUGHER:Partial<Record<Surface,number>>={roof:-.3};
 /** Relief (Extreme): a scanned surface's height map gives it depth seen at an angle. Board gaps, tile laps and stone
  * joints lie `depth` metres below the face, and the view ray is followed down to them in `steps` steps where the
  * surface is nearer than `far` metres (fading from `near`); a ray never runs flatter than `flattest` to the face, so
@@ -220,8 +225,9 @@ function surfaceFeature(material:T.MeshStandardMaterial,surface:Surface,textures
  if(grass)tint.multiplyScalar(1.065);
  const uniforms={uSurfaceColor:{value:set.color},uSurfaceNormal:{value:set.normal},uSurfaceMetres:{value:tile},uSurfaceTint:{value:tint},uSurfaceBump:{value:bump[surface]},uSurfaceSlope:{value:surface==='roof'?1:0},uLawn:{value:surface==='lawn'?1:0},uWet:wet,...(depth&&levels?{uSurfaceDepth:{value:new T.Vector3(depth,levels[0]/255,255/(levels[1]-levels[0]))}}:{})};
  // The texture carries the colour from here on; the bounced-light bake reads the average (sun-bounce.ts).
- material.userData.albedo=ref.clone().multiply(tint).multiplyScalar(grass?1/1.065:1);material.color.set('#ffffff');material.userData.surfaceUniforms=uniforms;material.userData.roughnessBias=grass?.06:0;
- addShaderFeature(material,{key:'surface-v1'+(wood?'-grain':roof?'-roof':grass?'-grass':'')+(weather?'-'+weather:'')+(depth?'-relief':''),compile:shader=>{
+ material.userData.albedo=ref.clone().multiply(tint).multiplyScalar(grass?1/1.065:1);material.color.set('#ffffff');material.userData.surfaceUniforms=uniforms;const rougher=grass?.06:ROUGHER[surface]??0;material.userData.roughnessBias=rougher;
+ const photographed=PHOTOGRAPHED[surface];if(photographed){tint.r*=photographed[0];tint.g*=photographed[1];tint.b*=photographed[2];}
+ addShaderFeature(material,{key:'surface-v1'+(wood?'-grain':roof?'-roof':grass?'-grass':'')+(weather?'-'+weather:'')+(depth?'-relief':'')+(rougher?`-rougher${rougher}`:''),compile:shader=>{
   Object.assign(shader.uniforms,uniforms);
   if(wood){
    shader.vertexShader='attribute float grainTurn;varying float vGrainTurn;\n'+after(shader.vertexShader,'begin_vertex','vGrainTurn=grainTurn;');
@@ -255,7 +261,7 @@ varying vec3 vSurfacePos;varying vec3 vSurfaceNormal;${projection}${weather?weat
    ${weather?weatherCode[weather]:''}
    diffuseColor.rgb*=surfaceAlbedo;
    float surfaceCavity=${roof?'min(1.0,1.95*surfaceRelief.b)':'surfaceRelief.b'};
-   ${grass?'surfaceWeather+=0.06;':''}`);
+   ${rougher?`surfaceWeather+=${rougher.toFixed(2)};`:''}`);
   shader.fragmentShader=after(shader.fragmentShader,'roughnessmap_fragment','roughnessFactor=clamp(surfaceTexel.a+surfaceWeather,0.05,1.0);');
   shader.fragmentShader=after(shader.fragmentShader,'normal_fragment_maps',`
    vec2 surfaceSlopeXY=(surfaceRelief.rg*2.0-1.0)*uSurfaceBump*(1.0-0.9*surfacePuddle);
@@ -286,7 +292,7 @@ varying vec3 vSurfacePos;varying vec3 vSurfaceNormal;${projection}${weather?weat
   let albedo=texel.rgb.mul(uniform(tint));
   if(surface==='lawn'){const macro=texture(set.color,p.xz.div(41)).rgb.div(vec3(.11,.25,.034));albedo=albedo.mul(mix(vec3(1),clamp(macro,.7,1.3),.55)).mul(sin(p.x.mul(2.86).add(p.z.mul(.35)).add(macro.g)).mul(.035).add(1));}
   const aged=weather&&weatherNodes(slots.tsl,weather,{p,n,tu,tv,albedo});if(aged)albedo=aged.albedo;
-  slots.colour=(slots.colour??materialColor).mul(albedo);slots.roughness=clamp(aged?texel.a.add(aged.rough):grass?texel.a.add(.06):texel.a,.05,1);
+  slots.colour=(slots.colour??materialColor).mul(albedo);slots.roughness=clamp((aged?texel.a.add(aged.rough):texel.a).add(rougher),.05,1);
   let slope=relief.rg.mul(2).sub(1).mul(bump[surface]);if(aged&&weather==='paving')slope=slope.mul(aged.puddle.mul(-.9).add(1));
   slots.normal=normalize(n.mul(faceDirection).add(tu.mul(slope.x)).add(tv.mul(slope.y)));slots.cavity=roof?relief.b.mul(1.95).min(1):relief.b;
   // How far wet paving mirrors the scene, kept in the frame's alpha as above.
@@ -349,14 +355,16 @@ export function poolWater(material:T.MeshStandardMaterial,normal:T.Texture,time:
  * the net's lines and a little darker between, `strength` of the liner's own colour, drifting with the water. */
 export const CAUSTICS={strength:.55,scale:2.6,/** Their share in the traced image's colours (albedo-pass.ts), which leave out the water over them. */traced:.4};
 /** What the water over the liner takes from its colour, per metre of depth and on both ways through: red first, so the steps
- * come out one by one and the deep end is a clear blue-green. The live view lays the water's own tint over all of it and needs only the
- * `live` share; the traced image, whose water is clear, takes it whole. `top`: the water's surface. */
-export const DEPTH={takes:[.62,.13,.15],live:.3,top:-.08};
+ * come out one by one and the deep end is a clear blue-green. The live view lays the water's own tint over all of it and needs only a
+ * small `live` share; the traced image, whose water is clear, takes it whole, and draws
+ * upright faces at `side` of their brightness: its light comes evenly through the water, which left no edge on a step. `top`: the
+ * water's surface. */
+export const DEPTH={takes:[1.25,.32,.3],live:.15,side:.55,top:-.08};
 export function poolCaustics(material:T.MeshStandardMaterial,time:{value:number}){
  addShaderFeature(material,{key:'pool-caustics',compile:shader=>{
   shader.uniforms.uWaterTime=time;shader.uniforms.uCausticPass=colourPass;
-  shader.vertexShader='varying vec3 vCausticPos;\n'+after(shader.vertexShader,'project_vertex','vCausticPos=(modelMatrix*vec4(transformed,1.0)).xyz;');
-  shader.fragmentShader=`uniform float uWaterTime;uniform float uCausticPass;varying vec3 vCausticPos;
+  shader.vertexShader='varying vec3 vCausticPos;varying float vCausticUp;\n'+after(shader.vertexShader,'project_vertex','vCausticPos=(modelMatrix*vec4(transformed,1.0)).xyz;vCausticUp=abs(normalize(mat3(modelMatrix)*normal).y);');
+  shader.fragmentShader=`uniform float uWaterTime;uniform float uCausticPass;varying vec3 vCausticPos;varying float vCausticUp;
 float causticNet(vec2 p,float t){
  // Five passes of a warped lattice; where its lines cross, the light piles up.
  vec2 i=p;float c=1.0;
@@ -366,16 +374,16 @@ float causticNet(vec2 p,float t){
   shader.fragmentShader=after(shader.fragmentShader,'map_fragment',`
    {vec2 cp=mod(vec2(vCausticPos.x+vCausticPos.y*0.4,vCausticPos.z-vCausticPos.y*0.3)*${CAUSTICS.scale.toFixed(1)},6.2831853)-250.0;
     diffuseColor.rgb*=1.0+${CAUSTICS.strength.toFixed(2)}*mix(1.0,${CAUSTICS.traced.toFixed(2)},uCausticPass)*(clamp(causticNet(cp,uWaterTime*0.35+1.3)*2.2,0.0,1.6)-0.3);
-    diffuseColor.rgb*=exp(vec3(${DEPTH.takes.map(k=>k.toFixed(2)).join(',')})*mix(${DEPTH.live.toFixed(2)},1.0,uCausticPass)*min(vCausticPos.y-(${DEPTH.top.toFixed(2)}),0.0));}`);
+    diffuseColor.rgb*=exp(vec3(${DEPTH.takes.map(k=>k.toFixed(2)).join(',')})*mix(${DEPTH.live.toFixed(2)},1.0,uCausticPass)*min(vCausticPos.y-(${DEPTH.top.toFixed(2)}),0.0))*mix(1.0,mix(${DEPTH.side.toFixed(2)},1.0,vCausticUp),uCausticPass);}`);
  },variant:'',nodes:slots=>{
   // The same net in WGSL.
-  const {wgslFn,uniform,vec2,vec3,vec4,mod,clamp,min,exp,positionWorld,materialColor}=slots.tsl,p=positionWorld;
+  const {wgslFn,uniform,vec2,vec3,vec4,mod,clamp,min,exp,mix,normalWorldGeometry,positionWorld,materialColor}=slots.tsl,p=positionWorld;
   const net=wgslFn(`fn causticNet(p:vec2<f32>,t:f32)->f32{var i=p;var c=1.0;
    for(var n=0;n<5;n++){let k=t*(1.0-3.5/f32(n+1));i=p+vec2<f32>(cos(k-i.x)+sin(k+i.y),sin(k-i.y)+cos(k+i.x));c+=1.0/length(vec2<f32>(p.x/(sin(i.x+k)/0.005),p.y/(cos(i.y+k)/0.005)));}
    c/=5.0;c=1.17-pow(c,1.4);return pow(abs(c),8.0);}`);
   const cp=mod(vec2(p.x.add(p.y.mul(.4)),p.z.sub(p.y.mul(.3))).mul(CAUSTICS.scale),Math.PI*2).sub(250),t=uniform(0).onRenderUpdate(()=>time.value);
   const base=vec4(slots.colour??materialColor),traced=colourPassNode(slots.tsl),strength=traced.mul(CAUSTICS.traced-1).add(1).mul(CAUSTICS.strength);
-  const deep=exp(vec3(...DEPTH.takes).mul(traced.mul(1-DEPTH.live).add(DEPTH.live)).mul(min(p.y.sub(DEPTH.top),0)));
+  const deep=exp(vec3(...DEPTH.takes).mul(traced.mul(1-DEPTH.live).add(DEPTH.live)).mul(min(p.y.sub(DEPTH.top),0))).mul(mix(1,mix(DEPTH.side,1,normalWorldGeometry.y.abs()),traced));
   slots.colour=vec4(base.rgb.mul(clamp(net({p:cp,t:t.mul(.35).add(1.3)}).mul(2.2),0,1.6).sub(.3).mul(strength).add(1)).mul(deep),base.a);
  }});
 }

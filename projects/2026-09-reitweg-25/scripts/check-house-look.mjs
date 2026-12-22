@@ -2,14 +2,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as T from 'three';
 import {build} from 'esbuild';
-// Interiors have the finish of a photograph of a sunlit room: a warm white balance indoors, a gentle S-curve and more
-// colour, lighter corner shading, more bounced sunlight and the photographed timber and rug colours.
+// Interiors have the finish of a photograph of a sunlit room: a mildly warm white balance indoors, a gentle S-curve, lighter corner shading, more bounced sunlight and the photographed timber and rug colours.
 await build({entryPoints:['lib/house-model/look.ts','lib/house-model/build-model.ts'],outdir:'tmp/look-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'error'});
 const {finish,sCurve,shadowLift}=await import('../tmp/look-check/look.mjs');
 const luma=c=>.2126*c[0]+.7152*c[1]+.0722*c[2];
 const out=finish(0),inside=finish(1);
 assert.deepEqual(out.balance,[1,1,1],'outdoors keeps daylight white balance');
-assert(inside.balance[0]>1.05&&inside.balance[2]<.9,`indoors the balance warms (${inside.balance.map(v=>v.toFixed(3))})`);
+assert(inside.balance[0]>1.05&&inside.balance[2]<.9&&inside.balance[2]>.85,`indoors the balance warms (${inside.balance.map(v=>v.toFixed(3))})`);
 assert(Math.abs(luma(inside.balance)-1)<.01,'white balance keeps brightness');
 // In the evening the lamps are the room's light: the balance turns part of the way towards them, cooler than by day,
 // keeping brightness; outdoors nothing changes.
@@ -21,7 +20,9 @@ assert(Math.abs(luma(inside.balance)-1)<.01,'white balance keeps brightness');
  assert.deepEqual(finish(1,0).balance,inside.balance,'by day the indoor balance is unchanged');}
 for(const f of [out,inside]){for(const x of [0,.5**2.2,1])assert(Math.abs(sCurve(x,f.contrast)-x)<1e-6,`the S-curve holds ${x.toFixed(3)}`);
  assert(sCurve(.1,f.contrast)<.1&&sCurve(.5,f.contrast)>.5,'the S-curve deepens shadows and lifts light tones');assert(f.saturation>1);}
-assert(inside.contrast>out.contrast&&inside.saturation>out.saturation,'interiors get more contrast and colour');
+assert(inside.contrast>out.contrast,'interiors get more contrast');
+// Wood, warm plaster and sunlight bring their own colour: with more on top, plaster went yellow and floors orange.
+assert(inside.saturation<out.saturation&&inside.saturation>1,'and a little less added colour');
 assert(inside.occlusion<out.occlusion-.2,`corner shading is lighter indoors (${inside.occlusion} vs ${out.occlusion})`);
 const post=fs.readFileSync('lib/house-model/post.ts','utf8');assert(/finish\(/.test(post)&&/uBalance/.test(post)&&/uLook/.test(post),'the output pass applies the finish');
 // Leaf edges anti-aliased by alpha-to-coverage leave alpha below one; the finished image is opaque, or the page shows

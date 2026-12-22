@@ -13,7 +13,7 @@ const {solarPosition,moonPosition,studyInstant,sunDirection,initialSunStudy,cloc
  const lunar=moonPosition(new Date('2026-03-03T11:34:00Z'));
  assert(lunar.elongation>179&&Math.abs(lunar.latitude)<1&&lunar.lit>.999,`full and on the ecliptic at the lunar eclipse (elongation ${lunar.elongation.toFixed(1)}°)`);
  const lighting=fs.readFileSync('lib/house-model/lighting.ts','utf8');
- assert(/nightSky\+\(env\?'':celestial\)/.test(lighting),'stars and the moon are drawn in the visible sky, not in the sky light');
+ assert(/nightSky\+twilightSky\+\(env\?'':celestial\)/.test(lighting),'stars and the moon are drawn in the visible sky, not in the sky light');
  assert(/if\(r\.moon\.elevation>-1\)\{const \[x,y,z\]=sunDirection\(r\.moon\.azimuth,r\.moon\.elevation\);/.test(lighting),'the moon stands where it is for the date and hour');}
 assert.equal(clockLabel(initialSunStudy.minutes),'09:00','the model opens at 09:00');
 // Fixtures independently evaluated with NOAA's published calculator main.js,
@@ -39,7 +39,7 @@ assert(Math.abs(sunDirection(90+SUN_SITE.planNorthBearing,0)[0]-1)<1e-10,'east r
 console.log('Passed: five NOAA fixtures across seasons/day/night, CET/CEST including both transitions, and model north/east registration from the survey.');
 
 await build({entryPoints:['lib/house-model/lighting.ts'],outfile:'tmp/lighting-check.mjs',bundle:true,platform:'node',format:'esm',packages:'external'});
-const {createLighting,skyRadiance,HAZE_CAP,SUN_DISC}=await import('../tmp/lighting-check.mjs');
+const {createLighting,skyRadiance,twilight,HAZE_CAP,SUN_DISC}=await import('../tmp/lighting-check.mjs');
 const scene=new T.Scene(),root=new T.Group(),renderer={shadowMap:{needsUpdate:false}};
 const lighting=createLighting(renderer,scene,root,{shadowSize:1024});
 const noon=lighting.apply({enabled:true,day:172,minutes:780}),sun=lighting.sun;
@@ -56,6 +56,11 @@ assert(grey(sunset)>.2*grey(noon),'sunset stays legible, not black');
 assert(scene.fog.color.r/scene.fog.color.b>noonFog.r/noonFog.b,'sunset haze is warmer than midday');
 assert(sunset.dusk>.3&&lamp.intensity>0,'interior lamps come on at dusk');
 // Golden hour, looking toward the sun: the haze is no brighter than HAZE_CAP white walls in that light.
+// Twilight: with the sun 5° down the sky is blue overhead and orange over the place where it set; by day and at night it adds nothing.
+{const set=new T.Vector3(-1,Math.sin(-5*Math.PI/180),0).normalize();
+ const up=skyRadiance(new T.Vector3(0,1,0),set),there=skyRadiance(new T.Vector3(-1,.03,0).normalize(),set),opposite=skyRadiance(new T.Vector3(1,.03,0).normalize(),set);
+ assert(up.b>2.5*up.r,'blue overhead at dusk');assert(there.r>1.5*there.b&&there.r>3*opposite.r,'orange where the sun set, not on the other side');
+ for(const degrees of [6,-20]){const t=twilight(Math.sin(degrees*Math.PI/180));assert(t.body<1e-6&&t.glow<1e-6,`no twilight with the sun at ${degrees}°`);}}
 {const golden=lighting.apply({enabled:true,day:172,minutes:1232}),toSun=new T.PerspectiveCamera(),d=sun.position.clone().sub(sun.target.position);
  toSun.lookAt(d.x,0,d.z);toSun.updateMatrixWorld();try{lighting.update(toSun,0);}catch{}
  const c=scene.fog.color,haze=.2126*c.r+.7152*c.g+.0722*c.b;
@@ -97,6 +102,7 @@ for(let day=1;day<=365;day++){
  // The low sun of the morning and golden marks: 12° up, or two thirds of the way in deep winter, on either side of noon.
  assert(e.sunrise.minutes<e.morning.minutes&&e.morning.minutes<e.peak.minutes&&e.peak.minutes<e.golden.minutes&&e.golden.minutes<e.sunset.minutes);
  for(const mark of [e.morning,e.golden])assert(Math.abs(solarPosition(mark.date).elevation-Math.min(12,e.peak.elevation*2/3))<.01,`low sun on day ${day}`);
+ assert(e.dusk.minutes>e.sunset.minutes&&Math.abs(solarPosition(e.dusk.date).elevation+5)<.01,`dusk on day ${day}: the sun 5° down`);
  assert(Math.abs(solarPosition(e.sunrise.date).elevation+.833)<.005);
  assert(Math.abs(solarPosition(e.sunset.date).elevation+.833)<.005);
  assert(e.daylightMinutes>500&&e.daylightMinutes<970);
