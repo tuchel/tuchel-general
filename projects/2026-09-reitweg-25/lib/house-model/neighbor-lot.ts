@@ -106,16 +106,13 @@ function ribbon(points:readonly Point[],width:number,y:number){
  return surface(out);
 }
 
-/** No. 27: its houses, court, garden and trees. Everything stands on the setting's level ground (`base`). */
-export function neighborLot(foliage:FoliageMaterials,base=-.035){
- const group=new T.Group();group.name='neighbor-lot';
- const mesh=(name:string,geometry:T.BufferGeometry,material:T.Material,casts=true)=>{const m=new T.Mesh(geometry,material);m.name=name;m.castShadow=casts;m.receiveShadow=true;group.add(m);return m;};
- // `over`: which of the ground's skins lies on top, for the depth test; they are millimetres apart.
- const paint=(color:string,roughness=.9,photo?:string,over=0)=>{const m=new T.MeshStandardMaterial({color,roughness,...(over?{polygonOffset:true,polygonOffsetFactor:-2*over,polygonOffsetUnits:-4*over}:{})});if(photo)m.userData.photo=photo;return m;};
- const merge=(list:T.BufferGeometry[])=>{const g=mergeGeometries(list)!;list.forEach(x=>x.dispose());return g;};
- const lot=NEIGHBOR_LOT,all=slopes(),houses=footprints();
-
- // The houses.
+const adder=(group:T.Group)=>(name:string,geometry:T.BufferGeometry,material:T.Material,casts=true)=>{const m=new T.Mesh(geometry,material);m.name=name;m.castShadow=casts;m.receiveShadow=true;group.add(m);return m;};
+/** `over`: which of the ground's skins lies on top, for the depth test; they are millimetres apart. */
+const paint=(color:string,roughness=.9,photo?:string,over=0)=>{const m=new T.MeshStandardMaterial({color,roughness,...(over?{polygonOffset:true,polygonOffsetFactor:-2*over,polygonOffsetUnits:-4*over}:{})});if(photo)m.userData.photo=photo;return m;};
+const merge=(list:T.BufferGeometry[])=>{const g=mergeGeometries(list)!;list.forEach(x=>x.dispose());return g;};
+/** No. 27's houses and garage, standing on the setting's level ground (`base`). The menu's neighbors switch shows them. */
+export function neighborLotHouses(base=-.035){
+ const group=new T.Group(),mesh=adder(group),all=slopes(),houses=footprints();group.name='neighbor-lot-houses';
  const white=paint('#f0eee8'),cream=paint('#e6dcc8'),slate=paint('#4d5453',.8,'roof'),glass=paint('#1b232b',.32),frame=paint('#8e9ba3',.7);
  const walls:{white:number[];cream:number[]}={white:[],cream:[]},roofs:number[]=[],panes:number[]=[];
  for(const b of mine())for(const ring of b.walls)triangulate(ring,b.height>8?walls.cream:walls.white);
@@ -140,7 +137,12 @@ export function neighborLot(foliage:FoliageMaterials,base=-.035){
  {const a:Point=[-10.05,28.89],b:Point=[-10.43,39.04],len=Math.hypot(b[0]-a[0],b[1]-a[1]),turn=-Math.atan2(b[1]-a[1],b[0]-a[0]),box=(from:number,to:number,h:number,thick:number)=>{const g=new T.BoxGeometry(to-from,h,thick).translate((from+to)/2,h/2,0).rotateY(turn).translate(a[0],base,a[1]);return g;};
   const spans=[[1,4.85],[5.3,9.15]].map(([p,q])=>[p*len/10.15,q*len/10.15]);
   mesh('neighbor-garage-frames',merge(spans.map(([p,q])=>box(p,q,2.55,.08))),frame);mesh('neighbor-garage-doors',merge(spans.map(([p,q])=>box(p+.12,q-.12,2.42,.14))),white);}
+ return group;
+}
 
+/** No. 27's court, garden and trees, always there, on the setting's level ground (`base`). */
+export function neighborLot(foliage:FoliageMaterials,base=-.035){
+ const group=new T.Group(),mesh=adder(group),lot=NEIGHBOR_LOT;group.name='neighbor-lot';
  // The ground: mown lawn, long grass and the paler sheets where it has gone to seed, one skin over the setting's level ground.
  const grass=new T.MeshPhysicalMaterial({color:'#a0b18d',roughness:1,specularIntensity:GRASS_SHEEN,vertexColors:true,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});grass.userData.photo='lawn';
  {const step=1.25,position:number[]=[],color:number[]=[],shade=(x:number,z:number):P3=>{
