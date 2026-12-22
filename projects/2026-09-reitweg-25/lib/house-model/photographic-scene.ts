@@ -29,14 +29,14 @@ function* mapChunks(color:T.Texture,normal:T.Texture,bump:number,bias=0){
   lut[i*4]=Math.round(x*k+127.5);lut[i*4+1]=Math.round(y*k+127.5);lut[i*4+2]=Math.round(k+127.5);lut[i*4+3]=255;
  }
  const normals=new Uint32Array(nrm.buffer),directions=new Uint32Array(lut.buffer),roughness=new Uint32Array(rough.buffer);
- const alpha=new Uint32Array(new Uint8Array([0,0,0,255]).buffer)[0],offset=Math.round(255*bias);
+ const alpha=new Uint32Array(new Uint8Array([0,0,0,255]).buffer)[0],offset=Math.round(255*bias);// 13: a roughness of .05, the live view's least
  // Keep the pixel loop out of the generator's suspension points. Each slice converts 256 KiB per map.
  function convert(start:number,end:number){
   rgb.set(cd.subarray(start*4,end*4),start*4);
   for(let i=start;i<end;i++){
    const j=i*4;
    rgb[j+3]=255;
-   roughness[i]=alpha|(0x01010101*Math.min(255,cd[j+3]+offset));
+   roughness[i]=alpha|(0x01010101*Math.max(13,Math.min(255,cd[j+3]+offset)));
    normals[i]=directions[nd[j]|(nd[j+1]<<8)];
   }
  }

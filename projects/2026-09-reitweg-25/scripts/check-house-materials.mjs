@@ -49,7 +49,7 @@ for(const [name,target] of Object.entries(targets)){
 }
 // Shader patches find their chunks in this three.js version.
 await build({entryPoints:['lib/house-model/surface-materials.ts'],outfile:'tmp/materials-check.mjs',bundle:true,platform:'node',format:'esm',packages:'external'});
-const {finishSurfaces,glassRoom,CAUSTICS,DEPTH}=await import('../tmp/materials-check.mjs');
+const {finishSurfaces,glassRoom,CAUSTICS,DEPTH,PHOTOGRAPHED}=await import('../tmp/materials-check.mjs');
 const tex=()=>new T.Texture(),textures={size:512,get:()=>({color:tex(),normal:tex()}),water:tex(),ready:Promise.resolve(),dispose(){}};
 const root=new T.Group(),oak=new T.MeshStandardMaterial({color:'#c6aa80'}),glass=new T.MeshPhysicalMaterial({transparent:true,opacity:.38,roughness:.14}),water=new T.MeshStandardMaterial({transparent:true,opacity:.8});
 oak.userData.photo='oak';water.userData.water=true;
@@ -60,6 +60,11 @@ const o=compile(oak);assert(o.fragmentShader.includes('textureGrad(uSurfaceColor
 // Textured surfaces keep their painted colour for the bounced-sunlight bake, whose patches also find their chunks.
 const rounded=c=>c?.toArray().map(v=>+v.toFixed(4));
 assert.deepEqual(rounded(oak.userData.albedo),rounded(new T.Color('#c6aa80')),'oak keeps its painted colour as albedo');
+// Timber, lawn and slates are corrected to the owner's photographs: the tint carries it, the bake's average does not.
+{const surfaces=Object.entries({cladding:'#6e5946',lawn:'#a0b18d',roof:'#4d5453'}).map(([photo,color])=>{const m=new T.MeshStandardMaterial({color});m.userData.photo=photo;finishSurfaces(new T.Mesh(new T.BoxGeometry(),m),textures,{value:0});return m;});
+ for(const m of surfaces)assert.deepEqual(rounded(m.userData.surfaceUniforms.uSurfaceTint.value),PHOTOGRAPHED[m.userData.photo].map(v=>+v.toFixed(4)),m.userData.photo);
+ assert(compile(surfaces[2]).fragmentShader.includes('surfaceWeather+=-0.30;'),'slates carry a sheen of the sky');
+ assert.notEqual(surfaces[0].customProgramCacheKey(),surfaces[2].customProgramCacheKey(),'so they do not share the timber\'s shader');}
 await build({entryPoints:['lib/house-model/sun-bounce.ts'],outfile:'tmp/bounce-check.mjs',bundle:true,platform:'node',format:'esm',packages:'external'});
 const {bakeSunBounce}=await import('../tmp/bounce-check.mjs');
 bakeSunBounce([new T.Mesh(new T.BoxGeometry(4,.2,4).toNonIndexed(),oak)],[root],new T.DirectionalLight(),32);
