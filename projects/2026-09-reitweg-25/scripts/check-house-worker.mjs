@@ -83,7 +83,7 @@ assert(near(copy.matrixWorld,camera.matrixWorld)&&near(copy.projectionMatrix,cam
 // The page tries the worker first, the page's own tracer second; workers are bundled as modules.
 const live=fs.readFileSync('lib/house-model/live-trace.ts','utf8');
 assert(/createWorkerTracer\(scene,camera,controller\.signal\)[^]*if\(!gpu&&!controller\.signal\.aborted\)gpu=await m\.createWebGPUTracer/.test(live),'worker first, the page second');
-for(const f of ['vite.pages.config.ts','vite.config.ts'])assert(/worker:\s*\{\s*format:\s*['"]es['"]/.test(fs.readFileSync(f,'utf8')),`${f} bundles module workers`);
+for(const f of ['vite.pages.config.ts','studio/vite.config.ts'])assert(/worker:\s*\{\s*format:\s*['"]es['"]/.test(fs.readFileSync(f,'utf8')),`${f} bundles module workers`);
 // The worker works only while the page keeps asking for samples; a newer scene cancels one still being built, and only
 // the scene the tracer takes decides what the worker lets go.
 const workerSource=fs.readFileSync('lib/house-model/live-trace-worker.ts','utf8');
