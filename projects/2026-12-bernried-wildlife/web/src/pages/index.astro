@@ -133,8 +133,8 @@ const text: Record<Z, string> = {
   .sub span { display: block; overflow: hidden; text-overflow: ellipsis; margin-top: 3px; }
   @media (max-width: 899px) {
     .strip { grid-template-columns: auto minmax(0, 1fr); gap: 7px 14px; padding-top: 10px; padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
-    .alt { min-width: 88px; } .alt b { font-size: 20px; } .alt span { font-size: 13px; }
-    .sub { font-size: 14px; } .sub b { font-size: 17px; margin-right: 7px; } .sub span { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; min-height: 2.4em; -webkit-box-orient: vertical; }
+    .alt { min-width: 74px; } .alt b { font-size: 20px; } .alt span { font-size: 13px; }
+    .sub { font-size: 14px; } .sub b { font-size: 18px; margin: 0; display: block; } .sub i { display: block; margin-top: 1px; } .sub span { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; min-height: 2.4em; -webkit-box-orient: vertical; }
     .strip .year { grid-column: 1 / -1; } .year button { height: 38px; }
     .year button::before { height: calc(var(--n) * 19px); }
   }
