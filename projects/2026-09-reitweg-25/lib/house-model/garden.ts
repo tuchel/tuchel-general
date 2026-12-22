@@ -24,11 +24,13 @@ export function buildGarden(realistic=false){
   if(i%8===3)plumeTips.push(new T.Vector3(s*lean*.9,1.02,c*lean*.9));}
  const fountainGeo=new T.BufferGeometry();fountainGeo.setAttribute('position',new T.Float32BufferAttribute(fine,3));fountainGeo.computeVertexNormals();
  const plumeGeo=new T.CylinderGeometry(.005,.009,.1,5).translate(0,.05,0);
- let bedId=0;const bedBases:T.Mesh[]=[];
+ let bedId=0;const bedBases:T.Mesh[]=[],outlines:[number,number][][]=[];
  const positions:{x:number;z:number;h:number;bed:number;tint?:T.Color;fountain?:boolean}[]=[];
  function bed(cx:number,cz:number,rx:number,rz:number,density:number,height:number,{rectangular=false,tint,fountain}:{rectangular?:boolean;tint?:T.Color;fountain?:boolean}={}){
   const currentBed=bedId++;const points:number[][]=[];if(rectangular)points.push([cx-rx,cz-rz],[cx+rx,cz-rz],[cx+rx,cz+rz],[cx-rx,cz+rz]);else for(let i=0;i<64;i++){const a=i/64*Math.PI*2,r=1+.04*Math.sin(a*3+.8)+.035*Math.cos(a*5);points.push([cx+Math.cos(a)*rx*r,cz+Math.sin(a)*rz*r]);}
-  const shape=new T.Shape(points.map(([x,z])=>new T.Vector2(x,-z)));const mesh=new T.Mesh(new T.ShapeGeometry(shape),baseMat);mesh.rotation.x=-Math.PI/2;mesh.position.y=.035;mesh.receiveShadow=true;group.add(mesh);bedBases.push(mesh);
+  const shape=new T.Shape(points.map(([x,z])=>new T.Vector2(x,-z)));const mesh=new T.Mesh(new T.ShapeGeometry(shape),baseMat);mesh.rotation.x=-Math.PI/2;mesh.position.y=.035;mesh.receiveShadow=true;bedBases.push(mesh);outlines.push(points as [number,number][]);
+  // In the detailed settings the bed's soil is part of the lawn's own surface, with a soft edge (ground-wear.ts).
+  if(!realistic)group.add(mesh);
   for(let i=0;i<rx*rz*Math.PI*density*(realistic?1.7:1);i++){const x=cx+(rand()*2-1)*rx*1.08,z=cz+(rand()*2-1)*rz*1.08;if(inside(x,z,points)&&inside(x,z,plotOutline)&&!(x>-18.5&&x<-12&&z>-.7&&z<1.6))positions.push({x,z,h:height*(.65+rand()*.7),bed:currentBed,tint,fountain});}
   return currentBed;
  }
@@ -60,5 +62,5 @@ export function buildGarden(realistic=false){
   if(mask===next)return;
   mask=next;
   const hidden=new Set<number>([...(state.kitchen?[kitchenBed]:[]),...(state.terrace?terraceBeds:[])]);bedBases.forEach((base,i)=>base.visible=!hidden.has(i));draws.forEach(([mesh,beds],k)=>{mesh.instanceMatrix.array.set(originals[k]);beds.forEach((bed,i)=>{if(hidden.has(bed)){dummy.matrix.makeScale(0,0,0);mesh.setMatrixAt(i,dummy.matrix);}});mesh.instanceMatrix.needsUpdate=true;});};
- return {group,setRenovations,/** The meadow's colour by the day of the year, and a share of it for lighter settings. */meadow:field,setFinish:(finish:string)=>{group.visible=finish!=='lines';grassMat.color.set(realistic?'#78884b':(finish==='timber'||finish==='photo')?'#a5af7a':'#b2b793');fountainMat.color.set(realistic?'#8a9150':(finish==='timber'||finish==='photo')?'#b0b07a':'#b8b996');plumeMat.color.set(realistic?'#85766f':'#9a8e86');baseMat.color.set(realistic?'#829051':(finish==='timber'||finish==='photo')?'#a8b583':'#bbc19e');}};
+ return {group,setRenovations,/** The beds' outlines, and the renovation that takes each away. */beds:outlines.map((points,i)=>({points,gone:i===kitchenBed?'kitchen' as const:terraceBeds.includes(i)?'terrace' as const:undefined})),/** The meadow's colour by the day of the year, and a share of it for lighter settings. */meadow:field,setFinish:(finish:string)=>{group.visible=finish!=='lines';grassMat.color.set(realistic?'#78884b':(finish==='timber'||finish==='photo')?'#a5af7a':'#b2b793');fountainMat.color.set(realistic?'#8a9150':(finish==='timber'||finish==='photo')?'#b0b07a':'#b8b996');plumeMat.color.set(realistic?'#85766f':'#9a8e86');baseMat.color.set(realistic?'#829051':(finish==='timber'||finish==='photo')?'#a8b583':'#bbc19e');}};
 }

@@ -6,9 +6,9 @@ import {computeBoundsTree,acceleratedRaycast} from 'three-mesh-bvh';
 // wherever one first meets lawn. The rays go to one index of the surfaces shown, rebuilt only when what is shown
 // changes, and a walking re-seed is spread over frames, so walking no longer stalls every 4 m; the clumps are exactly
 // those that testing every surface ray by ray places.
-await build({entryPoints:['lib/house-model/build-model.ts','lib/house-model/grass.ts','lib/house-model/experience-data.ts','lib/house-model/static-batch.ts','lib/house-model/pool.ts','lib/house-model/site-openings.ts','lib/house-model/renovation-data.ts'],outdir:'tmp/grass-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'error'});
+await build({entryPoints:['lib/house-model/build-model.ts','lib/house-model/grass.ts','lib/house-model/ground-wear.ts','lib/house-model/experience-data.ts','lib/house-model/static-batch.ts','lib/house-model/pool.ts','lib/house-model/site-openings.ts','lib/house-model/renovation-data.ts'],outdir:'tmp/grass-check',splitting:true,outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'error'});
 const load=name=>import(`../tmp/grass-check/${name}.mjs`);
-const [{buildHouseModel},{eyeLevelGrass},{places},{batchStatic},{terrainWithPoolOpening},{groundOpenings},{renovationState}]=await Promise.all(['build-model','grass','experience-data','static-batch','pool','site-openings','renovation-data'].map(load));
+const [{buildHouseModel},{eyeLevelGrass},{places},{batchStatic},{terrainWithPoolOpening},{groundOpenings},{renovationState},{bareGround}]=await Promise.all(['build-model','grass','experience-data','static-batch','pool','site-openings','renovation-data','ground-wear'].map(load));
 
 // The house as the viewer shows it: static batches and the surrounding lawn.
 const model=buildHouseModel(true),scene=new T.Scene();scene.add(model.root);
@@ -37,6 +37,8 @@ const rayByRay=eye=>{
    ray.set(new T.Vector3(x,eye.y+3,z),down);ray.far=eye.y+8;
    const hit=ray.intersectObjects(near,false)[0];
    if(!hit||!isLawn(hit.object))continue;
+   // Fewer over soil and trodden edges (ground-wear.ts).
+   if(bareGround(x,z)>random())continue;
    random();random();random();out.push([x,hit.point.y+.002,z]);
   }
  }
