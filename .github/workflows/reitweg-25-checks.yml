@@ -1,0 +1,32 @@
+name: Reitweg 25 checks
+
+on:
+  pull_request:
+    paths:
+      - 'projects/2026-09-reitweg-25/**'
+      - '.github/workflows/reitweg-25-checks.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reitweg-25-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: projects/2026-09-reitweg-25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: projects/2026-09-reitweg-25/package-lock.json
+      - run: npm run install:ci
+      - run: npx tsc --noEmit
+      - run: npm run check

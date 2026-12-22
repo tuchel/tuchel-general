@@ -28,7 +28,7 @@ const top=heading=>{let lo=-5,hi=20;for(let k=0;k<30;k++){const m=(lo+hi)/2,h=he
 const angles=[95,105,115].map(top);
 for(const a of angles)assert(a>2&&a<7,`the woods east top out ${a.toFixed(1)}° above the roof window`);
 // Shown from eye level only: from above, a wood drawn as its edge and canopy would read as a block.
-{const viewer=fs.readFileSync('lib/house-model/viewer.ts','utf8');assert(/woods=setting\?\.vegetation\.getObjectByName\('distant-woods'\);if\(woods\)woods\.visible=false;/.test(viewer)&&/place=key as Place;if\(woods\)woods\.visible=true;/.test(viewer)&&/leaveEyeLevel=\(\)=>\{if\(!place\)return;place=undefined;if\(woods\)woods\.visible=false;/.test(viewer),'eye level only');
+{const viewer=fs.readFileSync('lib/house-model/viewer.ts','utf8');assert(/woods=setting\?\.vegetation\.getObjectByName\('distant-woods'\);if\(woods\)woods\.visible=false;/.test(viewer)&&/place=id;if\(woods\)woods\.visible=true;/.test(viewer)&&/leaveEyeLevel=\(\)=>\{if\(!place\)return;place=undefined;if\(woods\)woods\.visible=false;/.test(viewer),'eye level only');
  assert(mesh.userData.dynamic,'kept out of the static batches, so it can be shown and hidden');}
 // Credited in About this model.
 assert(/© OpenStreetMap contributors, ODbL/.test(fs.readFileSync('components/studio/model/house-model.tsx','utf8')),'credited in About this model');

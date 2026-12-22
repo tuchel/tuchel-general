@@ -27,11 +27,14 @@ const packed=lightingGeometry(occluders,true);
 assert.deepEqual(createLinker(packed.positions,packed.batch,grid,Infinity,packed.indices)(visible),links,'indexed probes match the expanded reference byte for byte');
 assert.equal(links.length,grid.nx*grid.ny*grid.nz);
 
-// The same triangles for line-of-sight tests.
+// The same triangles for the surfaces, and for the lines of sight only what divides rooms: the timber in the open under
+// the roof stands proud of the slopes (PR 527), and sky light passes round a beam.
 const keep=[];for(let v=0;v<batch.length;v+=3)if(visible[batch[v]])keep.push(v);
-const tris=new Float32Array(keep.length*9);keep.forEach((v,i)=>tris.set(positions.subarray(v*3,v*3+9),i*9));
-const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(tris,3));const bvh=new MeshBVH(g),ray=new T.Ray();
-const clear=(a,b)=>{const d=b.clone().sub(a),len=d.length();ray.origin.copy(a);ray.direction.copy(d.divideScalar(len));return !bvh.raycastFirst(ray,T.DoubleSide,0,len);};
+const treeOf=list=>{const tris=new Float32Array(list.length*9);list.forEach((v,i)=>tris.set(positions.subarray(v*3,v*3+9),i*9));const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(tris,3));return new MeshBVH(g);};
+const timber=occluders.map(o=>[o.material].flat().some(m=>m.userData.finish==='spruce')),divides=keep.filter(v=>!timber[batch[v]]);
+assert(divides.length<keep.length&&keep.length-divides.length<keep.length*.02,'the open timber alone is left out');
+const bvh=treeOf(keep),dividers=treeOf(divides),ray=new T.Ray();
+const clear=(a,b)=>{const d=b.clone().sub(a),len=d.length();ray.origin.copy(a);ray.direction.copy(d.divideScalar(len));return !dividers.raycastFirst(ray,T.DoubleSide,0,len);};
 
 // The probes a surface at p facing n blends, as skyAt in sky-visibility.ts picks them; `all` = plain filtering.
 const dims=[grid.nx,grid.ny,grid.nz];

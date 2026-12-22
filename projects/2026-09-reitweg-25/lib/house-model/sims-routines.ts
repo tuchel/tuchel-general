@@ -54,10 +54,10 @@ export const ROUTINES:{him:Step[];her:Step[]}={
   {path:[[4,23.1],[12.4,23.1],[12.6,15],[-7.8,15],[-7.4,9.6],...courtyardDoor.slice(0,3),[-7.2,2.2],[-12,2.2],...passage,[-16.64,2.56]]},
   {stay:'work',face:[-16.64,3.3],seconds:35},
   // Out of the front door to the gate for the post.
-  {path:[[-16.64,2.56],...back(passage),[-13.73,1.6],[-13.73,.7],[-14.05,-1.05],[-25.1,-2.22],[-33.2,-5.4]]},
+  {path:[[-16.64,2.56],...back(passage),[-14.16,1.75],[-14.16,.7],[-14.16,-1.05],[-25.1,-2.22],[-33.2,-5.4]]},
   {stay:'idle',face:[-34.2,-5.45],seconds:8},
   // Back in for a coffee at the stove.
-  {path:[[-33.2,-5.4],[-25.1,-2.22],[-14.05,-1.05],[-13.73,.7],[-13.73,2],[-12,2.2],[-7.2,2.2],...courtyardToHall.slice(3),...hallToStove.slice(1)]},
+  {path:[[-33.2,-5.4],[-25.1,-2.22],[-14.16,-1.05],[-14.16,.7],[-14.16,2],[-12,2.2],[-7.2,2.2],...courtyardToHall.slice(3),...hallToStove.slice(1)]},
   {stay:'work',face:[-1.8,-5.33],seconds:25},
   // Out to the courtyard to read the post.
   {path:[...back(hallToStove),...back(courtyardToHall),[-8,9.2],[-11.9,11.1]]},
