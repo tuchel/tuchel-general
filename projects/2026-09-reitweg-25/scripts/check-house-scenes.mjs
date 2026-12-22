@@ -61,6 +61,7 @@ details.dispose();
 // Each is built out of sight before the first is asked for, so that its shaders are made ready with the rest of the scene.
 const viewer=fs.readFileSync('lib/house-model/viewer.ts','utf8'),early=viewer.slice(viewer.indexOf('const precompile=async'));
 assert(early.indexOf('[()=>{kindle();},loadStars,loadDecor]')>0&&early.indexOf('loadDecor]')<early.indexOf('post.compileAsync(scene)'),'the moments are built before the scene is made ready');
+assert(['lighting','bake','bounce'].every(l=>viewer.includes(l+'?.receive(decor.group)')),'the dressing indoors is lit as the rooms are, not by the open sky');
 // The fire lights the family room through its opening, not the walls beside it, the terrace or the floor above.
 const {roomLamps}=await import('../tmp/scene-check/room-lamps.mjs'),{MeshStandardMaterial,Mesh,Group,BufferGeometry}=await import('three');
 const wall=new MeshStandardMaterial(),room=new Group();room.add(new Mesh(new BufferGeometry(),wall));roomLamps(room,[{at:[0,2,0],reach:5,gain:1}]);

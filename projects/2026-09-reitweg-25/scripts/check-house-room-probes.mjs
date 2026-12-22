@@ -38,6 +38,12 @@ for(const [i,room] of rooms.entries()){
  // Every box stays within the house's outline (±9.61 m north and south, 6 m east): glass and doors bound rooms too.
  for(const [i,{box}] of boxes.entries())assert(box.min.z>=-9.61&&box.max.z<=9.61&&box.max.x<=6,`${rooms[i].id}: inside the house (${box.min.z.toFixed(2)} to ${box.max.z.toFixed(2)}, east ${box.max.x.toFixed(2)})`);}
 
+// The dining alcove opens onto the family room through a wide doorway: its box ends where that room's begins. It used to
+// run on to the south wall, and half the family room reflected the alcove, with a hard line where it began.
+{const box=id=>boxes[rooms.findIndex(r=>r.id===id)].box,dining=box('dining'),living=box('living');
+ assert(dining.max.z<=living.min.z+1e-6,`the alcove's box ends at the family room (${dining.max.z.toFixed(2)})`);
+ // The walls beside the chimney breast stand deeper than the box, and still reflect their own room.
+ assert(9.61-.345-living.max.z<ROOM_PROBES.beside,'the walls either side of the chimney breast belong to the family room');}
 // The garage reflects itself too, so the cars' paint shows the garage rather than the sky: its box holds both cars.
 {const at=rooms.findIndex(r=>r.id==='garage');assert(at>=0,'the garage has a reflection');
  const {planPoint}=await import('../tmp/room-probes-check/site-data.mjs'),box=boxes[at].box;

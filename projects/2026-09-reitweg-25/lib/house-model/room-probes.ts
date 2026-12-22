@@ -5,8 +5,12 @@ import {planPoint,UPPER_PLAN_X_OFFSET} from './site-data';
 import {addShaderFeature,materialsOf} from './shader-features';
 
 /** Reflections of the rooms themselves (Extreme). `rooms`: those that get one; `size`: each map's side; `height`: the
- * probe's height above the floor; `reach`: how far (m) a room's walls are looked for. */
-export const ROOM_PROBES={rooms:['kitchen','dining','living','main-atrium','bedroom','upper-bedroom','garage'],size:256,height:1.45,reach:12};
+ * probe's height above the floor; `reach`: how far (m) a room's walls are looked for; `beside`: how far (m) past its box a
+ * room still counts as the one a wall stands in: the family room's box ends at the chimney breast, and the walls either
+ * side of it lie 0.35 m deeper; `opensTo`: a room that opens onto the next through a wide doorway, where the rays find no
+ * wall: its box ends where the next room's begins. The dining alcove's ran on through the family room, and half of that
+ * room reflected the alcove, with a hard line down the wall, the ceiling and the logs where it began. */
+export const ROOM_PROBES={rooms:['kitchen','dining','living','main-atrium','bedroom','upper-bedroom','garage'],size:256,height:1.45,reach:12,beside:.36,opensTo:{dining:'living'} as Record<string,string>};
 type ProbeRoom=Pick<InteriorRoom,'id'|'level'|'center'>;
 /** Rooms reflected without a place on the Views map: the garage, between the two cars' bays (garage-cars.ts). */
 const PROBE_ONLY:ProbeRoom[]=[{id:'garage',level:'ground',center:[252,657]}];
@@ -37,7 +41,7 @@ export function roomBoxes(rooms:ReturnType<typeof probeRooms>,solids:T.Mesh[]){
  const ray=new T.Raycaster();(ray as T.Raycaster&{firstHitOnly?:boolean}).firstHitOnly=true;
  const cast=(from:T.Vector3,dir:T.Vector3,far:number)=>{ray.set(from,dir);ray.far=far;return ray.intersectObjects(solids,false)[0]?.distance??far;};
  const past=(from:T.Vector3,dir:T.Vector3,far:number)=>new T.Raycaster(from,dir,.9,far).intersectObjects(solids,false)[0]?.distance??far;
- return rooms.map(room=>{
+ const boxes=rooms.map(room=>{
   const [px,pz]=planPoint(...room.center),x=px+(room.level==='upper'?UPPER_PLAN_X_OFFSET:0),start=room.level==='upper'?4.4:1.2;
   const floor=start-past(new T.Vector3(x,start,pz),new T.Vector3(0,-1,0),3);
   const centre=new T.Vector3(x,floor+ROOM_PROBES.height,pz),ceiling=centre.y+past(centre,new T.Vector3(0,1,0),5);
@@ -50,6 +54,8 @@ export function roomBoxes(rooms:ReturnType<typeof probeRooms>,solids:T.Mesh[]){
   }
   return {room,box,centre};
  });
+ for(const {room,box} of boxes){const next=boxes.find(b=>b.room.id===ROOM_PROBES.opensTo[room.id]);if(next)box.max.z=Math.min(box.max.z,next.box.min.z);}
+ return boxes;
 }
 
 /** The probes: baked from inside each room in the whole-house view, one cube face a frame, nearest room first, into
@@ -81,7 +87,7 @@ export function createRoomProbes(renderer:T.WebGLRenderer,scene:T.Scene,receiver
   if(patched.has(m)||!(m instanceof T.MeshStandardMaterial))continue;patched.add(m);
   addShaderFeature(m,{key:'room-reflection',variant:'',nodes:slots=>{
    // The room the point stands in decides which layer the reflection is read from.
-   const {If,wgsl,wgslFn,uniform,uniformArray,renderGroup,vec3,float,int,texture,normalize,reflect,sqrt,positionWorld,cameraPosition,materialEnvIntensity,materialRoughness}=slots.tsl;
+   const {If,wgsl,wgslFn,uniform,uniformArray,renderGroup,vec3,float,int,max,min,texture,normalize,reflect,sqrt,positionWorld,cameraPosition,materialEnvIntensity,materialRoughness}=slots.tsl;
    // One set for every material, in the group bound once a render: a set per material is a buffer and an update per
    // drawn object each frame.
    const {low,high,middle,ready,active,maps3,oct}=shared??={oct:wgslFn('fn roomOctAt(d:vec3<f32>)->vec2<f32>{return roomOct(d);}',[wgsl(WGSL_OCT)]),
@@ -92,12 +98,13 @@ export function createRoomProbes(renderer:T.WebGLRenderer,scene:T.Scene,receiver
     // Only inside a baked room, and only that room's layer, is anything read: branches, as in the GLSL's loop.
     If(active.greaterThan(.5),()=>{
      const p=positionWorld,r=normalize(reflect(normalize(p.sub(cameraPosition)),slots.normal??vec3(0,1,0))).add(1e-5).toVar(),level=sqrt(slots.roughness??materialRoughness).mul(lods).toVar();
-     // The first room the point stands in, then one look-up there: a look-up in each room's branch is paid for at
-     // every pixel where the graphics card turns branches into selections.
-     const index=int(-1).toVar();
-     for(let i=count-1;i>=0;i--)If(ready.element(i).greaterThan(.5).and(p.greaterThanEqual(low.element(i).sub(.05)).all()).and(p.lessThanEqual(high.element(i).add(.05)).all()),()=>{index.assign(i);});
+     // The room the point stands in, or stands closest beside, then one look-up there: a look-up in each room's branch is
+     // paid for at every pixel where the graphics card turns branches into selections.
+     const index=int(-1).toVar(),nearest=float(ROOM_PROBES.beside).toVar();
+     for(let i=0;i<count;i++){const out=max(low.element(i).sub(p),p.sub(high.element(i))).toVar(),beside=max(max(out.x,out.z),0).toVar();
+      If(ready.element(i).greaterThan(.5).and(out.y.lessThanEqual(.05)).and(beside.lessThan(nearest)),()=>{index.assign(i);nearest.assign(beside);});}
      If(index.greaterThanEqual(0),()=>{
-      const lo=low.element(index),hi=high.element(index),far=hi.sub(p).div(r).max(lo.sub(p).div(r)),seen=normalize(p.add(r.mul(far.x.min(far.y).min(far.z))).sub(middle.element(index)));
+      const lo=low.element(index),hi=high.element(index),at=max(lo,min(hi,p)),far=hi.sub(at).div(r).max(lo.sub(at).div(r)),seen=normalize(at.add(r.mul(far.x.min(far.y).min(far.z))).sub(middle.element(index)));
       context.radiance.assign(maps3.depth(float(index)).sample(oct({d:seen})).level(level).rgb.mul(materialEnvIntensity));
      });
     });

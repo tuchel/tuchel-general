@@ -60,7 +60,7 @@ export function roomLamps(root:T.Object3D,lamps:Lamp[]){
  const coneCos=Math.cos(ROOM_LAMP.angle),penumbraCos=Math.cos(ROOM_LAMP.angle*(1-ROOM_LAMP.penumbra));
  const patched=new Set<T.Material>();
  let shared:any; // eslint-disable-line @typescript-eslint/no-explicit-any
- if(n)root.traverse(o=>{for(const m of materialsOf(o)){
+ const receive=(under:T.Object3D)=>{if(n)under.traverse(o=>{for(const m of materialsOf(o)){
   // Not the leaves: no room lamp reaches a tree, and their shaders already carry the backlit glow for every scene
   // light (foliage.ts); with the lamp loop on top, Safari's WebGPU drew no leaf at all (bare trees in midsummer).
   if(patched.has(m)||!(m instanceof T.MeshStandardMaterial)||m.transparent||m.userData.foliage||hasShaderFeature(m,'leaf-translucency'))continue;patched.add(m);
@@ -107,13 +107,16 @@ export function roomLamps(root:T.Object3D,lamps:Lamp[]){
    });
    /* eslint-enable @typescript-eslint/no-explicit-any */
   }});
- }});
+ }});};
+ receive(root);
  const colour=new T.Color(ROOM_LAMP.color);
  // The same lamps as spot lights for the path tracer only: under a hidden group, so the live renderers never count them.
  const traced=new T.Group();traced.name='room-lamps-traced';traced.visible=false;traced.userData.tracedOnly=true;
  for(const l of lamps){const s=new T.SpotLight(ROOM_LAMP.color,0,l.reach,ROOM_LAMP.angle,ROOM_LAMP.penumbra,2);s.position.set(...l.at);s.target.position.set(l.at[0],l.at[1]-3,l.at[2]);s.userData.gain=l.gain;s.userData.upper=lightsUpper(l);traced.add(s,s.target);}
  const flame=new T.Color(FIRELIGHT.color);
  return {traced,
+  /** Lights what comes into the rooms after the house: a season's dressing (season-details.ts). */
+  receive,
   /** The fire's strength, in candela, 0 when it is out. */
   setFire(candela:number){uniforms.uFirelight.value.copy(flame).multiplyScalar(candela);},
   /** `level`: the lamps' intensity, as the evening lamps' (lighting.ts). */
