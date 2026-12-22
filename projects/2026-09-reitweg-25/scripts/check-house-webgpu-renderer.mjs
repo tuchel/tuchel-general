@@ -24,7 +24,7 @@ assert(/const makeSky=\(\)=>\(gpu\?new gpu\.SkyMesh\(\):new Sky\(\)\) as Sky/.te
 // roughness, normal and cavity, and no two materials share a program, since nodes hold a material's own textures.
 assert(/nodes\?:\(slots:NodeSlots\)=>void/.test(features)&&/if\(tsl\)composeNodes\(material,list\);/.test(features));
 assert(/drawWithNodes\(gpu\?\.tsl&&\{\.\.\.gpu\.tsl,PhysicalLightingModel:gpu\.PhysicalLightingModel\}\);/.test(viewer));
-assert(/\},nodes:slots=>\{[\s\S]*?slots\.colour=\(slots\.colour\?\?materialColor\)\.mul\(albedo\);slots\.roughness=clamp\(aged\?texel\.a\.add\(aged\.rough\):grass\?texel\.a\.add\(\.06\):texel\.a,\.05,1\);[\s\S]*?slots\.cavity=roof\?relief\.b\.mul\(1\.95\)\.min\(1\):relief\.b;/.test(surfaces),'scanned and painted surfaces are drawn as nodes');
+assert(/\},nodes:slots=>\{[\s\S]*?slots\.colour=\(slots\.colour\?\?materialColor\)\.mul\(albedo\);slots\.roughness=clamp\(\(aged\?texel\.a\.add\(aged\.rough\):texel\.a\)\.add\(rougher\),\.05,1\);[\s\S]*?slots\.cavity=roof\?relief\.b\.mul\(1\.95\)\.min\(1\):relief\.b;/.test(surfaces),'scanned and painted surfaces are drawn as nodes');
 // Light is changed in a lighting model of the material's own: three's, with what the features add for each light and
 // change in the light from all round. Leaves glow against the light, glass and water turn opaque at a glancing angle.
 assert(/class Lighting extends tsl\.PhysicalLightingModel\{[\s\S]*?direct\(light:any,builder:any\)\{[^\n]*?super\.direct\(light,builder\);for\(const add of slots\.direct\)add\(light\);\}[\s\S]*?indirect\(builder:any\)\{for\(const change of slots\.indirect\)change\(builder\.context\);super\.indirect\(builder\);\}/.test(features));
