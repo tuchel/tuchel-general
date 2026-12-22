@@ -66,7 +66,7 @@ assert.equal(start,p.count,'every face accounted for');
 {const read=f=>fs.readFileSync(f,'utf8'),viewer=read('lib/house-model/viewer.ts'),page=read('components/studio/model/house-model.tsx'),panels=read('components/studio/model/model-panels.tsx');
  assert(/\[neighbors,setNeighbors\]=useState\(false\)/.test(page)&&/api\.current\?\.setNeighbors\(neighbors\)/.test(page),'off at first, sent to the view');
  assert(/^ *<Switch on=\{p\.neighbors\}.*onChange=\{p\.onNeighbors\}/m.test(panels),'a switch in the menu, in every detail setting');
- assert(/if\(on&&!neighbors\)\{neighbors=neighborHouses\(/.test(viewer)&&/neighbors\.visible=neighborsOn&&level==='exterior'/.test(viewer),'built when first shown; outside only');
+ assert(/if\(on&&!neighbors\)\{\s*neighbors=setting\?neighborLotHouses\(\):[^]*?neighbors\.add\(neighborHouses\(/.test(viewer)&&/neighbors\.visible=neighborsOn&&level==='exterior'/.test(viewer),'built when first shown; outside only');
  assert(/setNeighbors:[^]*?live\?\.invalidate\(\);changed\(\);/.test(viewer),'the traced image follows');
  assert(/Bayerische Vermessungsverwaltung, geodaten\.bayern\.de, CC BY 4\.0/.test(page),'credited in About this model');}
 console.log(`Passed: ${NEIGHBORS.buildings.length} neighbors' buildings (Nos. 21 and 23 north, No. 27 south) stand outside the plot, at their own heights on the model's ground, every wall facing out; the house's LoD2 roofs cover ${(covered*100).toFixed(1)}% on the model's roofs (overlap ${overlap.toFixed(3)} with the eaves); off at first, a More toggle, outside only, credited.`);

@@ -62,6 +62,7 @@ import {createSpotFinder,type WalkSpot} from './walk-spot';
 import {forWebGPU,lacking,smoothMotion,tierFor,type Quality} from './device-tier';
 import {createPerfReadout} from './perf-readout';
 import {neighborHouses} from './neighbors';
+import {neighborLotHouses} from './neighbor-lot';
 import {renovationState,type RenovationState} from './renovation-data';
 import type {createRoutines,loadSims} from './sims';
 import type {Where} from './mini-map';
@@ -300,8 +301,8 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   lens=>{treesAway=true;drawTrees(scene,[lens],2/ROOM_PROBES.size,lens);},nodes):undefined;
  let live:ReturnType<typeof createLiveTrace>|undefined=undefined;
  // The neighbors' buildings (neighbors.ts), built the first time they are shown; with the setting, outside only. No. 27's
- // stand in the setting itself (neighbor-lot.ts).
- let neighbors:T.Mesh|undefined,neighborsOn=false;
+ // garden is part of the setting and always there; its houses stand to match it (neighbor-lot.ts).
+ let neighbors:T.Group|undefined,neighborsOn=false;
  const showNeighbors=()=>{if(neighbors)neighbors.visible=neighborsOn&&level==='exterior';};
  // Sims Mode (sims.ts): the two figures, loaded the first time it is turned on and set off on their routines from the
  // start each time. The basement view leaves them out; the ground-floor cutaway, whichever of them is upstairs.
@@ -567,7 +568,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   const rect=canvas.getBoundingClientRect(),ray=new T.Raycaster();
   ray.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);
   const hit=ray.intersectObjects(pickables,false).find(h=>{for(let o:T.Object3D|null=h.object;o;o=o.parent)if(!o.visible)return false;return true;});
-  const found=spots.pick(ray.ray,neighbors?.visible?[neighbors]:[]),region=hit?.object.userData.region as Region|undefined;
+  const found=spots.pick(ray.ray,neighbors?.visible?neighbors.children:[]),region=hit?.object.userData.region as Region|undefined;
   showSpot(found);
   // A click on open ground asks for a walk; the house's parts name themselves as well.
   if(region&&!(found&&region==='grounds'))options.onSelect(region);
@@ -1065,7 +1066,10 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   /** The neighbors' buildings on or off; their shadows and the traced image follow. */
   setNeighbors:(on:boolean)=>{
    if(on===neighborsOn)return;neighborsOn=on;
-   if(on&&!neighbors){neighbors=neighborHouses(x=>stage.position.y+terrain(x),setting?[21,23]:undefined);scene.add(neighbors);clouds?.shade([neighbors]);snowSurfaces([neighbors]);}
+   if(on&&!neighbors){
+    neighbors=setting?neighborLotHouses():new T.Group();if(textures)finishSurfaces(neighbors,textures,waterTime,tier.weathered,tier.relief);
+    neighbors.add(neighborHouses(x=>stage.position.y+terrain(x),setting?[21,23]:undefined));scene.add(neighbors);clouds?.shade([neighbors]);snowSurfaces([neighbors]);
+   }
    showNeighbors();renderer.shadowMap.needsUpdate=true;live?.invalidate();changed();
   },
   /** Sims Mode on or off: the two figures go about their routines in the house and garden, from the start (sims.ts). */
