@@ -55,7 +55,7 @@ for(const [,glsl] of source.matchAll(/(?:NOISE=|fragmentShader:)`([^`]*)`/g)){co
 const lighting=fs.readFileSync('lib/house-model/lighting.ts','utf8'),viewer=fs.readFileSync('lib/house-model/viewer.ts','utf8'),scene=fs.readFileSync('lib/house-model/photographic-scene.ts','utf8');
 assert(/cloudsToward\(direction\)/.test(lighting)&&/cloudCoverage\.value=clouds\?0:SKY\.clouds/.test(lighting),'the sky shows the clouds instead of the flat layer');
 assert(/clouds\?\.shade\(\[scene\]\)/.test(viewer),'lit surfaces take cloud shadows');
-assert(/lighting\?\.drift\(captures\.waterSeconds\)/.test(viewer),'the breeze moves the clouds');
+assert(/lighting\?\.drift\(breeze\.seconds\)/.test(viewer),'the breeze moves the clouds');
 assert(/intensity\*=sunScale/.test(scene),'the traced sun is dimmed by cloud over the house');
 
 // The Clouds toggle (More): off by default, so the sun's light reads alone while the time of day is scanned. Off, the

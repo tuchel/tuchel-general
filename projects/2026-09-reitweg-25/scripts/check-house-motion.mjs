@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import * as T from 'three';
 import {build} from 'esbuild';
-await build({entryPoints:['lib/house-model/atmosphere.ts','lib/house-model/experience.ts'],outdir:'tmp/motion-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external'});
+await build({entryPoints:['lib/house-model/atmosphere.ts','lib/house-model/breeze.ts'],outdir:'tmp/motion-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external'});
 const {atmosphere}=await import('../tmp/motion-check/atmosphere.mjs');
 // Leaves and grass share one material here, as the detailed model's cards and blades can.
 const root=new T.Group(),material=new T.MeshStandardMaterial(),depth=new T.MeshDepthMaterial();
@@ -16,11 +16,10 @@ assert(shadow.vertexShader.includes('breezeAmount'),'shadows sway with the leave
 air.breeze(true);assert.equal(air.breezing,true);air.breeze(false);
 let preferenceChanged,state;const preference={matches:false,addEventListener:(_,fn)=>preferenceChanged=fn,removeEventListener:()=>{}};
 globalThis.window={matchMedia:()=>preference};
-const {createCaptures}=await import('../tmp/motion-check/experience.mjs');
-const captures=createCaptures({scene:new T.Scene(),camera:new T.PerspectiveCamera(),renderer:{domElement:{}},root:new T.Group(),lighting:{},invalidate(){},onState:s=>state=s,heavy:false,eyeLevel:()=>false,orbit(){},beginOrbit:()=>true});
-captures.breeze(true);assert.equal(state.breeze,true);
+const {createBreeze}=await import('../tmp/motion-check/breeze.mjs');
+const breeze=createBreeze(new T.Group(),{invalidate(){},onState:s=>state=s});
+breeze.breeze(true);assert.equal(state.breeze,true);
 preference.matches=true;preferenceChanged();assert.equal(state.breeze,false,'reduced motion turns the breeze off');
-await captures.photograph();assert.match(state.message,/computer/,'phones keep the live view instead of path tracing');
-assert.equal(captures.tick(1000),false,'no tracer, the viewer keeps the canvas');
-captures.dispose();
-console.log('Passed: breeze off by default and once per material, shadows sway with leaves, reduced motion observed, heavy captures limited to computers.');
+breeze.breeze(true);breeze.tick(1000);breeze.tick(1050);breeze.tick(9000);assert(Math.abs(breeze.seconds-.15)<1e-9,'its clock takes at most a tenth of a second a frame');
+breeze.dispose();
+console.log('Passed: breeze off by default and once per material, shadows sway with leaves, reduced motion observed, a clock without jumps.');

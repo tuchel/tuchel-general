@@ -24,8 +24,6 @@ export const places:Record<Place,{label:string;short:string;position:[number,num
  guestStudy:{label:'The guest study',short:'Guest study',position:upper(318,755,4.75),target:upper(283,584,4.3),caption:'Guest wing · standing height · looking north'},
  kitchenette:{label:'The guest kitchenette',short:'Kitchenette',position:upper(292,927,4.75),target:upper(300,798,4.3),caption:'Guest wing · standing height · looking north'},
 };
-export type CaptureState={
- breeze:boolean;sound:boolean;render:'idle'|'preparing'|'refining'|'panorama';samples:number;
- busy:boolean;recording:boolean;maximum:boolean;message:string;
-};
-export const initialCapture:CaptureState={breeze:false,sound:false,render:'idle',samples:0,busy:false,recording:false,maximum:false,message:''};
+/** The Breeze and Sound switches, and a word when sound cannot start. */
+export type AirState={breeze:boolean;sound:boolean;message:string};
+export const initialAir:AirState={breeze:false,sound:false,message:''};
