@@ -15,10 +15,15 @@ const show=level=>{
 };
 const spots=createSpotFinder(()=>meshes,()=>[stage]),down=new T.Vector3(0,-1,0);
 const click=(x,y,z,direction=down)=>spots.pick(new T.Ray(new T.Vector3(x,y,z),direction.clone().normalize()));
+// How many of eight directions a walker can take from the spot for 0.6 m.
 const free=spot=>{
- const {position,target}=spots.stand(spot,0),camera=new T.PerspectiveCamera();camera.position.set(...position);camera.lookAt(...target);camera.updateMatrixWorld();
- const walker=createWalker(camera,()=>meshes);walker.reset();for(let t=0;t<1;t+=1/30)walker.step(1/30,{forward:1,strafe:0,run:false});
- return Math.hypot(camera.position.x-position[0],camera.position.z-position[2]);
+ const {position:[x,y,z]}=spots.stand(spot,0),camera=new T.PerspectiveCamera();let ways=0;
+ for(let i=0;i<8;i++){
+  const a=i*Math.PI/4;camera.position.set(x,y,z);camera.lookAt(x+Math.cos(a),y,z+Math.sin(a));camera.updateMatrixWorld();
+  const walker=createWalker(camera,()=>meshes);walker.reset();for(let t=0;t<1;t+=1/30)walker.step(1/30,{forward:1,strafe:0,run:false});
+  if(Math.hypot(camera.position.x-x,camera.position.z-z)>.6)ways++;
+ }
+ return ways;
 };
 // From above the roofs, every upstairs place is found on its own floor; places outdoors on the ground.
 show('exterior');
@@ -26,7 +31,7 @@ for(const [key,floor,where] of [['bedroom',3.07,'Upper floor'],['kid1',3.07,'Upp
  const [x,,z]=places[key].position,spot=click(x,40,z);assert(spot,`${key}: a click from above finds a spot`);
  assert(Math.abs(spot.feet[1]-floor)<.2&&spot.where===where,`${key}: ${spot.where} at ${spot.feet[1].toFixed(2)} m`);
  assert(Math.hypot(spot.feet[0]-x,spot.feet[2]-z)<1.1,`${key}: near the click`);
- const moved=free(spot);assert(moved>.8,`${key}: a second's walk covers ${moved.toFixed(2)} m`);
+ const ways=free(spot);assert(ways>=4,`${key}: ${ways} of 8 directions free to walk`);
 }
 // In a floor's section, each place of that floor is found where it was clicked, or beside the furniture there.
 for(const [level,keys,floor] of [['ground',['kitchen','dining','living','gardenBedroom','yoga','wellness'],0],['upper',['bedroom','kid2','gallery','kitchenette'],3.07]]){
@@ -35,6 +40,13 @@ for(const [level,keys,floor] of [['ground',['kitchen','dining','living','gardenB
   const spot=click(at[0],40,at[2]);assert(spot,`${key} (${level} section): a click finds a spot`);
   if(at===places[key].position)assert(Math.abs(spot.feet[1]-floor)<.25&&Math.hypot(spot.feet[0]-at[0],spot.feet[2]-at[2])<.8,`${key} (${level} section): feet at ${spot.feet.map(v=>v.toFixed(2))}`);
  }
+}
+// A walk begun beside the hidden pantry door or a cabinet looks into the room, whichever way the overview faced.
+show('exterior');
+for(const key of ['kitchen','gardenBedroom','yoga','kid1'])for(let i=0;i<8;i++){
+ const [x,y,z]=places[key].position,{position,target}=spots.stand({feet:[x,y-1.65,z],where:'Ground floor'},i*Math.PI/4);
+ const aim=new T.Vector3(target[0]-position[0],0,target[2]-position[2]).normalize(),h=new T.Raycaster(new T.Vector3(...position),aim,0,8).intersectObjects(meshes.filter(m=>![m.material].flat().every(t=>t.transparent)),false)[0];
+ assert(!h||h.distance>1.2,`${key}: a walk faces something ${h?.distance.toFixed(2)} m away`);
 }
 // A whole grid of slanted clicks: whatever they hit, the feet are on a floor or the ground, never on a roof or in the pool.
 show('exterior');let found=0,asked=0;

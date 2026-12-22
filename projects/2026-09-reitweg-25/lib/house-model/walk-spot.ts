@@ -62,7 +62,9 @@ export function createSpotFinder(surfaces:()=>T.Mesh[],land:()=>T.Object3D[]){
    * direction where that one faces something close. */
   stand:({feet}:WalkSpot,yaw:number)=>{
    const meshes=solids(),at=near(feet[0],feet[2],feet[1]+.2,meshes)??new T.Vector3(...feet),eye=at.clone();eye.y+=EYE;
-   const open=(a:number)=>{const h=cast(eye,new T.Vector3(Math.sin(a),0,Math.cos(a)),8,meshes)[0];return h?.distance??8;};
+   // How far it is open to the eye, over a narrow fan: a closed door shuts the view, though a walker passes it; glass does not.
+   const seen=surfaces().filter(o=>{for(let a:T.Object3D|null=o;a;a=a.parent)if(!a.visible)return false;return !glass(o);});
+   const open=(a:number)=>Math.min(...[-.3,0,.3].map(d=>cast(eye,new T.Vector3(Math.sin(a+d),0,Math.cos(a+d)),8,seen)[0]?.distance??8));
    let best=yaw,room=open(yaw);
    if(room<2.5)for(let i=1;i<=8;i++)for(const side of [1,-1]){const a=yaw+side*i*Math.PI/8,d=open(a);if(d>room+.5){room=d;best=a;}}
    return {position:eye.toArray(),target:[eye.x+Math.sin(best)*5,eye.y-.45,eye.z+Math.cos(best)*5]};
