@@ -1,3 +1,4 @@
+import {persistent} from './downloads';
 import * as T from 'three';
 
 /** Modelled cars for the photographic presets (Detailed and Extreme), in place of the traced-profile ones
@@ -53,7 +54,11 @@ export function fitCar(model:T.Object3D,spec:CarModel){
 export async function loadCarModels():Promise<CarModels>{
  const [{GLTFLoader},{MeshoptDecoder}]=await Promise.all([import('three/addons/loaders/GLTFLoader.js'),import('three/addons/libs/meshopt_decoder.module.js')]);
  const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
- const keys=PARKED.map(p=>p.car),loaded=await Promise.allSettled(keys.map(async key=>fitCar((await loader.loadAsync(CAR_MODELS[key].url)).scene,CAR_MODELS[key])));
+ const keys=PARKED.map(p=>p.car),loaded=await Promise.allSettled(keys.map(async key=>{
+  // The largest download, for a car behind the garage door: everything the page opens on goes first.
+  const file=await persistent(async()=>{const answer=await fetch(CAR_MODELS[key].url,{priority:'low'});if(!answer.ok)throw new Error(`${key}: ${answer.status}`);return answer.arrayBuffer();});
+  return fitCar((await loader.parseAsync(file,'')).scene,CAR_MODELS[key]);
+ }));
  const models:CarModels={};
  loaded.forEach((r,i)=>{if(r.status==='fulfilled')models[keys[i]]=r.value;else console.warn('Car model unavailable',r.reason);});
  return models;

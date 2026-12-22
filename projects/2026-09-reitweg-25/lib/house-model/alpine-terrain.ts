@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {persistent} from './downloads';
 import panorama from './panorama.json';
 import {addShaderFeature} from './shader-features';
 import {SUN_SITE,sunDirection} from './sun-position';
@@ -93,9 +94,11 @@ export function* lightPanorama(picture:FarPicture,light:FarLight,skyline:Int16Ar
  return scale;
 }
 
-/** The pixels of a data picture, as stored. */
+/** The pixels of a data picture, as stored. The page opens on the land around the house, so its pictures are asked for
+ * ahead of the surfaces', which have a plain color to stand in for them. */
 export const pixels=async(name:string)=>{
- const image=await createImageBitmap(await (await fetch(name)).blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'}),canvas=document.createElement('canvas');
+ const file=await persistent(async()=>{const answer=await fetch(name,{priority:'high'});if(!answer.ok)throw new Error(`${name}: ${answer.status}`);return answer.blob();});
+ const image=await createImageBitmap(file,{colorSpaceConversion:'none',premultiplyAlpha:'none'}),canvas=document.createElement('canvas');
  canvas.width=image.width;canvas.height=image.height;const at=canvas.getContext('2d',{willReadFrequently:true})!;at.drawImage(image,0,0);image.close();
  return at.getImageData(0,0,canvas.width,canvas.height).data;
 };
