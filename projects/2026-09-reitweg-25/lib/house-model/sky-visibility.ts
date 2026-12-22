@@ -319,6 +319,8 @@ export function bakeSkyVisibility(renderer:T.WebGLRenderer,occluders:T.Mesh[],re
   },
   /** Allocate both sampling targets after the GPU device is ready. */
   prepare:()=>{const r=renderer as unknown as {initRenderTarget(t:object):void};for(const v of volumes)r.initRenderTarget(v);},
+  /** Lights by the sky what neither stands in its way nor belongs to the house (a season's dressing). */
+  receive,
   /** Meshes that arrive after the house (the garage's cars): lit by the sky light and in its way from the next bake,
    * which the caller requests. The links worker starts again with them. */
   add:(meshes:T.Mesh[])=>{

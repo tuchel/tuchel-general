@@ -352,7 +352,8 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const kindle=()=>{if(!fire){fire=hearth();arrive(fire.group);}return fire;};
  let loadingStars:Promise<void>|undefined,loadingDecor:Promise<void>|undefined;
  const loadStars=()=>loadingStars??=import('./night-sky').then(m=>{if(disposed)return;stars=m.nightSky();arrive(stars.group);displayWorld();changed();}).catch(error=>{loadingStars=undefined;console.warn('Night sky',error);});
- const loadDecor=()=>loadingDecor??=import('./season-details').then(m=>{if(disposed)return;decor=m.seasonDetails();arrive(decor.group);displayWorld();changed();}).catch(error=>{loadingDecor=undefined;console.warn('Seasonal details',error);});
+ // The dressing stands in the same light as the rooms it is in: their share of the sky, the sun's bounce, the lamps and the fire.
+ const loadDecor=()=>loadingDecor??=import('./season-details').then(m=>{if(disposed)return;decor=m.seasonDetails();arrive(decor.group);lighting?.receive(decor.group);bake?.receive(decor.group);bounce?.receive(decor.group);displayWorld();changed();}).catch(error=>{loadingDecor=undefined;console.warn('Seasonal details',error);});
  const met=new Set<T.Object3D>();
  const displayWorld=()=>{
   const reading=lighting?.reading;if(!reading)return;
