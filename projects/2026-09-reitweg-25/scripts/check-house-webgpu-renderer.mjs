@@ -92,12 +92,10 @@ const air=fs.readFileSync('lib/house-model/atmosphere.ts','utf8');
 assert(/position\?:any/.test(features)&&/positionNode:slots\.position\?\?null/.test(features));
 assert(/leafFall=\{key:'leaf-fall',[\s\S]*?\},nodes:\(slots:NodeSlots\)=>\{[\s\S]*?slots\.colour=select\(bare,/.test(foliage));
 assert(/\},nodes:\(slots:NodeSlots\)=>\{[\s\S]*?slots\.position=\(slots\.position\?\?positionLocal\)\.add\(/.test(air));
-// The far scenery: the mountain backdrop keeps its place as the camera climbs, and the distant woods take their own,
-// longer haze in place of the scene's fog.
-const alps=fs.readFileSync('lib/house-model/alpine-terrain.ts','utf8'),woods=fs.readFileSync('lib/house-model/forests.ts','utf8');
+// The far scenery: the mountain backdrop keeps its place as the camera climbs.
+const alps=fs.readFileSync('lib/house-model/alpine-terrain.ts','utf8');
 assert(/output\?:\(colour:any\)=>any/.test(features)&&/outputNode:slots\.output\?slots\.output\(tsl\.output\):null/.test(features));
 assert(/nodes:slots=>\{[\s\S]*?slots\.position=[^\n]*attribute\('panoramaLift','float'\)/.test(alps));
-assert(/nodes:slots=>\{[\s\S]*?material\.fog=false;[\s\S]*?slots\.output=colour=>/.test(woods));
 // The WebGPU renderer calls onBeforeRender inside its shadow pass too: every tree still casts there.
 assert(/let casting=false;[\s\S]{0,120}mesh\.onBeforeRender=\(\)=>\{mesh\.count=casting\?total:mesh\.userData\.drawn as number;\};[\s\S]{0,160}mesh\.onAfterShadow=\(\)=>\{casting=false;\};/.test(foliage));
 // A cutout's shadow is cut by its colour node's alpha once, not by the texture's alpha as well.

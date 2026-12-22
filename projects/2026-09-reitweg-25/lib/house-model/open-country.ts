@@ -13,15 +13,25 @@ export const COUNTRY={half:1360,posts:181,/** Height of a stored value: v × ste
 export function countryHeight(stored:number,x:number,z:number,ground:(x:number)=>number){
  return T.MathUtils.lerp(ground(x),stored*COUNTRY.step+COUNTRY.low,T.MathUtils.smoothstep(Math.max(Math.abs(x),Math.abs(z)),COUNTRY.from,COUNTRY.from+COUNTRY.ease));
 }
-/** One tree of the woods in outline, 1 m wide and 1 m tall, darker toward its foot. */
+/** One tree of the woods in outline, 1 m wide and 1 m tall, darker toward its foot: a spruce in ragged tiers, or a broadleaf's dome. */
 function crown(spruce:boolean){
- const profile=spruce?[[.5,.12],[.36,.42],[.17,.74],[0,1]]:[[.34,.1],[.5,.45],[.43,.72],[.22,.93],[0,1]],g=new T.LatheGeometry(profile.map(([r,y])=>new T.Vector2(r,y)),5),p=g.attributes.position,colours=new Float32Array(p.count*3);
- for(let i=0;i<p.count;i++)colours.fill(.35+.65*p.getY(i),i*3,i*3+3);
- g.setAttribute('color',new T.BufferAttribute(colours,3));return g;
+ const profile=spruce?[[.05,0],[.46,.12],[.2,.3],[.4,.32],[.16,.5],[.31,.52],[.12,.68],[.21,.7],[.07,.84],[.11,.86],[0,1]]:[[.3,.06],[.47,.26],[.5,.5],[.4,.74],[.22,.93],[0,1]],sides=spruce?6:7;
+ const g=new T.LatheGeometry(profile.map(([r,y])=>new T.Vector2(r,y)),sides),p=g.attributes.position,colours=new Float32Array(p.count*3);
+ for(let i=0;i<p.count;i++){
+  // Uneven all round, the same at the seam where the first and last sides meet.
+  const side=Math.floor(i/profile.length)%sides,row=i%profile.length,ragged=1+.22*Math.sin(side*2.4+row*1.7),y=p.getY(i);
+  p.setXYZ(i,p.getX(i)*ragged,y+(row&&row<profile.length-1?.025*Math.sin(side*3.1+row):0),p.getZ(i)*ragged);colours.fill(.35+.65*y,i*3,i*3+3);
+ }
+ g.setAttribute('color',new T.BufferAttribute(colours,3));g.computeVertexNormals();return g;
 }
-/** The woods, wherever the satellite sees forest: the model's own trees about 11 m apart out to `near` metres
- * (country-woods.json), then outlines every `spacing` metres out to `reach`. */
-const WOODS={near:350,spacing:8,reach:850,tall:22,/** How far below the elevation model's treetops they are rooted (m). */rooted:18};
+/** The woods, wherever the satellite sees forest: the model's own trees about 9 m apart from 120 m, where the traced
+ * trees end, out to `near` metres (country-woods.json), then outlines every `spacing` metres out to `reach`. As in the
+ * owner's photographs from the east roof window: tall spruces in loose groups over lower broadleaves whose crowns end
+ * about at the horizon, so the mountains show between them. `rooted`: how far below the elevation model's heights,
+ * which hold part of the canopy, the trees stand (m). */
+export const WOODS={near:350,spacing:8,reach:850,rooted:8,spruce:[21,32],broadleaf:[13,20]};
+/** Whether a tree within a wood is one of the spruces: they stand in groups. `roll` 0–1. */
+const isSpruce=(x:number,z:number,roll:number)=>Math.sin(x*.047+1.3)+Math.sin(z*.061+x*.02)+roll*2.4>1.55;
 export function openCountry(ground:(x:number)=>number,foliage:ReturnType<typeof foliageMaterials>,density=1){
  // Thinner woods read as single trees, so the lighter settings still draw most of them.
  density=Math.max(density,.75);
@@ -42,19 +52,19 @@ export function openCountry(ground:(x:number)=>number,foliage:ReturnType<typeof 
  const lake=new T.Mesh(shore,new T.MeshStandardMaterial({map,roughness:.22}));lake.name='country-lake';lake.position.y=COUNTRY.lake;lake.userData.skipSnow=true;
  for(const mesh of [land,lake]){mesh.userData.dynamic=true;mesh.receiveShadow=true;group.add(mesh);}
  const list=new Int16Array(Uint8Array.from(atob(woodland.trees),c=>c.charCodeAt(0)).buffer),specs:TreeSpec[]=[];
- for(let i=0;i<list.length;i+=3){
+ for(let i=0;i<list.length;i+=4){
   const x=list[i]/10,z=list[i+1]/10,vary=((i*2654435761)>>>0)/4294967296;if(vary>density)continue;
   const reach=Math.max(Math.abs(x),Math.abs(z)),eased=T.MathUtils.smoothstep(reach,from,from+COUNTRY.ease),size=(i*.618034)%1;
-  specs.push({x,z,base:T.MathUtils.lerp(ground(x),list[i+2]/10,eased)-WOODS.rooted*eased,height:WOODS.tall*(.8+.4*size),r:5.5+2.5*size,seed:61027+i*31,kind:'woodland',far:true});
+  specs.push({x,z,base:T.MathUtils.lerp(ground(x),list[i+2]/10,eased)-WOODS.rooted*eased,...(list[i+3]&&isSpruce(x,z,(i*.381966)%1)?{height:T.MathUtils.lerp(...WOODS.spruce as [number,number],size),r:4.6+2*size,kind:'spruce',tint:[.62,.68,.66]}:{height:T.MathUtils.lerp(...WOODS.broadleaf as [number,number],size),r:5+2.5*size,kind:'woodland',tint:[.8,.84,.78]}),seed:61027+i*31,far:true});
  }
- const woods=buildTrees(specs,foliage,'country-woods');
- let loaded=false,above=false;const show=()=>{group.visible=woods.visible=loaded&&above;};show();
+ const woods=buildTrees(specs,foliage,'country-woods',false);
+ let loaded=false,outside=true;const show=()=>{group.visible=woods.visible=loaded&&outside;};show();
  return {
   group,/** The nearer woods, which follow the seasons with the garden's trees. */woods,
   /** Whether it stands in for the model's own meadow now. */
   get visible(){return group.visible;},
-  /** Shown from above only. */
-  show:(on:boolean)=>{above=on;show();},
+  /** Shown with the whole house, not with a single floor. */
+  show:(on:boolean)=>{outside=on;show();},
   load:async()=>{
    const [image,heights]=await Promise.all([persistent(async()=>{const image=new Image();image.fetchPriority='high';image.src='/assets/alps/country.webp';await image.decode();return image;}),pixels('/assets/alps/heights.webp')]);
    const stored=(x:number,z:number)=>{const at=(value:number)=>Math.min(posts-1,Math.max(0,Math.round((value+half)/(2*half)*(posts-1))));return (at(z)*posts+at(x))*4;};
@@ -66,7 +76,7 @@ export function openCountry(ground:(x:number)=>number,foliage:ReturnType<typeof 
    for(let z=-WOODS.reach;z<WOODS.reach;z+=WOODS.spacing)for(let x=-WOODS.reach;x<WOODS.reach;x+=WOODS.spacing){
     const tx=x+random()*7,tz=z+random()*7,kind=random(),size=random(),shade=random(),out=Math.max(Math.abs(tx),Math.abs(tz)),at=stored(tx,tz);
     if(Math.hypot(tx,tz)<WOODS.near||Math.hypot(tx,tz)>WOODS.reach||heights[at+1]<105||kind>density)continue;
-    const broad=Math.sin(tx*.013+1)+Math.sin(tz*.017)+random()*1.4>.9?1:0,tall=WOODS.tall*(broad?.72:.75)*(1+.5*size),wide=(broad?12:9)*(.8+.4*shade);
+    const broad=isSpruce(tx,tz,random())?0:1,tall=T.MathUtils.lerp(...(broad?WOODS.broadleaf:WOODS.spruce) as [number,number],size),wide=(broad?12:7.5)*(.8+.4*shade);
     const foot=countryHeight(heights[at],tx,tz,ground)-WOODS.rooted*T.MathUtils.smoothstep(out,from,from+COUNTRY.ease);
     trees[broad].push([new T.Matrix4().compose(new T.Vector3(tx,foot,tz),turn.setFromAxisAngle(up,random()*6.28),new T.Vector3(wide,tall,wide)),new T.Color(broad?'#2a3c1a':'#1d2d17').multiplyScalar(.75+.5*shade)]);
    }
