@@ -15,7 +15,7 @@ const {solarPosition,moonPosition,studyInstant,sunDirection,initialSunStudy,cloc
  const lighting=fs.readFileSync('lib/house-model/lighting.ts','utf8');
  assert(/nightSky\+twilightSky\+\(env\?'':celestial\)/.test(lighting),'stars and the moon are drawn in the visible sky, not in the sky light');
  assert(/if\(r\.moon\.elevation>-1\)\{const \[x,y,z\]=sunDirection\(r\.moon\.azimuth,r\.moon\.elevation\);/.test(lighting),'the moon stands where it is for the date and hour');}
-assert.equal(clockLabel(initialSunStudy.minutes),'09:00','the model opens at 09:00');
+assert.equal(clockLabel(initialSunStudy.minutes),'17:30','the model opens at 17:30');
 // Fixtures independently evaluated with NOAA's published calculator main.js,
 // using the address coordinates, UTC times and its apparent altitude correction.
 for(const [iso,az,el] of [
