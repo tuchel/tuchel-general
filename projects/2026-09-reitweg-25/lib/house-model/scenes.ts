@@ -11,6 +11,9 @@ export const scenes={
  christmas:{label:'Christmas',day:358,minutes:1010},
  stars:{label:'Night sky',day:224,minutes:1380},
 };
+/** The Night sky moment draws the sky at this share of the night's own brightness, which is set so that the garden stays
+ * legible and leaves the sky grey behind the stars. 1 brings that back. */
+export const STARLIT_SKY=.3;
 export type Preset=keyof typeof scenes;
 export type SceneMode=Preset|'manual'|'live';
 export type World={mode:SceneMode;weather?:Conditions;lines:boolean;fire:number};

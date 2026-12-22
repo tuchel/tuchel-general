@@ -13,7 +13,7 @@ const {solarPosition,moonPosition,studyInstant,sunDirection,initialSunStudy,cloc
  const lunar=moonPosition(new Date('2026-03-03T11:34:00Z'));
  assert(lunar.elongation>179&&Math.abs(lunar.latitude)<1&&lunar.lit>.999,`full and on the ecliptic at the lunar eclipse (elongation ${lunar.elongation.toFixed(1)}°)`);
  const lighting=fs.readFileSync('lib/house-model/lighting.ts','utf8');
- assert(/nightSky\+twilightSky\+\(env\?'':celestial\)/.test(lighting),'stars and the moon are drawn in the visible sky, not in the sky light');
+ assert(/nightSky\+twilightSky\+\(env\?'':'\\ntexColor\*=uDeep;\\n'\+celestial\)/.test(lighting),'stars and the moon are drawn in the visible sky, not in the sky light');
  assert(/if\(r\.moon\.elevation>-1\)\{const \[x,y,z\]=sunDirection\(r\.moon\.azimuth,r\.moon\.elevation\);/.test(lighting),'the moon stands where it is for the date and hour');}
 assert.equal(clockLabel(initialSunStudy.minutes),'17:30','the model opens at 17:30');
 // Fixtures independently evaluated with NOAA's published calculator main.js,

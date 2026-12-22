@@ -22,6 +22,17 @@ export function planetPositions(date:Date){
  });
 }
 const R=1700;
+/** Smooth noise over the sphere, 0 to 1, in four sizes: uneven star clouds. Sines crossed into a checkerboard. */
+const spot=(x:number,y:number,z:number)=>{const h=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return h-Math.floor(h);};
+function clouded(p:T.Vector3){
+ let sum=0,share=.5;
+ for(const f of [5,10,20,40]){
+  const at=[p.x*f+9,p.y*f+9,p.z*f+9],[i,j,k]=at.map(Math.floor),[u,v,w]=at.map(c=>{const t=c-Math.floor(c);return t*t*(3-2*t);});
+  for(let n=0;n<8;n++){const a=n&1,b=n>>1&1,c=n>>2;sum+=share*(a?u:1-u)*(b?v:1-v)*(c?w:1-w)*spot(i+a,j+b,k+c);}
+  share/=2;
+ }
+ return sum/.9375;
+}
 const normal=new T.Vector3(0,0,1);
 export function nightSky(){
  const group=new T.Group();
@@ -48,7 +59,7 @@ export function nightSky(){
  const p=new T.Vector3();
  for(let i=0;i<band.attributes.position.count;i++){
   p.fromBufferAttribute(band.attributes.position,i).normalize();
-  const b=p.dot(pole),dust=.62+.22*Math.sin(32*p.x+51*p.z)+.13*Math.sin(85*p.y-74*p.z);
+  const b=p.dot(pole),dust=T.MathUtils.clamp(.62+1.5*(clouded(p)-.5),.15,1);
   const strength=Math.exp(-b*b*42)*dust*(.5+.5*p.dot(core))**.55*(1-.48*Math.exp(-b*b*3500));
   colors.push(strength*.86,strength*.91,strength);
  }

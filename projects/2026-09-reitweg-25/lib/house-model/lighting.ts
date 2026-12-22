@@ -143,6 +143,8 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
  // The moon's direction and the radiance of its lit surface; no direction while it is below the horizon.
  const moon={value:new T.Vector4()},moonRadiance=MOON.brightness*luminance(skyRadiance(new T.Vector3(0,1,0),NOON));
  const evening={value:new T.Vector2()};
+ // How much of its own brightness the visible sky is drawn with (`deepen`); its light on the house stays.
+ const deep={value:1};
  for(const [s,disc] of [[sky,1],[envSky,0]] as const){
   const env=disc===0;
   if(gpu){
@@ -157,6 +159,7 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
     colour=colour.add(vec3(...TWILIGHT.warm as [number,number,number]).mul(exp(up.div(-TWILIGHT.low))).mul(toward.pow(4)).add(vec3(...TWILIGHT.rose as [number,number,number]).mul(exp(away.mul(away).negate())).mul(toward.mul(toward))).mul(t.y));}
    // The moon, as `celestial` draws them.
    if(!env){
+    colour=colour.mul(uniform(1).onRenderUpdate(()=>deep.value));
     const m=uniform(moon.value),mx=normalize(cross(vec3(0,1,0),m.xyz)),my=cross(m.xyz,mx),q=vec2(dot(direction,mx),dot(direction,my)).div(Math.sin(MOON.radius*MOON.scale*Math.PI/180)),r2=dot(q,q);
     const facing=mx.mul(q.x).add(my.mul(q.y)).sub(m.xyz.mul(sqrt(max(float(1).sub(r2),0)))),seas=sin(q.x.mul(5.1).add(1.3)).mul(sin(q.y.mul(4.3).sub(.7))).mul(.18).add(.82).add(sin(q.x.mul(11).sub(q.y.mul(9))).mul(.08));
     const disc=m.w.mul(seas).mul(smoothstep(-.04,.12,dot(facing,toSun)).add(.012)).mul(float(1).sub(smoothstep(.86,1,r2))).mul(smoothstep(-.01,.06,direction.y));
@@ -170,9 +173,9 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
   else s.material.onBeforeCompile=shader=>{
    shader.uniforms.uTwilight=evening;shader.fragmentShader='uniform vec2 uTwilight;\n'+shader.fragmentShader;
    if(env){shader.uniforms.uGround=ground;shader.uniforms.uEnvSaturation=saturation;shader.fragmentShader='uniform vec3 uGround;uniform float uEnvSaturation;\n'+shader.fragmentShader;}
-   else{shader.uniforms.uMoon=moon;shader.fragmentShader='uniform vec4 uMoon;\n'+shader.fragmentShader;}
+   else{shader.uniforms.uMoon=moon;shader.uniforms.uDeep=deep;shader.fragmentShader='uniform vec4 uMoon;uniform float uDeep;\n'+shader.fragmentShader;}
    if(clouds){shader.uniforms.uClouds={value:clouds.sky};shader.fragmentShader=shader.fragmentShader.replace('void main() {','uniform sampler2D uClouds;\n'+clouds.sample+'\nvoid main() {');}
-   shader.fragmentShader=shader.fragmentShader.replace('gl_FragColor = vec4( texColor, 1.0 );',nightSky+twilightSky+(env?'':celestial)+(clouds?'\n{vec4 cloud=cloudsToward(direction);texColor=texColor*cloud.a+cloud.rgb;}':'')+(env?'\ntexColor=mix(vec3(dot(texColor,vec3(0.2126,0.7152,0.0722))),texColor,uEnvSaturation);texColor=mix(texColor,uGround,smoothstep(0.0,-0.06,direction.y));':`\ntexColor*=min(1.0,${SUN_DISC.toFixed(1)}/max(max(texColor.r,texColor.g),max(texColor.b,1.0)));`)+'\ngl_FragColor = vec4( texColor, 1.0 );');
+   shader.fragmentShader=shader.fragmentShader.replace('gl_FragColor = vec4( texColor, 1.0 );',nightSky+twilightSky+(env?'':'\ntexColor*=uDeep;\n'+celestial)+(clouds?'\n{vec4 cloud=cloudsToward(direction);texColor=texColor*cloud.a+cloud.rgb;}':'')+(env?'\ntexColor=mix(vec3(dot(texColor,vec3(0.2126,0.7152,0.0722))),texColor,uEnvSaturation);texColor=mix(texColor,uGround,smoothstep(0.0,-0.06,direction.y));':`\ntexColor*=min(1.0,${SUN_DISC.toFixed(1)}/max(max(texColor.r,texColor.g),max(texColor.b,1.0)));`)+'\ngl_FragColor = vec4( texColor, 1.0 );');
   };
   if(!gpu)s.material.customProgramCacheKey=()=>(env?'reitweg-env-sky':'reitweg-sky')+(clouds?'-clouds':'');
   const u=valuesOf(s);u.turbidity.value=SKY.turbidity;u.rayleigh.value=SKY.rayleigh;u.mieCoefficient.value=SKY.mie;u.mieDirectionalG.value=SKY.g;u.showSunDisc.value=disc;u.cloudCoverage.value=clouds?0:SKY.clouds;
@@ -291,6 +294,8 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
   receive:rooms.receive,
   get reading(){return reading;},
   get exposure(){return (reading?.exposure??1)*room;},
+  /** Draws the visible sky at `share` of its brightness; what it lights stays as it is. */
+  deepen(share:number){deep.value=share;},
   /** Extra exposure for where the camera stands (roomExposure). */
   setRoom:(value:number)=>{room=value;},
   /** Keeps haze matched to the horizon the camera faces; regenerates sky light when the sun moves. Returns what changed:
