@@ -143,6 +143,8 @@ body:has(.house-model-page){overscroll-behavior:none}
 /* Where the panel, at its widest, would reach the centred dock, it sits above the dock instead. */
 @media(min-width:768px) and (max-width:1210px){.model-status{bottom:96px}}
 .model-scene-status{position:absolute;z-index:2;right:max(14px,env(safe-area-inset-right));top:calc(72px + env(safe-area-inset-top));font-size:12px;padding:6px 12px;background:var(--model-card);border-radius:20px;pointer-events:none}
+.mini-map{position:absolute;z-index:2;left:16px;bottom:18px;width:200px;height:200px;border-radius:16px;border:1px solid #ffffffb0;box-shadow:var(--model-shadow);background:#dfe6d6;pointer-events:none}
+.model-stage:has(.mini-map) .model-hint{left:232px}
 .model-hint{position:absolute;z-index:2;left:18px;bottom:26px;font-size:12px;color:#3d4e41;text-shadow:0 1px 8px #fff}
 .model-loading,.model-error{position:absolute;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;color:var(--model-accent);background:#dfe5e1}
 .model-loading svg{animation:model-pulse 1.4s ease-in-out infinite}
@@ -202,6 +204,11 @@ html[data-bars="scroll"] body{min-height:calc(var(--bars-runway) + var(--bars-sc
  .plan-strip-actions{order:3;flex:1 0 100%}
  .plan-strip .plan-strip-close{position:absolute;top:4px;right:4px}
  .model-status{left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:auto;top:calc(78px + env(safe-area-inset-top));max-width:none}
+ /* Under the Menu button, or under the caption beside it, clear of the thumbsticks and the dock. */
+ .mini-map{left:auto;bottom:auto;right:max(12px,env(safe-area-inset-right));top:calc(64px + env(safe-area-inset-top));width:116px;height:116px;border-radius:14px}
+ .model-stage:has(.model-caption) .mini-map{top:calc(108px + env(safe-area-inset-top))}
+ .model-stage:has(.mini-map) .model-scene-status{right:calc(136px + env(safe-area-inset-right))}
+ .model-stage:has(.mini-map) .model-hint{left:0}
  .model-hint{bottom:calc(90px + env(safe-area-inset-bottom));left:0;right:0;text-align:center}
  .model-about{padding:20px}
  .model-about-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -209,4 +216,6 @@ html[data-bars="scroll"] body{min-height:calc(var(--bars-runway) + var(--bars-sc
 @media(max-width:950px) and (max-height:500px){
  .model-panel,.model-panel-more{left:auto;width:min(420px,60vw);max-height:calc(100dvh - 100px)}
  .model-dock{left:auto;width:min(420px,60vw)}
+ /* Between the walking thumbstick and the dock. */
+ .mini-map,.model-stage:has(.model-caption) .mini-map{top:auto;right:auto;left:calc(138px + env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom))}
 }
