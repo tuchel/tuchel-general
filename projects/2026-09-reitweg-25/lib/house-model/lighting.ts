@@ -28,6 +28,18 @@ const clamp=T.MathUtils.clamp;
 /** A deep blue night sky; the Preetham model alone fades to grey. Shared with the sky shader. */
 const NIGHT=[.0006,.0012,.003];
 const nightSky=`texColor+=vec3(${NIGHT.join(',')})*(1.0-smoothstep(-0.1,0.05,vSunDirection.y));`;
+/** Twilight. The calculated sky ends with the sun at 2 degrees below the horizon and leaves an even gray. The real one goes
+ * on for forty minutes: the whole sky a deep blue, and over the place where the sun went down a band of orange under
+ * rose that sinks and narrows, where `clear` takes the blue out. `body` and `glow` are the strengths of the two for a sun `y` high (sine of its elevation). */
+export const TWILIGHT={blue:[.0014,.0048,.018],warm:[1,.36,.07],rose:[.5,.14,.12],low:.13,rosy:[.17,.11],glow:.17,clear:[1,.8,.3]};
+export function twilight(y:number){
+ const e=Math.asin(clamp(y,-1,1))*180/Math.PI,s=T.MathUtils.smoothstep;
+ return {body:(1-s(e,-1.5,2.5))*s(e,-13,-4),glow:TWILIGHT.glow*(1-s(e,-2.2,.5))*Math.exp(Math.min(0,e+2)/2.1)*s(e,-14,-8)};
+}
+const v3=(c:number[])=>`vec3(${c.join(',')})`;
+const twilightSky=`{float up=max(direction.y,0.0),toward=0.5+0.5*dot(normalize(direction.xz+vec2(1e-5)),normalize(vSunDirection.xz+vec2(1e-5))),low=1.0-up;
+ texColor+=${v3(TWILIGHT.blue)}*uTwilight.x*(0.75+0.7*low*low*low);texColor*=mix(vec3(1.0),${v3(TWILIGHT.clear)},uTwilight.x*toward*toward*exp(-up*5.0));
+ texColor+=uTwilight.y*(${v3(TWILIGHT.warm)}*exp(-up/${TWILIGHT.low})*pow(toward,4.0)+${v3(TWILIGHT.rose)}*exp(-pow((up-${TWILIGHT.rosy[0]})/${TWILIGHT.rosy[1]},2.0))*toward*toward);}`;
 /** The night sky above the garden: the moon where it stands for the date and
  * hour (sun-position.ts, moonPosition), its lit side turned to the sun. The moon is drawn at `MOON.scale` times its true
  * half-degree so that its phase reads on a screen; by day it is the pale disc seen in a blue sky. Drawn with the sky, in
@@ -52,11 +64,13 @@ export function skyRadiance(dir:T.Vector3,sun:T.Vector3,out=new T.Color()){
  const zenith=Math.acos(Math.max(0,dir.y)),inverse=1/(Math.cos(zenith)+.15*Math.pow(93.885-zenith*180/Math.PI,-1.253));
  const cosT=dir.dot(sun),rPhase=3/(16*Math.PI)*(1+Math.pow(cosT*.5+.5,2)),g2=SKY.g*SKY.g;
  const mPhase=(1-g2)/(4*Math.PI*Math.pow(1-2*SKY.g*cosT+g2,1.5)),fade=clamp(Math.pow(1-sun.y,5),0,1);
+ const dusk=twilight(sun.y),up=Math.max(dir.y,0),flat=Math.hypot(dir.x,dir.z)*Math.hypot(sun.x,sun.z),toward=.5+.5*(flat>1e-6?(dir.x*sun.x+dir.z*sun.z)/flat:0);
+ const glow=Math.exp(-up/TWILIGHT.low)*toward**4,clear=dusk.body*toward**2*Math.exp(-up*5),rosy=Math.exp(-(((up-TWILIGHT.rosy[0])/TWILIGHT.rosy[1])**2))*toward**2;
  const c=[0,1,2].map(i=>{
   const bR=totalRayleigh[i]*SKY.rayleigh,bM=.434*(.2*SKY.turbidity*10e-18)*mieConst[i]*SKY.mie;
   const fex=Math.exp(-(bR*8.4e3*inverse+bM*1.25e3*inverse)),ratio=(bR*rPhase+bM*mPhase)/(bR+bM);
   const lin=Math.pow(sunE*ratio*(1-fex),1.5)*((1-fade)+fade*Math.pow(sunE*ratio*fex,.5));
-  return (lin+.1*fex)*.04+[0,.0003,.00075][i]+NIGHT[i]*night;
+  return ((lin+.1*fex)*.04+[0,.0003,.00075][i]+NIGHT[i]*night+TWILIGHT.blue[i]*dusk.body*(.75+.7*(1-up)**3))*T.MathUtils.lerp(1,TWILIGHT.clear[i],clear)+dusk.glow*(TWILIGHT.warm[i]*glow+TWILIGHT.rose[i]*rosy);
  });
  return out.setRGB(c[0],c[1],c[2]);
 }
@@ -81,6 +95,8 @@ const SUN_SCALE=4*noonSky/(noonSun*Math.sin(65*Math.PI/180));
 const NOON_KEY=noonSky*5;
 /** Exposure that places an 18% grey card at 0.25 linear under the June noon key. */
 const NOON_EXPOSURE=.25/(.18/Math.PI*NOON_KEY);
+/** How much further the eye opens in twilight than by the general rule, which left the garden black under a bright sky. */
+const DUSK_EXPOSURE=1.55;
 
 /** Moonlight: once the sun is `dark` degrees below the horizon (from sunset to the end of civil twilight it fades in), the
  * sun's own light stands where the moon does and shines with its light, so the garden has moon shadows, and the same
@@ -126,13 +142,19 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
  const ground:{value:T.Color}=gpu?gpu.tsl.uniform(new T.Color()):{value:new T.Color()},saturation:{value:number}=gpu?gpu.tsl.uniform(.55):{value:.55};
  // The moon's direction and the radiance of its lit surface; no direction while it is below the horizon.
  const moon={value:new T.Vector4()},moonRadiance=MOON.brightness*luminance(skyRadiance(new T.Vector3(0,1,0),NOON));
+ const evening={value:new T.Vector2()};
  for(const [s,disc] of [[sky,1],[envSky,0]] as const){
   const env=disc===0;
   if(gpu){
    // The same additions as nodes: the night's blue, and for the image light its saturation and the ground's return.
-   const {vec2,vec3,vec4,float,normalize,smoothstep,mix,dot,cross,sin,sqrt,max,select,uniform,positionWorld,cameraPosition}=gpu.tsl,material=s.material as unknown as {colorNode:ReturnType<typeof vec4>};
+   const {vec2,vec3,vec4,float,normalize,smoothstep,mix,dot,cross,sin,sqrt,max,exp,select,uniform,positionWorld,cameraPosition}=gpu.tsl,material=s.material as unknown as {colorNode:ReturnType<typeof vec4>};
    const direction=normalize(positionWorld.sub(cameraPosition)),toSun=normalize(valuesOf(s).sunPosition as unknown as ReturnType<typeof vec3>),sunUp=toSun.y;
    let colour=material.colorNode.rgb.add(vec3(...NIGHT).mul(float(1).sub(smoothstep(-.1,.05,sunUp))));
+   // Twilight, as `twilightSky` draws it.
+   {const t=uniform(evening.value),up=max(direction.y,0),toward=dot(normalize(direction.xz.add(1e-5)),normalize(toSun.xz.add(1e-5))).mul(.5).add(.5),away=up.sub(TWILIGHT.rosy[0]).div(TWILIGHT.rosy[1]);
+    colour=colour.add(vec3(...TWILIGHT.blue as [number,number,number]).mul(t.x).mul(float(1).sub(up).pow(3).mul(.7).add(.75)));
+    colour=colour.mul(mix(vec3(1),vec3(...TWILIGHT.clear as [number,number,number]),t.x.mul(toward.mul(toward)).mul(exp(up.mul(-5)))));
+    colour=colour.add(vec3(...TWILIGHT.warm as [number,number,number]).mul(exp(up.div(-TWILIGHT.low))).mul(toward.pow(4)).add(vec3(...TWILIGHT.rose as [number,number,number]).mul(exp(away.mul(away).negate())).mul(toward.mul(toward))).mul(t.y));}
    // The moon, as `celestial` draws them.
    if(!env){
     const m=uniform(moon.value),mx=normalize(cross(vec3(0,1,0),m.xyz)),my=cross(m.xyz,mx),q=vec2(dot(direction,mx),dot(direction,my)).div(Math.sin(MOON.radius*MOON.scale*Math.PI/180)),r2=dot(q,q);
@@ -146,10 +168,11 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
    material.colorNode=vec4(colour,1);
   }
   else s.material.onBeforeCompile=shader=>{
+   shader.uniforms.uTwilight=evening;shader.fragmentShader='uniform vec2 uTwilight;\n'+shader.fragmentShader;
    if(env){shader.uniforms.uGround=ground;shader.uniforms.uEnvSaturation=saturation;shader.fragmentShader='uniform vec3 uGround;uniform float uEnvSaturation;\n'+shader.fragmentShader;}
    else{shader.uniforms.uMoon=moon;shader.fragmentShader='uniform vec4 uMoon;\n'+shader.fragmentShader;}
    if(clouds){shader.uniforms.uClouds={value:clouds.sky};shader.fragmentShader=shader.fragmentShader.replace('void main() {','uniform sampler2D uClouds;\n'+clouds.sample+'\nvoid main() {');}
-   shader.fragmentShader=shader.fragmentShader.replace('gl_FragColor = vec4( texColor, 1.0 );',nightSky+(env?'':celestial)+(clouds?'\n{vec4 cloud=cloudsToward(direction);texColor=texColor*cloud.a+cloud.rgb;}':'')+(env?'\ntexColor=mix(vec3(dot(texColor,vec3(0.2126,0.7152,0.0722))),texColor,uEnvSaturation);texColor=mix(texColor,uGround,smoothstep(0.0,-0.06,direction.y));':`\ntexColor*=min(1.0,${SUN_DISC.toFixed(1)}/max(max(texColor.r,texColor.g),max(texColor.b,1.0)));`)+'\ngl_FragColor = vec4( texColor, 1.0 );');
+   shader.fragmentShader=shader.fragmentShader.replace('gl_FragColor = vec4( texColor, 1.0 );',nightSky+twilightSky+(env?'':celestial)+(clouds?'\n{vec4 cloud=cloudsToward(direction);texColor=texColor*cloud.a+cloud.rgb;}':'')+(env?'\ntexColor=mix(vec3(dot(texColor,vec3(0.2126,0.7152,0.0722))),texColor,uEnvSaturation);texColor=mix(texColor,uGround,smoothstep(0.0,-0.06,direction.y));':`\ntexColor*=min(1.0,${SUN_DISC.toFixed(1)}/max(max(texColor.r,texColor.g),max(texColor.b,1.0)));`)+'\ngl_FragColor = vec4( texColor, 1.0 );');
   };
   if(!gpu)s.material.customProgramCacheKey=()=>(env?'reitweg-env-sky':'reitweg-sky')+(clouds?'-clouds':'');
   const u=valuesOf(s);u.turbidity.value=SKY.turbidity;u.rayleigh.value=SKY.rayleigh;u.mieCoefficient.value=SKY.mie;u.mieDirectionalG.value=SKY.g;u.showSunDisc.value=disc;u.cloudCoverage.value=clouds?0:SKY.clouds;
@@ -205,6 +228,7 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
   sunVector.set(...sunDirection(r.azimuth,r.apparentElevation)).normalize();
   for(const s of [sky,envSky]){const u=valuesOf(s);u.sunPosition.value.copy(sunVector);u.turbidity.value=T.MathUtils.lerp(SKY.turbidity,WINTER.turbidity,snow);u.mieCoefficient.value=T.MathUtils.lerp(SKY.mie,WINTER.mie,snow);
    u.cloudCoverage.value=T.MathUtils.lerp(clouds?0:SKY.clouds,OVERCAST.coverage,overcast);u.cloudDensity.value=T.MathUtils.lerp(.35,OVERCAST.density,overcast);}
+  {const t=twilight(sunVector.y);evening.value.set(t.body,t.glow);}
   if(r.moon.elevation>-1){const [x,y,z]=sunDirection(r.moon.azimuth,r.moon.elevation);moon.value.set(x,y,z,moonRadiance);}else moon.value.set(0,0,0,0);
   const transmittance=sunTransmittance(r.apparentElevation),strength=SUN_SCALE*luminance(transmittance);
   const peak=Math.max(transmittance.r,transmittance.g,transmittance.b,1e-6);
@@ -222,7 +246,7 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
   // Lawn, paving and planting average to a mid-dark, green-leaning albedo; lying snow returns most of the light.
   ground.value.setRGB(.15,.145,.13).lerp(winterGround,snow).multiplyScalar(key/Math.PI);saturation.value=T.MathUtils.lerp(T.MathUtils.lerp(.55,WINTER.saturation,snow),OVERCAST.saturation,overcast);
   // Partial adaptation: dusk reads as dusk, night stays legible.
-  const exposure=clamp(NOON_EXPOSURE*Math.pow(NOON_KEY/Math.max(key-moonKey,1e-6),.72),.02,30)*Math.pow((key-moonKey)/Math.max(key,1e-6),MOONLIGHT.adapt)*T.MathUtils.lerp(1,WINTER.exposure,snow)*T.MathUtils.lerp(1,OVERCAST.exposure,overcast);
+  const exposure=clamp(NOON_EXPOSURE*Math.pow(NOON_KEY/Math.max(key-moonKey,1e-6),.72),.02,30)*Math.pow((key-moonKey)/Math.max(key,1e-6),MOONLIGHT.adapt)*T.MathUtils.lerp(1,DUSK_EXPOSURE,twilight(sunVector.y).body)*T.MathUtils.lerp(1,WINTER.exposure,snow)*T.MathUtils.lerp(1,OVERCAST.exposure,overcast);
   const daylight=T.MathUtils.smoothstep(r.elevation,-8,10),dusk=1-T.MathUtils.smoothstep(r.elevation,-3,7);
   // Interior lamps light a floor to roughly 0.2% of the noon key, like 200 lux against 100 klx: at the evening's exposure
   // a pale sofa under one keeps its shape instead of burning out.
