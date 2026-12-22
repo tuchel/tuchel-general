@@ -16,7 +16,7 @@ const frame=only=>{renderer._nodes.nodeFrame.renderId++;let answers;steady.draw(
 assert(frame(false).every(a=>a===FULL),'a change of the scene writes everything');
 assert(frame(true).every(a=>a===FULL),'the first turning frame writes everything once');
 const since=new Array(16).fill(0);
-for(let i=0;i<40;i++){
+for(let i=0;i<STEADY.every*3;i++){
  const answers=frame(true);assert(answers[16]===FULL&&answers[17]===FULL,'the water and what moves are written on every frame');
  assert(answers.includes(SHARED)||answers.slice(0,16)[0]===FULL,'what all objects share is written once a frame');assert(answers.filter(a=>a===SHARED).length<=1);
  assert(answers.slice(0,16).filter(a=>a===NONE).length>=12,'most walls are left alone');

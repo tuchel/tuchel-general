@@ -37,6 +37,10 @@ seasonTrees(root,materials,75);assert(materials.fall.shed.value>1&&materials.fal
 seasonTrees(root,materials,SHED.flush[0]);assert.equal(materials.fall.shed.value,1,'the flush opens from what it always did');
 seasonTrees(root,materials,JAN);
 assert(materials.fall.shed.value*SHED.bare>1.06,'no leaf is left on a card in January');
+// The finer branches the leaves hide are drawn once they are down, and only then; evergreens have none.
+{const fine=()=>{const out=[];root.traverse(o=>{if(o.name==='tree-boughs')out.push(o);});return out;};
+ assert(fine().length&&fine().every(m=>m.visible&&m.castShadow),'fine branches in January');
+ seasonTrees(root,materials,172);assert(fine().every(m=>!m.visible),'none in June');seasonTrees(root,materials,JAN);}
 assert.equal(materials.fall.twig.value,1,'the cards are drawn as twigs in January');
 for(const set of sets){
  if(!sheds(set)){assert(meshes(set).every(m=>m.visible)&&!set.bare,`${set.kind} keeps its crown in January`);continue;}

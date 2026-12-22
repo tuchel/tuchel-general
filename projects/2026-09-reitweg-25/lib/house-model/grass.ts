@@ -42,8 +42,10 @@ export function eyeLevelGrass(scene:T.Scene,surfaces:T.Mesh[]){
    }
   }
  };
+ // A surface may be hidden by a group round it: the lawn that comes with the front garage lies under the drive's cobbles.
+ const inView=(o:T.Object3D):boolean=>o.visible&&(!o.parent||inView(o.parent));
  const indexed=()=>{
-  const shown=surfaces.filter(o=>o.visible),key=shown.map(o=>[o.id,o.geometry.id,...o.matrixWorld.elements].join()).join('|');
+  const shown=surfaces.filter(inView),key=shown.map(o=>[o.id,o.geometry.id,...o.matrixWorld.elements].join()).join('|');
   if(index?.key===key)return index;
   visits.clear();index?.bvh.geometry.dispose();
   let n=0;facesUp(shown,()=>{n++;});

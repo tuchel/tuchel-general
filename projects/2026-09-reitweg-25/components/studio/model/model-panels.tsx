@@ -3,7 +3,7 @@ import {useMemo,useState,type CSSProperties} from 'react';
 import {Sun,Sunrise,Sunset,Moon,Snowflake,CloudRain,Cloud,Radio,Stars,TreePine,Flame,Download,Box,ChevronRight} from 'lucide-react';
 import {Slider} from '@/components/ui/slider';
 import {viewpoints,type Level,type Viewpoint} from '@/lib/house-model/site-data';
-import type {Place,CaptureState} from '@/lib/house-model/experience-data';
+import type {Place,AirState} from '@/lib/house-model/experience-data';
 import {interiorRooms} from '@/lib/house-model/interior-data';
 import {sheets,mapMarkers,sheetOf,wholeViews,type Sheet} from '@/lib/house-model/view-map';
 import {localClock,scenes} from '@/lib/house-model/scenes';
@@ -98,9 +98,9 @@ export type MoreActions={
  quality:Quality;detected:Quality;onQuality:(q:Quality)=>void;
  /** On a computer Extreme is chosen like any setting; on a phone, past a warning. */
  computer:boolean;
- capture:CaptureState;heavy:boolean;eyeLevel:boolean;
+ air:AirState;heavy:boolean;
  /** `limit`: the largest PNG within that many bytes. */
- onSave:(limit?:number)=>void;onPhotograph:(panorama:boolean)=>void;onFilm:()=>void;onExport:()=>void;onBreeze:(on:boolean)=>void;onSound:(on:boolean)=>void;onAbout:()=>void;
+ onSave:(limit?:number)=>void;onBreeze:(on:boolean)=>void;onSound:(on:boolean)=>void;onAbout:()=>void;
  /** Whether the neighbors' buildings are shown. */
  neighbors:boolean;onNeighbors:(on:boolean)=>void;
  /** Whether the two figures wander the house and grounds (Sims Mode). */
@@ -108,14 +108,12 @@ export type MoreActions={
  /** Offered with Extreme on a computer. */
  smooth?:boolean;onSmooth?:(on:boolean)=>void;
 };
-/** Built but hidden from the More menu for now. Set any to true to offer it again; the handlers stay wired. */
-export const MORE_SHOWN={photograph:false,panorama:false,film:false,export:false};
 function Switch({on,label,note,onChange}:{on:boolean;label:string;note?:string;onChange:(on:boolean)=>void}){
  return <button className="model-item" role="switch" aria-checked={on} onClick={()=>onChange(!on)}><span>{label}{note&&<small>{note}</small>}</span><i aria-hidden/></button>;
 }
 /** The corner menu: keep a picture, sound and people, the three studies, then the settings. */
 export function MorePanel(p:MoreActions){
- const realistic=p.quality!=='model',busy=p.capture.busy||p.capture.recording;
+ const realistic=p.quality!=='model';
  const [warning,setWarning]=useState(false),labels={extreme:'Extreme',detailed:'Detailed',balanced:'Balanced',model:'Model'} as const;
  const study=(label:string,note:string,open?:()=>void)=>open&&<button className="model-item" onClick={open}><span>{label}<small>{note}</small></span><ChevronRight size={16} aria-hidden/></button>;
  // Model, the simplest drawing, is offered to a device it suits; `?quality=model` asks for it anywhere.
@@ -125,11 +123,7 @@ export function MorePanel(p:MoreActions){
    <button title={p.heavy?'A 3840 px wide PNG of this view':'A PNG at twice the screen size'} onClick={()=>p.onSave()}><Download size={15} aria-hidden/>Full size</button>
    <button title="The largest PNG that fits in 1 MB, for email and messages" onClick={()=>p.onSave(PHOTO_LIMIT)}><Download size={15} aria-hidden/>1 MB</button>
   </div>
-  {MORE_SHOWN.photograph&&realistic&&p.heavy&&<button className="model-item" disabled={busy} onClick={()=>p.onPhotograph(false)}><span>Photograph<small>Path-traced light</small></span></button>}
-  {MORE_SHOWN.panorama&&realistic&&p.heavy&&<button className="model-item" disabled={busy||!p.eyeLevel} onClick={()=>p.onPhotograph(true)}><span>360° panorama<small>{p.eyeLevel?'From this view':'Eye-level views only'}</small></span></button>}
-  {MORE_SHOWN.film&&realistic&&<button className="model-item" disabled={p.capture.busy} onClick={p.onFilm}><span>{p.capture.recording?'Finish film':'Film'}<small>20-second orbit</small></span></button>}
-  {MORE_SHOWN.export&&realistic&&p.heavy&&<button className="model-item" disabled={busy} onClick={p.onExport}><span>Export 3D model<small>Textured GLB for Blender</small></span></button>}
-  {realistic&&<Switch on={p.capture.sound} label="Sound" onChange={p.onSound}/>}
+  {realistic&&<Switch on={p.air.sound} label="Sound" onChange={p.onSound}/>}
   <Switch on={p.sims} label="People" onChange={p.onSims}/>
   <h3>Studies</h3>
   {study('Pilates studio','Plan the guest wing room',p.onStudio)}
@@ -137,7 +131,7 @@ export function MorePanel(p:MoreActions){
   {study('Inspection','Findings and photographs',p.onInspect)}
   <h3>Settings</h3>
   <Switch on={p.neighbors} label="Neighbors’ houses" onChange={p.onNeighbors}/>
-  {realistic&&<Switch on={p.capture.breeze} label="Breeze" onChange={p.onBreeze}/>}
+  {realistic&&<Switch on={p.air.breeze} label="Breeze" onChange={p.onBreeze}/>}
   {p.onSmooth&&<Switch on={!!p.smooth} label="Smooth motion" note="Softer while turning, sharp at rest" onChange={p.onSmooth}/>}
   <div className="model-label"><span>Picture quality</span></div>
   <div className="model-tiles model-tiles-low" role="radiogroup" aria-label="Picture quality">

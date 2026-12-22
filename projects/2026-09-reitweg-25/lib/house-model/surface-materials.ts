@@ -98,6 +98,9 @@ export function loadSurfaceTextures(size:512|1024,renderer:T.WebGLRenderer,onLoa
     // Image elements and ImageData are both accepted by texSubImage2D and copyExternalImageToTexture.
     target.mipmaps=[image,...levels] as unknown as T.Texture['mipmaps'];target.generateMipmaps=false;
    }
+   // Once the graphics card has them, the straight pixels (5.6 MB a set at 1024) give way to the image they came from,
+   // whose decoded copy the browser may drop; the path tracer reads its colours from that (photographic-scene.ts).
+   if(raw)target.onUpdate=()=>{target.onUpdate=null;target.source.data=loaded.image;if(target.mipmaps.length)target.mipmaps=[loaded.image,...authored!] as unknown as T.Texture['mipmaps'];};
    target.needsUpdate=true;loaded.dispose();onLoad(srgb&&url.includes('/leaves-'));
   }).catch(()=>{}));
   return tex;
