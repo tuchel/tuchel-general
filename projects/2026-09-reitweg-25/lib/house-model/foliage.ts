@@ -317,30 +317,11 @@ export const LEAF_CLOSE=1/LEAF_DETAIL.fades[1];
  * `fades`). An edge smoothed by coverage stops a graphics card skipping the leaves hidden behind others, and a crown is
  * many leaves deep, so only the few trees that near are drawn with it (drawTrees). */
 export const LEAF_EDGE=.8/LEAF_DETAIL.edges[1];
-const glslNumber=(n:number)=>Number.isInteger(n)?n.toFixed(1):String(n);
-export const leafDetailGlsl={
- vertex:`const vec2 LEAF_AT[5]=vec2[5](${BLADE.map((_,k)=>`vec2(${glslNumber(BLADE[k][0]/.34)},${glslNumber(BLADE[k][2])})`).join(',')});vLeaf=LEAF_AT[gl_VertexID%5];`,
- near:`float leafPx=max(length(dFdx(vLeaf)),length(dFdy(vLeaf))),leafNear=1.0-smoothstep(${LEAF_DETAIL.fades[0].toFixed(2)},${LEAF_DETAIL.fades[1].toFixed(2)},leafPx);`,
- // Side veins leave the rib six to a leaf and run toward the tip as they near the margin, fading there.
- colour:`float leafAcross=abs(vLeaf.x),leafRib=1.0-smoothstep(0.03,0.07+leafPx,leafAcross),leafSide=abs(fract((vLeaf.y-leafAcross*0.3)*6.0)-0.5)*2.0;
-  float leafVeins=(1.0-smoothstep(0.0,0.14+leafPx*6.0,leafSide))*(1.0-leafAcross)*0.6;
-  diffuseColor.rgb*=1.0+leafNear*(${LEAF_DETAIL.vein.toFixed(2)}*max(leafRib,leafVeins)*vec3(1.0,1.0,0.6)-0.12*leafAcross);`,
- outline:`float leafBlade=vLeaf.y<0.42?vLeaf.y/0.42:(1.0-vLeaf.y)/0.58,leafWidth=min(leafBlade,${LEAF_DETAIL.shoulder.toFixed(2)}-${LEAF_DETAIL.round.toFixed(1)}*(vLeaf.y-0.44)*(vLeaf.y-0.44))-${LEAF_DETAIL.tooth.toFixed(2)}*abs(fract(vLeaf.y*${LEAF_DETAIL.teeth.toFixed(1)})-0.5)*2.0;
-  diffuseColor.a*=mix(1.0,smoothstep(-leafPx,leafPx,leafWidth-leafAcross),1.0-smoothstep(${LEAF_DETAIL.edges[0].toFixed(2)},${LEAF_DETAIL.edges[1].toFixed(2)},leafPx));`,
- normal:`vec3 leafFace=normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition)));
-  if(dot(leafFace,normal)<0.0)leafFace=-leafFace;
-  normal=normalize(mix(normal,leafFace,${LEAF_DETAIL.face.toFixed(2)}*leafNear));`,
-};
 /** Gives the modelled leaves of trees seen close their detail (LEAF_DETAIL), and of those nearest their outline. */
 export function detailLeaves(materials:FoliageMaterials){
  materials.close.userData.detailed=true;materials.edged.alphaToCoverage=true;
- for(const material of [materials.close,materials.edged]){const outline=material===materials.edged;addShaderFeature(material,{key:'leaf-detail',compile:shader=>{
-  shader.vertexShader='varying vec2 vLeaf;\n'+after(shader.vertexShader,'begin_vertex',leafDetailGlsl.vertex);
-  let f='varying vec2 vLeaf;\n'+after(shader.fragmentShader,'color_fragment',leafDetailGlsl.near+leafDetailGlsl.colour+(outline?leafDetailGlsl.outline:''));
-  f=after(f,'roughnessmap_fragment',`roughnessFactor=mix(roughnessFactor,${LEAF_DETAIL.sheen.toFixed(2)},leafNear);`);
-  shader.fragmentShader=after(f,'normal_fragment_maps',leafDetailGlsl.normal);
- },nodes:(slots:NodeSlots)=>{
-  // The same as nodes: where on its blade from the vertex's number, the outline in the opacity (kept by coverage).
+ for(const material of [materials.close,materials.edged]){const outline=material===materials.edged;addShaderFeature(material,{key:'leaf-detail',nodes:(slots:NodeSlots)=>{
+  // Side veins leave the rib six to a leaf and run toward the tip as they near the margin, fading there. Where on its blade from the vertex's number, the outline in the opacity (kept by coverage).
   const {uniformArray,vertexIndex,varying,vec3,vec4,float,abs,fract,min,max,mix,length,dot,cross,dFdx,dFdy,normalize,smoothstep,select,positionWorld,normalWorld,materialColor,materialOpacity,materialRoughness}=slots.tsl;
   const D=LEAF_DETAIL,at=varying(uniformArray(BLADE.map((_,k)=>new T.Vector2(BLADE[k][0]/.34,BLADE[k][2]))).element(vertexIndex.toFloat().mod(5).toInt()));
   const px=max(length(dFdx(at)),length(dFdy(at))),near=float(1).sub(smoothstep(D.fades[0],D.fades[1],px)),across=abs(at.x),along=at.y;
@@ -552,27 +533,10 @@ const from=new T.Vector3(),near:number[]=[],close:number[]=[],edged:number[]=[],
 function sequence(a:number[],b:number[],c:number[],d:number[]){
  order.length=0;order.push(...a,...b,...c,...d,...rest);return order;
 }
-/** Each tree under `root` with a world box holding its trunk, crown and leaf-card crown, a little grown for the breeze;
- * `set` and `index` name it to drawTrees' `hidden`. */
-export function treeBoxes(root:T.Object3D){
- const out:{set:object;index:number;box:T.Box3}[]=[];
- root.updateMatrixWorld(true);
- root.traverse(o=>{
-  for(const set of (o.userData.treeSets??[]) as TreeSet[]){
-   const local=new T.Box3();
-   for(const mesh of [set.bark,...set.crowns,...set.lod??[]]){mesh.geometry.computeBoundingBox();local.union(mesh.geometry.boundingBox!);}
-   local.expandByVector(local.getSize(new T.Vector3()).multiplyScalar(.03));
-   const world=new T.Matrix4();
-   set.matrices.forEach((m,index)=>out.push({set,index,box:local.clone().applyMatrix4(world.multiplyMatrices(o.matrixWorld,m))}));
-  }
- });
- return out;
-}
 /** Draws only the trees some camera in `cameras` can see; near modelled trees whose leaves would cover under LEAF_PIXELS
- * pixels, seen from `eye`'s camera with `pixel` radians a pixel, are drawn as their leaf-card crowns. `hidden`: trees
- * known to be out of the first camera's sight (tree-occlusion.ts) are left out unless another camera sees them. Shadows
- * still come from every tree (drawnCount). Returns how many trees are drawn, and how, and how many `hidden` left out. */
-export function drawTrees(root:T.Object3D,cameras:T.Camera[],pixel:number,eye:T.Camera,hidden?:(set:object,index:number)=>boolean,trimWebGL=false,clustered=false){
+ * pixels, seen from `eye`'s camera with `pixel` radians a pixel, are drawn as their leaf-card crowns. Shadows
+ * still come from every tree (drawnCount). Returns how many trees are drawn, and how. */
+export function drawTrees(root:T.Object3D,cameras:T.Camera[],pixel:number,eye:T.Camera,trimWebGL=false,clustered=false){
  // Tree stands are fixed at construction. Seasons and camera changes mutate the sets in place.
  let sets=treeLists.get(root);
  if(!sets){sets=[];root.traverse(o=>{if(o.userData.treeSets)sets!.push(...o.userData.treeSets);});treeLists.set(root,sets);}
@@ -582,7 +546,7 @@ export function drawTrees(root:T.Object3D,cameras:T.Camera[],pixel:number,eye:T.
  });
  eye.getWorldPosition(from);
  const tight=trimWebGL&&cameras.length===1?cameras[0]:undefined;
- let drawn=0,farDrawn=0,lodDrawn=0,left=0;
+ let drawn=0,farDrawn=0,lodDrawn=0;
  for(const set of sets){
    near.length=close.length=edged.length=far.length=rest.length=0;
    const fine=!!set.close&&!!(set.close.material as T.Material).userData.detailed;
@@ -596,9 +560,8 @@ export function drawTrees(root:T.Object3D,cameras:T.Camera[],pixel:number,eye:T.
    }
    for(let i=0;i<set.matrices.length;i++){
     sphere.set(set.centres[i],set.radii[i]);
-    let others=false;for(let j=1;j<cameras.length;j++)if(frusta[j].intersectsSphere(sphere)){others=true;break;}
-    if(!others&&!frusta[0].intersectsSphere(sphere)){rest.push(i);continue;}
-    if(!others&&hidden?.(set,i)){rest.push(i);left++;continue;}
+    let seen=false;for(let j=0;j<cameras.length;j++)if(frusta[j].intersectsSphere(sphere)){seen=true;break;}
+    if(!seen){rest.push(i);continue;}
     const size=set.leaf[i]/(set.origins[i].distanceTo(from)*pixel);
     const nearest=fine||cards?set.leaf[i]/(Math.max(.5,set.centres[i].distanceTo(from)-set.radii[i])*pixel):Infinity;
     if(cards)cards[i]=nearest<(cards[i]?4:3.5)?1:0;
@@ -618,7 +581,7 @@ export function drawTrees(root:T.Object3D,cameras:T.Camera[],pixel:number,eye:T.
    if(set.lod){sequence(far,near,close,edged);for(const c of set.lod)arrange(set,c,order,far.length,tight);}
    drawn+=full+far.length;lodDrawn+=far.length;if(!set.lod)farDrawn+=near.length;
  }
- return {drawn,farDrawn,lod:lodDrawn,hidden:left};
+ return {drawn,farDrawn,lod:lodDrawn};
 }
 
 /**

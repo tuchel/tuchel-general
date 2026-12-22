@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
-import {addShaderFeature,after,materialsOf} from './shader-features';
-import {colourPass,colourPassNode} from './albedo-pass';
+import {addShaderFeature,materialsOf} from './shader-features';
+import {colourPassNode} from './albedo-pass';
 
 /** Fair-weather cumulus on a spring morning (Detailed and Extreme): a layer from 1,400 to 2,600 m above the house, about a third of
  * the sky covered, drifting east-north-east at 8 m/s while Breeze is on.
@@ -199,7 +199,7 @@ export function createClouds(renderer:T.WebGLRenderer,gpu?:CloudsGPU){
  // `owed`: bands still to re-bake for a new sun; `drifting`: the wind moved the clouds since the last full round.
  // `swept`: only the ground's shadow has followed the wind, while the view moves; `stale`: the sky has yet to follow it.
  let band=0,owed=1,drifting=false,lastWind=0,swept=false,stale=false;
- const shadowUniforms={uCloudShadow:{value:shadowTarget.texture},uCloudSpan:{value:H.span},uCloudTraced:colourPass};
+ const shadowUniforms={uCloudShadow:{value:shadowTarget.texture},uCloudSpan:{value:H.span}};
  const drawBand=()=>{
   const y=band*S.band,h=Math.min(S.band,S.height-y);
   skyMaterial.uniforms.uBand.value.set(y/S.height,(y+h)/S.height);band2.copy(skyMaterial.uniforms.uBand.value);
@@ -278,8 +278,7 @@ export function createClouds(renderer:T.WebGLRenderer,gpu?:CloudsGPU){
       vCloudWorld=(modelMatrix*cloudWorld).xyz;`);
      const chunk=T.ShaderChunk.lights_fragment_begin,anchor='getDirectionalLightInfo( directionalLight, directLight );';
      if(!chunk.includes(anchor))throw new Error('lights_fragment_begin has no directional light step');
-     const traced=after(shader.fragmentShader,'color_fragment',`if(uCloudTraced>0.5)diffuseColor.rgb*=mix(${SKYLIT.toFixed(2)},1.0,texture2D(uCloudShadow,vCloudWorld.xz/uCloudSpan+0.5).r)/mix(${SKYLIT.toFixed(2)},1.0,texture2D(uCloudShadow,vec2(0.5)).r);`);
-     shader.fragmentShader='uniform sampler2D uCloudShadow;uniform float uCloudSpan;uniform float uCloudTraced;varying vec3 vCloudWorld;\n'+traced.replace('#include <lights_fragment_begin>',
+     shader.fragmentShader='uniform sampler2D uCloudShadow;uniform float uCloudSpan;varying vec3 vCloudWorld;\n'+shader.fragmentShader.replace('#include <lights_fragment_begin>',
       chunk.replace(anchor,anchor+'\ndirectLight.color*=texture2D(uCloudShadow,vCloudWorld.xz/uCloudSpan+0.5).r;'));
     },variant:'',nodes:slots=>{const {texture,positionWorld,vec2,mix,materialColor}=slots.tsl,share=texture(shadowTarget.texture,positionWorld.xz.div(H.span).add(.5)).r.toVar();
      const here=mix(SKYLIT,1,share).div(mix(SKYLIT,1,texture(shadowTarget.texture,vec2(.5)).r));slots.colour=(slots.colour??materialColor).mul(mix(1,here,colourPassNode(slots.tsl)));

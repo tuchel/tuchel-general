@@ -38,12 +38,12 @@ assert(crowns>0&&modelled>0,'both kinds drawn in this deep view');
 const viewer=readFileSync('lib/house-model/viewer.ts','utf8');
 assert(viewer.includes("const clustered=accelerated&&new URLSearchParams(location.search).get('canopy')!=='original'"),'the main view defaults to clustered crowns with an original-canopy override');
 assert(viewer.includes('clustered&&canTrim()&&!reflected'),'limit the change to eligible exterior frames without a mirror');
-const clustered=drawTrees(scene,[camera],pixel,camera,undefined,false,true);
+const clustered=drawTrees(scene,[camera],pixel,camera,false,true);
 assert.equal(clustered.drawn,counts.drawn);
 assert(clustered.lod>counts.lod,'the clustered view selects more lit crowns');
 assert(clustered.lod<clustered.drawn-clustered.farDrawn,'close trees keep their geometry');
 assert.deepEqual(drawTrees(scene,[camera],pixel,camera),counts,'original selection restored');
-assert.deepEqual(drawTrees(scene,[camera,camera],pixel,camera,undefined,false,true),counts,'the mirror keeps its original selection');
+assert.deepEqual(drawTrees(scene,[camera,camera],pixel,camera,false,true),counts,'the mirror keeps its original selection');
 drawTrees(scene,[camera],pixel,camera);
 // Shadows: every tree casts at full detail; crowns cast none, nor do the leaves kept for trees seen close (the plain
 // leaves of the same trees cast for them).
@@ -104,7 +104,7 @@ for(const style of ['hybrid','leaves']){
  const canopy=one.getObjectByName(style==='leaves'?'tree-leaves':'tree-leaf-cards');
  drawTrees(one,[edge],.0001,edge);
  assert.equal(canopy.count,2,'loose sphere touches both trees');
- drawTrees(one,[edge],.0001,edge,undefined,true);
+ drawTrees(one,[edge],.0001,edge,true);
  assert.equal(canopy.count,1,'offscreen crown skipped');
  canopy.onBeforeShadow();assert.equal(canopy.count,2,'shadow still includes every pine');
  canopy.onAfterShadow();canopy.onBeforeRender();assert.equal(canopy.count,1);

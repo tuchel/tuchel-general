@@ -8,7 +8,7 @@ import {computeBoundsTree,acceleratedRaycast} from 'three-mesh-bvh';
 // those that testing every surface ray by ray places.
 await build({entryPoints:['lib/house-model/build-model.ts','lib/house-model/grass.ts','lib/house-model/ground-wear.ts','lib/house-model/experience-data.ts','lib/house-model/static-batch.ts','lib/house-model/pool.ts','lib/house-model/site-openings.ts','lib/house-model/renovation-data.ts'],outdir:'tmp/grass-check',splitting:true,outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'error'});
 const load=name=>import(`../tmp/grass-check/${name}.mjs`);
-const [{buildHouseModel},{eyeLevelGrass},{places},{batchStatic},{terrainWithPoolOpening},{groundOpenings},{renovationState},{bareGround}]=await Promise.all(['build-model','grass','experience-data','static-batch','pool','site-openings','renovation-data','ground-wear'].map(load));
+const [{buildHouseModel},{eyeLevelGrass},{places},{batchStatic},{terrainWithPoolOpening,onPoolDeck},{groundOpenings},{renovationState},{bareGround}]=await Promise.all(['build-model','grass','experience-data','static-batch','pool','site-openings','renovation-data','ground-wear'].map(load));
 
 // The house as the viewer shows it: static batches and the surrounding lawn.
 const model=buildHouseModel(true),scene=new T.Scene();scene.add(model.root);
@@ -36,7 +36,7 @@ const rayByRay=eye=>{
    const r=Math.sqrt(inner*inner+random()*(outer*outer-inner*inner)),a=random()*Math.PI*2,x=eye.x+Math.cos(a)*r,z=eye.z+Math.sin(a)*r;
    ray.set(new T.Vector3(x,eye.y+3,z),down);ray.far=eye.y+8;
    const hit=ray.intersectObjects(near,false)[0];
-   if(!hit||!isLawn(hit.object))continue;
+   if(!hit||!isLawn(hit.object)||onPoolDeck(x,z))continue;
    // Fewer over soil and trodden edges (ground-wear.ts).
    if(bareGround(x,z)>random())continue;
    random();random();random();out.push([x,hit.point.y+.002,z]);
@@ -59,6 +59,9 @@ for(const [key,eye] of eyes)counts[key]=same(eye,key);
 assert(counts.court>1000&&counts.lane>1000,'grass grows in the courtyard and by the curb');
 // None on the drive's cobbles, whose hidden front-garage lawn lies just under them.
 {const eye=new T.Vector3(-31.5,1.7,2);same(eye,'the drive');const on=placed().filter(([x,,z])=>x>-31&&x<-26&&z>.3&&z<3.3).length;assert.equal(on,0,`${on} clumps on the drive's cobbles`);}
+// None on the pool's deck boards, wherever they lie.
+{const eye=new T.Vector3(-1,1.65,16.5),deck=scene.getObjectByName('weathered-grey-pool-deck-boards'),b=new T.Box3().setFromObject(deck);same(eye,'the pool');
+ const on=placed().filter(([x,,z])=>x>b.min.x&&x<b.max.x&&z>b.min.z&&z<b.max.z).length;assert.equal(on,0,`${on} clumps on the pool's deck`);assert(placed().some(([,,z])=>z<b.min.z&&z>b.min.z-.3),'the lawn runs up to it');}
 show({...renovationState(),terrace:true});
 const terrace=new T.Vector3(7.5,1.65,5.8);
 const paved=same(terrace,'east terrace, paved');show(renovationState());assert(same(terrace,'east terrace, lawn')>paved,'the terrace takes the grass beneath it');

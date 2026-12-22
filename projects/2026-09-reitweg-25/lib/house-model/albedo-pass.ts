@@ -1,8 +1,8 @@
 import * as T from 'three';
-import {addShaderFeature,after,hasShaderFeature,materialsOf,type NodeSlots} from './shader-features';
+import {addShaderFeature,hasShaderFeature,materialsOf,type NodeSlots} from './shader-features';
 
 /** The live view's surface colours, unlit, at full resolution: what the traced image's light is multiplied by to bring
- * back the texture detail the tracer's fewer pixels lose (Extreme; post.ts, live-trace-webgpu.ts). While the pass draws,
+ * back the texture detail the tracer's fewer pixels lose (Extreme; post-gpu.ts, live-trace-webgpu.ts). While the pass draws,
  * every surface material writes its colour after textures, tints and vertex colours instead of its light: one uniform
  * branch, so the lit view's programs serve both. */
 export const ALBEDO_KEY='albedo-output';
@@ -19,10 +19,7 @@ const SURFACES=new Set(['MeshStandardMaterial','MeshPhysicalMaterial','MeshBasic
 /** Glass, water and other see-through surfaces: both colour passes leave them out, so each shows what lies behind. */
 export const seeThrough=(m:T.Material)=>m.transparent||((m as T.MeshPhysicalMaterial).transmission??0)>=.5;
 export function addAlbedoOutput(root:T.Object3D){
- root.traverse(o=>{for(const m of materialsOf(o))if(SURFACES.has(m.type)&&!hasShaderFeature(m,ALBEDO_KEY))addShaderFeature(m,{key:ALBEDO_KEY,compile:shader=>{
-  shader.uniforms.uAlbedoPass=colourPass;
-  shader.fragmentShader='uniform float uAlbedoPass;\n'+after(shader.fragmentShader,'dithering_fragment','if(uAlbedoPass>0.5)gl_FragColor=vec4(diffuseColor.rgb,1.0);');
- },nodes:slots=>{
+ root.traverse(o=>{for(const m of materialsOf(o))if(SURFACES.has(m.type)&&!hasShaderFeature(m,ALBEDO_KEY))addShaderFeature(m,{key:ALBEDO_KEY,nodes:slots=>{
   const {select,vec4,diffuseColor}=slots.tsl,on=colourPassNode(slots.tsl),before=slots.output;
   slots.output=(colour:any)=>select(on.greaterThan(.5),vec4(diffuseColor.rgb,1),before?before(colour):colour); // eslint-disable-line @typescript-eslint/no-explicit-any
  }});});

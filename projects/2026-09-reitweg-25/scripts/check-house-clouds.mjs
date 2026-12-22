@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import * as T from 'three';
 import {build} from 'esbuild';
 await build({entryPoints:['lib/house-model/clouds.ts','lib/house-model/device-tier.ts','lib/house-model/sun-position.ts'],outdir:'tmp/clouds-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external'});
 const {CLOUDS,SWEEP,coverageThreshold}=await import('../tmp/clouds-check/clouds.mjs');
 const {tiers,tierFor}=await import('../tmp/clouds-check/device-tier.mjs');
 const {sunDirection,sunStudyReading,initialSunStudy}=await import('../tmp/clouds-check/sun-position.mjs');
 
-// The cloud field of clouds.ts (its GLSL, without the fine erosion), in JavaScript.
+// The cloud field of clouds.ts (its shader, without the fine erosion), in JavaScript.
 const fract=x=>x-Math.floor(x),mix=(a,b,t)=>a+(b-a)*t,smooth=(e0,e1,x)=>{const t=Math.min(1,Math.max(0,(x-e0)/(e1-e0)));return t*t*(3-2*t);};
 const hash3=(x,y,z)=>{x=fract(x*.3183099+.1)*17;y=fract(y*.3183099+.1)*17;z=fract(z*.3183099+.1)*17;return fract(x*y*z*(x+y+z));};
 const noise3=(x,y,z)=>{const ix=Math.floor(x),iy=Math.floor(y),iz=Math.floor(z),h=(a,b,c)=>hash3(ix+a,iy+b,iz+c);let fx=x-ix,fy=y-iy,fz=z-iz;fx=fx*fx*(3-2*fx);fy=fy*fy*(3-2*fy);fz=fz*fz*(3-2*fz);
@@ -50,32 +51,32 @@ for(const q of ['extreme','detailed'])assert(tiers[q].clouds,`${q} has clouds`);
 // A new sun re-bakes the sky a few bands a frame, round the sky in a few frames, so dragging the time stays smooth.
 const bands=CLOUDS.sky.height/CLOUDS.sky.band;assert(CLOUDS.sky.perFrame>=1&&bands/CLOUDS.sky.perFrame<=4,`${CLOUDS.sky.perFrame} of ${bands} bands a frame`);
 assert(!/for\(let i=0;i<bands;i\+\+\)drawBand\(\)/.test(clouds),'no frame bakes the whole sky');
-// GLSL cannot be compiled here; at least every shader string in clouds.ts balances its braces.
+// The shader cannot be compiled here; at least it balances its braces.
 const source=fs.readFileSync('lib/house-model/clouds.ts','utf8');
-for(const [,glsl] of source.matchAll(/(?:NOISE=|fragmentShader:)`([^`]*)`/g)){const body=glsl.replace(/\$\{[^}]*\}/g,'0');assert.equal((body.match(/\{/g)||[]).length,(body.match(/\}/g)||[]).length,'balanced braces in a cloud shader');}
+for(const [,glsl] of source.matchAll(/_WGSL=`([^`]*)`/g)){const body=glsl.replace(/\$\{[^}]*\}/g,'0');assert.equal((body.match(/\{/g)||[]).length,(body.match(/\}/g)||[]).length,'balanced braces in a cloud shader');}
 const lighting=fs.readFileSync('lib/house-model/lighting.ts','utf8'),viewer=fs.readFileSync('lib/house-model/viewer.ts','utf8'),scene=fs.readFileSync('lib/house-model/photographic-scene.ts','utf8');
-assert(/cloudsToward\(direction\)/.test(lighting)&&/cloudCoverage\.value=clouds\?0:SKY\.clouds/.test(lighting),'the sky shows the clouds instead of the flat layer');
+assert(/clouds\.toward\(gpu\.tsl,direction\)/.test(lighting)&&/cloudCoverage\.value=clouds\?0:SKY\.clouds/.test(lighting),'the sky shows the clouds instead of the flat layer');
 assert(/clouds\?\.shade\(\[scene\]\)/.test(viewer),'lit surfaces take cloud shadows');
 assert(/pace=breeze\?\.breezeOn\?1:sweeping&&!reduced\?SWEEP:0;/.test(viewer)&&/cloudClock\+=delta\*pace;if\(pace===SWEEP\)lighting\?\.sweep\(cloudClock\);else lighting\?\.drift\(cloudClock\);/.test(viewer),'the breeze moves the clouds, and so does a moving view; at rest without a breeze they stand');
 assert(SWEEP>1&&SWEEP<=8);assert(/else if\(swept\)\{swept=false;lighting\?\.restClouds\(\);settleClouds\(\);\}/.test(viewer),'the traced picture follows once they stop');
 // The traced light knows only the cloud over the house: the ground's shadows come with the colours it is multiplied by.
-assert(/if\(uCloudTraced>0\.5\)diffuseColor\.rgb\*=mix\(/.test(clouds)&&/mix\(1,here,colourPassNode\(slots\.tsl\)\)/.test(clouds)&&/uCloudTraced:colourPass/.test(clouds));
+assert(/mix\(1,here,colourPassNode\(slots\.tsl\)\)/.test(clouds));
 assert(/intensity\*=sunScale/.test(scene),'the traced sun is dimmed by cloud over the house');
 
 // The Clouds toggle (More): off by default, so the sun's light reads alone while the time of day is scanned. Off, the
 // field is empty, so the sky is clear and no shadow falls; the traced sun is at full strength. Switching re-bakes the
 // sky as a new sun does, then the sky light, the room reflections and the traced image follow.
 {const {createClouds}=await import('../tmp/clouds-check/clouds.mjs'),reads=[];
- const renderer={getRenderTarget:()=>null,setRenderTarget(){},render(){},readRenderTargetPixels:(t,x,y,w,h,data)=>{reads.push(1);data[0]=128;}};
- const c=createClouds(renderer);
+ const renderer={getRenderTarget:()=>null,setRenderTarget(){},render(){},readRenderTargetPixelsAsync:async()=>{reads.push(1);return new Uint8Array([128,0,0,0]);}};
+ const c=createClouds(renderer,{tsl:await import('three/tsl'),NodeMaterial:T.Material,QuadMesh:class{render(){}}});
  assert.equal(c.enabled,false,'clouds start off');assert.equal(c.sky.image.width,1);assert.equal(c.shadow.image.height,1);assert.equal(c.atHouse(),1,'off, the sun reaches the house in full');assert.equal(reads.length,0,'without reading the graphics card');
  for(let i=0;i<8&&c.baking;i++)c.update(CLOUDS.sky.perFrame);c.drift(5);assert.equal(c.update(),false,'off, the breeze re-bakes nothing');
  assert.equal(c.setEnabled(true),true,'switching them on is a change');assert(c.baking,'on, the sky re-bakes');assert.equal(c.sky.image.width,CLOUDS.sky.width);
  for(let i=0;i<8&&c.baking;i++)c.update(CLOUDS.sky.perFrame);assert(!c.baking,'in a few frames');
- assert.equal(c.atHouse(),128/255,'on, what is over the house dims the traced sun');assert.equal(c.setEnabled(true),false,'switching on again changes nothing');
+ await Promise.resolve();await Promise.resolve();assert.equal(c.atHouse(),128/255,'on, what is over the house dims the traced sun');assert.equal(c.setEnabled(true),false,'switching on again changes nothing');
  c.sweep(9);assert.equal(c.update(4),'shadow','a moving view moves the shadow alone');assert(!c.baking&&c.update()===false);assert(c.rest()&&c.baking,'at rest the sky follows');for(let i=0;i<8&&c.baking;i++)c.update(CLOUDS.sky.perFrame);assert(!c.baking&&!c.rest());
  assert.equal(c.setEnabled(false),true,'and off again re-bakes');assert(c.baking&&c.atHouse()===1,'to a clear sky');assert.equal(c.sky.image.width,1);c.update();assert(!c.baking);c.dispose();
- assert(/float cloudDensity\(vec3 p,bool detail\)\{\n if\(uCloudsOn<0\.5\)return 0\.0;/.test(source),'off, the field is empty: no cloud in the sky and no shadow on the ground');
+ assert(/fn cloudDensity\([^)]*\)->f32\{\n if\(field\.w<0\.5\)\{return 0\.0;\}/.test(source),'off, the field is empty: no cloud in the sky and no shadow on the ground');
  assert(/setClouds:\(on:boolean\)=>\{if\(!clouds\?\.setEnabled\(on\)\)return false;cloudsAll=true;return true;\}/.test(lighting),'the sky light follows once the sky is re-baked');
  assert(/setClouds:\(on:boolean\)=>\{if\(!lighting\?\.setClouds\(on\)\)return;settleClouds\(\);changed\(\);\}/.test(viewer)&&/settleClouds=\(\)=>\{clearTimeout\(cloudSettle\);cloudSettle=setTimeout\(\(\)=>\{void motionTrace\?\.relight\(\);probes\?\.request\(\);live\?\.relight\(\);changed\(\);\},SUN_SETTLE\);\}/.test(viewer),'room reflections and the traced image follow');
  const page=fs.readFileSync('components/studio/model/house-model.tsx','utf8'),panels=fs.readFileSync('components/studio/model/model-panels.tsx','utf8');

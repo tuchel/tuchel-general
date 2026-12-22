@@ -6,6 +6,10 @@ import {sitePoint} from './site-data';
 export const poolCenter=sitePoint(916,815);
 // Labelled 16 × 4 m water footprint. Surround widths and depth are photo estimates.
 export const poolOpening={x:poolCenter[0],z:poolCenter[1],width:16,depth:4};
+/** Around the water: pale stone coping, then gray deck boards. */
+const RIM=.32,DECK=.48;
+/** Whether a point lies on the pool, its coping or its deck, or within `margin` of them. */
+export const onPoolDeck=(x:number,z:number,margin=.03)=>Math.abs(x-poolOpening.x)<poolOpening.width/2+RIM+DECK+margin&&Math.abs(z-poolOpening.z)<poolOpening.depth/2+RIM+DECK+margin;
 export function poolHole(){
  const {x,z,width:w,depth:d}=poolOpening;
  return new T.Path([[x-w/2,-z-d/2],[x+w/2,-z-d/2],[x+w/2,-z+d/2],[x-w/2,-z+d/2]].map(([a,b])=>new T.Vector2(a,b)));
@@ -23,7 +27,7 @@ export function buildPool(){
  }
  // Tops meet the lawn (y=.005), with millimetres of relief rather than a plinth.
  // Pale stone coping about 0.32 m wide; grey deck boards run parallel to the water (IMG_1574, 9C75DDCD).
- const rimWidth=.32,outerX=8+rimWidth,outerZ=2+rimWidth,deckWidth=.48;
+ const rimWidth=RIM,outerX=8+rimWidth,outerZ=2+rimWidth,deckWidth=DECK;
  for(const side of [-1,1]){
   box('pool-pale-edge',0,-.035,side*(2+rimWidth/2),16,.05,rimWidth,rim);
   box('pool-pale-edge',side*(8+rimWidth/2),-.035,0,rimWidth,.05,4+rimWidth*2,rim);

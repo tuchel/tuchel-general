@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "plugins": [{ "name": "next" }],
+    "paths": { "@/*": ["../*"] },
+    "types": ["node", "@cloudflare/workers-types"]
+  },
+  "include": ["../lib/house-model/*.d.ts", "next-env.d.ts", "**/*.ts", "**/*.tsx"],
+  "exclude": ["node_modules", "examples", "dist"]
+}

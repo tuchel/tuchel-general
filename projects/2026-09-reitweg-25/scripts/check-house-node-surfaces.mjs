@@ -28,14 +28,9 @@ tufts.name='meadow-grass';tufts.geometry.setAttribute('plantNumber',new T.Instan
 const wind=atmosphere(tufts);assert(tufts.material.positionNode);wind.dispose();
 console.log('Passed: actual three/tsl surface and wind node composition, board spacing and aspect.');
 // Dry tile weathering should disappear in the overview, without fading rain or the scan.
-drawWithNodes(undefined);
-const roof=new T.MeshStandardMaterial({color:'#3d3e40'});
-roof.userData.photo='roof';
-finishSurfaces(new T.Mesh(new T.BoxGeometry(),roof),sets,{value:0},true,true);
-const shader={uniforms:{},vertexShader:T.ShaderLib.physical.vertexShader,fragmentShader:T.ShaderLib.physical.fragmentShader};
-roof.onBeforeCompile(shader,null);
-const {WEATHER,RELIEF}=await import('../tmp/node-surfaces/surface-materials.mjs');
+const {WEATHER}=await import('../tmp/node-surfaces/surface-materials.mjs');
 assert(WEATHER.lichen>0&&WEATHER.lichen<=.05);
-assert(shader.fragmentShader.includes('float wear=1.0-smoothstep('+RELIEF.near.toFixed(3)+','+RELIEF.far.toFixed(3)));
-assert(shader.fragmentShader.includes('surfaceAlbedo*=1.0+vec3(')&&shader.fragmentShader.includes('surfaceAlbedo*=1.0-0.22*uWet'));
+const code=(await import('node:fs')).readFileSync('lib/house-model/surface-materials.ts','utf8');
+assert(code.includes('let fade=1.0-smoothstep(${f(RELIEF.near)},${f(RELIEF.far)},rangeM);'));
+assert(code.includes('mul(WEATHER.lichen).mul(wear.x).add(1))')&&code.includes('.mul(float(1).sub(rain.mul(.22)));'));
 console.log('Passed: roof wear is a bounded relative tint, only close up. Rain remains active.');

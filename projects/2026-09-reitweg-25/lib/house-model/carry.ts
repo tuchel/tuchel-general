@@ -3,7 +3,7 @@ import * as T from 'three';
 /** Beyond this depth (m) only the distant land and the sky are drawn (alpine-terrain.ts). Their light and air are in their
  * own pictures, so a traced image leaves them as the live view shows them. */
 export const LAND=900;
-/** Carrying a traced image through small moves (Extreme; post.ts). `move` (m) and `turn` (radians): how far the view
+/** Carrying a traced image through small moves (Extreme; post-gpu.ts). `move` (m) and `turn` (radians): how far the view
  * may go from the one the image was traced for; `tolerance`: how far (a share of the distance, plus 5 cm) the kept
  * depth may differ from where a point should be before it counts as uncovered. */
 export const CARRY={move:1.5,turn:T.MathUtils.degToRad(30),tolerance:.03};
@@ -17,7 +17,7 @@ export function carryApplies(kept:T.Camera,camera:T.Camera){
 
 /** Where the kept view saw the point under `uv` (0–1) at `depth` (metres along the view) in `camera`'s view, and whether
  * it still saw that point there: on its screen, in front of it, and with `keptDepth` (its depth at that place) within
- * the tolerance. The finish does the same per pixel (post.ts, TracedBlend). */
+ * the tolerance. The finish does the same per pixel (post-gpu.ts). */
 export function reproject(uv:T.Vector2,depth:number,camera:T.Camera,kept:KeptView,keptDepth:number){
  const ray=new T.Vector4(uv.x*2-1,uv.y*2-1,1,1).applyMatrix4(camera.projectionMatrixInverse);ray.divideScalar(ray.w);
  const world=new T.Vector4(ray.x,ray.y,ray.z,0).multiplyScalar(depth/-ray.z).setW(1).applyMatrix4(camera.matrixWorld);
@@ -27,7 +27,7 @@ export function reproject(uv:T.Vector2,depth:number,camera:T.Camera,kept:KeptVie
  return {uv:at,valid};
 }
 
-/** Traced light that stays while the camera moves (Extreme; post.ts). When a traced image is shown, what it changed is
+/** Traced light that stays while the camera moves (Extreme; post-gpu.ts). When a traced image is shown, what it changed is
  * kept as well: the traced image over the live one, point by point (held between `least` and `most`), which is light
  * and not surface, read `fine` levels down so that only broad light is carried. Moving frames are multiplied by it where the traced view saw the same point, so the traced view's
  * bounced light and soft shadows stay on the walls while the live frame supplies surfaces, reflections and what moves.
@@ -42,13 +42,3 @@ export function lightCarried(kept:T.Camera,camera:T.Camera,looked=0){
  const gone=Math.max(a.distanceTo(b)/Math.max(LIGHT_CARRY.move,looked*LIGHT_CARRY.share),kept.getWorldDirection(new T.Vector3()).angleTo(camera.getWorldDirection(new T.Vector3()))/LIGHT_CARRY.turn);
  return 1-T.MathUtils.smoothstep(gone,LIGHT_CARRY.full,1);
 }
-export const lightCarryGlsl=`uniform sampler2D frame;uniform sampler2D ratio;uniform sampler2D depth;uniform sampler2D prevDepth;uniform float amount;uniform mat4 prevViewProj;uniform mat4 prevView;uniform mat4 invProj;uniform mat4 camWorld;varying vec2 vUv;
- void main(){
-  vec4 c=texture2D(frame,vUv),ray=invProj*vec4(vUv*2.0-1.0,1.0,1.0);ray.xyz/=ray.w;
-  vec4 world=camWorld*vec4(ray.xyz*(texture2D(depth,vUv).r/-ray.z),1.0),clip=prevViewProj*world;
-  vec2 at=clip.xy/clip.w*0.5+0.5;float expected=-(prevView*world).z;
-  float valid=clip.w>0.0&&abs(texture2D(prevDepth,at).r-expected)<${CARRY.tolerance}*expected+0.05?smoothstep(0.0,${LIGHT_CARRY.edge.toFixed(2)},min(min(at.x,at.y),min(1.0-at.x,1.0-at.y))):0.0;
-  // A point the traced view did not see takes the light of that part of the frame as a whole, so no patch of live
-  // light opens beside what passes in front.
-  gl_FragColor=vec4(c.rgb*mix(vec3(1.0),mix(texture2D(ratio,clamp(at,0.0,1.0),${LIGHT_CARRY.coarse.toFixed(1)}).rgb,texture2D(ratio,at,${LIGHT_CARRY.fine.toFixed(1)}).rgb,valid),amount),c.a);
- }`;

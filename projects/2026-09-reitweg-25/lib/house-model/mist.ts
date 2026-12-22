@@ -5,7 +5,7 @@ import {Pass,FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
  * that height), through which 1/`reach` of the light is lost per metre along the ground at its fullest. It lies while
  * the sun is between `sun[0]` and `sun[1]` degrees, fullest just after sunrise, and a third as much at the same sun in
  * the evening; `summer` is what a midsummer morning keeps of it. Looked up from each pixel's depth, so it costs one
- * pass and shows in the path-traced still as well (post.ts). It lies unevenly: within 150 m its density runs between
+ * pass and shows in the path-traced still as well (post-gpu.ts). It lies unevenly: within 150 m its density runs between
  * `patch[0]` and `patch[1]` of the mean, in pools about `patchSize` m across. */
 export const MIST={depth:1.3,reach:38,sun:[-7,22] as const,peak:5,evening:.3,summer:.6,patch:[.55,1.45] as const,patchSize:14,
  /** Over the low country by the lake, from `from` m to `to` m below the house, the cold air lies `deep` times as thick, in
@@ -18,7 +18,7 @@ export function mistAmount(elevation:number,minutes:number,day:number){
  const season=T.MathUtils.lerp(1,MIST.summer,Math.max(0,Math.cos((day-172)/365*2*Math.PI)));
  return rise*(minutes<720?1:MIST.evening)*season;
 }
-/** `vec3 mistOver(colour, eye, point, mist)`: `colour` seen from `eye` at `point` (world), through mist of colour
+/** For Detailed's WebGL renderer (post-gpu.ts has the same as nodes). `vec3 mistOver(colour, eye, point, mist)`: `colour` seen from `eye` at `point` (world), through mist of colour
  * `mist.rgb` and ground density `mist.a` per metre. */
 export const mistGlsl=`
 float mistHash(vec2 c){vec3 p=fract(vec3(c.xyx)*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
@@ -39,33 +39,22 @@ vec3 mistOver(vec3 colour,vec3 eye,vec3 point,vec4 mist){
  * the light within about `reach` m, so a halo stays round its lamp. `nearest`
  * (m) keeps a ray through the lamp itself finite; at most `most` lamps are counted. */
 export const AIR_GLOW={clear:.25,strength:.001,reach:2.5,colour:'#ffd9a8',nearest:.35,most:32};
-/** `vec3 lampGlow(eye, dir, dist)`: the glow a ray from `eye` along `dir` gathers in `dist` m, from the lamps at
- * `glowLamps` and of colour and strength `glow`. */
-export const glowGlsl=(count:number)=>`
-uniform vec3 glowLamps[${Math.max(1,count)}];uniform vec3 glow;
-vec3 lampGlow(vec3 eye,vec3 dir,float dist){
- if(glow.r<=0.0)return vec3(0.0);
- float sum=0.0;
- for(int i=0;i<${count};i++){vec3 q=glowLamps[i]-eye;float along=dot(q,dir),h=max(sqrt(max(dot(q,q)-along*along,0.0)),${AIR_GLOW.nearest.toFixed(2)});sum+=(atan((dist-along)/h)+atan(along/h))/h*exp(-h/${AIR_GLOW.reach.toFixed(1)});}
- return glow*sum;
-}`;
-
 export class MistPass extends Pass{
  private material:T.ShaderMaterial;private quad:FullScreenQuad;
- /** `mist`: the uniform shared with the traced blend: colour and ground density. */
- constructor(private camera:T.PerspectiveCamera,depth:T.Texture,private mist:{value:T.Vector4},glow:{value:T.Vector3},lamps:T.Vector3[]=[]){
+ /** `mist`: colour and ground density. */
+ constructor(private camera:T.PerspectiveCamera,depth:T.Texture,mist:{value:T.Vector4}){
   super();
   this.material=new T.ShaderMaterial({
-   uniforms:{frame:{value:null},depth:{value:depth},mist,glow,glowLamps:{value:lamps.length?lamps:[new T.Vector3()]},projectionInverse:{value:new T.Matrix4()},cameraWorld:{value:new T.Matrix4()},far:{value:1000}},
+   uniforms:{frame:{value:null},depth:{value:depth},mist,projectionInverse:{value:new T.Matrix4()},cameraWorld:{value:new T.Matrix4()},far:{value:1000}},
    vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.0,1.0);}',
-   fragmentShader:`uniform sampler2D frame;uniform sampler2D depth;uniform vec4 mist;uniform mat4 projectionInverse;uniform mat4 cameraWorld;uniform float far;varying vec2 vUv;${mistGlsl}${glowGlsl(lamps.length)}
+   fragmentShader:`uniform sampler2D frame;uniform sampler2D depth;uniform vec4 mist;uniform mat4 projectionInverse;uniform mat4 cameraWorld;uniform float far;varying vec2 vUv;${mistGlsl}
     void main(){
      vec4 colour=texture2D(frame,vUv);
      vec4 view=projectionInverse*vec4(vUv*2.0-1.0,1.0,1.0);vec3 dirView=normalize(view.xyz/view.w);
      // The sky stands for the land far off: mist lies along the horizon.
      float d=texture2D(depth,vUv).r,dist=d>=far*0.999?600.0:d/max(-dirView.z,1e-3);
      vec3 eye=(cameraWorld*vec4(0.0,0.0,0.0,1.0)).xyz,dir=normalize(mat3(cameraWorld)*dirView);
-     gl_FragColor=vec4(mistOver(colour.rgb,eye,eye+dir*dist,mist)+lampGlow(eye,dir,dist),colour.a);
+     gl_FragColor=vec4(mistOver(colour.rgb,eye,eye+dir*dist,mist),colour.a);
     }`,depthTest:false,depthWrite:false});
   this.quad=new FullScreenQuad(this.material);
  }

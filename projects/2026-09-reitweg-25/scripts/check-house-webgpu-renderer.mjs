@@ -7,11 +7,12 @@ const features=fs.readFileSync('lib/house-model/shader-features.ts','utf8'),ligh
 // Every preset is drawn there; Extreme leaves off the parts not ported yet, and `&try=` turns named ones on to test them.
 const tierCode=fs.readFileSync('lib/house-model/device-tier.ts','utf8');
 assert(!/WEBGPU_PENDING=\[[^\]]*'(hdr|liveTrace|lightCarry|lens|temporal|roomProbes|softShadows|steerMotion|lampGlow|wetMirror|living)'/.test(tierCode)&&/WEBGPU_PENDING\.filter\(k=>!tried\.includes\(k\)\)\.map\(k=>\[k,false\]\)/.test(tierCode));
-assert(/const built=gpu\?forWebGPU\(chosen,new URLSearchParams\(window\.location\.search\)\.get\('try'\)\?\.split\(','\),new URLSearchParams\(window\.location\.search\)\.get\('without'\)\?\.split\(','\)\):lacking\(chosen,new URLSearchParams\(window\.location\.search\)\.get\('without'\)\?\.split\(','\)\)/.test(viewer)&&/without\.filter\(k=>typeof \(tier as unknown as Record<string,unknown>\)\[k\]==='boolean'\)\.map\(k=>\[k,false\]\)/.test(tierCode)&&/const wide=!gpu&&tier\.quality==='extreme'/.test(viewer));
-// Extreme on a computer is drawn by it wherever the browser gives a WebGPU adapter; `?renderer=webgl` keeps WebGL there,
-// a browser without an adapter gets WebGL, and a WebGPU viewer that fails starts again on WebGL at the same preset.
-assert(page.includes("const asked=new URLSearchParams(window.location.search).get('renderer'),own=asked!=='webgpu'&&asked!=='webgl'&&quality==='extreme'&&computer&&!plain;")&&/const webgpu=asked==='webgpu'\|\|own\?await Promise\.all\(\[import\('three\/webgpu'\),import\('three\/tsl'\),import\('three\/addons\/objects\/SkyMesh\.js'\),/.test(page),'chosen for Extreme');
-assert(page.includes('.then(([gpu,tsl,{SkyMesh},{ao},{bloom},adapter])=>own&&!adapter?undefined:({')&&page.includes('if(drawn&&own){setPlain(true);setReady(false);return;}')&&page.includes('},[quality,plain,computer,session]);'),'with WebGL to fall back on');
+assert(/const built=gpu\?forWebGPU\(chosen,new URLSearchParams\(window\.location\.search\)\.get\('try'\)\?\.split\(','\),new URLSearchParams\(window\.location\.search\)\.get\('without'\)\?\.split\(','\)\):lacking\(chosen,new URLSearchParams\(window\.location\.search\)\.get\('without'\)\?\.split\(','\)\)/.test(viewer)&&/without\.filter\(k=>typeof \(tier as unknown as Record<string,unknown>\)\[k\]==='boolean'\)\.map\(k=>\[k,false\]\)/.test(tierCode));
+// Extreme is drawn by it and nothing else: a browser without an adapter, or a viewer that fails, gets Detailed, with a
+// notice; and Extreme is offered only where the browser knows WebGPU.
+assert(/const webgpu=extreme\|\|new URLSearchParams\(window\.location\.search\)\.get\('renderer'\)==='webgpu'\?await Promise\.all\(\[import\('three\/webgpu'\),import\('three\/tsl'\),import\('three\/addons\/objects\/SkyMesh\.js'\),/.test(page),'chosen for Extreme');
+assert(page.includes('=>extreme&&!adapter?undefined:({')&&page.includes('if(extreme&&!webgpu){fail();return;}')&&page.includes("const lighter:Quality|undefined=extreme?'detailed':")&&page.includes('},[quality,computer,session]);'),'with Detailed to fall back on');
+assert(fs.readFileSync('components/studio/model/model-panels.tsx','utf8').includes("id==='extreme'?'gpu' in navigator:id!=='model'"),'offered only where it can run');
 // It has no device until `init` resolves: sky light and the first frame wait for it, and the canvas says which backend
 // it runs on.
 assert(/const device=gpu\?\(renderer as unknown as \{init\(\):Promise<unknown>\}\)\.init\(\)\.then\(\(\)=>\{canvas\.dataset\.renderer=/.test(viewer));
@@ -43,19 +44,19 @@ assert(/if\(gpu\)links\.needsUpdate=true;/.test(sky)&&/for\(const v of volumes\)
 // The image chain there (post-gpu.ts): the scene into a floating-point target, still frames averaged, and the WebGL
 // chain's finish, which tone-maps and encodes itself, so the renderer is asked for neither while it is drawn.
 const chain=fs.readFileSync('lib/house-model/post-gpu.ts','utf8');
-assert(/createPostGPU\(\.\.\.a,\{tsl:gpu\.tsl,ao:gpu\.ao,bloom:gpu\.bloom,NodeMaterial:gpu\.NodeMaterial,QuadMesh:gpu\.QuadMesh\}\):createPost\(\.\.\.a\)/.test(viewer));
+assert(/createPostGPU\([^\n]*\{tsl:gpu\.tsl,ao:gpu\.ao,bloom:gpu\.bloom,/.test(viewer)&&viewer.includes('const post:Post|undefined=shows??(realistic?createPost(renderer,scene,camera,image):undefined);'));
 assert(/weight\.value=1\/\(frames\+1\);/.test(chain)&&/const mapped=agxToneMapping\(seen\.mul\(balance\),exposure\);/.test(chain)&&/quadOf\(vec4\(sRGBTransferOETF\(grained\),1\)\)/.test(chain));
 assert(/renderer\.toneMapping=T\.NoToneMapping;renderer\.outputColorSpace=T\.LinearSRGBColorSpace;[\s\S]*?renderer\.toneMapping=mapping;renderer\.outputColorSpace=space;/.test(chain));
-// The kept moving image (temporal.ts) with the WebGL pass's settings: looked up where the last frame saw the point,
+// The kept moving image (TEMPORAL): looked up where the last frame saw the point,
 // held to the new frame's neighbouring colours, at full size whatever size the moving frames are drawn at.
-assert(/import \{TEMPORAL\} from '\.\/temporal';/.test(chain)&&/share\.value=is\?TEMPORAL\.blend:1;/.test(chain)&&/expected\.mul\(TEMPORAL\.tolerance\)\.add\(\.05\)/.test(chain)&&/hi\.sub\(lo\)\.mul\(TEMPORAL\.slack\)/.test(chain)&&/frames=TEMPORAL\.carry;/.test(chain),'the kept image in motion');
-// Wet paving's mirror (wet-reflections.ts): the paving leaves how far it mirrors in the frame's alpha, and the chain
+assert(/share\.value=is\?TEMPORAL\.blend:1;/.test(chain)&&/expected\.mul\(TEMPORAL\.tolerance\)\.add\(\.05\)/.test(chain)&&/hi\.sub\(lo\)\.mul\(TEMPORAL\.slack\)/.test(chain)&&/frames=TEMPORAL\.carry;/.test(chain),'the kept image in motion');
+// Wet paving's mirror (WET_MIRROR): the paving leaves how far it mirrors in the frame's alpha, and the chain
 // follows each such pixel's mirrored ray through the frame's depth.
-assert(/import \{WET_MIRROR\} from '\.\/wet-reflections';/.test(chain)&&/WET_MIRROR\.steps/.test(chain)&&/WET_MIRROR\.reach/.test(chain)&&/misted\(mirrored\(touched\(frame\)\)\)/.test(chain)&&/slots\.output=[^\n]*aged\.mirror\.mul\(-\.5\)\.add\(1\)/.test(surfaces),'the wet paving mirror')
-// The shutter in motion (motion-blur.ts): the moving frame smeared along each point's path since the last frame. The
+assert(/WET_MIRROR\.steps/.test(chain)&&/WET_MIRROR\.reach/.test(chain)&&/misted\(mirrored\(touched\(frame\)\)\)/.test(chain)&&/slots\.output=[^\n]*aged\.mirror\.mul\(-\.5\)\.add\(1\)/.test(surfaces),'the wet paving mirror')
+// The shutter in motion (MOTION_BLUR): the moving frame smeared along each point's path since the last frame. The
 // smear is laid over the kept image for the screen only: smearing what goes into the kept image scatters the jittered
 // samples it is built from, and the whole moving picture turns to mush.
-assert(/import \{MOTION_BLUR\} from '\.\/motion-blur';/.test(chain)&&/MOTION_BLUR\.shutter/.test(chain)&&/MOTION_BLUR\.longest/.test(chain)&&/MOTION_BLUR\.taps/.test(chain)&&/kept\.blend\(next,moved\)/.test(chain)&&/const out=kept&&!rest&&moved&&!refining&&flowing\?kept\.smear\(next\):next;/.test(chain)&&/raw\.value=from\.texture;/.test(chain)&&/const streaks=options\.mist\?/.test(chain)&&!/shutter:/.test(viewer),'the shutter in motion')
+assert(/MOTION_BLUR\.shutter/.test(chain)&&/MOTION_BLUR\.longest/.test(chain)&&/MOTION_BLUR\.taps/.test(chain)&&/kept\.blend\(next,moved\)/.test(chain)&&/const out=kept&&!rest&&moved&&!refining&&flowing\?kept\.smear\(next\):next;/.test(chain)&&/raw\.value=from\.texture;/.test(chain)&&/const streaks=options\.mist\?/.test(chain)&&!/shutter:/.test(viewer),'the shutter in motion')
 assert(/if\(kept\)\{if\(kept\.resize\(w,h\)\)frames=0;\}/.test(chain)&&/temporal:!!kept,/.test(chain),'kept at full size; moving frames jittered');
 // The lens there, so far: the meter eases exposure by the WebGL chain's rule, and the finish carries its grain.
 assert(/import \{LENS,meterCorrection[^}]*\} from '\.\/lens';/.test(chain)&&/exposure\.value=exposed\*\(meter\?\.adapt\(exposed\)\?\?1\);/.test(chain)&&/meterCorrection\(logAverage,exposure\)\/scale,Math\.min\(1,dt\/LENS\.meter\.seconds\)/.test(chain)&&/n\.mul\(LENS\.grain\)/.test(chain),'the meter and the grain');
@@ -63,7 +64,7 @@ assert(/import \{LENS,meterCorrection[^}]*\} from '\.\/lens';/.test(chain)&&/exp
 assert(/\{forward:g,reach,steps,room,outdoors,indoors\}=LENS\.air/.test(chain)&&/for\(let i=0;i<steps;i\+\+\)/.test(chain)&&/map\.load\(ivec2\(vec2\(q\.x,q\.y\.oneMinus\(\)\)/.test(chain)&&/if\(!rest\)shafts\?\.reset\(\);shafts\?\.render\(indoor\);/.test(chain),'sun shafts');
 // Short shadows where things touch and ground mist with the lamps' glow, with the WebGL passes' settings, worked into
 // the frame before bloom and the sun shafts as there.
-assert(/import \{CONTACT\} from '\.\/contact-shadows';/.test(chain)&&/import \{MIST,AIR_GLOW\} from '\.\/mist';/.test(chain)&&/for\(let i=0;i<CONTACT\.steps;i\+\+\)/.test(chain)&&/CONTACT\.strength\*T\.MathUtils\.smoothstep\(toLight\.y,\.\.\.CONTACT\.low\)/.test(chain)&&/mist\.value\.set\(colour\.r,colour\.g,colour\.b,amount\/MIST\.reach\)/.test(chain)&&/const lit=\(frame:any\)=>shafted\(bloomed\(misted\(mirrored\(touched\(frame\)\)\)\)\);/.test(chain),'contact shadows and mist');
+assert(/import \{MIST,AIR_GLOW\} from '\.\/mist';/.test(chain)&&/for\(let i=0;i<CONTACT\.steps;i\+\+\)/.test(chain)&&/CONTACT\.strength\*T\.MathUtils\.smoothstep\(toLight\.y,\.\.\.CONTACT\.low\)/.test(chain)&&/mist\.value\.set\(colour\.r,colour\.g,colour\.b,amount\/MIST\.reach\)/.test(chain)&&/const lit=\(frame:any\)=>shafted\(bloomed\(misted\(mirrored\(touched\(frame\)\)\)\)\);/.test(chain),'contact shadows and mist');
 // Its focus: at eye level the kept image is blurred by distance from what the meter found in the middle of the frame,
 // with the WebGL pass's spiral and its rule that a sharp edge does not spill over what is nearer.
 assert(/import \{LENS,meterCorrection,focalLength\} from '\.\/lens';/.test(chain)&&/radius<LENS\.maxBlur;i\+\+,radius\+=\.6\/radius/.test(chain)&&/d\.greaterThan\(centre\),min\(s,centreSize\.mul\(2\)\),s\)/.test(chain)&&/f\*f\/\(LENS\.fNumber\*Math\.max\(d-f,1e-3\)\)\/LENS\.sensor\*image\.height/.test(chain)&&/near=!!view\?\.eyeLevel;showing=near&&focus\?focus\.render\(lit\):lit;/.test(chain),'depth of field');
@@ -114,7 +115,7 @@ assert(/new T\.InstancedBufferGeometry\(\)/.test(falling)&&/perspectiveDepthToVi
 assert(/const material=gpu\?streaks\(gpu,uniforms,sky\):new T\.ShaderMaterial\(/.test(rain)&&/const material=gpu\?flakes\(gpu,uniforms,sky\):new T\.ShaderMaterial\(/.test(flakes));
 // The chimney's smoke and the flue's vapour (smoke.ts) are puffs of nodes there too, drawn over the frame the same way.
 const smoke=fs.readFileSync('lib/house-model/smoke.ts','utf8');
-assert(/const material=gpu\?puffs\(gpu,uniforms,look\):new T\.ShaderMaterial\(/.test(smoke)&&/drawOver\(renderer,mesh,camera,gpu\)/.test(smoke)&&/createSmoke\(new T\.Vector3\([^;]*,SMOKE,falls\)/.test(viewer)&&/,FLUE_VAPOUR,falls\)/.test(viewer),'smoke under the WebGPU renderer');
+assert(/const material=puffs\(gpu,uniforms,look\)/.test(smoke)&&/drawOver\(renderer,mesh,camera,gpu\)/.test(smoke)&&/createSmoke\(new T\.Vector3\([^;]*,SMOKE,falls\)/.test(viewer)&&/,FLUE_VAPOUR,falls\)/.test(viewer),'smoke under the WebGPU renderer');
 assert(/export function shelterNodes\(/.test(snowCode)&&/over:\(object:T\.Object3D,through:T\.Camera\)=>\{stage\.add\(object\);draw\(through\);\}/.test(chain)&&/get depth\(\)\{return depthOf;\}/.test(chain));
 assert(/createSnowfall\(bake\?\.cover,lampsOutdoors\(\),falls\)/.test(viewer)&&/createRainfall\(bake\?\.cover,falls\)/.test(viewer));
 // The packed roof snow takes its shape there as nodes: moved along the roof's lay, its own normal, gone where thin.
@@ -151,7 +152,7 @@ assert(/pace:2/.test(poolCode)&&/const held=\(spare:boolean\)=>spare&&uniforms\.
 // cost the same (two steps there made those the dearer ones). With the pool out of view it steps every frame.
 assert(/if\(held\(spare\)\)\{turn\+\+;return false;\}/.test(poolCode)&&/uniforms\.uMirrorReady\.value=1;return true;/.test(poolCode)&&/mirrored=mirror\?timed\('mirror',\(\)=>mirror\.render\(low&&!!gpu\)\):undefined;/.test(viewer)&&/if\(traced&&shows&&!\(low&&mirrored\)\)\{const sample=traced\.step\(/.test(viewer),'the moving trace steps between the mirror\'s frames');
 // The net of light on the pool's floor, as nodes.
-assert(/key:'pool-caustics',[\s\S]*?\},variant:'',nodes:slots=>\{[\s\S]*?fn causticNet\(p:vec2<f32>,t:f32\)->f32/.test(surfaces));
+assert(/key:'pool-caustics',variant:'',nodes:slots=>\{[\s\S]*?fn causticNet\(p:vec2<f32>,t:f32\)->f32/.test(surfaces));
 // Room reflections and the softened sun shadow, as nodes: the rooms' maps as layers read by octahedral direction, and
 // the shadow's own filter in place of the change to three's shader text.
 const roomCode=fs.readFileSync('lib/house-model/room-probes.ts','utf8'),softCode=fs.readFileSync('lib/house-model/soft-shadows.ts','utf8');
@@ -167,7 +168,7 @@ assert(/export function softShadowFilter\(tsl:any\)/.test(softCode)&&/builder\.m
 // its script time), and the shadow's radius and size are one pair of uniforms for all materials.
 assert(/fn softDepthAt\(map:texture_depth_2d,p:vec2<i32>\)->f32/.test(softCode)&&!/map\.load\(/.test(softCode)&&/shared\.get\(shadow\)/.test(softCode),'one map node for the soft shadow');
 // Close leaves keep their veins, toothed outline and sheen: where on the blade comes from the vertex's number.
-assert(/key:'leaf-detail',[\s\S]*?\},nodes:\(slots:NodeSlots\)=>\{[\s\S]*?\.element\(vertexIndex\.toFloat\(\)\.mod\(5\)\.toInt\(\)\)\)[\s\S]*?slots\.opacity=[\s\S]*?slots\.normal=normalize\(mix\(round,/.test(foliage));
+assert(/key:'leaf-detail',nodes:\(slots:NodeSlots\)=>\{[\s\S]*?\.element\(vertexIndex\.toFloat\(\)\.mod\(5\)\.toInt\(\)\)\)[\s\S]*?slots\.opacity=[\s\S]*?slots\.normal=normalize\(mix\(round,/.test(foliage));
 // The path tracer is lit by the sky read back from the renderer, on a device that was asked for the card's own buffer
 // limits.
 assert(/equirectGPU:async\(width=1024\)=>/.test(lighting)&&/requiredLimits:gpu\.limits/.test(viewer)&&/maxStorageBufferBindingSize:adapter\.limits\.maxStorageBufferBindingSize/.test(page));
@@ -192,15 +193,14 @@ assert(chain.includes('clamp(aired.add(.004).div(was.add(.004)),LIGHT_CARRY.leas
 assert(chain.includes('carries:(camera:T.Camera,generation:number)=>!!light&&light.generation===generation&&carryApplies(light.camera,camera)')&&chain.includes('lightCarried(light.camera,camera,light.reach)'),'carried within the same limits as WebGL');
 // A screen that shows above white (hdr.ts): the WebGPU canvas itself is floating point with the extended range, and the
 // finish lifts the scene's light above the knee as the WebGL finish does.
-{const view=fs.readFileSync('lib/house-model/viewer.ts','utf8'),hdr=fs.readFileSync('lib/house-model/hdr.ts','utf8');
- assert(view.includes("...(gpu&&bright?{outputType:T.HalfFloatType}:{})")&&view.includes('const bright=tier.hdr&&hdrWanted(!!gpu);')&&view.includes('if(bright&&!gpu)void createHdrScreen(')&&view.includes('hdr:()=>(gpu?bright&&!plain:screen&&renderer.outputColorSpace===DisplayP3ColorSpace)?HDR.peak:0')&&view.includes('plain=true;renderer.outputColorSpace=T.SRGBColorSpace;')&&view.includes('}finally{plain=false;'),'the WebGPU canvas takes the extended range');
- assert(hdr.includes("&&(own||'gpu' in navigator&&'drawingBufferStorage' in WebGL2RenderingContext.prototype)"),'no copy needed there');
+{const view=fs.readFileSync('lib/house-model/viewer.ts','utf8');
+ assert(view.includes("...(bright?{outputType:T.HalfFloatType}:{})")&&view.includes('const bright=tier.hdr&&!!gpu&&hdrWanted();')&&view.includes('hdr:()=>bright&&!plain?HDR.peak:0')&&view.includes('plain=true;renderer.outputColorSpace=T.SRGBColorSpace;')&&view.includes('}finally{plain=false;'),'the WebGPU canvas takes the extended range');
  assert(chain.includes('graded0.mul(clamp(pow(dot(seen.mul(balance),luma).mul(exposure).div(HDR.knee),HDR.curve),1,max(bright,1)))')&&chain.includes('bright.value=options.hdr?.()??0;'),'light above the knee is shown brighter');}
 // The moving trace is a part of Extreme that only the WebGPU renderer has, asked for with `&try=moveTrace`, and only
 // for moving frames: a still view neither traces nor takes its light.
 // `&moveTrace=WxHxBOUNCESxFRAMES` sets its size for a test.
 {const view=fs.readFileSync('lib/house-model/viewer.ts','utf8'),move=fs.readFileSync('lib/house-model/move-trace.ts','utf8');
- assert(/extreme:\{[^\n]*moveTrace:true/.test(tierCode)&&/detailed:\{[^\n]*moveTrace:false/.test(tierCode)&&/PHONE_EXTREME=\{[^\n]*moveTrace:false/.test(tierCode)&&/export const WEBGPU_PENDING=\['treeOcclusion','crisp','moveTrace'\] as const;/.test(tierCode),'a part of Extreme, asked for with &try=moveTrace');
+ assert(/extreme:\{[^\n]*moveTrace:true/.test(tierCode)&&/detailed:\{[^\n]*moveTrace:false/.test(tierCode)&&/PHONE_EXTREME=\{[^\n]*moveTrace:false/.test(tierCode)&&/export const WEBGPU_PENDING=\['crisp','moveTrace'\] as const;/.test(tierCode),'a part of Extreme, asked for with &try=moveTrace');
  assert(view.includes('const tracing=gpu&&lighting&&camera instanceof T.PerspectiveCamera?moveTraceAsked(tier.moveTrace):undefined;')&&view.includes('{const sample=traced.step(shows.traceFrom,still&&!probes?.baking,!still);if(sample)shows.traceDone(sample);}')&&view.includes('?live.generation:undefined,moving:!!traced?.valid&&!still});')&&view.includes('motionTrace?.dispose();'),'only where asked for');
  assert(move.includes(".get('moveTrace')")&&move.includes('new WebGPUPathTracer(options.renderer as never)')&&!/^import .*(pathtracer|live-trace-webgpu|photographic-scene)/m.test(move),'on the renderer\'s own device, loaded only when asked for');
  // A sample is traced over several frames for the view it started from; what it changed against that view's frame,
@@ -245,9 +245,9 @@ assert(chain.includes('carries:(camera:T.Camera,generation:number)=>!!light&&lig
 // Moving frames are drawn smaller and gathered into the kept image, which leaves them soft: with `crisp` the screen's
 // copy is sharpened by how much smaller they were drawn, never past its four neighbours' colours (no halo), and not at
 // rest. Still one to ask for (`&try=crisp`) until it has been judged by eye.
-{const chain=fs.readFileSync('lib/house-model/post-gpu.ts','utf8'),view=fs.readFileSync('lib/house-model/viewer.ts','utf8'),temporal=fs.readFileSync('lib/house-model/temporal.ts','utf8');
+{const chain=fs.readFileSync('lib/house-model/post-gpu.ts','utf8'),view=fs.readFileSync('lib/house-model/viewer.ts','utf8');
  assert(/extreme:\{[^\n]*crisp:true/.test(tierCode)&&/detailed:\{[^\n]*crisp:false/.test(tierCode)&&/PHONE_EXTREME=\{[^\n]*crisp:false/.test(tierCode)&&/WEBGPU_PENDING=\[[^\]]*'crisp'/.test(tierCode),'a part of Extreme, to ask for');
- assert(/export const CRISP=\{amount:[\d.]+\}/.test(temporal)&&view.includes('crisp:tier.crisp')&&chain.includes('clamp(c.add(c.mul(4).sub(n).sub(s).sub(w).sub(e).mul(crisp)),min(c,min(min(n,s),min(w,e))),max(c,max(max(n,s),max(w,e))))')&&chain.includes('if(crisp)crisp.value=rest||options.sharpen?.()===false?0:CRISP.amount*Math.min(1,2*(1-drawnAt));'),'sharpened within its neighbours, in motion only');}
+ assert(/export const CRISP=\{amount:[\d.]+\}/.test(chain)&&view.includes('crisp:tier.crisp')&&chain.includes('clamp(c.add(c.mul(4).sub(n).sub(s).sub(w).sub(e).mul(crisp)),min(c,min(min(n,s),min(w,e))),max(c,max(max(n,s),max(w,e))))')&&chain.includes('if(crisp)crisp.value=rest||options.sharpen?.()===false?0:CRISP.amount*Math.min(1,2*(1-drawnAt));'),'sharpened within its neighbours, in motion only');}
 // The moving trace is 224 by 140: its light is read broadly, so more paths added little, and on an M3 Max it then costs
 // 2.5 ms a frame, not 5. Its 16 taps shift by a pixel from row to row and column to column, so that neighbouring
 // pixels do not read separate sets of the sample (a grid showed).

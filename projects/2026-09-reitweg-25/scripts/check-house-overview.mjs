@@ -120,19 +120,19 @@ assert(post.includes('If(len.greaterThanEqual(.0008)')&&post.includes('If(on.and
 await build({entryPoints:['lib/house-model/post.ts'],outdir:'tmp/extreme-visibility',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external'});
 const {createPost}=await import('../tmp/extreme-visibility/post.mjs');
 const chain=createPost({getPixelRatio:()=>2},scene,eye,{samples:4,ao:true,bloom:false});
-const pass=new Map(chain.passes),average=pass.get('accumulate'),ao=pass.get('ao');
+const pass=new Map(chain.passes),average=pass.get('accumulate'),composer=average.composer,ao=pass.get('ao');
 let draws=0,into;
 const renderer={setRenderTarget:t=>{into=t;},render:()=>draws++};
 chain.setSize(321,223,1.5);
-assert.equal(chain.composer.readBuffer.width,321*1.5);
+assert.equal(composer.readBuffer.width,321*1.5);
 for(let i=0;i<3;i++){
  const before=draws;
- average.render(renderer,chain.composer.writeBuffer,chain.composer.readBuffer);
+ average.render(renderer,composer.writeBuffer,composer.readBuffer);
  assert.equal(draws-before,1,'only one draw to average the frame');
- chain.composer.swapBuffers();
- assert.equal(chain.composer.readBuffer,average.settled);
+ composer.swapBuffers();
+ assert.equal(composer.readBuffer,average.settled);
  assert.equal(into,average.settled);
- chain.composer.readBuffer=chain.composer.renderTarget2;chain.composer.writeBuffer=chain.composer.renderTarget1;
+ composer.readBuffer=composer.renderTarget2;composer.writeBuffer=composer.renderTarget1;
 }
 assert.equal(ao.gtaoRenderTarget.texture.format,T.RedFormat);
 assert.equal(ao.pdRenderTarget.texture.format,T.RedFormat);
@@ -140,8 +140,8 @@ assert(ao.pdMaterial.fragmentShader.includes('sampleTexel.rrr')&&ao.blendMateria
 // The scene keeps the preset's samples while it moves and for the first frames of a rest. The average smooths edges by
 // itself after that, and the multisampled copy is given back.
 {
- const drawnWith=[],freed=[];let scene=chain.composer.readBuffer;scene.addEventListener('dispose',()=>freed.push(scene.samples));
- chain.composer.render=()=>{assert.equal(chain.composer.readBuffer,scene);drawnWith.push(scene.samples);average.frames++;};
+ const drawnWith=[],freed=[];let scene=composer.readBuffer;scene.addEventListener('dispose',()=>freed.push(scene.samples));
+ composer.render=()=>{assert.equal(composer.readBuffer,scene);drawnWith.push(scene.samples);average.frames++;};
  average.frames=0;
  for(let i=0;i<6;i++)chain.render(true,1);chain.render(false,1);chain.render(true,1);
  assert.deepEqual(drawnWith,[4,4,4,0,0,0,4,4]);assert.deepEqual(freed,[0,4],'allocated anew only where the samples change');
