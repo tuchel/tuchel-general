@@ -27,9 +27,9 @@ const placeSheets:Record<Place,[Sheet,Side]>={
 };
 /** Overviews that look across the house from one side; the whole lot and the plan view look at everything. */
 const overviews:Partial<Record<Viewpoint,Side>>={courtyard:'left',east:'left',arrival:'left'};
-export const wholeViews:Viewpoint[]=['estate','top'];
-/** Sizes in CSS pixels, shared with globals.css (.view-map-*); `whole` is the corner holding the whole-lot and plan views. */
-export const MARKER={dot:14,air:24,gap:6,pad:6,labelHeight:20,overhang:10,whole:{inset:6,gap:4,height:24,pad:10}};
+export const wholeViews:Viewpoint[]=['alps','estate','top'];
+/** Sizes in CSS pixels, shared with globals.css (.view-map-*). */
+export const MARKER={dot:14,air:24,gap:6,pad:6,labelHeight:20,overhang:10};
 export type MapMarker={id:Place|Viewpoint;label:string;kind:'eye'|'air';x:number;y:number;heading:number;side:Side};
 
 /** Markers on one sheet, as fractions of its crop. Overviews are offered with the whole house, not in floor cutaways. */
@@ -52,4 +52,4 @@ export function mapMarkers(sheet:Sheet,withOverviews:boolean):MapMarker[]{
  return [...eye,...air];
 }
 /** The map a view belongs on, so the panel opens where the current view is. */
-export const sheetOf=(id:string):Sheet|undefined=>id in placeSheets?placeSheets[id as Place][0]:id in overviews||id==='alps'||wholeViews.includes(id as Viewpoint)?'grounds':undefined;
+export const sheetOf=(id:string):Sheet|undefined=>id in placeSheets?placeSheets[id as Place][0]:id in overviews||wholeViews.includes(id as Viewpoint)?'grounds':undefined;

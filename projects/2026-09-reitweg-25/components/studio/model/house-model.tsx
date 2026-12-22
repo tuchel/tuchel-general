@@ -1,13 +1,13 @@
 'use client';
 import {lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react';
-import {ArrowLeft,ArrowUpRight,Box,Camera,Layers,MoreHorizontal,Sun,Building2,X} from 'lucide-react';
+import {ArrowLeft,ArrowUpRight,Box,Layers,MapPin,Menu,Sun,X} from 'lucide-react';
 import {Dialog} from 'radix-ui';
 import {defaultWorld,scenes,type World} from '@/lib/house-model/scenes';
 import {SceneControls,useBernried} from './scene-controls';
-import RenovationControls from './renovation-controls';
+import RenovationControls,{PlanStrip} from './renovation-controls';
 import {WalkJoysticks} from './walk-joysticks';
-import {ViewsPanel,FloorPanel,LightPanel,MorePanel,floors,type ViewKey} from './model-panels';
-import {renovations,offered,offeredState,shownOn,toggled,type RenovationState,type RenovationId} from '@/lib/house-model/renovation-data';
+import {RoomsPanel,LightPanel,MorePanel,floors,type ViewKey,type Weather} from './model-panels';
+import {renovations,offered,offeredState,shownOn,toggled,renovationState,type RenovationState,type RenovationId} from '@/lib/house-model/renovation-data';
 import {places,initialCapture,type Place,type CaptureState} from '@/lib/house-model/experience-data';
 import {viewpoints,regions,sourceNotes,photoChecks,planPoint,UPPER_PLAN_X_OFFSET,BASEMENT_PLAN_X_OFFSET,type Level,type Region,type Viewpoint} from '@/lib/house-model/site-data';
 import {interiorRooms} from '@/lib/house-model/interior-data';
@@ -22,8 +22,8 @@ const CoolingOverlay=lazy(()=>import('./cooling-overlay'));
 const StudioOverlay=lazy(()=>import('./studio-overlay'));
 const InspectionOverlay=lazy(()=>import('./inspection-overlay'));
 
-type Panel='views'|'floor'|'changes'|'light'|'more';
-const panelTitles:Record<Panel,string>={views:'Views',floor:'Floor',changes:'Renovations',light:'Light',more:'More'};
+type Panel='rooms'|'plans'|'light'|'more';
+const panelTitles:Record<Panel,string>={rooms:'Rooms',plans:'Plans',light:'Light',more:'Menu'};
 /** Late on a September afternoon: warm light on the roofs, long shadows on the meadow. */
 const START={day:initialSunStudy.day,minutes:initialSunStudy.minutes};
 /** 12:30, when the studio opens. */
@@ -149,7 +149,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  const [studio,setStudio]=useState<HouseViewer|null>(null);
  const askedStudio=useRef(typeof window!=='undefined'&&new URLSearchParams(window.location.search).has('pilates'));
  const [wandered,setWandered]=useState(false);
- const [panel,setPanel]=useState<Panel|null>(null),[region,setRegion]=useState<Region|null>(null),[about,setAbout]=useState(false);
+ const [panel,setPanel]=useState<Panel|null>(null),[plan,setPlan]=useState<RenovationId|null>(null),[comparing,setComparing]=useState(false),[region,setRegion]=useState<Region|null>(null),[about,setAbout]=useState(false);
  // Touch screens walk with thumbsticks; keyboards with W A S D.
  const [touch]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(pointer: coarse)').matches);
  const apply=(v:ViewKey,instant=false)=>{
@@ -207,7 +207,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   saved.current=null;
   // eslint-disable-next-line react-hooks/exhaustive-deps
  },[ready]);
- useEffect(()=>{if(ready)api.current?.setRenovations(changes);},[ready,changes]);
+ useEffect(()=>{if(ready)api.current?.setRenovations(comparing?renovationState():changes);},[ready,changes,comparing]);
  useEffect(()=>{if(ready)api.current?.setWorld(cooling?defaultWorld:world);},[ready,world,cooling]);
  useEffect(()=>{if(ready&&!cooling)api.current?.setSun({enabled:true,...sun});},[ready,sun,cooling]);
  useEffect(()=>{if(ready)api.current?.setClouds(!cooling&&drifting);},[ready,drifting,cooling]);
@@ -228,9 +228,14 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  // Extreme's path tracing waits while a panel or the About dialog is open, so menus stay quick.
  useEffect(()=>{if(ready)api.current?.setInterface(!!panel||about);},[ready,panel,about]);
  useEffect(()=>{
-  const key=(e:KeyboardEvent)=>{if(e.key==='Escape'&&panel)setPanel(null);};
+  // Escape closes the panel and gives the focus back to the button that opened it; 1, 2 and 3 open the three.
+  const key=(e:KeyboardEvent)=>{
+   if(e.key==='Escape'&&panel){setPanel(null);document.querySelector<HTMLElement>(`[data-panel="${panel}"]`)?.focus();return;}
+   if(!ready||e.metaKey||e.ctrlKey||e.altKey||about||cooling||studio||inspecting||(e.target as Element).closest?.('input,textarea,select'))return;
+   const p=(['rooms','plans',...(quality==='model'?[]:['light'])] as Panel[])[Number(e.key)-1];if(p)setPanel(now=>now===p?null:p);
+  };
   window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);
- },[panel]);
+ },[panel,ready,about,cooling,studio,inspecting,quality]);
 
  const chooseView=(v:ViewKey)=>{
   setRegion(null);
@@ -255,6 +260,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   if(mode!=='live')setPanel(null);
  };
  const focusRenovation=(id:RenovationId)=>{
+  setPlan(id);
   setChanges(previous=>shownOn(previous,id)?previous:toggled(previous,id));setPanel(null);setRegion(null);
   const r=renovations.find(item=>item.id===id)!;
   // The arrival wall, the front garage, the guest roof's windows, the master suite's gable and the roof's solar array are
@@ -267,6 +273,12 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   if(id==='fourPoster'){chooseView('bedroom');return;}
   if(id==='front'||id==='garage'||id==='skylights'||id==='masterWindows'||id==='alignedGable'||id==='solar'){chooseLevel('exterior');setView(r.view);apply(r.view);return;}
   setLevel('ground');api.current?.setLevel('ground');setView(null);api.current?.focus(r.center[0],r.center[1],.5,r.span);
+ };
+ const weather:Weather=liveMode?'live':snowing?'snow':raining?'rain':clouds?'clouds':'clear';
+ const chooseWeather=(w:Weather)=>{
+  if(w==='live'){chooseScene('live');return;}
+  if(liveMode)manual();
+  letItSnow(w==='snow');if(w!=='snow')setRaining(w==='rain');setClouds(w==='clouds');
  };
  const chooseQuality=(q:Quality)=>{
   if(q===quality)return;saved.current=q!=='model'&&quality!=='model'&&!api.current?.eyeLevel?api.current?.snapshot()??null:null;setCapture(initialCapture);setReady(false);setFailed(false);setFellBack(false);setQuality(q);
@@ -287,7 +299,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  const activeCount=offered.filter(r=>shownOn(changes,r.id)).length,realistic=quality!=='model';
  const place=view&&view in places?places[view as Place]:undefined,room=view?.startsWith('room:')?interiorRooms.find(r=>`room:${r.id}`===view):undefined;
  const reading=sunStudyReading({enabled:true,...sun}),selected=region?regions[region]:undefined;
- const caption=place?{title:place.label,detail:place.caption}:room?{title:room.label,detail:room.detail}:view&&view in viewpoints?{title:level==='exterior'?viewpoints[view as Viewpoint].label:view==='top'?floors.find(f=>f.id===level)!.label:viewpoints[view as Viewpoint].label,detail:level==='exterior'?'':'Walls cut at window height'}:undefined;
+ const caption=place?{title:place.label,detail:place.caption}:room?{title:room.label,detail:room.detail}:view&&view in viewpoints?{title:level==='exterior'?viewpoints[view as Viewpoint].label:view==='top'?floors.find(f=>f.id===level)!.label:viewpoints[view as Viewpoint].label,detail:level==='exterior'?'':'Walls cut at window height'}:level!=='exterior'?{title:floors.find(f=>f.id===level)!.label,detail:'Walls cut at window height'}:undefined;
  const busy=capture.busy||capture.render!=='idle'||capture.recording||!!capture.message;
  return <div className="house-model-page">
   <div className="model-stage">
@@ -304,6 +316,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
    <div className="model-top">
     {onNavigate&&<button className="model-round model-back" aria-label="Back to the design studio" onClick={()=>onNavigate('studio')}><ArrowLeft size={20}/></button>}
     {caption&&!selected&&!(place&&wandered)&&<div className="model-caption" aria-live="polite"><strong>{caption.title}</strong>{caption.detail&&<span>{caption.detail}</span>}
+     {level!=='exterior'&&!room&&<button className="model-link" onClick={()=>chooseLevel('exterior')}>Back to the whole house</button>}
      {place&&!touch&&<small className="model-walk-hint">Walk with W A S D · Shift to run · drag to look</small>}
     </div>}
     {selected&&<div className="model-caption" aria-live="polite"><strong>{selected.title}</strong><span>{selected.detail}</span>
@@ -312,7 +325,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
     </div>}
     <div className="model-top-right">
      <span className="model-compass" aria-label="Compass; the arrow points north" role="img"><span ref={compass}>N</span></span>
-     <button className="model-round" aria-label="More" aria-expanded={panel==='more'} onClick={()=>toggle('more')}><MoreHorizontal size={20}/></button>
+     <button className="model-round" aria-label="Menu" data-panel="more" aria-expanded={panel==='more'} onClick={()=>toggle('more')}><Menu size={20}/></button>
     </div>
    </div>
    {liveMode&&!panel&&!busy&&<div className="model-scene-status" role="status">Bernried · {world.weather?`${world.weather.temp.toFixed(1)} °C`:bernried.error?'Weather unavailable':'Updating…'}</div>}
@@ -322,24 +335,23 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
     <button onClick={()=>capture.recording?api.current?.captures?.film():api.current?.captures?.stop()}>{capture.busy?'Cancel':capture.recording?'Finish':'Close'}</button>
    </div>}
    {panel&&<section className={'model-panel model-panel-'+panel} role="dialog" aria-label={panelTitles[panel]}>
-    <button className="model-panel-close" aria-label="Close" onClick={()=>setPanel(null)}><X size={16}/></button>
-    {panel==='views'&&<ViewsPanel level={level} view={view} onView={chooseView}/>}
-    {panel==='floor'&&<FloorPanel level={level} onLevel={chooseLevel}/>}
-    {panel==='changes'&&<div className="model-panel-body"><RenovationControls value={changes} onChange={setChanges} onFocus={focusRenovation} level={level} ready={ready&&!failed}/></div>}
-    {panel==='light'&&<><LightPanel instant={liveMode?bernried.clock.instant:undefined} snowCover={world.weather?.snow} day={sun.day} minutes={sun.minutes} onChange={setDate} snowing={quality==='model'?undefined:snowing} onSnowing={letItSnow} raining={quality==='model'?undefined:raining} onRaining={letItRain}/>
-     <SceneControls world={world} choose={chooseScene} error={bernried.error} day={sun.day} dark={reading.elevation< -5} planets={planets}
-      lines={()=>setWorld(prev=>({...prev,lines:!prev.lines}))} visit={v=>{chooseView(v);setPanel(null);}} fire={fire}
-      sound={capture.sound} onSound={()=>void api.current?.captures?.sound(!capture.sound)}/></>}
-    {panel==='more'&&<MorePanel onStudio={ready&&!busy?()=>{setPanel(null);setRegion(null);openStudio();}:undefined} onCooling={ready&&!busy?()=>{setPanel(null);setRegion(null);setCooling(api.current);}:undefined} onInspect={ready&&!busy?()=>{setPanel(null);setRegion(null);setInspecting(api.current);}:undefined} quality={quality} detected={detected} computer={computer} onQuality={chooseQuality} smooth={smooth} onSmooth={quality==='extreme'&&computer?chooseSmooth:undefined} capture={capture} heavy={tiers[quality].photographic} eyeLevel={!!place} clouds={!liveMode&&tiers[quality].clouds?clouds:undefined} onClouds={setClouds} neighbors={neighbors} onNeighbors={setNeighbors} sims={sims} onSims={setSims}
+    <header><h2>{panelTitles[panel]}</h2><button className="model-panel-close" aria-label="Close" onClick={()=>setPanel(null)}><X size={18}/></button></header>
+    {panel==='rooms'&&<RoomsPanel level={level} view={view} onView={v=>{chooseView(v);setPanel(null);setPlan(null);}} onLevel={l=>{chooseLevel(l);setPanel(null);setPlan(null);}}/>}
+    {panel==='plans'&&<RenovationControls value={changes} onChange={setChanges} onFocus={focusRenovation} ready={ready&&!failed}/>}
+    {panel==='light'&&<LightPanel instant={liveMode?bernried.clock.instant:undefined} day={sun.day} minutes={sun.minutes} onChange={setDate} weather={realistic?weather:undefined} offered={['clear',...(tiers[quality].clouds?['clouds' as const]:[]),'rain','snow','live']} onWeather={chooseWeather}
+     scene={world.mode} onScene={chooseScene} fire={!!world.fire} onFire={lit=>{fire(lit);if(lit){chooseView('fireside');setPanel(null);}}}>
+     <SceneControls world={world} error={bernried.error} day={sun.day} dark={reading.elevation< -5} planets={planets} lines={()=>setWorld(prev=>({...prev,lines:!prev.lines}))} visit={v=>{chooseView(v);setPanel(null);}} fire={fire}/>
+    </LightPanel>}
+    {panel==='more'&&<MorePanel onStudio={ready&&!busy?()=>{setPanel(null);setRegion(null);openStudio();}:undefined} onCooling={ready&&!busy?()=>{setPanel(null);setRegion(null);setCooling(api.current);}:undefined} onInspect={ready&&!busy?()=>{setPanel(null);setRegion(null);setInspecting(api.current);}:undefined} quality={quality} detected={detected} computer={computer} onQuality={chooseQuality} smooth={smooth} onSmooth={quality==='extreme'&&computer?chooseSmooth:undefined} capture={capture} heavy={tiers[quality].photographic} eyeLevel={!!place}  neighbors={neighbors} onNeighbors={setNeighbors} sims={sims} onSims={setSims}
      onSave={limit=>{setPanel(null);void api.current?.saveImage(limit);}} onPhotograph={pano=>{setPanel(null);void api.current?.captures?.photograph(pano);}} onFilm={()=>{setPanel(null);if(place)chooseView('courtyard');api.current?.captures?.film();}}
      onExport={()=>{setPanel(null);void api.current?.captures?.exportModel();}} onBreeze={on=>api.current?.captures?.breeze(on)} onSound={on=>void api.current?.captures?.sound(on)} onAbout={()=>{setPanel(null);setAbout(true);}}/>}
    </section>}
    {place&&touch&&ready&&!panel&&<WalkJoysticks onChange={(move,look)=>api.current?.joystick(move,look)}/>}
+   {plan&&!panel&&!busy&&<PlanStrip key={plan} id={plan} value={changes} onChange={next=>{setChanges(next);}} onCompare={setComparing} onClose={()=>{setComparing(false);setPlan(null);}}/>}
    <nav className="model-dock" aria-label="Model controls">
-    <button aria-expanded={panel==='views'} onClick={()=>toggle('views')} disabled={!ready}><Camera size={19} aria-hidden/><span>Views</span></button>
-    <button aria-expanded={panel==='floor'} onClick={()=>toggle('floor')} disabled={!ready}><Building2 size={19} aria-hidden/><span>{floors.find(f=>f.id===level)!.short}</span></button>
-    <button aria-expanded={panel==='changes'} onClick={()=>toggle('changes')} disabled={!ready}><Layers size={19} aria-hidden/><span>Changes</span>{activeCount>0&&<b aria-label={`${activeCount} on`}>{activeCount}</b>}</button>
-    {realistic&&<button title="Time, scenes and live weather" aria-expanded={panel==='light'} onClick={()=>toggle('light')} disabled={!ready}><Sun size={19} aria-hidden/><span>{clockLabel(reading.minutes)}</span></button>}
+    <button data-panel="rooms" aria-expanded={panel==='rooms'} onClick={()=>toggle('rooms')} disabled={!ready}><MapPin size={20} aria-hidden/><span>Rooms</span></button>
+    <button data-panel="plans" aria-expanded={panel==='plans'} onClick={()=>toggle('plans')} disabled={!ready}><Layers size={20} aria-hidden/><span>Plans</span>{activeCount>0&&<b aria-label={`${activeCount} on`}>{activeCount}</b>}</button>
+    {realistic&&<button data-panel="light" title={clockLabel(reading.minutes)} aria-expanded={panel==='light'} onClick={()=>toggle('light')} disabled={!ready}><Sun size={20} aria-hidden/><span>Light {clockLabel(reading.minutes)}</span></button>}
    </nav>
    {ready&&realistic&&(fellBack?<div className="model-hint" role="status">{fellBack==='extreme'?'Extreme couldn’t run on this device, so the model is showing Detailed.':'Detailed couldn’t run on this device, so the model is showing Balanced.'}</div>:materials==='loading'&&<div className="model-hint" role="status">Loading surface detail…</div>)}
    </>}
