@@ -30,8 +30,8 @@ export function atmosphere(root:T.Object3D){
    transformed.xz+=breezeAmount*(uWind*breezeSway+vec2(-uWind.y,uWind.x)*.6*sin(uBreezeTime*.69+breezePhase));`);
  },nodes:(slots:NodeSlots)=>{
   // The same as nodes. An instance's place in the row stands in for where it stands, to set each plant's own beat.
-  const {uniform,vec3,float,sin,smoothstep,pow,clamp,positionLocal,positionGeometry,modelWorldMatrix,instanceIndex}=slots.tsl;
-  const time=uniform(0).onRenderUpdate(()=>clock.value),blow=uniform(0).onRenderUpdate(()=>strength.value),p=positionGeometry;
+  const {uniform,renderGroup,vec3,float,sin,smoothstep,pow,clamp,positionLocal,positionGeometry,modelWorldMatrix,instanceIndex}=slots.tsl;
+  const time=uniform(0).setGroup(renderGroup).onRenderUpdate(()=>clock.value),blow=uniform(0).setGroup(renderGroup).onRenderUpdate(()=>strength.value),p=positionGeometry;
   const phase=modelWorldMatrix.element(3).x.mul(.31).add(modelWorldMatrix.element(3).z.mul(.23)).add((meadow?slots.tsl.attribute('plantNumber','float'):float(instanceIndex)).mul(1.7)).add(p.x.mul(.6)).add(p.z.mul(.45));
   const gust=sin(time.mul(.37).add(phase.mul(.22))).mul(.3).add(.7),swing=sin(time.mul(.85).add(phase)).mul(.7).add(sin(time.mul(1.63).add(phase.mul(.61))).mul(.3));
   const anchor=sway==='curtain'?smoothstep(.2,2.6,p.y).oneMinus().mul(.085):sway==='leaf'?smoothstep(1.5,9,p.y).mul(.09):pow(clamp(p.y,0,1),1.4).mul(.12),amount=blow.mul(gust).mul(anchor);

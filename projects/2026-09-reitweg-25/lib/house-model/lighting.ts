@@ -290,15 +290,16 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
   get exposure(){return (reading?.exposure??1)*room;},
   /** Extra exposure for where the camera stands (roomExposure). */
   setRoom:(value:number)=>{room=value;},
-  /** Keeps haze matched to the horizon the camera faces; regenerates sky light when the sun moves. */
+  /** Keeps haze matched to the horizon the camera faces; regenerates sky light when the sun moves. Returns what changed:
+   * only the 'air' (haze, clouds), which every object reads from one shared place, or the 'light' on them. */
   update:(camera:T.Camera,now:number)=>{
    camera.getWorldDirection(view);const azimuth=Math.atan2(view.z,view.x);
-   let changed=false;
+   let changed:false|'air'|'light'=false;
    // A new sun re-bakes the cloud sky a few bands a frame, then the sky light is regenerated; drifting clouds re-bake a
    // band a frame and refresh the sky light every two seconds.
-   if(clouds?.update(CLOUDS.sky.perFrame)){changed=true;if(cloudsAll){if(!clouds.baking){envDirty=true;cloudsAll=false;}}else if(now-envAt>2000)envDirty=true;}
-   if(!Number.isFinite(viewAzimuth)||Math.abs(Math.atan2(Math.sin(azimuth-viewAzimuth),Math.cos(azimuth-viewAzimuth)))>.03){updateFog(azimuth);changed=true;}
-   if(envDirty&&now-envAt>140){envAt=now;refreshEnvironment();changed=true;}
+   if(clouds?.update(CLOUDS.sky.perFrame)){changed='air';if(cloudsAll){if(!clouds.baking){envDirty=true;cloudsAll=false;}}else if(now-envAt>2000)envDirty=true;}
+   if(!Number.isFinite(viewAzimuth)||Math.abs(Math.atan2(Math.sin(azimuth-viewAzimuth),Math.cos(azimuth-viewAzimuth)))>.03){updateFog(azimuth);changed='air';}
+   if(envDirty&&now-envAt>140){envAt=now;refreshEnvironment();changed='light';}
    return changed;
   },
   get envPending(){return envDirty;},

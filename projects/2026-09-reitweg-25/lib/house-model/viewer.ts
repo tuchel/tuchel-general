@@ -16,6 +16,7 @@ import {plans} from './house-plans';
 import {batchStatic} from './static-batch';
 import {createLighting,roomExposure,indoorOf,type LightReading} from './lighting';
 import {createPost} from './post';
+import {createSteadyObjects} from './steady-objects';
 import {createPostGPU,type PostGPU} from './post-gpu';
 import type {LightingGPU} from './lighting';
 import {createCameraRig,type Framing} from './camera-rig';
@@ -250,6 +251,8 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   if(perf)canvas.dataset.reusedBatches=String(reused);
  }
  if(perf)canvas.dataset.compiled=String(batches.compiled);
+ // `?without=steady` writes every object on every frame, as before, to compare.
+ const steady=gpu&&!new URLSearchParams(location.search).get('without')?.split(',').includes('steady')?createSteadyObjects(renderer,batches.meshes):undefined;
  // The roofs' packed snow (snow-slab.ts): made before the sky light takes the scene's materials, cut when snow first lies.
  const slabs=realistic?snowSlabs(model.root,()=>bake?.cover):undefined;
  // Snow blown against the gable walls (snow-drift.ts), cut again when a renovation changes what stands by them.
@@ -472,7 +475,10 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  // resolution.
  let drawnLow=false,drawnScale=1,sunSettle:ReturnType<typeof setTimeout>|undefined,cloudSettle:ReturnType<typeof setTimeout>|undefined;const scaleFor=(moving:boolean)=>moving?(steer?.scale??tier.motionScale):1;
  const sizePost=(moving:boolean)=>{const {width,height}=host.getBoundingClientRect();if(!width||!height)return;drawnLow=moving;drawnScale=scaleFor(moving);canvas.dataset.scale=String(drawnScale);post?.setSize(width,height,renderer.getPixelRatio()*drawnScale);};
- const changed=()=>{lastChange=performance.now();post?.reset();live?.reset();fadeFrom=0;carried=false;needsFrame=true;resting=false;};
+ // Whether anything but the view has changed since the last frame drawn (steady-objects.ts).
+ let stale=true;
+ const changed=()=>{lastChange=performance.now();post?.reset();live?.reset();fadeFrom=0;carried=false;needsFrame=stale=true;resting=false;};
+ const redraw=()=>{post?.reset();needsFrame=stale=true;},onlyView=(change:()=>void)=>{const was=stale;change();stale=was;},turned=()=>onlyView(changed);
  invalidate=changed;
  // A finished bake changes the light, not the view: a resting view stays at rest, so it redraws at full resolution with
  // its shading in place and refines from there, instead of dropping to a moving frame first. Extreme's tracer restarts
@@ -486,8 +492,8 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  };
  const observer=new ResizeObserver(size);observer.observe(host);
  const visibility=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)changed();});visibility.observe(host);
- controls.addEventListener('start',()=>{orbit.moved(performance.now());captures?.stop();rig.cancel();changed();});
- controls.addEventListener('change',()=>{orbit.moved(performance.now());rig.project();changed();});
+ controls.addEventListener('start',()=>{orbit.moved(performance.now());captures?.stop();rig.cancel();turned();});
+ controls.addEventListener('change',()=>{orbit.moved(performance.now());rig.project();turned();});
 
  const fitShadowToView=()=>{
   if(!lighting)return;
@@ -530,8 +536,8 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const move=(e:PointerEvent)=>{
   if(!rig.eyeLevel||!pointers.has(e.pointerId))return;
   const last=pointers.get(e.pointerId)!;pointers.set(e.pointerId,[e.clientX,e.clientY]);
-  if(pointers.size===2){const [a,b]=[...pointers.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch>0)rig.zoomBy(d/pinch);pinch=d;changed();return;}
-  const k=.0042/rig.lens.zoom;rig.lookBy((e.clientX-last[0])*k,(e.clientY-last[1])*k);changed();
+  if(pointers.size===2){const [a,b]=[...pointers.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch>0)rig.zoomBy(d/pinch);pinch=d;turned();return;}
+  const k=.0042/rig.lens.zoom;rig.lookBy((e.clientX-last[0])*k,(e.clientY-last[1])*k);turned();
  };
  const up=(e:PointerEvent)=>{
   pointers.delete(e.pointerId);pinch=0;
@@ -541,19 +547,19 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   const hit=ray.intersectObjects(pickables,false).find(h=>{for(let o:T.Object3D|null=h.object;o;o=o.parent)if(!o.visible)return false;return true;});
   if(hit)options.onSelect(hit.object.userData.region as Region);
  };
- const wheel=(e:WheelEvent)=>{if(!rig.eyeLevel)return;e.preventDefault();rig.zoomBy(e.deltaY<0?1.08:1/1.08);changed();};
+ const wheel=(e:WheelEvent)=>{if(!rig.eyeLevel)return;e.preventDefault();rig.zoomBy(e.deltaY<0?1.08:1/1.08);turned();};
  const key=(e:KeyboardEvent)=>{
   if(onProjection&&(e.key==='Home'||e.key==='Escape'))return;
   if(e.key==='Escape'&&rig.eyeLevel){options.onRequest?.('exit');return;}
   if(e.key==='Home'){e.preventDefault();options.onRequest?.('reset');return;}
   const arrows:Record<string,[number,number]>={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
-  if(arrows[e.key]){e.preventDefault();captures?.stop();const [x,y]=arrows[e.key];if(rig.eyeLevel)rig.lookBy(x*.1,y*.08);else{rig.orbitBy(x*.14,y*.1);orbit.moved(performance.now());}changed();return;}
-  if(['+','=','-'].includes(e.key)){e.preventDefault();rig.zoomBy(e.key==='-'?.85:1.18);if(!rig.eyeLevel)orbit.moved(performance.now());changed();}
+  if(arrows[e.key]){e.preventDefault();captures?.stop();const [x,y]=arrows[e.key];if(rig.eyeLevel)rig.lookBy(x*.1,y*.08);else{rig.orbitBy(x*.14,y*.1);orbit.moved(performance.now());}turned();return;}
+  if(['+','=','-'].includes(e.key)){e.preventDefault();rig.zoomBy(e.key==='-'?.85:1.18);if(!rig.eyeLevel)orbit.moved(performance.now());turned();}
  };
  const pressed=new Set<string>(),walkKeys:Record<string,[number,number]>={w:[1,0],s:[-1,0],a:[0,-1],d:[0,1]};
  const syncWalk=()=>{if(joystick)return;let f=0,r=0;for(const k of pressed){f+=walkKeys[k][0];r+=walkKeys[k][1];}walkInput.forward=Math.sign(f);walkInput.strafe=Math.sign(r);};
  const typing=(e:KeyboardEvent)=>{const t=e.target as HTMLElement|null;return !!t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);};
- const walkDown=(e:KeyboardEvent)=>{if(!rig.eyeLevel||e.metaKey||e.ctrlKey||e.altKey||typing(e))return;const k=e.key.toLowerCase();walkInput.run=e.shiftKey;if(!(k in walkKeys))return;e.preventDefault();captures?.stop();pressed.add(k);syncWalk();changed();};
+ const walkDown=(e:KeyboardEvent)=>{if(!rig.eyeLevel||e.metaKey||e.ctrlKey||e.altKey||typing(e))return;const k=e.key.toLowerCase();walkInput.run=e.shiftKey;if(!(k in walkKeys))return;e.preventDefault();captures?.stop();pressed.add(k);syncWalk();turned();};
  const walkUp=(e:KeyboardEvent)=>{walkInput.run=e.shiftKey;if(pressed.delete(e.key.toLowerCase()))syncWalk();};
  const walkBlur=()=>{pressed.clear();syncWalk();};
  window.addEventListener('keydown',walkDown);window.addEventListener('keyup',walkUp);window.addEventListener('blur',walkBlur);
@@ -629,35 +635,35 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    if(Math.abs(roomTarget-room)>.005){room+=(roomTarget-room)*Math.min(1,delta*3);lighting?.setRoom(room);moving=true;}
   }
   if(controls.enabled&&controls.update(delta))moving=true;
-  if(moving){if(!film&&!captures?.active)orbit.moved(now);changed();}
+  if(moving){if(!film&&!captures?.active)orbit.moved(now);turned();}
   // No sky blocker renders or room cube faces in the middle of an orbit.
   // Keep an already lit view until the next complete bake swaps in.
   const orbiting=!captures?.active&&!film&&orbit.busy(now);
-  if(tier.living&&!reduced&&captures){const to=moving?1:0;if(stir!==to){stir=to>stir?Math.min(1,stir+delta/STIR.rise):Math.max(0,stir-delta/STIR.fall);captures.stir(stir);if(stir>0)needsFrame=true;else changed();}}
+  if(tier.living&&!reduced&&captures){const to=moving?1:0;if(stir!==to){stir=to>stir?Math.min(1,stir+delta/STIR.rise):Math.max(0,stir-delta/STIR.fall);captures.stir(stir);if(stir>0)needsFrame=true;else turned();}}
   // The figures walk on every frame; the view redraws whole each time, at full resolution, without path tracing.
-  if(services?.animate&&!reduced){services.animate(now);post?.reset();needsFrame=true;}
+  if(services?.animate&&!reduced){services.animate(now);redraw();}
   if(sims?.group.visible&&!captures?.active){
    sims.routines.step(delta);
    // Tests can read how far into their routines the figures are, in whole seconds.
    const simsTime=String(Math.floor(sims.routines.figures[0]?.time??0));if(canvas.dataset.simsTime!==simsTime)canvas.dataset.simsTime=simsTime;
    sims.routines.figures.forEach((w,i)=>{w.root.visible=level!=='ground'||w.y<2;for(const m of sims!.figures[i].materials)m.envMapIntensity=(m.userData.envBase??1)*(.25+.75*w.open);});
-   post?.reset();needsFrame=true;
+   redraw();
   }
   if(settling){
    const to=snowNow(),step=Math.min(now-settledAt,500)/1000/SNOWFALL.ease;settledAt=now;snow.amount=Math.abs(to-snow.amount)<=step?to:snow.amount+Math.sign(to-snow.amount)*step;showSlabs();drifts?.show(snow.amount);
    if(snow.amount===to){settling=false;renderer.shadowMap.needsUpdate=true;}
-   post?.reset();needsFrame=true;
+   redraw();
   }
   const seconds=world.fire?(Date.now()-world.fire)/1000:0;
   const burning=fire?.group.visible&&world.fire?fireLevel(seconds):0;
-  if(fire?.group.visible&&fire.tick(seconds,rig.camera,lighting?.exposure??1,reduced,renovations.east)){post?.reset();needsFrame=true;}
-  if(stars?.group.visible&&stars.tick(rig.camera,now/1000,!reduced&&!captures?.active,canvas.height)){post?.reset();needsFrame=true;}
+  if(fire?.group.visible&&fire.tick(seconds,rig.camera,lighting?.exposure??1,reduced,renovations.east))redraw();
+  if(stars?.group.visible&&stars.tick(rig.camera,now/1000,!reduced&&!captures?.active,canvas.height))redraw();
   captures?.listen(rig.camera,burning,world.mode==='winter'||world.mode==='christmas'?0:lighting?.reading?.daylight??1);
   if(wet.value!==wetTarget()){
    const to=wetTarget(),step=Math.min(now-wetAt,500)/1000/RAINFALL.ease;wetAt=now;wet.value=Math.abs(to-wet.value)<=step?to:wet.value+Math.sign(to-wet.value)*step;
-   post?.reset();needsFrame=true;
+   redraw();
   }
-  if(lighting&&baked('sky',()=>lighting.update(camera,now))){post?.reset();needsFrame=true;}
+  let lit:ReturnType<ReturnType<typeof createLighting>['update']>=false;if(lighting)baked('sky',()=>!!(lit=lighting.update(camera,now)));if(lit)lit==='air'?onlyView(redraw):redraw();
   const motion=!!(captures?.breezing||captures?.recording||film),calm=!motion&&!moving&&now-lastChange>REST;
   const background=!elsewhere&&!orbiting&&!budget.busy;
   const skyWork=background&&!!bake?.baking;
@@ -733,7 +739,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    // A film or recording keeps full resolution throughout.
    const low=(tier.motionScale<1||!!steer)&&!still&&!captures?.recording&&!film;
    if(low)steer?.start(now);else steer?.rest();
-   if(low!==drawnLow||scaleFor(low)!==drawnScale)sizePost(low);
+   if(low!==drawnLow||scaleFor(low)!==drawnScale){sizePost(low);stale=true;}
    // Still frames are jittered by a part of a pixel and averaged; so are moving ones where they are blended into the
    // kept image (temporal.ts), which is how frames drawn smaller add up to full resolution.
    const jitter=still?post.accumulated>0:post.temporal;if(!still)moved=moved%16+1;
@@ -745,8 +751,12 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    viewTrees(low);
    // The moving trace's scene knows no snow, rain or wet ground either: its light is left out while they last.
    const traced=special||snow.amount||raining||wet.value?undefined:motionTrace;
-   const mirrored=mirror?timed('mirror',()=>mirror.render(low&&!!gpu)):undefined;const renderPost=()=>post.render(still,renderer.toneMappingExposure,indoorOf(room),{eyeLevel:rig.eyeLevel,carry:!special&&carrying&&live&&level!=='upper'&&!snow.amount&&!raining&&!wet.value?live.generation:undefined,moving:!!traced?.valid&&!still});
-   drawOverview(()=>{if(perf&&gpu)timed('render',renderPost);else renderPost();});
+   let mirrored:ReturnType<NonNullable<typeof mirror>['render']>|undefined;const renderPost=()=>post.render(still,renderer.toneMappingExposure,indoorOf(room),{eyeLevel:rig.eyeLevel,carry:!special&&carrying&&live&&level!=='upper'&&!snow.amount&&!raining&&!wet.value?live.generation:undefined,moving:!!traced?.valid&&!still});
+   const renderView=()=>{
+    mirrored=mirror?timed('mirror',()=>mirror.render(low&&!!gpu)):undefined;
+    drawOverview(()=>{if(perf&&gpu)timed('render',renderPost);else renderPost();});
+   };
+   if(steady){steady.draw(!stale&&!still&&!captures?.recording&&!film&&!renderer.shadowMap.needsUpdate,renderView);if(perf)canvas.dataset.steady=steady.counts;}else renderView();
    // The mirror is drawn on every second moving frame, and costs about what a step of the trace does (3 ms each, M3
    // Max, frames timed one by one): the trace steps on the frames between, so both kinds cost the same. With the pool
    // in view a sample then takes twice as many frames.
@@ -757,7 +767,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    if(jitter)camera.clearViewOffset();
    if(perf&&(flakes||drops||plume))timed('weather',fall);else fall();
   }else drawOverview(()=>timed('scene',()=>renderer.render(scene,rig.camera)));
-  needsFrame=false;
+  needsFrame=stale=false;
   reportHeading();
   onProjection?.(rig.camera,canvas);
   const programs=String(renderer.info.programs?.length??0);if(canvas.dataset.programs!==programs)canvas.dataset.programs=programs;
@@ -1048,7 +1058,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    for(const effect of [stars,decor,fire])if(effect){scene.remove(effect.group);effect.dispose();}
    disposed=true;motionTrace?.dispose();screen?.dispose();snowfall?.dispose();rainfall?.dispose();smoke?.dispose();vapour?.dispose();wet.value=0;slabs?.dispose();drifts?.dispose();festive?.dispose();cancelAnimationFrame(frame);touches();perf?.dispose();occlusion?.dispose();steer?.dispose();probes?.dispose();window.removeEventListener('keydown',walkDown);window.removeEventListener('keyup',walkUp);window.removeEventListener('blur',walkBlur);window.removeEventListener('blur',away);window.removeEventListener('focus',back);clearTimeout(sunSettle);clearTimeout(cloudSettle);captures?.dispose();live?.dispose();mirror?.dispose();observer.disconnect();visibility.disconnect();controls.dispose();
    canvas.removeEventListener('webglcontextlost',lost);canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointerup',up);canvas.removeEventListener('pointercancel',up);canvas.removeEventListener('wheel',wheel);canvas.removeEventListener('keydown',key);
-   leaves?.dispose();meadow.dispose();poolTrees?.dispose();poolGrass?.dispose();bake?.dispose();bounce?.dispose();clouds?.dispose();grass?.dispose();post?.dispose();lighting?.dispose();textures?.dispose();environment?.dispose();
+   steady?.dispose();leaves?.dispose();meadow.dispose();poolTrees?.dispose();poolGrass?.dispose();bake?.dispose();bounce?.dispose();clouds?.dispose();grass?.dispose();post?.dispose();lighting?.dispose();textures?.dispose();environment?.dispose();
    const geometries=new Set<T.BufferGeometry>(),materials=new Set<T.Material>();
    scene.traverse(o=>{if(o instanceof T.Mesh||o instanceof T.Line){geometries.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material])materials.add(m);}if(o instanceof T.Mesh&&o.customDepthMaterial)materials.add(o.customDepthMaterial);});
    const keep=compatible&&ready&&options.session&&!renderer.getContext().isContextLost();
