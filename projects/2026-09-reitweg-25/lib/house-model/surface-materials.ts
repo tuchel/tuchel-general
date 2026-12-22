@@ -355,14 +355,16 @@ export function poolWater(material:T.MeshStandardMaterial,normal:T.Texture,time:
  * the net's lines and a little darker between, `strength` of the liner's own colour, drifting with the water. */
 export const CAUSTICS={strength:.55,scale:2.6,/** Their share in the traced image's colours (albedo-pass.ts), which leave out the water over them. */traced:.4};
 /** What the water over the liner takes from its colour, per metre of depth and on both ways through: red first, so the steps
- * come out one by one and the deep end is a clear blue-green. The live view lays the water's own tint over all of it and needs only the
- * `live` share; the traced image, whose water is clear, takes it whole. `top`: the water's surface. */
-export const DEPTH={takes:[.62,.13,.15],live:.3,top:-.08};
+ * come out one by one and the deep end is a clear blue-green. The live view lays the water's own tint over all of it and needs only a
+ * small `live` share; the traced image, whose water is clear, takes it whole, and draws
+ * upright faces at `side` of their brightness: its light comes evenly through the water, which left no edge on a step. `top`: the
+ * water's surface. */
+export const DEPTH={takes:[1.25,.32,.3],live:.15,side:.55,top:-.08};
 export function poolCaustics(material:T.MeshStandardMaterial,time:{value:number}){
  addShaderFeature(material,{key:'pool-caustics',compile:shader=>{
   shader.uniforms.uWaterTime=time;shader.uniforms.uCausticPass=colourPass;
-  shader.vertexShader='varying vec3 vCausticPos;\n'+after(shader.vertexShader,'project_vertex','vCausticPos=(modelMatrix*vec4(transformed,1.0)).xyz;');
-  shader.fragmentShader=`uniform float uWaterTime;uniform float uCausticPass;varying vec3 vCausticPos;
+  shader.vertexShader='varying vec3 vCausticPos;varying float vCausticUp;\n'+after(shader.vertexShader,'project_vertex','vCausticPos=(modelMatrix*vec4(transformed,1.0)).xyz;vCausticUp=abs(normalize(mat3(modelMatrix)*normal).y);');
+  shader.fragmentShader=`uniform float uWaterTime;uniform float uCausticPass;varying vec3 vCausticPos;varying float vCausticUp;
 float causticNet(vec2 p,float t){
  // Five passes of a warped lattice; where its lines cross, the light piles up.
  vec2 i=p;float c=1.0;
@@ -372,16 +374,16 @@ float causticNet(vec2 p,float t){
   shader.fragmentShader=after(shader.fragmentShader,'map_fragment',`
    {vec2 cp=mod(vec2(vCausticPos.x+vCausticPos.y*0.4,vCausticPos.z-vCausticPos.y*0.3)*${CAUSTICS.scale.toFixed(1)},6.2831853)-250.0;
     diffuseColor.rgb*=1.0+${CAUSTICS.strength.toFixed(2)}*mix(1.0,${CAUSTICS.traced.toFixed(2)},uCausticPass)*(clamp(causticNet(cp,uWaterTime*0.35+1.3)*2.2,0.0,1.6)-0.3);
-    diffuseColor.rgb*=exp(vec3(${DEPTH.takes.map(k=>k.toFixed(2)).join(',')})*mix(${DEPTH.live.toFixed(2)},1.0,uCausticPass)*min(vCausticPos.y-(${DEPTH.top.toFixed(2)}),0.0));}`);
+    diffuseColor.rgb*=exp(vec3(${DEPTH.takes.map(k=>k.toFixed(2)).join(',')})*mix(${DEPTH.live.toFixed(2)},1.0,uCausticPass)*min(vCausticPos.y-(${DEPTH.top.toFixed(2)}),0.0))*mix(1.0,mix(${DEPTH.side.toFixed(2)},1.0,vCausticUp),uCausticPass);}`);
  },variant:'',nodes:slots=>{
   // The same net in WGSL.
-  const {wgslFn,uniform,vec2,vec3,vec4,mod,clamp,min,exp,positionWorld,materialColor}=slots.tsl,p=positionWorld;
+  const {wgslFn,uniform,vec2,vec3,vec4,mod,clamp,min,exp,mix,normalWorldGeometry,positionWorld,materialColor}=slots.tsl,p=positionWorld;
   const net=wgslFn(`fn causticNet(p:vec2<f32>,t:f32)->f32{var i=p;var c=1.0;
    for(var n=0;n<5;n++){let k=t*(1.0-3.5/f32(n+1));i=p+vec2<f32>(cos(k-i.x)+sin(k+i.y),sin(k-i.y)+cos(k+i.x));c+=1.0/length(vec2<f32>(p.x/(sin(i.x+k)/0.005),p.y/(cos(i.y+k)/0.005)));}
    c/=5.0;c=1.17-pow(c,1.4);return pow(abs(c),8.0);}`);
   const cp=mod(vec2(p.x.add(p.y.mul(.4)),p.z.sub(p.y.mul(.3))).mul(CAUSTICS.scale),Math.PI*2).sub(250),t=uniform(0).onRenderUpdate(()=>time.value);
   const base=vec4(slots.colour??materialColor),traced=colourPassNode(slots.tsl),strength=traced.mul(CAUSTICS.traced-1).add(1).mul(CAUSTICS.strength);
-  const deep=exp(vec3(...DEPTH.takes).mul(traced.mul(1-DEPTH.live).add(DEPTH.live)).mul(min(p.y.sub(DEPTH.top),0)));
+  const deep=exp(vec3(...DEPTH.takes).mul(traced.mul(1-DEPTH.live).add(DEPTH.live)).mul(min(p.y.sub(DEPTH.top),0))).mul(mix(1,mix(DEPTH.side,1,normalWorldGeometry.y.abs()),traced));
   slots.colour=vec4(base.rgb.mul(clamp(net({p:cp,t:t.mul(.35).add(1.3)}).mul(2.2),0,1.6).sub(.3).mul(strength).add(1)).mul(deep),base.a);
  }});
 }
