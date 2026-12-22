@@ -12,6 +12,11 @@ const metres:Record<Surface,[number,number]>={cladding:[1.2,1.2],roof:[1.2,1.2],
 const onlySmall=new Set<string>(['linen','plaster','bark']);
 /** The colour each set was painted at; materials keep their own shade relative to it. */
 const painted:Record<Surface,string>={cladding:'#6e5946',roof:'#4d5453',oak:'#c6aa80',stone:'#cfccc0',lawn:'#a0b18d',deck:'#8c867b',linen:'#e7e0cc',plaster:'#e9e4d9'};
+/** What each texture is multiplied by to look like the owner's photographs of the house, measured as medians: the timber
+ * loses half its colour, which came out red; the lawn gains some; the slates are a little lighter. */
+export const PHOTOGRAPHED:Partial<Record<Surface,[number,number,number]>>={cladding:[.72,1.03,1.68],lawn:[.95,1.04,.78],roof:[1.25,1.25,1.25]};
+/** Added to a texture's roughness: dry blades shine less, and slates carry a sheen of the sky. */
+const ROUGHER:Partial<Record<Surface,number>>={roof:-.3};
 /** Relief (Extreme): a scanned surface's height map gives it depth seen at an angle. Board gaps, tile laps and stone
  * joints lie `depth` metres below the face, and the view ray is followed down to them in `steps` steps where the
  * surface is nearer than `far` metres (fading from `near`); a ray never runs flatter than `flattest` to the face, so
@@ -220,8 +225,9 @@ function surfaceFeature(material:T.MeshStandardMaterial,surface:Surface,textures
  if(grass)tint.multiplyScalar(1.065);
  const uniforms={uSurfaceColor:{value:set.color},uSurfaceNormal:{value:set.normal},uSurfaceMetres:{value:tile},uSurfaceTint:{value:tint},uSurfaceBump:{value:bump[surface]},uSurfaceSlope:{value:surface==='roof'?1:0},uLawn:{value:surface==='lawn'?1:0},uWet:wet,...(depth&&levels?{uSurfaceDepth:{value:new T.Vector3(depth,levels[0]/255,255/(levels[1]-levels[0]))}}:{})};
  // The texture carries the colour from here on; the bounced-light bake reads the average (sun-bounce.ts).
- material.userData.albedo=ref.clone().multiply(tint).multiplyScalar(grass?1/1.065:1);material.color.set('#ffffff');material.userData.surfaceUniforms=uniforms;material.userData.roughnessBias=grass?.06:0;
- addShaderFeature(material,{key:'surface-v1'+(wood?'-grain':roof?'-roof':grass?'-grass':'')+(weather?'-'+weather:'')+(depth?'-relief':''),compile:shader=>{
+ material.userData.albedo=ref.clone().multiply(tint).multiplyScalar(grass?1/1.065:1);material.color.set('#ffffff');material.userData.surfaceUniforms=uniforms;const rougher=grass?.06:ROUGHER[surface]??0;material.userData.roughnessBias=rougher;
+ const photographed=PHOTOGRAPHED[surface];if(photographed){tint.r*=photographed[0];tint.g*=photographed[1];tint.b*=photographed[2];}
+ addShaderFeature(material,{key:'surface-v1'+(wood?'-grain':roof?'-roof':grass?'-grass':'')+(weather?'-'+weather:'')+(depth?'-relief':'')+(rougher?`-rougher${rougher}`:''),compile:shader=>{
   Object.assign(shader.uniforms,uniforms);
   if(wood){
    shader.vertexShader='attribute float grainTurn;varying float vGrainTurn;\n'+after(shader.vertexShader,'begin_vertex','vGrainTurn=grainTurn;');
@@ -255,7 +261,7 @@ varying vec3 vSurfacePos;varying vec3 vSurfaceNormal;${projection}${weather?weat
    ${weather?weatherCode[weather]:''}
    diffuseColor.rgb*=surfaceAlbedo;
    float surfaceCavity=${roof?'min(1.0,1.95*surfaceRelief.b)':'surfaceRelief.b'};
-   ${grass?'surfaceWeather+=0.06;':''}`);
+   ${rougher?`surfaceWeather+=${rougher.toFixed(2)};`:''}`);
   shader.fragmentShader=after(shader.fragmentShader,'roughnessmap_fragment','roughnessFactor=clamp(surfaceTexel.a+surfaceWeather,0.05,1.0);');
   shader.fragmentShader=after(shader.fragmentShader,'normal_fragment_maps',`
    vec2 surfaceSlopeXY=(surfaceRelief.rg*2.0-1.0)*uSurfaceBump*(1.0-0.9*surfacePuddle);
@@ -286,7 +292,7 @@ varying vec3 vSurfacePos;varying vec3 vSurfaceNormal;${projection}${weather?weat
   let albedo=texel.rgb.mul(uniform(tint));
   if(surface==='lawn'){const macro=texture(set.color,p.xz.div(41)).rgb.div(vec3(.11,.25,.034));albedo=albedo.mul(mix(vec3(1),clamp(macro,.7,1.3),.55)).mul(sin(p.x.mul(2.86).add(p.z.mul(.35)).add(macro.g)).mul(.035).add(1));}
   const aged=weather&&weatherNodes(slots.tsl,weather,{p,n,tu,tv,albedo});if(aged)albedo=aged.albedo;
-  slots.colour=(slots.colour??materialColor).mul(albedo);slots.roughness=clamp(aged?texel.a.add(aged.rough):grass?texel.a.add(.06):texel.a,.05,1);
+  slots.colour=(slots.colour??materialColor).mul(albedo);slots.roughness=clamp((aged?texel.a.add(aged.rough):texel.a).add(rougher),.05,1);
   let slope=relief.rg.mul(2).sub(1).mul(bump[surface]);if(aged&&weather==='paving')slope=slope.mul(aged.puddle.mul(-.9).add(1));
   slots.normal=normalize(n.mul(faceDirection).add(tu.mul(slope.x)).add(tv.mul(slope.y)));slots.cavity=roof?relief.b.mul(1.95).min(1):relief.b;
   // How far wet paving mirrors the scene, kept in the frame's alpha as above.
