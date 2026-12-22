@@ -54,6 +54,7 @@ for(const [i,room] of rooms.entries()){
 // The wiring: Extreme only, baked in the whole-house view, a face a frame; used only while the camera is in a room.
 {const read=f=>fs.readFileSync(`lib/house-model/${f}`,'utf8'),viewer=read('viewer.ts'),probes=read('room-probes.ts'),tiers=read('device-tier.ts');
  assert(/extreme:\{[^}]*roomProbes:true/.test(tiers)&&/detailed:\{[^}]*roomProbes:false/.test(tiers),'Extreme reflects its rooms');
+ assert(/probes\?\.setCamera\(rig\.camera,lighting\?\.reading\?\.exposure\?\?1\)/.test(viewer)&&/uRoomHeld\.value\[i\]=Math\.min\(1,was\/exposure\)/.test(fs.readFileSync('lib/house-model/room-probes.ts','utf8')),'a room baked by day does not shine at dusk');
  assert(/createRoomProbes\(/.test(viewer)&&/level==='exterior'/.test(viewer)&&/probes\??\.step\(/.test(viewer),'baked in the whole-house view');
  assert(/slots\.indirect\.push\(/.test(probes)&&probes.includes('context.radiance.assign(maps3.depth(float(index))')&&/uRoomActive/.test(probes),'replaces sky reflections before lighting is summed, only while active');
  assert(/\.level\(level\)/.test(probes)&&/roughness/.test(probes),'blurred with roughness');}

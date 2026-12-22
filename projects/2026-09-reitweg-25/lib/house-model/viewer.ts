@@ -799,7 +799,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    lighting?.turnShadow(jitter?turn:0);
    if(jitter){const size=renderer.getDrawingBufferSize(buffer);const k=still?1:1/drawnScale;camera.setViewOffset(size.x,size.y,(halton(turn,2)-.5)*k,(halton(turn,3)-.5)*k,size.x,size.y);}
    if(motion&&breeze?.breezeOn&&tier.photographic)renderer.shadowMap.needsUpdate=true;
-   probes?.setCamera(rig.camera);glassRoom.value=indoorOf(room);
+   probes?.setCamera(rig.camera,lighting?.reading?.exposure??1);glassRoom.value=indoorOf(room);
    viewTrees(low);
    const renderPost=()=>post.render(still,renderer.toneMappingExposure,indoorOf(room),{eyeLevel:rig.eyeLevel,carry:!special&&carrying&&live&&!inPark()&&level!=='upper'&&!snow.amount&&!raining&&!wet.value?live.generation:undefined});
    const renderView=()=>{

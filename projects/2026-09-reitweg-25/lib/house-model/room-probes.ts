@@ -81,7 +81,7 @@ export function createRoomProbes(renderer:T.WebGLRenderer,scene:T.Scene,receiver
  Object.assign(converting,{fragmentNode:vec4Of(cubeTexture(cube.texture,wgslFnOf('fn roomDirAt(uv:vec2<f32>)->vec3<f32>{return roomDir(uv);}',[wgslCode(WGSL_OCT)])({uv:uvOf()})).rgb,1),depthTest:false,depthWrite:false});
  const convert=new gpu.QuadMesh(converting);
  const uniforms={uRoomMin:{value:rooms.map(()=>new T.Vector3())},uRoomMax:{value:rooms.map(()=>new T.Vector3())},
-  uRoomCentre:{value:rooms.map(()=>new T.Vector3())},uRoomReady:{value:rooms.map(()=>0)},uRoomActive:{value:0}};
+  uRoomCentre:{value:rooms.map(()=>new T.Vector3())},uRoomReady:{value:rooms.map(()=>0)},uRoomHeld:{value:rooms.map(()=>1)},uRoomActive:{value:0}};
  const patched=new Set<T.Material>();let shared:any; // eslint-disable-line @typescript-eslint/no-explicit-any
  const receive=(root:T.Object3D)=>root.traverse(o=>{for(const m of materialsOf(o)){
   if(patched.has(m)||!(m instanceof T.MeshStandardMaterial))continue;patched.add(m);
@@ -90,9 +90,9 @@ export function createRoomProbes(renderer:T.WebGLRenderer,scene:T.Scene,receiver
    const {If,wgsl,wgslFn,uniform,uniformArray,renderGroup,vec3,float,int,max,min,texture,normalize,reflect,sqrt,positionWorld,cameraPosition,materialEnvIntensity,materialRoughness}=slots.tsl;
    // One set for every material, in the group bound once a render: a set per material is a buffer and an update per
    // drawn object each frame.
-   const {low,high,middle,ready,active,maps3,oct}=shared??={oct:wgslFn('fn roomOctAt(d:vec3<f32>)->vec2<f32>{return roomOct(d);}',[wgsl(WGSL_OCT)]),
+   const {low,high,middle,ready,kept,active,maps3,oct}=shared??={oct:wgslFn('fn roomOctAt(d:vec3<f32>)->vec2<f32>{return roomOct(d);}',[wgsl(WGSL_OCT)]),
     low:uniformArray(uniforms.uRoomMin.value).setGroup(renderGroup),high:uniformArray(uniforms.uRoomMax.value).setGroup(renderGroup),middle:uniformArray(uniforms.uRoomCentre.value).setGroup(renderGroup),
-    ready:uniformArray(uniforms.uRoomReady.value,'float').setGroup(renderGroup),active:uniform(0).setGroup(renderGroup).onRenderUpdate(()=>uniforms.uRoomActive.value),
+    ready:uniformArray(uniforms.uRoomReady.value,'float').setGroup(renderGroup),kept:uniformArray(uniforms.uRoomHeld.value,'float').setGroup(renderGroup),active:uniform(0).setGroup(renderGroup).onRenderUpdate(()=>uniforms.uRoomActive.value),
     maps3:texture(maps.texture).setUpdateMatrix(false)};
    slots.indirect.push((context:any)=>{ // eslint-disable-line @typescript-eslint/no-explicit-any
     // Only inside a baked room, and only that room's layer, is anything read: branches, as in the GLSL's loop.
@@ -105,7 +105,7 @@ export function createRoomProbes(renderer:T.WebGLRenderer,scene:T.Scene,receiver
       If(ready.element(i).greaterThan(.5).and(out.y.lessThanEqual(.05)).and(beside.lessThan(nearest)),()=>{index.assign(i);nearest.assign(beside);});}
      If(index.greaterThanEqual(0),()=>{
       const lo=low.element(index),hi=high.element(index),at=max(lo,min(hi,p)),far=hi.sub(at).div(r).max(lo.sub(at).div(r)),seen=normalize(at.add(r.mul(far.x.min(far.y).min(far.z))).sub(middle.element(index)));
-      context.radiance.assign(maps3.depth(float(index)).sample(oct({d:seen})).level(level).rgb.mul(materialEnvIntensity));
+      context.radiance.assign(maps3.depth(float(index)).sample(oct({d:seen})).level(level).rgb.mul(materialEnvIntensity).mul(kept.element(index)));
      });
     });
    });
@@ -114,6 +114,8 @@ export function createRoomProbes(renderer:T.WebGLRenderer,scene:T.Scene,receiver
  for(const root of receivers)receive(root);
  let boxes:ReturnType<typeof roomBoxes>|undefined,dirty=true,room=-1,face=0;let stale=true,making=false;const done=new Set<number>();
  const from=new T.Vector3();let geometryKey='';
+ // The exposure of the daylight each room was baked under, and the view's now.
+ const under=rooms.map(()=>1);let exposed=1;
  return {
   /** While moving, prepare rooms within a few paces, including an instantaneous jump inside. */
   near(camera:T.Camera){
@@ -160,11 +162,14 @@ export function createRoomProbes(renderer:T.WebGLRenderer,scene:T.Scene,receiver
     renderer.setRenderTarget(cube,face);renderer.render(scene,lens);face++;
     if(face<6)return false;
     renderer.setRenderTarget(maps,room);convert.render(renderer);
-    uniforms.uRoomReady.value[room]=1;done.add(room);room=-1;return true;
+    uniforms.uRoomReady.value[room]=1;under[room]=exposed;done.add(room);room=-1;return true;
    }finally{renderer.setRenderTarget(target);uniforms.uRoomActive.value=active;renderer.shadowMap.autoUpdate=shadows;}
   },
-  /** Room reflections are used while `camera` stands in a baked room. */
-  setCamera(camera:T.Camera){
+  /** Room reflections are used while `camera` stands in a baked room. `exposure`: the light model's. Baked by day and seen
+   * at dusk's, many times the day's, a room shone white until its new map was in: the old one is held to the brightness
+   * it had on screen instead. */
+  setCamera(camera:T.Camera,exposure:number){
+   exposed=exposure;under.forEach((was,i)=>{uniforms.uRoomHeld.value[i]=Math.min(1,was/exposure);});
    camera.getWorldPosition(from);
    uniforms.uRoomActive.value=boxes?.some(({box},i)=>uniforms.uRoomReady.value[i]>.5&&box.containsPoint(from))?1:0;
   },
