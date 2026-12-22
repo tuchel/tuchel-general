@@ -31,8 +31,8 @@ export const underCover=(covers:SnowCover[],x:number,y:number,z:number)=>covers.
  return y<top&&s>0&&s<1&&t>0&&t<1;});
 
 /** How a material takes the snow. `surface`: it lies on what faces up under an open sky. `water`: the pool freezes over
- * under a thin, broken cover. `glass`: a dusting on a glass roof. `far`: the Alps and their foreland whiten. */
-export type SnowKind='surface'|'water'|'glass'|'far';
+ * under a thin, broken cover. `glass`: a dusting on a glass roof. The Alps take their own snow (alpine-terrain.ts). */
+export type SnowKind='surface'|'water'|'glass';
 
 /** The noise the snow is patched with and the roofs that keep it off, for either stage of a shader. */
 export const SNOW_GLSL=`
@@ -146,10 +146,6 @@ export function shelterNodes(tsl:any,sky?:Record<string,{value:unknown}>){
 /* eslint-enable @typescript-eslint/no-explicit-any */
 const feature=(kind:SnowKind,how=HOW.surface,most=MOST.surface)=>({key:'snow-'+kind,last:true,variant:[...how.toArray(),...most.value.toArray()].join(),compile:(shader:T.WebGLProgramParametersWithUniforms)=>{
  Object.assign(shader.uniforms,uniforms);
- if(kind==='far'){
-  shader.fragmentShader='uniform float uSnow;\n'+after(shader.fragmentShader,'color_fragment','diffuseColor.rgb=mix(diffuseColor.rgb,diffuse*vec3(0.83,0.88,0.93),uSnow*0.8);');
-  return;
- }
  const p=worldPosition(shader),sky=shader.fragmentShader.includes('uSkyVolume');
  // Open to falling snow: nothing stands higher over the point (sky-links.ts, COVER: the last layer of the sky light's
  // reach texture, a height every quarter metre, blended between). Nothing in the grid until that is worked out;
@@ -209,9 +205,8 @@ const feature=(kind:SnowKind,how=HOW.surface,most=MOST.surface)=>({key:'snow-'+k
  shader.fragmentShader=before(shader.fragmentShader,'aomap_fragment',`reflectedLight.indirectDiffuse*=mix(vec3(1.0),vec3(${SNOW.shade.join(',')}),snowLie);`);
 },nodes:(slots:NodeSlots)=>{
  // The same as nodes.
- const {vec3,vec4,float,mix,max,fwidth,varying,smoothstep,normalize,materialOpacity,positionWorld,positionLocal,positionGeometry,normalWorldGeometry,materialColor,materialRoughness,materialMetalness,materialReference}=slots.tsl;
+ const {vec3,float,mix,max,fwidth,varying,smoothstep,normalize,materialOpacity,positionWorld,positionLocal,positionGeometry,normalWorldGeometry,materialRoughness,materialMetalness}=slots.tsl;
  const s=snowNodes(slots.tsl);
- if(kind==='far'){const c=vec4(slots.colour??materialColor);slots.colour=vec4(mix(c.rgb,materialReference('color','color').mul(vec3(.83,.88,.93)),s.amount.mul(.8)),c.a);return;}
  const p=positionWorld,w=max(fwidth(p.x),fwidth(p.z)),before=slots.tinted;
  if(kind==='water'){
   const ice=smoothstep(.15,.7,s.amount),drift=s.drifts({p,w,amount:s.amount}).toVar();
@@ -247,7 +242,7 @@ const BLADES=/grass/,REEDS=/^fountain-grass/,BLOOMS=/flowers|blooms|perennials/,
 export function snowSurfaces(roots:T.Object3D[]){
  for(const root of roots)root.traverse(o=>{for(const m of materialsOf(o)){
   if(hasSnow(m)||o.userData.skipSnow)continue;
-  if(m instanceof T.MeshBasicMaterial){if(o.userData.scenicBackdrop)addShaderFeature(m,feature('far'));continue;}
+  if(m instanceof T.MeshBasicMaterial)continue;
   if(!(m instanceof T.MeshStandardMaterial)||m.userData.lamp||m.emissive.getHex())continue;
   if(m.userData.water)addShaderFeature(m,feature('water'));
   else if(m.transparent){if(hasShaderFeature(m,'fresnel-glass'))addShaderFeature(m,feature('glass'));}

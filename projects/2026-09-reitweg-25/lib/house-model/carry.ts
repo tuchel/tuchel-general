@@ -1,5 +1,8 @@
 import * as T from 'three';
 
+/** Beyond this depth (m) only the distant land and the sky are drawn (alpine-terrain.ts). Their light and air are in their
+ * own pictures, so a traced image leaves them as the live view shows them. */
+export const LAND=900;
 /** Carrying a traced image through small moves (Extreme; post.ts). `move` (m) and `turn` (radians): how far the view
  * may go from the one the image was traced for; `tolerance`: how far (a share of the distance, plus 5 cm) the kept
  * depth may differ from where a point should be before it counts as uncovered. */

@@ -35,7 +35,7 @@ const order=['new DepthCapture','new SunShafts','new Meter','new AccumulatePass'
 assert(order.every((v,i)=>v>0&&(i===0||v>order[i-1])),'depth, shafts, meter, settle, focus, finish');
 // A traced image of the same view takes the live view's haze (by depth, as three's fog) and its sky, where no surface is
 // hit; grain uses float arithmetic only, since the output pass compiles as GLSL ES 1.0.
-assert(/smoothstep\(fogRange\.x,fogRange\.y,d\)/.test(post)&&/d>=far\*0\.999\?live/.test(post),'traced images get haze and the live sky');
+assert(/smoothstep\(fogRange\.x,fogRange\.y,d\)/.test(post)&&/d>=\$\{LAND\.toFixed\(1\)\}\?live/.test(post),'traced images get haze, and the live sky and distant land');
 // When the light changes at a resting view (the hour, the weather), the averaged shafts start again: daylight's do not
 // stay over the night as a veil.
 assert(/ reset:\(\)=>\{[^\n]*shafts\?\.reset\(\);/.test(post),'a change of light restarts the shafts');
