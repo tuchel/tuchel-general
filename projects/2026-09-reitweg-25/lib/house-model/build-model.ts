@@ -8,15 +8,17 @@ import type {CarModels} from './car-models';
 import {guestStair} from './guest-stair';
 import {buildGarden} from './garden';
 import {GRASS_SHEEN} from './meadow';
-import {buildEntranceGarden,ENTRANCE_TREES,ENTRANCE_SHRUBS} from './entrance-garden';
+import {poolOpening} from './pool';
+import {buildGroundWear,type GroundFeature} from './ground-wear';
+import {buildEntranceGarden,ENTRANCE_TREES,ENTRANCE_SHRUBS,entranceFootprint,drivewayFootprint} from './entrance-garden';
 import {buildGardenLights} from './garden-lights';
 import {buildPool,poolHole} from './pool';
 import {boundaryHedge} from './landscape-context';
 import {buildTrees,foliageMaterials,type TreeSpec,type TreeKind} from './foliage';
 import {buildFrontWall} from './front-wall';
-import {buildFrontGarden,buildRoseGarden,buildEntranceShrubs,FRUIT_TREES,SHRUBS,GARAGE_CLEARS,CHERRIES} from './front-garden';
+import {WELL_PATH,buildFrontGarden,buildRoseGarden,buildEntranceShrubs,FRUIT_TREES,SHRUBS,GARAGE_CLEARS,CHERRIES} from './front-garden';
 import {buildEastGarden,EAST_GARDEN_TREES} from './east-garden';
-import {buildNorthGarden} from './north-garden';
+import {buildNorthGarden,MULCH} from './north-garden';
 import {furnishHouse} from './interiors';
 import {dressHouse} from './lived-in';
 import {upperFixtures,groundFixtures,FITTINGS} from './ceiling-lights';
@@ -881,7 +883,24 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
   cutHeight??=slots.tsl.uniform(1e6);const below=slots.tsl.positionWorld.y.lessThanEqual(cutHeight);slots.mask=slots.mask?slots.mask.and(below):below;
  }});
  let active=renovationState(),currentLevel:Level='exterior';
- const applyRenovations=()=>{for(const id of Object.keys(originals) as RenovationId[])for(const o of originals[id]!)o.visible=!active[id];for(const id of Object.keys(additions) as RenovationId[])for(const o of additions[id]!)o.visible=active[id];fixedKitchen.visible=!active.kitchen||active.oakCorner;renovation.set(active,currentLevel);garden.setRenovations(active);};
+ // Where the grass gives way: soil in the beds and round the trunks, trodden edges along the paving, longer grass where
+ // no mower reaches (ground-wear.ts).
+ const wear=realistic?buildGroundWear(((): GroundFeature[]=>{
+  const inset=(i:number,j:number,by:number):[number[],number[]]=>{const [ax,az]=plotOutline[i],[bx,bz]=plotOutline[j],l=Math.hypot(bx-ax,bz-az),nx=-(bz-az)/l*by,nz=(bx-ax)/l*by;return [[ax+nx,az+nz],[bx+nx,bz+nz]];};
+  const rect=(x0:number,z0:number,x1:number,z1:number):number[][]=>[[x0,z0],[x1,z0],[x1,z1],[x0,z1]],ring=(x:number,z:number,r:number):number[][]=>Array.from({length:24},(_,i)=>[x+r*Math.cos(i*Math.PI/12),z+r*Math.sin(i*Math.PI/12)]);
+  const {x,z,width,depth}=poolOpening,[wellX,wellZ]=s(340,765);
+  return [{bed:MULCH},...garden.beds.map(({points,gone})=>({bed:points,when:gone&&((on:Record<string,boolean>)=>!on[gone])})),
+   ...specs.map(t=>({tree:[t.x,t.z,t.r] as const,when:t.part==='garden-trees-cleared'?(on:Record<string,boolean>)=>!on.garage:t.part==='garden-trees-winter-garden'?(on:Record<string,boolean>)=>!on.kitchen:t.part==='garden-trees-cherries'?(on:Record<string,boolean>)=>on.garage:undefined})),
+   ...([[0,1],[1,2],[2,3]] as const).map(([i,j])=>({hedge:[...inset(i,j,.62),.625] as const})),...([[7,0],[3,4]] as const).map(([i,j])=>({hedge:[...inset(i,j,.5),.45] as const})),
+   // The main house with its gravel strip; the path through the well garden, as wide as its gravel.
+   ...[rect(W-.61,N-.61,E+.61,S+.61),guestOutline,linkOutline].map(floor=>({floor})),
+   ...WELL_PATH.slice(1).map((b,i)=>{const [ax,az]=s(...WELL_PATH[i]),[bx,bz]=s(...b),l=Math.hypot(bx-ax,bz-az),ux=(bx-ax)/l*.55,uz=(bz-az)/l*.55;return {paving:[[ax-ux-uz,az-uz+ux],[bx+ux-uz,bz+uz+ux],[bx+ux+uz,bz+uz-ux],[ax-ux+uz,az-uz-ux]],when:(on:Record<string,boolean>)=>!on.garage};}),{floor:winterGardenOutline,when:on=>on.kitchen},
+   {paving:terrace},{paving:rect(...p(1233,240),...p(1319,421))},{paving:rect(...p(1233,421),...p(1254,533))},{paving:rect(...p(1233,533),...p(1301,877)),when:on=>!on.terrace},
+   {paving:entranceFootprint},{paving:drivewayFootprint},{paving:rect(x-width/2-.45,z-depth/2-.45,x+width/2+.45,z+depth/2+.45)},{paving:rect(...s(746,398),...s(782,548)),when:on=>!on.kitchen},
+   {paving:rect(...s(455,719),...s(478,803))},{paving:ring(wellX,wellZ,2.6),when:on=>!on.garage}];
+ })()):undefined;
+ if(wear)site.add(wear.fringe);
+ const applyRenovations=()=>{for(const id of Object.keys(originals) as RenovationId[])for(const o of originals[id]!)o.visible=!active[id];for(const id of Object.keys(additions) as RenovationId[])for(const o of additions[id]!)o.visible=active[id];fixedKitchen.visible=!active.kitchen||active.oakCorner;renovation.set(active,currentLevel);garden.setRenovations(active);wear?.set(active);};
  const setRenovations=(next:RenovationState)=>{active={...next};applyRenovations();};
  // One consistent natural-material palette across the original house and all proposals.
  for(const mat of materials)mat.color.set(mat.userData.timber);garden.setFinish('timber');lineMat.opacity=.2;

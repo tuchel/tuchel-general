@@ -34,7 +34,7 @@ export function meadowDepth(x:number,z:number){
 }
 const hash=(x:number,z:number)=>{const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s);};
 /** Smooth noise from 0 to 1. */
-function drift(x:number,z:number){
+export function drift(x:number,z:number){
  const i=Math.floor(x),j=Math.floor(z),s=T.MathUtils.smootherstep,u=s(x-i,0,1),v=s(z-j,0,1),l=T.MathUtils.lerp;
  return l(l(hash(i,j),hash(i+1,j),u),l(hash(i,j+1),hash(i+1,j+1),u),v);
 }

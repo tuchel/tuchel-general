@@ -74,10 +74,12 @@ export function landscapeContext(options:{foliage?:ReturnType<typeof foliageMate
  const understory=new T.Group();understory.name='woodland-understory';vegetation.add(understory);
  understory.add(buildTrees(specs.splice(0),foliage,'woodland-understory-trees'));
  // The woodland floor in the canopy's shade, not mown lawn: darkest under the middle of each crown, and sunk out of
- // sight where a crown reaches over the garden.
+ // sight where a crown reaches over the garden. Toward its rim it takes the meadow's own colour (the lawn's average,
+ // surface-materials.ts), so that it ends in grass, not in a line; where crowns meet, the nearer trunk decides.
+ const deep=new T.Color('#1d2615'),litter=new T.Color('#33401f'),meadowGreen=new T.Color(.133,.281,.034);
  const floor=mergeGeometries(stand.map(([x,z,,r])=>{const disc=new T.RingGeometry(0,r+1,24,6).rotateX(-Math.PI/2).translate(x,0,z),p=disc.attributes.position,colors:number[]=[];
   for(let i=0;i<p.count;i++){const at:[number,number]=[p.getX(i),p.getZ(i)],garden=inside(at,plotOutline)||edgeDistance(at,plotOutline)<.7;
-   p.setY(i,ground(at[0])-(garden?.5:.012));const t=Math.hypot(at[0]-x,at[1]-z)/(r+1);colors.push(...new T.Color('#1d2615').lerp(new T.Color('#33401f'),t).toArray());}
+   p.setY(i,ground(at[0])-(garden?.5:.012));const t=Math.min(...stand.map(([x2,z2,,r2])=>Math.hypot(at[0]-x2,at[1]-z2)/(r2+1)));colors.push(...deep.clone().lerp(litter,Math.min(1,t/.6)).lerp(meadowGreen,T.MathUtils.smoothstep(t,.55,1)).toArray());}
   disc.setAttribute('color',new T.Float32BufferAttribute(colors,3));disc.deleteAttribute('uv');return disc;}))!;
  floor.computeVertexNormals();
  const shade=new T.Mesh(floor,new T.MeshStandardMaterial({vertexColors:true,roughness:1,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));shade.name='woodland-floor';shade.receiveShadow=true;understory.add(shade);

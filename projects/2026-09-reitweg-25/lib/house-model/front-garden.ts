@@ -12,7 +12,8 @@ const PARKING_HEDGE:[[number,number],[number,number]][]=[[[341,640],[339,711]],[
 // A lower clipped hedge beyond the trough, west of the well.
 const BACK_HEDGE:[[number,number],[number,number]][]=[[[257,732],[259,800]]];
 // Gravel path: from the guest wing's garden door, through the gap, to the well's brick circle.
-const PATH:[number,number][]=[[478,688],[471,735],[378,758]];
+/** The gravel path through the well garden, 1.1 m wide: its line, in site-plan units. */
+export const WELL_PATH:[number,number][]=[[478,688],[471,735],[378,758]];
 /** Small fruit trees and leafy shrubs around the well, as [x, z, crown radius, height?] in site coordinates;
  * the garden trees are built with the rest (build-model.ts). */
 export const FRUIT_TREES:[number,number,number][]=[[398,740,1.5],[300,722,1.4],[300,812,1.6],[396,804,1.3]];
@@ -40,16 +41,16 @@ export function buildFrontGarden(foliage?:FoliageMaterials){
  hedge(BACK_HEDGE,.75,1.35,'well-garden-back-hedge');
  // Gravel path, 1.1 m wide, just above the lawn.
  const gravel=new T.MeshStandardMaterial({color:'#b8ae99',roughness:1});
- for(let i=1;i<PATH.length;i++){
-  const [ax,az]=s(...PATH[i-1]),[bx,bz]=s(...PATH[i]),len=Math.hypot(bx-ax,bz-az);
+ for(let i=1;i<WELL_PATH.length;i++){
+  const [ax,az]=s(...WELL_PATH[i-1]),[bx,bz]=s(...WELL_PATH[i]),len=Math.hypot(bx-ax,bz-az);
   const strip=new T.Mesh(new T.BoxGeometry(len+1.1,.03,1.1),gravel);strip.position.set((ax+bx)/2,.015,(az+bz)/2);strip.rotation.y=-Math.atan2(bz-az,bx-ax);strip.receiveShadow=true;strip.name='well-garden-gravel-path';ground.add(strip);
  }
  // Perennials along both edges of the path: grey-lilac catmint and yellow-green lady's mantle clumps.
  const clump=mound(),colours=['#7f809c','#939f5c','#c9c5b6'],dummy=new T.Object3D(),tint=new T.Color();
  let seed=911;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
  const places:[number,number,number][]=[];
- for(let i=1;i<PATH.length;i++){
-  const [ax,az]=s(...PATH[i-1]),[bx,bz]=s(...PATH[i]),len=Math.hypot(bx-ax,bz-az),tx=(bx-ax)/len,tz=(bz-az)/len;
+ for(let i=1;i<WELL_PATH.length;i++){
+  const [ax,az]=s(...WELL_PATH[i-1]),[bx,bz]=s(...WELL_PATH[i]),len=Math.hypot(bx-ax,bz-az),tx=(bx-ax)/len,tz=(bz-az)/len;
   for(let d=.2;d<len;d+=.32)for(const side of [-1,1]){const off=.72+random()*.35;places.push([ax+tx*(d+random()*.2)-tz*side*off,az+tz*(d+random()*.2)+tx*side*off,.1+random()*.1]);}
  }
  colours.forEach((colour,k)=>{

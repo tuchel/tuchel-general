@@ -2,6 +2,7 @@ import * as T from 'three';
 import {MeshBVH} from 'three-mesh-bvh';
 import {materialsOf} from './shader-features';
 import {litAsLawn} from './meadow';
+import {bareGround} from './ground-wear';
 import {plainShadow} from './soft-shadows';
 
 /** Real blades around an eye-level camera: dense within a few metres, thinning to the
@@ -75,6 +76,8 @@ export function eyeLevelGrass(scene:T.Scene,surfaces:T.Mesh[]){
     ray.origin.set(x,eye.y+3,z);ray.direction.set(0,-1,0);
     const hit=bvh.raycastFirst(ray,T.DoubleSide,0,eye.y+8);
     if(!hit||!onLawn[hit.face!.a])continue;
+    // Thinning out over open soil and trodden edges, as the lawn's own surface does.
+    if(bareGround(x,z)>random())continue;
     q.setFromAxisAngle(upAxis,random()*Math.PI*2);s.setScalar(.7+random()*.7);
     m.compose(point.set(x,hit.point.y+.002,z),q,s).toArray(matrices,n*16);
     const shade=.8+random()*.4;color.setRGB(shade,shade,shade*.9).toArray(shades,n*3);n++;

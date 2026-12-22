@@ -2,6 +2,7 @@ import * as T from 'three';
 import {addShaderFeature,after,before,materialsOf} from './shader-features';
 import {persistent} from './downloads';
 import {plotOutline} from './site-data';
+import {groundWear,SOIL,THIN} from './ground-wear';
 import {colourPass,colourPassNode} from './albedo-pass';
 
 import scannedSets from '../../public/assets/materials/scanned/manifest.json';
@@ -246,6 +247,17 @@ const lawnTone=(v2:string,v3:string,float:string)=>`
  return (1.0+mown*${v3}(1.0,0.85,0.7))*(1.0+ripe*${v3}(0.55,0.1,0.05));`;
 const LAWN_GLSL=`\nvec3 lawnTone(vec2 at,float grain){${lawnTone('vec2','vec3','float')}}`;
 const LAWN_WGSL=`fn lawnTone(at:vec2<f32>,grain:f32)->vec3<f32>{${lawnTone('vec2<f32>','vec3<f32>','let')}}`;
+/** The lawn's colour where the grass gives way (ground-wear.ts): `wear` is its picture's soil, thin and long grass, and
+ * `blade` how bright this blade is against the rest, so single blades stand out of the soil instead of a drawn line. */
+const wornTone=(v3:string,float:string)=>`
+ ${float} blade=clamp(albedo.y/0.25,0.0,1.6);
+ ${v3} longer=albedo*mix(${v3}(1.0,1.0,1.0),${v3}(0.7,0.84,0.66),wear.z);
+ ${v3} thin=mix(longer,${v3}(${THIN.join(',')})*(0.45+0.55*blade),wear.y*0.6);
+ ${float} soil=smoothstep(0.3,0.72,wear.x+0.3*(0.9-blade)*step(0.02,wear.x));
+ return mix(thin,${v3}(${SOIL.join(',')})*(0.55+0.5*blade),soil);`;
+const WORN_GLSL=`\nuniform sampler2D uGroundWear;\nvec3 wornTone(vec3 albedo,vec3 wear){${wornTone('vec3','float')}}`;
+const WORN_WGSL=`fn wornTone(albedo:vec3<f32>,wear:vec3<f32>)->vec3<f32>{${wornTone('vec3<f32>','let').replace(/vec3<f32> (longer|thin)=/g,'let $1=')}}`;
+const wearArea=groundWear.area.map(v=>v.toFixed(1));
 /** World-projected albedo, roughness, relief and cavity for one surface set. */
 function surfaceFeature(material:T.MeshStandardMaterial,surface:Surface,textures:SurfaceTextures,weather?:Weathering,relief=false){
  const levels=RELIEF.height[surface],depth=relief&&textures.scanned&&levels?RELIEF.depth[surface]:0;
@@ -259,7 +271,7 @@ function surfaceFeature(material:T.MeshStandardMaterial,surface:Surface,textures
  // independently of its dry staining. Constants fold out for all other materials.
  const roof=textures.scanned&&surface==='roof',grass=textures.scanned&&surface==='lawn',wood=surface==='oak';
  if(grass)tint.multiplyScalar(1.065);
- const uniforms={uSurfaceColor:{value:set.color},uSurfaceNormal:{value:set.normal},uSurfaceMetres:{value:tile},uSurfaceTint:{value:tint},uSurfaceBump:{value:bump[surface]},uSurfaceSlope:{value:surface==='roof'?1:0},uWet:wet,...(depth&&levels?{uSurfaceDepth:{value:new T.Vector3(depth,levels[0]/255,255/(levels[1]-levels[0]))}}:{})};
+ const uniforms={uSurfaceColor:{value:set.color},uSurfaceNormal:{value:set.normal},uSurfaceMetres:{value:tile},uSurfaceTint:{value:tint},uSurfaceBump:{value:bump[surface]},uSurfaceSlope:{value:surface==='roof'?1:0},uWet:wet,...(surface==='lawn'?{uGroundWear:{value:groundWear.texture}}:{}),...(depth&&levels?{uSurfaceDepth:{value:new T.Vector3(depth,levels[0]/255,255/(levels[1]-levels[0]))}}:{})};
  // The texture carries the colour from here on; the bounced-light bake reads the average (sun-bounce.ts).
  material.userData.albedo=ref.clone().multiply(tint).multiplyScalar(grass?1/1.065:1);material.color.set('#ffffff');material.userData.surfaceUniforms=uniforms;const rougher=grass?.06:ROUGHER[surface]??0;material.userData.roughnessBias=rougher;
  const photographed=PHOTOGRAPHED[surface];if(photographed){tint.r*=photographed[0];tint.g*=photographed[1];tint.b*=photographed[2];}
@@ -276,7 +288,7 @@ function surfaceFeature(material:T.MeshStandardMaterial,surface:Surface,textures
    #endif
    vSurfacePos=(modelMatrix*surfaceWorld).xyz;vSurfaceNormal=normalize(mat3(modelMatrix)*surfaceN);`);
   shader.fragmentShader=`uniform sampler2D uSurfaceColor;uniform sampler2D uSurfaceNormal;uniform vec2 uSurfaceMetres;uniform vec3 uSurfaceTint;uniform float uSurfaceBump;uniform float uSurfaceSlope;uniform float uWet;${depth?'uniform vec3 uSurfaceDepth;\n#define reliefHoleAt(uv) (1.0-clamp((textureGrad(uSurfaceNormal,uv,surfaceDx,surfaceDy).a-uSurfaceDepth.y)*uSurfaceDepth.z,0.0,1.0))':''}
-varying vec3 vSurfacePos;varying vec3 vSurfaceNormal;${projection}${weather?weatherNoise:''}${surface==='lawn'?LAWN_GLSL:''}\n`+shader.fragmentShader;
+varying vec3 vSurfacePos;varying vec3 vSurfaceNormal;${projection}${weather?weatherNoise:''}${surface==='lawn'?LAWN_GLSL+WORN_GLSL:''}\n`+shader.fragmentShader;
   shader.fragmentShader=after(shader.fragmentShader,'map_fragment',`
    vec3 surfaceTU,surfaceTV;vec3 surfaceN0=normalize(vSurfaceNormal);
    vec2 surfaceUv=surfaceUV(vSurfacePos,surfaceN0,surfaceTU,surfaceTV);
@@ -291,6 +303,7 @@ varying vec3 vSurfacePos;varying vec3 vSurfaceNormal;${projection}${weather?weat
    ${surface==='lawn'?`{
     vec3 macro=texture(uSurfaceColor,vSurfacePos.xz/41.0).rgb/vec3(0.11,0.25,0.034);
     surfaceAlbedo*=mix(vec3(1.0),clamp(macro,0.7,1.3),0.55)*lawnTone(vSurfacePos.xz,macro.g);
+    surfaceAlbedo=wornTone(surfaceAlbedo,texture(uGroundWear,(vSurfacePos.xz-vec2(${wearArea[0]},${wearArea[1]}))/vec2(${wearArea[2]},${wearArea[3]})).rgb);
    }`:''}
    float surfaceWeather=0.0,surfacePuddle=0.0,surfaceMirror=0.0;
    ${weather?weatherCode[weather]:''}
@@ -325,7 +338,8 @@ varying vec3 vSurfacePos;varying vec3 vSurfaceNormal;${projection}${weather?weat
   }
   const texel=texture(set.color,uv).grad(dx,dy),relief=texture(set.normal,uv).grad(dx,dy);
   let albedo=texel.rgb.mul(uniform(tint));
-  if(surface==='lawn'){const macro=texture(set.color,p.xz.div(41)).rgb.div(vec3(.11,.25,.034));albedo=albedo.mul(mix(vec3(1),clamp(macro,.7,1.3),.55)).mul(slots.tsl.wgslFn(LAWN_WGSL)({at:p.xz,grain:macro.g}));}
+  if(surface==='lawn'){const macro=texture(set.color,p.xz.div(41)).rgb.div(vec3(.11,.25,.034));albedo=albedo.mul(mix(vec3(1),clamp(macro,.7,1.3),.55)).mul(slots.tsl.wgslFn(LAWN_WGSL)({at:p.xz,grain:macro.g}));
+   const [x,z,w,d]=groundWear.area;albedo=slots.tsl.wgslFn(WORN_WGSL)({albedo,wear:texture(groundWear.texture,p.xz.sub(vec2(x,z)).div(vec2(w,d))).rgb});}
   const aged=weather&&weatherNodes(slots.tsl,weather,{p,n,tu,tv,albedo});if(aged)albedo=aged.albedo;
   slots.colour=(slots.colour??materialColor).mul(albedo);slots.roughness=clamp((aged?texel.a.add(aged.rough):texel.a).add(rougher),.05,1);
   let slope=relief.rg.mul(2).sub(1).mul(bump[surface]);if(aged&&weather==='paving')slope=slope.mul(aged.puddle.mul(-.9).add(1));
