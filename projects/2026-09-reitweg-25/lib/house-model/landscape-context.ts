@@ -4,7 +4,6 @@ import {plotOutline,sitePoint as s,streetPoint,ROAD_WIDTH,NORTH_TREES,EAST_TREES
 import {alpineTerrain} from './alpine-terrain';
 import {buildTrees,buildHedge,foliageMaterials,type TreeSpec} from './foliage';
 import {NEIGHBORS} from './neighbors';
-import {distantWoods} from './forests';
 import {GARAGE_FRONTAGE,GARAGE,BIN_ROOM,garagePoint} from './front-garage';
 
 /** Photo-led context, not surveyed terrain or a geographic mountain model.
@@ -82,8 +81,6 @@ export function landscapeContext(options:{foliage?:ReturnType<typeof foliageMate
   disc.setAttribute('color',new T.Float32BufferAttribute(colors,3));disc.deleteAttribute('uv');return disc;}))!;
  floor.computeVertexNormals();
  const shade=new T.Mesh(floor,new T.MeshStandardMaterial({vertexColors:true,roughness:1,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));shade.name='woodland-floor';shade.receiveShadow=true;understory.add(shade);
- // The woods further out, from their mapped outlines.
- vegetation.add(distantWoods(ground));
  // Distant terrain has sloping faces and atmospheric depth, not silhouette cards.
  group.add(alpineTerrain());
  // Meadow verges run beside the lane, clear of the cobbled inset and gates.

@@ -187,7 +187,7 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
  if(gpu&&options.soft)(sun.shadow as unknown as {filterNode:unknown}).filterNode=softShadowFilter(gpu.tsl);
  sun.shadow.mapSize.set(options.shadowSize,options.shadowSize);sun.shadow.radius=2.2;sun.shadow.blurSamples=12;
  scene.add(sun,sun.target);
- scene.fog=new T.Fog('#dce4e2',140,460);
+ scene.fog=new T.Fog('#dce4e2',500,5960);
  // Interior lamps: recessed ceiling lights and lamp discs, on as daylight fades.
  // One set of lights at every hour: the lamps and the sun stay in the scene and are dimmed to nothing, by day and after
  // sunset. A light switched off changes every lit material's shader, and the first dusk and the first night each
@@ -292,8 +292,6 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
   setRoom:(value:number)=>{room=value;},
   /** Keeps haze matched to the horizon the camera faces; regenerates sky light when the sun moves. */
   update:(camera:T.Camera,now:number)=>{
-   // From above the view reaches past the garden's trees to the open country, so the near haze draws back with height.
-   if(scene.fog instanceof T.Fog){const rise=T.MathUtils.smoothstep(camera.position.y,8,26);scene.fog.near=140+360*rise;scene.fog.far=460+5500*rise;}
    camera.getWorldDirection(view);const azimuth=Math.atan2(view.z,view.x);
    let changed=false;
    // A new sun re-bakes the cloud sky a few bands a frame, then the sky light is regenerated; drifting clouds re-bake a
