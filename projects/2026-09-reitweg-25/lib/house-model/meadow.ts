@@ -53,7 +53,7 @@ export function litAsLawn<M extends T.Material>(material:M):M{
 }
 /** One tuft, a metre high: thirteen blades that arch outward and five seed stems standing above them, darkest at the foot
  * where grass shades itself. Without `colored` it is one flat shade, for the plain model. */
-function tuftGeometry(colored:boolean){
+export function tuftGeometry(colored:boolean){
  const position:number[]=[],normal:number[]=[],color:number[]=[],index:number[]=[];
  const foot=new T.Color('#3f5420'),leaf=new T.Color('#789644'),tip=new T.Color('#a5b35a'),stem=new T.Color('#a5a75c'),head=new T.Color('#ccc083'),rust=new T.Color('#ad9a6a'),c=new T.Color();
  const vertex=(x:number,y:number,z:number,shade:T.Color)=>{position.push(x,y,z);normal.push(0,1,0);color.push(shade.r,shade.g,shade.b);return position.length/3-1;};
