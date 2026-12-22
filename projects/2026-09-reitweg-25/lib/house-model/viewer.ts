@@ -299,7 +299,8 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const probes=realistic&&tier.roomProbes&&nodes?createRoomProbes(renderer,scene,[model.root],()=>batches.meshes.filter(b=>{for(let a:T.Object3D|null=b;a;a=a.parent)if(!a.visible)return false;return true;}),
   lens=>{treesAway=true;drawTrees(scene,[lens],2/ROOM_PROBES.size,lens);},nodes):undefined;
  let live:ReturnType<typeof createLiveTrace>|undefined=undefined;
- // The neighbors' buildings (neighbors.ts), built the first time they are shown; with the setting, outside only.
+ // The neighbors' buildings (neighbors.ts), built the first time they are shown; with the setting, outside only. No. 27's
+ // stand in the setting itself (neighbor-lot.ts).
  let neighbors:T.Mesh|undefined,neighborsOn=false;
  const showNeighbors=()=>{if(neighbors)neighbors.visible=neighborsOn&&level==='exterior';};
  // Sims Mode (sims.ts): the two figures, loaded the first time it is turned on and set off on their routines from the
@@ -1064,7 +1065,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   /** The neighbors' buildings on or off; their shadows and the traced image follow. */
   setNeighbors:(on:boolean)=>{
    if(on===neighborsOn)return;neighborsOn=on;
-   if(on&&!neighbors){neighbors=neighborHouses(x=>stage.position.y+terrain(x));scene.add(neighbors);clouds?.shade([neighbors]);snowSurfaces([neighbors]);}
+   if(on&&!neighbors){neighbors=neighborHouses(x=>stage.position.y+terrain(x),setting?[21,23]:undefined);scene.add(neighbors);clouds?.shade([neighbors]);snowSurfaces([neighbors]);}
    showNeighbors();renderer.shadowMap.needsUpdate=true;live?.invalidate();changed();
   },
   /** Sims Mode on or off: the two figures go about their routines in the house and garden, from the start (sims.ts). */

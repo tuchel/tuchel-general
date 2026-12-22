@@ -87,10 +87,9 @@ export const NORTH_HEDGE=1.9;
 export const NEIGHBOR_LANE={across:3.1,
  south:{hedges:[{from:.5,to:9.6,height:2.45,width:1.2},{from:16,to:24.5,height:3.4,width:1.6}],fence:[.5,9.6]},
  north:{shrubs:[1.5,17],fence:[17,37]}} as const;
-/** No. 27's shrubs behind the plot's south-east corner: [x, z, crown radius, height]. The photographs from the east roof
- * window and from the meadow show the row start just left of the corner and rise over the hedge to the right; that it
- * follows the lot's east edge (OpenStreetMap's edge of the built-up land) is inferred. */
-export const CORNER_SHRUBS:[number,number,number,number][]=[[52.4,34.4,1.9,2.6],[49.6,36.3,2.1,3],[49.3,40.2,1.8,2.6],[48,43.6,2.2,3.3]];
+/** No. 27's shrubs round the plot's south-east corner: [x, z, crown radius, height], placed from the owner's aerial
+ * photograph (Dec 2026), as tall as the photographs from the east roof window and the meadow show them over the hedge. */
+export const CORNER_SHRUBS:[number,number,number,number][]=[[50.8,28.6,1.5,2.4],[47,37,1.9,3],[46.4,40.6,1.8,3],[43.4,35.4,1.8,2.8],[40.7,37.7,1.6,2.6],[37.9,40.5,1.9,2.4]];
 /** Trees traced from the owner's aerial photograph (north up, calibrated on the house and the neighbours' surveyed
  * buildings to about 2 m): [x, z, height, crown radius, kind], world metres. Heights from the owner's photographs: from
  * the east roof window the canopy's skyline caps each tree in view (camera fitted to the neighbours' buildings, the roof
@@ -104,13 +103,13 @@ export const NORTH_TREES:[number,number,number,number,StandKind][]=[
  [28,-50.5,18.5,6,'birch'],
 ];
 /** East of the garden: a dense wood beyond the north-east corner that ends about halfway down the east hedge, with a
- * silver birch at its foot; a large broadleaf and a few small spruces in the pasture; a clump beyond the south-east
- * corner. */
+ * silver birch at its foot; a large broadleaf and a few small spruces in the pasture; and along No. 27's
+ * edge three round trees standing alone (aerial photograph of Dec 2026). */
 export const EAST_TREES:[number,number,number,number,StandKind][]=[
  [55.5,-30,20.5,7.5,'woodland'],[68,-33,23.5,8.5,'woodland'],[79.5,-37.5,22,7.5,'woodland'],[61.5,-16,20,8,'woodland'],[75.5,-17,23,8.5,'woodland'],[85,-25,21,6,'woodland'],
  [69,-2.5,19,6.5,'woodland'],[59,1.5,19,5.5,'birch'],[54.5,7,14,3.5,'woodland'],[74,6,18,5.5,'woodland'],
  [102,-17.5,25,10.5,'woodland'],[125,-16.5,20,7.5,'woodland'],[101.5,-58.5,10,3,'spruce'],[116,-52,10,3,'spruce'],[108.5,-36.5,11,3.5,'woodland'],
- [49.5,51.5,14,7.5,'woodland'],[53,66,16,8.5,'woodland'],[48.5,84.5,13,6,'woodland'],
+ [50.7,56.1,14,6.4,'woodland'],[50.2,88.6,13,6,'woodland'],[49.2,148.4,11,5,'woodland'],
 ];
 /** Two trees in the east meadow (aerial photograph), in site-plan units as treePositions: [x, z, radius, height,
  * kind]. The northern one stands beside the mown path, its crown over it. The southern one is a bushy pine about 4 m tall, needled nearly to the grass, beside a boulder and a timber deck
