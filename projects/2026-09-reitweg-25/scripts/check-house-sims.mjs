@@ -70,6 +70,7 @@ const shod={},programs=new Set();
   // white sheen; hair, brows and the clear cornea cut out; nothing casts a shadow or enters the path tracer.
   gltf.scene.traverse(o=>{if(o.isMesh){const t=textured.get(o.material.name);if(t?.map)o.material.map=new T.Texture();if(t?.normal)o.material.normalMap=new T.Texture();}});
   const materials=finishFigure(gltf.scene),named=re=>materials.filter(m=>re.test(m.name));
+  for(const m of materials)assert(m.map.magFilter!==T.NearestFilter,`${m.name}: its color map is smoothed`);
   assert(materials.every(m=>!m.sheen),`${who}: no fabric sheen`);
   assert(named(/body$/).length===1&&named(/body$/).every(m=>!m.transparent&&m.depthWrite),`${who}: opaque skin`);
   assert(named(/hair|eyebrow|high-poly/).length>=3&&named(/hair|eyebrow|high-poly/).every(m=>m.alphaTest===.5&&!m.transparent),`${who}: hair, brows and cornea cut out`);

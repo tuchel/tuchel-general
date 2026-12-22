@@ -18,6 +18,10 @@ const image=(f)=>{const d=new Uint16Array(320*200*4);for(let i=0;i<d.length;i++)
 assert(plausible(image(i=>i%4===3?1:.2)),'a lit image passes');
 assert(!plausible(image(i=>i%4===3?1:0)),'an all-black image fails');
 assert(!plausible(image(i=>Math.floor(i/4)%97===0?NaN:.2)),'scattered pixels that are not numbers fail');
+// The first image can be read back before its light has landed: tracing goes on, and gives up on an empty image only once
+// every pixel should hold light.
+{const code=(await import('node:fs')).readFileSync('lib/house-model/live-trace-webgpu.ts','utf8');
+ assert(GPU_TRACE.whole>=1&&GPU_TRACE.whole<GPU_TRACE.stages[0]);assert(code.includes('if(counts.avg>0&&!plausible(c.data)){if(counts.avg<GPU_TRACE.whole)return;throw '));}
 // Tracing stops once a denoised stage looks like the one before: the change between them, in display steps of 255 after a
 // simple tone curve, is under 1 on average and under 4 at the 99th percentile. Grain at the level of a settled denoise
 // passes; a lamp switching on in a corner, or the whole view brightening by a tenth, does not.

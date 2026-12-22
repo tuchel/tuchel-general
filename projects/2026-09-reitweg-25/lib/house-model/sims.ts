@@ -109,7 +109,7 @@ export function createRoutines(figures:Figure[],surfaces:()=>T.Mesh[]){
 function contactShadow(){
  const size=64,data=new Uint8Array(size*size*4);
  for(let y=0;y<size;y++)for(let x=0;x<size;x++){const r=Math.hypot(x-size/2+.5,y-size/2+.5)/(size/2),a=Math.max(0,1-r)**1.6;data.set([0,0,0,Math.round(a*255)],(y*size+x)*4);}
- const map=new T.DataTexture(data,size,size);map.needsUpdate=true;
+ const map=new T.DataTexture(data,size,size);map.magFilter=map.minFilter=T.LinearFilter;map.needsUpdate=true;
  const mesh=new T.Mesh(new T.PlaneGeometry(.95,.95).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map,transparent:true,opacity:.42,depthWrite:false}));
  mesh.renderOrder=1;mesh.name='contact-shadow';return mesh;
 }
@@ -124,7 +124,7 @@ function contactShadow(){
  * (photographic-scene.ts). */
 export function finishFigure(scene:T.Object3D){
  const finished=new Map<T.Material,T.MeshStandardMaterial>(),white=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1);
- white.colorSpace=T.SRGBColorSpace;white.needsUpdate=true;
+ white.colorSpace=T.SRGBColorSpace;white.magFilter=white.minFilter=T.LinearFilter;white.needsUpdate=true;
  const finish=(source:T.Material)=>{
   let m=finished.get(source);if(m)return m;
   m=new T.MeshStandardMaterial().copy(source as T.MeshStandardMaterial);

@@ -10,6 +10,9 @@ const {landscapeContext}=await import('../tmp/batch-check/landscape-context.mjs'
 const triangles=g=>(g.index?g.index.count:g.attributes.position.count)/3;
 for(const realistic of [false,true]){
  const setting=realistic?landscapeContext().group:undefined,model=buildHouseModel(realistic,setting);
+ // Every picture on a surface is smoothed (magFilter, minFilter). Three writes such a shader another way without, and with
+ // several prepared side by side one took over the other's way: its surface then was not drawn, now and then, at Extreme.
+ model.root.traverse(o=>{for(const m of [o.material??[]].flat())for(const [key,t] of Object.entries(m))if(t?.isTexture)assert(t.magFilter!==T.NearestFilter||t.minFilter!==T.NearestFilter,`${o.name}: ${key} is not smoothed`);});
  // Reference: what the unmerged scene renders in each state, by material; meshes that move (the distant land, which
  // follows the camera) are drawn on their own, outside the batches.
  const expected=[];
