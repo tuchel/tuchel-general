@@ -23,6 +23,12 @@ assert.equal(source('photographic-scene.ts').match(/color\.userData\.standIn\|\|
  T.TextureLoader.prototype.loadAsync=async url=>{if(url.includes('normal'))return new T.Texture();if(++asked<3)throw new Error('connection lost');const t=new T.Texture();t.image={width:4,height:4};return t;};
  const retried=loadSurfaceTextures(1024,{capabilities:{getMaxAnisotropy:()=>1}},()=>{}),deck=retried.get('deck').color;await retried.ready;globalThis.setTimeout=wait;
  assert.equal(asked,3);assert(deck.image.width===4&&!deck.userData.standIn&&source('downloads.ts').match(/RETRIES=\[(\d+,?){4,}\]/),'the third try brings the image');}
+// On WebGPU the straight pixels are let go once the graphics card has them; the image they came from stays for the tracer.
+{const sheet={width:4,height:4};T.TextureLoader.prototype.loadAsync=async()=>{const t=new T.Texture();t.image=sheet;return t;};
+ globalThis.document={createElement:()=>({getContext:()=>({drawImage(){},getImageData:(x,y,w,h)=>new ImageData(new Uint8ClampedArray(w*h*4),w,h)})})};
+ const kept=loadSurfaceTextures(1024,{isWebGPURenderer:true,capabilities:{getMaxAnisotropy:()=>1}},()=>{}),{color,normal}=kept.get('deck');await kept.ready;delete globalThis.document;
+ assert(color.image.data&&color.onUpdate&&normal.image===sheet&&!normal.onUpdate,'colours go up as straight pixels');const version=color.version;color.onUpdate(color);
+ assert(color.image===sheet&&!color.onUpdate&&color.version===version,'then the pixels are let go, without another upload');}
 // The page opens toward the Alps: the land's pictures go ahead of the surfaces', and are asked for again too.
 for(const file of ['alpine-terrain.ts','open-country.ts'])assert(/persistent\(/.test(source(file))&&/'high'/.test(source(file)),`${file} loads first`);
 console.log('Passed: nine surfaces plain and not black while their images load, leaves wait, the ray tracer waits, and a broken download is asked for again.');
