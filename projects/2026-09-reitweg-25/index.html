@@ -9,6 +9,19 @@
   <meta name="description" content="Walk through Reitweg 25 in 3D, switch its renovation concepts on and off, and follow the light through the seasons." />
   <title>Reitweg 25 — The house in 3D</title>
   <link rel="icon" href="/favicon.svg" />
+  <!-- Every update of the site replaces its script files. A page the browser kept from before one, or a tab left open over
+       one, asks for files that are gone and would stay blank or lack a feature: it is loaded afresh, if the site has
+       a newer page than this one. Offline, or when the same page is still the current one, nothing happens. -->
+  <script>
+   {let asked=false;
+    const renew=async()=>{
+     const own=document.querySelector('script[type="module"][src]');if(asked||!own)return;asked=true;
+     try{const page=await fetch(location.href,{cache:'reload'});if(page.ok&&!(await page.text()).includes(own.getAttribute('src')))location.reload();else asked=false;}catch{asked=false;}
+    };
+    addEventListener('error',event=>{if(event.target instanceof HTMLScriptElement||event.target instanceof HTMLLinkElement)void renew();},true);
+    addEventListener('vite:preloadError',()=>void renew());
+   }
+  </script>
  </head>
  <body class="antialiased">
   <div id="root"></div>
