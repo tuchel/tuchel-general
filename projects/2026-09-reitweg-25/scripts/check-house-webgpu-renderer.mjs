@@ -31,7 +31,7 @@ assert(/class Lighting extends tsl\.PhysicalLightingModel\{[\s\S]*?direct\(light
 const foliage=fs.readFileSync('lib/house-model/foliage.ts','utf8');
 assert(/slots\.direct\.push\(\(\{lightDirection,lightColor,reflectedLight\}\)=>reflectedLight\.directDiffuse\.addAssign\(/.test(foliage));
 assert(/slots\.opacity=mix\(slots\.opacity\?\?materialOpacity,1,normalView\.dot\(positionViewDirection\)\.abs\(\)\.oneMinus\(\)\.pow\(5\)\.mul\(\.88\)\);/.test(surfaces),'glass');
-assert(/const t=uniform\(0\)\.onRenderUpdate\(\(\)=>time\.value\)/.test(surfaces)&&/\.oneMinus\(\)\.pow\(4\)\.mul\(\.92\)\);/.test(surfaces),'pool water');
+assert(/const t=uniform\(0\)\.setGroup\(renderGroup\)\.onRenderUpdate\(\(\)=>time\.value\)/.test(surfaces)&&/\.oneMinus\(\)\.pow\(4\)\.mul\(\.92\)\);/.test(surfaces),'pool water');
 // The indoor sky light is baked and read there too: the same gathering as nodes, with a probe's row and its place in
 // the depth map turned over for that renderer; the same blend of eight probes in its shading language; and the light
 // from all round scaled before three uses it. Its 3D textures are made before a material reads them.

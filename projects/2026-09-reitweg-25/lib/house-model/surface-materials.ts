@@ -361,8 +361,8 @@ export function poolWater(material:T.MeshStandardMaterial,normal:T.Texture,time:
    normal=normalize(mat3(viewMatrix)*normalize(vec3((w1.x+w2.y)*0.18,1.0,(w1.y+w2.x)*0.18)));`);
   shader.fragmentShader=before(shader.fragmentShader,'opaque_fragment','diffuseColor.a=mix(diffuseColor.a,1.0,0.92*pow(1.0-abs(dot(normal,normalize(vViewPosition))),4.0));');
  },nodes:slots=>{
-  const {vec2,vec3,mix,normalize,texture,uniform,positionWorld,materialOpacity,transformNormalToView,positionViewDirection}=slots.tsl;
-  const t=uniform(0).onRenderUpdate(()=>time.value),p=positionWorld;
+  const {vec2,vec3,mix,normalize,texture,uniform,renderGroup,positionWorld,materialOpacity,transformNormalToView,positionViewDirection}=slots.tsl;
+  const t=uniform(0).setGroup(renderGroup).onRenderUpdate(()=>time.value),p=positionWorld;
   const w1=texture(normal,p.xz.div(2.3).add(vec2(t.mul(.013),t.mul(.007)))).rg.mul(2).sub(1),w2=texture(normal,p.zx.div(3.7).sub(vec2(t.mul(.009),t.mul(-.011)))).rg.mul(2).sub(1);
   slots.normal=normalize(vec3(w1.x.add(w2.y).mul(.18),1,w1.y.add(w2.x).mul(.18)));
   slots.opacity=mix(slots.opacity??materialOpacity,1,transformNormalToView(slots.normal).dot(positionViewDirection).abs().oneMinus().pow(4).mul(.92));
@@ -395,11 +395,11 @@ float causticNet(vec2 p,float t){
     diffuseColor.rgb*=exp(vec3(${DEPTH.takes.map(k=>k.toFixed(2)).join(',')})*mix(${DEPTH.live.toFixed(2)},1.0,uCausticPass)*min(vCausticPos.y-(${DEPTH.top.toFixed(2)}),0.0))*mix(1.0,mix(${DEPTH.side.toFixed(2)},1.0,vCausticUp),uCausticPass);}`);
  },variant:'',nodes:slots=>{
   // The same net in WGSL.
-  const {wgslFn,uniform,vec2,vec3,vec4,mod,clamp,min,exp,mix,normalWorldGeometry,positionWorld,materialColor}=slots.tsl,p=positionWorld;
+  const {wgslFn,uniform,renderGroup,vec2,vec3,vec4,mod,clamp,min,exp,mix,normalWorldGeometry,positionWorld,materialColor}=slots.tsl,p=positionWorld;
   const net=wgslFn(`fn causticNet(p:vec2<f32>,t:f32)->f32{var i=p;var c=1.0;
    for(var n=0;n<5;n++){let k=t*(1.0-3.5/f32(n+1));i=p+vec2<f32>(cos(k-i.x)+sin(k+i.y),sin(k-i.y)+cos(k+i.x));c+=1.0/length(vec2<f32>(p.x/(sin(i.x+k)/0.005),p.y/(cos(i.y+k)/0.005)));}
    c/=5.0;c=1.17-pow(c,1.4);return pow(abs(c),8.0);}`);
-  const cp=mod(vec2(p.x.add(p.y.mul(.4)),p.z.sub(p.y.mul(.3))).mul(CAUSTICS.scale),Math.PI*2).sub(250),t=uniform(0).onRenderUpdate(()=>time.value);
+  const cp=mod(vec2(p.x.add(p.y.mul(.4)),p.z.sub(p.y.mul(.3))).mul(CAUSTICS.scale),Math.PI*2).sub(250),t=uniform(0).setGroup(renderGroup).onRenderUpdate(()=>time.value);
   const base=vec4(slots.colour??materialColor),traced=colourPassNode(slots.tsl),strength=traced.mul(CAUSTICS.traced-1).add(1).mul(CAUSTICS.strength);
   const deep=exp(vec3(...DEPTH.takes).mul(traced.mul(1-DEPTH.live).add(DEPTH.live)).mul(min(p.y.sub(DEPTH.top),0))).mul(mix(1,mix(DEPTH.side,1,normalWorldGeometry.y.abs()),traced));
   slots.colour=vec4(base.rgb.mul(clamp(net({p:cp,t:t.mul(.35).add(1.3)}).mul(2.2),0,1.6).sub(.3).mul(strength).add(1)).mul(deep),base.a);
