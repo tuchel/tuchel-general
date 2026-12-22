@@ -1,3 +1,4 @@
+import {GRASS_SHEEN} from './meadow';
 import * as T from 'three';
 import type {TreeKind} from './foliage';
 import {sitePoint as s,planPoint as p} from './site-data';
@@ -113,7 +114,7 @@ export function buildEntranceGarden(realistic:boolean){
  // strip and the lane, lawn over the cobbles' bed.
  {const beds=new T.Group();beds.name='garage-beds';beds.visible=false;group.add(beds);
   GARAGE_BEDS.forEach((bed,i)=>beds.add(poly(bed,.03,.022,soil,'garage-bed-'+i)));
-  const lawn=new T.MeshStandardMaterial({color:realistic?'#a0b18d':'#acb89a',roughness:1});lawn.userData.photo='lawn';beds.add(poly(ISLAND_LAWN,.03,.016,lawn,'garage-island-lawn'));
+  const lawn=new T.MeshPhysicalMaterial({color:realistic?'#a0b18d':'#acb89a',roughness:1,specularIntensity:GRASS_SHEEN});lawn.userData.photo='lawn';beds.add(poly(ISLAND_LAWN,.03,.016,lawn,'garage-island-lawn'));
   const tufts:[number,number][]=[],clear=[[0,0],[.12,0],[-.12,0],[0,.12],[0,-.12]];
   for(const bed of GARAGE_BEDS){const xs=bed.map(q=>q[0]),zs=bed.map(q=>q[1]);
    for(let z=Math.min(...zs)+.12;z<Math.max(...zs);z+=.25)for(let x=Math.min(...xs)+.12;x<Math.max(...xs);x+=.25){const a=x+(rand()-.5)*.12,b=z+(rand()-.5)*.12;
