@@ -682,16 +682,17 @@ export function buildHedge(runs:[T.Vector2Like,T.Vector2Like][],options:{width:n
 }
 
 /** A shell of leaf cards over small domed shrubs (roses in a bed), as a clipped hedge carries: [x, z, radius, height].
- * A shrub larger than a rose takes cards in proportion to its surface. */
-export function shrubLeaves(shrubs:[number,number,number,number][],materials:FoliageMaterials){
+ * A shrub larger than a rose takes cards in proportion to its surface; `size` draws them larger, fewer and evenly to
+ * the ground on tall ones. */
+export function shrubLeaves(shrubs:[number,number,number,number][],materials:FoliageMaterials,size=1){
  const r=random(613),out={p:[] as number[],n:[] as number[],uv:[] as number[],c:[] as number[]};
  for(const [x,z,rad,h] of shrubs){
-  const axis=new T.Vector3(x,h*.4,z),cards=rad>.5?Math.round(44*rad*(rad+h)/.3):44;
+  const axis=new T.Vector3(x,h*.4,z),cards=rad>.5?Math.round(44*rad*(rad+h)/.3/size):44;
   for(let i=0;i<cards;i++){
-   const theta=r()*Math.PI*2,up=Math.sqrt(r())*.95,round=Math.sqrt(1-up*up);
+   const theta=r()*Math.PI*2,up=(size>1?r():Math.sqrt(r()))*.95,round=Math.sqrt(1-up*up);
    const center=new T.Vector3(x+Math.cos(theta)*round*rad,.03+up*h,z+Math.sin(theta)*round*rad);
    const normal=center.clone().sub(axis).normalize().add(new T.Vector3(r()-.5,r()-.5,r()-.5).multiplyScalar(.7)).normalize();
-   const shade=.6+r()*.3;card(center,normal,.2+r()*.1,r()*Math.PI*2,cells.hedge,r()<.5,axis,new T.Color(shade,shade,shade*.9),out);
+   const shade=.6+r()*.3;card(center,normal,(.2+r()*.1)*size,r()*Math.PI*2,cells.hedge,r()<.5,axis,new T.Color(shade,shade,shade*.9),out);
   }
  }
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(out.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(out.n,3));g.setAttribute('uv',new T.Float32BufferAttribute(out.uv,2));g.setAttribute('color',new T.Float32BufferAttribute(out.c,3));
