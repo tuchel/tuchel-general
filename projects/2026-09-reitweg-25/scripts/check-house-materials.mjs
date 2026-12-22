@@ -49,7 +49,7 @@ for(const [name,target] of Object.entries(targets)){
 }
 // Shader patches find their chunks in this three.js version.
 await build({entryPoints:['lib/house-model/surface-materials.ts'],outfile:'tmp/materials-check.mjs',bundle:true,platform:'node',format:'esm',packages:'external'});
-const {finishSurfaces,glassRoom,CAUSTICS}=await import('../tmp/materials-check.mjs');
+const {finishSurfaces,glassRoom,CAUSTICS,DEPTH}=await import('../tmp/materials-check.mjs');
 const tex=()=>new T.Texture(),textures={size:512,get:()=>({color:tex(),normal:tex()}),water:tex(),ready:Promise.resolve(),dispose(){}};
 const root=new T.Group(),oak=new T.MeshStandardMaterial({color:'#c6aa80'}),glass=new T.MeshPhysicalMaterial({transparent:true,opacity:.38,roughness:.14}),water=new T.MeshStandardMaterial({transparent:true,opacity:.8});
 oak.userData.photo='oak';water.userData.water=true;
@@ -74,6 +74,12 @@ assert(compile(water).fragmentShader.includes('uWaterNormal'));
 // The pool's caustics are painted into the liner's colour. The traced image takes that colour from a pass that leaves the
 // water out, where their full strength read as white swirls: they are drawn fainter there.
 {const liner=new T.MeshStandardMaterial();liner.userData.caustics=true;finishSurfaces(new T.Mesh(new T.BoxGeometry(),liner),textures,{value:0},true);
- const s=compile(liner);assert(s.fragmentShader.includes(`mix(1.0,${CAUSTICS.traced.toFixed(2)},uCausticPass)*(clamp(causticNet(`)&&s.uniforms.uCausticPass.value===0&&CAUSTICS.traced<.5,'fainter in the colour pass');}
+ const s=compile(liner);assert(s.fragmentShader.includes(`mix(1.0,${CAUSTICS.traced.toFixed(2)},uCausticPass)*(clamp(causticNet(`)&&s.uniforms.uCausticPass.value===0&&CAUSTICS.traced<.5,'fainter in the colour pass');
+ // Deeper water takes more of the light, red first, so the steps and the floor stay apart in the traced image, whose
+ // water is clear; the live view's water has a tint of its own and needs less of it.
+ assert(s.fragmentShader.includes(`*mix(${DEPTH.live.toFixed(2)},1.0,uCausticPass)*min(vCausticPos.y-(${DEPTH.top.toFixed(2)}),0.0));`),'by depth under the surface, whole in the colour pass');
+ const at=y=>DEPTH.takes.map(k=>Math.exp(k*Math.min(y-DEPTH.top,0))),steps=[-.25,-.49,-.73,-.97,-1.21,-1.4].map(at);
+ assert(at(0).every(v=>v===1),'nothing above the water');for(let i=1;i<steps.length;i++)assert(steps[i][0]<steps[i-1][0]*.9,'every step is darker than the one above');
+ assert(steps.at(-1)[0]<.5&&steps.at(-1)[2]>.8&&steps.at(-1)[1]>.8,'the floor is blue-green');}
 assert(root.children.every(m=>!m.material.transparent||!m.castShadow),'transparent surfaces cast no shadow');
 console.log('Passed: all generated and scanned (CC0, Extreme) surface sets present and square, mean colours near the photographed surfaces, surface/glass/water/bounce patches compile against three\'s chunks.');
