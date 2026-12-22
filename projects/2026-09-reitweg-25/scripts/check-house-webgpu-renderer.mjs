@@ -159,7 +159,7 @@ assert(/new T\.RenderTarget\(size,size,\{type:T\.HalfFloatType,depthBuffer:false
 assert(roomCode.split('maps3.depth(').length===2&&/If\(index\.greaterThanEqual\(0\),\(\)=>\{/.test(roomCode),'one room look-up');
 // The rooms' boxes and whether the camera stands in one are the same for every material: one set of uniforms for all,
 // in the group that is bound once a render, not one set per material.
-assert(/const \{low,high,middle,ready,active,maps3,oct\}=shared\?\?=/.test(roomCode)&&/active:uniform\(0\)\.setGroup\(renderGroup\)\.onRenderUpdate\(/.test(roomCode),'room uniforms shared');
+assert(/const \{low,high,middle,ready,kept,active,maps3,oct\}=shared\?\?=/.test(roomCode)&&/active:uniform\(0\)\.setGroup\(renderGroup\)\.onRenderUpdate\(/.test(roomCode),'room uniforms shared');
 assert(/export function softShadowFilter\(tsl:any\)/.test(softCode)&&/builder\.material\.userData\?\.plainShadow/.test(softCode)&&/if\(gpu&&options\.soft\)\(sun\.shadow as unknown as \{filterNode:unknown\}\)\.filterNode=softShadowFilter\(gpu\.tsl\);/.test(lighting));
 // Every tap reads the one map node through a function (a node per tap is updated per object, and cost a frame half
 // its script time), and the shadow's radius and size are one pair of uniforms for all materials.

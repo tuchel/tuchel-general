@@ -49,6 +49,8 @@ assert.equal(fire.light,0);
 {const v=fs.readFileSync('lib/house-model/viewer.ts','utf8'),line=v.split('\n').find(l=>l.includes('fire.tick('));
  assert(line.includes('post?.ease(FIRE_AVERAGE)')&&!line.includes('redraw()'),'the fire eases the average');
  assert(/gathered=still&&jitter\?gathered%32\+1:0/.test(v));
+ const held=+v.match(/const FIRE_AVERAGE=(\d+);/)[1],sampled=+fs.readFileSync('lib/house-model/post.ts','utf8').match(/SAMPLED_FRAMES=(\d+);/)[1];
+ assert(held>=sampled&&held<=4,'the average is long enough to keep its samples and short enough for flames');
  for(const f of ['post','post-gpu'])assert(/ease:[^\n]*Math\.min\([a-z.]*frames,most\)/.test(fs.readFileSync(`lib/house-model/${f}.ts`,'utf8')),f);}
 // No moment brings a light of its own into the scene: three builds every lit shader again when the number of lights
 // changes, which held the page 8 to 10 s each time the fire was lit or put out (M3 Max).
@@ -66,7 +68,8 @@ for(const mode of ['spring','summer','autumn','winter','christmas','manual']){
 details.dispose();
 // Each is built out of sight before the first is asked for, so that its shaders are made ready with the rest of the scene.
 const viewer=fs.readFileSync('lib/house-model/viewer.ts','utf8'),early=viewer.slice(viewer.indexOf('const precompile=async'));
-assert(early.indexOf('[()=>{kindle();},loadStars,loadDecor]')>0&&early.indexOf('loadDecor]')<early.indexOf('post.compileAsync(scene)'),'the moments are built before the scene is made ready');
+assert(early.indexOf('kindle();')>0&&early.indexOf('kindle();')<early.indexOf('Promise.all([loadStars(),loadDecor()])')&&early.indexOf('Promise.race([moments,')>0&&early.indexOf('Promise.race([moments,')<early.indexOf('post.compileAsync(scene)'),'the moments are built before the scene is made ready, which waits only so long for their files');
+assert(/!here\.includes\(late\)[\s\S]*?compileAsync\(late\.group\)/.test(early),'a late one is made ready by itself');
 assert(['lighting','bake','bounce'].every(l=>viewer.includes(l+'?.receive(decor.group)')),'the dressing indoors is lit as the rooms are, not by the open sky');
 // The fire lights the family room through its opening, not the walls beside it, the terrace or the floor above.
 const {roomLamps}=await import('../tmp/scene-check/room-lamps.mjs'),{MeshStandardMaterial,Mesh,Group,BufferGeometry}=await import('three');

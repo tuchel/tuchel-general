@@ -115,9 +115,12 @@ export type WebGPUKit=Partial<LightingGPU>&{
 const SUN_SETTLE=150;
 /** A view is at rest once nothing has changed for this long (ms). */
 const REST=110;
+/** How long (ms) preparing the scene's shaders waits for the moments' files. */
+const MOMENTS_WAIT=3000;
 /** The resting picture is the average of this many frames while the fire burns: enough to smooth edges and shadows, few
- * enough that the flames move. */
-const FIRE_AVERAGE=7;
+ * enough that the flames stay flames (at 7 they blurred to a pale haze). Not under SAMPLED_FRAMES (post.ts), where the
+ * WebGL renderer would change its samples on every frame. */
+const FIRE_AVERAGE=3;
 /** How far (m) the walker goes from where a place starts before its caption is taken down. */
 const WANDER=1;
 const OVERVIEW_LABEL='Interactive 3D model of Reitweg 25. Drag to orbit, pinch or scroll to zoom, click or tap a place to walk from it. Arrow keys rotate, plus and minus zoom, Home resets.';
@@ -799,7 +802,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    lighting?.turnShadow(jitter?turn:0);
    if(jitter){const size=renderer.getDrawingBufferSize(buffer);const k=still?1:1/drawnScale;camera.setViewOffset(size.x,size.y,(halton(turn,2)-.5)*k,(halton(turn,3)-.5)*k,size.x,size.y);}
    if(motion&&breeze?.breezeOn&&tier.photographic)renderer.shadowMap.needsUpdate=true;
-   probes?.setCamera(rig.camera);glassRoom.value=indoorOf(room);
+   probes?.setCamera(rig.camera,lighting?.reading?.exposure??1);glassRoom.value=indoorOf(room);
    viewTrees(low);
    const renderPost=()=>post.render(still,renderer.toneMappingExposure,indoorOf(room),{eyeLevel:rig.eyeLevel,carry:!special&&carrying&&live&&!inPark()&&level!=='upper'&&!snow.amount&&!raining&&!wet.value?live.generation:undefined});
    const renderView=()=>{
@@ -836,7 +839,11 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  // into its own target (post.ts).
  const precompile=async()=>{
   if(!lighting)return;
-  for(const load of [()=>{kindle();},loadStars,loadDecor]){await waitForOrbit();if(disposed)return;await load();}
+  await waitForOrbit();if(disposed)return;kindle();
+  // The rest of the scene does not wait long for the moments' files: on a slow connection the star catalogue took 81 s.
+  const moments=Promise.all([loadStars(),loadDecor()]);
+  await Promise.race([moments,new Promise(resolve=>setTimeout(resolve,MOMENTS_WAIT))]);if(disposed)return;
+  const here=[stars,decor];
   for(const floor of ['upper','exterior'] as const){
    await waitForOrbit();if(disposed)return;
    const shown=new Map<T.Object3D,boolean>();scene.traverse(o=>shown.set(o,o.visible));
@@ -847,6 +854,14 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    model.setLevel(level);for(const [o,v] of shown)o.visible=v;
    await done.catch(()=>{});
   }
+  // One that comes later is made ready by itself.
+  void moments.then(async()=>{for(const late of [stars,decor])if(late&&!here.includes(late)){
+   await waitForOrbit();if(disposed)return;
+   const shown=new Map<T.Object3D,boolean>();late.group.traverse(o=>{shown.set(o,o.visible);o.visible=true;});
+   const done=post?post.compileAsync(late.group):renderer.compileAsync(late.group,camera,scene);
+   for(const [o,v] of shown)o.visible=v;
+   await done.catch(()=>{});
+  }});
   await winter();
  };
  // What only winter shows (the roofs' packed snow, the Christmas tree) is made ready once the view is up: the snow
