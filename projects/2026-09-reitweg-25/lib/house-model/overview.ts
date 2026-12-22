@@ -204,7 +204,7 @@ export function horizonRange(mesh:T.Mesh){
    for(let start=0;start<index.count;start+=3780){
     const end=Math.min(start+3780,index.count),bounds=new T.Box3();let low=Infinity,high=-Infinity;
     for(let i=start;i<end;i++){
-     const k=index.getX(i),v=lift.getX(k);low=Math.min(low,v);high=Math.max(high,v);
+     const k=index.getX(i),v=lift.getX(k)-1;low=Math.min(low,v);high=Math.max(high,v);
      bounds.expandByPoint(point.fromBufferAttribute(pos,k));
     }
     sections.push({bounds,low,high,start,end});
