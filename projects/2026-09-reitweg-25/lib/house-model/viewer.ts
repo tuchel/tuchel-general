@@ -7,6 +7,7 @@ import {TRACED} from './carry';
 import {farTreeSheet} from './far-trees';
 import {farBanks} from './far-banks';
 import {farShore} from './far-shore';
+import {villageLand} from './bernried';
 import {leafDraws} from './leaf-draws';
 import {paceOrbit} from './orbit-pacing';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -62,7 +63,7 @@ import {createWalker,type WalkInput} from './walk';
 import {createSpotFinder,type WalkSpot} from './walk-spot';
 import {forWebGPU,lacking,smoothMotion,tierFor,type Quality} from './device-tier';
 import {createPerfReadout} from './perf-readout';
-import {neighborHouses} from './neighbors';
+import {neighborHouses,neighborVillage} from './neighbors';
 import {neighborLotHouses} from './neighbor-lot';
 import {renovationState,type RenovationState} from './renovation-data';
 import type {createRoutines,loadSims} from './sims';
@@ -437,7 +438,9 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    const start=new URLSearchParams(location.search).get('park')??wantPark;if(start&&start in parkPlaces)visitPark(start as ParkPlace);
   }
   clouds?.shade([country.group]);snowSurfaces([country.group]);showCountry();live?.invalidate();invalidate();
-  await Promise.all([lakeside!.load(),banks!.load(panorama)]);if(disposed)return;placed=true;clouds?.shade([lakeside!.group]);snowSurfaces([lakeside!.group,banks!.group]);showCountry();live?.invalidate();invalidate();},()=>{});
+  // Bernried stands on the ground as it is drawn: the park's, else the country's, eased out of the garden's.
+  const ground=(x:number,z:number)=>park&&parkLand.covers(x,z)?park.groundAt(x,z):villageLand(x,z,T.MathUtils.lerp(terrain(x)-.035,land(x,z),T.MathUtils.smoothstep(Math.max(Math.abs(x),Math.abs(z)),COUNTRY.from,COUNTRY.from+COUNTRY.ease)));
+  await Promise.all([lakeside!.load(ground),banks!.load(panorama)]);if(disposed)return;placed=true;clouds?.shade([lakeside!.group]);snowSurfaces([lakeside!.group,banks!.group]);showCountry();live?.invalidate();invalidate();},()=>{});
  const horizon=accelerated&&panorama?horizonRange(panorama):undefined;
  let leaves:Awaited<ReturnType<typeof leafDraws>>;
  clouds?.shade([scene]);
@@ -1096,7 +1099,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    if(on===neighborsOn)return;neighborsOn=on;
    if(on&&!neighbors){
     neighbors=setting?neighborLotHouses():new T.Group();if(textures)finishSurfaces(neighbors,textures,waterTime,tier.weathered,tier.relief);
-    neighbors.add(neighborHouses(x=>stage.position.y+terrain(x),setting?[21,23]:undefined));scene.add(neighbors);clouds?.shade([neighbors]);snowSurfaces([neighbors]);
+    const floor=(x:number)=>stage.position.y+terrain(x);neighbors.add(setting?neighborVillage(floor,[21,23]):neighborHouses(floor));scene.add(neighbors);clouds?.shade([neighbors]);snowSurfaces([neighbors]);
    }
    showNeighbors();renderer.shadowMap.needsUpdate=true;live?.invalidate();changed();
   },

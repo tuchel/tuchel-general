@@ -9,6 +9,7 @@ import {FAR_TREES,farTreeMaterial,farTreeMesh,farTreeTint,type FarKind,type FarT
 import {GRASS_SHEEN,litAsLawn,meadowYear,tuftGeometry} from './meadow';
 import {EAST_TREES} from './site-data';
 import {asphaltRoad,fromPaths,gravel,ribbon} from './lanes';
+import {builtOn,villageLand} from './bernried';
 import data from './park.json';
 
 /** Bernrieder Park, 89 ha between the house and the lake (scripts/panorama/7-park.py): its ground, 5,000 trees each where
@@ -55,7 +56,7 @@ export function createPark(scene:T.Scene,foliage:FoliageMaterials,terrain:(x:num
    for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){
     const at=j*NX+i,x=X0+i*STEP,z=Z0+j*STEP,own=(stored[at*4]*256+stored[at*4+1])/100-60,rim=Math.min(i,j,NX-1-i,NZ-1-j)*STEP;
     const land=T.MathUtils.lerp(country(x,z),own,T.MathUtils.smoothstep(rim,0,60));
-    heights[at]=T.MathUtils.lerp(terrain(x),land,T.MathUtils.smoothstep(Math.max(Math.abs(x),Math.abs(z)),COUNTRY.from,COUNTRY.from+COUNTRY.ease));
+    heights[at]=villageLand(x,z,T.MathUtils.lerp(terrain(x),land,T.MathUtils.smoothstep(Math.max(Math.abs(x),Math.abs(z)),COUNTRY.from,COUNTRY.from+COUNTRY.ease)));
    }
    // Ground: the grid's posts, with the edge of the garden's own ground fitted in.
    {
@@ -93,7 +94,7 @@ export function createPark(scene:T.Scene,foliage:FoliageMaterials,terrain:(x:num
    const list=new Int16Array(Uint8Array.from(atob(data.trees),c=>c.charCodeAt(0)).buffer),specs:TreeSpec[]=[];
    for(let i=0;i<list.length;i+=4){
     const x=list[i]/10,z=list[i+1]/10,spruce=!!(list[i+3]&4096),r=(list[i+3]&4095)/10,height=list[i+2]/10;
-    if(Math.hypot(x,z)<PARK.own||x<150&&EAST_TREES.some(([a,b])=>Math.hypot(a-x,b-z)<6))continue;
+    if(Math.hypot(x,z)<PARK.own||builtOn(x,z,1.5)||x<150&&EAST_TREES.some(([a,b])=>Math.hypot(a-x,b-z)<6))continue;
     specs.push({x,z,r:spruce?Math.min(r,4.4):r,height:spruce?height*1.12:height,base:groundAt(x,z)-.05,kind:spruce?'spruce':'woodland',seed:70001+i*31,tint:spruce?[.66,.72,.7]:[.86,.9,.8]});
    }
    const near=buildTrees(specs,foliage,'park-trees-close',true,{from:0,to:PARK.close,cap:90});

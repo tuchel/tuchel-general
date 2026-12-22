@@ -87,6 +87,7 @@ for near,far,apart in((330,860,11),(860,1500,16),(1500,2400,21),(2400,3600,27),(
  x,z,h=x[k],z[k],h[k]*1.12;b=foot(x,z,h*.65);k=seen(x,b+h,z)&(b>-43);x,z,h,b=x[k],z[k],h[k],b[k]
  trees.append(np.stack([x,z,h,b],-1));print(f'{near}-{far} m: {len(x)} trees, {np.median(h) if len(h) else 0:.0f} m tall')
 trees=np.concatenate(trees)
+far=np.hypot(houses[:,0],houses[:,1])>=900;y,houses=y[far],houses[far] # nearer ones are 10-bernried.py's
 write('far-houses',np.stack([houses[:,0]*2,houses[:,1]*2,y*50,houses[:,2]*10,houses[:,3]*10,houses[:,4]*1000,houses[:,5]*10],-1))
 write('far-woods',np.stack([trees[:,0]*2,trees[:,1]*2,trees[:,3]*50,trees[:,2]*10],-1))
 for name,x,z in(('St. Martin',152,-710),('Hofmarkskirche',108,-620),('Seeshaupt',1334,3780),('Holzhausen',3576,-2419)):print(name,'ground',at(bare,[x],[z])[0].round(1),'to',at(land,[x],[z])[0].round(1))
