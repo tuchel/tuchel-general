@@ -57,9 +57,8 @@ for(const width of [331,384,434]){
   }
  }
 }
-// Hidden for now, still built: the reference photographs in captions and the room and floor shortcuts above the map.
-{const panels=fs.readFileSync('components/studio/model/model-panels.tsx','utf8'),page=fs.readFileSync('components/studio/model/house-model.tsx','utf8');
- assert(/export const SHOWN=\{referencePhotos:false,roomShortcuts:false\}/.test(panels),'both hidden');
- assert(/\{SHOWN\.roomShortcuts&&!whole&&<div className="model-chips">/.test(panels),'the shortcuts follow the switch');
- assert(/\{SHOWN\.referencePhotos&&place\?\.photo&&<a /.test(page)&&/\{SHOWN\.referencePhotos&&room&&<div className="model-caption-photos">/.test(page),'the caption photographs follow the switch');}
+// Hidden for now, still built: the room and floor shortcuts above the map.
+{const panels=fs.readFileSync('components/studio/model/model-panels.tsx','utf8');
+ assert(/export const SHOWN=\{roomShortcuts:false\}/.test(panels),'hidden');
+ assert(/\{SHOWN\.roomShortcuts&&!whole&&<div className="model-chips">/.test(panels),'the shortcuts follow the switch');}
 console.log(`Passed: ${places.length} eye-level places and three side overviews on the site plan and one plan per floor for both wings, registered to the model, pointing the way each view looks, with labels clear of one another at 331–434 px.`);
