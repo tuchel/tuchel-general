@@ -46,12 +46,6 @@ function ViewMap({sheet,view,onView}:{sheet:Sheet;view:ViewKey|null;onView:(v:Vi
  </figure>;
 }
 
-export function FloorPanel({level,onLevel}:{level:Level;onLevel:(l:Level)=>void}){
- return <div className="model-panel-body"><div className="model-floors" role="radiogroup" aria-label="Floor">
-  {floors.map(f=><button key={f.id} role="radio" aria-checked={level===f.id} title={f.label} onClick={()=>onLevel(f.id)}>{f.short}</button>)}
- </div></div>;
-}
-
 const presets=(events:ReturnType<typeof sunDayEvents>)=>[
  {label:'Morning',icon:Sunrise,minutes:Math.round(events.morning.minutes)},
  {label:'Midday',icon:Sun,minutes:Math.round(events.peak.minutes)},

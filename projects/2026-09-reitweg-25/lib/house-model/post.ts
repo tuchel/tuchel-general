@@ -92,7 +92,7 @@ function passMaterials(pass:Pass){
 }
 /** `lamps`: how far the evening lamps are on (0–1), for the white balance indoors (look.ts). */
 export type ImageOptions={lamps?:()=>number;samples:number;ao:boolean;bloom:boolean;/** Ground mist at daybreak (mist.ts). */mist?:boolean};
-export type PostView={eyeLevel:boolean;/** The trace generation whose kept light this frame may carry (carry.ts, LIGHT_CARRY). */carry?:number;/** It may carry the moving trace's light too (move-trace.ts). */moving?:boolean};
+export type PostView={eyeLevel:boolean;/** The trace generation whose kept light this frame may carry (carry.ts, LIGHT_CARRY). */carry?:number;};
 /** What the viewer asks of an image chain: this one, or Extreme's (post-gpu.ts). */
 export type Post={
  /** The chain's passes by name, for the performance readout (perf-readout.ts). */

@@ -34,7 +34,7 @@ export function createLiveTrace(options:{renderer:T.WebGLRenderer;scene:T.Scene;
  };
  const cancelled=()=>new DOMException('Cancelled','AbortError');
  // The WebGPU renderer reads a target back a moment later.
- const sky=async()=>(renderer as {isWebGPURenderer?:boolean}).isWebGPURenderer?lighting.equirectGPU():lighting.equirect();
+ const sky=()=>lighting.equirect();
  const prepare=async()=>{
   if(!('gpu' in navigator)){unavailable=true;return;}
   const controller=new AbortController();abort=controller;
@@ -113,4 +113,3 @@ export function createLiveTrace(options:{renderer:T.WebGLRenderer;scene:T.Scene;
   dispose:()=>{disposed=true;release();cache?.dispose();},
  };
 }
-export type LiveTrace=ReturnType<typeof createLiveTrace>;
