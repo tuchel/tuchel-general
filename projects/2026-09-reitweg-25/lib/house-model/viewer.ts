@@ -115,6 +115,8 @@ export type WebGPUKit=Partial<LightingGPU>&{
 const SUN_SETTLE=150;
 /** A view is at rest once nothing has changed for this long (ms). */
 const REST=110;
+/** How long (ms) preparing the scene's shaders waits for the moments' files. */
+const MOMENTS_WAIT=3000;
 /** The resting picture is the average of this many frames while the fire burns: enough to smooth edges and shadows, few
  * enough that the flames stay flames (at 7 they blurred to a pale haze). Not under SAMPLED_FRAMES (post.ts), where the
  * WebGL renderer would change its samples on every frame. */
@@ -837,7 +839,11 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  // into its own target (post.ts).
  const precompile=async()=>{
   if(!lighting)return;
-  for(const load of [()=>{kindle();},loadStars,loadDecor]){await waitForOrbit();if(disposed)return;await load();}
+  await waitForOrbit();if(disposed)return;kindle();
+  // The rest of the scene does not wait long for the moments' files: on a slow connection the star catalogue took 81 s.
+  const moments=Promise.all([loadStars(),loadDecor()]);
+  await Promise.race([moments,new Promise(resolve=>setTimeout(resolve,MOMENTS_WAIT))]);if(disposed)return;
+  const here=[stars,decor];
   for(const floor of ['upper','exterior'] as const){
    await waitForOrbit();if(disposed)return;
    const shown=new Map<T.Object3D,boolean>();scene.traverse(o=>shown.set(o,o.visible));
@@ -848,6 +854,14 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    model.setLevel(level);for(const [o,v] of shown)o.visible=v;
    await done.catch(()=>{});
   }
+  // One that comes later is made ready by itself.
+  void moments.then(async()=>{for(const late of [stars,decor])if(late&&!here.includes(late)){
+   await waitForOrbit();if(disposed)return;
+   const shown=new Map<T.Object3D,boolean>();late.group.traverse(o=>{shown.set(o,o.visible);o.visible=true;});
+   const done=post?post.compileAsync(late.group):renderer.compileAsync(late.group,camera,scene);
+   for(const [o,v] of shown)o.visible=v;
+   await done.catch(()=>{});
+  }});
   await winter();
  };
  // What only winter shows (the roofs' packed snow, the Christmas tree) is made ready once the view is up: the snow

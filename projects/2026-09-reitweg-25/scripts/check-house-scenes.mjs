@@ -68,7 +68,8 @@ for(const mode of ['spring','summer','autumn','winter','christmas','manual']){
 details.dispose();
 // Each is built out of sight before the first is asked for, so that its shaders are made ready with the rest of the scene.
 const viewer=fs.readFileSync('lib/house-model/viewer.ts','utf8'),early=viewer.slice(viewer.indexOf('const precompile=async'));
-assert(early.indexOf('[()=>{kindle();},loadStars,loadDecor]')>0&&early.indexOf('loadDecor]')<early.indexOf('post.compileAsync(scene)'),'the moments are built before the scene is made ready');
+assert(early.indexOf('kindle();')>0&&early.indexOf('kindle();')<early.indexOf('Promise.all([loadStars(),loadDecor()])')&&early.indexOf('Promise.race([moments,')>0&&early.indexOf('Promise.race([moments,')<early.indexOf('post.compileAsync(scene)'),'the moments are built before the scene is made ready, which waits only so long for their files');
+assert(/!here\.includes\(late\)[\s\S]*?compileAsync\(late\.group\)/.test(early),'a late one is made ready by itself');
 assert(['lighting','bake','bounce'].every(l=>viewer.includes(l+'?.receive(decor.group)')),'the dressing indoors is lit as the rooms are, not by the open sky');
 // The fire lights the family room through its opening, not the walls beside it, the terrace or the floor above.
 const {roomLamps}=await import('../tmp/scene-check/room-lamps.mjs'),{MeshStandardMaterial,Mesh,Group,BufferGeometry}=await import('three');
