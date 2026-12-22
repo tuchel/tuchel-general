@@ -9,6 +9,7 @@ await build({entryPoints:['lib/house-model/build-model.ts','lib/house-model/land
 const load=name=>import(`../tmp/trace-scene-check/${name}.mjs`);
 const [{buildHouseModel},{landscapeContext},{foliageMaterials,finishFoliage},{photographicScene,standardMaps,LEAF},{finishSurfaces}]=await Promise.all(['build-model','landscape-context','foliage','photographic-scene','surface-materials'].map(load));
 // Texture sets as a browser would have them: a small grey image read back through a canvas.
+globalThis.ImageData??=class ImageData{};
 globalThis.document={createElement:()=>({width:0,height:0,getContext:()=>({drawImage(){},fillRect(){},translate(){},rotate(){},scale(){},createLinearGradient(){return {addColorStop(){}};},getImageData:(x,y,w,h)=>({width:w,height:h,data:new Uint8ClampedArray(w*h*4).fill(128)})})})};
 const texture=()=>new T.Texture({width:4,height:4}),set={color:texture(),normal:texture()};
 const textures={size:512,get:()=>set,water:texture(),ready:Promise.resolve(),dispose(){}};
