@@ -408,7 +408,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   }while(!coverage.prepare(4));
  };
  if(panorama){panorama.userData.changed=()=>{if(!disposed)invalidate();};void (panorama.userData.load as ()=>Promise<void>)().catch(()=>{});}
- void country?.load().then(()=>{if(disposed)return;clouds?.shade([country.group]);snowSurfaces([country.group]);fromAbove(!place&&level==='exterior');live?.invalidate();invalidate();},()=>{});
+ void country?.load().then(()=>{if(disposed)return;clouds?.shade([country.group]);snowSurfaces([country.group]);fromAbove(!place&&level==='exterior');live?.invalidate();motionTrace?.invalidate();invalidate();},()=>{});
  const horizon=accelerated&&panorama?horizonRange(panorama):undefined;
  let leaves:Awaited<ReturnType<typeof leafDraws>>;
  clouds?.shade([scene]);
