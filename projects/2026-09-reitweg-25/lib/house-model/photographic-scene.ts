@@ -48,7 +48,7 @@ function* mapChunks(color:T.Texture,normal:T.Texture,bump:number,bias=0){
 
 /** Of the lamps kept for the tracer alone (`tracedOnly`, room-lamps.ts), those that light a view from `eye`: on its
  * storey and within `across` m of it, level. The tracer takes one light at random for each bounce, so every lamp that
- * cannot reach the view thins the samples of those that do (at night, blotches in the moving trace). */
+ * cannot reach the view thins the samples of those that do. */
 export const TRACED_LAMPS={storey:3.1,across:8};
 const tracedLit=(lamp:T.Object3D,eye:T.Vector3,at=new T.Vector3())=>{lamp.getWorldPosition(at);return (lamp.userData.upper??at.y>TRACED_LAMPS.storey)===(eye.y>TRACED_LAMPS.storey)&&Math.hypot(at.x-eye.x,at.z-eye.z)<TRACED_LAMPS.across;};
 /** Which of those lamps a view from `eye` takes, as a key that changes when the set does. */
@@ -96,8 +96,8 @@ export function sceneCache(){
 }
 /** `instances`: instanced meshes without a projected surface stay instanced (the WebGPU tracer traces instances; the
  * WebGL tracer and GLB export need them flattened). `cache`: keep conversions for the next call (sceneCache); the
- * returned dispose then frees only the scene, and the cache its contents. `leave`: meshes to leave out. */
-export async function photographicScene(source:T.Scene,environment:T.Texture,signal:AbortSignal,progress:(text:string)=>void,options:{maxDistance?:number;origin?:T.Vector3;sunScale?:number;instances?:boolean;cache?:SceneCache;waitForOrbit?:()=>Promise<void>;leave?:(mesh:T.Mesh)=>boolean;/** The view's eye, for which lamps are taken (copyLights). */eye?:T.Vector3}={}){
+ * returned dispose then frees only the scene, and the cache its contents. */
+export async function photographicScene(source:T.Scene,environment:T.Texture,signal:AbortSignal,progress:(text:string)=>void,options:{maxDistance?:number;origin?:T.Vector3;sunScale?:number;instances?:boolean;cache?:SceneCache;waitForOrbit?:()=>Promise<void>;/** The view's eye, for which lamps are taken (copyLights). */eye?:T.Vector3}={}){
  const cache=options.cache,scene=new T.Scene(),geometries:T.BufferGeometry[]=[],textures:T.Texture[]=[];
  const materials=cache?.materials??new Map<T.Material,{material:T.Material;ready:boolean}>(),converted=cache?.textures??new Map<T.Texture,Maps>();
  scene.environment=environment;scene.background=environment;
@@ -133,7 +133,7 @@ export async function photographicScene(source:T.Scene,environment:T.Texture,sig
  };
  source.updateMatrixWorld(true);
  const meshes:T.Mesh[]=[];
- source.traverseVisible(o=>{if(o.layers.isEnabled(0)&&!o.userData.skipPhotographic&&o instanceof T.Mesh&&!options.leave?.(o))meshes.push(o);});
+ source.traverseVisible(o=>{if(o.layers.isEnabled(0)&&!o.userData.skipPhotographic&&o instanceof T.Mesh)meshes.push(o);});
  copyLights(source,scene,options.sunScale,options.eye);
  const v=new T.Vector3(),n=new T.Vector3(),nm=new T.Matrix3(),color=new T.Color(),matrix=new T.Matrix4(),instance=new T.Matrix4(),tu=new T.Vector3(),tv=new T.Vector3(),up=new T.Vector3(0,1,0);
  const e1=new T.Vector3(),e2=new T.Vector3(),t=new T.Vector3(),b=new T.Vector3(),a0=new T.Vector3(),a1=new T.Vector3(),a2=new T.Vector3();

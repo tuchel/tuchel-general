@@ -22,8 +22,6 @@ const mainCeiling=(x:number)=>8-(8-2.95)*Math.abs(x)/6.55-.045-CEILING;
 /** A point in the guest roof's frame (x across, 0 at the ridge, west negative; z along, north negative) in world m. */
 const wingPoint=(x:number,z:number):[number,number]=>{const {center:[cx,cz],rotation:r}=guestRoofFrame;return [cx+x*Math.cos(r)+z*Math.sin(r),cz-x*Math.sin(r)+z*Math.cos(r)];};
 const guestCeiling=(x:number)=>GUEST_ROOF.ridge-(GUEST_ROOF.ridge-GUEST_ROOF.eave)*Math.abs(x)/((guestRoofFrame.width+GUEST_ROOF.overhang*2)/2)-.045-CEILING;
-/** Upper plan pixels to world m (the upper plan is drawn 52 px east of the ground plan). */
-const up=(px:number,pz:number):[number,number]=>{const q=p(px,pz);return [q[0]+UPPER_PLAN_X_OFFSET,q[1]];};
 
 /** The upper rooms' and garden bedroom's own light, as unshadowed downward spots (room-lamps.ts): world
  * x, y, z; `reach` (m), the distance at which three's falloff ends; `gain` on the lamps' intensity. Each lights only

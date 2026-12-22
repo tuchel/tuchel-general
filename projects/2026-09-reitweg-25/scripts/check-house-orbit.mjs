@@ -50,7 +50,7 @@ const scene=new T.Scene(),camera=new T.PerspectiveCamera(),lamps=new T.Group();
 lamps.name='room-lamps-traced';lamps.userData.tracedOnly=true;lamps.add(new T.SpotLight());scene.add(lamps);
 camera.position.set(30,10,0);
 let pauses=0;
-const live=createLiveTrace({scene,camera,renderer:{getSize:v=>v.set(640,400)},lighting:{equirect:()=>new T.Texture(),sunThroughClouds:1},
+const live=createLiveTrace({scene,camera,renderer:{getSize:v=>v.set(640,400)},lighting:{equirect:async()=>new T.Texture(),sunThroughClouds:1},
  waitForOrbit:async()=>{if(++pauses===2)camera.position.set(0,1,0);}
 });
 let sample;

@@ -169,4 +169,3 @@ export function createRoomProbes(renderer:T.WebGLRenderer,scene:T.Scene,receiver
   dispose:()=>{maps.dispose();cube.dispose();converting.dispose();},
  };
 }
-export type RoomProbes=ReturnType<typeof createRoomProbes>;

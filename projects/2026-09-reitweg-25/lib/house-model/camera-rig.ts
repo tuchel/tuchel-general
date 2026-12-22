@@ -103,4 +103,3 @@ export function createCameraRig(camera:T.PerspectiveCamera|T.OrthographicCamera,
   restore:(s:{position:number[];target:number[];zoom:number;span:number;fov?:number;exterior:boolean})=>{transition=null;eye=false;exterior=s.exterior;controls.enabled=true;camera.position.fromArray(s.position);controls.target.fromArray(s.target);camera.zoom=s.zoom;span=s.span;fov=s.fov??LENS;camera.lookAt(controls.target);project();},
  };
 }
-export type CameraRig=ReturnType<typeof createCameraRig>;

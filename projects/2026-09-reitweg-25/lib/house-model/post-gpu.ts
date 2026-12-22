@@ -6,7 +6,6 @@ import {MIST,AIR_GLOW} from './mist';
 import {wet} from './surface-materials';
 import {renderAlbedo,SHARP} from './albedo-pass';
 import {CARRY,LAND,LIGHT_CARRY,carryApplies,lightCarried} from './carry';
-import {MOVING} from './move-trace';
 import {HDR} from './hdr';
 import type {ImageOptions,Post,PostView} from './post';
 
@@ -484,62 +483,6 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
   }};
  })():undefined;
  const copied=texture(settled[0].texture),copy=quadOf(copied),depthCopy=quadOf(vec4(distanceAt(gpu.tsl.uv()),0,0,1));
- // A prototype (move-trace.ts): light traced while the view moves. A sample is traced over several frames for the
- // view it started from (`from`: that view's frame, depth and place); when it is in, what it changed against that frame
- // becomes the kept ratio, both read broadly (`MOVING.spread`) since one sample a pixel is grain, and blended with the
- // ratio before it, a resting trace's too, where that one saw the same place. Moving frames then take it as they take a resting trace's.
- const motion=light&&relight?(()=>{
-  const {Fn,uv,vec2,select,smoothstep,step}=gpu.tsl,texel=uniform(new T.Vector2(1,1));
-  const broadly=()=>new T.RenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}) as unknown as T.WebGLRenderTarget;
-  const from={frame:half(),depth:half(T.RedFormat),camera:new T.PerspectiveCamera(),placed:uniform(new T.Matrix4()),optics:uniform(new T.Vector4(1,1,0,1))};
-  const sample=texture(from.frame.texture),frame=texture(from.frame.texture),depth=texture(from.depth.texture),before=texture(light.ratio.texture),share=uniform(0),fogColour=uniform(new T.Color()),fogRange=uniform(new T.Vector2(1e9,1e9));
-  let spare=broadly();const showing=new URLSearchParams(location.search).get('moveTraceShow');
-  const quad=quadOf(Fn(()=>{
-   const at=uv(),d=depth.sample(at).r.toVar(),o=from.optics;
-   const world=from.placed.mul(vec4(at.x.mul(2).sub(1).mul(d).div(o.x),at.y.mul(-2).add(1).mul(d).div(o.y),d.negate(),1)).toVar(),clip=keptViewProj.mul(world).toVar();
-   const to=vec2(clip.x.div(clip.w).mul(.5).add(.5),clip.y.div(clip.w).mul(-.5).add(.5)).toVar();
-   const inside=select(clip.w.greaterThan(0),smoothstep(0,LIGHT_CARRY.edge,min(min(to.x,to.y),min(to.x.oneMinus(),to.y.oneMinus()))),0);
-   // 16 taps over 8 by 8 pixels of each. A pixel whose path has not ended yet is black and does not count; where
-   // few have ended the frame keeps its own light.
-   const spreadOf=(image:any)=>{let sum:any=vec4(0);for(let y=0;y<4;y++)for(let x=0;x<4;x++){const c=image.sample(at.add(vec2((x-1.5)*MOVING.spread+(y&1),(y-1.5)*MOVING.spread+(x&1)).mul(texel))).rgb;sum=sum.add(vec4(c,step(1e-6,max(c.r,max(c.g,c.b)))));}return sum;};
-   const ended=spreadOf(sample).toVar(),was=spreadOf(frame).rgb.div(16),traced=mix(ended.rgb.div(max(ended.a,1)),fogColour,smoothstep(fogRange.x,fogRange.y,d));
-   const changed=select(d.greaterThanEqual(LAND),vec3(1),mix(vec3(1),clamp(traced.add(.004).div(was.add(.004)),LIGHT_CARRY.least,LIGHT_CARRY.most),smoothstep(0,4,ended.a)));
-   return vec4(mix(changed,before.sample(clamp(to,0,1)).rgb,share.mul(inside)),1);
-  })());
-  return {
-   /** A sample starts from the view as just drawn; `width`, `height`: the traced image's. */
-   start(width:number,height:number){
-    const previous=renderer.getRenderTarget();
-    from.frame.setSize(width,height);from.depth.setSize(target.width,target.height);texel.value.set(1/width,1/height);
-    copied.value=settled[0].texture;renderer.setRenderTarget(from.frame);copy.render(renderer);
-    renderer.setRenderTarget(from.depth);depthCopy.render(renderer);renderer.setRenderTarget(previous);
-    from.camera.copy(camera as T.PerspectiveCamera);from.camera.updateMatrixWorld();from.placed.value.copy(from.camera.matrixWorld);
-    const e=from.camera.projectionMatrix.elements;from.optics.value.set(e[0],e[5],e[10],e[14]);
-   },
-   /** The sample is in: `image`, linear and with its smaller levels. */
-   done(image:T.Texture){
-    const previous=renderer.getRenderTarget(),w=Math.ceil(target.width/2),h=Math.ceil(target.height/2);
-    if(spare.width!==w||spare.height!==h)spare.setSize(w,h);
-    sample.value=image;frame.value=from.frame.texture;depth.value=from.depth.texture;before.value=light.ratio.texture;share.value=light.generation===-1?0:MOVING.keep;
-    if(scene.fog instanceof T.Fog){fogColour.value.copy(scene.fog.color);fogRange.value.set(scene.fog.near,scene.fog.far);}
-    renderer.setRenderTarget(spare);quad.render(renderer);renderer.setRenderTarget(previous);
-    [light.ratio,spare]=[spare,light.ratio];[light.depth,from.depth]=[from.depth,light.depth];
-    relight.broad.value=light.ratio.texture;keptDepth.value=light.depth.texture;
-    light.camera.copy(from.camera);light.camera.updateMatrixWorld();
-    keptViewProj.value.multiplyMatrices(light.camera.projectionMatrix,light.camera.matrixWorldInverse);keptView.value.copy(light.camera.matrixWorldInverse);
-    light.generation=MOVING.generation;light.version=-1;light.reach=meter&&Number.isFinite(meter.focus)?meter.focus:0;
-   },
-   /** For a test (`&moveTraceShow=sample|frame|ratio`): the last sample, the frame it started from or the kept
-    * ratio, drawn through the finish in place of the view. */
-   shown(){
-    if(!showing||light.generation!==MOVING.generation)return;
-    copied.value=showing==='sample'?sample.value:showing==='frame'?frame.value:light.ratio.texture;
-    if(light.lit.width!==target.width||light.lit.height!==target.height)light.lit.setSize(target.width,target.height);
-    renderer.setRenderTarget(light.lit);copy.render(renderer);return light.lit;
-   },
-   dispose(){from.frame.dispose();from.depth.dispose();spare.dispose();quad.material.dispose();},
-  };
- })():undefined;
  /** Draws `image` over the settled live image through the finish; `reproject`: it is the kept image. */
  const show=(image:T.Texture,amount:number,demodulated:boolean,reproject:boolean)=>{
   const size=renderer.getDrawingBufferSize(new T.Vector2());
@@ -652,9 +595,8 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
    settled=[next,was];if(rest||!kept)frames++;
    kept?.remember();
    // The screen's frame takes the last traced view's light while it applies; the kept image stays as it was drawn.
-   if(light&&!view?.moving&&light.generation===MOVING.generation)light.generation=-1;
-   carriedLight=light&&relight&&(light.generation===MOVING.generation?view?.moving:view?.carry!==undefined&&light.generation===view.carry)?lightCarried(light.camera,camera,light.reach):0;
-   const lit=motion?.shown()??(relight&&carriedLight>0?relight.render(out):out);
+   carriedLight=light&&relight&&view?.carry!==undefined&&light.generation===view.carry?lightCarried(light.camera,camera,light.reach):0;
+   const lit=relight&&carriedLight>0?relight.render(out):out;
    near=!!view?.eyeLevel;showing=near&&focus?focus.render(lit):lit;
    toScreen();
   },
@@ -690,15 +632,12 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
    keptViewProj.value.multiplyMatrices(light.camera.projectionMatrix,light.camera.matrixWorldInverse);keptView.value.copy(light.camera.matrixWorldInverse);
    light.demodulated=demodulated;light.generation=generation;light.version=image.version;light.reach=meter&&Number.isFinite(meter.focus)?meter.focus:0;
   },
-  /** The moving trace's sample starts and ends (move-trace.ts). */
-  traceFrom:(width:number,height:number)=>motion?.start(width,height),
-  traceDone:(image:T.Texture)=>motion?.done(image),
   /** Whether the kept image can stand in for `camera`'s view: the same scene and sun, and a small move (carry.ts). */
   carries:(camera:T.Camera,generation:number)=>!!light&&light.generation===generation&&carryApplies(light.camera,camera),
   /** Shows the kept image moved into the current view; the live image where the move uncovered something. */
   carry:()=>{if(light)show(light.image.texture,1,light.demodulated,true);},
   reset:()=>{frames=0;kept?.reset();shafts?.reset();traced.colours?.dispose();traced.colours=undefined;},
-  dispose:()=>{graph.dispose();like?.dispose();motion?.dispose();separate?.dispose();traced.colours?.dispose();traced.quad.material.dispose();traced.ratio.material.dispose();if(light)for(const t of [light.image,light.depth,light.lit,light.ratio])t.dispose();relight?.quad.material.dispose();copy.material.dispose();depthCopy.material.dispose();kept?.dispose();meter?.dispose();focus?.dispose();shafts?.dispose();target.dispose();level?.dispose();levelled?.material.dispose();for(const t of settled)t.dispose();blend.material.dispose();shaded?.material.dispose();shade?.dispose();glow?.dispose();output.material.dispose();},
+  dispose:()=>{graph.dispose();like?.dispose();separate?.dispose();traced.colours?.dispose();traced.quad.material.dispose();traced.ratio.material.dispose();if(light)for(const t of [light.image,light.depth,light.lit,light.ratio])t.dispose();relight?.quad.material.dispose();copy.material.dispose();depthCopy.material.dispose();kept?.dispose();meter?.dispose();focus?.dispose();shafts?.dispose();target.dispose();level?.dispose();levelled?.material.dispose();for(const t of settled)t.dispose();blend.material.dispose();shaded?.material.dispose();shade?.dispose();glow?.dispose();output.material.dispose();},
  };
  return api satisfies Post;
 }
