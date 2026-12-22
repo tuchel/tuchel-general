@@ -49,6 +49,8 @@ assert.equal(fire.light,0);
 {const v=fs.readFileSync('lib/house-model/viewer.ts','utf8'),line=v.split('\n').find(l=>l.includes('fire.tick('));
  assert(line.includes('post?.ease(FIRE_AVERAGE)')&&!line.includes('redraw()'),'the fire eases the average');
  assert(/gathered=still&&jitter\?gathered%32\+1:0/.test(v));
+ const held=+v.match(/const FIRE_AVERAGE=(\d+);/)[1],sampled=+fs.readFileSync('lib/house-model/post.ts','utf8').match(/SAMPLED_FRAMES=(\d+);/)[1];
+ assert(held>=sampled&&held<=4,'the average is long enough to keep its samples and short enough for flames');
  for(const f of ['post','post-gpu'])assert(/ease:[^\n]*Math\.min\([a-z.]*frames,most\)/.test(fs.readFileSync(`lib/house-model/${f}.ts`,'utf8')),f);}
 // No moment brings a light of its own into the scene: three builds every lit shader again when the number of lights
 // changes, which held the page 8 to 10 s each time the fire was lit or put out (M3 Max).

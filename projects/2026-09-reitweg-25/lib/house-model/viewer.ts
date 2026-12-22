@@ -116,8 +116,9 @@ const SUN_SETTLE=150;
 /** A view is at rest once nothing has changed for this long (ms). */
 const REST=110;
 /** The resting picture is the average of this many frames while the fire burns: enough to smooth edges and shadows, few
- * enough that the flames move. */
-const FIRE_AVERAGE=7;
+ * enough that the flames stay flames (at 7 they blurred to a pale haze). Not under SAMPLED_FRAMES (post.ts), where the
+ * WebGL renderer would change its samples on every frame. */
+const FIRE_AVERAGE=3;
 /** How far (m) the walker goes from where a place starts before its caption is taken down. */
 const WANDER=1;
 const OVERVIEW_LABEL='Interactive 3D model of Reitweg 25. Drag to orbit, pinch or scroll to zoom, click or tap a place to walk from it. Arrow keys rotate, plus and minus zoom, Home resets.';
