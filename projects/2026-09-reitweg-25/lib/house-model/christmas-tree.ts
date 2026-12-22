@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {random} from './kit';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {passable} from './walk';
 
@@ -11,7 +12,7 @@ export const CHRISTMAS_TREE={at:[4.15,.16,8.62],height:2.2,radius:.52,skirt:.55,
 
 export function christmasTree(){
  const {height,radius,skirt,whorls}=CHRISTMAS_TREE;
- let state=20261224;const r=()=>{state=(state*1664525+1013904223)>>>0;return state/4294967296;};
+ const r=random(20261224);
  const painted=(g:T.BufferGeometry,colour:(p:T.Vector3)=>T.Color)=>{
   const flat=g.index?g.toNonIndexed():g,p=flat.attributes.position,colours=new Float32Array(p.count*3),v=new T.Vector3();
   for(let i=0;i<p.count;i++){const c=colour(v.fromBufferAttribute(p,i));colours.set([c.r,c.g,c.b],i*3);}

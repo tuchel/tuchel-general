@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {oldRandom,solid,type Material} from './kit';
 import {buildSolar} from './solar';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -31,8 +32,7 @@ const FLOOR=WG_FLOOR,FRAME=2.5,EDGE=2.65,FALL=Math.tan(3*Math.PI/180);
 const roofTop=(x:number,z:number)=>FLOOR+EDGE+FALL*Math.min(x-WG_WEST,z-WG_NORTH);
 /** The glass roof's lowest line, at its outer edges. */
 export const WG_GLASS_EDGE=FLOOR+EDGE;
-type MaterialFactory=(pale:string,natural?:string,roughness?:number)=>T.MeshStandardMaterial;
-export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,material:MaterialFactory,slate:T.Material){
+export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,material:Material,slate:T.Material){
  const groups={} as Record<RenovationId,T.Group>;
  for(const id of Object.keys(renovationState()) as RenovationId[]){const g=new T.Group();g.name='renovation-'+id;g.visible=false;(id==='front'||id==='garage'?site:ground).add(g);groups[id]=g;}
  const kitchenRoof=new T.Group();kitchenRoof.name='renovation-kitchen-roof';roofs.add(kitchenRoof);kitchenRoof.visible=false;
@@ -317,13 +317,12 @@ export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,mater
  // wall to the north, a desk against the hall wall, and a lounge chair with its ottoman at the east window under an arc
  // lamp. Plan points.
  const nook=groups.nook,ink=material('#3e4a59'),ochre=material('#c39a53'),rust=material('#9d5b41');
- const solid=(g:T.Object3D,geometry:T.BufferGeometry,mat:T.Material,x:number,y:number,z:number,sx:number,sy:number,sz:number)=>{const o=new T.Mesh(geometry,mat);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=o.receiveShadow=true;g.add(o);return o;};
  {const shelves=place(nook,...p(1124,533.8));shelves.name='nook-bookshelves';const w=3.82,d=.36,h=2.3,bays=4,levels=[.08,.44,.8,1.16,1.52,1.88];
   for(let i=0;i<=bays;i++)box(shelves,-w/2+.0175+i*(w-.035)/bays,0,0,.035,h,d,m.oak);
   box(shelves,0,h-.035,0,w,.035,d,m.oak);box(shelves,0,0,0,w,.08,d,m.oak);for(const y of levels.slice(1))box(shelves,0,y-.025,0,w,.025,d,m.oak);
   // Books as single spines of varied width, height and colour, in runs with the odd gap; one merged mesh per colour.
   // A fixed seed keeps every visit the same.
-  const colours=[rust,m.sage,m.linen,ink,ochre,m.white,m.clay],spines:T.BufferGeometry[][]=colours.map(()=>[]);let seed=11;const rand=()=>(seed=seed*16807%2147483647)/2147483647;
+  const colours=[rust,m.sage,m.linen,ink,ochre,m.white,m.clay],spines:T.BufferGeometry[][]=colours.map(()=>[]);const rand=oldRandom(11);
   for(let i=0;i<bays;i++)for(const y of levels){const bay=(w-.035)/bays;let x=-w/2+.05+i*bay;const end=x+bay-.07;
    while(x<end-.1){const run=Math.min(end-x,.1+rand()*.4);if(rand()>.18){const tall=.2+rand()*.07;for(let b=x;b<x+run-.02;){const t=Math.min(.02+rand()*.03,x+run-b),h=tall+rand()*.04-.02,deep=.19+rand()*.05;
     spines[Math.floor(rand()*colours.length)].push(new T.BoxGeometry(t-.003,h,deep).translate(b+t/2,y+h/2,.03+(.24-deep)/2));b+=t;}}x+=run+.012;}}

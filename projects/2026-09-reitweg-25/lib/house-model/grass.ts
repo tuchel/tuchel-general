@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {random} from './kit';
 import {MeshBVH} from 'three-mesh-bvh';
 import {materialsOf} from './shader-features';
 import {litAsLawn} from './meadow';
@@ -69,22 +70,22 @@ export function eyeLevelGrass(scene:T.Scene,surfaces:T.Mesh[]){
   const {bvh,lawn:onLawn,key}=indexed(),id=eye.toArray().join();
   const hitCache=visits.get(id);
   if(hitCache){place(hitCache.poses,hitCache.colors);return;}
-  let n=0,seed=Math.floor(eye.x*131+eye.z*17)>>>0;
-  const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+  let n=0;
+  const rand=random(Math.floor(eye.x*131+eye.z*17));
   for(const [inner,outer,density] of RINGS){
    const count=Math.round(Math.PI*(outer*outer-inner*inner)*density);
    for(let i=0;i<count&&n<capacity;i++){
     if(i%64===63)yield;
-    const r=Math.sqrt(inner*inner+random()*(outer*outer-inner*inner)),a=random()*Math.PI*2,x=eye.x+Math.cos(a)*r,z=eye.z+Math.sin(a)*r;
+    const r=Math.sqrt(inner*inner+rand()*(outer*outer-inner*inner)),a=rand()*Math.PI*2,x=eye.x+Math.cos(a)*r,z=eye.z+Math.sin(a)*r;
     ray.origin.set(x,eye.y+3,z);ray.direction.set(0,-1,0);
     const hit=bvh.raycastFirst(ray,T.DoubleSide,0,eye.y+8);
     // The pool's deck boards are one instanced mesh, which the index leaves out: the lawn runs on beneath them.
     if(!hit||!onLawn[hit.face!.a]||onPoolDeck(x,z))continue;
     // Thinning out over open soil and trodden edges, as the lawn's own surface does.
-    if(bareGround(x,z)>random())continue;
-    q.setFromAxisAngle(upAxis,random()*Math.PI*2);s.setScalar(.7+random()*.7);
+    if(bareGround(x,z)>rand())continue;
+    q.setFromAxisAngle(upAxis,rand()*Math.PI*2);s.setScalar(.7+rand()*.7);
     m.compose(point.set(x,hit.point.y+.002,z),q,s).toArray(matrices,n*16);
-    const shade=.8+random()*.4;color.setRGB(shade,shade,shade*.9).toArray(shades,n*3);n++;
+    const shade=.8+rand()*.4;color.setRGB(shade,shade,shade*.9).toArray(shades,n*3);n++;
    }
   }
   if(index?.key!==key)return;

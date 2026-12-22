@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {random} from './kit';
 import {pixels} from './alpine-terrain';
 import {persistent} from './downloads';
 import {buildTrees,type foliageMaterials,type TreeSpec} from './foliage';
@@ -71,14 +72,14 @@ export function openCountry(ground:(x:number)=>number,foliage:ReturnType<typeof 
    for(let j=0;j<n;j++)for(let i=0;i<n;i++){
     const v=j*n+i,x=line[i],z=line[j];position[v*3+1]=countryHeight(heights[stored(x,z)],x,z,ground);
    }
-   let seed=4177;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+   const rand=random(4177);
    const trees:[T.Matrix4,T.Color][][]=[[],[]],turn=new T.Quaternion(),up=new T.Vector3(0,1,0);
    for(let z=-WOODS.reach;z<WOODS.reach;z+=WOODS.spacing)for(let x=-WOODS.reach;x<WOODS.reach;x+=WOODS.spacing){
-    const tx=x+random()*7,tz=z+random()*7,kind=random(),size=random(),shade=random(),out=Math.max(Math.abs(tx),Math.abs(tz)),at=stored(tx,tz);
+    const tx=x+rand()*7,tz=z+rand()*7,kind=rand(),size=rand(),shade=rand(),out=Math.max(Math.abs(tx),Math.abs(tz)),at=stored(tx,tz);
     if(Math.hypot(tx,tz)<WOODS.near||Math.hypot(tx,tz)>WOODS.reach||heights[at+1]<105||kind>density)continue;
-    const broad=isSpruce(tx,tz,random())?0:1,tall=T.MathUtils.lerp(...(broad?WOODS.broadleaf:WOODS.spruce) as [number,number],size),wide=(broad?12:7.5)*(.8+.4*shade);
+    const broad=isSpruce(tx,tz,rand())?0:1,tall=T.MathUtils.lerp(...(broad?WOODS.broadleaf:WOODS.spruce) as [number,number],size),wide=(broad?12:7.5)*(.8+.4*shade);
     const foot=countryHeight(heights[at],tx,tz,ground)-WOODS.rooted*T.MathUtils.smoothstep(out,from,from+COUNTRY.ease);
-    trees[broad].push([new T.Matrix4().compose(new T.Vector3(tx,foot,tz),turn.setFromAxisAngle(up,random()*6.28),new T.Vector3(wide,tall,wide)),new T.Color(broad?'#2a3c1a':'#1d2d17').multiplyScalar(.75+.5*shade)]);
+    trees[broad].push([new T.Matrix4().compose(new T.Vector3(tx,foot,tz),turn.setFromAxisAngle(up,rand()*6.28),new T.Vector3(wide,tall,wide)),new T.Color(broad?'#2a3c1a':'#1d2d17').multiplyScalar(.75+.5*shade)]);
    }
    trees.forEach((list,broad)=>{
     const wood=new T.InstancedMesh(crown(!broad),new T.MeshPhysicalMaterial({vertexColors:true,roughness:1,specularIntensity:0}),list.length);wood.name=broad?'country-broadleaves':'country-spruces';wood.userData.dynamic=true;

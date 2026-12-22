@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {random} from './kit';
 import {buildHedge,shrubLeaves,type FoliageMaterials} from './foliage';
 import {sitePoint as s} from './site-data';
 import {ROSE_BEDS,ROSE_EDGING} from './front-garage';
@@ -47,15 +48,15 @@ export function buildFrontGarden(foliage?:FoliageMaterials){
  }
  // Perennials along both edges of the path: grey-lilac catmint and yellow-green lady's mantle clumps.
  const clump=mound(),colours=['#7f809c','#939f5c','#c9c5b6'],dummy=new T.Object3D(),tint=new T.Color();
- let seed=911;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+ const rand=random(911);
  const places:[number,number,number][]=[];
  for(let i=1;i<WELL_PATH.length;i++){
   const [ax,az]=s(...WELL_PATH[i-1]),[bx,bz]=s(...WELL_PATH[i]),len=Math.hypot(bx-ax,bz-az),tx=(bx-ax)/len,tz=(bz-az)/len;
-  for(let d=.2;d<len;d+=.32)for(const side of [-1,1]){const off=.72+random()*.35;places.push([ax+tx*(d+random()*.2)-tz*side*off,az+tz*(d+random()*.2)+tx*side*off,.1+random()*.1]);}
+  for(let d=.2;d<len;d+=.32)for(const side of [-1,1]){const off=.72+rand()*.35;places.push([ax+tx*(d+rand()*.2)-tz*side*off,az+tz*(d+rand()*.2)+tx*side*off,.1+rand()*.1]);}
  }
  colours.forEach((colour,k)=>{
   const mine=places.filter((_,i)=>(i%5<2?0:i%5<4?1:2)===k),mesh=new T.InstancedMesh(clump,new T.MeshStandardMaterial({color:colour,roughness:.95}),mine.length);
-  mine.forEach(([x,z,r],i)=>{dummy.position.set(x,r*.35,z);dummy.scale.set(r*1.4,r*.8,r*1.4);dummy.rotation.set(0,random()*Math.PI,0);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);const v=.85+random()*.25;mesh.setColorAt(i,tint.setRGB(v,v,v));});
+  mine.forEach(([x,z,r],i)=>{dummy.position.set(x,r*.35,z);dummy.scale.set(r*1.4,r*.8,r*1.4);dummy.rotation.set(0,rand()*Math.PI,0);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);const v=.85+rand()*.25;mesh.setColorAt(i,tint.setRGB(v,v,v));});
   mesh.castShadow=true;mesh.receiveShadow=true;mesh.name='well-garden-perennials';planting.add(mesh);
  });
  // Timber vegetable trough beyond the well, boarded like the ring of beds around it.
@@ -79,25 +80,25 @@ export function buildRoseGarden(foliage?:FoliageMaterials){
  edging.name='forecourt-rose-edging';group.add(edging);
  // Each bed piece runs from its outer edge (corners 0, 1) to the lawn side (corners 3, 2): rows a quarter and three
  // quarters of the way across, the roses 0.3 m in from the piece's ends.
- let seed=4177;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+ const rand=random(4177);
  const colours=['#8e1a2b','#cf6585','#f0c3ca','#f2e8d5','#e89c62'].map(c=>new T.Color(c)),places:[number,number,T.Color][]=[];let block=0;
  for(const [o0,o1,i1,i0] of ROSE_BEDS)for(const [row,f] of [[0,.27],[1,.73]] as const){
   const a=[o0[0]+(i0[0]-o0[0])*f,o0[1]+(i0[1]-o0[1])*f],b=[o1[0]+(i1[0]-o1[0])*f,o1[1]+(i1[1]-o1[1])*f],len=Math.hypot(b[0]-a[0],b[1]-a[1]);
-  for(let d=.3+row*.275;d<=len-.3;d+=.55){const t=d/len;places.push([a[0]+(b[0]-a[0])*t+(random()-.5)*.06,a[1]+(b[1]-a[1])*t+(random()-.5)*.06,colours[(block+Math.floor(d/2.2))%5]]);}
+  for(let d=.3+row*.275;d<=len-.3;d+=.55){const t=d/len;places.push([a[0]+(b[0]-a[0])*t+(rand()-.5)*.06,a[1]+(b[1]-a[1])*t+(rand()-.5)*.06,colours[(block+Math.floor(d/2.2))%5]]);}
   if(row)block+=2;
  }
  const bushes=new T.InstancedMesh(mound(),new T.MeshStandardMaterial({color:foliage?'#243a1b':'#3f5a2b',roughness:.9}),places.length),shapes:[number,number,number,number][]=[];
  const blooms=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),new T.MeshStandardMaterial({color:'#ffffff',roughness:.75}),places.length*12);
  const dummy=new T.Object3D(),tint=new T.Color();let k=0;
  places.forEach(([x,z,colour],i)=>{
-  const r=.27+random()*.07,h=.62+random()*.16;shapes.push([x,z,r,h]);
-  dummy.position.set(x,.02,z);dummy.rotation.set(0,random()*Math.PI*2,0);dummy.scale.set(r,h/1.12,r);dummy.updateMatrix();bushes.setMatrixAt(i,dummy.matrix);
-  const g=.85+random()*.25;bushes.setColorAt(i,tint.setRGB(g,g,g));
+  const r=.27+rand()*.07,h=.62+rand()*.16;shapes.push([x,z,r,h]);
+  dummy.position.set(x,.02,z);dummy.rotation.set(0,rand()*Math.PI*2,0);dummy.scale.set(r,h/1.12,r);dummy.updateMatrix();bushes.setMatrixAt(i,dummy.matrix);
+  const g=.85+rand()*.25;bushes.setColorAt(i,tint.setRGB(g,g,g));
   for(let j=0;j<12;j++){
-   const theta=random()*Math.PI*2,phi=(.25+random()*.6)*Math.PI/2;
+   const theta=rand()*Math.PI*2,phi=(.25+rand()*.6)*Math.PI/2;
    dummy.position.set(x+Math.cos(phi)*Math.cos(theta)*r*1.08,.03+Math.sin(phi)*h*1.02,z+Math.cos(phi)*Math.sin(theta)*r*1.08);
-   dummy.rotation.set(random(),random(),random());const size=.05+random()*.025;dummy.scale.set(size,size*.75,size);dummy.updateMatrix();blooms.setMatrixAt(k,dummy.matrix);
-   const l=.92+random()*.12;blooms.setColorAt(k++,tint.copy(colour).multiplyScalar(l));
+   dummy.rotation.set(rand(),rand(),rand());const size=.05+rand()*.025;dummy.scale.set(size,size*.75,size);dummy.updateMatrix();blooms.setMatrixAt(k,dummy.matrix);
+   const l=.92+rand()*.12;blooms.setColorAt(k++,tint.copy(colour).multiplyScalar(l));
   }
  });
  bushes.name='forecourt-roses';blooms.name='forecourt-rose-blooms';

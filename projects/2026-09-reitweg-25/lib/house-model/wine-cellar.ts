@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {random,solid,type Material} from './kit';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {planPoint as p} from './site-data';
 
@@ -16,8 +17,6 @@ export const WINE_CELLAR={floor:[844.3,463.3,910.7,665.7] as const,
  /** Floor top in the basement group (rectFloor's slab top). */
  floorY:-2.33};
 
-/** A small deterministic random sequence, so the bottles stand the same way in every build. */
-function random(seed:number){return ()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};}
 
 /** Herringbone clinker, 0.20 × 0.05 m, on a 0.566 m square tile: drawn in the pattern's own frame turned 45°. */
 function herringbone(){
@@ -59,18 +58,17 @@ function bottleParts(){
  return {glass,capsule,label};
 }
 
-export function wineCellar(basement:T.Group,material:(pale:string,natural?:string,roughness?:number)=>T.MeshStandardMaterial){
+export function wineCellar(basement:T.Group,material:Material){
  const cellar=new T.Group();cellar.name='wine-cellar';basement.add(cellar);
  const unit=new T.BoxGeometry(1,1,1);
- const add=(parent:T.Object3D,geo:T.BufferGeometry,mat:T.Material)=>{const o=new T.Mesh(geo,mat);o.castShadow=o.receiveShadow=true;parent.add(o);return o;};
- const box=(parent:T.Object3D,x:number,y:number,z:number,w:number,h:number,d:number,mat:T.Material)=>{const o=add(parent,unit,mat);o.position.set(x,y+h/2,z);o.scale.set(w,h,d);return o;};
+ const box=(parent:T.Object3D,x:number,y:number,z:number,w:number,h:number,d:number,mat:T.Material)=>{const o=solid(parent,unit,mat);o.position.set(x,y+h/2,z);o.scale.set(w,h,d);return o;};
 
  // Floor: the clinker herringbone over the whole room, a hair above the basement's stone.
  {const [x1,z1,x2,z2]=WINE_CELLAR.floor,a=p(x1,z1),b=p(x2,z2),{texture,tile}=herringbone();
   const geo=new T.PlaneGeometry(b[0]-a[0],b[1]-a[1]);geo.rotateX(-Math.PI/2);geo.translate((a[0]+b[0])/2,0,(a[1]+b[1])/2);
   const pos=geo.attributes.position,uv=geo.attributes.uv;for(let i=0;i<pos.count;i++)uv.setXY(i,pos.getZ(i)/tile,pos.getX(i)/tile);
   const floor=new T.MeshStandardMaterial({map:texture,color:texture?'#ffffff':'#5a332a',roughness:.9});
-  const o=add(cellar,geo,floor);o.position.y=WINE_CELLAR.floorY+.004;o.castShadow=false;o.name='wine-cellar-floor';}
+  const o=solid(cellar,geo,floor);o.position.y=WINE_CELLAR.floorY+.004;o.castShadow=false;o.name='wine-cellar-floor';}
 
  // The rack run in its own frame: x north along the wall from the south wall, z out from the wall, y up from the floor.
  const {south,length,bays,depth:D}=WINE_CELLAR.run,[wx]=p(WINE_CELLAR.floor[0],0),[,wz]=p(0,south);
@@ -141,7 +139,7 @@ export function wineCellar(basement:T.Group,material:(pale:string,natural?:strin
  const glass=new T.MeshStandardMaterial({color:'#0b0f0a',roughness:.3,metalness:0,envMapIntensity:.12});
  const labels=[material('#efe9da','#ece3cf',.85),material('#f6f4ee','#f4f1e8',.85),material('#e7d8c2','#dcc7a6',.85),material('#d9b7b0','#c98f87',.85)];
  const capsules=[new T.MeshStandardMaterial({color:'#6b1420',roughness:.35,metalness:.3}),new T.MeshStandardMaterial({color:'#151515',roughness:.4,metalness:.2}),new T.MeshStandardMaterial({color:'#4a1018',roughness:.35,metalness:.3})];
- const merged=(list:T.BufferGeometry[],mat:T.Material,name:string)=>{if(!list.length)return;const o=add(run.parent!,mergeGeometries(list),mat);o.name=name;o.position.copy(run.position);o.rotation.copy(run.rotation);};
+ const merged=(list:T.BufferGeometry[],mat:T.Material,name:string)=>{if(!list.length)return;const o=solid(run.parent!,mergeGeometries(list),mat);o.name=name;o.position.copy(run.position);o.rotation.copy(run.rotation);};
  merged(bottles.glass,glass,'wine-bottles');
  bottles.label.forEach((l,i)=>merged(l,labels[i],'wine-labels'));
  bottles.capsule.forEach((l,i)=>merged(l,capsules[i],'wine-capsules'));

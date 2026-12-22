@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {oldRandom,random} from './kit';
 import {indexExact} from './mesh-storage';
 import {roofSlopeWithOpenings,roofLining,type Skylight} from './roof-openings';
 import {architecturalDetails} from './architectural-details';
@@ -679,7 +680,7 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
   // the floor in front (owner photographs). Spines of varied width, height and colour; one merged mesh per colour; a
   // fixed seed keeps every visit the same.
   const colours=[material('#c3b5a5','#a35f49'),material('#b4bac4','#3b4a66'),material('#ece7da','#e9e2d0'),material('#ced0bd','#8e9a76'),material('#8a8f88','#2f3432'),material('#e3d6b8','#c39a53'),material('#d9c9c1','#9b3b35')];
-  const books=new T.Group();books.name='gallery-books';upper.add(books);const parts:T.BufferGeometry[][]=colours.map(()=>[]);let seed=29;const rand=()=>(seed=seed*16807%2147483647)/2147483647;
+  const books=new T.Group();books.name='gallery-books';upper.add(books);const parts:T.BufferGeometry[][]=colours.map(()=>[]);const rand=oldRandom(29);
   const rafters:number[]=[];roofs.getObjectByName('main-roof')?.traverse(o=>{if(o.name==='roof-rafter'&&o.position.x<0)rafters.push(o.position.z);});
   const [,from]=p(0,411),[,to]=p(0,664),slope=(8-2.95)/6.55;
   // Black twin spotlights hang from the west slope above the gallery's edge, in the bays between the rafters (owner
@@ -778,19 +779,19 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
    segment(parent,[x,fork-.04,z],[x+Math.cos(angle)*reach+lean(h)[0],h,z+Math.sin(angle)*reach+lean(h)[1]],width*(maple?.84:.69),m.trunk);
   }
   // Seeded, overlapping lobes give each crown an irregular, airy silhouette; a cherry's are its blossom.
-  let seed=t.seed;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+  const rand=random(t.seed);
   const foliage=new T.InstancedMesh(sphereGeo,kind==='cherry'?m.blossom:m.leaf,65);foliage.castShadow=true;foliage.receiveShadow=true;foliage.name='tree-crown';foliage.userData.gardenTree=[x,z,kind];const dummy=new T.Object3D();
   const hue=pine?new T.Color(.72,.85,.8):maple?new T.Color(1.03,.98,.75):new T.Color(1,1,1);
   for(let k=0;k<65;k++){
-   const angle=random()*Math.PI*2,vertical=random()*2-1,radial=Math.sqrt(1-vertical*vertical)*Math.sqrt(random());
+   const angle=rand()*Math.PI*2,vertical=rand()*2-1,radial=Math.sqrt(1-vertical*vertical)*Math.sqrt(rand());
    const shelf=maple?.16*Math.cos(angle+i)*radial:0;
    const y=height+r*(vertical*(pine?.43:maple?.39:.59)+shelf-.36);
    const reach=radial*r*(maple?.87:pine?.82-.21*vertical:.75);
    dummy.position.set(x+Math.cos(angle)*reach+lean(y)[0],y,z+Math.sin(angle)*reach*.94+lean(y)[1]);
-   const size=r*(.16+random()*.18);
-   dummy.scale.set(size*(.8+random()*.5),size*(.75+random()*.55)*(maple||pine?.64:1),size);
-   dummy.rotation.set(random()*.34,random()*Math.PI,random()*.32);dummy.updateMatrix();foliage.setMatrixAt(k,dummy.matrix);
-   const tint=new T.Color().setRGB(.88+random()*.12,.9+random()*.1,.86+random()*.14);
+   const size=r*(.16+rand()*.18);
+   dummy.scale.set(size*(.8+rand()*.5),size*(.75+rand()*.55)*(maple||pine?.64:1),size);
+   dummy.rotation.set(rand()*.34,rand()*Math.PI,rand()*.32);dummy.updateMatrix();foliage.setMatrixAt(k,dummy.matrix);
+   const tint=new T.Color().setRGB(.88+rand()*.12,.9+rand()*.1,.86+rand()*.14);
    foliage.setColorAt(k,tint.multiply(hue).multiplyScalar(1+.08*vertical));
   }
   parent.add(foliage);

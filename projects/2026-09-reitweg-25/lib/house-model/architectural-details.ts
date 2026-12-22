@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {kit} from './kit';
 import {planPoint as p} from './site-data';
 /** Photo-led finishes; construction dimensions are indicative. Never changes partitions. */
 export function architecturalDetails(ground:T.Group,ceilings:T.Group){
@@ -7,7 +8,7 @@ export function architecturalDetails(ground:T.Group,ceilings:T.Group){
  const skirting=new T.MeshStandardMaterial({color:'#8b785a',roughness:.4});skirting.userData.photo='stone';
  const linen=new T.MeshStandardMaterial({color:'#ded8c9',roughness:1,side:T.DoubleSide});linen.userData.photo='linen';linen.userData.curtain=true;
  const dark=new T.MeshStandardMaterial({color:'#252824',roughness:.42,metalness:.5});
- const box=(g:T.Object3D,x:number,y:number,z:number,w:number,h:number,d:number,mat:T.Material)=>{const mesh=new T.Mesh(new T.BoxGeometry(w,h,d),mat);mesh.position.set(x,y+h/2,z);mesh.castShadow=true;mesh.receiveShadow=true;g.add(mesh);return mesh;};
+ const {box}=kit();
  // Pleated curtains occupy the existing living-room window reveals (IMG_1462); the opened east façade has none.
  const curtains=new T.Group();curtains.name='living-room-linen-curtains';curtains.userData.replacedBy='east';group.add(curtains);
  for(const z of [5.02,7.67]){

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {random} from './kit';
 import {COVER} from './sky-links';
 import {SNOW,snowRoofs} from './snow';
 import {drawOver,fallingNodes,fallingQuads,held,type FallingGPU} from './falling';
@@ -31,8 +32,8 @@ function streaks(gpu:FallingGPU,u:any,sky?:Record<string,T.IUniform>){
  * over the finished image, behind whatever the scene's depth says is nearer. `sky`: the sky light's uniforms. */
 export function createRainfall(sky?:Record<string,T.IUniform>,gpu?:FallingGPU){
  const seeds=new Float32Array(RAINFALL.count*3),chance=new Float32Array(RAINFALL.count);
- let state=20260611;const random=()=>{state=(state*1664525+1013904223)>>>0;return state/4294967296;};
- for(let i=0;i<RAINFALL.count;i++){seeds.set([random(),random(),random()],i*3);chance[i]=random();}
+ const rand=random(20260611);
+ for(let i=0;i<RAINFALL.count;i++){seeds.set([rand(),rand(),rand()],i*3);chance[i]=rand();}
  const geometry=gpu?fallingQuads(seeds,chance):new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(seeds,3)).setAttribute('chance',new T.BufferAttribute(chance,1));
  const uniforms={uTime:held(gpu,0),uBox:held(gpu,new T.Vector3(...RAINFALL.box)),uMiddle:held(gpu,new T.Vector3()),uView:held(gpu,new T.Vector2(1,1)),uDepth:{value:null as T.Texture|null},uLight:held(gpu,new T.Color()),...snowRoofs,...sky};
  const material=gpu?streaks(gpu,uniforms,sky):new T.ShaderMaterial({uniforms,transparent:true,depthTest:false,depthWrite:false,toneMapped:false,defines:sky?{ROOFED:1}:{},

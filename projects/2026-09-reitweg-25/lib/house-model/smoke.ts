@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {random} from './kit';
 import {drawOver,held,type FallingGPU} from './falling';
 
 /** Smoke from the living room's chimney while snow lies (Extreme): the fire is lit. `puffs` soft discs rise from the
@@ -30,8 +31,8 @@ function puffs(gpu:FallingGPU,u:any,look:typeof SMOKE){
 export function createSmoke(mouth:T.Vector3,look:typeof SMOKE,gpu:FallingGPU){
  const quad=new T.PlaneGeometry(1,1),geometry=new T.InstancedBufferGeometry();
  geometry.index=quad.index;geometry.setAttribute('position',quad.getAttribute('position'));geometry.setAttribute('uv',quad.getAttribute('uv'));
- const seed=new Float32Array(look.puffs*2);let state=7919;const random=()=>{state=(state*1664525+1013904223)>>>0;return state/4294967296;};
- for(let i=0;i<look.puffs;i++)seed.set([(i+random())/look.puffs,random()],i*2);
+ const seed=new Float32Array(look.puffs*2);const rand=random(7919);
+ for(let i=0;i<look.puffs;i++)seed.set([(i+rand())/look.puffs,rand()],i*2);
  geometry.setAttribute('seed',new T.InstancedBufferAttribute(seed,2));geometry.instanceCount=look.puffs;
  const uniforms={uTime:held(gpu,0),uMouth:held(gpu,mouth.clone()),uView:{value:new T.Vector2(1,1)},uDepth:{value:null as T.Texture|null},uLight:held(gpu,new T.Color()),uAmount:held(gpu,1)};
  const material=puffs(gpu,uniforms,look);

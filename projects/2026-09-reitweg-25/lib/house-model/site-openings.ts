@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {kit} from './kit';
 import {passable} from './walk';
 import {planPoint as p,PLAN_SCALE} from './site-data';
 
@@ -28,19 +29,18 @@ export const groundOpenings=()=>[basementStairWell(),hallStairWell()];
 
 export function buildBasementStair(stone:T.Material,steel:T.Material,door:T.Material){
  const g=new T.Group();g.name='guest-basement-external-stair';g.position.set(top[0],0,top[1]);g.rotation.y=-Math.atan2(uz,ux);
- const geo=new T.BoxGeometry(1,1,1);
- const box=(u:number,y:number,v:number,w:number,h:number,d:number,mat:T.Material)=>{const o=new T.Mesh(geo,mat);o.position.set(u,y+h/2,v);o.scale.set(w,h,d);o.castShadow=true;o.receiveShadow=true;g.add(o);return o;};
+ const {box}=kit();
  const rise=-FLOOR/RISERS,tread=RUN/(RISERS-1);
- for(let i=0;i<RISERS-1;i++)box((i+.5)*tread,-(i+1)*rise-.3,0,tread+.01,.3,WIDTH,stone);
- box((RUN+length)/2+.05,FLOOR-.12,0,length-RUN+.1,.12,WIDTH,stone);
+ for(let i=0;i<RISERS-1;i++)box(g,(i+.5)*tread,-(i+1)*rise-.3,0,tread+.01,.3,WIDTH,stone);
+ box(g,(RUN+length)/2+.05,FLOOR-.12,0,length-RUN+.1,.12,WIDTH,stone);
  // Retaining walls on both sides and at the landing end; the north side is the basement wall.
- for(const v of [-1,1])box(length/2+.1,FLOOR-.15,v*(WIDTH/2+.1),length+.3,-FLOOR+.23,.2,stone);
- box(length+.15,FLOOR-.15,0,.2,-FLOOR+.23,WIDTH+.4,stone);
- passable(box(length-.85,FLOOR,-(WIDTH/2)+.015,.9,2.05,.03,door));
+ for(const v of [-1,1])box(g,length/2+.1,FLOOR-.15,v*(WIDTH/2+.1),length+.3,-FLOOR+.23,.2,stone);
+ box(g,length+.15,FLOOR-.15,0,.2,-FLOOR+.23,WIDTH+.4,stone);
+ passable(box(g,length-.85,FLOOR,-(WIDTH/2)+.015,.9,2.05,.03,door));
  // Guard rail along the open south edge and the landing end.
- for(let u=.1;u<=length+.1;u+=1.1)box(u,.08,WIDTH/2+.1,.04,.95,.04,steel);
- box(length/2+.1,1.01,WIDTH/2+.1,length+.05,.04,.05,steel);
- box(length+.15,1.01,0,.05,.04,WIDTH+.25,steel);box(length+.15,.08,0,.04,.95,.04,steel);
+ for(let u=.1;u<=length+.1;u+=1.1)box(g,u,.08,WIDTH/2+.1,.04,.95,.04,steel);
+ box(g,length/2+.1,1.01,WIDTH/2+.1,length+.05,.04,.05,steel);
+ box(g,length+.15,1.01,0,.05,.04,WIDTH+.25,steel);box(g,length+.15,.08,0,.04,.95,.04,steel);
  return g;
 }
 

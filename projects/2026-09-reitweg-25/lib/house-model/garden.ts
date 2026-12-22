@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {random} from './kit';
 import type {RenovationState} from './renovation-data';
 import {plotOutline} from './site-data';
 import {buildMeadow} from './meadow';
@@ -9,7 +10,7 @@ export function buildGarden(realistic=false){
  const mats:T.MeshStandardMaterial[]=[];
  const mat=(color:string)=>{const m=new T.MeshStandardMaterial({color,roughness:1,side:T.DoubleSide});mats.push(m);return m;};
  const grassMat=mat('#b2b793'),baseMat=mat('#bbc19e'),fountainMat=mat('#b2b793'),plumeMat=mat('#9a8e86');
- let seed=257;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+ const rand=random(257);
  const inside=(x:number,z:number,points:number[][])=>{let yes=false;for(let i=0,j=points.length-1;i<points.length;j=i++){const a=points[i],b=points[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])yes=!yes;}return yes;};
  // The tall meadow beyond the close-cut eastern lawn (meadow.ts).
  const field=buildMeadow(realistic);group.add(field.group);

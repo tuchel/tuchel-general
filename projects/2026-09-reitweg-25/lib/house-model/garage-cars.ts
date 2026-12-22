@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {solid} from './kit';
 import {MeshBVH} from 'three-mesh-bvh';
 import {planPoint} from './site-data';
 import {PARKED,type CarModels} from './car-models';
@@ -103,7 +104,6 @@ export const teslaModelY:CarSpec={
  },
 };
 
-function add(car:T.Group,geo:T.BufferGeometry,mat:T.Material){const o=new T.Mesh(geo,mat);o.castShadow=true;o.receiveShadow=true;car.add(o);return o;}
 /** Smooth y(x) through control points (centripetal Catmull–Rom), sampled densely. */
 function profile(points:Curve){
  const curve=new T.CatmullRomCurve3(points.map(([x,y])=>v3(x,y,0)),false,'centripetal'),samples=curve.getPoints(600).sort((a,b)=>a.x-b.x);
@@ -195,7 +195,7 @@ function detailer(car:T.Group,body:T.Mesh,m:Materials,s:CarSpec){
   for(let j=0;j<nv-1;j++)for(let i=0;i<nu-1;i++){const a=map[j*nu+i],b=map[j*nu+i+1],c=map[(j+1)*nu+i+1],d=map[(j+1)*nu+i];if(a<0||b<0||c<0||d<0)continue;tri(a,b,c);tri(a,c,d);}
   if(!index.length)return;
   const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setIndex(index);geo.computeVertexNormals();
-  const o=add(car,geo,mat);o.castShadow=false;return o;
+  const o=solid(car,geo,mat);o.castShadow=false;return o;
  };
  return {m,s,cast,skin,
   /** Horizontal rays converging on a point inside the car, sweeping around the nose (1) or tail (−1). */
@@ -215,21 +215,21 @@ function detailer(car:T.Group,body:T.Mesh,m:Materials,s:CarSpec){
   side:(x0:number,x1:number,h0:number,h1:number,sign:number):Probe=>(u,v)=>[v3(x0+(x1-x0)*u,h0+(h1-h0)*v,sign*3),v3(0,0,-sign)],
   headlamp:(h:Hit,radius:number)=>{
    const g=new T.Group();g.position.copy(h.point);g.quaternion.setFromUnitVectors(v3(0,1,0),h.normal);car.add(g);
-   add(g,new T.CylinderGeometry(radius,radius,.05,40),m.metal).position.y=-.012;
-   add(g,new T.CylinderGeometry(radius*.93,radius*.93,.05,40),m.trim).position.y=-.009;
-   for(const [a,b] of [[-1,-1],[-1,1],[1,-1],[1,1]])add(g,new T.BoxGeometry(radius*.52,.05,radius*.52),m.lamp).position.set(a*radius*.34,-.012,b*radius*.34);
+   solid(g,new T.CylinderGeometry(radius,radius,.05,40),m.metal).position.y=-.012;
+   solid(g,new T.CylinderGeometry(radius*.93,radius*.93,.05,40),m.trim).position.y=-.009;
+   for(const [a,b] of [[-1,-1],[-1,1],[1,-1],[1,1]])solid(g,new T.BoxGeometry(radius*.52,.05,radius*.52),m.lamp).position.set(a*radius*.34,-.012,b*radius*.34);
   },
   tailpipe:(x:number,y:number,z:number,radius:number)=>{
-   const pipe=add(car,new T.CylinderGeometry(radius,radius,.12,24,1,true),m.metal);pipe.rotation.z=Math.PI/2;pipe.position.set(x,y,z);
-   const bore=add(car,new T.CircleGeometry(radius*.85,24),m.dark);bore.rotation.y=-Math.PI/2;bore.position.set(x-.045,y,z);
+   const pipe=solid(car,new T.CylinderGeometry(radius,radius,.12,24,1,true),m.metal);pipe.rotation.z=Math.PI/2;pipe.position.set(x,y,z);
+   const bore=solid(car,new T.CircleGeometry(radius*.85,24),m.dark);bore.rotation.y=-Math.PI/2;bore.position.set(x-.045,y,z);
   },
   /** Door mirrors: a rounded housing on a short arm from the body side at (x, y). */
   mirror:(x:number,y:number,reach:number,tall:number,wide:number)=>{
    for(const k of [-1,1]){
     const h=cast(v3(x,y,k*3),v3(0,0,-k));if(!h)continue;
-    const housing=add(car,new T.SphereGeometry(1,24,16),m.paint);housing.scale.set(tall*.7,tall/2,wide/2);housing.position.set(x-.04,y+tall*.35,h.point.z+k*(reach+wide*.4));
-    const face=add(car,new T.SphereGeometry(1,24,16),m.trim);face.scale.set(.01,tall*.42,wide*.45);face.position.set(x-.04-tall*.66,y+tall*.35,housing.position.z);
-    const arm=add(car,new T.BoxGeometry(.06,.03,reach+.04),m.trim);arm.position.set(x,y+.02,h.point.z+k*(reach/2));
+    const housing=solid(car,new T.SphereGeometry(1,24,16),m.paint);housing.scale.set(tall*.7,tall/2,wide/2);housing.position.set(x-.04,y+tall*.35,h.point.z+k*(reach+wide*.4));
+    const face=solid(car,new T.SphereGeometry(1,24,16),m.trim);face.scale.set(.01,tall*.42,wide*.45);face.position.set(x-.04-tall*.66,y+tall*.35,housing.position.z);
+    const arm=solid(car,new T.BoxGeometry(.06,.03,reach+.04),m.trim);arm.position.set(x,y+.02,h.point.z+k*(reach/2));
    }
   },
  };
@@ -256,13 +256,13 @@ function wheelFace(r:number,w:WheelStyle){
 /** Tyre with rounded shoulders, dark barrel, brake disc and caliper, and the spoked face. Axis along z, face at +z. */
 function wheel(a:Axle,m:Materials,style:WheelStyle){
  const g=new T.Group(),R=a.radius,W=a.tyre,r=a.rim,zAxis=(geo:T.BufferGeometry)=>geo.rotateX(Math.PI/2);
- add(g,zAxis(new T.LatheGeometry([[r,-W/2+.012],[R-.02,-W/2],[R-.005,-W/2+.028],[R,-W/2+.06],[R,W/2-.06],[R-.005,W/2-.028],[R-.02,W/2],[r,W/2-.012]].map(([x,y])=>new T.Vector2(x,y)),56)),m.tyre);
- add(g,zAxis(new T.CylinderGeometry(r,r,W*.9,40,1,true)),m.under);
- add(g,zAxis(new T.CylinderGeometry(r*.8,r*.8,.028,40)),m.disc).position.z=W/2-.125;
- const caliper=add(g,new T.BoxGeometry(.075,.17,.075),m.caliper);const angle=Math.PI*.8;caliper.position.set(Math.cos(angle)*r*.72,Math.sin(angle)*r*.72,W/2-.118);caliper.rotation.z=angle;
- const face=add(g,wheelFace(r,style),m.rim);face.position.z=W/2-.075;
- const lip=add(g,new T.TorusGeometry(r*.975,.009,8,56),m.rim);lip.position.z=W/2-.05;
- const centre=add(g,zAxis(new T.CylinderGeometry(r*.16,r*.18,.035,style.hub==='nut'?6:32)),style.hub==='nut'?m.metal:m.rim);centre.position.z=W/2-.045;
+ solid(g,zAxis(new T.LatheGeometry([[r,-W/2+.012],[R-.02,-W/2],[R-.005,-W/2+.028],[R,-W/2+.06],[R,W/2-.06],[R-.005,W/2-.028],[R-.02,W/2],[r,W/2-.012]].map(([x,y])=>new T.Vector2(x,y)),56)),m.tyre);
+ solid(g,zAxis(new T.CylinderGeometry(r,r,W*.9,40,1,true)),m.under);
+ solid(g,zAxis(new T.CylinderGeometry(r*.8,r*.8,.028,40)),m.disc).position.z=W/2-.125;
+ const caliper=solid(g,new T.BoxGeometry(.075,.17,.075),m.caliper);const angle=Math.PI*.8;caliper.position.set(Math.cos(angle)*r*.72,Math.sin(angle)*r*.72,W/2-.118);caliper.rotation.z=angle;
+ const face=solid(g,wheelFace(r,style),m.rim);face.position.z=W/2-.075;
+ const lip=solid(g,new T.TorusGeometry(r*.975,.009,8,56),m.rim);lip.position.z=W/2-.05;
+ const centre=solid(g,zAxis(new T.CylinderGeometry(r*.16,r*.18,.035,style.hub==='nut'?6:32)),style.hub==='nut'?m.metal:m.rim);centre.position.z=W/2-.045;
  return g;
 }
 

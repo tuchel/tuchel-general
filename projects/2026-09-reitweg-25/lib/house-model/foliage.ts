@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {random} from './kit';
 import {indexExact} from './mesh-storage';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {addShaderFeature,after,type NodeSlots} from './shader-features';
@@ -22,7 +23,6 @@ const REF:Record<TreeKind,[number,number]>={broadleaf:[REF_H,REF_R],maple:[REF_H
 const isStand=(kind:TreeKind):kind is StandKind|'mugo'=>kind==='woodland'||kind==='birch'||kind==='spruce'||kind==='mugo';
 /** Crown style: modelled leaves shared per archetype (leaves) or a solid shaded core under a leaf-card shell (hybrid). */
 export type TreeStyle='leaves'|'hybrid';
-function random(seed:number){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
 
 /** The solid crown a leafy tree shows from afar: `CROWN.leaf` clusters of leaves (metres at an archetype's reference size)
  * drawn into its colour, each its own shade with a dark gap round it, instead of smooth balls. Clusters finer than a

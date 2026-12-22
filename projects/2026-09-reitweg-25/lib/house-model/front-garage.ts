@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {solid,type Material} from './kit';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {sitePoint as s,guestRoofFrame,GUEST_ROOF} from './site-data';
 import {timberBoards} from './front-wall';
@@ -102,20 +103,18 @@ export const [ROSE_BEDS,ROSE_EDGING]=(()=>{
  return [beds,edging] as const;
 })();
 
-type MaterialFactory=(pale:string,natural?:string,roughness?:number)=>T.MeshStandardMaterial;
-export function buildFrontGarage(material:MaterialFactory){
+export function buildFrontGarage(material:Material){
  const group=new T.Group();group.name='front-garage';
  const roof=new T.Group();roof.name='front-garage-roof';
  const clad=material('#e4e0d5','#6e5946'),doorWood=material('#a6a397','#493c31'),slate=material('#c3c4bc','#4d5453'),trim=material('#999d92','#3c443f'),slab=material('#d6d3c9','#b1afa4');
  clad.userData.photo='cladding';doorWood.userData.photo='cladding';slate.userData.photo='roof';slab.userData.photo='stone';
  const unit=new T.BoxGeometry(1,1,1);
- const mesh=(parent:T.Object3D,geometry:T.BufferGeometry,mat:T.Material)=>{const o=new T.Mesh(geometry,mat);o.castShadow=o.receiveShadow=true;parent.add(o);return o;};
  // A box from (m0, y0, v0) to (m1, y1, v1) in the lane frame.
- const box=(parent:T.Object3D,m0:number,m1:number,y0:number,y1:number,v0:number,v1:number,mat:T.Material)=>{const o=mesh(parent,unit,mat);o.position.set((m0+m1)/2,(y0+y1)/2,(v0+v1)/2);o.scale.set(m1-m0,y1-y0,v1-v0);return o;};
+ const box=(parent:T.Object3D,m0:number,m1:number,y0:number,y1:number,v0:number,v1:number,mat:T.Material)=>{const o=solid(parent,unit,mat);o.position.set((m0+m1)/2,(y0+y1)/2,(v0+v1)/2);o.scale.set(m1-m0,y1-y0,v1-v0);return o;};
  // A wall across the lane frame (in the m–height plane) from `v0` to `v1`, its outline in (m, height).
- const across=(parent:T.Object3D,outline:number[][],v0:number,v1:number,mat:T.Material)=>{const geo=new T.ExtrudeGeometry(new T.Shape(outline.map(([m,y])=>new T.Vector2(m,y))),{depth:v1-v0,bevelEnabled:false});const o=mesh(parent,geo,mat);o.position.z=v0;return o;};
+ const across=(parent:T.Object3D,outline:number[][],v0:number,v1:number,mat:T.Material)=>{const geo=new T.ExtrudeGeometry(new T.Shape(outline.map(([m,y])=>new T.Vector2(m,y))),{depth:v1-v0,bevelEnabled:false});const o=solid(parent,geo,mat);o.position.z=v0;return o;};
  // A wall along the lane frame (in the v–height plane) from `m0` to `m1`, its outline in (v, height).
- const along=(parent:T.Object3D,outline:number[][],m0:number,m1:number,mat:T.Material)=>{const geo=new T.ExtrudeGeometry(new T.Shape(outline.map(([v,y])=>new T.Vector2(v,y))),{depth:m1-m0,bevelEnabled:false}).rotateY(-Math.PI/2);const o=mesh(parent,geo,mat);o.position.x=m1;return o;};
+ const along=(parent:T.Object3D,outline:number[][],m0:number,m1:number,mat:T.Material)=>{const geo=new T.ExtrudeGeometry(new T.Shape(outline.map(([v,y])=>new T.Vector2(v,y))),{depth:m1-m0,bevelEnabled:false}).rotateY(-Math.PI/2);const o=solid(parent,geo,mat);o.position.x=m1;return o;};
  const frame=(parent:T.Object3D)=>{const f=new T.Group();f.position.set(S[0],0,S[1]);f.rotation.y=Math.atan2(-INWARD[1],INWARD[0]);parent.add(f);return f;};
  const lane=frame(group),over=frame(roof);
 
@@ -131,7 +130,7 @@ export function buildFrontGarage(material:MaterialFactory){
   box(door,a+.02,b-.02,.02,head-.02,v0+.08,v0+.13,doorWood);
   // Vertical boarding: shallow battens over the leaf, as on the guest wing's garage doors.
   const parts:T.BufferGeometry[]=[];for(let m=a+.16;m<b-.1;m+=.19)parts.push(new T.BoxGeometry(.03,head-.12,.015).translate(m,head/2,v0+.072));
-  mesh(door,mergeGeometries(parts)!,doorWood);parts.forEach(part=>part.dispose());
+  solid(door,mergeGeometries(parts)!,doorWood);parts.forEach(part=>part.dispose());
   box(door,b-.32,b-.18,1,1.04,v0+.05,v0+.07,trim);
   for(const [p,q] of [[a-.05,a],[b,b+.05]])box(lane,p,q,0,head+.05,v0-.02,v0+.02,trim);box(lane,a-.05,b+.05,head,head+.05,v0-.02,v0+.02,trim);}
 
@@ -167,7 +166,7 @@ export function buildFrontGarage(material:MaterialFactory){
  colours.forEach(([pale,natural],i)=>{const bin=new T.Group();bin.name='wheelie-bin';lane.add(bin);const body=material(pale,natural,.6);
   const v=room.v0+.04+.6*i+.29;bin.position.set(room.m0+.12+.45,.06,v);
   box(bin,-.36,.36,.05,1,-.29,.29,body);box(bin,-.4,.37,1,1.07,-.3,.3,body);box(bin,-.42,-.37,.85,.9,-.22,.22,body);
-  for(const z of [-.24,.24]){const w=mesh(bin,new T.CylinderGeometry(.1,.1,.05,16).rotateX(Math.PI/2),wheel);w.position.set(-.34,.1,z);}});
+  for(const z of [-.24,.24]){const w=solid(bin,new T.CylinderGeometry(.1,.1,.05,16).rotateX(Math.PI/2),wheel);w.position.set(-.34,.1,z);}});
 
  // The fence: the arrival wall's slats on the road line across the notch, 1.2 m tall to the top of its cap, the most the
  // local ordinance allows for a front fence, with a sliding drive gate 4 m wide and a pedestrian gate beside a letterbox

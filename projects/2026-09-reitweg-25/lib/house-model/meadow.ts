@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {random} from './kit';
 import {addShaderFeature,after} from './shader-features';
 import {plotOutline} from './site-data';
 import {meadowClear} from './east-garden';
@@ -84,7 +85,7 @@ export const IN_FLOWER=[125,268] as const;
 
 export function buildMeadow(realistic:boolean){
  const group=new T.Group();group.name='tall-meadow';
- let seed=9241;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+ const rand=random(9241);
  const places:{x:number;z:number;depth:number;ripe:number;tall:number}[]=[];
  for(let gx=10;gx<56;gx+=MEADOW.each)for(let gz=-14;gz<32;gz+=MEADOW.each){
   const x=gx+rand()*MEADOW.each,z=gz+rand()*MEADOW.each,depth=meadowDepth(x,z);if(depth<=0)continue;

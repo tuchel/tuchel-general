@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {random} from './kit';
 import {plotOutline} from './site-data';
 import {drift,litAsLawn,GRASS_SHEEN} from './meadow';
 
@@ -77,7 +78,7 @@ export function buildGroundWear(features:readonly GroundFeature[]){
   const p=[[ox-sx,0,oz-sz],[ox+sx,0,oz+sz],[ox+dx*lean*.35+sx*.8,h*.6,oz+dz*lean*.35+sz*.8],[ox+dx*lean*.35-sx*.8,h*.6,oz+dz*lean*.35-sz*.8],[ox+dx*lean*1.4,h,oz+dz*lean*1.4]];
   for(const k of [0,1,2,0,2,3,3,2,4]){position.push(...p[k]);normal.push(0,1,0);const c=k<2?foot:leaf;color.push(c.r,c.g,c.b);}}
  const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute(position,3));geometry.setAttribute('normal',new T.Float32BufferAttribute(normal,3));geometry.setAttribute('color',new T.Float32BufferAttribute(color,3));
- let seed=8117;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+ const rand=random(8117);
  const spots:{x:number;z:number;long:number}[]=[],step=.15;
  for(let gx=MAP.x;gx<MAP.x+MAP.w;gx+=step)for(let gz=MAP.z;gz<MAP.z+MAP.d;gz+=step){
   const x=gx+rand()*step,z=gz+rand()*step,roll=rand(),long=at(x,z,2);
