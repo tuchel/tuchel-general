@@ -14,9 +14,8 @@ import {PHOTO_LIMIT} from '@/lib/house-model/photo-size';
 
 export const floors:{id:Level;label:string;short:string}[]=[{id:'exterior',label:'Whole house',short:'House'},{id:'ground',label:'Ground floor',short:'Ground'},{id:'upper',label:'Upper floor',short:'Upper'},{id:'basement',label:'Basement',short:'Basement'}];
 export type ViewKey=Viewpoint|Place|`room:${string}`;
-/** Built but hidden for now: the reference photographs in captions and the room and floor shortcuts above the Views
- * map. Set either to true to show it again. */
-export const SHOWN={referencePhotos:false,roomShortcuts:false};
+/** Built but hidden for now: the room and floor shortcuts above the Views map. Set to true to show them again. */
+export const SHOWN={roomShortcuts:false};
 
 export function ViewsPanel({level,view,onView}:{level:Level;view:ViewKey|null;onView:(v:ViewKey)=>void}){
  const rooms=interiorRooms.filter(r=>r.level===level),whole=level==='exterior';

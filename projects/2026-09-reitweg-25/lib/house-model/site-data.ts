@@ -151,11 +151,9 @@ export const sourceNotes = [
  'Renovations are independently switchable spatial concepts, using the selected portal briefs. The kitchen follows the confirmed A+B+C outline with one uniform plan registration. New roof form, supports, terrace extent and boundary height are illustrative and need an architect’s measured design. Cutaway walls are lowered to make rooms readable.'
 ];
 
+/** The house photographs the public site carries: no others (build/published-assets.ts). */
 export const photoChecks = [
  {file:'IMG_1627.jpg',label:'Existing roadside wall & gates'},
- {file:'DC2E6390-D8F3-4212-A5DB-8EB9AE083A93_1_105_c.jpg',label:'Two timber garage doors'},
- {file:'F92D9025-5B99-4FAF-9BAE-ECC47E3D555A_1_105_c.jpg',label:'Guest gable & entrance glazing'},
- {file:'9C75DDCD-4380-4B8B-A1FD-F1CD30EE9836_1_105_c.jpg',label:'Windows beside the chimney'},
  {file:'IMG_1403.jpg',label:'East façade & roof windows'},
  {file:'D49F9E4C-E7C1-48A1-8F18-B41D1EB45792_1_105_c.jpg',label:'Meadow beside the mown lawn'},
  {file:'7DEB0B61-9B56-4D64-87F0-E9750E13ACD8_1_105_c.jpg',label:'Tall grasses & scattered flowers'},
