@@ -4,14 +4,14 @@ import {ArrowUpRight,Check,X} from 'lucide-react';
 import {changeMenu,renovationState,rowOn,rowPicked,rowToggled,rowVersion,rowsOn,type ChangeRow,type RenovationId,type RenovationState} from '@/lib/house-model/renovation-data';
 type Props={value:RenovationState;onChange:(value:RenovationState)=>void;onFocus:(id:RenovationId)=>void;ready:boolean};
 const shownVersion=(value:RenovationState,row:ChangeRow)=>rowVersion(value,row)??row.versions?.[0].id??row.id;
-/** One list in four parts. A plan switched on is flown to, and the list gives way to a strip (PlanStrip) so the house
+/** One list in three parts. A plan switched on is flown to, and the list gives way to a strip (PlanStrip) so the house
  * is in sight; one that is on can be looked at again or switched off here. */
 export default function RenovationControls({value,onChange,onFocus,ready}:Props){
  const count=rowsOn(value);
  return <div className="renovation-controls">
-  <div className="model-label"><span>{count===0?'The house as it is':count===1?'1 plan on':`${count} plans on`}</span>{count>0&&<button className="model-link" disabled={!ready} onClick={()=>onChange(renovationState())}>Turn all off</button>}</div>
+  {count>0&&<div className="model-label plan-count"><span>{count===1?'1 plan on':`${count} plans on`}</span><button className="model-link" disabled={!ready} onClick={()=>onChange(renovationState())}>Turn all off</button></div>}
   {changeMenu.map(part=><section key={part.title} aria-label={part.title}>
-   {part.rows[0].title!==part.title&&<h3>{part.title}</h3>}
+   <h3>{part.title}</h3>
    {part.rows.map(row=>{const on=rowOn(value,row);return <div key={row.id} className="plan-row" data-on={on||undefined}>
     <button aria-pressed={on} disabled={!ready} onClick={()=>{if(on)onChange(rowToggled(value,row));else onFocus(shownVersion(value,row));}}><i aria-hidden>{on&&<Check size={13} strokeWidth={3}/>}</i>{row.title}</button>
     {on&&<button className="plan-look" aria-label={`Show ${row.title}`} disabled={!ready} onClick={()=>onFocus(shownVersion(value,row))}>Show<ArrowUpRight size={15} aria-hidden/></button>}
