@@ -6,21 +6,20 @@ import {drawnIn} from './far-banks';
 import {farTreeMaterial,farTreeMesh,farTreeTint,type FarTreeSheet} from './far-trees';
 import {shedOn} from './foliage';
 import {isSpruce} from './open-country';
+import {BERNRIED,bernried,builtOn} from './bernried';
 
 /** What stands on the land round the house and across the lake: the churches of Bernried, Seeshaupt and Holzhausen,
- * the villages' houses and the woods beyond the country's own (scripts/panorama/9-far-shore.py). Everything stands at its
+ * the villages' houses, Bernried's in more detail (bernried.ts), and the woods beyond the country's own (scripts/panorama/9-far-shore.py). Everything stands at its
  * mapped place and true size; beyond 1.8 km it is drawn in with the panorama (far-banks.ts). */
 export type Church={name:string;/** Middle of the tower in plan and the ground there (m from the house). */at:[number,number];ground:number;/** How the church is turned: the tower's sides, radians. */turn:number;
  /** Side and height of the square shaft; across the flats and height of the eight-sided storey on it; width and height of the onion, then of its ball and cross. Heights are read off photographs against the mapped outlines (notes/far-shore.md). */
  shaft:[number,number];belfry:[number,number];onion:[number,number];cross:number;
  colors:{wall:string;trim:string;cap:string;roof:string};clock:boolean;
- /** Buildings with a ridge: from, to, width, eaves, ridge (m), and whether plain (the monastery's wings). */
- naves:[number,number,number,number,number,number,number,boolean?][]};
+ /** Buildings with a ridge: from, to, width, eaves, ridge (m). Bernried's are the survey's (bernried.ts). */
+ naves:[number,number,number,number,number,number,number][]};
 export const CHURCHES:Church[]=[
- {name:'St. Martin, Bernried',at:[152,-710],ground:-28,turn:.4,shaft:[8.5,23],belfry:[7.4,11.5],onion:[9,8.5],cross:2.5,colors:{wall:'#d6ab55',trim:'#ece6d8',cap:'#24282b',roof:'#653a2c'},clock:true,
-  naves:[[155,-705,188,-719,15,13,22],[163,-697,178,-664,14,11,16.5,true],[176,-656,215,-674,16,11,17,true],[187,-725,206,-684,10.5,11,15.5,true]]},
- {name:'Mariä Himmelfahrt, Bernried',at:[107.6,-618.6],ground:-28,turn:.69,shaft:[3.7,16],belfry:[3.4,4.4],onion:[4.2,5.6],cross:1.6,colors:{wall:'#d9d6cc',trim:'#c9c5b9',cap:'#5d5b54',roof:'#77432b'},clock:false,
-  naves:[[106.8,-617.8,122,-631.5,10,7.5,14.5]]},
+ {name:'St. Martin, Bernried',at:[151.6,-712.8],ground:-31.6,turn:.4,shaft:[8.5,26],belfry:[7.4,9.9],onion:[9,10.7],cross:2.5,colors:{wall:'#d6ab55',trim:'#ece6d8',cap:'#24282b',roof:'#653a2c'},clock:true,naves:[]},
+ {name:'Mariä Himmelfahrt, Bernried',at:[107.7,-620.4],ground:-27,turn:.69,shaft:[3.7,13.7],belfry:[3.4,5.3],onion:[4.2,4.2],cross:1.6,colors:{wall:'#d9d6cc',trim:'#c9c5b9',cap:'#5d5b54',roof:'#77432b'},clock:false,naves:[]},
  {name:'St. Michael, Seeshaupt',at:[1334,3777],ground:-31.3,turn:.14,shaft:[7,17],belfry:[6.2,11],onion:[7.6,6.2],cross:2.6,colors:{wall:'#e4e3de',trim:'#d3d2cc',cap:'#4f7a68',roof:'#8f4a30'},clock:true,
   naves:[[1301,3779,1338,3783,12.5,9.5,16.5]]},
  {name:'St. Johann Baptist und Georg, Holzhausen',at:[3576,-2419],ground:28,turn:.17,shaft:[6.4,20],belfry:[6.1,2.5],onion:[7.2,7.2],cross:2.6,colors:{wall:'#e7e5df',trim:'#d6d3ca',cap:'#6c6a64',roof:'#8a4a32'},clock:false,
@@ -60,9 +59,9 @@ export function church(c:Church){
  const top=tall+rise;
  parts.push([new T.LatheGeometry(ONION.map(([w,h])=>new T.Vector2(w*wide,top+h*high)),16),CAP],[new T.SphereGeometry(.42,8,6).translate(0,top+high+.2,0),GOLD],[box(.16,c.cross,.16,0,top+high+c.cross/2,0),GOLD],[box(c.cross*.42,.16,.16,0,top+high+c.cross*.68,0),GOLD]);
  const tower=tinted(parts).rotateY(c.turn).translate(c.at[0],c.ground,c.at[1]);
- return mergeGeometries([tower,...c.naves.map(([ax,az,bx,bz,width,eave,ridge,plain])=>{
+ return mergeGeometries([tower,...c.naves.map(([ax,az,bx,bz,width,eave,ridge])=>{
   const [walls,cover]=house(Math.hypot(bx-ax,bz-az),width,eave,ridge,.5);
-  return tinted([[walls,plain?new T.Color('#ddd3b0'):W],[cover,ROOF]]).rotateY(-Math.atan2(bz-az,bx-ax)).translate((ax+bx)/2,c.ground,(az+bz)/2);})])!;
+  return tinted([[walls,W],[cover,ROOF]]).rotateY(-Math.atan2(bz-az,bx-ax)).translate((ax+bx)/2,c.ground,(az+bz)/2);})])!;
 }
 
 const numbers=(name:string)=>persistent(async()=>{const answer=await fetch(name);if(!answer.ok)throw new Error(`${name}: ${answer.status}`);return new Int16Array(await answer.arrayBuffer());});
@@ -89,14 +88,15 @@ export function farShore(sheet?:FarTreeSheet,holds:(x:number,z:number)=>boolean=
  return {
   group,
   season:(d:number)=>{day=d;dress(d);},
-  load:async()=>{
-   const [houses,woods]=await Promise.all([numbers('/assets/alps/far-houses.bin'),sheet&&numbers('/assets/alps/far-woods.bin')]);
+  /** `at`: the ground as it is drawn. */
+  load:async(at:(x:number,z:number)=>number)=>{
+   const [houses,woods,town]=await Promise.all([numbers('/assets/alps/far-houses.bin'),sheet&&numbers('/assets/alps/far-woods.bin'),bernried(at)]);
    const plain=new T.MeshPhysicalMaterial({vertexColors:true,roughness:1,specularIntensity:.3,/** Its haze is its own. */fog:false});drawnIn(plain);
-   add(new T.Mesh(mergeGeometries(CHURCHES.map(church))!,plain),'far-churches');add(new T.Mesh(village(houses),plain),'far-villages');
+   add(new T.Mesh(mergeGeometries(CHURCHES.map(church))!,plain),'far-churches');add(new T.Mesh(village(houses),plain),'far-villages');for(const mesh of town(plain))add(mesh,mesh.name);
    if(!sheet||!woods)return;
    const material=farTreeMaterial(sheet);material.fog=false;drawnIn(material);
    const lists:[number,number,number,number][][]=[[],[]];
-   for(let i=0;i<woods.length;i+=4){const x=woods[i]/2,z=woods[i+1]/2;if(!holds(x,z))lists[isSpruce(x,z,(i*.381966)%1)?0:1].push([x,woods[i+2]/50,z,woods[i+3]/10]);}
+   for(let i=0;i<woods.length;i+=4){const x=woods[i]/2,z=woods[i+1]/2;if(!holds(x,z)&&!builtOn(x,z)){const y=woods[i+2]/50;lists[isSpruce(x,z,(i*.381966)%1)?0:1].push([x,Math.hypot(x,z)<BERNRIED.reach?Math.min(y,at(x,z)):y,z,woods[i+3]/10]);}}
    const tint=new T.Color(),kinds=lists.map((list,broad)=>{
     const far=farTreeMesh(broad?'woodland':'spruce',list.length,material);far.mesh.geometry.instanceCount=list.length;
     // Farther trees stand for more of the wood and are as much wider.
