@@ -501,7 +501,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   const v=viewpoints[key],narrow=host.getBoundingClientRect().width<768;
   const position=new T.Vector3(...(key==='courtyard'&&narrow&&!realistic?[9,43,61] as const:v.position)),target=new T.Vector3(...(key==='courtyard'&&narrow&&!realistic?[-10,1,8] as const:v.target));
   if(level==='basement')target.y=-2;
-  return {target,direction:position.sub(target),span:v.span,exterior:level==='exterior',reach:'reach' in v?v.reach:undefined};
+  return {target,direction:position.sub(target),span:v.span,exterior:level==='exterior',reach:'reach' in v?v.reach:undefined,fov:'fov' in v?v.fov:undefined};
  };
  const leaveEyeLevel=()=>{if(!place)return;place=undefined;if(woods)woods.visible=false;fromAbove(level==='exterior');pressed.clear();Object.assign(walkInput,{forward:0,strafe:0,run:false});lookRate.x=lookRate.y=0;room=roomTarget=1;lighting?.setRoom(1);if(grass){grass.hide();live?.invalidate();}fitShadowToView();};
  const standAt=(id:Place|'inspection',p:{position:number[];target:number[]})=>{
@@ -823,7 +823,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    await breath();
   }
  };
- size();view('courtyard',true);void prepareOverview();
+ size();view('alps',true);void prepareOverview();
  // The first view's shaders compile before its first frame, in the background and side by side where the browser allows:
  // drawn cold, each would compile in turn inside that frame and hold the page for all of them. The sky light is set
  // first and the trees in view picked, so that what compiles is what the frame draws.

@@ -17,7 +17,7 @@ export const CLOUDS={base:1400,top:2600,coverage:.36,extinction:.045,wind:[7.4,-
   * frames, so dragging the time of day stays smooth. */
  sky:{width:4096,height:1024,band:64,perFrame:4},shadow:{size:512,span:3000},
  /** Where the cloud field starts: the house sits in sunshine. */
- start:[1500,2000] as const};
+ start:[0,2000] as const};
 
 const NOISE=`
 float hash3(vec3 p){p=fract(p*0.3183099+0.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}

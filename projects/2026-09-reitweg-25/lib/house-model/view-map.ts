@@ -52,4 +52,4 @@ export function mapMarkers(sheet:Sheet,withOverviews:boolean):MapMarker[]{
  return [...eye,...air];
 }
 /** The map a view belongs on, so the panel opens where the current view is. */
-export const sheetOf=(id:string):Sheet|undefined=>id in placeSheets?placeSheets[id as Place][0]:id in overviews||wholeViews.includes(id as Viewpoint)?'grounds':undefined;
+export const sheetOf=(id:string):Sheet|undefined=>id in placeSheets?placeSheets[id as Place][0]:id in overviews||id==='alps'||wholeViews.includes(id as Viewpoint)?'grounds':undefined;

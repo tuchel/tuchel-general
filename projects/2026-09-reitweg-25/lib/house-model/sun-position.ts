@@ -5,7 +5,7 @@
  * 1.7° east of true north here (meridian convergence). */
 export const SUN_SITE={latitude:47.8606705,longitude:11.2919095,planNorthBearing:8.7,timeZone:'Europe/Berlin',year:2026} as const;
 export type SunStudy={enabled:boolean;day:number;minutes:number;instant?:number};
-export const initialSunStudy:SunStudy={enabled:false,day:172,minutes:9*60};
+export const initialSunStudy:SunStudy={enabled:false,day:253,minutes:17*60+30};
 const rad=Math.PI/180,deg=180/Math.PI,mod=(a:number,n:number)=>((a%n)+n)%n;
 export const studyDate=(day:number)=>new Date(Date.UTC(SUN_SITE.year,0,day));
 const formatter=new Intl.DateTimeFormat('en-GB',{timeZone:SUN_SITE.timeZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});

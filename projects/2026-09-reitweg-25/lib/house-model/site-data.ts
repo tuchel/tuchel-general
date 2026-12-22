@@ -106,6 +106,8 @@ export const treePositions:readonly (readonly [number,number,number,number?,Tree
  * photographs show rounded shrubs rather than the plan's tree (ENTRANCE_SHRUBS, entrance-garden.ts). */
 export const UNSEEN_TREES:[number,number][]=[[421,426]];
 export const viewpoints = {
+ /** The opening view: over the entrance court to the lot, Lake Starnberg and the Alps, clear of the avenue's trees. */
+ alps:{label:'Toward the Alps',position:[-31,27,-42],target:[-6,10,6],span:62,reach:56.8,fov:47},
  courtyard:{label:'Courtyard',position:[24,25,44],target:[-10,1,9],span:36},
  east:{label:'East garden',position:[48,20,21],target:[-1,2,1],span:41},
  arrival:{label:'Arrival',position:[-47,24,-35],target:[-14,1,0],span:48},
