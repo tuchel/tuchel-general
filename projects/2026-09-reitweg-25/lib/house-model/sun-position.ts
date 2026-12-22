@@ -61,6 +61,8 @@ export function sunStudyReading(s:SunStudy){const local=studyInstant(s.day,s.min
  return {...local,date,minutes:s.instant===undefined?local.minutes:s.minutes,...solarPosition(date),moon:moonPosition(date)};}
 export const clockLabel=(minutes:number)=>`${String(Math.floor(minutes/60)).padStart(2,'0')}:${String(minutes%60).padStart(2,'0')}`;
 
+/** How high the sun stands in the morning and golden hours, in degrees. */
+const LOW_SUN=12;
 /** Daily events use UTC instants throughout, including days with clock changes.
  * Sunrise/set are the standard -0.833° solar-centre crossing (unobstructed
  * horizon). Peak is maximum geometric altitude, not maximum energy production. */
@@ -76,5 +78,11 @@ export function sunDayEvents(day:number){
   return event((a+b)/2);
  }
  const sunrise=crossing(start,peak.date.getTime(),true),sunset=crossing(peak.date.getTime(),end,false);
- return {sunrise,peak,sunset,daylightMinutes:Math.round((sunset.date.getTime()-sunrise.date.getTime())/60000),zone:studyInstant(day,720).zone};
+ // The low sun that rakes over walls and lawn, chosen by its height and not by minutes from the horizon: an hour that
+ // is golden in March is already behind the wood in June. In deep winter the sun barely gets higher, so it is the
+ // height two thirds of the way up.
+ const low=Math.min(LOW_SUN,peak.elevation*2/3);
+ const reaches=(a:number,b:number,rising:boolean)=>{for(let i=0;i<40;i++){const m=(a+b)/2;if((altitude(m)<low)===rising)a=m;else b=m;}return event((a+b)/2);};
+ const morning=reaches(sunrise.date.getTime(),peak.date.getTime(),true),golden=reaches(peak.date.getTime(),sunset.date.getTime(),false);
+ return {sunrise,morning,peak,golden,sunset,daylightMinutes:Math.round((sunset.date.getTime()-sunrise.date.getTime())/60000),zone:studyInstant(day,720).zone};
 }

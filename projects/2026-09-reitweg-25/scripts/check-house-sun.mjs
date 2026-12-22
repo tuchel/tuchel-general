@@ -94,6 +94,9 @@ for(const [day,rise,peak,set] of [[1,484.109,738.151,992.835],[79,378.060,742.42
 }
 for(let day=1;day<=365;day++){
  const e=sunDayEvents(day);assert(e.sunrise.minutes<e.peak.minutes&&e.peak.minutes<e.sunset.minutes);
+ // The low sun of the morning and golden marks: 12° up, or two thirds of the way in deep winter, on either side of noon.
+ assert(e.sunrise.minutes<e.morning.minutes&&e.morning.minutes<e.peak.minutes&&e.peak.minutes<e.golden.minutes&&e.golden.minutes<e.sunset.minutes);
+ for(const mark of [e.morning,e.golden])assert(Math.abs(solarPosition(mark.date).elevation-Math.min(12,e.peak.elevation*2/3))<.01,`low sun on day ${day}`);
  assert(Math.abs(solarPosition(e.sunrise.date).elevation+.833)<.005);
  assert(Math.abs(solarPosition(e.sunset.date).elevation+.833)<.005);
  assert(e.daylightMinutes>500&&e.daylightMinutes<970);
