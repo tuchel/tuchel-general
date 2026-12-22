@@ -212,9 +212,9 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   Object.assign(sun.shadow.camera,{left:-60,right:65,top:65,bottom:-60,near:1,far:180});sun.shadow.bias=-.00015;sun.shadow.normalBias=.06;sun.shadow.radius=3;scene.add(sun);
  }
 
- // WebGL directional PCF and basic shadows read only depth. Three recreates
- // its map on filter changes. Select R8 for unused color before GL allocation.
- if(!gpu){
+ // Directional shadows read only depth. Three recreates the map on filter
+ // changes. Select R8 for unused color before it is allocated.
+ {
   let map=sun.shadow.map;
   Object.defineProperty(sun.shadow,'map',{configurable:true,enumerable:true,get:()=>map,set:(next:typeof map)=>{
    if(next&&next.texture.format===T.RGBAFormat)next.texture.format=T.RedFormat;

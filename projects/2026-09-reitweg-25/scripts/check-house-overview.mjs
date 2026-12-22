@@ -137,8 +137,19 @@ for(let i=0;i<3;i++){
 assert.equal(ao.gtaoRenderTarget.texture.format,T.RedFormat);
 assert.equal(ao.pdRenderTarget.texture.format,T.RedFormat);
 assert(ao.pdMaterial.fragmentShader.includes('sampleTexel.rrr')&&ao.blendMaterial.fragmentShader.includes('texel.rrr'));
+// The scene keeps the preset's samples while it moves and for the first frames of a rest. The average smooths edges by
+// itself after that, and the multisampled copy is given back.
+{
+ const drawnWith=[],freed=[];let scene=chain.composer.readBuffer;scene.addEventListener('dispose',()=>freed.push(scene.samples));
+ chain.composer.render=()=>{assert.equal(chain.composer.readBuffer,scene);drawnWith.push(scene.samples);average.frames++;};
+ average.frames=0;
+ for(let i=0;i<6;i++)chain.render(true,1);chain.render(false,1);chain.render(true,1);
+ assert.deepEqual(drawnWith,[4,4,4,0,0,0,4,4]);assert.deepEqual(freed,[0,4],'allocated anew only where the samples change');
+ chain.reset();drawnWith.length=0;for(let i=0;i<3;i++){chain.render(true,1);chain.reset();}
+ assert.deepEqual(drawnWith,[4,4,4],'a resting view that changes with every frame, by firelight, keeps its smooth edges');
+}
 chain.dispose();
-console.log('Passed WebGL single-draw accumulation, pixel ratio and single-channel occlusion.');
+console.log('Passed WebGL single-draw accumulation, pixel ratio and single-channel occlusion, and samples only while they are needed.');
 {
  const blocker=box(8,8,.4,0,0,4),car=box(2,1,2,0,0,0);
  const view=overview([blocker,car]);view.focus([car]);
