@@ -51,9 +51,9 @@ export function FloorPanel({level,onLevel}:{level:Level;onLevel:(l:Level)=>void}
 }
 
 const presets=(events:ReturnType<typeof sunDayEvents>)=>[
- {label:'Morning',icon:Sunrise,minutes:Math.round(events.sunrise.minutes+120)},
+ {label:'Morning',icon:Sunrise,minutes:Math.round(events.morning.minutes)},
  {label:'Midday',icon:Sun,minutes:Math.round(events.peak.minutes)},
- {label:'Golden hour',icon:Sunset,minutes:Math.round(events.sunset.minutes-45)},
+ {label:'Golden hour',icon:Sunset,minutes:Math.round(events.golden.minutes)},
  {label:'Dusk',icon:Moon,minutes:Math.round(events.sunset.minutes+25)},
 ];
 /** `snowing`: snow mode, where the detail setting has it; it falls in winter only, so turning it on moves the date there.
