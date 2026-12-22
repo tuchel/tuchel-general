@@ -6,8 +6,8 @@ import {build} from 'esbuild';
 // The distant land (alpine-terrain.ts) stands where it is seen from the house: every point at its true bearing and
 // elevation angle, so the Alps rise to the south, from the Wendelstein (east-southeast) round to the Zugspitze
 // (south-southwest), at their real apparent heights. Published peaks (Wikidata coordinates and heights) meet the skyline
-// within 0.15°. The backdrop stays centred under the camera and lowers by the camera's height over each point's true
-// distance. Its picture is lit by the study's sun, with snow above the season's snow line. The country
+// within 0.15°. The backdrop moves with the camera and lowers by the camera's height over each point's true
+// distance, so from high up the horizon still lies at eye level. Its picture is lit by the study's sun, with snow above the season's snow line. The country
 // around the garden (open-country.ts) stands on its own heights.
 await build({entryPoints:['alpine-terrain','sun-position','open-country'].map(n=>`lib/house-model/${n}.ts`),outdir:'tmp/horizon-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'error',loader:{'.json':'json'}});
 const {alpineTerrain,HORIZON,storedDistance,columnBearing,lightPanorama,snowLine}=await import('../tmp/horizon-check/alpine-terrain.mjs'),{SUN_SITE,sunDirection}=await import('../tmp/horizon-check/sun-position.mjs'),{COUNTRY,WOODS,countryHeight}=await import('../tmp/horizon-check/open-country.mjs');
@@ -33,12 +33,12 @@ assert(top>=140&&top<=210,`the highest skyline at ${top}°`);
 // Nearer land in front: the drawn radius never grows down a column, from the skyline to the foreground.
 for(let i=0;i<columns;i+=7)for(let j=1;j<rows;j++){const v=i*rows+j;assert(Math.hypot(p.getX(v),p.getZ(v))<=Math.hypot(p.getX(v-1),p.getZ(v-1))+.01);}
 assert(storedDistance(0)===HORIZON.near&&Math.abs(storedDistance(255)-HORIZON.far)<1);
-// The camera's height: anchoring higher lowers every point by height × drawn radius ÷ true distance; the live view
+// The camera's height: anchoring higher raises every point with the camera, and lowers it by height × drawn radius ÷ true distance; the live view
 // corrects from the anchor in the vertex shader; the viewer keeps it under the camera and re-anchors at rest.
 {const lift=mesh.geometry.attributes.panoramaLift,before=p.getY(rows*100+20);mesh.userData.anchor(EYE+10);
- assert(Math.abs(before-mesh.geometry.attributes.position.getY(rows*100+20)-10*lift.getX(rows*100+20))<1e-3,'10 m higher lowers the land by 10 × r/d');
+ assert(Math.abs(before+10-mesh.geometry.attributes.position.getY(rows*100+20)-10*lift.getX(rows*100+20))<1e-3,'10 m higher lowers the land by 10 × r/d below the camera');
  const read=f=>fs.readFileSync(f,'utf8'),terrain=read('lib/house-model/alpine-terrain.ts'),viewer=read('lib/house-model/viewer.ts');
- assert(/transformed\.y-=\(cameraPosition\.y-panoramaAnchor\)\*panoramaLift/.test(terrain)&&mesh.userData.dynamic&&!mesh.frustumCulled,'lowered by the camera height in the shader, kept out of the static batches');
+ assert(/transformed\.y-=\(cameraPosition\.y-panoramaAnchor\)\*\(panoramaLift-1\.0\)/.test(terrain)&&mesh.userData.dynamic&&!mesh.frustumCulled,'lowered by the camera height in the shader, kept out of the static batches');
  assert(/panorama\.onBeforeRender=\(_r,_s,view\)=>\{if\(view!==rig\.camera\)return;panorama\.position\.set\(view\.position\.x,0,view\.position\.z\)/.test(viewer),'centred under the camera');
  assert(/panorama\.userData\.anchor\(p\.y\);panoramaAt\.copy\(p\);live\?\.invalidate\(\);/.test(viewer),'re-anchored at rest for the path tracer');
  const about=read('components/studio/model/house-model.tsx');

@@ -7,8 +7,8 @@ import {SUN_SITE,sunDirection} from './sun-position';
 /** The land around the house out to 125 km as it is seen from it: the Alps from the Wendelstein (east-southeast) round
  * to the Wetterstein and Ammergau ranges (south-southwest), the lake and the foreland. Every point keeps its true bearing
  * and elevation angle, with the earth's curvature and refraction (scripts/build-panorama.sh, from a 30 m elevation model).
- * Distances are drawn compressed into 1.4–2.9 km, nearer land always in front of farther. The backdrop stays centred under
- * the camera and lowers by the camera's height over each point's true distance, so the angles hold from any view.
+ * Distances are drawn compressed into 1.4–2.9 km, nearer land always in front of farther. The backdrop moves with
+ * the camera, up and down too, and lowers by the camera's height over each point's true distance, so the angles hold from any view.
  * Its picture is worked out here, not photographed: the ground's own colour from cloud-free satellite images, lit by the
  * study's sun with the mountains' own shadows, whitened above the season's snow line, and seen through the air. */
 export const HORIZON=panorama;
@@ -130,10 +130,10 @@ export function alpineTerrain(){
  addShaderFeature(material,{key:'camera-anchored-panorama',compile:shader=>{
   shader.uniforms.panoramaAnchor=anchorHeight;
   shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nattribute float panoramaLift;\nuniform float panoramaAnchor;')
-   .replace('#include <begin_vertex>','#include <begin_vertex>\n transformed.y-=(cameraPosition.y-panoramaAnchor)*panoramaLift;');
+   .replace('#include <begin_vertex>','#include <begin_vertex>\n transformed.y-=(cameraPosition.y-panoramaAnchor)*(panoramaLift-1.0);');
  },nodes:slots=>{
   const {attribute,uniform,vec3,positionLocal,cameraPosition}=slots.tsl,anchor=uniform(0).onRenderUpdate(()=>anchorHeight.value);
-  slots.position=(slots.position??positionLocal).sub(vec3(0,cameraPosition.y.sub(anchor).mul(attribute('panoramaLift','float')),0));
+  slots.position=(slots.position??positionLocal).sub(vec3(0,cameraPosition.y.sub(anchor).mul(attribute('panoramaLift','float').sub(1)),0));
  }});
  const mesh=new T.Mesh(geometry,material);mesh.name='alpine-panorama';mesh.frustumCulled=false;
  mesh.userData={scenicBackdrop:true,dynamic:true};group.add(mesh);
@@ -142,7 +142,7 @@ export function alpineTerrain(){
   * again. */
  const anchor=(height:number)=>{
   if(mesh.geometry!==geometry&&Math.abs(height-anchorHeight.value)<1e-5)return;
-  const positions=new Float32Array(flat);for(let v=0;v<count;v++)positions[v*3+1]-=height*lift[v];
+  const positions=new Float32Array(flat);for(let v=0;v<count;v++)positions[v*3+1]-=height*(lift[v]-1);
   const next=geometry.clone();next.setAttribute('position',new T.Float32BufferAttribute(positions,3));
   if(mesh.geometry!==geometry)mesh.geometry.dispose();mesh.geometry=next;anchorHeight.value=height;
  };

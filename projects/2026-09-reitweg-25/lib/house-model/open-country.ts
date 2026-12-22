@@ -34,7 +34,7 @@ export function crown(spruce:boolean){
  * which hold part of the canopy, the trees stand (m). */
 export const WOODS={near:350,spacing:8,reach:850,rooted:8,spruce:[21,32],broadleaf:[13,20]};
 /** Whether a tree within a wood is one of the spruces: they stand in groups. `roll` 0–1. */
-const isSpruce=(x:number,z:number,roll:number)=>Math.sin(x*.047+1.3)+Math.sin(z*.061+x*.02)+roll*2.4>1.55;
+export const isSpruce=(x:number,z:number,roll:number)=>Math.sin(x*.047+1.3)+Math.sin(z*.061+x*.02)+roll*2.4>1.55;
 export function openCountry(ground:(x:number)=>number,foliage:ReturnType<typeof foliageMaterials>,density=1,park?:{covers:(x:number,z:number)=>boolean;holds:(x:number,z:number)=>boolean},sheet?:FarTreeSheet){
  // Thinner woods read as single trees, so the lighter settings still draw most of them.
  density=Math.max(density,.75);
