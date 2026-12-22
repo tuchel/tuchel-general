@@ -106,7 +106,7 @@ export async function photographicScene(source:T.Scene,environment:T.Texture,sig
   if(!m.userData.surfaceUniforms)return;
   const u=(m.userData.surfaceUniforms||{}) as Record<string,{value:unknown}>;
   const color=u.uSurfaceColor?.value as T.Texture|undefined,normal=u.uSurfaceNormal?.value as T.Texture|undefined;
-  if(!color?.image||!normal?.image)return;
+  if(!color?.image||!normal?.image||color.userData.standIn||normal.userData.standIn)return;
   const maps=converted.get(color);if(!maps)return;
   return {...maps,metres:u.uSurfaceMetres.value as T.Vector2,slope:(u.uSurfaceSlope.value as number)>.5};
  };
@@ -190,7 +190,7 @@ export async function photographicScene(source:T.Scene,environment:T.Texture,sig
    const mats=materialsOf(mesh);
    for(const mat of mats){
     const u=mat.userData.surfaceUniforms,color=u?.uSurfaceColor?.value,normal=u?.uSurfaceNormal?.value;
-    if(!color?.image||!normal?.image||converted.has(color))continue;
+    if(!color?.image||!normal?.image||color.userData.standIn||normal.userData.standIn||converted.has(color))continue;
     const chunks=mapChunks(color,normal,u.uSurfaceBump?.value??1,mat.userData.roughnessBias);
     let next=chunks.next();while(!next.done){await pause();next=chunks.next();}
     const maps=next.value;converted.set(color,maps);
