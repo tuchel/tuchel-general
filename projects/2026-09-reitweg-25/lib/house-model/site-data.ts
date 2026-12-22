@@ -39,6 +39,8 @@ export const plotOutline:Point[] = [[441,220],[1717,417],[1599,1016],[199,849],[
  * a thin verge between the asphalt and the hedges, the notch's cobbles out to the asphalt), bending by under 10° at the
  * corners. Beyond the plot it follows the lane as mapped (MAPPED_LANE). */
 export const ROAD_WIDTH=4;
+/** How far each way (m) the model's own level ground reaches before the country's begins (open-country.ts). */
+export const COUNTRY_EDGE=165;
 const roadA=sitePoint(392,203),roadB=sitePoint(155,845),roadLength=Math.hypot(roadB[0]-roadA[0],roadB[1]-roadA[1]);
 export const ROAD_AXIS:Point=[(roadB[0]-roadA[0])/roadLength,(roadB[1]-roadA[1])/roadLength];
 /** Across the axis, toward the plot. */
@@ -97,7 +99,7 @@ export const CORNER_SHRUBS:[number,number,number,number][]=[[52.4,34.4,1.9,2.6],
  * Nos. 21 and 23, two of its trees set 3 m west of their crowns' middles so that their trunks stand beside the lane; the silver birch behind No. 23's west end, under the wood's canopy from above, is placed from the roof
  * window photograph (its bearing and height, at the house it stands behind). */
 export const NORTH_TREES:[number,number,number,number,StandKind][]=[
- [-3,-31,26,3,'spruce'],[18.5,-52,18,4.5,'woodland'],[20.5,-66.5,23.5,6.5,'woodland'],[7.5,-73.5,23,7.5,'woodland'],[-7,-74,26,8,'woodland'],
+ [-3,-31,26,3,'spruce'],[18.5,-52,18,4.5,'woodland'],[20.5,-66.5,23.5,6.5,'woodland'],[7.5,-76,23,7.5,'woodland'],[-4.5,-78,26,8,'woodland'],
  [-19.8,-52.2,24,6.5,'woodland'],[-25.8,-39.4,22,6,'woodland'],[27.5,-65.5,23.5,6,'woodland'],[52.5,-72,24.5,8.5,'woodland'],[67,-57.5,26,9.5,'woodland'],[63.5,-40.5,23.5,7.5,'woodland'],
  [28,-50.5,18.5,6,'birch'],
 ];
