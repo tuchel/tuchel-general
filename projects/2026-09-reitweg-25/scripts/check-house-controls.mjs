@@ -28,7 +28,7 @@ for(const level of ['exterior','ground','upper','basement']){const html=renderTo
 await build({entryPoints:['components/studio/model/renovation-controls.tsx'],outfile:'tmp/plans.mjs',bundle:true,platform:'node',jsx:'automatic',format:'esm',packages:'external',alias:{'@':process.cwd()}});
 const plans=await import('../tmp/plans.mjs'),{changeMenu,renovationState}=await import('../lib/house-model/renovation-data.ts').catch(async()=>{await build({entryPoints:['lib/house-model/renovation-data.ts'],outfile:'tmp/plans-data.mjs',bundle:true,platform:'node',format:'esm',alias:{'@':process.cwd()}});return import('../tmp/plans-data.mjs');});
 const rows=changeMenu.flatMap(p=>p.rows),off=renovationState(),list=value=>renderToStaticMarkup(createElement(plans.default,{value,ready:true,onChange(){},onFocus(){}}));
-assert.equal(list(off).match(/class="plan-row"/g).length,rows.length);assert(!list(off).includes('plan-look'));
+assert.equal(list(off).match(/class="plan-row"/g).length,rows.length);assert(!list(off).includes('plan-look')&&!list(off).includes('plan-count'),'no count with no plan on');
 const garden={...off,wideGlass:true,kitchen:true};assert.equal(list(garden).match(/plan-look/g).length,1);
 const strip=renderToStaticMarkup(createElement(plans.PlanStrip,{id:'wideGlass',value:garden,onChange(){},onCompare(){},onClose(){}}));for(const label of ['Large Panes','As Permitted','Oak Corner','Hold to compare','Turn off'])assert(strip.includes(label),label);
 assert.equal(renderToStaticMarkup(createElement(plans.PlanStrip,{id:'wideGlass',value:off,onChange(){},onCompare(){},onClose(){}})),'','no strip for a plan that is off');

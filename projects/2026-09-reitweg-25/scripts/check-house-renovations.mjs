@@ -36,7 +36,7 @@ for(const id of ['terrace','courtyard','front','solar','catslide'])assert.equal(
 {const {changeMenu,rowOn,rowToggled,rowPicked,rowVersion,rowsOn,toggled}=await import('../tmp/renovation-check/renovation-data.mjs');
  const rows=changeMenu.flatMap(p=>p.rows),ids=rows.flatMap(r=>r.versions?r.versions.map(v=>v.id):[r.id]);
  assert.deepEqual([...ids].sort(),offered.map(r=>r.id).sort(),'every offered change is in the menu once');
- assert.deepEqual(changeMenu.map(p=>p.title),['Winter Garden','Main house','Guest wing','Outside']);
+ assert.deepEqual(changeMenu.map(p=>p.title),['Main house','Guest wing','Outside']);assert.equal(changeMenu[0].rows[0].title,'Winter Garden');
  const garden=rows.find(r=>r.id==='kitchen'),gable=rows.find(r=>r.id==='masterWindows'),none=renovationState();
  const on=rowToggled(none,garden);assert(on.kitchen&&on.wideGlass&&rowVersion(on,garden)==='wideGlass','a Winter Garden starts as Large Panes');
  const permitted=rowPicked(on,garden,'kitchen');assert(permitted.kitchen&&!permitted.wideGlass&&rowVersion(permitted,garden)==='kitchen','As Permitted');

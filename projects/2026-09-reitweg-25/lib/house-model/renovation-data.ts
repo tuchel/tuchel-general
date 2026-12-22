@@ -48,8 +48,8 @@ export const offeredState=(ids?:readonly string[]):RenovationState=>versionNorma
  * versions. Every offered change is in exactly one row. */
 export type ChangeRow={id:RenovationId;title:string;versions?:readonly {id:RenovationId;label:string}[]};
 export const changeMenu:readonly {title:string;rows:readonly ChangeRow[]}[]=[
- {title:'Winter Garden',rows:[{id:'kitchen',title:'Winter Garden',versions:[{id:'wideGlass',label:'Large Panes'},{id:'kitchen',label:'As Permitted'},{id:'oakCorner',label:'Oak Corner'}]}]},
  {title:'Main house',rows:[
+  {id:'kitchen',title:'Winter Garden',versions:[{id:'wideGlass',label:'Large Panes'},{id:'kitchen',label:'As Permitted'},{id:'oakCorner',label:'Oak Corner'}]},
   {id:'east',title:'Lower East Façade Glass'},{id:'nookWindow',title:'Office Nook Window'},{id:'nook',title:'Layout Updates'},{id:'artWall',title:'Entrance Art Wall'},
   {id:'masterWindows',title:'Master Bedroom & Bath Windows',versions:[{id:'masterWindows',label:'Full Gable'},{id:'alignedGable',label:'Aligned Mullions'}]},{id:'fourPoster',title:'Four-Poster Bed'}]},
  {title:'Guest wing',rows:[{id:'guestOpen',title:'Open Yoga & Wellness Rooms'},{id:'reformer',title:'Pilates Reformer'},{id:'guestSuite',title:'Guest Suite Updates'},{id:'skylights',title:'Guest Wing Skylights'}]},

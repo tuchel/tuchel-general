@@ -136,6 +136,7 @@ body:has(.house-model-page){overscroll-behavior:none}
 .model-warning p{margin:0 0 8px}.model-warning div{display:flex;gap:6px}
 .model-warning button{flex:1;min-height:44px;border-radius:12px;border:1px solid #d9c9a4;background:#fff;color:inherit;cursor:pointer}
 .model-caption .model-link{min-height:44px;margin:-4px 0 -12px}
+.plan-count{font-size:13px;font-weight:400}
 .plan-row{display:flex;align-items:center;margin:0 -8px}
 .plan-row button{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 8px;border:0;border-radius:12px;background:none;color:var(--model-ink);font-size:14px;line-height:1.25;text-align:left;cursor:pointer}
 .plan-row button:first-child{flex:1}
