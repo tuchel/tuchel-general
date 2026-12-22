@@ -3,13 +3,15 @@ import type {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 
 /** A framing names what the camera looks at, from which direction, and how much must fit. */
 /** `reach` caps the distance a framing may back away to fit its span (on a narrow screen). */
-export type Framing={target:T.Vector3;direction:T.Vector3;span:number;exterior:boolean;reach?:number};
-type Pose={target:T.Vector3;offset:T.Spherical;span:number};
+export type Framing={target:T.Vector3;direction:T.Vector3;span:number;exterior:boolean;reach?:number;fov?:number};
+type Pose={target:T.Vector3;offset:T.Spherical;span:number;fov:number};
 const ease=(t:number)=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const angle=(a:number,b:number,t:number)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*t;
 
-/** Field of view stays fixed while moving; framing changes distance instead, so transitions never warp. */
-export function overviewFov(aspect:number){return aspect>=1?36:T.MathUtils.lerp(52,36,T.MathUtils.clamp((aspect-.45)/.55,0,1));}
+/** The overviews' lens, in degrees from top to bottom. Framing changes the distance and not the lens; a view that takes in
+ * the far country brings a wider one of its own (`fov`), and the move to it opens the lens gradually. */
+const LENS=36;
+export function overviewFov(aspect:number,fov=LENS){return aspect>=1?fov:T.MathUtils.lerp(fov+16,fov,T.MathUtils.clamp((aspect-.45)/.55,0,1));}
 export function eyeLevelFov(aspect:number){
  if(aspect>=1)return 58;
  // Portrait phones keep about 50° horizontally rather than a narrow vertical slice.
@@ -24,8 +26,8 @@ export function fitDistance(span:number,aspect:number,fov:number,exterior:boolea
  * overview is orthographic (the plain model). */
 export function createCameraRig(camera:T.PerspectiveCamera|T.OrthographicCamera,controls:OrbitControls,reduced:boolean){
  const perspective=camera instanceof T.PerspectiveCamera,lens=perspective?camera:new T.PerspectiveCamera(58,1,.05,3000);
- let width=1,height=1,span=58,exterior=true,eye=false,transition:null|{start:number;duration:number;from:Pose;to:Pose}=null;
- const pose=():Pose=>({target:controls.target.clone(),offset:new T.Spherical().setFromVector3(camera.position.clone().sub(controls.target)),span});
+ let width=1,height=1,span=58,fov=LENS,exterior=true,eye=false,transition:null|{start:number;duration:number;from:Pose;to:Pose}=null;
+ const pose=():Pose=>({target:controls.target.clone(),offset:new T.Spherical().setFromVector3(camera.position.clone().sub(controls.target)),span,fov});
  const narrow=()=>width<768;
  const project=()=>{
   const aspect=width/height;
@@ -34,16 +36,16 @@ export function createCameraRig(camera:T.PerspectiveCamera|T.OrthographicCamera,
    const framing=Math.max(span,span*(exterior?(narrow()?1.28:1.65):1)/aspect);
    Object.assign(camera,{left:-framing*aspect/2,right:framing*aspect/2,top:framing/2,bottom:-framing/2});
   }else{
-   camera.aspect=aspect;camera.fov=overviewFov(aspect);
+   camera.aspect=aspect;camera.fov=overviewFov(aspect,fov);
    camera.near=T.MathUtils.clamp(camera.position.distanceTo(controls.target)*.006,.08,2);camera.far=3000;
   }
   camera.updateProjectionMatrix();
  };
  const poseFor=(f:Framing):Pose=>{
-  const aspect=width/height,distance=perspective?Math.min(f.reach??Infinity,fitDistance(f.span,aspect,overviewFov(aspect),f.exterior,narrow())):f.direction.length()||60;
-  return {target:f.target.clone(),offset:new T.Spherical().setFromVector3(f.direction.clone().normalize().multiplyScalar(distance)),span:f.span};
+  const aspect=width/height,distance=perspective?Math.min(f.reach??Infinity,fitDistance(f.span,aspect,overviewFov(aspect,f.fov),f.exterior,narrow())):f.direction.length()||60;
+  return {target:f.target.clone(),offset:new T.Spherical().setFromVector3(f.direction.clone().normalize().multiplyScalar(distance)),span:f.span,fov:f.fov??LENS};
  };
- const place=(p:Pose)=>{controls.target.copy(p.target);camera.position.copy(p.target).add(new T.Vector3().setFromSpherical(p.offset));span=p.span;camera.lookAt(controls.target);project();};
+ const place=(p:Pose)=>{controls.target.copy(p.target);camera.position.copy(p.target).add(new T.Vector3().setFromSpherical(p.offset));span=p.span;fov=p.fov;camera.lookAt(controls.target);project();};
  let eyeMinimum=1;
  const look={yaw:0,pitch:0};
  return {
@@ -89,14 +91,14 @@ export function createCameraRig(camera:T.PerspectiveCamera|T.OrthographicCamera,
    if(!transition)return false;
    const {start,duration,from,to}=transition,t=Math.min(1,(now-start)/duration),k=ease(t);
    const offset=new T.Spherical(Math.exp(T.MathUtils.lerp(Math.log(from.offset.radius),Math.log(to.offset.radius),k)),T.MathUtils.lerp(from.offset.phi,to.offset.phi,k),angle(from.offset.theta,to.offset.theta,k));
-   place({target:from.target.clone().lerp(to.target,k),offset,span:T.MathUtils.lerp(from.span,to.span,k)});
+   place({target:from.target.clone().lerp(to.target,k),offset,span:T.MathUtils.lerp(from.span,to.span,k),fov:from.fov+(to.fov-from.fov)*k});
    if(t>=1)transition=null;
    return true;
   },
   cancel:()=>{transition=null;},
   project,
-  snapshot:()=>({position:camera.position.toArray(),target:controls.target.toArray(),zoom:camera.zoom,span,exterior}),
-  restore:(s:{position:number[];target:number[];zoom:number;span:number;exterior:boolean})=>{transition=null;eye=false;exterior=s.exterior;controls.enabled=true;camera.position.fromArray(s.position);controls.target.fromArray(s.target);camera.zoom=s.zoom;span=s.span;camera.lookAt(controls.target);project();},
+  snapshot:()=>({position:camera.position.toArray(),target:controls.target.toArray(),zoom:camera.zoom,span,fov,exterior}),
+  restore:(s:{position:number[];target:number[];zoom:number;span:number;fov?:number;exterior:boolean})=>{transition=null;eye=false;exterior=s.exterior;controls.enabled=true;camera.position.fromArray(s.position);controls.target.fromArray(s.target);camera.zoom=s.zoom;span=s.span;fov=s.fov??LENS;camera.lookAt(controls.target);project();},
  };
 }
 export type CameraRig=ReturnType<typeof createCameraRig>;

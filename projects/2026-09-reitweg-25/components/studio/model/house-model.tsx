@@ -24,7 +24,7 @@ const InspectionOverlay=lazy(()=>import('./inspection-overlay'));
 
 type Panel='views'|'floor'|'changes'|'light'|'more';
 const panelTitles:Record<Panel,string>={views:'Views',floor:'Floor',changes:'Renovations',light:'Light',more:'More'};
-/** A June morning: the sun in the east, over the east lawn. */
+/** Late on a September afternoon: warm light on the roofs, long shadows on the meadow. */
 const START={day:initialSunStudy.day,minutes:initialSunStudy.minutes};
 /** 12:30, when the studio opens. */
 const STUDIO_MIDDAY=750;
@@ -97,7 +97,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false),[plain,setPlain]=useState(false),[materials,setMaterials]=useState<'loading'|'ready'>('ready');
  // The preset that could not run here, when the model dropped to a lighter one.
  const [fellBack,setFellBack]=useState<Quality|false>(false);
- const [level,setLevel]=useState<Level>('exterior'),[view,setView]=useState<ViewKey|null>('courtyard'),levelRef=useRef<Level>('exterior');
+ const [level,setLevel]=useState<Level>('exterior'),[view,setView]=useState<ViewKey|null>('alps'),levelRef=useRef<Level>('exterior');
  useEffect(()=>{levelRef.current=level;},[level]);
  // The bar takes the view's colour only once the model is drawn, not the blank canvas before.
  const shown=useRef(false);useEffect(()=>{shown.current=ready;},[ready]);
@@ -192,7 +192,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
      quality,extremeOnPhone:quality==='extreme'&&!computer,smooth:currentSmooth.current,session,cars,webgpu,onSelect:r=>{setRegion(r);setPanel(null);},onReady:()=>setReady(true),onError:fail,onCapture:setCapture,onPlanets:setPlanets,onMaterials:setMaterials,
      edge:safariBars()?{row:()=>-(host.current?.getBoundingClientRect().top??0),colour:css=>{if(shown.current)barColour(css);}}:undefined,
      onWander:setWandered,onHeading:deg=>{if(compass.current)compass.current.style.transform=`rotate(${deg}deg)`;},
-     onRequest:()=>{const next=levelRef.current==='exterior'?'courtyard':'top';setView(next);setRegion(null);api.current?.view(next);},
+     onRequest:()=>{const next=levelRef.current==='exterior'?'alps':'top';setView(next);setRegion(null);api.current?.view(next);},
     });
    }catch(error){console.warn('3D model',error);fail();}
   }).catch(()=>{if(!cancelled)setFailed(true);});
@@ -239,7 +239,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  };
  const chooseLevel=(l:Level)=>{
   setRegion(null);setLevel(l);api.current?.setLevel(l);
-  const next:ViewKey=l==='exterior'?'courtyard':'top';setView(next);apply(next);
+  const next:ViewKey=l==='exterior'?'alps':'top';setView(next);apply(next);
  };
  const chooseScene=(mode:World['mode'])=>{
   const winter=mode==='christmas'||mode==='winter';
