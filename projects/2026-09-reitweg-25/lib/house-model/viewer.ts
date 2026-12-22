@@ -345,19 +345,19 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const outdoorLevel=()=>level==='exterior'||(cutawaySnow&&level==='ground');
  const snowNow=()=>study.enabled&&outdoorLevel()?groundSnow():0;
  const showSlabs=()=>slabs?.show(snow.amount>0&&level==='exterior');
- let stars:ReturnType<typeof import('./night-sky').nightSky>|undefined,loadingStars=false;
- let decor:ReturnType<typeof import('./season-details').seasonDetails>|undefined,loadingDecor=false;
- let fire:ReturnType<typeof hearth>|undefined;
+ // The moments' own things: the stars, the seasons' and Christmas dressing and the fire. Built out of sight a while after
+ // loading (precompile), so that their shaders are ready before the first is asked for; at once where one is asked for sooner.
+ let stars:ReturnType<typeof import('./night-sky').nightSky>|undefined,decor:ReturnType<typeof import('./season-details').seasonDetails>|undefined,fire:ReturnType<typeof hearth>|undefined;
+ const arrive=(group:T.Group)=>{group.visible=false;scene.add(group);};
+ const kindle=()=>{if(!fire){fire=hearth();arrive(fire.group);}return fire;};
+ let loadingStars:Promise<void>|undefined,loadingDecor:Promise<void>|undefined;
+ const loadStars=()=>loadingStars??=import('./night-sky').then(m=>{if(disposed)return;stars=m.nightSky();arrive(stars.group);displayWorld();changed();}).catch(error=>{loadingStars=undefined;console.warn('Night sky',error);});
+ const loadDecor=()=>loadingDecor??=import('./season-details').then(m=>{if(disposed)return;decor=m.seasonDetails();arrive(decor.group);displayWorld();changed();}).catch(error=>{loadingDecor=undefined;console.warn('Seasonal details',error);});
+ const met=new Set<T.Object3D>();
  const displayWorld=()=>{
   const reading=lighting?.reading;if(!reading)return;
   const outside=level==='exterior',night=outside&&reading.elevation< -5;
-  if(night&&!stars&&!loadingStars){
-   loadingStars=true;
-   void import('./night-sky').then(m=>{
-    if(disposed)return;
-    stars=m.nightSky();scene.add(stars.group);displayWorld();changed();
-   }).catch(error=>{loadingStars=false;console.warn('Night sky',error);});
-  }
+  if(night&&!stars)void loadStars();
   if(stars){
    stars.group.visible=night;
    const {moon,apparentElevation,date}=reading;
@@ -366,19 +366,15 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    options.onPlanets?.(bodies);
   }
   const dressed=['spring','autumn','winter','christmas'].includes(world.mode);
-  if(dressed&&!decor&&!loadingDecor){
-   loadingDecor=true;
-   void import('./season-details').then(m=>{
-    if(disposed)return;
-    decor=m.seasonDetails();scene.add(decor.group);displayWorld();changed();
-   }).catch(error=>{loadingDecor=false;console.warn('Seasonal details',error);});
-  }
+  if(dressed&&!decor)void loadDecor();
   if(decor){
    decor.group.visible=dressed&&outside;
    decor.show(world.mode,renovations.garage,renovations.nook,reading.exposure,renovations.east);
   }
-  if(world.fire&&!fire){fire=hearth();scene.add(fire.group);}
-  if(fire){fire.group.visible=!!world.fire&&outside;fire.reset();}
+  if(world.fire)kindle();
+  if(fire){fire.group.visible=!!world.fire&&outside;fire.reset();if(!fire.group.visible)lighting?.setFire(0);}
+  // What shows for the first time is new to the rooms' reflections too: made ready for their faces before one is drawn.
+  for(const o of [stars,decor,fire])if(o?.group.visible&&!met.has(o.group)){met.add(o.group);probes?.request(true);}
   for(const door of model.summerDoors){
    if(world.mode==='summer'&&outside)door.position.fromArray(door.userData.travel);
    else door.position.set(0,0,0);
@@ -708,7 +704,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   }
   const seconds=world.fire?(Date.now()-world.fire)/1000:0;
   const burning=fire?.group.visible&&world.fire?fireLevel(seconds):0;
-  if(fire?.group.visible&&fire.tick(seconds,rig.camera,lighting?.exposure??1,reduced,renovations.east))redraw();
+  if(fire?.group.visible&&fire.tick(seconds,rig.camera,lighting?.exposure??1,reduced,renovations.east)){lighting?.setFire(fire.light);redraw();}
   if(stars?.group.visible&&stars.tick(rig.camera,now/1000,!reduced,canvas.height))redraw();
   breeze?.listen(rig.camera,burning,world.mode==='winter'||world.mode==='christmas'?0:lighting?.reading?.daylight??1);
   if(wet.value!==wetTarget()){
@@ -834,6 +830,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  // into its own target (post.ts).
  const precompile=async()=>{
   if(!lighting)return;
+  for(const load of [()=>{kindle();},loadStars,loadDecor]){await waitForOrbit();if(disposed)return;await load();}
   for(const floor of ['upper','exterior'] as const){
    await waitForOrbit();if(disposed)return;
    const shown=new Map<T.Object3D,boolean>();scene.traverse(o=>shown.set(o,o.visible));

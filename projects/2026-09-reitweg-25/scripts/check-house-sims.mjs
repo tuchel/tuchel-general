@@ -150,7 +150,7 @@ assert(upstairs.her>30&&outdoors.her>60&&outdoors.him>60,`upstairs ${upstairs.he
  assert(/<Switch on=\{p\.sims\} label=\"People\" onChange=\{p\.onSims\}/.test(panels),'a People switch in the menu');
  assert(/\[sims,setSims\]=useState\(false\)/.test(page)&&/if\(ready\)api\.current\?\.setSims\(!cooling&&sims\);/.test(page),'off by default, and passed to the viewer');
  assert(/setSims:/.test(viewer)&&/import\('\.\/sims'\)/.test(viewer),'the viewer loads the figures on demand');
- const compiled=viewer.search(/compileAsync\(group/),added=viewer.search(/scene\.add\(group\)/);
+ const loader=viewer.slice(viewer.indexOf("void import('./sims')")),compiled=loader.search(/compileAsync\(group/),added=loader.search(/scene\.add\(group\)/);
  assert(compiled>0&&compiled<added,'the viewer compiles the figures\' shaders before adding them to the scene');
  assert(/simsOn=on;if\(on\)sims\?\.routines\.restart\(\)/.test(viewer),'turned on, they start their routines from the beginning');
  assert(/w\.root\.visible=level!=='ground'\|\|w\.y<2/.test(viewer),'the ground-floor cutaway leaves out whoever is upstairs');}

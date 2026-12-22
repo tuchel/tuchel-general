@@ -5,6 +5,7 @@ import {fireLevel} from './scenes';
 
 export const hearthAt=[planPoint(1010,877)[0],.36,9.61-.345-.35+.15] as const;
 
+const GLOW=.16;
 // Nested, tapering tubes bend independently. Reuse the same position buffer and one draw for all the flames.
 export function hearth(){
  const group=new T.Group(),r=seeded(2512);
@@ -52,10 +53,13 @@ export function hearth(){
   at.rotation.y=r()*6;at.updateMatrix();embers.setMatrixAt(i,at.matrix);
   embers.setColorAt(i,tint.setRGB(.45+r(),.025+.17*r(),.008));
  }
- const glow=new T.PointLight(0xff8e42,0,3.8,2);glow.position.set(0,.33,-.36);group.add(embers,glow);
+ group.add(embers);
  group.traverse(o=>{o.userData.dynamic=o.userData.passable=o.userData.skipPhotographic=true;});
- let last=-Infinity;
- return {group,tick(seconds:number,camera:T.Camera,exposure:number,reduced:boolean,east=false){
+ let last=-Infinity,light=0;
+ return {group,
+  /** Its light on the room now, in candela (room-lamps.ts, FIRELIGHT): no light of the scene's own. */
+  get light(){return light;},
+  tick(seconds:number,camera:T.Camera,exposure:number,reduced:boolean,east=false){
   // Static far away or outside the room. A long burn fades to embers, then goes out.
   const near=camera.position.distanceToSquared(group.position)<100;
   const t=reduced||!near?0:Math.floor(seconds*24)/24;
@@ -64,7 +68,7 @@ export function hearth(){
   last=stamp;
   const fuel=fireLevel(seconds),flicker=.85+.09*Math.sin(t*12)+.06*Math.sin(t*27.2)+.04*Math.cos(t*6.5);
   const intensity=Math.min(1,2*fuel)*flicker;
-  glow.intensity=.066*intensity;
+  light=GLOW*intensity;
   mat.color.setScalar(2.45*intensity/Math.max(.15,exposure));
   embers.material.color.setScalar(2*Math.sqrt(fuel)/Math.max(.15,exposure));
   let n=0;

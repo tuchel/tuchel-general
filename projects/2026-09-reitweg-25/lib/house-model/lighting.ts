@@ -285,6 +285,8 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
  };
  return {
   sun,sky,lamps,apply,fitShadow,turnShadow,
+  /** The fire's light on the family room, in candela (room-lamps.ts, FIRELIGHT). */
+  setFire:rooms.setFire,
   get reading(){return reading;},
   get exposure(){return (reading?.exposure??1)*room;},
   /** Extra exposure for where the camera stands (roomExposure). */
