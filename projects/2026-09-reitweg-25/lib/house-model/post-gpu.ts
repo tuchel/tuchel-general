@@ -537,7 +537,10 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
   // The finish tone-maps and encodes itself, so the renderer is asked for neither while it is drawn.
   const mapping=renderer.toneMapping,space=renderer.outputColorSpace;
   renderer.toneMapping=T.NoToneMapping;renderer.outputColorSpace=T.LinearSRGBColorSpace;
-  shown.value=showing.texture;pixel.value.set(1/showing.width,1/showing.height);renderer.setRenderTarget(null);renderer.render(stage,through);
+  shown.value=showing.texture;pixel.value.set(1/showing.width,1/showing.height);renderer.setRenderTarget(null);
+  // Only a finished picture goes to the canvas, so it is given no depth buffer (21 MB on a laptop's screen). Everywhere
+  // else the setting stands: three prepares every shader in the background for the depth it names (compileAsync).
+  const canvas=renderer as unknown as {depth:boolean},{depth}=canvas;canvas.depth=false;renderer.render(stage,through);canvas.depth=depth;
   renderer.toneMapping=mapping;renderer.outputColorSpace=space;
  };
  const toScreen=()=>{for(const o of stage.children.slice())if(o!==finished)stage.remove(o);draw(camera);};

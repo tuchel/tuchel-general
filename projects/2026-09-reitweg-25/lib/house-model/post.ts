@@ -194,6 +194,10 @@ function passMaterials(pass:Pass){
 /** `lamps`: how far the evening lamps are on (0–1), for the white balance indoors (look.ts). */
 export type PostOptions={lamps?:()=>number;samples:number;/** Moving frames sharpened for the screen (temporal.ts, CRISP; WebGPU renderer). */crisp?:boolean;sharpen?:()=>boolean;ao:boolean;bloom:boolean;lens?:{sun:T.DirectionalLight};/** Short shadows where things touch (contact-shadows.ts); needs `lens`. */contact?:boolean;/** Ground mist at daybreak (mist.ts); needs `lens`. */mist?:boolean;/** Where lamplight reaches the outdoor air, for its glow there (mist.ts, AIR_GLOW); needs `mist`. */glowLamps?:T.Vector3[];/** Wet ground mirrors the scene (wet-reflections.ts); needs `lens`. */wetMirror?:boolean;/** Moving frames build on the image the view has gathered (temporal.ts); needs `lens`. */temporal?:boolean;/** How many times white the screen is given now (hdr.ts); 0: white at most. */hdr?:()=>number;afterScene?:(renderer:T.WebGLRenderer,camera:T.Camera)=>void};
 export type PostView={eyeLevel:boolean;/** The trace generation whose kept light this frame may carry (carry.ts, LIGHT_CARRY). */carry?:number;/** It may carry the moving trace's light too (move-trace.ts). */moving?:boolean};
+/** How many frames of a resting view are drawn with the preset's samples. By then the average of shifted frames smooths
+ * the edges itself, and the scene's multisampled copy is given back until the view moves or changes: with a pixel ratio of
+ * 2 on a laptop it is 249 MB, a third of what Detailed holds on the graphics card. */
+export const SAMPLED_FRAMES=3;
 export function createPost(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camera,options:PostOptions){
  const target=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,samples:options.samples,depthTexture:new T.DepthTexture(1,1)});
  const composer=new EffectComposer(renderer,target);
@@ -373,6 +377,7 @@ export function createPost(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camer
    adapt(exposure,view);
    // Bloom threshold in display terms: only highlights two and a half times brighter than white bloom.
    if(bloom)bloom.threshold=2.5/Math.max(renderer.toneMappingExposure,1e-4);
+   if(!temporal){const samples=refining&&accumulate.frames>=SAMPLED_FRAMES?0:options.samples;if(sceneBuffer.samples!==samples){sceneBuffer.samples=samples;sceneBuffer.dispose();}}
    composer.readBuffer=sceneBuffer;composer.writeBuffer=target;
    composer.render();
    if(temporal)finishToScreen(carryLight(temporal.settled,view));

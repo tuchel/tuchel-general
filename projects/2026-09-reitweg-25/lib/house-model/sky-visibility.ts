@@ -353,7 +353,8 @@ export function bakeSkyVisibility(renderer:T.WebGLRenderer,occluders:T.Mesh[],re
    if(step<DIRECTIONS)return false;
    const entry=cache[write];if(!entry){step=-1;return false;}
    entry.complete=true;install(entry);persist(entry);
-   uniforms.uSkyVolume.value=volumes[write].texture;uniforms.uSkyReady.value=1;write=1-write;step=-1;return true;
+   // The depth map waits for the next bake as a description only, 21 MB of graphics memory lighter.
+   uniforms.uSkyVolume.value=volumes[write].texture;uniforms.uSkyReady.value=1;write=1-write;step=-1;depth.dispose();return true;
   },
   dispose:()=>{++job;linker?.terminate();links.dispose();volumes.forEach(v=>v.dispose());depth.dispose();grid.dispose();accumulate.dispose();blocker.dispose();},
  };
