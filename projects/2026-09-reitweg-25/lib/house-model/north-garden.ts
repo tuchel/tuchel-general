@@ -12,13 +12,14 @@ const GRAVEL:[number,number][]=[[-W,KITCHEN],[-W-STRIP,KITCHEN],[-W-STRIP,-N-STR
 // the hedge, past the north-west corner.
 const FENCE_X=5.95,MULCH_WEST=-9;
 const boundary=(x:number)=>{const [a,b]=plotOutline;return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]);};
+export const MULCH:[number,number][]=[[MULCH_WEST,-N-STRIP],[FENCE_X,-N-STRIP],[FENCE_X,boundary(FENCE_X)],[MULCH_WEST,boundary(MULCH_WEST)]];
 
 export function buildNorthGarden(){
  const group=new T.Group();group.name='house-surround';
  const flat=(points:[number,number][],y:number,depth:number,mat:T.Material,name:string)=>{const shape=new T.Shape(points.map(([x,z])=>new T.Vector2(x,-z)));const geo=new T.ExtrudeGeometry(shape,{depth,bevelEnabled:false});geo.rotateX(-Math.PI/2);const mesh=new T.Mesh(geo,mat);mesh.position.y=y;mesh.name=name;mesh.receiveShadow=true;group.add(mesh);return mesh;};
  // Thin enough that the basement light-well grates (2.4 cm) still stand clear of it.
  flat(GRAVEL,.005,.01,new T.MeshStandardMaterial({color:'#bdb8ad',roughness:1}),'house-gravel-strip');
- flat([[MULCH_WEST,-N-STRIP],[FENCE_X,-N-STRIP],[FENCE_X,boundary(FENCE_X)],[MULCH_WEST,boundary(MULCH_WEST)]],.005,.012,new T.MeshStandardMaterial({color:'#5e4a37',roughness:1}),'north-gable-mulch');
+ flat(MULCH,.005,.012,new T.MeshStandardMaterial({color:'#5e4a37',roughness:1}),'north-gable-mulch');
  const steel=new T.MeshStandardMaterial({color:'#4a4640',roughness:.7,metalness:.4}),edge=new T.Group();edge.name='gravel-strip-edge';group.add(edge);
  const outer=GRAVEL.slice(1,7);
  for(let i=0;i+1<outer.length;i++){const [a,b]=[outer[i],outer[i+1]],len=Math.hypot(b[0]-a[0],b[1]-a[1]);
