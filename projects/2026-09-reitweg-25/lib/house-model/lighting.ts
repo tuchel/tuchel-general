@@ -297,7 +297,8 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
    let changed:false|'air'|'light'=false;
    // A new sun re-bakes the cloud sky a few bands a frame, then the sky light is regenerated; drifting clouds re-bake a
    // band a frame and refresh the sky light every two seconds.
-   if(clouds?.update(CLOUDS.sky.perFrame)){changed='air';if(cloudsAll){if(!clouds.baking){envDirty=true;cloudsAll=false;}}else if(now-envAt>2000)envDirty=true;}
+   const drawn=clouds?.update(CLOUDS.sky.perFrame);
+   if(clouds&&drawn){changed='air';if(drawn==='shadow'){/* A moving view: the sky follows at rest. */}else if(cloudsAll){if(!clouds.baking){envDirty=true;cloudsAll=false;}}else if(now-envAt>2000)envDirty=true;}
    if(!Number.isFinite(viewAzimuth)||Math.abs(Math.atan2(Math.sin(azimuth-viewAzimuth),Math.cos(azimuth-viewAzimuth)))>.03){updateFog(azimuth);changed='air';}
    if(envDirty&&now-envAt>140){envAt=now;refreshEnvironment();changed='light';}
    return changed;
@@ -307,6 +308,9 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
   setClouds:(on:boolean)=>{if(!clouds?.setEnabled(on))return false;cloudsAll=true;return true;},
   /** Moves the clouds with the breeze (clouds.ts). */
   drift:(seconds:number,flow?:readonly number[])=>clouds?.drift(seconds,flow),
+  /** Their shadows alone, while the view moves; at rest the sky follows, and its light after it. */
+  sweep:(seconds:number)=>clouds?.sweep(seconds),
+  restClouds:()=>{if(clouds?.rest())cloudsAll=true;},
   /** Sunlight reaching the house through the clouds (0–1). */
   get sunThroughClouds(){return clouds?clouds.atHouse():1;},
   /** The sky without its sun disc as a float equirectangular texture, for the path tracer. Filtered: the WebGPU tracer

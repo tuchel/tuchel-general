@@ -1,13 +1,16 @@
 import * as T from 'three';
 import {Pass,FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
 
-/** Ground mist at daybreak (Extreme): air that thickens toward the lawn, `depth` m deep (its density falls by e over
+/** Ground mist at daybreak (Detailed and Extreme): air that thickens toward the lawn, `depth` m deep (its density falls by e over
  * that height), through which 1/`reach` of the light is lost per metre along the ground at its fullest. It lies while
  * the sun is between `sun[0]` and `sun[1]` degrees, fullest just after sunrise, and a third as much at the same sun in
  * the evening; `summer` is what a midsummer morning keeps of it. Looked up from each pixel's depth, so it costs one
  * pass and shows in the path-traced still as well (post.ts). It lies unevenly: within 150 m its density runs between
  * `patch[0]` and `patch[1]` of the mean, in pools about `patchSize` m across. */
-export const MIST={depth:1.3,reach:38,sun:[-7,13] as const,peak:2,evening:.3,summer:.45,patch:[.55,1.45] as const,patchSize:14};
+export const MIST={depth:1.3,reach:38,sun:[-7,22] as const,peak:5,evening:.3,summer:.6,patch:[.55,1.45] as const,patchSize:14,
+ /** Over the low country by the lake, from `from` m to `to` m below the house, the cold air lies `deep` times as thick, in
+  * banks about `size` m across whose density runs between the two shares of `share`. */
+ bank:{from:12,to:40,deep:3.5,size:210,share:[.35,1.65] as const}};
 
 /** How much mist lies (0–1) at the sun's elevation (degrees), `minutes` into day `day` of the year. */
 export function mistAmount(elevation:number,minutes:number,day:number){
@@ -25,6 +28,8 @@ vec3 mistOver(vec3 colour,vec3 eye,vec3 point,vec4 mist){
  float h=${MIST.depth.toFixed(2)},dy=(point.y-eye.y)/h,a=exp(-max(eye.y,0.0)/h),b=exp(-max(point.y,0.0)/h);
  float mean=abs(dy)<0.01?a:(a-b)/dy;
  float far=length(point-eye),pools=mix(mix(${MIST.patch[0].toFixed(2)},${MIST.patch[1].toFixed(2)},mistPools(point.xz/${MIST.patchSize.toFixed(1)})*0.65+mistPools(point.xz/${(MIST.patchSize/2.7).toFixed(1)}+7.3)*0.35),1.0,smoothstep(90.0,150.0,far));
+ float low=smoothstep(${MIST.bank.from.toFixed(1)},${MIST.bank.to.toFixed(1)},-point.y);
+ if(low>0.0)pools*=mix(1.0,${MIST.bank.deep.toFixed(1)}*mix(${MIST.bank.share[0]},${MIST.bank.share[1]},mistPools(point.xz/${MIST.bank.size.toFixed(1)}+3.1)*0.7+mistPools(point.xz/${(MIST.bank.size/2.6).toFixed(1)})*0.3),low);
  return mix(mist.rgb,colour,exp(-mist.a*pools*far*max(mean,0.0)));
 }`;
 

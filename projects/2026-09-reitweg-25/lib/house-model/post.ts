@@ -192,7 +192,7 @@ function passMaterials(pass:Pass){
  * grain. */
 /** `afterScene`: runs right after the scene is drawn, its target still bound. */
 /** `lamps`: how far the evening lamps are on (0–1), for the white balance indoors (look.ts). */
-export type PostOptions={lamps?:()=>number;samples:number;/** Moving frames sharpened for the screen (temporal.ts, CRISP; WebGPU renderer). */crisp?:boolean;sharpen?:()=>boolean;ao:boolean;bloom:boolean;lens?:{sun:T.DirectionalLight};/** Short shadows where things touch (contact-shadows.ts); needs `lens`. */contact?:boolean;/** Ground mist at daybreak (mist.ts); needs `lens`. */mist?:boolean;/** Where lamplight reaches the outdoor air, for its glow there (mist.ts, AIR_GLOW); needs `mist`. */glowLamps?:T.Vector3[];/** Wet ground mirrors the scene (wet-reflections.ts); needs `lens`. */wetMirror?:boolean;/** Moving frames build on the image the view has gathered (temporal.ts); needs `lens`. */temporal?:boolean;/** How many times white the screen is given now (hdr.ts); 0: white at most. */hdr?:()=>number;afterScene?:(renderer:T.WebGLRenderer,camera:T.Camera)=>void};
+export type PostOptions={lamps?:()=>number;samples:number;/** Moving frames sharpened for the screen (temporal.ts, CRISP; WebGPU renderer). */crisp?:boolean;sharpen?:()=>boolean;ao:boolean;bloom:boolean;lens?:{sun:T.DirectionalLight};/** Short shadows where things touch (contact-shadows.ts); needs `lens`. */contact?:boolean;/** Ground mist at daybreak (mist.ts); with `lens`, the shutter's smear too. */mist?:boolean;/** Where lamplight reaches the outdoor air, for its glow there (mist.ts, AIR_GLOW); needs `mist`. */glowLamps?:T.Vector3[];/** Wet ground mirrors the scene (wet-reflections.ts); needs `lens`. */wetMirror?:boolean;/** Moving frames build on the image the view has gathered (temporal.ts); needs `lens`. */temporal?:boolean;/** How many times white the screen is given now (hdr.ts); 0: white at most. */hdr?:()=>number;afterScene?:(renderer:T.WebGLRenderer,camera:T.Camera)=>void};
 export type PostView={eyeLevel:boolean;/** The trace generation whose kept light this frame may carry (carry.ts, LIGHT_CARRY). */carry?:number;/** It may carry the moving trace's light too (move-trace.ts). */moving?:boolean};
 /** How many frames of a resting view are drawn with the preset's samples. By then the average of shifted frames smooths
  * the edges itself, and the scene's multisampled copy is given back until the view moves or changes: with a pixel ratio of
@@ -226,7 +226,7 @@ export function createPost(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camer
   ao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:6,rings:2,samples:12});
   composer.addPass(new DepthHandoff(ao));composer.addPass(ao);
  }
- const lensCamera=options.lens&&camera instanceof T.PerspectiveCamera?camera:undefined;
+ const lensCamera=(options.lens||options.mist)&&camera instanceof T.PerspectiveCamera?camera:undefined;
  const depth=lensCamera?new DepthCapture(lensCamera):undefined;
  if(depth)composer.insertPass(depth,1);
  const contact=depth&&lensCamera&&options.lens&&options.contact?new ContactShadows(lensCamera,options.lens.sun,depth.target.texture):undefined;
@@ -235,22 +235,24 @@ export function createPost(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camer
  if(mirror){mirror.enabled=false;composer.addPass(mirror);}
  const mist={value:new T.Vector4()},glow={value:new T.Vector3()},mistPass=depth&&lensCamera&&options.mist?new MistPass(lensCamera,depth.target.texture,mist,glow,options.glowLamps?.slice(0,AIR_GLOW.most)):undefined;
  if(mistPass){mistPass.enabled=false;composer.addPass(mistPass);}
+ // Without the lens, only the mist reads this copy of the depth: none is made while the air is clear.
+ if(depth&&!options.lens)depth.enabled=false;
  const glowColour=new T.Vector3().setFromColor(new T.Color(AIR_GLOW.colour));
- const blur=depth&&lensCamera&&options.mist?new MotionBlur(lensCamera,depth.target.texture):undefined;
+ const blur=depth&&lensCamera&&options.lens&&options.mist?new MotionBlur(lensCamera,depth.target.texture):undefined;
  if(blur){blur.enabled=false;composer.addPass(blur);}
  // What falls over the finished frame (snowfall.ts) hides behind the scene by this copy of its depth, in metres from the
  // camera, taken as the scene is drawn: the scene's own depth buffer does not outlast every pass after it (the lens's).
- let fallDepth=depth;
+ let fallDepth=depth,falling=false;
  let bloom:QuarterResolutionBloom|undefined;
  // Faint and tight: a glow at the sun, glints and sunlit glass, never a veil over the room.
  if(options.bloom){bloom=new QuarterResolutionBloom(new T.Vector2(1,1),.06,.1,1);composer.addPass(bloom);}
  const shafts=lensCamera&&depth&&options.lens?new SunShafts(lensCamera,options.lens.sun,depth.target.texture):undefined;
  if(shafts)composer.addPass(shafts);
- const meter=lensCamera&&depth?new Meter(depth.target.texture,()=>lensCamera.aspect):undefined;
+ const meter=options.lens&&lensCamera&&depth?new Meter(depth.target.texture,()=>lensCamera.aspect):undefined;
  if(meter)composer.addPass(meter);
  const temporal=depth&&lensCamera&&options.temporal?new TemporalPass(lensCamera,depth.target.texture):undefined;
  const accumulate=temporal??new AccumulatePass(composer);composer.addPass(accumulate);
- const focusPass=depth?new FocusPass(new DepthOfField(depth.target.texture)):undefined;
+ const focusPass=depth&&options.lens?new FocusPass(new DepthOfField(depth.target.texture)):undefined;
  if(focusPass)composer.addPass(focusPass);
  const output=new FinishedOutput();composer.addPass(output);if(options.lamps)output.lamps=options.lamps;
  // With the kept image (temporal.ts) the chain ends there: that image is at full resolution whatever size the moving
@@ -397,10 +399,11 @@ export function createPost(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camer
   setMist:(amount:number,colour:T.Color,lampGlow=0)=>{
    if(!mistPass)return;mist.value.set(colour.r,colour.g,colour.b,amount/MIST.reach);
    const lit=options.glowLamps?.length?lampGlow*AIR_GLOW.strength:0;glow.value.copy(glowColour).multiplyScalar(lit);
-   mistPass.enabled=amount>.002||lit>0;
+   mistPass.enabled=amount>.002||lit>0;if(depth&&!options.lens)depth.enabled=mistPass.enabled||falling;
   },
   /** Keeps the scene's depth for what falls over the frame, or stops keeping it; the lens keeps it anyway. */
   keepDepth:(on:boolean)=>{
+   falling=on;if(depth&&!options.lens){depth.enabled=on||!!mistPass?.enabled;return;}
    if(!fallDepth&&on&&camera instanceof T.PerspectiveCamera){fallDepth=new DepthCapture(camera);fallDepth.setSize(composer.readBuffer.width,composer.readBuffer.height);composer.insertPass(fallDepth,1);}
    if(fallDepth&&fallDepth!==depth)fallDepth.enabled=on;
   },

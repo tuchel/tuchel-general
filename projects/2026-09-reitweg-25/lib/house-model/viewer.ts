@@ -28,7 +28,7 @@ import {createMoveTrace,moveTraceAsked} from './move-trace';
 import {addAlbedoOutput} from './albedo-pass';
 import {createPoolReflection} from './pool-reflection';
 import {hasShaderFeature,materialsOf,drawWithNodes} from './shader-features';
-import {createClouds} from './clouds';
+import {createClouds,SWEEP} from './clouds';
 import {fitPng} from './photo-size';
 import type {CarModels} from './car-models';
 import {places,type Place,type AirState} from './experience-data';
@@ -206,7 +206,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
 
  // Light.
  let invalidate=()=>{};
- // Extreme: ray-marched cumulus and their shadows (clouds.ts).
+ // Detailed and Extreme: ray-marched cumulus and their shadows (clouds.ts).
  const clouds=realistic&&tier.clouds?createClouds(renderer,gpu?.tsl&&gpu.NodeMaterial&&gpu.QuadMesh?{tsl:gpu.tsl,NodeMaterial:gpu.NodeMaterial,QuadMesh:gpu.QuadMesh}:undefined):undefined;
  const lighting=realistic?createLighting(renderer,scene,model.root,{shadowSize:tier.shadowSize,clouds,soft:softened,gpu:gpu?.SkyMesh?gpu as LightingGPU:undefined}):undefined;
  let sun:T.DirectionalLight,environment:{texture:T.Texture;dispose():void}|undefined;
@@ -431,7 +431,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  let shows:ReturnType<typeof createPostGPU>|undefined;
  const falls=gpu?.tsl&&gpu.NodeMaterial?{tsl:gpu.tsl,NodeMaterial:gpu.NodeMaterial,over:(o:T.Object3D,c:T.Camera)=>shows?.over(o,c)}:undefined;
  const makePost=(...a:Parameters<typeof createPost>)=>gpu?.tsl&&gpu.NodeMaterial&&gpu.QuadMesh?shows=createPostGPU(...a,{tsl:gpu.tsl,ao:gpu.ao,bloom:gpu.bloom,NodeMaterial:gpu.NodeMaterial,QuadMesh:gpu.QuadMesh}):createPost(...a);
- const post=realistic?makePost(renderer,scene,camera,{lamps:()=>lighting?.reading?.dusk??0,samples:tier.samples,crisp:tier.crisp||built.steerMotion,sharpen:()=>tier.crisp,ao:tier.ao,bloom:tier.bloom,lens:tier.lens&&lighting?{sun:lighting.sun}:undefined,contact:tier.weathered,mist:tier.weathered,wetMirror:tier.wetMirror,glowLamps:tier.lampGlow?lampsOutdoors():undefined,temporal:tier.temporal&&new URLSearchParams(location.search).get('taa')!=='off',hdr:()=>(gpu?bright&&!plain:screen&&renderer.outputColorSpace===DisplayP3ColorSpace)?HDR.peak:0,afterScene:occlusion?(r,c)=>occlusion.test(r,c):undefined}):undefined;
+ const post=realistic?makePost(renderer,scene,camera,{lamps:()=>lighting?.reading?.dusk??0,samples:tier.samples,crisp:tier.crisp||built.steerMotion,sharpen:()=>tier.crisp,ao:tier.ao,bloom:tier.bloom,lens:tier.lens&&lighting?{sun:lighting.sun}:undefined,contact:tier.weathered,mist:tier.mist,wetMirror:tier.wetMirror,glowLamps:tier.lampGlow?lampsOutdoors():undefined,temporal:tier.temporal&&new URLSearchParams(location.search).get('taa')!=='off',hdr:()=>(gpu?bright&&!plain:screen&&renderer.outputColorSpace===DisplayP3ColorSpace)?HDR.peak:0,afterScene:occlusion?(r,c)=>occlusion.test(r,c):undefined}):undefined;
  if(post){mistFor=r=>{if(scene.fog){
   const outdoors=study.enabled&&level==='exterior',lies=outdoors&&!snowing&&!raining?Math.max(world.mode==='autumn'?.38:0,mistAmount(r.apparentElevation,study.minutes,study.day)):0;
   // The lamps' glow hangs in mist, rain and falling snow, and faintly in any night's air (mist.ts).
@@ -610,12 +610,21 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   coverage.draw(camera,()=>{if(horizon&&camera instanceof T.PerspectiveCamera)horizon(camera,plants);else plants();});
   if(perf){canvas.dataset.skippedDraws=String(coverage.skipped);canvas.dataset.partialTrees=String(leaves?.partial??0);}
  };
+ let cloudClock=0,sweeping=false,swept=false;
+ // A cloud that came over the house, or left it, dims or frees the sun for the room reflections and the traced picture.
+ const settleClouds=()=>{clearTimeout(cloudSettle);cloudSettle=setTimeout(()=>{void motionTrace?.relight();probes?.request();live?.relight();changed();},SUN_SETTLE);};
+
  const draw=(now:number)=>{
   if(!visible||document.hidden){previous=now;return;}
   const delta=Math.min((now-previous)/1000,.05);previous=now;
   const space=wide?DisplayP3ColorSpace:T.SRGBColorSpace;if(renderer.outputColorSpace!==space){renderer.outputColorSpace=space;needsFrame=true;}
   breeze?.tick(now);
-  if(breeze?.breezing){waterTime.value=breeze.seconds;if(world.weather)lighting?.drift(breeze.seconds,world.weather.wind);else if(breeze?.breezeOn)lighting?.drift(breeze.seconds);}
+  if(breeze?.breezing){waterTime.value=breeze.seconds;if(world.weather)lighting?.drift(breeze.seconds,world.weather.wind);}
+  // The clouds the Light panel sends up drift in the breeze, and sweep on while the view moves (clouds.ts, SWEEP); at rest
+  // they stand, so that the picture can settle.
+  if(clouds?.enabled&&!world.weather){const pace=breeze?.breezeOn?1:sweeping&&!reduced?SWEEP:0;
+   if(pace){cloudClock+=delta*pace;if(pace===SWEEP)lighting?.sweep(cloudClock);else lighting?.drift(cloudClock);swept=true;}
+   else if(swept){swept=false;lighting?.restClouds();settleClouds();}}
   moving=rig.update(now);
   if(rig.eyeLevel){
    if(lookRate.x||lookRate.y){rig.lookBy(lookRate.x*delta*1.9,lookRate.y*delta*1.3);moving=true;}
@@ -630,7 +639,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    if(Math.abs(roomTarget-room)>.005){room+=(roomTarget-room)*Math.min(1,delta*3);lighting?.setRoom(room);moving=true;}
   }
   if(controls.enabled&&controls.update(delta))moving=true;
-  if(moving){orbit.moved(now);turned();}
+  if(moving){orbit.moved(now);turned();}sweeping=moving;
   // No sky blocker renders or room cube faces in the middle of an orbit.
   // Keep an already lit view until the next complete bake swaps in.
   const orbiting=orbit.busy(now);
@@ -1011,7 +1020,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    clearTimeout(sunSettle);sunSettle=setTimeout(()=>{void motionTrace?.relight();bounce?.request();probes?.request();live?.relight();changed();},SUN_SETTLE);changed();
   },
   /** Clouds and their shadows on or off (Extreme); room reflections and the traced image follow the re-baked sky. */
-  setClouds:(on:boolean)=>{if(!lighting?.setClouds(on))return;clearTimeout(cloudSettle);cloudSettle=setTimeout(()=>{void motionTrace?.relight();probes?.request();live?.relight();changed();},SUN_SETTLE);changed();},
+  setClouds:(on:boolean)=>{if(!lighting?.setClouds(on))return;settleClouds();changed();},
   /** The neighbors' buildings on or off; their shadows and the traced image follow. */
   setNeighbors:(on:boolean)=>{
    if(on===neighborsOn)return;neighborsOn=on;

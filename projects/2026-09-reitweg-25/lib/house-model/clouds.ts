@@ -1,8 +1,9 @@
 import * as T from 'three';
 import {FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
-import {addShaderFeature,materialsOf} from './shader-features';
+import {addShaderFeature,after,materialsOf} from './shader-features';
+import {colourPass,colourPassNode} from './albedo-pass';
 
-/** Fair-weather cumulus on a spring morning (Extreme): a layer from 1,400 to 2,600 m above the house, about a third of
+/** Fair-weather cumulus on a spring morning (Detailed and Extreme): a layer from 1,400 to 2,600 m above the house, about a third of
  * the sky covered, drifting east-north-east at 8 m/s while Breeze is on.
  *
  * At that height the lot's 300 m are a pinprick, so the clouds seen from anywhere on it depend only on direction: they
@@ -12,12 +13,25 @@ import {addShaderFeature,materialsOf} from './shader-features';
  * sunlight reaches each point of the ground through the clouds; every lit surface reads it, so cloud shadows cross the
  * fields. Off until the Clouds toggle (More) turns them on, so the sun's light reads alone through the day. */
 /** `wind`: the clouds' velocity in metres a second, x east and −z north (from the west-south-west, as on a westerly day). */
-export const CLOUDS={base:1400,top:2600,coverage:.36,extinction:.045,wind:[7.4,-3.1] as const,
+export const CLOUDS={base:1400,top:2600,coverage:.36,extinction:.045,
+ /** Metres from cloud to cloud, and across the billows that rag their edges: small enough that several shadows lie on the
+  * fields in one view. */
+ cell:1100,puff:190,wind:[7.4,-3.1] as const,
  /** The sky texture is baked in bands of 64 rows; a new sun re-bakes `perFrame` of them a frame, round the sky in four
   * frames, so dragging the time of day stays smooth. */
  sky:{width:4096,height:1024,band:64,perFrame:4},shadow:{size:512,span:3000},
- /** Where the cloud field starts: the house sits in sunshine. */
- start:[0,2000] as const};
+ /** Where the cloud field starts: at the opening hour the house sits in sunshine, with shadows on either side of the field the opening view shows. */
+ start:[39680,640] as const};
+
+/** While the view moves, clouds without a breeze drift this many times faster than the wind carries them, so that their
+ * shadows are seen to cross the fields; they stop with the view. */
+export const SWEEP=5;
+/** What reaches the ground in full cloud shadow, from the sky alone. The path tracer knows only the cloud over the house,
+ * so its light is given the shadows with the colours it is multiplied by (albedo-pass.ts), against that at the house. */
+const SKYLIT=.3;
+
+/** Heights are read on a scale of their own, or a column through small cells would meet cloud nearly always. */
+const FLAT=(CLOUDS.cell/2400).toFixed(4);
 
 const NOISE=`
 float hash3(vec3 p){p=fract(p*0.3183099+0.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
@@ -36,11 +50,11 @@ float cloudDensity(vec3 p,bool detail){
  float h=(p.y-BASE)/(TOP-BASE);if(h<0.0||h>1.0)return 0.0;
  vec3 q=p+vec3(uWind.x,0.0,uWind.y);
  float groups=(fbm3(vec3(q.xz/9000.0,1.7),3)-0.438)/0.091;
- float cells=(fbm3(q/2400.0,3)-0.438)/0.091;
+ float cells=(fbm3(vec3(q.x,q.y*${FLAT},q.z)/${CLOUDS.cell.toFixed(1)},3)-0.438)/0.091;
  float excess=cells-(uCoverage-groups*0.35);if(excess<=0.0)return 0.0;
  float top=0.25+0.75*clamp(excess/1.6,0.0,1.0);
  float d=clamp(excess/0.8,0.0,1.0)*smoothstep(0.0,0.05,h)*(1.0-smoothstep(top*0.55,top,h));
- if(detail&&d>0.0)d=clamp(d-(1.0-d)*fbm3(q/280.0+vec3(0.0,h*2.0,0.0),2)*0.8,0.0,1.0);
+ if(detail&&d>0.0)d=clamp(d-(1.0-d)*fbm3(q/${CLOUDS.puff.toFixed(1)}+vec3(0.0,h*2.0,0.0),2)*0.8,0.0,1.0);
  return d;
 }`;
 
@@ -58,11 +72,11 @@ fn cloudDensity(p:vec3<f32>,detail:bool,field:vec4<f32>)->f32{
  let h=(p.y-CLOUD_BASE)/(CLOUD_TOP-CLOUD_BASE);if(h<0.0||h>1.0){return 0.0;}
  let q=p+vec3<f32>(field.x,0.0,field.y);
  let groups=(cloudFbm(vec3<f32>(q.xz/9000.0,1.7),3)-0.438)/0.091;
- let cells=(cloudFbm(q/2400.0,3)-0.438)/0.091;
+ let cells=(cloudFbm(vec3<f32>(q.x,q.y*${FLAT},q.z)/${CLOUDS.cell.toFixed(1)},3)-0.438)/0.091;
  let excess=cells-(field.z-groups*0.35);if(excess<=0.0){return 0.0;}
  let top=0.25+0.75*clamp(excess/1.6,0.0,1.0);
  var d=clamp(excess/0.8,0.0,1.0)*smoothstep(0.0,0.05,h)*(1.0-smoothstep(top*0.55,top,h));
- if(detail&&d>0.0){d=clamp(d-(1.0-d)*cloudFbm(q/280.0+vec3<f32>(0.0,h*2.0,0.0),2)*0.8,0.0,1.0);}
+ if(detail&&d>0.0){d=clamp(d-(1.0-d)*cloudFbm(q/${CLOUDS.puff.toFixed(1)}+vec3<f32>(0.0,h*2.0,0.0),2)*0.8,0.0,1.0);}
  return d;
 }
 fn cloudHg(c:f32,g:f32)->f32{let g2=g*g;return (1.0-g2)/(12.566371*pow(1.0+g2-2.0*g*c,1.5));}
@@ -183,8 +197,9 @@ export function createClouds(renderer:T.WebGLRenderer,gpu?:CloudsGPU){
  };
  const bands=Math.ceil(S.height/S.band);
  // `owed`: bands still to re-bake for a new sun; `drifting`: the wind moved the clouds since the last full round.
- let band=0,owed=1,drifting=false,lastWind=0;
- const shadowUniforms={uCloudShadow:{value:shadowTarget.texture},uCloudSpan:{value:H.span}};
+ // `swept`: only the ground's shadow has followed the wind, while the view moves; `stale`: the sky has yet to follow it.
+ let band=0,owed=1,drifting=false,lastWind=0,swept=false,stale=false;
+ const shadowUniforms={uCloudShadow:{value:shadowTarget.texture},uCloudSpan:{value:H.span},uCloudTraced:colourPass};
  const drawBand=()=>{
   const y=band*S.band,h=Math.min(S.band,S.height-y);
   skyMaterial.uniforms.uBand.value.set(y/S.height,(y+h)/S.height);band2.copy(skyMaterial.uniforms.uBand.value);
@@ -215,9 +230,14 @@ export function createClouds(renderer:T.WebGLRenderer,gpu?:CloudsGPU){
    // The field is sampled at position + offset, so the clouds travel opposite to the offset's change: with the wind.
    wind.value.set(CLOUDS.start[0]-flow[0]*seconds,CLOUDS.start[1]-flow[1]*seconds);if(on.value)drifting=true;
   },
+  /** The same for a moving view, whose frames have no time for the sky: only the shadow on the ground moves, one small
+   * texture a frame. `rest` lets the sky follow. */
+  sweep:(seconds:number)=>{if(!on.value)return;lastWind=seconds;wind.value.set(CLOUDS.start[0]-CLOUDS.wind[0]*seconds,CLOUDS.start[1]-CLOUDS.wind[1]*seconds);swept=stale=true;},
+  rest:()=>{if(!stale)return false;stale=swept=false;owed=bands;return true;},
   /** Draws up to `count` bands of the sky texture after a new sun (one while the clouds drift) and the shadow texture;
    * true when anything changed. */
-  update:(count=1)=>{
+  update:(count=1):boolean|'shadow'=>{
+   if(swept&&!owed){swept=false;draw(shadowQuad,shadowTarget);return 'shadow';}
    if(!owed&&!drifting)return false;
    // Zero density gives the same transparent sky and full sun in every direction.
    if(!on.value){draw(skyQuad,skyTarget);drawShadow();owed=0;return true;}
@@ -230,7 +250,7 @@ export function createClouds(renderer:T.WebGLRenderer,gpu?:CloudsGPU){
   /** Shows or clears the clouds; the sky and the shadow re-bake as for a new sun. True when that is a change. */
   setEnabled:(value:boolean)=>{if(value===on.value>0)return false;on.value=value?1:0;
    skyTarget.setSize(value?S.width:1,value?S.height:1);shadowTarget.setSize(value?H.size:1,value?H.size:1);
-   band=0;owed=value?bands:1;drifting=false;return true;},
+   band=0;owed=value?bands:1;drifting=swept=stale=false;return true;},
   /** Sunlight reaching the house through the clouds (0–1), for the path tracer's sun. */
   atHouse:()=>{
    if(!on.value)return 1;
@@ -258,9 +278,12 @@ export function createClouds(renderer:T.WebGLRenderer,gpu?:CloudsGPU){
       vCloudWorld=(modelMatrix*cloudWorld).xyz;`);
      const chunk=T.ShaderChunk.lights_fragment_begin,anchor='getDirectionalLightInfo( directionalLight, directLight );';
      if(!chunk.includes(anchor))throw new Error('lights_fragment_begin has no directional light step');
-     shader.fragmentShader='uniform sampler2D uCloudShadow;uniform float uCloudSpan;varying vec3 vCloudWorld;\n'+shader.fragmentShader.replace('#include <lights_fragment_begin>',
+     const traced=after(shader.fragmentShader,'color_fragment',`if(uCloudTraced>0.5)diffuseColor.rgb*=mix(${SKYLIT.toFixed(2)},1.0,texture2D(uCloudShadow,vCloudWorld.xz/uCloudSpan+0.5).r)/mix(${SKYLIT.toFixed(2)},1.0,texture2D(uCloudShadow,vec2(0.5)).r);`);
+     shader.fragmentShader='uniform sampler2D uCloudShadow;uniform float uCloudSpan;uniform float uCloudTraced;varying vec3 vCloudWorld;\n'+traced.replace('#include <lights_fragment_begin>',
       chunk.replace(anchor,anchor+'\ndirectLight.color*=texture2D(uCloudShadow,vCloudWorld.xz/uCloudSpan+0.5).r;'));
-    },variant:'',nodes:slots=>{const {texture,positionWorld}=slots.tsl,share=texture(shadowTarget.texture,positionWorld.xz.div(H.span).add(.5)).r;slots.sunlight=slots.sunlight?slots.sunlight.mul(share):share;}});
+    },variant:'',nodes:slots=>{const {texture,positionWorld,vec2,mix,materialColor}=slots.tsl,share=texture(shadowTarget.texture,positionWorld.xz.div(H.span).add(.5)).r.toVar();
+     const here=mix(SKYLIT,1,share).div(mix(SKYLIT,1,texture(shadowTarget.texture,vec2(.5)).r));slots.colour=(slots.colour??materialColor).mul(mix(1,here,colourPassNode(slots.tsl)));
+     slots.sunlight=slots.sunlight?slots.sunlight.mul(share):share;}});
    }});
   },
   dispose:()=>{skyTarget.dispose();shadowTarget.dispose();houseTarget.dispose();skyMaterial.dispose();shadowMaterial.dispose();skyQuad.dispose?.();shadowQuad.dispose?.();},
