@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {build} from 'esbuild';
 await build({entryPoints:['lib/house-model/device-tier.ts','lib/house-model/mist.ts'],outdir:'tmp/air-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external'});
-const {tiers,tierFor}=await import('../tmp/air-check/device-tier.mjs'),{AIR_GLOW,MIST}=await import('../tmp/air-check/mist.mjs');
-const read=f=>fs.readFileSync(`lib/house-model/${f}`,'utf8'),post=read('post-gpu.ts'),viewer=read('viewer.ts');
+const {tiers,tierFor}=await import('../tmp/air-check/device-tier.mjs'),{AIR_GLOW,MIST,mistAmount,mistGlsl}=await import('../tmp/air-check/mist.mjs');
+const read=f=>fs.readFileSync(`lib/house-model/${f}`,'utf8'),post=read('post-gpu.ts'),webgl=read('post.ts'),viewer=read('viewer.ts');
 
 // Extreme on a computer only.
 for(const q of ['detailed','balanced','model'])assert.equal(tiers[q].lampGlow,false,`${q} has no glow in the air`);
@@ -25,6 +25,13 @@ assert(/outdoors\?r\.dusk\*Math\.max\(lies,snowing\|\|raining\?1:0,AIR_GLOW\.cle
 assert(post.includes('If(mist.a.greaterThan(0).or(glowing.x.greaterThan(0))'),'worked out for either');
 // The path-traced still has no air of its own and is given the same glow.
 assert(post.includes('shafted(misted(vec4(mix(light,fogColour,smoothstep(fogRange.x,fogRange.y,d)),1)))'));
+// Mist in Detailed and Extreme, and it still lies at the Morning light, the sun 12° up; none by day, less in the evening.
+for(const q of ['extreme','detailed'])assert(tiers[q].mist);for(const q of ['balanced','model'])assert(!tiers[q].mist);assert(!tierFor('detailed',true).mist,'not on a phone');
+assert(mistAmount(5,430,253)>.7&&mistAmount(12,480,253)>.4&&mistAmount(12,480,172)>.25&&mistAmount(23,560,253)===0&&mistAmount(5,1120,253)<.35);
+// On WebGL the depth copy the mist reads is made only while there is mist, or something falls.
+assert(/mistPass\.enabled=amount>\.002;depth\.enabled=mistPass\.enabled\|\|falling;/.test(webgl)&&/made\.enabled=false;/.test(webgl)&&/if\(depth\)depth\.enabled=on\|\|!!mistPass\?\.enabled;/.test(webgl));
+// It lies deeper over the low country by the lake, in both renderers.
+assert(MIST.bank.to<42.2&&mistGlsl.includes('-point.y')&&/\{bank\}=MIST/.test(post));
 // Mist lies unevenly near by and evenly far off, round its mean.
 assert(MIST.patch[0]<1&&MIST.patch[1]>1&&Math.abs((MIST.patch[0]+MIST.patch[1])/2-1)<.05&&post.includes('smoothstep(90,150,far)'));
 console.log(`Passed: in Extreme on a computer, lit windows and the path lights hang a glow in mist, rain and snowfall (${AIR_GLOW.clear*100}% of it on a clear night), in the live view and the traced still; mist lies in pools.`);

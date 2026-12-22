@@ -124,7 +124,8 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
     const far=select(d.greaterThanEqual(farthest.mul(.999)),600,d.mul(length(ray))).toVar(),point=eye.add(dir.mul(far)).toVar();
     const dy=point.y.sub(eye.y).div(MIST.depth).toVar(),level=abs(dy).lessThan(.01),a=exp(max(eye.y,0).div(-MIST.depth)).toVar(),b=exp(max(point.y,0).div(-MIST.depth));
     const mean=select(level,a,a.sub(b).div(select(level,1,dy)));
-    const lie=mix(mix(float(MIST.patch[0]),float(MIST.patch[1]),pools(point.xz.div(MIST.patchSize)).mul(.65).add(pools(point.xz.div(MIST.patchSize/2.7).add(7.3)).mul(.35))),1,smoothstep(90,150,far));
+    const {bank}=MIST,low=smoothstep(bank.from,bank.to,point.y.negate()),banks=mix(float(bank.share[0]),float(bank.share[1]),pools(point.xz.div(bank.size).add(3.1)).mul(.7).add(pools(point.xz.div(bank.size/2.6)).mul(.3))).mul(bank.deep);
+    const lie=mix(mix(float(MIST.patch[0]),float(MIST.patch[1]),pools(point.xz.div(MIST.patchSize)).mul(.65).add(pools(point.xz.div(MIST.patchSize/2.7).add(7.3)).mul(.35))),1,smoothstep(90,150,far)).mul(mix(1,banks,low));
     colour.assign(mix(mist.rgb,colour,exp(mist.a.mul(lie).mul(far).mul(max(mean,0)).negate())));
     if(lamps)If(glowing.x.greaterThan(0),()=>{
      const sum=float(0).toVar();
@@ -584,7 +585,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
    if(!rest)shafts?.reset();shafts?.render(indoor);
    // Without lens effects or bloom a moving, non-temporal frame is
    // exactly the scene texture. Let the finish sample it directly.
-   if(!refining&&!kept&&!options.lens&&!glow&&!mist&&!options.wetMirror){
+   if(!refining&&!kept&&!options.lens&&!glow&&!(mist&&(mist.value.w>0||glowing.value.x>0))&&!options.wetMirror){
     direct=true;frames=1;showing=target;toScreen();return;
    }
    const [was,next]=settled;current.value=target.texture;history.value=was.texture;weight.value=1/(frames+1);
