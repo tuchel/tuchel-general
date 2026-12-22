@@ -108,7 +108,7 @@ export const UNSEEN_TREES:[number,number][]=[[421,426]];
 export const viewpoints = {
  /** The opening view: over the entrance court to the lot, Lake Starnberg and the Alps, clear of the avenue's trees. */
  alps:{label:'Toward the Alps',position:[-35,34,-52],target:[-4,11.5,9],span:77,reach:72,fov:45},
- courtyard:{label:'Courtyard',position:[24,25,44],target:[-10,1,9],span:36},
+ courtyard:{label:'From above',position:[24,25,44],target:[-10,1,9],span:36},
  east:{label:'East garden',position:[48,20,21],target:[-1,2,1],span:41},
  arrival:{label:'Arrival',position:[-47,24,-35],target:[-14,1,0],span:48},
  estate:{label:'Whole lot',position:[65,62,89],target:[8,0,8],span:115},

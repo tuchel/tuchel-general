@@ -4,8 +4,8 @@ const at=(x:number,z:number,h:number):[number,number,number]=>{const [a,b]=p(x,z
 const upper=(x:number,z:number,h:number):[number,number,number]=>{const [a,b]=p(x,z);return [a+UPPER_PLAN_X_OFFSET,h,b];};
 /** Eye-level places; exposure follows how much sky each spot sees (lighting.ts, roomExposure). */
 export const places:Record<Place,{label:string;short:string;position:[number,number,number];target:[number,number,number];caption:string}>={
- fireside:{label:'By the fire',short:'Hearth',position:[1.05,1.44,6.27],target:[-.055,1.04,9.15],caption:'Family room · facing the south windows'},
- stargaze:{label:'Under the stars',short:'Sky',position:[6,1.65,15.7],target:[6,9.5,24.4],caption:'By the pool · looking south'},
+ fireside:{label:'By the fire',short:'Fireplace',position:[1.05,1.44,6.27],target:[-.055,1.04,9.15],caption:'Family room · facing the south windows'},
+ stargaze:{label:'Under the stars',short:'Stars',position:[6,1.65,15.7],target:[6,9.5,24.4],caption:'By the pool · looking south'},
  lane:{label:'At the curbside',short:'Curbside',position:[-43,1.65,-2.5],target:[-22,3,2],caption:'Street level · across the front wall to the house'},
  entrance:{label:'Along the entrance walk',short:'Entrance',position:[-25,1.65,-2.21],target:[-14,1.4,1.1],caption:'Standing height · approaching the front door'},
  pool:{label:'Under the courtyard eaves',short:'Eaves',position:[-12,1.65,5.7],target:[-9,1.3,20],caption:'Standing height · looking toward the pool'},
