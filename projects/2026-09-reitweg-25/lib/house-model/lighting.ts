@@ -171,9 +171,10 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
    shader.uniforms.uTwilight=evening;shader.fragmentShader='uniform vec2 uTwilight;\n'+shader.fragmentShader;
    if(env){shader.uniforms.uGround=ground;shader.uniforms.uEnvSaturation=saturation;shader.fragmentShader='uniform vec3 uGround;uniform float uEnvSaturation;\n'+shader.fragmentShader;}
    else{shader.uniforms.uMoon=moon;shader.fragmentShader='uniform vec4 uMoon;\n'+shader.fragmentShader;}
-   shader.fragmentShader=shader.fragmentShader.replace('gl_FragColor = vec4( texColor, 1.0 );',nightSky+twilightSky+(env?'':celestial)+(env?'\ntexColor=mix(vec3(dot(texColor,vec3(0.2126,0.7152,0.0722))),texColor,uEnvSaturation);texColor=mix(texColor,uGround,smoothstep(0.0,-0.06,direction.y));':`\ntexColor*=min(1.0,${SUN_DISC.toFixed(1)}/max(max(texColor.r,texColor.g),max(texColor.b,1.0)));`)+'\ngl_FragColor = vec4( texColor, 1.0 );');
+   if(clouds){shader.uniforms.uClouds={value:clouds.sky};shader.fragmentShader=shader.fragmentShader.replace('void main() {','uniform sampler2D uClouds;\n'+clouds.sample+'\nvoid main() {');}
+   shader.fragmentShader=shader.fragmentShader.replace('gl_FragColor = vec4( texColor, 1.0 );',nightSky+twilightSky+(env?'':celestial)+(clouds?'\n{vec4 cloud=cloudsToward(direction);texColor=texColor*cloud.a+cloud.rgb;}':'')+(env?'\ntexColor=mix(vec3(dot(texColor,vec3(0.2126,0.7152,0.0722))),texColor,uEnvSaturation);texColor=mix(texColor,uGround,smoothstep(0.0,-0.06,direction.y));':`\ntexColor*=min(1.0,${SUN_DISC.toFixed(1)}/max(max(texColor.r,texColor.g),max(texColor.b,1.0)));`)+'\ngl_FragColor = vec4( texColor, 1.0 );');
   };
-  if(!gpu)s.material.customProgramCacheKey=()=>env?'reitweg-env-sky':'reitweg-sky';
+  if(!gpu)s.material.customProgramCacheKey=()=>(env?'reitweg-env-sky':'reitweg-sky')+(clouds?'-clouds':'');
   const u=valuesOf(s);u.turbidity.value=SKY.turbidity;u.rayleigh.value=SKY.rayleigh;u.mieCoefficient.value=SKY.mie;u.mieDirectionalG.value=SKY.g;u.showSunDisc.value=disc;u.cloudCoverage.value=clouds?0:SKY.clouds;
   // The clouds stand still: three's sky for the WebGPU renderer would drift them with its own clock, and a still frame's
   // average would smear them.
@@ -295,7 +296,8 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
    let changed:false|'air'|'light'=false;
    // A new sun re-bakes the cloud sky a few bands a frame, then the sky light is regenerated; drifting clouds re-bake a
    // band a frame and refresh the sky light every two seconds.
-   if(clouds?.update(CLOUDS.sky.perFrame)){changed='air';if(cloudsAll){if(!clouds.baking){envDirty=true;cloudsAll=false;}}else if(now-envAt>2000)envDirty=true;}
+   const drawn=clouds?.update(CLOUDS.sky.perFrame);
+   if(clouds&&drawn){changed='air';if(drawn==='shadow'){/* A moving view: the sky follows at rest. */}else if(cloudsAll){if(!clouds.baking){envDirty=true;cloudsAll=false;}}else if(now-envAt>2000)envDirty=true;}
    if(!Number.isFinite(viewAzimuth)||Math.abs(Math.atan2(Math.sin(azimuth-viewAzimuth),Math.cos(azimuth-viewAzimuth)))>.03){updateFog(azimuth);changed='air';}
    if(envDirty&&now-envAt>140){envAt=now;refreshEnvironment();changed='light';}
    return changed;
@@ -305,6 +307,9 @@ export function createLighting(renderer:T.WebGLRenderer,scene:T.Scene,root:T.Obj
   setClouds:(on:boolean)=>{if(!clouds?.setEnabled(on))return false;cloudsAll=true;return true;},
   /** Moves the clouds with the breeze (clouds.ts). */
   drift:(seconds:number,flow?:readonly number[])=>clouds?.drift(seconds,flow),
+  /** Their shadows alone, while the view moves; at rest the sky follows, and its light after it. */
+  sweep:(seconds:number)=>clouds?.sweep(seconds),
+  restClouds:()=>{if(clouds?.rest())cloudsAll=true;},
   /** Sunlight reaching the house through the clouds (0–1). */
   get sunThroughClouds(){return clouds?clouds.atHouse():1;},
   /** The sky without its sun disc as a float equirectangular texture, for the path tracer, read back a moment after it

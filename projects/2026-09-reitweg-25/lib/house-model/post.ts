@@ -7,6 +7,7 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {Pass,FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
 import {finish} from './look';
 import {DepthCapture} from './lens';
+import {MIST,MistPass} from './mist';
 
 /** Ambient occlusion at half resolution, with normals reconstructed from the main pass's
  * depth; no second scene render. */
@@ -90,7 +91,7 @@ function passMaterials(pass:Pass){
  return found;
 }
 /** `lamps`: how far the evening lamps are on (0–1), for the white balance indoors (look.ts). */
-export type ImageOptions={lamps?:()=>number;samples:number;ao:boolean;bloom:boolean};
+export type ImageOptions={lamps?:()=>number;samples:number;ao:boolean;bloom:boolean;/** Ground mist at daybreak (mist.ts). */mist?:boolean};
 export type PostView={eyeLevel:boolean;/** The trace generation whose kept light this frame may carry (carry.ts, LIGHT_CARRY). */carry?:number;};
 /** What the viewer asks of an image chain: this one, or Extreme's (post-gpu.ts). */
 export type Post={
@@ -115,6 +116,8 @@ export type Post={
  /** The settled image to the canvas again, as its last refined frame showed it and without drawing the scene: under
   * what moves over a resting view (snowfall.ts). Only while frames are accumulated. */
  replay():void;
+ /** How much mist lies (0–1, mist.ts) and its colour, and how far the lamps' glow hangs in the air (Extreme). */
+ setMist(amount:number,colour:T.Color,lampGlow?:number):void;
  /** Keeps the scene's depth for what falls over the frame, or stops keeping it. */
  keepDepth(on:boolean):void;
  /** The scene's depth as last drawn. */
@@ -156,14 +159,18 @@ export function createPost(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camer
  }
  // What falls over the finished frame (snowfall.ts) hides behind the scene by this copy of its depth, in metres from the
  // camera, taken as the scene is drawn: the scene's own depth buffer does not outlast every pass after it.
- let fallDepth:DepthCapture|undefined;
+ let depth:DepthCapture|undefined,mistPass:MistPass|undefined,falling=false;
+ const keep=(lens:T.PerspectiveCamera)=>{const made=new DepthCapture(lens);made.enabled=false;made.setSize(composer.readBuffer.width,composer.readBuffer.height);composer.insertPass(made,1);return made;};
+ // Mist reads the same copy; none is made while the air is clear and nothing falls.
+ const mist={value:new T.Vector4()};
+ if(options.mist&&camera instanceof T.PerspectiveCamera){depth=keep(camera);mistPass=new MistPass(camera,depth.target.texture,mist);mistPass.enabled=false;composer.addPass(mistPass);}
  let bloom:QuarterResolutionBloom|undefined;
  // Faint and tight: a glow at the sun, glints and sunlit glass, never a veil over the room.
  if(options.bloom){bloom=new QuarterResolutionBloom(new T.Vector2(1,1),.06,.1,1);composer.addPass(bloom);}
  const accumulate=new AccumulatePass(composer);composer.addPass(accumulate);
  const output=new FinishedOutput();composer.addPass(output);if(options.lamps)output.lamps=options.lamps;
  return {
-  passes:([['scene',scenePass],['ao',ao],['bloom',bloom],['accumulate',accumulate],['output',output]] as [string,Pass|undefined][]).filter((p):p is [string,Pass]=>!!p[1]),
+  passes:([['scene',scenePass],['ao',ao],['mist',mistPass],['bloom',bloom],['accumulate',accumulate],['output',output]] as [string,Pass|undefined][]).filter((p):p is [string,Pass]=>!!p[1]),
   setSize:(width:number,height:number,ratio:number)=>{composer.setSize(width*ratio,height*ratio);},
   compileAsync:(object:T.Object3D)=>{
    const previous=renderer.getRenderTarget();renderer.setRenderTarget(target);
@@ -200,12 +207,16 @@ export function createPost(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camer
   get accumulated(){return accumulate.frames;},
   temporal:false,
   replay:()=>{output.renderToScreen=true;output.render(renderer,null as unknown as T.WebGLRenderTarget,accumulate.settled,0,false);},
+  setMist:(amount,colour)=>{
+   if(!mistPass||!depth)return;mist.value.set(colour.r,colour.g,colour.b,amount/MIST.reach);
+   mistPass.enabled=amount>.002;depth.enabled=mistPass.enabled||falling;
+  },
   keepDepth:(on:boolean)=>{
-   if(!fallDepth&&on&&camera instanceof T.PerspectiveCamera){fallDepth=new DepthCapture(camera);fallDepth.setSize(composer.readBuffer.width,composer.readBuffer.height);composer.insertPass(fallDepth,1);}
-   if(fallDepth)fallDepth.enabled=on;
+   falling=on;if(!depth&&on&&camera instanceof T.PerspectiveCamera)depth=keep(camera);
+   if(depth)depth.enabled=on||!!mistPass?.enabled;
   },
   /** In metres from the camera (keepDepth). */
-  get depth(){return fallDepth?.enabled?fallDepth.target.texture:null;},
+  get depth(){return depth?.enabled?depth.target.texture:null;},
   reset:()=>{accumulate.frames=0;},
   dispose:()=>{for(const p of composer.passes)(p as Pass&{dispose?:()=>void}).dispose?.();composer.dispose();target.dispose();},
  };

@@ -26,7 +26,7 @@ import {createLiveTrace,traceFade,LIVE_TRACE} from './live-trace';
 import {addAlbedoOutput} from './albedo-pass';
 import {createPoolReflection} from './pool-reflection';
 import {hasShaderFeature,materialsOf,drawWithNodes} from './shader-features';
-import {createClouds} from './clouds';
+import {createClouds,SWEEP} from './clouds';
 import {fitPng} from './photo-size';
 import type {CarModels} from './car-models';
 import {places,type Place,type AirState} from './experience-data';
@@ -196,9 +196,9 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
 
  // Light.
  let invalidate=()=>{};
- // Extreme: ray-marched cumulus and their shadows (clouds.ts).
+ // Detailed and Extreme: ray-marched cumulus and their shadows (clouds.ts).
  const nodes=gpu?.tsl&&gpu.NodeMaterial&&gpu.QuadMesh&&gpu.CubeRenderTarget?{tsl:gpu.tsl,NodeMaterial:gpu.NodeMaterial,QuadMesh:gpu.QuadMesh,CubeRenderTarget:gpu.CubeRenderTarget}:undefined;
- const clouds=realistic&&tier.clouds&&nodes?createClouds(renderer,nodes):undefined;
+ const clouds=realistic&&tier.clouds?createClouds(renderer,nodes):undefined;
  const lighting=realistic?createLighting(renderer,scene,model.root,{shadowSize:tier.shadowSize,clouds,soft:softened,gpu:gpu?.SkyMesh?gpu as LightingGPU:undefined}):undefined;
  let sun:T.DirectionalLight,environment:{texture:T.Texture;dispose():void}|undefined;
  if(lighting){sun=lighting.sun;if(festive)lighting.lamps.add(festive.glow);lighting.apply(initialSunStudy);lighting.fitShadow(SITE_CENTER,SITE_RADIUS);}
@@ -417,13 +417,13 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  // Rain and snow fall as nodes there too (falling.ts).
  let shows:ReturnType<typeof createPostGPU>|undefined;
  const falls=gpu?.tsl&&gpu.NodeMaterial?{tsl:gpu.tsl,NodeMaterial:gpu.NodeMaterial,over:(o:T.Object3D,c:T.Camera)=>shows?.over(o,c)}:undefined;
- const image={lamps:()=>lighting?.reading?.dusk??0,samples:tier.samples,ao:tier.ao,bloom:tier.bloom};
- if(realistic&&gpu?.tsl&&nodes)shows=createPostGPU(renderer,scene,camera,{...image,crisp:tier.crisp||built.steerMotion,sharpen:()=>tier.crisp,lens:tier.lens&&lighting?{sun:lighting.sun}:undefined,contact:tier.weathered,mist:tier.weathered,wetMirror:tier.wetMirror,glowLamps:tier.lampGlow?lampsOutdoors():undefined,temporal:tier.temporal&&new URLSearchParams(location.search).get('taa')!=='off',hdr:()=>bright&&!plain?HDR.peak:0},{tsl:gpu.tsl,ao:gpu.ao,bloom:gpu.bloom,NodeMaterial:nodes.NodeMaterial,QuadMesh:nodes.QuadMesh});
+ const image={lamps:()=>lighting?.reading?.dusk??0,samples:tier.samples,ao:tier.ao,bloom:tier.bloom,mist:tier.mist};
+ if(realistic&&gpu?.tsl&&nodes)shows=createPostGPU(renderer,scene,camera,{...image,crisp:tier.crisp||built.steerMotion,sharpen:()=>tier.crisp,lens:tier.lens&&lighting?{sun:lighting.sun}:undefined,contact:tier.weathered,wetMirror:tier.wetMirror,glowLamps:tier.lampGlow?lampsOutdoors():undefined,temporal:tier.temporal&&new URLSearchParams(location.search).get('taa')!=='off',hdr:()=>bright&&!plain?HDR.peak:0},{tsl:gpu.tsl,ao:gpu.ao,bloom:gpu.bloom,NodeMaterial:nodes.NodeMaterial,QuadMesh:nodes.QuadMesh});
  const post:Post|undefined=shows??(realistic?createPost(renderer,scene,camera,image):undefined);
- if(shows){const air=shows;mistFor=r=>{if(scene.fog){
+ if(post){mistFor=r=>{if(scene.fog){
   const outdoors=study.enabled&&level==='exterior',lies=outdoors&&!snowing&&!raining?Math.max(world.mode==='autumn'?.38:0,mistAmount(r.apparentElevation,study.minutes,study.day)):0;
   // The lamps' glow hangs in mist, rain and falling snow, and faintly in any night's air (mist.ts).
-  air.setMist(lies,scene.fog.color,outdoors?r.dusk*Math.max(lies,snowing||raining?1:0,AIR_GLOW.clear):0);}};if(lighting?.reading)mistFor(lighting.reading);}
+  post.setMist(lies,scene.fog.color,outdoors?r.dusk*Math.max(lies,snowing||raining?1:0,AIR_GLOW.clear):0);}};if(lighting?.reading)mistFor(lighting.reading);}
  // Extreme: the pool mirrors the scene (pool-reflection.ts).
  const poolTrees=tier.poolMirror?treeReflection(scene):undefined;
  const poolGrass=tier.poolMirror?meadowView(model.root,!!gpu):undefined;
@@ -592,11 +592,20 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   coverage.draw(camera,()=>{if(horizon&&camera instanceof T.PerspectiveCamera)horizon(camera,plants);else plants();});
   if(perf){canvas.dataset.skippedDraws=String(coverage.skipped);canvas.dataset.partialTrees=String(leaves?.partial??0);}
  };
+ let cloudClock=0,sweeping=false,swept=false;
+ // A cloud that came over the house, or left it, dims or frees the sun for the room reflections and the traced picture.
+ const settleClouds=()=>{clearTimeout(cloudSettle);cloudSettle=setTimeout(()=>{probes?.request();live?.relight();changed();},SUN_SETTLE);};
+
  const draw=(now:number)=>{
   if(!visible||document.hidden){previous=now;return;}
   const delta=Math.min((now-previous)/1000,.05);previous=now;
   breeze?.tick(now);
-  if(breeze?.breezing){waterTime.value=breeze.seconds;if(world.weather)lighting?.drift(breeze.seconds,world.weather.wind);else if(breeze?.breezeOn)lighting?.drift(breeze.seconds);}
+  if(breeze?.breezing){waterTime.value=breeze.seconds;if(world.weather)lighting?.drift(breeze.seconds,world.weather.wind);}
+  // The clouds the Light panel sends up drift in the breeze, and sweep on while the view moves (clouds.ts, SWEEP); at rest
+  // they stand, so that the picture can settle.
+  if(clouds?.enabled&&!world.weather){const pace=breeze?.breezeOn?1:sweeping&&!reduced?SWEEP:0;
+   if(pace){cloudClock+=delta*pace;if(pace===SWEEP)lighting?.sweep(cloudClock);else lighting?.drift(cloudClock);swept=true;}
+   else if(swept){swept=false;lighting?.restClouds();settleClouds();}}
   moving=rig.update(now);
   if(rig.eyeLevel){
    if(lookRate.x||lookRate.y){rig.lookBy(lookRate.x*delta*1.9,lookRate.y*delta*1.3);moving=true;}
@@ -611,7 +620,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    if(Math.abs(roomTarget-room)>.005){room+=(roomTarget-room)*Math.min(1,delta*3);lighting?.setRoom(room);moving=true;}
   }
   if(controls.enabled&&controls.update(delta))moving=true;
-  if(moving){orbit.moved(now);turned();}
+  if(moving){orbit.moved(now);turned();}sweeping=moving;
   // No sky blocker renders or room cube faces in the middle of an orbit.
   // Keep an already lit view until the next complete bake swaps in.
   const orbiting=orbit.busy(now);
@@ -983,7 +992,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    clearTimeout(sunSettle);sunSettle=setTimeout(()=>{bounce?.request();probes?.request();live?.relight();changed();},SUN_SETTLE);changed();
   },
   /** Clouds and their shadows on or off (Extreme); room reflections and the traced image follow the re-baked sky. */
-  setClouds:(on:boolean)=>{if(!lighting?.setClouds(on))return;clearTimeout(cloudSettle);cloudSettle=setTimeout(()=>{probes?.request();live?.relight();changed();},SUN_SETTLE);changed();},
+  setClouds:(on:boolean)=>{if(!lighting?.setClouds(on))return;settleClouds();changed();},
   /** The neighbors' buildings on or off; their shadows and the traced image follow. */
   setNeighbors:(on:boolean)=>{
    if(on===neighborsOn)return;neighborsOn=on;
