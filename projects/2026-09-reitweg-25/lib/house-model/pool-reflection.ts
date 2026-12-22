@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {addShaderFeature,after,hasShaderFeature,materialsOf} from './shader-features';
+import {addShaderFeature,hasShaderFeature,materialsOf} from './shader-features';
 
 /** The pool as a mirror (Extreme): the scene is drawn once more, reflected in the water's plane, at half resolution, and
  * the water reads it where the sky light alone would otherwise reflect, so the house, the trees and the clouds appear in
@@ -81,17 +81,8 @@ export function createPoolReflection(renderer:T.WebGLRenderer,scene:T.Scene,came
  const held=(spare:boolean)=>spare&&uniforms.uMirrorReady.value===1&&turn%POOL_MIRROR.pace!==0;
  for(const o of water)for(const m of materialsOf(o)){
   if(patched.has(m)||!hasShaderFeature(m,'pool-water'))continue;patched.add(m);
-  addShaderFeature(m,{key:'pool-mirror',compile:shader=>{
-   Object.assign(shader.uniforms,uniforms);
-   shader.vertexShader='uniform mat4 uMirrorMatrix;varying vec4 vMirror;\n'+after(shader.vertexShader,'worldpos_vertex','vMirror=uMirrorMatrix*vec4((modelMatrix*vec4(transformed,1.0)).xyz,1.0);');
-   shader.fragmentShader='uniform sampler2D uMirror;uniform float uMirrorReady;uniform vec2 uMirrorRipple;varying vec4 vMirror;\n'+after(shader.fragmentShader,'lights_fragment_maps',`
-    if(uMirrorReady>0.5){
-     vec3 n=inverseTransformDirection(normal,viewMatrix);
-     vec2 uv=vMirror.xy/vMirror.w+n.xz*uMirrorRipple;
-     radiance=texture2D(uMirror,clamp(uv,vec2(0.001),vec2(0.999))).rgb;
-    }`);
-  },variant:'',nodes:slots=>{
-   // The same as nodes. The mirror image's rows run top down under the WebGPU renderer.
+  addShaderFeature(m,{key:'pool-mirror',variant:'',nodes:slots=>{
+   // The mirror image's rows run top down under the WebGPU renderer.
    const {texture,uniform,vec2,vec4,mix,clamp,positionWorld,normalWorld}=slots.tsl;
    const at=uniform(textureMatrix).mul(vec4(positionWorld,1)),ready=uniform(0).onRenderUpdate(()=>uniforms.uMirrorReady.value);
    const uv=clamp(at.xy.div(at.w).add((slots.normal??normalWorld).xz.mul(uniform(uniforms.uMirrorRipple.value))),.001,.999),image=texture(target.texture,vec2(uv.x,uv.y.oneMinus())).rgb;

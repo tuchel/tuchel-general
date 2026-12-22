@@ -56,14 +56,14 @@ oak.userData.photo='oak';water.userData.water=true;
 for(const m of [oak,glass,water])root.add(new T.Mesh(new T.BoxGeometry(),m));
 finishSurfaces(root,textures,{value:0});
 const compile=m=>{const s={uniforms:{},vertexShader:T.ShaderLib.physical.vertexShader,fragmentShader:T.ShaderLib.physical.fragmentShader};m.onBeforeCompile(s,null);return s;};
-const o=compile(oak);assert(o.fragmentShader.includes('textureGrad(uSurfaceColor')&&o.fragmentShader.includes('roughnessFactor=clamp(surfaceTexel.a+surfaceWeather,0.05,1.0)'));
+const o=compile(oak);assert(o.fragmentShader.includes('textureGrad(uSurfaceColor')&&o.fragmentShader.includes('roughnessFactor=clamp(surfaceTexel.a+0.00,0.05,1.0)'));
 // Textured surfaces keep their painted colour for the bounced-sunlight bake, whose patches also find their chunks.
 const rounded=c=>c?.toArray().map(v=>+v.toFixed(4));
 assert.deepEqual(rounded(oak.userData.albedo),rounded(new T.Color('#c6aa80')),'oak keeps its painted colour as albedo');
 // Timber, lawn and slates are corrected to the owner's photographs: the tint carries it, the bake's average does not.
 {const surfaces=Object.entries({cladding:'#6e5946',lawn:'#a0b18d',roof:'#4d5453'}).map(([photo,color])=>{const m=new T.MeshStandardMaterial({color});m.userData.photo=photo;finishSurfaces(new T.Mesh(new T.BoxGeometry(),m),textures,{value:0});return m;});
  for(const m of surfaces)assert.deepEqual(rounded(m.userData.surfaceUniforms.uSurfaceTint.value),PHOTOGRAPHED[m.userData.photo].map(v=>+v.toFixed(4)),m.userData.photo);
- assert(compile(surfaces[2]).fragmentShader.includes('surfaceWeather+=-0.30;'),'slates carry a sheen of the sky');
+ assert(compile(surfaces[2]).fragmentShader.includes('surfaceTexel.a+-0.30'),'slates carry a sheen of the sky');
  assert.notEqual(surfaces[0].customProgramCacheKey(),surfaces[2].customProgramCacheKey(),'so they do not share the timber\'s shader');}
 await build({entryPoints:['lib/house-model/sun-bounce.ts'],outfile:'tmp/bounce-check.mjs',bundle:true,platform:'node',format:'esm',packages:'external'});
 const {bakeSunBounce}=await import('../tmp/bounce-check.mjs');
@@ -78,11 +78,11 @@ assert(compile(water).fragmentShader.includes('uWaterNormal'));
  assert.equal(glassRoom.value,0,'whole until the camera is indoors');}
 // The pool's caustics are painted into the liner's colour. The traced image takes that colour from a pass that leaves the
 // water out, where their full strength read as white swirls: they are drawn fainter there.
-{const liner=new T.MeshStandardMaterial();liner.userData.caustics=true;finishSurfaces(new T.Mesh(new T.BoxGeometry(),liner),textures,{value:0},true);
- const s=compile(liner);assert(s.fragmentShader.includes(`mix(1.0,${CAUSTICS.traced.toFixed(2)},uCausticPass)*(clamp(causticNet(`)&&s.uniforms.uCausticPass.value===0&&CAUSTICS.traced<.5,'fainter in the colour pass');
+{const code=fs.readFileSync('lib/house-model/surface-materials.ts','utf8');
+ assert(code.includes('strength=traced.mul(CAUSTICS.traced-1).add(1).mul(CAUSTICS.strength)')&&CAUSTICS.traced<.5,'fainter in the colour pass');
  // Deeper water takes more of the light, red first, so the steps and the floor stay apart in the traced image, whose
  // water is clear; the live view's water has a tint of its own and needs less of it.
- assert(s.fragmentShader.includes(`*mix(${DEPTH.live.toFixed(2)},1.0,uCausticPass)*min(vCausticPos.y-(${DEPTH.top.toFixed(2)}),0.0))*mix(1.0,mix(${DEPTH.side.toFixed(2)},1.0,vCausticUp),uCausticPass);`)&&/varying float vCausticUp;/.test(s.vertexShader),'by depth under the surface, whole in the colour pass');
+ assert(code.includes('exp(vec3(...DEPTH.takes).mul(traced.mul(1-DEPTH.live).add(DEPTH.live)).mul(min(p.y.sub(DEPTH.top),0))).mul(mix(1,mix(DEPTH.side,1,normalWorldGeometry.y.abs()),traced))'),'by depth under the surface, whole in the colour pass');
  const at=y=>DEPTH.takes.map(k=>Math.exp(k*Math.min(y-DEPTH.top,0))),steps=[-.25,-.49,-.73,-.97,-1.21,-1.4].map(at);
  assert(at(0).every(v=>v===1),'nothing above the water');for(let i=1;i<steps.length;i++)assert(steps[i][0]<steps[i-1][0]*.9,'every step is darker than the one above');
  assert(steps.at(-1)[0]<.25&&steps.at(-1)[1]>.6&&steps.at(-1)[2]>.6,'the floor is a deep blue-green');}

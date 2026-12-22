@@ -2,7 +2,7 @@ import * as T from 'three';
 import {addShaderFeature,after,before,materialsOf} from './shader-features';
 import {persistent} from './downloads';
 import {plotOutline} from './site-data';
-import {colourPass,colourPassNode} from './albedo-pass';
+import {colourPassNode} from './albedo-pass';
 
 import scannedSets from '../../public/assets/materials/scanned/manifest.json';
 
@@ -133,45 +133,12 @@ export const wet={value:0};
 /** How much of a puddle's mirror the thin film of water between puddles gives. */
 export const WET_FILM=.5;
 export const WEATHER={damp:.45,dampShade:.74,silver:.3,streak:.12,lichen:.05,blotch:.16,stain:.1};
-const weatherNoise=`
-float weatherHash(vec2 c){vec3 p=fract(vec3(c.xyx)*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
-float weatherNoise(vec2 g){vec2 i=floor(g),f=g-i;f=f*f*(3.0-2.0*f);return mix(mix(weatherHash(i),weatherHash(i+vec2(1.0,0.0)),f.x),mix(weatherHash(i+vec2(0.0,1.0)),weatherHash(i+vec2(1.0,1.0)),f.x),f.y);}
-float weatherFbm(vec2 g){return weatherNoise(g)*.55+weatherNoise(g*2.13+7.1)*.3+weatherNoise(g*4.7+3.3)*.15;}`;
 const f=(v:number)=>v.toFixed(3);
-const weatherCode:Record<Weathering,string>={
- wall:`{float along=dot(vSurfacePos,surfaceTU),up=vSurfacePos.y,wall=1.0-smoothstep(0.3,0.6,abs(surfaceN0.y));
-   float silver=smoothstep(0.35,0.75,weatherFbm(vec2(along*0.31,up*0.42)))*${f(WEATHER.silver)}*wall;
-   float grey=dot(surfaceAlbedo,vec3(0.3,0.55,0.15));surfaceAlbedo=mix(surfaceAlbedo,vec3(grey)*vec3(1.08,1.06,1.04),silver);
-   float streak=smoothstep(0.5,0.85,weatherNoise(vec2(along*7.0,up*0.28)))*weatherNoise(vec2(along*1.3,up*0.9+4.0));
-   surfaceAlbedo*=1.0-${f(WEATHER.streak)}*streak*wall;
-   float damp=(1.0-smoothstep(0.04,${f(WEATHER.damp)}*(0.55+0.9*weatherNoise(vec2(along*1.7,2.0))),up))*step(-0.3,up)*wall;
-   surfaceAlbedo*=mix(vec3(1.0),vec3(${f(WEATHER.dampShade)},${f(WEATHER.dampShade*1.03)},${f(WEATHER.dampShade)}),damp);surfaceWeather=-0.12*damp+0.05*silver;
-   surfaceAlbedo*=1.0-0.2*uWet*wall;surfaceWeather-=0.2*uWet*wall;}`,
- // Bound wear relative to the tile itself. Mixing even 5% pale paint into dark
- // slate raised a typical tile's green channel by 42%. Use roof-plane metres so
- // the pattern cannot shear into diagonal bands on a pitch.
- roof:`{float wear=1.0-smoothstep(${f(RELIEF.near)},${f(RELIEF.far)},distance(cameraPosition,vSurfacePos));
-   if(wear>0.0){
-    vec2 plane=vec2(dot(vSurfacePos,surfaceTU),dot(vSurfacePos,surfaceTV));
-    float lichen=wear*smoothstep(0.6,0.78,weatherFbm(plane*4.3));
-    surfaceAlbedo*=1.0+vec3(0.95,1.0,0.8)*${f(WEATHER.lichen)}*lichen;
-    float run=weatherNoise(plane*vec2(5.0,0.3));
-    surfaceAlbedo*=1.0-0.03*wear*smoothstep(0.55,0.9,run);surfaceWeather=0.03*lichen;
-   }
-   surfaceAlbedo*=1.0-0.22*uWet;surfaceWeather-=0.45*uWet;}`,
- paving:`{float flat_=smoothstep(0.6,0.9,abs(surfaceN0.y));
-   float blotch=weatherFbm(vSurfacePos.xz*0.42);surfaceAlbedo*=mix(1.0,1.0-${f(WEATHER.blotch)}+${f(WEATHER.blotch*2)}*blotch,flat_);
-   float stain=smoothstep(0.6,0.88,weatherFbm(vSurfacePos.xz*1.9+11.0));surfaceAlbedo*=1.0-${f(WEATHER.stain)}*stain*flat_;
-   surfaceWeather=(0.08*(blotch-0.5)-0.06*stain)*flat_;
-   if(uWet>0.0){float puddle=smoothstep(0.42,0.6,weatherFbm(vSurfacePos.xz*0.55+5.0))*flat_;
-   surfaceAlbedo*=1.0-uWet*mix(0.4,0.5,puddle);surfaceWeather-=uWet*mix(0.35,0.9,puddle);surfacePuddle=uWet*puddle;
-   surfaceMirror=uWet*flat_*mix(${f(WET_FILM)},1.0,puddle);}}`,
-};
-/** The same noise for the WebGPU renderer's nodes. */
+/** The noise weather is drawn from. */
 const WEATHER_WGSL=`fn weatherHash(c:vec2<f32>)->f32{var p=fract(vec3<f32>(c.x,c.y,c.x)*0.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
 fn weatherNoise(g:vec2<f32>)->f32{let i=floor(g);var f=g-i;f=f*f*(3.0-2.0*f);return mix(mix(weatherHash(i),weatherHash(i+vec2<f32>(1.0,0.0)),f.x),mix(weatherHash(i+vec2<f32>(0.0,1.0)),weatherHash(i+vec2<f32>(1.0,1.0)),f.x),f.y);}
 fn weatherFbm(g:vec2<f32>)->f32{return weatherNoise(g)*0.55+weatherNoise(g*2.13+7.1)*0.3+weatherNoise(g*4.7+3.3)*0.15;}`;
-/** `weatherCode` as nodes: the weathered colour, what it adds to roughness, and how much of a puddle stands there. */
+/** The weathered colour, what it adds to roughness, and how much of a puddle stands there. */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 function weatherNodes(tsl:any,weather:Weathering,at:{p:any;n:any;tu:any;tv:any;albedo:any}){
  const {vec2,vec3,float,abs,dot,mix,smoothstep,step,uniform,wgsl,wgslFn}=tsl,code=wgsl(WEATHER_WGSL),{p,n,tu,tv}=at;
@@ -187,6 +154,9 @@ function weatherNodes(tsl:any,weather:Weathering,at:{p:any;n:any;tu:any;tv:any;a
   albedo=albedo.mul(mix(vec3(1),vec3(WEATHER.dampShade,WEATHER.dampShade*1.03,WEATHER.dampShade),damp)).mul(float(1).sub(rain.mul(.2).mul(wall)));
   rough=damp.mul(-.12).add(silver.mul(.05)).sub(rain.mul(.2).mul(wall));
  }else if(weather==='roof'){
+  // Bound wear relative to the tile itself. Mixing even 5% pale paint into dark
+  // slate raised a typical tile's green channel by 42%. Use roof-plane metres so
+  // the pattern cannot shear into diagonal bands on a pitch.
   const wear=wgslFn(`fn roofWear(plane:vec2<f32>,rangeM:f32)->vec2<f32>{
    let fade=1.0-smoothstep(${f(RELIEF.near)},${f(RELIEF.far)},rangeM);
    if(fade<=0.0){return vec2<f32>(0.0);}
@@ -204,23 +174,9 @@ function weatherNodes(tsl:any,weather:Weathering,at:{p:any;n:any;tu:any;tv:any;a
  return {albedo,rough,puddle,mirror};
 }
 /* eslint-enable @typescript-eslint/no-explicit-any */
-// The view ray is walked down through the height map (the normal map's alpha, between the set's two levels) until it is under the
-// surface; the hit lies between the last two steps, in proportion to how far each was over or under.
-const reliefCode=`{vec3 reliefEye=cameraPosition-vSurfacePos;float reliefFar=length(reliefEye),reliefFade=1.0-smoothstep(${RELIEF.near.toFixed(1)},${RELIEF.far.toFixed(1)},reliefFar);
-    if(reliefFade>0.0){
-     vec3 reliefV=reliefEye/reliefFar;float reliefDown=max(dot(reliefV,surfaceN0*(gl_FrontFacing?1.0:-1.0)),${RELIEF.flattest.toFixed(2)});
-     vec2 reliefShift=-vec2(dot(reliefV,surfaceTU),dot(reliefV,surfaceTV))/reliefDown*uSurfaceDepth.x*reliefFade/uSurfaceMetres;
-     float reliefAt=0.0,reliefLast=0.0,reliefHole=reliefHoleAt(surfaceUv),reliefWas=reliefHole;
-     for(int i=0;i<${RELIEF.steps};i++){
-      if(reliefAt>=reliefHole)break;
-      reliefLast=reliefAt;reliefWas=reliefHole;reliefAt+=${(1/RELIEF.steps).toFixed(3)};
-      reliefHole=reliefHoleAt(surfaceUv+reliefShift*reliefAt);
-     }
-     float reliefOver=reliefWas-reliefLast,reliefUnder=reliefAt-reliefHole;
-     surfaceUv+=reliefShift*mix(reliefLast,reliefAt,clamp(reliefOver/max(reliefOver+reliefUnder,1e-4),0.0,1.0));
-    }}`;
-/** `reliefCode`'s walk for the WebGPU renderer's nodes: where the view ray, shifted across the surface by `shift` over
- * its depth, goes under the height map. */
+/** The view ray is walked down through the height map (the normal map's alpha, between the set's two levels), shifted
+ * across the surface by `shift` over its depth, until it is under the surface; the hit lies between the last two steps,
+ * in proportion to how far each was over or under. */
 const RELIEF_WGSL=`fn reliefUv(uv:vec2<f32>,shift:vec2<f32>,dx:vec2<f32>,dy:vec2<f32>,depth:vec3<f32>,heights:texture_2d<f32>,heightsSampler:sampler)->vec2<f32>{
  if(dot(shift,shift)==0.0){return uv;}
  var at=0.0;var last=0.0;var hole=1.0-clamp((textureSampleGrad(heights,heightsSampler,uv,dx,dy).a-depth.y)*depth.z,0.0,1.0);var was=hole;
@@ -262,7 +218,7 @@ function surfaceFeature(material:T.MeshStandardMaterial,surface:Surface,textures
  // independently of its dry staining. Constants fold out for all other materials.
  const roof=textures.scanned&&surface==='roof',grass=textures.scanned&&surface==='lawn',wood=surface==='oak';
  if(grass)tint.multiplyScalar(1.065);
- const uniforms={uSurfaceColor:{value:set.color},uSurfaceNormal:{value:set.normal},uSurfaceMetres:{value:tile},uSurfaceTint:{value:tint},uSurfaceBump:{value:bump[surface]},uSurfaceSlope:{value:surface==='roof'?1:0},uWet:wet,...(depth&&levels?{uSurfaceDepth:{value:new T.Vector3(depth,levels[0]/255,255/(levels[1]-levels[0]))}}:{})};
+ const uniforms={uSurfaceColor:{value:set.color},uSurfaceNormal:{value:set.normal},uSurfaceMetres:{value:tile},uSurfaceTint:{value:tint},uSurfaceBump:{value:bump[surface]},uSurfaceSlope:{value:surface==='roof'?1:0}};
  // The texture carries the colour from here on; the bounced-light bake reads the average (sun-bounce.ts).
  material.userData.albedo=ref.clone().multiply(tint).multiplyScalar(grass?1/1.065:1);material.color.set('#ffffff');material.userData.surfaceUniforms=uniforms;const rougher=grass?.06:ROUGHER[surface]??0;material.userData.roughnessBias=rougher;
  const photographed=PHOTOGRAPHED[surface];if(photographed){tint.r*=photographed[0];tint.g*=photographed[1];tint.b*=photographed[2];}
@@ -278,8 +234,8 @@ function surfaceFeature(material:T.MeshStandardMaterial,surface:Surface,textures
     surfaceWorld=instanceMatrix*surfaceWorld;surfaceN=mat3(instanceMatrix)*surfaceN;
    #endif
    vSurfacePos=(modelMatrix*surfaceWorld).xyz;vSurfaceNormal=normalize(mat3(modelMatrix)*surfaceN);`);
-  shader.fragmentShader=`uniform sampler2D uSurfaceColor;uniform sampler2D uSurfaceNormal;uniform vec2 uSurfaceMetres;uniform vec3 uSurfaceTint;uniform float uSurfaceBump;uniform float uSurfaceSlope;uniform float uWet;${depth?'uniform vec3 uSurfaceDepth;\n#define reliefHoleAt(uv) (1.0-clamp((textureGrad(uSurfaceNormal,uv,surfaceDx,surfaceDy).a-uSurfaceDepth.y)*uSurfaceDepth.z,0.0,1.0))':''}
-varying vec3 vSurfacePos;varying vec3 vSurfaceNormal;${projection}${weather?weatherNoise:''}${surface==='lawn'?LAWN_GLSL:''}\n`+shader.fragmentShader;
+  shader.fragmentShader=`uniform sampler2D uSurfaceColor;uniform sampler2D uSurfaceNormal;uniform vec2 uSurfaceMetres;uniform vec3 uSurfaceTint;uniform float uSurfaceBump;uniform float uSurfaceSlope;
+varying vec3 vSurfacePos;varying vec3 vSurfaceNormal;${projection}${surface==='lawn'?LAWN_GLSL:''}\n`+shader.fragmentShader;
   shader.fragmentShader=after(shader.fragmentShader,'map_fragment',`
    vec3 surfaceTU,surfaceTV;vec3 surfaceN0=normalize(vSurfaceNormal);
    vec2 surfaceUv=surfaceUV(vSurfacePos,surfaceN0,surfaceTU,surfaceTV);
@@ -287,7 +243,6 @@ varying vec3 vSurfacePos;varying vec3 vSurfaceNormal;${projection}${weather?weat
    // Gradients from world position stay continuous across projection seams at box edges.
    vec2 surfaceDx=vec2(dot(dFdx(vSurfacePos),surfaceTU),dot(dFdx(vSurfacePos),surfaceTV))/uSurfaceMetres;
    vec2 surfaceDy=vec2(dot(dFdy(vSurfacePos),surfaceTU),dot(dFdy(vSurfacePos),surfaceTV))/uSurfaceMetres;
-   ${depth?reliefCode:''}
    vec4 surfaceTexel=textureGrad(uSurfaceColor,surfaceUv,surfaceDx,surfaceDy);
    vec4 surfaceRelief=textureGrad(uSurfaceNormal,surfaceUv,surfaceDx,surfaceDy);
    vec3 surfaceAlbedo=surfaceTexel.rgb*uSurfaceTint;
@@ -295,23 +250,17 @@ varying vec3 vSurfacePos;varying vec3 vSurfaceNormal;${projection}${weather?weat
     vec3 macro=texture(uSurfaceColor,vSurfacePos.xz/41.0).rgb/vec3(0.11,0.25,0.034);
     surfaceAlbedo*=mix(vec3(1.0),clamp(macro,0.7,1.3),0.55)*lawnTone(vSurfacePos.xz,macro.g);
    }`:''}
-   float surfaceWeather=0.0,surfacePuddle=0.0,surfaceMirror=0.0;
-   ${weather?weatherCode[weather]:''}
    diffuseColor.rgb*=surfaceAlbedo;
-   float surfaceCavity=${roof?'min(1.0,1.95*surfaceRelief.b)':'surfaceRelief.b'};
-   ${rougher?`surfaceWeather+=${rougher.toFixed(2)};`:''}`);
-  shader.fragmentShader=after(shader.fragmentShader,'roughnessmap_fragment','roughnessFactor=clamp(surfaceTexel.a+surfaceWeather,0.05,1.0);');
+   float surfaceCavity=surfaceRelief.b;`);
+  shader.fragmentShader=after(shader.fragmentShader,'roughnessmap_fragment',`roughnessFactor=clamp(surfaceTexel.a+${rougher.toFixed(2)},0.05,1.0);`);
   shader.fragmentShader=after(shader.fragmentShader,'normal_fragment_maps',`
-   vec2 surfaceSlopeXY=(surfaceRelief.rg*2.0-1.0)*uSurfaceBump*(1.0-0.9*surfacePuddle);
+   vec2 surfaceSlopeXY=(surfaceRelief.rg*2.0-1.0)*uSurfaceBump;
    vec3 surfaceWorldN=normalize(surfaceN0*faceDirection+surfaceTU*surfaceSlopeXY.x+surfaceTV*surfaceSlopeXY.y);
    normal=normalize(mat3(viewMatrix)*surfaceWorldN);`);
-  // How far wet paving mirrors the scene, kept in the frame's alpha for the pass that draws the mirror image
-  // (wet-reflections.ts): 1 for none, down to a half for standing water.
-  if(weather==='paving')shader.fragmentShader=after(shader.fragmentShader,'opaque_fragment','gl_FragColor.a=1.0-0.5*surfaceMirror;');
   shader.fragmentShader=after(shader.fragmentShader,'aomap_fragment','reflectedLight.indirectDiffuse*=surfaceCavity;reflectedLight.indirectSpecular*=mix(1.0,surfaceCavity,0.7);');
  },nodes:slots=>{
-  // The same projection, relief, colour, roughness, bump, cavity and weathering as nodes.
-  const {vec2,vec3,vec4,float,abs,sign,cross,dot,normalize,select,texture,positionWorld,normalWorldGeometry,faceDirection,uniform,materialColor,clamp,mix,sin,length,max,smoothstep,cameraPosition,sampler,wgslFn}=slots.tsl;
+  // The same projection, colour, roughness, bump and cavity as nodes, with what only Extreme has: relief and weather.
+  const {vec2,vec3,vec4,float,abs,sign,cross,dot,normalize,select,texture,positionWorld,normalWorldGeometry,faceDirection,uniform,materialColor,clamp,mix,length,max,smoothstep,cameraPosition,sampler,wgslFn}=slots.tsl;
   const p=positionWorld,n=normalize(normalWorldGeometry),a=abs(n),size=uniform(uniforms.uSurfaceMetres.value);
   const top=a.y.greaterThanEqual(a.x).and(a.y.greaterThanEqual(a.z)),side=a.x.greaterThanEqual(a.z);
   let tu=select(top,vec3(1,0,0),select(side,vec3(0,0,sign(n.x).negate()),vec3(sign(n.z),0,0))),tv=select(top,vec3(0,0,-1),vec3(0,1,0));
@@ -333,7 +282,8 @@ varying vec3 vSurfacePos;varying vec3 vSurfaceNormal;${projection}${weather?weat
   slots.colour=(slots.colour??materialColor).mul(albedo);slots.roughness=clamp((aged?texel.a.add(aged.rough):texel.a).add(rougher),.05,1);
   let slope=relief.rg.mul(2).sub(1).mul(bump[surface]);if(aged&&weather==='paving')slope=slope.mul(aged.puddle.mul(-.9).add(1));
   slots.normal=normalize(n.mul(faceDirection).add(tu.mul(slope.x)).add(tv.mul(slope.y)));slots.cavity=roof?relief.b.mul(1.95).min(1):relief.b;
-  // How far wet paving mirrors the scene, kept in the frame's alpha as above.
+  // How far wet paving mirrors the scene, kept in the frame's alpha for the pass that draws the mirror image
+  // (post-gpu.ts, WET_MIRROR): 1 for none, down to a half for standing water.
   if(aged&&weather==='paving'){const before=slots.output;slots.output=colour=>{const c=before?before(colour):colour;return vec4(c.rgb,aged.mirror.mul(-.5).add(1));};}
  }});
 }
@@ -399,22 +349,8 @@ export const CAUSTICS={strength:.55,scale:2.6,/** Their share in the traced imag
  * water's surface. */
 export const DEPTH={takes:[1.25,.32,.3],live:.15,side:.55,top:-.08};
 export function poolCaustics(material:T.MeshStandardMaterial,time:{value:number}){
- addShaderFeature(material,{key:'pool-caustics',compile:shader=>{
-  shader.uniforms.uWaterTime=time;shader.uniforms.uCausticPass=colourPass;
-  shader.vertexShader='varying vec3 vCausticPos;varying float vCausticUp;\n'+after(shader.vertexShader,'project_vertex','vCausticPos=(modelMatrix*vec4(transformed,1.0)).xyz;vCausticUp=abs(normalize(mat3(modelMatrix)*normal).y);');
-  shader.fragmentShader=`uniform float uWaterTime;uniform float uCausticPass;varying vec3 vCausticPos;varying float vCausticUp;
-float causticNet(vec2 p,float t){
- // Five passes of a warped lattice; where its lines cross, the light piles up.
- vec2 i=p;float c=1.0;
- for(int n=0;n<5;n++){float k=t*(1.0-3.5/float(n+1));i=p+vec2(cos(k-i.x)+sin(k+i.y),sin(k-i.y)+cos(k+i.x));c+=1.0/length(vec2(p.x/(sin(i.x+k)/0.005),p.y/(cos(i.y+k)/0.005)));}
- c/=5.0;c=1.17-pow(c,1.4);return pow(abs(c),8.0);
-}\n`+shader.fragmentShader;
-  shader.fragmentShader=after(shader.fragmentShader,'map_fragment',`
-   {vec2 cp=mod(vec2(vCausticPos.x+vCausticPos.y*0.4,vCausticPos.z-vCausticPos.y*0.3)*${CAUSTICS.scale.toFixed(1)},6.2831853)-250.0;
-    diffuseColor.rgb*=1.0+${CAUSTICS.strength.toFixed(2)}*mix(1.0,${CAUSTICS.traced.toFixed(2)},uCausticPass)*(clamp(causticNet(cp,uWaterTime*0.35+1.3)*2.2,0.0,1.6)-0.3);
-    diffuseColor.rgb*=exp(vec3(${DEPTH.takes.map(k=>k.toFixed(2)).join(',')})*mix(${DEPTH.live.toFixed(2)},1.0,uCausticPass)*min(vCausticPos.y-(${DEPTH.top.toFixed(2)}),0.0))*mix(1.0,mix(${DEPTH.side.toFixed(2)},1.0,vCausticUp),uCausticPass);}`);
- },variant:'',nodes:slots=>{
-  // The same net in WGSL.
+ addShaderFeature(material,{key:'pool-caustics',variant:'',nodes:slots=>{
+  // Five passes of a warped lattice; where its lines cross, the light piles up.
   const {wgslFn,uniform,renderGroup,vec2,vec3,vec4,mod,clamp,min,exp,mix,normalWorldGeometry,positionWorld,materialColor}=slots.tsl,p=positionWorld;
   const net=wgslFn(`fn causticNet(p:vec2<f32>,t:f32)->f32{var i=p;var c=1.0;
    for(var n=0;n<5;n++){let k=t*(1.0-3.5/f32(n+1));i=p+vec2<f32>(cos(k-i.x)+sin(k+i.y),sin(k-i.y)+cos(k+i.x));c+=1.0/length(vec2<f32>(p.x/(sin(i.x+k)/0.005),p.y/(cos(i.y+k)/0.005)));}

@@ -40,8 +40,8 @@ export type TraceClock=ReturnType<typeof traceClock>;
 export type ReadoutState={
  quality:string;pixelRatio:number;motionScale:number;moving:boolean;fps:number;cpu:number;
  gpu:Map<string,number>;gpuAvailable:boolean;draws:number;triangles:number;programs:number;
- /** Trees drawn in the frame, and those left out as hidden by the house (tree-occlusion.ts). */
- trees?:{drawn:number;hidden:number};
+ /** Trees drawn in the frame. */
+ trees?:{drawn:number};
  trace?:{phase:string;clock:TraceClock};
 };
 const n=(v:number,digits=1)=>Number.isFinite(v)?v.toFixed(digits):'–';
@@ -55,7 +55,7 @@ export function readoutText(r:ReadoutState){
   lines.push(`graphics card ms${parts.length?` · total ${n(total)}`:' · awaiting timestamps'}`);
   for(let i=0;i<parts.length;i+=4)lines.push('  '+parts.slice(i,i+4).join(' · '));
  }
- lines.push(`${r.draws} draws · ${(r.triangles/1e6).toFixed(2)} M triangles · ${r.programs} programs${r.trees?` · ${r.trees.drawn} trees, ${r.trees.hidden} hidden by the house`:''}`);
+ lines.push(`${r.draws} draws · ${(r.triangles/1e6).toFixed(2)} M triangles · ${r.programs} programs${r.trees?` · ${r.trees.drawn} trees by the house`:''}`);
  if(r.trace){
   const c=r.trace.clock;
   lines.push(`trace ${r.trace.phase} · scene ${s(c.sceneReady)} · first image ${s(c.firstImage)} · denoised ${c.stage?`${c.stage} at ${s(c.firstDenoised)}`:'–'} · finished ${s(c.finished)} · ${n(c.samplesPerSecond,0)} samples/s`);
@@ -133,7 +133,7 @@ export function createPerfReadout(renderer:T.WebGLRenderer,host:HTMLElement,view
  type Sample={label:string;query:WebGLQuery};
  const pending:Sample[][]=[],cpu=rolling(60),frames:number[]=[],clock=traceClock();
  let current:Sample[]=[],gpu=new Map<string,number>(),resolving=false,dead=false;
- let active=false,drew=false,started=0,draws=0,triangles=0,moving=false,phase='',tracing=false,trees:{drawn:number;hidden:number}|undefined;
+ let active=false,drew=false,started=0,draws=0,triangles=0,moving=false,phase='',tracing=false,trees:{drawn:number}|undefined;
  // Three's inspector exposes the identifiers of the very passes the GPU
  // timestamps. Resolve only complete frames, never stall the render loop.
  const log=frameLog(renderer),cadence=motionStats(),inspector=device.inspector,previous=inspector?.beginRender;
@@ -212,7 +212,7 @@ export function createPerfReadout(renderer:T.WebGLRenderer,host:HTMLElement,view
   },
   rest(now:number){tracing=true;clock.rest(now);},
   /** The frame's trees (drawTrees). */
-  trees(counts:{drawn:number;hidden:number}){trees=counts;},
+  trees(counts:{drawn:number}){trees=counts;},
   trace(now:number,result:{samples:number;denoised:number}|undefined,state:{ready:boolean;finished:boolean}){
    if(state.ready)clock.ready(now);
    clock.step(now,result,state.finished);

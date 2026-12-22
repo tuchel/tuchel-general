@@ -30,17 +30,15 @@ assert(LENS.air.room<=6,'room air only near the camera');
 assert(LENS.grain>0&&LENS.grain<=.04,'grain is subtle');
 // Only Extreme has the lens; the post chain applies it after the scene and before the finish.
 assert.equal(tiers.extreme.lens,true);for(const q of ['detailed','balanced','model'])assert.equal(tiers[q].lens,false,`${q} has no lens`);
-const post=fs.readFileSync('lib/house-model/post.ts','utf8');
-const order=['new DepthCapture','new SunShafts','new Meter','new AccumulatePass','new FocusPass','new FinishedOutput'].map(k=>post.indexOf(k));
-assert(order.every((v,i)=>v>0&&(i===0||v>order[i-1])),'depth, shafts, meter, settle, focus, finish');
-// A traced image of the same view takes the live view's haze (by depth, as three's fog) and its sky, where no surface is
-// hit; grain uses float arithmetic only, since the output pass compiles as GLSL ES 1.0.
-assert(/smoothstep\(fogRange\.x,fogRange\.y,d\)/.test(post)&&/d>=\$\{LAND\.toFixed\(1\)\}\?live/.test(post),'traced images get haze, and the live sky and distant land');
+const post=fs.readFileSync('lib/house-model/post-gpu.ts','utf8');
+const frame=post.slice(post.indexOf(' render:(refining'));
+const order=['renderer.render(scene,camera)','meter?.read()','shafts?.render(indoor)','settled=[next,was]','focus.render(lit)','toScreen();\n  }'].map(k=>frame.indexOf(k));
+assert(order.every((v,i)=>v>0&&(i===0||v>order[i-1])),'scene, meter, shafts, settle, focus, finish');
+// A traced image of the same view takes the live view's haze (by depth, as three's fog) and its sky, where no surface is hit.
+assert(post.includes('smoothstep(fogRange.x,fogRange.y,d)')&&post.includes('select(d.greaterThanEqual(LAND),was,'),'traced images get haze, and the live sky and distant land');
 // When the light changes at a resting view (the hour, the weather), the averaged shafts start again: daylight's do not
 // stay over the night as a veil.
-assert(/ reset:\(\)=>\{[^\n]*shafts\?\.reset\(\);/.test(post),'a change of light restarts the shafts');
-// However the light changes (rain clouding the sky over eases it frame by frame), the shafts themselves notice.
-assert(/some\(\(v,i\)=>v!==was\[i\]\)\)this\.frames=0;/.test(fs.readFileSync('lib/house-model/lens.ts','utf8')),'a new sun restarts the shafts');
-const grain=post.slice(post.indexOf('if(uGrain>0.0)'),post.indexOf('#ifdef SRGB_TRANSFER`'));
-assert(grain.length>0&&!/\buint\b|>>|\^/.test(grain),'grain hash is GLSL ES 1.0');
+assert(/ reset:\(\)=>\{frames=0;[^\n]*shafts\?\.reset\(\);/.test(post),'a change of light restarts the shafts');
+// Nor do they gather while the view moves.
+assert(post.includes('if(!rest)shafts?.reset();'));
 console.log(`Passed: an f/${LENS.fNumber} full-frame lens blurs the garden ${far.toFixed(1)} px behind a table 3 m away and nothing from the air; metering moves at most ${LENS.meter.stops} stop either way; a sunbeam returns ${(beam*100).toFixed(1)}% of the sunlight; Extreme only.`);

@@ -28,6 +28,6 @@ assert.equal(walk(()=>1,1),0,'a face is where it was');
 const floor=walk(()=>0,1);assert(Math.abs(floor-1)<1e-6,'a gap’s floor is a full depth down');
 const ramp=walk(u=>.8-.6*u,1);assert(Math.abs(ramp-.5)<.02,`a slope is met where ray and surface cross (${ramp})`);assert(Math.abs(walk(()=>.5,1)-.5)<.02,'a step half way down is met half way');
 // Beyond `far` metres nothing is walked, and a glancing ray is held to `flattest`.
-assert(surfaces.includes('reliefFade=1.0-smoothstep(${RELIEF.near.toFixed(1)},${RELIEF.far.toFixed(1)},reliefFar)')&&surfaces.includes('if(reliefFade>0.0){')&&RELIEF.far>RELIEF.near);
-assert(surfaces.includes('${RELIEF.flattest.toFixed(2)})')&&RELIEF.flattest>=.2);
+assert(surfaces.includes('fade=float(1).sub(smoothstep(RELIEF.near,RELIEF.far,far))')&&surfaces.includes('.mul(depth).mul(fade)')&&RELIEF.far>RELIEF.near);
+assert(surfaces.includes('RELIEF.flattest)')&&RELIEF.flattest>=.2);
 console.log(`Passed: in Extreme on a computer, scanned cladding, roof tiles, stone and decking have up to ${Math.max(...Object.values(RELIEF.depth))*100} cm of depth within ${RELIEF.far} m of the eye.`);

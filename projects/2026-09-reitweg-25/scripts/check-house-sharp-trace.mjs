@@ -10,7 +10,7 @@ import {build} from 'esbuild';
 // pixel, and a floor on the colours keeps dark surfaces from amplifying what they reflect.
 await build({entryPoints:['lib/house-model/live-trace-webgpu.ts','lib/house-model/albedo-pass.ts','lib/house-model/build-model.ts','lib/house-model/landscape-context.ts','lib/house-model/foliage.ts','lib/house-model/photographic-scene.ts','lib/house-model/surface-materials.ts'],outdir:'tmp/sharp-trace-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'error'});
 const load=name=>import(`../tmp/sharp-trace-check/${name}.mjs`);
-const [{demodulate},{addAlbedoOutput,renderAlbedo,seeThrough,ALBEDO_KEY,SHARP},{buildHouseModel},{landscapeContext},{foliageMaterials,finishFoliage},{photographicScene,sceneCache},{finishSurfaces}]=
+const [{demodulate},{addAlbedoOutput,renderAlbedo,seeThrough,ALBEDO_KEY,SHARP,colourPass},{buildHouseModel},{landscapeContext},{foliageMaterials,finishFoliage},{photographicScene,sceneCache},{finishSurfaces}]=
  await Promise.all(['live-trace-webgpu','albedo-pass','build-model','landscape-context','foliage','photographic-scene','surface-materials'].map(load));
 const {toHalfFloat:half,fromHalfFloat:full}=T.DataUtils;
 const pixels=(n,f)=>{const a=new Uint16Array(n*4);for(let i=0;i<n;i++){const v=f(i);for(let c=0;c<4;c++)a[i*4+c]=half(c<3?(Array.isArray(v)?v[c]:v):1);}return a;};
@@ -45,23 +45,20 @@ const model=buildHouseModel(true,setting.group,foliage);model.setLevel('exterior
 finishSurfaces(model.root,{size:512,get:()=>set,water:texture(),ready:Promise.resolve(),dispose(){}},{value:0});finishFoliage(model.root,set,set);
 const scene=new T.Scene();scene.add(model.root);
 addAlbedoOutput(scene);
-let albedoUniform;
 {
- const physical=new T.MeshPhysicalMaterial(),shader={uniforms:{},vertexShader:T.ShaderLib.physical.vertexShader,fragmentShader:T.ShaderLib.physical.fragmentShader};
- const m=new T.Mesh(new T.BoxGeometry(),physical);const s=new T.Scene();s.add(m);addAlbedoOutput(s);
- for(const f of physical.userData.shaderFeatures)f.compile(shader);
- assert(/if\(uAlbedoPass>0\.5\)gl_FragColor=vec4\(diffuseColor\.rgb,1\.0\);/.test(shader.fragmentShader.split('#include <dithering_fragment>')[1]??''),'the surface colour replaces the lit colour, after everything else');
- albedoUniform=shader.uniforms.uAlbedoPass;assert(albedoUniform?.value===0,'off for the lit view');
+ const code=fs.readFileSync('lib/house-model/albedo-pass.ts','utf8');
+ assert(code.includes('slots.output=(colour:any)=>select(on.greaterThan(.5),vec4(diffuseColor.rgb,1),before?before(colour):colour);'),'the surface colour replaces the lit colour, after everything else');
+ assert.equal(colourPass.value,0,'off for the lit view');
 }
 // The pass draws only patched, solid surfaces on white, then puts everything back.
 {
  const drawn=new Set();let target,during;const clears=[];
  const renderer={getRenderTarget:()=>null,setRenderTarget:t=>{target=t;},getClearColor:c=>c.set(0,0,0),getClearAlpha:()=>0,setClearColor:(c,a)=>{clears.push([new T.Color(c).getHex(),a]);},clear(){},
-  render:s=>{during=albedoUniform.value;s.traverseVisible(o=>{if(o.isMesh)drawn.add(o);});}};
+  render:s=>{during=colourPass.value;s.traverseVisible(o=>{if(o.isMesh)drawn.add(o);});}};
  const camera=new T.PerspectiveCamera(),out=new T.WebGLRenderTarget(4,4),before=[];scene.traverse(o=>before.push(o.visible));
  const background=scene.background=new T.Color(1,0,0);
  renderAlbedo(renderer,scene,camera,out);
- assert(during===1&&albedoUniform.value===0,'colours while the pass draws, light again after');
+ assert(during===1&&colourPass.value===0,'colours while the pass draws, light again after');
  assert(clears[0][0]===0xffffff&&clears[0][1]===1,'on white');
  assert(target===null&&clears.at(-1)[0]===0&&clears.at(-1)[1]===0,'back to the view, its clear colour restored');
  let i=0,same=true;scene.traverse(o=>{if(o.visible!==before[i++])same=false;});assert(same&&scene.background===background,'every object shown as before');
@@ -88,12 +85,12 @@ let albedoUniform;
 
 // The wiring: the tracer's colour pass, the division and its flag, the page's colour pass and the multiplication.
 {
- const read=f=>fs.readFileSync(`lib/house-model/${f}`,'utf8'),gpu=read('live-trace-webgpu.ts'),worker=read('live-trace-worker.ts'),post=read('post.ts'),viewer=read('viewer.ts');
+ const read=f=>fs.readFileSync(`lib/house-model/${f}`,'utf8'),gpu=read('live-trace-webgpu.ts'),worker=read('live-trace-worker.ts'),post=read('post-gpu.ts'),viewer=read('viewer.ts');
  assert(/mrt\(\{output:diffuseColor\}\)/.test(gpu)&&/seeThrough/.test(gpu)&&/1-\(m\.transmission\?\?0\)|1-m\.transmission/.test(gpu),'the tracer draws its surface colours, see-through ones left out, leaves scaled back');
  assert(/demodulate\(/.test(gpu)&&/demodulated:/.test(gpu),'denoised images are divided by them and say so');
  assert(/demodulated:result\.demodulated/.test(worker)&&/demodulated=data\.demodulated/.test(gpu),'the worker passes the flag on');
- assert(/post\.present\([^;]*traced\.demodulated/.test(viewer),'the viewer hands it to the finish');
- assert(/renderAlbedo\(/.test(post)&&/uniform sampler2D albedo/.test(post)&&new RegExp(`max\\(texture2D\\(albedo,vUv\\)\\.rgb,vec3\\(\\$\\{SHARP\\.floor\\}\\)\\)`).test(post),'the finish multiplies by the live view’s colours at full resolution');
+ assert(/chain\.present\([^;]*traced\.demodulated/.test(viewer),'the viewer hands it to the finish');
+ assert(/renderAlbedo\(/.test(post)&&post.includes('.mul(mix(vec3(1),max(surfaces.sample(at).rgb,vec3(SHARP.floor)),divided))'),'the finish multiplies by the live view’s colours at full resolution');
  assert(/addAlbedoOutput\(/.test(viewer),'Extreme’s materials get their colour output');
 }
 console.log(`Passed: a board pattern finer than a traced pixel comes back at 4.00× contrast instead of 1 (the stretched image); where both colour passes agree the traced image is unchanged; the tracer and the live view leave out the same see-through surfaces and give the rest the same colours (${counts.pairs} materials, ${counts.leaves} of them leaves; ${counts.drawn} meshes in the live pass); the floor on colours is ${SHARP.floor}.`);
