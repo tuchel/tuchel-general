@@ -3,8 +3,8 @@ import * as T from 'three';
 /** Several modules extend the same standard materials (surfaces, wind, glass, sky light).
  * Features compose in the order they were added and share one program cache key; one marked `last` composes after
  * every other, whenever they are added (snow.ts reads what the sky light declares). */
-export type ShaderFeature={key:string;last?:boolean;compile:(shader:T.WebGLProgramParametersWithUniforms)=>void;
- /** The same feature for the WebGPU renderer, which takes no shader text: it sets or builds on the material's `slots`. */
+export type ShaderFeature={key:string;last?:boolean;/** The WebGL renderer's shader text; none on a feature only Extreme has. */compile?:(shader:T.WebGLProgramParametersWithUniforms)=>void;
+ /** The feature for the WebGPU renderer, which takes no shader text: it sets or builds on the material's `slots`. */
  nodes?:(slots:NodeSlots)=>void;
  /** Given when those nodes hold nothing of the one material's own: what they differ by from the same feature on another
   * material, if anything. Materials whose features all give one share their built nodes under that renderer. */
@@ -63,7 +63,7 @@ export function addShaderFeature(material:T.Material,feature:ShaderFeature){
  if(list.some(f=>f.key===feature.key))return;
  list.push(feature);list.sort((a,b)=>+!!a.last-+!!b.last);
  if(tsl)composeNodes(material,list);
- material.onBeforeCompile=shader=>{for(const f of list)f.compile(shader);};
+ material.onBeforeCompile=shader=>{for(const f of list)f.compile?.(shader);};
  // Nodes may hold a material's own textures and values: materials share what three builds from them only where every
  // feature says its nodes hold none (`variant`).
  material.customProgramCacheKey=()=>list.map(f=>f.key).join('|')+(tsl?'|'+(list.every(f=>f.variant!==undefined)?list.map(f=>f.variant).join('|'):material.uuid):'');

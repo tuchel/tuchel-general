@@ -42,22 +42,21 @@ for(const [i,room] of rooms.entries()){
 {const at=rooms.findIndex(r=>r.id==='garage');assert(at>=0,'the garage has a reflection');
  const {planPoint}=await import('../tmp/room-probes-check/site-data.mjs'),box=boxes[at].box;
  for(const [x,z] of [[257,603],[215,714]]){const [px,pz]=planPoint(x,z);assert(box.containsPoint(new T.Vector3(px,1,pz)),`a car at plan ${x},${z} stands in the garage's box`);}}
-// A clear coat (car paint) reflects the room, or as little sky as the base reflection does indoors.
-{const probes=fs.readFileSync('lib/house-model/room-probes.ts','utf8'),sky=fs.readFileSync('lib/house-model/sky-visibility.ts','utf8');
- assert(/#ifdef USE_CLEARCOAT\n\s*clearcoatRadiance=textureLod\(uRoomMaps,/.test(probes),'the clear coat reads the room map');
- assert(/radiance\*=mix\(1\.0,skyVisible,0\.85\);[^#]*#ifdef USE_CLEARCOAT\n\s*clearcoatRadiance\*=mix\(1\.0,skyVisible,0\.85\);/.test(sky),'and indoors sees as little sky as the base layer');}
+// A clear coat (car paint) sees as little sky as the base reflection does indoors.
+{const sky=fs.readFileSync('lib/house-model/sky-visibility.ts','utf8');
+ assert(/radiance\*=mix\(1\.0,skyVisible,0\.85\);[^#]*#ifdef USE_CLEARCOAT\n\s*clearcoatRadiance\*=mix\(1\.0,skyVisible,0\.85\);/.test(sky),'indoors it sees as little sky as the base layer');}
 // The wiring: Extreme only, baked in the whole-house view, a face a frame; used only while the camera is in a room.
 {const read=f=>fs.readFileSync(`lib/house-model/${f}`,'utf8'),viewer=read('viewer.ts'),probes=read('room-probes.ts'),tiers=read('device-tier.ts');
  assert(/extreme:\{[^}]*roomProbes:true/.test(tiers)&&/detailed:\{[^}]*roomProbes:false/.test(tiers),'Extreme reflects its rooms');
  assert(/createRoomProbes\(/.test(viewer)&&/level==='exterior'/.test(viewer)&&/probes\??\.step\(/.test(viewer),'baked in the whole-house view');
- assert(/before\(shader\.fragmentShader,'lights_fragment_end'/.test(probes)&&/uRoomActive/.test(probes),'replaces sky reflections before lighting is summed, only while active');
- assert(/textureLod\(/.test(probes)&&/roughness/.test(probes),'blurred with roughness');}
+ assert(/slots\.indirect\.push\(/.test(probes)&&probes.includes('context.radiance.assign(maps3.depth(float(index))')&&/uRoomActive/.test(probes),'replaces sky reflections before lighting is summed, only while active');
+ assert(/\.level\(level\)/.test(probes)&&/roughness/.test(probes),'blurred with roughness');}
 // Under the WebGPU renderer a cube face is another kind of target than the view's, for which three prepares every
 // material again: at the first face that was one frame of 2 s, 5 to 9 s after loading (M3 Max). The scene is made
 // ready for it in the background first (three yields between materials there), with nothing culled, and no face is
 // drawn until then.
 {const probes=fs.readFileSync('lib/house-model/room-probes.ts','utf8');
- assert(/if\(gpu&&\(stale\|\|making\)\)\{[^]*?renderer\.setRenderTarget\(cube,0\);[^]*?renderer\.compileAsync\(scene,eye\.children\[0\] as T\.Camera\)[^]*?return false;\}/.test(probes)&&/frustumCulled=false/.test(probes),'made ready before the first face');
+ assert(/if\(stale\|\|making\)\{[^]*?renderer\.setRenderTarget\(cube,0\);[^]*?renderer\.compileAsync\(scene,eye\.children\[0\] as T\.Camera\)[^]*?return false;\}/.test(probes)&&/frustumCulled=false/.test(probes),'made ready before the first face');
  // The garage's cars arrive after the house and stay hidden until they are ready, so they were in neither that pass
  // nor, under WebGPU, the view's own (three skips what is hidden): the garage's first face built their dozen materials
  // in one frame, 1.7 s. They are shown for the moment each list is drawn up, and the faces wait for theirs.
@@ -69,6 +68,6 @@ for(const [i,room] of rooms.entries()){
 {const viewer=fs.readFileSync('lib/house-model/viewer.ts','utf8');
  assert(viewer.includes('lens=>{treesAway=true;drawTrees(scene,[lens],2/ROOM_PROBES.size,lens);}'),'a face leaves the trees arranged for a room');
  const rest=viewer.slice(viewer.indexOf('const traced=live.step();')),set=rest.indexOf('if(treesAway)viewTrees(false);');
- assert(set>0&&set<rest.indexOf('post.present(')&&set<rest.indexOf('post.carry('),'set for the view before the traced image shows');
+ assert(set>0&&set<rest.indexOf('chain.present(')&&set<rest.indexOf('shows.carry)'),'set for the view before the traced image shows');
  assert(/const cullTrees=\(low:boolean,trimWebGL=false\)=>\{[^]{0,120}treesAway=false;/.test(viewer));}
 console.log(`Passed: ${rooms.length} rooms boxed by their walls (${rooms.map((r,i)=>{const s=boxes[i].box.getSize(new T.Vector3());return `${r.id} ${s.x.toFixed(1)}×${s.z.toFixed(1)}×${s.y.toFixed(1)}`;}).join(', ')} m); reflections line up with the wall they meet and survive the map's layout.`);

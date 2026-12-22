@@ -8,8 +8,6 @@ export type TierSettings={
  quality:Quality;pixelRatio:number;samples:number;shadowSize:number;ao:boolean;bloom:boolean;
  /** Sunlight bounces traced indoors (sun-bounce.ts); the rest are extrapolated from the last two. */
  bounces:number;
- /** Trees the house hides are not drawn, counted by the graphics card (tree-occlusion.ts). */
- treeOcclusion:boolean;
  /** Moving frames at the largest scale that holds 60 frames a second, from `motionScale` (motion-resolution.ts). */
  steerMotion:boolean;
  /** The main rooms reflect themselves rather than the sky (room-probes.ts). */
@@ -28,11 +26,11 @@ export type TierSettings={
  /** Photo-scanned CC0 surface sets in place of the generated ones (surface-materials.ts). */
  scanned:boolean;
  /** Outdoor surfaces show weather (surface-materials.ts), and things cast short shadows where they touch
-  * (contact-shadows.ts). */
+  * (post-gpu.ts, CONTACT). */
  weathered:boolean;
- /** Wet ground mirrors the scene while it rains (wet-reflections.ts). */
+ /** Wet ground mirrors the scene while it rains (post-gpu.ts, WET_MIRROR). */
  wetMirror:boolean;
- /** Moving frames build on the image the view has gathered, instead of starting over (temporal.ts). */
+ /** Moving frames build on the image the view has gathered, instead of starting over (post-gpu.ts, TEMPORAL). */
  temporal:boolean;
  /** Lamps hang halos in thick air, and mist lies unevenly (mist.ts, AIR_GLOW). */
  lampGlow:boolean;
@@ -46,7 +44,7 @@ export type TierSettings={
  lightCarry:boolean;
  /** Light is path-traced while the view moves too, on the WebGPU renderer only (move-trace.ts). */
  moveTrace:boolean;
- /** Moving frames sharpened for the screen by how much smaller they were drawn (temporal.ts, CRISP; WebGPU renderer only). */
+ /** Moving frames sharpened for the screen by how much smaller they were drawn (post-gpu.ts, CRISP). */
  crisp:boolean;
  /** The sun's shadows soften with distance (soft-shadows.ts). */
  softShadows:boolean;
@@ -59,10 +57,10 @@ export type TierSettings={
  cars:'modelled'|'none';
 };
 export const tiers:Record<Quality,TierSettings>={
- extreme:{quality:'extreme',bounces:4,treeOcclusion:true,steerMotion:true,roomProbes:true,pixelRatio:3,samples:4,shadowSize:4096,ao:true,bloom:true,refineFrames:32,textureSize:1024,farWoodland:1,grass:true,skyBake:true,photographic:true,sunBounce:32,trees:'leaves',liveTrace:true,lens:true,clouds:true,poolMirror:true,scanned:true,weathered:true,wetMirror:true,temporal:true,lampGlow:true,relief:true,leafDetail:true,living:true,lightCarry:true,moveTrace:true,crisp:true,softShadows:true,hdr:true,motionScale:.7,cars:'modelled'},
- detailed:{quality:'detailed',bounces:4,treeOcclusion:false,steerMotion:false,roomProbes:false,pixelRatio:2,samples:4,shadowSize:4096,ao:true,bloom:true,refineFrames:24,textureSize:1024,farWoodland:1,grass:true,skyBake:true,photographic:true,sunBounce:32,trees:'leaves',liveTrace:false,lens:false,clouds:false,poolMirror:false,scanned:false,weathered:false,wetMirror:false,temporal:false,lampGlow:false,relief:false,leafDetail:false,living:false,lightCarry:false,moveTrace:false,crisp:false,softShadows:false,hdr:false,motionScale:.7,cars:'modelled'},
- balanced:{quality:'balanced',bounces:4,treeOcclusion:false,steerMotion:false,roomProbes:false,pixelRatio:1.5,samples:2,shadowSize:2048,ao:true,bloom:false,refineFrames:8,textureSize:512,farWoodland:.45,grass:false,skyBake:true,photographic:false,sunBounce:24,trees:'hybrid',liveTrace:false,lens:false,clouds:false,poolMirror:false,scanned:false,weathered:false,wetMirror:false,temporal:false,lampGlow:false,relief:false,leafDetail:false,living:false,lightCarry:false,moveTrace:false,crisp:false,softShadows:false,hdr:false,motionScale:1,cars:'none'},
- model:{quality:'model',bounces:1,treeOcclusion:false,steerMotion:false,roomProbes:false,pixelRatio:1.75,samples:4,shadowSize:2048,ao:false,bloom:false,refineFrames:0,textureSize:512,farWoodland:0,grass:false,skyBake:false,photographic:false,sunBounce:0,trees:'hybrid',liveTrace:false,lens:false,clouds:false,poolMirror:false,scanned:false,weathered:false,wetMirror:false,temporal:false,lampGlow:false,relief:false,leafDetail:false,living:false,lightCarry:false,moveTrace:false,crisp:false,softShadows:false,hdr:false,motionScale:1,cars:'none'},
+ extreme:{quality:'extreme',bounces:4,steerMotion:true,roomProbes:true,pixelRatio:3,samples:4,shadowSize:4096,ao:true,bloom:true,refineFrames:32,textureSize:1024,farWoodland:1,grass:true,skyBake:true,photographic:true,sunBounce:32,trees:'leaves',liveTrace:true,lens:true,clouds:true,poolMirror:true,scanned:true,weathered:true,wetMirror:true,temporal:true,lampGlow:true,relief:true,leafDetail:true,living:true,lightCarry:true,moveTrace:true,crisp:true,softShadows:true,hdr:true,motionScale:.7,cars:'modelled'},
+ detailed:{quality:'detailed',bounces:4,steerMotion:false,roomProbes:false,pixelRatio:2,samples:4,shadowSize:4096,ao:true,bloom:true,refineFrames:24,textureSize:1024,farWoodland:1,grass:true,skyBake:true,photographic:true,sunBounce:32,trees:'leaves',liveTrace:false,lens:false,clouds:false,poolMirror:false,scanned:false,weathered:false,wetMirror:false,temporal:false,lampGlow:false,relief:false,leafDetail:false,living:false,lightCarry:false,moveTrace:false,crisp:false,softShadows:false,hdr:false,motionScale:.7,cars:'modelled'},
+ balanced:{quality:'balanced',bounces:4,steerMotion:false,roomProbes:false,pixelRatio:1.5,samples:2,shadowSize:2048,ao:true,bloom:false,refineFrames:8,textureSize:512,farWoodland:.45,grass:false,skyBake:true,photographic:false,sunBounce:24,trees:'hybrid',liveTrace:false,lens:false,clouds:false,poolMirror:false,scanned:false,weathered:false,wetMirror:false,temporal:false,lampGlow:false,relief:false,leafDetail:false,living:false,lightCarry:false,moveTrace:false,crisp:false,softShadows:false,hdr:false,motionScale:1,cars:'none'},
+ model:{quality:'model',bounces:1,steerMotion:false,roomProbes:false,pixelRatio:1.75,samples:4,shadowSize:2048,ao:false,bloom:false,refineFrames:0,textureSize:512,farWoodland:0,grass:false,skyBake:false,photographic:false,sunBounce:0,trees:'hybrid',liveTrace:false,lens:false,clouds:false,poolMirror:false,scanned:false,weathered:false,wetMirror:false,temporal:false,lampGlow:false,relief:false,leafDetail:false,living:false,lightCarry:false,moveTrace:false,crisp:false,softShadows:false,hdr:false,motionScale:1,cars:'none'},
 };
 /** Extreme on a phone, for someone who asked for it past the menu's warning: Extreme's scene, lens, weather and
  * surfaces, at what a phone's graphics memory holds. No path tracing, room reflections or mirroring wet ground, twice the screen's points at
@@ -72,13 +70,12 @@ export const PHONE_EXTREME={pixelRatio:2,shadowSize:2048,samples:2,refineFrames:
  * browser's graphics memory: a 2048 shadow map and 2× multisampling need about 160 MB less at phone size. Extreme is
  * for a computer's graphics card; a phone given it runs Detailed, unless its user chose it past the warning
  * (`extremeOnPhone`, PHONE_EXTREME). */
-/** Extreme's parts that the WebGPU renderer does not draw yet. With `?renderer=webgpu` they are left off, so Extreme is
- * Detailed at Extreme's resolution plus what has been ported; `&try=treeOcclusion,crisp` turns named parts on there, to test
- * one on a real graphics card before it comes off this list, and `&without=softShadows,roomProbes` turns named on-off
- * parts off on either renderer, to find what one costs or adds. */
+/** Extreme is drawn by the WebGPU renderer only; a browser without it gets Detailed. Parts of Extreme that wait: `&try=crisp`
+ * turns named parts on, to test one on a real graphics card before it comes off this list, and `&without=softShadows,roomProbes`
+ * turns named on-off parts off on either renderer, to find what one costs or adds. */
 // The moving trace (move-trace.ts) waits here too: one sample a pixel at 224x140, its light showed as blotches on shaded
 // walls, roofs and paving in motion (James, Safari, 2026-11-29).
-export const WEBGPU_PENDING=['treeOcclusion','crisp','moveTrace'] as const;
+export const WEBGPU_PENDING=['crisp','moveTrace'] as const;
 /** `tier` with the named on-off parts off (`&without=`, on either renderer). */
 export const lacking=(tier:TierSettings,without:string[]=[]):TierSettings=>({...tier,...Object.fromEntries(without.filter(k=>typeof (tier as unknown as Record<string,unknown>)[k]==='boolean').map(k=>[k,false]))});
 /** The preset as the WebGPU renderer draws it. Extreme there has 2 samples a pixel, not 4: on an M3 Max 4 cost 9 ms a frame

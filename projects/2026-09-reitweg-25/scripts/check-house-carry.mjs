@@ -36,9 +36,9 @@ assert(!carryApplies(kept,camera(CARRY.move+.1,0))&&!carryApplies(kept,camera(0,
 
 // The wiring: kept with each new denoised image and the trace's scene; carried until the next one; dropped with a
 // new scene or sun; drawn through the finish like any traced image.
-{const read=f=>fs.readFileSync(`lib/house-model/${f}`,'utf8'),viewer=read('viewer.ts'),post=read('post.ts'),live=read('live-trace.ts');
+{const read=f=>fs.readFileSync(`lib/house-model/${f}`,'utf8'),viewer=read('viewer.ts'),post=read('post-gpu.ts'),live=read('live-trace.ts');
  assert(/get generation\(\)/.test(live)&&/generation\+\+/.test(live),'a new scene or sun counts as a new generation');
- assert(/post\.keep\(traced\.texture,traced\.demodulated,live\.generation\)/.test(viewer),'each denoised image is kept');
- assert(/post\.carries\(rig\.camera,live\.generation\)/.test(viewer)&&/post\.carry\(/.test(viewer),'and carried until the next');
- assert(/uniform float reproject/.test(post)&&/prevViewProj/.test(post)&&/mix\(live,t,amount\*valid\)/.test(post),'the finish moves it into place, the live image where it cannot');}
+ assert(/chain\.keep\(traced\.texture,traced\.demodulated,live\.generation\)/.test(viewer),'each denoised image is kept');
+ assert(/shows\.carries\(rig\.camera,live\.generation\)/.test(viewer)&&/timed\('trace blend',shows\.carry\)/.test(viewer),'and carried until the next');
+ assert(post.includes('from=select(moved.greaterThan(.5),to,at)')&&post.includes('traced.moved.value=reproject?1:0;')&&post.includes('mix(was,aired,amount.mul(valid))'),'the finish moves it into place, the live image where it cannot');}
 console.log(`Passed: points seen from a step and a 6° turn land where the kept view saw them; uncovered points and those off the kept screen show the live image; moves within ${CARRY.move} m and ${Math.round(T.MathUtils.radToDeg(CARRY.turn))}° keep the traced look, a new scene or sun drops it.`);

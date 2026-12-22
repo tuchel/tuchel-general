@@ -1,20 +1,47 @@
 import {frameGraph} from './frame-resources';
 import * as T from 'three';
 import {finish} from './look';
-import {TEMPORAL} from './temporal';
-import {CRISP} from './temporal';
-import {MOTION_BLUR} from './motion-blur';
 import {LENS,meterCorrection,focalLength} from './lens';
-import {CONTACT} from './contact-shadows';
 import {MIST,AIR_GLOW} from './mist';
-import {WET_MIRROR} from './wet-reflections';
 import {wet} from './surface-materials';
 import {renderAlbedo,SHARP} from './albedo-pass';
 import {CARRY,LAND,LIGHT_CARRY,carryApplies,lightCarried} from './carry';
 import {MOVING} from './move-trace';
 import {HDR} from './hdr';
-import type {Post,PostOptions,PostView} from './post';
+import type {ImageOptions,Post,PostView} from './post';
 
+/** Short shadows where things touch (Extreme): a chair leg on the terrace, a pot on its paving, a sill on its wall. The
+ * sun's shadow map cannot hold them (a texel is 2 cm at best and biased off the surface), so each pixel that faces the
+ * light looks `reach` m toward it through the frame's own depth, and darkens where something nearer the light stands in
+ * the way within `thick` m. Jittered per frame; the still image averages it smooth. `strength`: how dark a full contact
+ * is; `far`: metres from the camera at which it has faded out, a contact there being finer than a pixel. */
+export const CONTACT={reach:.5,steps:10,thick:.3,strength:.5,far:45,low:[.02,.14] as const};
+/** Wet ground mirrors the scene (Extreme, while it rains and until the paving has dried). The paving's shader leaves in
+ * the frame's alpha how far each pixel mirrors: standing water wholly, the film between puddles partly
+ * (surface-materials.ts). Each such pixel of level ground follows its mirrored view ray through the frame's own depth,
+ * `steps` samples out to `reach` m, and shows what it meets in place of the sky's reflection: lit windows, posts,
+ * trees, or the sky itself. What is off screen cannot be mirrored; there the sky's reflection stays. */
+export const WET_MIRROR={steps:56,reach:60};
+/** A camera's shutter while the view moves (Extreme): each pixel is smeared along the path its point took across the
+ * frame since the last one, for `shutter` of that path and never more than `longest` of the frame's height, in `taps`
+ * samples. Found from the frame's depth and the camera's last position, so only the camera's own movement blurs. A
+ * view at rest is untouched. */
+export const MOTION_BLUR={shutter:.4,longest:.03,taps:8};
+/** One image kept across frames, at rest and in motion (Extreme). At rest it is the average of the sub-pixel-jittered
+ * frames, as before. In motion each new frame is blended into it instead of replacing it: every pixel's point, from the
+ * frame's depth, is looked up where the last frame saw it, so what the view had gathered (clean edges, corner shading,
+ * full resolution) travels with the camera, and each moving frame, drawn smaller and jittered, adds `blend` of itself.
+ * Nothing in the scene moves but the camera, so the look-up is exact; where the last frame's depth disagrees (a point
+ * the move uncovered, a walking figure) the new frame shows as it is.
+ * `blend`: the share a moving frame adds where its pixel's centre lies, falling by `falloff` with the squared distance
+ * from it (in its pixels); `carry`: the frames a view that comes to rest counts its moving image as, so the first still frame refines it rather
+ * than replacing it; `tolerance`: how far (a share of the distance, plus 5 cm) the kept depth may differ; `slack`: how
+ * far past the new frame's neighbouring colours a kept colour may stand, as a share of their range. */
+export const TEMPORAL={blend:.17,falloff:3,carry:2,tolerance:.03,slack:.15};
+/** A moving frame's sharpening for the screen: `amount` where it was drawn at half size or less, none at full size. */
+export const CRISP={amount:.5};
+/** `lens`: the camera of lens.ts: metered exposure, autofocus depth of field at eye level, sun shafts and grain. */
+export type PostOptions=ImageOptions&{/** Moving frames sharpened for the screen (CRISP). */crisp?:boolean;sharpen?:()=>boolean;lens?:{sun:T.DirectionalLight};/** Short shadows where things touch (CONTACT); needs `lens`. */contact?:boolean;/** Ground mist at daybreak (mist.ts); needs `lens`. */mist?:boolean;/** Where lamplight reaches the outdoor air, for its glow there (mist.ts, AIR_GLOW); needs `mist`. */glowLamps?:T.Vector3[];/** Wet ground mirrors the scene (WET_MIRROR); needs `lens`. */wetMirror?:boolean;/** Moving frames build on the image the view has gathered (TEMPORAL); needs `lens`. */temporal?:boolean;/** How many times white the screen is given now (hdr.ts); 0: white at most. */hdr?:()=>number};
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /** What the image chain needs from `three/webgpu` and `three/tsl`. */
 export type PostGPU={tsl:any;/** three's corner shading pass (GTAONode.js). */ao?:(depth:unknown,normal:null,camera:T.Camera)=>any;/** three's bloom (BloomNode.js). */bloom?:(input:unknown,strength:number,radius:number,threshold:number)=>any;NodeMaterial:new()=>T.Material;QuadMesh:new(material:T.Material)=>{render(renderer:unknown):void;material:T.Material}};
@@ -25,7 +52,7 @@ export type PostGPU={tsl:any;/** three's corner shading pass (GTAONode.js). */ao
  * path-traced image over a resting view, and its light kept for the frames that follow. */
 /** The kind of target the traced image's surface colours are drawn into. */
 const COLOURS={samples:4,colorSpace:T.SRGBColorSpace};
-export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camera,options:PostOptions,gpu:PostGPU):Post&{compileColours(object?:T.Object3D):Promise<unknown>;over(object:T.Object3D,camera:T.Camera):void;traceFrom(width:number,height:number):void;traceDone(image:T.Texture):void}{
+export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camera,options:PostOptions,gpu:PostGPU){
  const {positionGeometry,screenCoordinate,ivec2,texture,uniform,vec3,vec4,float,mix,max,min,pow,dot,clamp,agxToneMapping,sRGBTransferOETF}=gpu.tsl;
  // That renderer draws into plain render targets through the calls the WebGL renderer has for its own.
  const half=(format:T.PixelFormat=T.RGBAFormat)=>new T.RenderTarget(1,1,{type:T.HalfFloatType,format,depthBuffer:false}) as unknown as T.WebGLRenderTarget;
@@ -57,7 +84,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
  const optics=uniform(new T.Vector4(1,1,0,1)),placed=uniform(new T.Matrix4()),farthest=uniform(1000),tick=uniform(0),depths=texture(depthOf);
  const distanceAt=(at:any)=>optics.w.div(depths.sample(at).r.add(optics.z));
  const viewAt=(at:any,d:any)=>vec3(at.x.mul(2).sub(1).mul(d).div(optics.x),at.y.mul(-2).add(1).mul(d).div(optics.y),d.negate());
- // Short shadows where things touch (contact-shadows.ts): each pixel that faces the sun looks a short way toward it
+ // Short shadows where things touch (CONTACT): each pixel that faces the sun looks a short way toward it
  // through the frame's own depth. Compute derivatives first, then use
  // explicit level zero inside the visibility branch (no implicit gradients).
  const touch=options.contact&&options.lens&&camera instanceof T.PerspectiveCamera?{sun:options.lens.sun,amount:uniform(0),toLight:uniform(new T.Vector3())}:undefined;
@@ -81,7 +108,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
    return vec4(frame.rgb.mul(float(1).sub(shade.mul(touch.amount).mul(smoothstep(.04,.25,facing)).mul(float(1).sub(smoothstep(CONTACT.far*.6,CONTACT.far,d))))),frame.a);
   })();
  };
- // Ground mist (mist.ts, mistOver) and the lamps' glow in thick air (lampGlow), from each pixel's point.
+ // Ground mist (mist.ts) and the lamps' glow in thick air (lampGlow), from each pixel's point.
  const mist=options.mist&&camera instanceof T.PerspectiveCamera?uniform(new T.Vector4()):undefined,glowing=uniform(new T.Vector3());
  const lampsAt=mist&&options.glowLamps?.length?options.glowLamps.slice(0,AIR_GLOW.most):[],glowColour=new T.Vector3().setFromColor(new T.Color(AIR_GLOW.colour));
  const misted=(frame:any)=>{
@@ -112,7 +139,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
    return vec4(colour,frame.a);
   })();
  };
- // Wet paving's mirror (wet-reflections.ts): where the paving left in the frame's alpha that it mirrors, the mirrored
+ // Wet paving's mirror (WET_MIRROR): where the paving left in the frame's alpha that it mirrors, the mirrored
  // view ray is followed through the frame's depth and what it meets is shown. The same steps as the WebGL pass, as one
  // function: its look-ups name their level, so they may sit inside its loop.
  const wetness=uniform(0);
@@ -165,7 +192,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
  if(shade){shade.radius.value=.7;shade.distanceExponent.value=1.6;shade.thickness.value=1.4;shade.samples.value=12;shade.resolutionScale=.5;shade.useTemporalFiltering=true;}
  const shaded=shade&&quadOf(mix(history,lit(vec4(current.rgb.mul(mix(1,shade.getTextureNode().r,occlusion)),current.a)),weight));
  // The finish, as the WebGL chain's last pass does it (post.ts, FinishedOutput).
- // The kept image in motion (temporal.ts, Extreme): each pixel's point is looked up where the last frame saw it and the
+ // The kept image in motion (TEMPORAL, Extreme): each pixel's point is looked up where the last frame saw it and the
  // new frame, drawn smaller and jittered, is blended in. The same steps as the WebGL pass; rows run top down here, and
  // the point comes from the depth buffer's own value.
  const kept=options.temporal&&camera instanceof T.PerspectiveCamera?(()=>{
@@ -214,7 +241,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
    const slack=hi.sub(lo).mul(TEMPORAL.slack).add(.002),held=clamp(keptAt(at),lo.sub(slack),hi.add(slack));
    return vec4(select(seen.and(carried.greaterThan(.5)),mix(held,mine,share.mul(exp(dot(off,off).mul(-TEMPORAL.falloff)))),c),1);
   })());
-  // The shutter (motion-blur.ts): the kept image smeared along the path each point took since the last frame, for the
+  // The shutter (MOTION_BLUR): the kept image smeared along the path each point took since the last frame, for the
   // screen only. (Smeared before it joined the kept image, the frame's jittered samples were scattered and the whole
   // moving picture went soft.) A path shorter than the shutter threshold samples the centre just once.
   const streaks=options.mist?(()=>{
@@ -289,7 +316,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
  })():undefined;
  const shown=texture(settled[0].texture),balance=uniform(new T.Vector3(1,1,1)),look=uniform(new T.Vector3(1,1,0)),exposure=uniform(1);
  const luma=vec3(.2126,.7152,.0722);
- // A moving frame for the screen (temporal.ts, CRISP): each pixel moved away from its four neighbours' mean, and held
+ // A moving frame for the screen (CRISP): each pixel moved away from its four neighbours' mean, and held
  // within their colours so that no edge gains a halo. Built only where asked for: its look-ups cost at every pixel.
  const crisp=options.crisp?uniform(0):undefined,pixel=uniform(new T.Vector2(1,1));let drawnAt=1;
  const seen=crisp?(()=>{const {uv,vec2}=gpu.tsl,at=uv(),c=shown.rgb,n=shown.sample(at.sub(vec2(0,pixel.y))).rgb,s=shown.sample(at.add(vec2(0,pixel.y))).rgb,w=shown.sample(at.sub(vec2(pixel.x,0))).rgb,e=shown.sample(at.add(vec2(pixel.x,0))).rgb;
@@ -308,7 +335,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
   return pow(max(e.add(n.mul(LENS.grain).mul(m.mul(float(1).sub(m)).mul(2.8).add(.3))),vec3(0)),vec3(2.2));
  })():graded;
  const output=quadOf(vec4(sRGBTransferOETF(grained),1));
- // The lens's sun shafts (lens.ts, SunShafts): the air between the eye and each surface, marched through the sun's
+ // The lens's sun shafts (lens.ts, LENS.air): the air between the eye and each surface, marched through the sun's
  // shadow map, jittered per frame and averaged while the view rests. The map is read as plain depths and compared here.
  const shafts=air&&haze&&options.lens&&camera instanceof T.PerspectiveCamera?(()=>{
   const {Fn,uv,vec2,ivec2,normalize,smoothstep,fract,select}=gpu.tsl,eye=camera,sun=options.lens.sun,{forward:g,reach,steps,room,outdoors,indoors}=LENS.air;
@@ -379,7 +406,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
    dispose(){small.dispose();quad.material.dispose();},
   };
  })():undefined;
- // The lens's focus (lens.ts, DepthOfField): at eye level the kept image is blurred by how far each point is from what
+ // The lens's focus (lens.ts): at eye level the kept image is blurred by how far each point is from what
  // the meter found in the middle of the frame, over a spiral of look-ups; a sharp edge does not spill over what is nearer.
  const focus=meter&&camera instanceof T.PerspectiveCamera?(()=>{
   const {Fn,uv,vec2,abs,smoothstep,select}=gpu.tsl,eye=camera,from=texture(settled[0].texture);
@@ -422,7 +449,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
   const to=vec2(clip.x.div(clip.w).mul(.5).add(.5),clip.y.div(clip.w).mul(-.5).add(.5)).toVar();
   return {to,seen:clip.w.greaterThan(0).and(abs(keptDepth.sample(to).r.sub(expected)).lessThan(expected.mul(CARRY.tolerance).add(.05)))};
  };
- // A path-traced image over the settled live one (post.ts, TracedBlend): multiplied by the live view's surface colours
+ // A path-traced image over the settled live one (live-trace.ts): multiplied by the live view's surface colours
  // where it arrives divided by its own, under the live view's fog, mist, lamp glow and sun shafts, which the traced
  // scene has not; where no surface is hit the live view's sky shows. A data texture's rows run bottom up. `moved`: the
  // image was traced for the kept view; each point is looked up where that view saw it, and the live image shows where
@@ -553,7 +580,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
   const done=renderer.compileAsync(object,camera,scene);renderer.setRenderTarget(previous);for(const o of culled)o.frustumCulled=true;return done;
  };
  const api={
-  passes:[],
+  passes:[] as Post['passes'],
   setSize:(width:number,height:number,ratio:number)=>{
    const w=Math.max(1,Math.floor(width*ratio)),h=Math.max(1,Math.floor(height*ratio));drawnAt=w/Math.max(1,renderer.getDrawingBufferSize(new T.Vector2()).x);
    // The kept image stays at full size whatever size the moving frames are drawn at.
@@ -647,7 +674,7 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
   /** Shows a path-traced image (linear, before exposure) over the settled live image, through the same finish, `amount`
    * (0–1) of it. Exposure and finish hold as the view's last frame left them, as does the focus at eye level; the grain keeps
    * moving. */
-  present:(image:T.Texture,amount:number,_radius:number,_exposure:number,_indoor?:number,demodulated=false)=>show(image,amount,demodulated,false),
+  present:(image:T.Texture,amount:number,demodulated=false)=>show(image,amount,demodulated,false),
   /** Keeps a traced image with the view it was traced for, that view's depth and what the image changed, to carry
    * through the moves that follow; `generation`: the trace's scene and sun (live-trace.ts). */
   keep:(image:T.Texture,demodulated:boolean,generation:number)=>{
@@ -673,5 +700,5 @@ export function createPostGPU(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Ca
   reset:()=>{frames=0;kept?.reset();shafts?.reset();traced.colours?.dispose();traced.colours=undefined;},
   dispose:()=>{graph.dispose();like?.dispose();motion?.dispose();separate?.dispose();traced.colours?.dispose();traced.quad.material.dispose();traced.ratio.material.dispose();if(light)for(const t of [light.image,light.depth,light.lit,light.ratio])t.dispose();relight?.quad.material.dispose();copy.material.dispose();depthCopy.material.dispose();kept?.dispose();meter?.dispose();focus?.dispose();shafts?.dispose();target.dispose();level?.dispose();levelled?.material.dispose();for(const t of settled)t.dispose();blend.material.dispose();shaded?.material.dispose();shade?.dispose();glow?.dispose();output.material.dispose();},
  };
- return api as unknown as Post&{compileColours:typeof api.compileColours;over:typeof api.over;traceFrom:typeof api.traceFrom;traceDone:typeof api.traceDone};
+ return api satisfies Post;
 }

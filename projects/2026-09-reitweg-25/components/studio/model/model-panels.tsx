@@ -116,8 +116,8 @@ export function MorePanel(p:MoreActions){
  const realistic=p.quality!=='model';
  const [warning,setWarning]=useState(false),labels={extreme:'Extreme',detailed:'Detailed',balanced:'Balanced',model:'Model'} as const;
  const study=(label:string,note:string,open?:()=>void)=>open&&<button className="model-item" onClick={open}><span>{label}<small>{note}</small></span><ChevronRight size={16} aria-hidden/></button>;
- // Model, the simplest drawing, is offered to a device it suits; `?quality=model` asks for it anywhere.
- const levels=(['extreme','detailed','balanced','model'] as const).filter(id=>id!=='model'||p.quality===id||p.detected===id);
+ // Model, the simplest drawing, is offered to a device it suits; `?quality=model` asks for it anywhere. Extreme needs WebGPU.
+ const levels=(['extreme','detailed','balanced','model'] as const).filter(id=>p.quality===id||p.detected===id||(id==='extreme'?'gpu' in navigator:id!=='model'));
  return <div className="model-panel-body model-more">
   <div className="model-item model-save"><span>Save picture</span>
    <button title={p.heavy?'A 3840 px wide PNG of this view':'A PNG at twice the screen size'} onClick={()=>p.onSave()}><Download size={15} aria-hidden/>Full size</button>
