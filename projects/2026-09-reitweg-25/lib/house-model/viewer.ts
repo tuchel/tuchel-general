@@ -194,8 +194,9 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const stageMaterial=realistic?new T.MeshPhysicalMaterial({color:'#a0b18d',roughness:1,specularIntensity:GRASS_SHEEN}):new T.MeshStandardMaterial({color:'#edece5',roughness:1});if(realistic)stageMaterial.userData.photo='lawn';
  const stage=new T.Mesh(stageGeometry,stageMaterial);stage.position.y=realistic?-.035:-.53;stage.receiveShadow=true;stage.name='surrounding-ground';scene.add(stage);
  // Beyond the garden's setting lies the country itself (open-country.ts), and the level ground ends there.
- // Bernrieder Park between the house and the lake (park.ts); `?park=shore` starts at one of its places.
- const farTrees=setting&&foliage&&tier.park?farTreeSheet():undefined,park=farTrees&&foliage?createPark(scene,foliage,x=>terrain(x)-.035,()=>textures,farTrees):undefined;
+ // Bernrieder Park between the house and the lake (park.ts), drawn only with `?park` in the address until its frame rate is
+ // measured on a real graphics card; `?park=shore` starts at one of its places.
+ const farTrees=setting&&foliage&&tier.park&&new URLSearchParams(location.search).has('park')?farTreeSheet():undefined,park=farTrees&&foliage?createPark(scene,foliage,x=>terrain(x)-.035,()=>textures,farTrees):undefined;
  const country=setting&&foliage?openCountry(x=>terrain(x)-.035,foliage,tier.farWoodland,park&&parkLand,farTrees):undefined,wholeStage=stage.geometry,nearStage=country?terrainWithPoolOpening(groundOpenings(),COUNTRY.from):undefined;
  if(nearStage){const p=nearStage.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,terrain(p.getX(i)));nearStage.computeVertexNormals();}
  if(country&&setting){scene.add(country.group);setting.vegetation.add(country.woods);}
