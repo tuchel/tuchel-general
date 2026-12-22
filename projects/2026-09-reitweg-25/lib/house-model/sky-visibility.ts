@@ -45,8 +45,9 @@ const skyAtWgsl=`fn skyAt(p:vec3<f32>,n:vec3<f32>,low:vec3<f32>,grid:vec3<f32>,c
    var most=-1.0;
    for(var a:i32=0;a<8;a++){
     var joined:i32=upper[max(a-4,0)];if(a<4){joined=lower[a];}
-    var m=0.0;
-    for(var k:i32=0;k<8;k++){if((joined&(1i<<u32(k)))!=0){m+=w[k];}}
+    var m=0.0;var open=0.0;
+    for(var k:i32=0;k<8;k++){if((joined&(1i<<u32(k)))!=0){m+=w[k];open+=w[k]*v[k].x;}}
+    m*=m/max(m+open/${DIRECTIONS}.0,1e-6);
     if(m>most){most=m;group=joined;}
    }
   }
@@ -127,7 +128,9 @@ export function bakeSkyVisibility(renderer:T.WebGLRenderer,occluders:T.Mesh[],re
    shader.fragmentShader=`uniform highp sampler2D uSkyVolume;uniform highp sampler3D uSkyReach;uniform vec3 uSkyMin;uniform vec3 uSkyGrid;uniform float uSkyCell;uniform float uSkyReady;uniform float uSkyLinked;uniform float uSkyBounce;varying vec3 vSkyWorld;
     // The eight probes around a surface, blended as filtering would, but only those in front of it and joined to one
     // another, the group that weighs most: a probe behind the surface, or past a wall or roof beside it, stands in
-    // another room or outdoors. Which corners of the cell each corner is joined to is looked up (sky-links.ts,
+    // another room or outdoors. Of two groups that weigh about the same, the one that sees less sky counts for more: in
+    // the last centimetre of a floor before an outside wall the probes beyond the wall come out just ahead, which drew
+    // a bright line along the wall's foot. Which corners of the cell each corner is joined to is looked up (sky-links.ts,
     // reachTable): a byte per corner, in two texels.
     vec4 skyAt(vec3 p,vec3 n){
      vec3 g=(p+n*0.35-uSkyMin)/uSkyCell-0.5,g0=floor(g),f=g-g0;
@@ -146,8 +149,9 @@ export function bakeSkyVisibility(renderer:T.WebGLRenderer,occluders:T.Mesh[],re
        ivec4 upper=ivec4(texelFetch(uSkyReach,ivec3(cell.x*2+1,cell.z,cell.y),0)*255.0+0.5);
        float most=-1.0;
        for(int a=0;a<8;a++){
-        int joined=a<4?lower[a]:upper[a-4];float m=0.0;
-        for(int k=0;k<8;k++)if((joined&(1<<k))!=0)m+=w[k];
+        int joined=a<4?lower[a]:upper[a-4];float m=0.0,open=0.0;
+        for(int k=0;k<8;k++)if((joined&(1<<k))!=0){m+=w[k];open+=w[k]*v[k].r;}
+        m*=m/max(m+open/${DIRECTIONS.toFixed(1)},1e-6);
         if(m>most){most=m;group=joined;}
        }
       }
