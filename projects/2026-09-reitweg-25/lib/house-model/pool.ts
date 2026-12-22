@@ -42,8 +42,9 @@ export function buildPool(){
  boards.count=k;g.add(boards);
  box('pool-floor',0,-1.48,0,16,.08,4,liner);
  for(const side of [-1,1]){
-  box('pool-liner-long-wall',0,-1.4,side*2.025,16,1.415,.05,liner);
-  box('pool-liner-end-wall',side*8.025,-1.4,0,.05,1.415,4.1,liner);
+  // 2 cm inside the opening: flush with it, the soil's cut face showed through the liner as a sand-colored band.
+  box('pool-liner-long-wall',0,-1.4,side*2.015,16,1.415,.07,liner);
+  box('pool-liner-end-wall',side*8.015,-1.4,0,.07,1.415,4.1,liner);
  }
  // Five nested L-shaped steps in the north-west corner, as drawn on the plan.
  [[2.07,.3],[2.42,.66],[2.77,1.02],[3.1,1.36],[3.43,1.71]].forEach(([along,depth],i)=>{const top=-.25-i*.24;box('submerged-pool-step',-8+along/2,-1.44,-2+depth/2,along,top+1.44,depth,liner);});

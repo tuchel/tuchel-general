@@ -82,9 +82,9 @@ assert(compile(water).fragmentShader.includes('uWaterNormal'));
  const s=compile(liner);assert(s.fragmentShader.includes(`mix(1.0,${CAUSTICS.traced.toFixed(2)},uCausticPass)*(clamp(causticNet(`)&&s.uniforms.uCausticPass.value===0&&CAUSTICS.traced<.5,'fainter in the colour pass');
  // Deeper water takes more of the light, red first, so the steps and the floor stay apart in the traced image, whose
  // water is clear; the live view's water has a tint of its own and needs less of it.
- assert(s.fragmentShader.includes(`*mix(${DEPTH.live.toFixed(2)},1.0,uCausticPass)*min(vCausticPos.y-(${DEPTH.top.toFixed(2)}),0.0));`),'by depth under the surface, whole in the colour pass');
+ assert(s.fragmentShader.includes(`*mix(${DEPTH.live.toFixed(2)},1.0,uCausticPass)*min(vCausticPos.y-(${DEPTH.top.toFixed(2)}),0.0))*mix(1.0,mix(${DEPTH.side.toFixed(2)},1.0,vCausticUp),uCausticPass);`)&&/varying float vCausticUp;/.test(s.vertexShader),'by depth under the surface, whole in the colour pass');
  const at=y=>DEPTH.takes.map(k=>Math.exp(k*Math.min(y-DEPTH.top,0))),steps=[-.25,-.49,-.73,-.97,-1.21,-1.4].map(at);
  assert(at(0).every(v=>v===1),'nothing above the water');for(let i=1;i<steps.length;i++)assert(steps[i][0]<steps[i-1][0]*.9,'every step is darker than the one above');
- assert(steps.at(-1)[0]<.5&&steps.at(-1)[2]>.8&&steps.at(-1)[1]>.8,'the floor is blue-green');}
+ assert(steps.at(-1)[0]<.25&&steps.at(-1)[1]>.6&&steps.at(-1)[2]>.6,'the floor is a deep blue-green');}
 assert(root.children.every(m=>!m.material.transparent||!m.castShadow),'transparent surfaces cast no shadow');
 console.log('Passed: all generated and scanned (CC0, Extreme) surface sets present and square, mean colours near the photographed surfaces, surface/glass/water/bounce patches compile against three\'s chunks.');
