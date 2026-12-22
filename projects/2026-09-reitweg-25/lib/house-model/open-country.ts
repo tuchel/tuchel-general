@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {pixels} from './alpine-terrain';
+import {persistent} from './downloads';
 import {buildTrees,type foliageMaterials,type TreeSpec} from './foliage';
 import woodland from './country-woods.json';
 
@@ -55,7 +56,7 @@ export function openCountry(ground:(x:number)=>number,foliage:ReturnType<typeof 
   /** Shown from above only. */
   show:(on:boolean)=>{above=on;show();},
   load:async()=>{
-   const [image,heights]=await Promise.all([new T.ImageLoader().loadAsync('/assets/alps/country.webp'),pixels('/assets/alps/heights.webp')]);
+   const [image,heights]=await Promise.all([persistent(async()=>{const image=new Image();image.fetchPriority='high';image.src='/assets/alps/country.webp';await image.decode();return image;}),pixels('/assets/alps/heights.webp')]);
    const stored=(x:number,z:number)=>{const at=(value:number)=>Math.min(posts-1,Math.max(0,Math.round((value+half)/(2*half)*(posts-1))));return (at(z)*posts+at(x))*4;};
    for(let j=0;j<n;j++)for(let i=0;i<n;i++){
     const v=j*n+i,x=line[i],z=line[j];position[v*3+1]=countryHeight(heights[stored(x,z)],x,z,ground);

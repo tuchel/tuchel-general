@@ -5,7 +5,7 @@ import {build} from 'esbuild';
 globalThis.ImageData??=class{constructor(data,width,height){Object.assign(this,{data,width,height});}};
 const outfile=new URL('../tmp/slow-images-check.mjs',import.meta.url).pathname;
 await build({entryPoints:[new URL('../lib/house-model/surface-materials.ts',import.meta.url).pathname],bundle:true,platform:'node',format:'esm',external:['three','three/*'],outfile,logLevel:'error'});
-const {loadSurfaceTextures,RETRIES}=await import(outfile),T=await import('three');
+const {loadSurfaceTextures}=await import(outfile),T=await import('three');
 T.TextureLoader.prototype.loadAsync=()=>new Promise(()=>{});globalThis.fetch=()=>new Promise(()=>{});
 const textures=loadSurfaceTextures(1024,{capabilities:{getMaxAnisotropy:()=>1}},()=>{});
 for(const name of ['cladding','roof','oak','stone','lawn','deck','linen','plaster','bark']){
@@ -22,5 +22,7 @@ assert.equal(source('photographic-scene.ts').match(/color\.userData\.standIn\|\|
 {let asked=0;const wait=globalThis.setTimeout;globalThis.setTimeout=done=>wait(done,0);
  T.TextureLoader.prototype.loadAsync=async url=>{if(url.includes('normal'))return new T.Texture();if(++asked<3)throw new Error('connection lost');const t=new T.Texture();t.image={width:4,height:4};return t;};
  const retried=loadSurfaceTextures(1024,{capabilities:{getMaxAnisotropy:()=>1}},()=>{}),deck=retried.get('deck').color;await retried.ready;globalThis.setTimeout=wait;
- assert.equal(asked,3);assert(deck.image.width===4&&!deck.userData.standIn&&RETRIES.length>=3,'the third try brings the image');}
+ assert.equal(asked,3);assert(deck.image.width===4&&!deck.userData.standIn&&source('downloads.ts').match(/RETRIES=\[(\d+,?){4,}\]/),'the third try brings the image');}
+// The page opens toward the Alps: the land's pictures go ahead of the surfaces', and are asked for again too.
+for(const file of ['alpine-terrain.ts','open-country.ts'])assert(/persistent\(/.test(source(file))&&/'high'/.test(source(file)),`${file} loads first`);
 console.log('Passed: nine surfaces plain and not black while their images load, leaves wait, the ray tracer waits, and a broken download is asked for again.');

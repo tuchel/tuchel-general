@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {addShaderFeature,after,before,materialsOf} from './shader-features';
+import {persistent} from './downloads';
 import {colourPass,colourPassNode} from './albedo-pass';
 
 import scannedSets from '../../public/assets/materials/scanned/manifest.json';
@@ -72,15 +73,6 @@ function standIn(url:string):ImageData|undefined{
  const paint=average[name[1]];if(!paint)return;
  const c=new T.Color(paint).convertLinearToSRGB();
  return new ImageData(new Uint8ClampedArray([c.r*255,c.g*255,c.b*255,190]),1,1);
-}
-/** Runs a download again after each of these pauses (ms) when it fails: a connection that breaks off for a moment
- * otherwise leaves that surface without its image until the page is loaded anew. */
-export const RETRIES=[1000,4000,15000,45000];
-async function persistent<R>(download:()=>Promise<R>,given:()=>boolean):Promise<R>{
- for(let i=0;;i++)try{return await download();}catch(error){
-  if(i===RETRIES.length||given())throw error;
-  await new Promise(done=>setTimeout(done,RETRIES[i]));
- }
 }
 export function loadSurfaceTextures(size:512|1024,renderer:T.WebGLRenderer,onLoad:(coverage:boolean)=>void,useScanned=false):SurfaceTextures{
  const loader=new T.TextureLoader(),cache=new Map<string,T.Texture>(),pending:Promise<unknown>[]=[];let disposed=false;
