@@ -10,7 +10,7 @@ import {seeThrough,SHARP} from './albedo-pass';
  * on only denoised images are shown, each stage's replacing the last. Tracing stops after the last stage, or sooner once a
  * stage looks like the one before it (converged). A denoised image goes to the view divided by the colour of the surface
  * at each pixel (demodulate), which the view multiplies by its own colours at full resolution (post.ts). */
-export const GPU_TRACE={stages:[64,128,256,512],copyEvery:250,bounces:6,weights:'/assets/oidn/rt_hdr_alb_nrm_small.tza'};
+export const GPU_TRACE={stages:[64,128,256,512],copyEvery:250,whole:2,bounces:6,weights:'/assets/oidn/rt_hdr_alb_nrm_small.tza'};
 
 type Copy={data:Uint16Array;width:number;height:number};
 /** WebGPU rows run top down and are padded to 256 bytes; WebGL textures run bottom up, unpadded. */
@@ -157,7 +157,9 @@ export async function createWebGPUTracer(scene:T.Scene,camera:T.PerspectiveCamer
   try{
    const [counts,data]=await Promise.all([tracer.getSampleCountsAsync(),renderer.readRenderTargetPixelsAsync(target,0,0,target.width,target.height)]) as [{avg:number},Uint16Array];
    const c:Copy={data:unpadRows(data,target.width,target.height),width:target.width,height:target.height};
-   if(counts.avg>0&&!plausible(c.data))throw new Error('the traced image is empty or not a number');
+   // The first image can be read back before any of its light has landed: on a busy graphics card that ended tracing for
+   // the whole visit, and the view stayed as drawn. An image counts as broken once every pixel should hold light.
+   if(counts.avg>0&&!plausible(c.data)){if(counts.avg<GPU_TRACE.whole)return;throw new Error('the traced image is empty or not a number');}
    // A denoised image goes out without its surface colours once they are in; a grainy one as it is.
    const divided=settled&&!!albedo&&albedo.length===c.data.length;
    texture.image={data:divided?demodulate(c.data,albedo!):c.data,width:c.width,height:c.height};texture.needsUpdate=true;samples=shown=counts.avg;demodulated=divided;
