@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import { neighbors, cutSrc, cutBox, type Neighbor } from '../../lib/neighbors';
+import { url } from '../../lib/site';
+const all = (await neighbors()).filter((s) => s.audio), by = Object.fromEntries(all.map((s) => [s.id, s]));
+// Minutes before sunrise at which each bird usually begins, after the NABU bird clock.
+const DAWN: [string, number, number, number][] = [ // id, minutes, x and size on the stage in percent
+  ['song-thrush', 55, 9, 13], ['european-robin', 50, 22, 10.5], ['common-blackbird', 45, 34, 15], ['eurasian-wren', 45, 45.5, 8.5], ['yellowhammer', 45, 55, 11.5], ['blue-tit', 35, 65, 9.5], ['great-tit', 30, 74.5, 11], ['common-starling', 15, 84, 13], ['common-chaffinch', 10, 94, 11],
+];
+const dawn = DAWN.filter(([id]) => by[id]);
+const parts: [string, string, Neighbor[]][] = [
+  ['Frogs and toads', 'Frösche und Kröten', all.filter((s) => s.group === 'amphibian')],
+  ['Fur', 'Fell', all.filter((s) => s.group === 'mammal')],
+  ['Songbirds', 'Singvögel', all.filter((s) => s.group === 'bird' && s.taxonomy.order === 'Passeriformes')],
+  ['Everyone else with feathers', 'Alle anderen Vögel', all.filter((s) => s.group === 'bird' && s.taxonomy.order !== 'Passeriformes')],
+];
+const h = [54, 47, 58, 44, 52, 60, 49, 56, 46]; // treetop heights under the nine
+---
+<Base title="The chorus" page="chorus" color="#0f1c45" description={`Conduct a dawn in May, then build a choir of your own from ${all.length} real recordings of animals around Bernried.`}>
+  <main class="chorus">
+    <section class="dawn" style="--t:0" aria-label="Dawn in May">
+      <div class="skies" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="stars"></i><i class="sun"></i></div>
+      <svg class="hills" viewBox="0 0 1200 340" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C140 60 260 90 400 70S640 20 800 62 1080 100 1200 48V340H0Z" /></svg>
+      <h1 class="fit" data-max=".22"><span>Conduct a dawn</span></h1>
+      <p class="intro">May, no wind. Nobody starts together: each bird waits for its own amount of light.</p>
+      <div class="perches">
+        {dawn.map(([id, min, x, w], i) => { const s = by[id], b = cutBox(s.cut, 440); return (
+          <button type="button" class="bird" data-id={id} data-min={min} data-file={url(s.audio!.file)} data-en={s.names.en} data-de={s.names.de} aria-label={`${s.names.en}, ${min} minutes before sunrise`} aria-pressed="false" style={`--x:${x};--w:${s.cut.w >= s.cut.h ? w : (w * s.cut.w) / s.cut.h * 1.15};--h:${h[i]};--i:${i}`}><img src={cutSrc(id, 440)} width={b.w} height={b.h} alt="" /></button>
+        ); })}
+      </div>
+      <svg class="trees" aria-hidden="true"></svg>
+      <div class="desk">
+        <button type="button" class="baton"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="a" d="M14 7v34l28-17z" /><path class="b" d="M11 8h9v32h-9zM28 8h9v32h-9z" /></svg><span class="vh">Play the dawn</span></button>
+        <div class="now"><b id="clock">65 minutes before sunrise</b><span id="cue">Silence.</span></div>
+        <div class="line"><input type="range" min="-65" max="8" step="0.1" value="-65" aria-label="Minutes from sunrise" />
+          <ol aria-hidden="true">{[...new Set(dawn.map((d) => d[1]))].map((m) => <li style={`left:${(((65 - m) / 73) * 100).toFixed(2)}%`}><span>{m}</span></li>)}<li class="up" style={`left:${((65 / 73) * 100).toFixed(2)}%`}><span>sunrise</span></li></ol></div>
+      </div>
+    </section>
+    <section class="choir">
+      <h2 class="fit" data-max=".22"><span>{all.length} voices. Mix.</span></h2>
+      <p class="intro">Tap to let someone in. Tap again and they stop.</p>
+      {parts.map(([en, de, L]) => (
+        <>
+          <h3>{en} <i lang="de">{de}</i></h3>
+          <ul>{L.map((s) => { const b = cutBox(s.cut, 440); return (
+            <li><button type="button" class="voice" data-id={s.id} data-file={url(s.audio!.file)} aria-pressed="false" style={`--bg:${s.cut.bg};--ink:${s.cut.ink}`}><img src={cutSrc(s.id, 160)} srcset={`${cutSrc(s.id, 160)} 160w, ${cutSrc(s.id, 440)} 440w`} sizes="160px" width={b.w} height={b.h} alt="" loading="lazy" /><b>{s.names.en}</b><i lang="de">{s.names.de}</i></button></li>
+          ); })}</ul>
+        </>
+      ))}
+      <p class="fine">Starting times after the <a href="https://www.nabu.de/natur-und-artenwissen/voegel/vogelwissen-und-verhalten/welcher-vogel-singt-wann">NABU bird clock</a>. Each recording is credited with its animal and under <a href={url('credits/')}>credits</a>.</p>
+    </section>
+  </main>
+  <aside class="mix" hidden><b><span id="n">0</span> singing</b><span id="who"></span><button type="button">Hush</button></aside>
+  <script>import '../../scripts/chorus';</script>
+</Base>
+<style is:global>
+  .chorus { color: var(--cream); background: var(--night); }
+  .chorus .intro { font: 800 clamp(20px, 2vw, 31px)/1.08 var(--display); font-stretch: 78%; text-wrap: balance; max-width: 24em; }
+  .dawn { position: relative; height: 100svh; min-height: 560px; overflow: clip; padding: 72px max(16px, 2.4vw) 0; isolation: isolate; }
+  .skies, .skies i { position: absolute; inset: 0; z-index: -3; }
+  .s1 { background: linear-gradient(#070e2b, #14265e 55%, #2b3f86); } .s2 { background: linear-gradient(#22408f, #6f6cb8 40%, #f28b82 72%, #ffbd6b); opacity: calc((var(--t) - 0.12) * 1.9); } .s3 { background: linear-gradient(#5db7ee, #a6dcf5 45%, #ffe9a8 78%, #ffd277); opacity: calc((var(--t) - 0.66) * 2.6); }
+  .stars { opacity: calc(1 - var(--t) * 2.4); background-image: radial-gradient(circle, #fff 0 1.1px, transparent 1.6px), radial-gradient(circle, #ffe9b0 0 1.5px, transparent 2px), radial-gradient(circle, #cfe0ff 0 0.9px, transparent 1.4px); background-size: 173px 131px, 311px 257px, 97px 113px; background-position: 20px 40px, 90px 10px, 50px 70px; mask: linear-gradient(#000 40%, transparent 75%); }
+  .skies .sun { inset: auto auto 26% 76%; width: clamp(130px, 17vw, 270px); aspect-ratio: 1; border-radius: 50%; background: #ffdf5a; box-shadow: 0 0 120px 50px #ffd36588; translate: -50% calc(150% - (var(--t) - 0.6) * 480%); opacity: calc((var(--t) - 0.55) * 8); }
+  .hills { position: absolute; z-index: -2; inset: auto 0 4%; width: 100%; height: 41%; } .hills path { fill: color-mix(in oklab, #0b1740, #5b86ad calc(var(--t) * 100%)); }
+  .trees { position: absolute; z-index: 1; inset: auto 0 0; width: 100%; height: 100%; pointer-events: none; } .trees path { fill: color-mix(in oklab, color-mix(in oklab, #050b22, #1c5a45 calc(var(--t) * 100%)), color-mix(in oklab, #1a2c66, #6fb482 calc(var(--t) * 100%)) var(--f, 0%)); }
+  .dawn h1 { position: relative; z-index: 0; color: var(--cream); } .dawn .intro { margin-top: 12px; } .dawn h1, .dawn .intro { transition: color 0.8s; } .day h1, .day .intro { color: var(--night); }
+  .perches { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .bird { position: absolute; left: calc(var(--x) * 1%); bottom: calc(var(--h) * 0.47%  * 1.58); width: calc(var(--w) * 1vw); translate: -50% 0; pointer-events: auto; transform-origin: 50% 100%; }
+  .bird img { width: 100%; height: auto; filter: brightness(0.06); transition: filter 0.7s; transform-origin: 50% 100%; } .bird.on img { filter: none; }
+  .bird img, .voice img { transform: scale(calc(1 + var(--l, 0) * 0.22), calc(1 + var(--l, 0) * 0.34)); }
+  .desk { position: absolute; z-index: 3; inset: auto 0 0; padding: 0 max(16px, 2.4vw) calc(20px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: auto minmax(0, 390px) minmax(0, 1fr); gap: 10px 24px; align-items: center; }
+  .baton { width: 92px; height: 92px; border-radius: 50%; background: var(--sun); color: var(--night); display: grid; place-items: center; transition: scale 0.25s cubic-bezier(0.3, 1.8, 0.5, 1); } .baton:hover { scale: 1.07; } .baton svg { width: 42px; fill: currentColor; } .baton .b, .playing .baton .a { display: none; } .playing .baton .b { display: block; }
+  .now b { display: block; font: 900 26px/0.95 var(--display); font-stretch: 76%; } .now span { font-weight: 600; display: block; margin-top: 4px; line-height: 1.25; }
+  .line { position: relative; padding-bottom: 26px; }
+  .line input { appearance: none; -webkit-appearance: none; width: 100%; height: 44px; margin: 0; background: linear-gradient(var(--cream), var(--cream)) center / 100% 6px no-repeat; cursor: grab; display: block; }
+  .line input::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; border-radius: 50%; background: var(--sun); border: 6px solid var(--night); } .line input::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--sun); border: 6px solid var(--night); }
+  .line ol { position: absolute; inset: 0 17px; pointer-events: none; } .line li { position: absolute; top: 34px; translate: -50% 0; font: 800 14px/1 var(--display); font-stretch: 78%; text-align: center; } .line li::before { content: ''; display: block; width: 3px; height: 10px; background: var(--cream); margin: 0 auto 5px; } .line .up { color: var(--sun); } .line .up::before { background: var(--sun); }
+
+  .choir { padding: clamp(40px, 5vw, 80px) max(10px, 1.6vw) 130px; } .choir > .intro { margin: 14px 4px 0; } .choir h2 { color: var(--sun); }
+  .choir h3 { font: 900 clamp(28px, 3.4vw, 50px)/0.92 var(--display); font-stretch: 80%; margin: 40px 4px 12px; } .choir h3 i { font-style: normal; color: var(--sun); }
+  .choir ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(31%, 158px), 1fr)); gap: 6px; }
+  .voice { width: 100%; height: 100%; min-height: 190px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 12px 12px 13px; border-radius: 14px; background: #1a2a5e; position: relative; transition: background-color 0.35s, color 0.35s; overflow: clip; }
+  .voice img { width: 100%; height: 118px; object-fit: contain; object-position: 0 100%; margin-bottom: auto; transform-origin: 30% 100%; }
+  .voice b { font: 900 18px/0.95 var(--display); font-stretch: 74%; margin-top: 11px; } .voice i { font-style: normal; font-weight: 600; font-size: 14px; line-height: 1.15; margin-top: 3px; }
+  .voice.on { background: var(--bg); color: var(--ink); } .voice.wait { background: color-mix(in srgb, var(--bg) 45%, #1a2a5e); }
+  @media (hover: hover) { .voice:not(.on):hover { background: #27397a; } }
+  .fine { margin: 40px 4px 0; font-size: 14px; }
+  .mix { position: fixed; z-index: 45; inset: auto 0 0; background: var(--sun); color: var(--night); display: flex; align-items: center; gap: 18px; padding: 10px var(--edge) calc(10px + env(safe-area-inset-bottom, 0px)); animation: up 0.35s cubic-bezier(0.3, 1.5, 0.5, 1); } .mix[hidden] { display: none; } @keyframes up { from { translate: 0 100%; } }
+  .mix b { font: 900 26px/1 var(--display); font-stretch: 78%; white-space: nowrap; } #who { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 600; } .mix button { font: 900 20px/1 var(--display); background: var(--night); color: var(--sun); padding: 14px 20px; border-radius: 12px; }
+  @media (max-width: 899px) {
+    .dawn { padding-top: 66px; } .bird { width: calc(var(--w) * 2.05vw); left: calc((var(--x) * 0.92 + 4) * 1%); bottom: calc((var(--h) * 0.47% * 1.58) * 0.82 + (var(--up, 0) * 13%)); } .bird:nth-child(3n + 2) { --up: 1; } .bird:nth-child(3n) { --up: 2; } .now b { font-stretch: 66%; }
+    .skies .sun { width: 40vw; }
+    .desk { grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; } .baton { width: 74px; height: 74px; } .baton svg { width: 34px; } .now b { font-size: 23px; } .line { grid-column: 1 / -1; }
+    .voice { min-height: 160px; padding: 9px 9px 11px; } .voice img { height: 84px; } .voice b { font-size: 15px; font-stretch: 68%; } .voice i { font-size: 13px; } #who { font-size: 15px; }
+  }
+</style>
