@@ -17,6 +17,11 @@ const SECTIONS:{hedge:number;edge:[number,number][]}[]=[
  {hedge:MEADOW.hedge,edge:[[16.9,-13],[16.2,-6.5],[15.4,-2.6],[17,-.4],[18.9,1.8],[20.8,3.3],[24.7,4],[28.1,4.4],[31.7,5.3],[35,6.5],[38.2,7],[41,6.7],[43.9,5.4],[46.4,3],[47.8,-.2],[48.5,-4.8],[48.4,-9],[33,-13]]},
  {hedge:MEADOW.close,edge:[[19.3,31],[18.6,23],[17.8,18.9],[17.9,14.7],[19.6,11.4],[23,8.6],[26.7,6.8],[30.5,6.9],[34,8.5],[37,9.7],[40,9.9],[43,8.6],[46,6.5],[49.5,5.4],[53,6.5],[52,20],[50,34],[34,34]]},
 ];
+/** A narrower mown path branches off it through the southern section to the timber deck, past the boulder's east side
+ * (aerial photograph): its middle line, and half its width. */
+const DECK_PATH={half:.95,line:new T.CatmullRomCurve3([[41.4,8.8],[42,12.2],[43.7,15.4],[45.1,18],[44.9,20.6]].map(([x,z])=>new T.Vector3(x,0,z))).getPoints(24)};
+/** Metres from (x,z) to the segment a–b. */
+const toSegment=(x:number,z:number,a:T.Vector3,b:T.Vector3)=>{const dx=b.x-a.x,dz=b.z-a.z,t=T.MathUtils.clamp(((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz),0,1);return Math.hypot(x-a.x-dx*t,z-a.z-dz*t);};
 // Rounded between the traced points, each with the box it lies in.
 const sections=SECTIONS.map(({hedge,edge})=>{
  const line=new T.CatmullRomCurve3(edge.map(([x,z])=>new T.Vector3(x,0,z)),true,'centripetal').getPoints(edge.length*4).slice(0,-1);
@@ -31,15 +36,15 @@ export function meadowDepth(x:number,z:number){
   if(x<box.min.x||x>box.max.x||z<box.min.z||z>box.max.z)continue;
   let inside=false,near=Infinity;
   line.forEach((a,i)=>{
-   const b=line[(i+1)%line.length],dx=b.x-a.x,dz=b.z-a.z,t=T.MathUtils.clamp(((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz),0,1);
-   near=Math.min(near,Math.hypot(x-a.x-dx*t,z-a.z-dz*t));
-   if(a.z>z!==b.z>z&&x<a.x+dx*(z-a.z)/dz)inside=!inside;
+   const b=line[(i+1)%line.length];near=Math.min(near,toSegment(x,z,a,b));
+   if(a.z>z!==b.z>z&&x<a.x+(b.x-a.x)*(z-a.z)/(b.z-a.z))inside=!inside;
   });
   // A mown edge wanders a little.
   let d=(inside?near:-near)+.16*Math.sin(x*.7+z*.31)+.1*Math.sin(z*1.3-x*.4);
   for(const h of hedges)d=Math.min(d,(x-h.ax)*h.nx+(z-h.az)*h.nz-hedge);
   depth=Math.max(depth,d);
  }
+ for(let i=1;i<DECK_PATH.line.length;i++)depth=Math.min(depth,toSegment(x,z,DECK_PATH.line[i-1],DECK_PATH.line[i])-DECK_PATH.half);
  return depth;
 }
 const hash=(x:number,z:number)=>{const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s);};

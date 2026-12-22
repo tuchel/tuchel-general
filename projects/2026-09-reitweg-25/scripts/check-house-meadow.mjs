@@ -51,8 +51,11 @@ view.dispose();console.log('Passed: padded meadow bounds, stable GPU wind IDs, c
  for(let i=0;i<tufts.count;i++){tufts.getMatrixAt(i,m);p.setFromMatrixPosition(m);assert(toHedge(p.x,p.z)>=(p.z<8?MEADOW.hedge:MEADOW.close)-1e-6||p.z<8&&p.x>49&&toHedge(p.x,p.z)>=MEADOW.close-1e-6,'clear of the hedges, and a mown strip along them north of the path');const h=m.getMaxScaleOnAxis();assert(h<2);}
  // One mown path, and no other, between two sections (aerial photograph): from the lawn by the pine to the east hedge.
  {const runs=x=>{const bare=[];let was=true;for(let z=-9;z<27;z+=.1){const mown=meadowDepth(x,z)<=0;if(mown&&!was)bare.push([z,z]);if(mown&&bare.length)bare.at(-1)[1]=z;was=mown;}return bare;};
-  for(const x of [25,28,31,34,37,46]){const paths=runs(x);assert.equal(paths.length,1,`one path across x = ${x}`);const wide=paths[0][1]-paths[0][0];assert(wide>1.2&&wide<4,`${wide.toFixed(1)} m of path at x = ${x}`);}
-  for(const [x,z] of [[21.1,6.4],[14,5]])assert(meadowDepth(x,z)<=0,'the pine stands in mown lawn');}
+  for(const x of [25,28,31,34,37,47.5]){const paths=runs(x);assert.equal(paths.length,1,`one path across x = ${x}`);const wide=paths[0][1]-paths[0][0];assert(wide>1.2&&wide<5,`${wide.toFixed(1)} m of path at x = ${x}`);}
+  for(const [x,z] of [[21.1,6.4],[14,5]])assert(meadowDepth(x,z)<=0,'the pine stands in mown lawn');
+  // From it a narrower one branches to the deck, with tall grass on both sides.
+  for(const [x,z] of [[41.6,10],[42,12.2],[43.7,15.4],[45.1,18],[44.9,19.6]])assert(meadowDepth(x,z)<-.5,`a mown path to the deck at ${x},${z}`);
+  for(const [x,z] of [[40,12.5],[44,12],[41.5,15.5],[46.6,16.5],[47,20]])assert(meadowDepth(x,z)>0,`tall grass beside it at ${x},${z}`);}
  // By the swing set the grass stands on every side, as photographed.
  for(const [x,z] of [[44.4,-3.3],[47.5,-4.5],[41,-4],[45,1]])assert(meadowDepth(x,z)>.3,`tall grass by the swing set at ${x},${z}`);
  const mean=day=>{field.season(day);const c=tufts.instanceColor.array;let r=0,g=0;for(let i=0;i<tufts.count;i++){r+=c[i*3];g+=c[i*3+1];}return r/g;};
