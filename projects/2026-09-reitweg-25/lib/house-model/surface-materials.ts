@@ -73,8 +73,17 @@ function standIn(url:string):ImageData|undefined{
  const c=new T.Color(paint).convertLinearToSRGB();
  return new ImageData(new Uint8ClampedArray([c.r*255,c.g*255,c.b*255,190]),1,1);
 }
+/** Runs a download again after each of these pauses (ms) when it fails: a connection that breaks off for a moment
+ * otherwise leaves that surface without its image until the page is loaded anew. */
+export const RETRIES=[1000,4000,15000,45000];
+async function persistent<R>(download:()=>Promise<R>,given:()=>boolean):Promise<R>{
+ for(let i=0;;i++)try{return await download();}catch(error){
+  if(i===RETRIES.length||given())throw error;
+  await new Promise(done=>setTimeout(done,RETRIES[i]));
+ }
+}
 export function loadSurfaceTextures(size:512|1024,renderer:T.WebGLRenderer,onLoad:(coverage:boolean)=>void,useScanned=false):SurfaceTextures{
- const loader=new T.TextureLoader(),cache=new Map<string,T.Texture>(),pending:Promise<unknown>[]=[];
+ const loader=new T.TextureLoader(),cache=new Map<string,T.Texture>(),pending:Promise<unknown>[]=[];let disposed=false;
  // On WebGPU, colour maps whose alpha is roughness go up as ImageData (straightPixels). Leaves keep their images:
  // their alpha is coverage, and straight pixels would lose the colour under fully clear texels.
  const straight=!!(renderer as {isWebGPURenderer?:boolean}).isWebGPURenderer&&typeof document!=='undefined';
@@ -85,7 +94,8 @@ export function loadSurfaceTextures(size:512|1024,renderer:T.WebGLRenderer,onLoa
   const target=tex,plain=standIn(url);cache.set(url,tex);if(plain){tex.image=plain;tex.userData.standIn=true;tex.needsUpdate=true;}
   const tail=srgb&&/(?:leaves|oak|stone|roof)-\d+-color/.test(url)?authoredLevels(url).catch(()=>undefined):undefined;
   const raw=straight&&srgb&&!/\/(?:leaves|bark)-/.test(url);
-  pending.push(Promise.all([loader.loadAsync(url),tail]).then(([loaded,authored])=>{
+  pending.push(Promise.all([persistent(()=>loader.loadAsync(url),()=>disposed),tail]).then(([loaded,authored])=>{
+   if(disposed){loaded.dispose();return;}
    const image=raw?straightPixels(loaded.image as HTMLImageElement):loaded.image as HTMLImageElement,levels=raw?authored?.map(straightPixels):authored;
    // The graphics card's copy has the size of the one pixel, so it is given back before the image goes up.
    if(plain){target.dispose();target.userData.standIn=false;}
@@ -103,7 +113,7 @@ export function loadSurfaceTextures(size:512|1024,renderer:T.WebGLRenderer,onLoa
   size,water,scanned:useScanned,
   get:(name:string)=>{const set=surfaceSet(name,size,useScanned);return {color:load(set.color,true),normal:load(set.normal,false),metres:set.metres};},
   get ready(){return Promise.all(pending).then(()=>{});},
-  dispose:()=>cache.forEach(t=>t.dispose()),
+  dispose:()=>{disposed=true;cache.forEach(t=>t.dispose());},
  };
 }
 
