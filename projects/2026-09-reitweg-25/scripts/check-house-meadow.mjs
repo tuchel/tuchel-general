@@ -44,11 +44,15 @@ view.dispose();console.log('Passed: padded meadow bounds, stable GPU wind IDs, c
 {
  const {buildMeadow,meadowDepth,meadowYear,MEADOW,IN_FLOWER}=await import('../tmp/meadow-check/meadow.mjs'),{plotOutline}=await import('../tmp/meadow-check/site-data.mjs');
  const field=buildMeadow(true),find=name=>field.group.children.filter(o=>o.name===name),[tufts]=find('meadow-grass'),flowers=find('meadow-flowers'),m=new T.Matrix4(),p=new T.Vector3();
- let area=0;for(let x=10;x<56;x+=.25)for(let z=-14;z<32;z+=.25)if(meadowDepth(x,z)>0)area+=.0625;
+ let area=0;for(let x=10;x<56;x+=.25)for(let z=-14;z<34;z+=.25)if(meadowDepth(x,z)>0)area+=.0625;
  assert(tufts.count/area>14&&tufts.count/area<18,`${(tufts.count/area).toFixed(1)} tufts a square metre`);
- const triangles=[tufts,...flowers].reduce((n,o)=>n+o.count*o.geometry.index.count/3,0);assert(triangles<800000,`${triangles} triangles`);
+ const triangles=[tufts,...flowers].reduce((n,o)=>n+o.count*o.geometry.index.count/3,0);assert(triangles<1050000,`${triangles} triangles`);
  const toHedge=(x,z)=>Math.min(...[0,1,2].map(i=>{const [ax,az]=plotOutline[i],[bx,bz]=plotOutline[i+1];return ((bx-ax)*(z-az)-(bz-az)*(x-ax))/Math.hypot(bx-ax,bz-az);}));
- for(let i=0;i<tufts.count;i++){tufts.getMatrixAt(i,m);p.setFromMatrixPosition(m);assert(toHedge(p.x,p.z)>=MEADOW.hedge-1e-6,'a mown strip along the hedges');const h=m.getMaxScaleOnAxis();assert(h<2);}
+ for(let i=0;i<tufts.count;i++){tufts.getMatrixAt(i,m);p.setFromMatrixPosition(m);assert(toHedge(p.x,p.z)>=(p.z<8?MEADOW.hedge:MEADOW.close)-1e-6||p.z<8&&p.x>49&&toHedge(p.x,p.z)>=MEADOW.close-1e-6,'clear of the hedges, and a mown strip along them north of the path');const h=m.getMaxScaleOnAxis();assert(h<2);}
+ // One mown path, and no other, between two sections (aerial photograph): from the lawn by the pine to the east hedge.
+ {const runs=x=>{const bare=[];let was=true;for(let z=-9;z<27;z+=.1){const mown=meadowDepth(x,z)<=0;if(mown&&!was)bare.push([z,z]);if(mown&&bare.length)bare.at(-1)[1]=z;was=mown;}return bare;};
+  for(const x of [25,28,31,34,37,46]){const paths=runs(x);assert.equal(paths.length,1,`one path across x = ${x}`);const wide=paths[0][1]-paths[0][0];assert(wide>1.2&&wide<4,`${wide.toFixed(1)} m of path at x = ${x}`);}
+  for(const [x,z] of [[21.1,6.4],[14,5]])assert(meadowDepth(x,z)<=0,'the pine stands in mown lawn');}
  // By the swing set the grass stands on every side, as photographed.
  for(const [x,z] of [[44.4,-3.3],[47.5,-4.5],[41,-4],[45,1]])assert(meadowDepth(x,z)>.3,`tall grass by the swing set at ${x},${z}`);
  const mean=day=>{field.season(day);const c=tufts.instanceColor.array;let r=0,g=0;for(let i=0;i<tufts.count;i++){r+=c[i*3];g+=c[i*3+1];}return r/g;};

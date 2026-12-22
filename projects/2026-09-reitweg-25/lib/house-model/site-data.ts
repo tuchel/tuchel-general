@@ -112,10 +112,10 @@ export const EAST_TREES:[number,number,number,number,StandKind][]=[
  [102,-17.5,25,10.5,'woodland'],[125,-16.5,20,7.5,'woodland'],[101.5,-58.5,10,3,'spruce'],[116,-52,10,3,'spruce'],[108.5,-36.5,11,3.5,'woodland'],
  [49.5,51.5,14,7.5,'woodland'],[53,66,16,8.5,'woodland'],[48.5,84.5,13,6,'woodland'],
 ];
-/** Two small trees in the east meadow (aerial photograph), in site-plan units as treePositions: [x, z, radius, height,
- * kind]. The southern one is a bushy pine about 4 m tall, needled nearly to the grass, beside a boulder and a timber deck
+/** Two trees in the east meadow (aerial photograph), in site-plan units as treePositions: [x, z, radius, height,
+ * kind]. The northern one stands beside the mown path, its crown over it. The southern one is a bushy pine about 4 m tall, needled nearly to the grass, beside a boulder and a timber deck
  * (the owner's photograph from the meadow's north end). */
-export const MEADOW_TREES:[number,number,number,number,TreeKind?][]=[[1455,554,2,5],[1497,794,1.6,4.1,'mugo']];
+export const MEADOW_TREES:[number,number,number,number,TreeKind?][]=[[1450,625,2.9,5.6],[1497,794,1.6,4.1,'mugo']];
 /** Garden trees from the grounds plan, in site-plan units: [x, z, crown radius, height?, kind?, tint?, lean?]. Round the
  * main house they stand where the owner's photographs and the aerial photograph put them (cameras fitted to the house,
  * crossed bearings from two photographs, to about 1 m), as tall as photographed: a cherry about 1.8 m off the north

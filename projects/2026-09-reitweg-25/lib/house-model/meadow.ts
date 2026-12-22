@@ -5,33 +5,42 @@ import {plotOutline} from './site-data';
 import {meadowClear} from './east-garden';
 
 /** The tall meadow east of the lawn, after the owner's photographs of June: green at the foot, straw and rust in the seed
- * heads, thick enough to hide the ground, with sheets of small yellow flowers and a pale lilac one here and there. It is
- * mown round: a strip along the hedges, the path (`PATH`) and the lawn in front of the house stay short.
- * `each` is the spacing of its tufts in metres. */
-export const MEADOW={each:.25,height:.82,hedge:2.3};
-/** A mown path about 1.5 m wide runs through the northern part from its east end to the lawn by the mugo pine, which
- * stands in mown lawn (owner's photograph from the east meadow, camera fitted to the house): the meadow south of it stops
- * 2.5 m short of the pine. */
-const PATH={from:[23.7,4.3],to:[37.4,6.6],half:.75};
-const [ux,uz]=((dx,dz)=>[dx/Math.hypot(dx,dz),dz/Math.hypot(dx,dz)])(PATH.to[0]-PATH.from[0],PATH.to[1]-PATH.from[1]);
-/** The meadow's two parts, as rounded rectangles: centre, half lengths, and how square they are. */
-const PARTS=[{x:33.4,z:.9,rx:18.6,rz:10.4,square:3.2},{x:34,z:21.1,rx:14.6,rz:6,square:2.8}];
+ * heads, thick enough to hide the ground, with sheets of small yellow flowers and a pale lilac one here and there.
+ * `each` is the spacing of its tufts in metres; `hedge` how far it stays from the boundary where a strip along the hedge is
+ * mown, `close` where it grows up to the hedge. */
+export const MEADOW={each:.25,height:.82,hedge:2.3,close:1.4};
+/** Its two sections, traced from the aerial photograph (north up, fitted to the hedges, the pool and the mugo pine to about
+ * 2 m), world metres. One mown path about 2 m wide curves between them, from the lawn by the pine, past the round tree, to
+ * the strip along the east hedge, as in the owner's photograph along it. North of the path a strip along the hedges is mown
+ * as well; south of it the grass grows up to the hedges (photograph from the south-east corner). */
+const SECTIONS:{hedge:number;edge:[number,number][]}[]=[
+ {hedge:MEADOW.hedge,edge:[[16.9,-13],[16.2,-6.5],[15.4,-2.6],[17,-.4],[18.9,1.8],[20.8,3.3],[24.7,4],[28.1,4.4],[31.7,5.3],[35,6.5],[38.2,7],[41,6.7],[43.9,5.4],[46.4,3],[47.8,-.2],[48.5,-4.8],[48.4,-9],[33,-13]]},
+ {hedge:MEADOW.close,edge:[[19.3,31],[18.6,23],[17.8,18.9],[17.9,14.7],[19.6,11.4],[23,8.6],[26.7,6.8],[30.5,6.9],[34,8.5],[37,9.7],[40,9.9],[43,8.6],[46,6.5],[49.5,5.4],[53,6.5],[52,20],[50,34],[34,34]]},
+];
+// Rounded between the traced points, each with the box it lies in.
+const sections=SECTIONS.map(({hedge,edge})=>{
+ const line=new T.CatmullRomCurve3(edge.map(([x,z])=>new T.Vector3(x,0,z)),true,'centripetal').getPoints(edge.length*4).slice(0,-1);
+ return {hedge,line,box:new T.Box3().setFromPoints(line)};
+});
 const hedges=[0,1,2].map(i=>{const [ax,az]=plotOutline[i],[bx,bz]=plotOutline[i+1],l=Math.hypot(bx-ax,bz-az);return {ax,az,nx:-(bz-az)/l,nz:(bx-ax)/l};});
 /** Metres inside the meadow's edge (negative outside), near enough to shape its margin. */
 export function meadowDepth(x:number,z:number){
+ if(meadowClear(x,z))return -1;
  let depth=-Infinity;
- PARTS.forEach((p,i)=>{
-  const r=(Math.abs((x-p.x)/p.rx)**p.square+Math.abs((z-p.z)/p.rz)**p.square)**(1/p.square);
+ for(const {hedge,line,box} of sections){
+  if(x<box.min.x||x>box.max.x||z<box.min.z||z>box.max.z)continue;
+  let inside=false,near=Infinity;
+  line.forEach((a,i)=>{
+   const b=line[(i+1)%line.length],dx=b.x-a.x,dz=b.z-a.z,t=T.MathUtils.clamp(((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz),0,1);
+   near=Math.min(near,Math.hypot(x-a.x-dx*t,z-a.z-dz*t));
+   if(a.z>z!==b.z>z&&x<a.x+dx*(z-a.z)/dz)inside=!inside;
+  });
   // A mown edge wanders a little.
-  let d=(1-r)*Math.min(p.rx,p.rz)+.22*Math.sin(x*.7+z*.31)+.14*Math.sin(z*1.3-x*.4);
-  if(i===0){
-   const across=-(x-PATH.from[0])*uz+(z-PATH.from[1])*ux,n=Math.hypot(8.5,5.1);
-   d=Math.min(d,Math.abs(across)-PATH.half,across<0?((x-23.8)*8.5-(z-3.5)*5.1)/n:x-23.7);
-  }
+  let d=(inside?near:-near)+.16*Math.sin(x*.7+z*.31)+.1*Math.sin(z*1.3-x*.4);
+  for(const h of hedges)d=Math.min(d,(x-h.ax)*h.nx+(z-h.az)*h.nz-hedge);
   depth=Math.max(depth,d);
- });
- for(const h of hedges)depth=Math.min(depth,(x-h.ax)*h.nx+(z-h.az)*h.nz-MEADOW.hedge);
- return meadowClear(x,z)?-1:depth;
+ }
+ return depth;
 }
 const hash=(x:number,z:number)=>{const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s);};
 /** Smooth noise from 0 to 1. */
@@ -87,7 +96,7 @@ export function buildMeadow(realistic:boolean){
  const group=new T.Group();group.name='tall-meadow';
  const rand=random(9241);
  const places:{x:number;z:number;depth:number;ripe:number;tall:number}[]=[];
- for(let gx=10;gx<56;gx+=MEADOW.each)for(let gz=-14;gz<32;gz+=MEADOW.each){
+ for(let gx=10;gx<56;gx+=MEADOW.each)for(let gz=-14;gz<34;gz+=MEADOW.each){
   const x=gx+rand()*MEADOW.each,z=gz+rand()*MEADOW.each,depth=meadowDepth(x,z);if(depth<=0)continue;
   // Broad drifts: some ripe and golden, some still green and lower.
   places.push({x,z,depth,ripe:drift(x/7.5+3,z/6)*.65+drift(x/2.6,z/2.6+9)*.35,tall:drift(x/5+20,z/5)});
@@ -123,7 +132,7 @@ export function buildMeadow(realistic:boolean){
  season(172);
  // The ground between the stems, a little inside the edge so that no rim of it shows.
  const step=.5,ground:number[]=[],shade=new T.MeshStandardMaterial({color:realistic?'#6b7538':'#bbc19e',roughness:1,side:T.DoubleSide});
- for(let x=10;x<56;x+=step)for(let z=-14;z<32;z+=step)if([[0,0],[step,0],[0,step],[step,step]].every(([a,b])=>meadowDepth(x+a,z+b)>.12))ground.push(x,.012,z,x,.012,z+step,x+step,.012,z,x+step,.012,z,x,.012,z+step,x+step,.012,z+step);
+ for(let x=10;x<56;x+=step)for(let z=-14;z<34;z+=step)if([[0,0],[step,0],[0,step],[step,step]].every(([a,b])=>meadowDepth(x+a,z+b)>.12))ground.push(x,.012,z,x,.012,z+step,x+step,.012,z,x+step,.012,z,x,.012,z+step,x+step,.012,z+step);
  const floor=new T.BufferGeometry();floor.setAttribute('position',new T.Float32BufferAttribute(ground,3));floor.computeVertexNormals();
  const base=new T.Mesh(floor,shade);base.name='meadow-floor';base.receiveShadow=true;group.add(base);
  return {group,season,/** Draws only the first `share` of the tufts and flowers. */thin:(share:number)=>{for(const m of [tufts,...flowers])m.count=Math.round(m.count*share);}};
