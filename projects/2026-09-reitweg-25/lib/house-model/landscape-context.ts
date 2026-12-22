@@ -2,6 +2,7 @@ import * as T from 'three';
 import {random} from './kit';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {plotOutline,sitePoint as s,streetPoint,ROAD_WIDTH,NORTH_TREES,EAST_TREES,TALL_HEDGE,NORTH_HEDGE,laneSwing,fromLane} from './site-data';
+import {fromPaths,sideRoads} from './lanes';
 import {alpineTerrain} from './alpine-terrain';
 import {buildTrees,buildHedge,foliageMaterials,type TreeSpec} from './foliage';
 import {NEIGHBORS} from './neighbors';
@@ -69,7 +70,7 @@ export function landscapeContext(options:{foliage?:ReturnType<typeof foliageMate
   const under=near.some(([tx,tz,,r])=>Math.hypot(x-tx,z-tz)<r*.7);if(roll>.88)continue;
   const shrub=roll<(under?.5:.3),height=shrub?3+size*3:under?8+size*5:10+size*6,r=shrub?2+shade*1.5:3+shade*2;
   if(inside([x,z],plotOutline)||edgeDistance([x,z],plotOutline)<r+.5)continue;
-  if(houses.some(poly=>inside([x,z],poly)||edgeDistance([x,z],poly)<r+1.5)||fromLane([x,z])<ROAD_WIDTH/2+1.2)continue;
+  if(houses.some(poly=>inside([x,z],poly)||edgeDistance([x,z],poly)<r+1.5)||fromLane([x,z])<ROAD_WIDTH/2+1.2||fromPaths(x,z)<1.2)continue;
   if(((placed++*2654435761)>>>0)/4294967296>=density)continue;
   specs.push({x,z,r,height,seed:41017+Math.round(gx*7+gz*13),kind:'woodland',far:true,base:ground(x)});
  }
@@ -86,6 +87,7 @@ export function landscapeContext(options:{foliage?:ReturnType<typeof foliageMate
  floor.computeVertexNormals();
  const shade=new T.Mesh(floor,new T.MeshStandardMaterial({vertexColors:true,roughness:1,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));shade.name='woodland-floor';shade.receiveShadow=true;understory.add(shade);
  vegetation.add(neighborBoundaries(foliage));
+ group.add(sideRoads(ground));
  // Distant terrain has sloping faces and atmospheric depth, not silhouette cards.
  group.add(alpineTerrain());
  // Meadow verges run beside the lane, clear of the cobbled inset and gates.

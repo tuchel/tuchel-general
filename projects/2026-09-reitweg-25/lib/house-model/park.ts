@@ -8,6 +8,7 @@ import {buildTrees,shedOn,seasonTrees,treesAdded,type FoliageMaterials,type Tree
 import {FAR_TREES,farTreeMaterial,farTreeMesh,farTreeTint,type FarKind,type FarTreeSheet} from './far-trees';
 import {GRASS_SHEEN,litAsLawn,meadowYear,tuftGeometry} from './meadow';
 import {EAST_TREES} from './site-data';
+import {asphaltRoad,fromPaths,gravel,ribbon} from './lanes';
 import data from './park.json';
 
 /** Bernrieder Park, 89 ha between the house and the lake (scripts/panorama/7-park.py): its ground, 5,000 trees each where
@@ -19,8 +20,10 @@ const [I0,I1,J0,J1,SUB]=data.grid,POST=COUNTRY.half/90,X0=-COUNTRY.half+I0*POST,
 const NX=(I1-I0)*SUB+1,NZ=(J1-J0)*SUB+1,STEP=POST/SUB;
 const outline=data.outline;
 const within=(x:number,z:number)=>{let on=false;for(let i=0,j=outline.length-2;i<outline.length;j=i,i+=2){const [ax,az,bx,bz]=[outline[i],outline[i+1],outline[j],outline[j+1]];if(az>z!==bz>z&&x<(bx-ax)*(z-az)/(bz-az)+ax)on=!on;}return on;};
-/** What the open country leaves to the park: the ground of its box, and the trees inside its outline. */
-export const parkLand={covers:(x:number,z:number)=>x>X0&&x<X1&&z>Z0&&z<Z1,holds:(x:number,z:number)=>parkLand.covers(x,z)&&Math.hypot(x,z)>PARK.own&&within(x,z)};
+/** Roads with asphalt; the rest are gravel. */
+const ROADS=(data.paths as number[][]).filter(p=>p[0]===3.6).map(([,...l])=>[4,...l]),PATHS=(data.paths as number[][]).filter(p=>p[0]!==3.6);
+/** What the open country leaves to the park: the ground of its box, and the trees inside its outline or on its roads. */
+export const parkLand={covers:(x:number,z:number)=>x>X0&&x<X1&&z>Z0&&z<Z1,holds:(x:number,z:number)=>parkLand.covers(x,z)&&Math.hypot(x,z)>PARK.own&&(within(x,z)||fromPaths(x,z,ROADS)<1.5)};
 /** The ground's picture holds its color as a share of the lawn's average, divided by this. */
 const GAIN=2.2;
 /** A clump of short grass: seven upright blades. */
@@ -69,21 +72,11 @@ export function createPark(scene:T.Scene,foliage:FoliageMaterials,terrain:(x:num
     const land=new T.Mesh(g,soil),set=textures();if(set)finishSurfaces(land,set,{value:0});soil.color.setScalar(GAIN);land.name='park-land';land.receiveShadow=true;land.userData.dynamic=true;group.add(land);walkable.push(land);
    }
    const solid=(parts:T.BufferGeometry[],color:string,name:string,walk=false)=>{const g=mergeGeometries(parts.map(p=>p.index?p.toNonIndexed():p))!,m=new T.Mesh(g,new T.MeshStandardMaterial({color,roughness:.95}));m.name=name;m.receiveShadow=true;m.userData.dynamic=true;group.add(m);if(walk)walkable.push(m);return m;};
-   // Paths: ribbons laid on the ground, a post every 2.5 m.
-   const ribbon=(lines:number[][],color:string,name:string)=>{
-    const position:number[]=[],index:number[]=[];
-    for(const [wide,...line] of lines){
-     const run:[number,number][]=[];
-     for(let i=0;i+3<line.length;i+=2){const [ax,az,bx,bz]=line.slice(i,i+4),n=Math.max(1,Math.round(Math.hypot(bx-ax,bz-az)/2.5));for(let k=i?1:0;k<=n;k++)run.push([ax+(bx-ax)*k/n,az+(bz-az)*k/n]);}
-     const first=position.length/3;
-     run.forEach(([x,z],i)=>{const [px,pz]=run[Math.max(0,i-1)],[qx,qz]=run[Math.min(run.length-1,i+1)],l=Math.hypot(qx-px,qz-pz)||1,nx=-(qz-pz)/l,nz=(qx-px)/l,w=wide/2*(1+.09*Math.sin(x*.9+z*.7));
-      for(const s of [-1,0,1]){const a=x+nx*w*s,b=z+nz*w*s;position.push(a,groundAt(a,b)+(s?.03:.075),b);}});
-     for(let i=0;i<run.length-1;i++){const a=first+i*3,inside=Math.max(Math.abs(run[i][0]),Math.abs(run[i][1]))<COUNTRY.from;if(inside)continue;index.push(a,a+1,a+3,a+3,a+1,a+4,a+1,a+2,a+4,a+4,a+2,a+5);}
-    }
-    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(position,3));g.setIndex(index);g.computeVertexNormals();
-    const paths=new T.Mesh(g,new T.MeshPhysicalMaterial({color,roughness:1,specularIntensity:.2,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4}));paths.name=name;paths.receiveShadow=true;paths.userData.dynamic=true;group.add(paths);
-   };
-   ribbon(data.paths as number[][],'#a3937a','park-paths');ribbon((data.shore as number[][]).map(l=>[4.5,...l]),'#857d6a','park-beach');
+   // Roads, paths and the beach, laid on the ground. Within the garden's setting they are its own (lanes.ts, front-wall.ts).
+   const skip=(x:number,z:number)=>Math.max(Math.abs(x),Math.abs(z))<COUNTRY.from-2.5;
+   const lay=(geometry:T.BufferGeometry,material:T.Material,name:string)=>{const mesh=new T.Mesh(geometry,material);mesh.name=name;mesh.receiveShadow=true;mesh.userData.dynamic=true;group.add(mesh);};
+   lay(ribbon(ROADS,groundAt,{even:true,skip}),asphaltRoad(),'park-roads');lay(ribbon(PATHS,groundAt,{skip}),gravel(),'park-paths');
+   lay(ribbon((data.shore as number[][]).map(l=>[4.5,...l]),groundAt),gravel('#857d6a'),'park-beach');
    // Benches face away from the nearest path's far side; the jetty and the three buildings as the map outlines them.
    {
     const box=(w:number,h:number,d:number,x:number,y:number,z:number)=>new T.BoxGeometry(w,h,d).translate(x,y,z),seat=mergeGeometries([box(1.8,.05,.42,0,.45,0),box(1.8,.36,.05,0,.76,-.22),box(.08,.45,.4,-.7,.22,0),box(.08,.45,.4,.7,.22,0)])!;
