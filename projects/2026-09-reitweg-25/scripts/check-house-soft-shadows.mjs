@@ -15,7 +15,7 @@ assert(plainShadow(new T.Material()).userData.plainShadow&&/if\(builder\.materia
 // The one number the light carries: the frame's turn and the map's half width, both read back as the shader does.
 for(const [turn,radius] of [[0,34],[7,34],[63,120.5],[64,60]]){const c=packShadow(turn,radius);assert.equal(Math.floor(c),turn%SOFT_SHADOW.turns);assert(Math.abs((c%1)*1024-radius)<.01);}
 assert(/far:1\+radius\*SHADOW_RANGE\.perRadius\+SHADOW_RANGE\.fixed/.test(lighting)&&/fitted=radius;turnShadow\(0\);/.test(lighting),'the shadow map’s depth is the one the shader assumes');
-assert(/lighting\?\.turnShadow\(jitter\?still\?post\.accumulated:moved:0\);/.test(viewer),'the pattern turns only with frames that are gathered');
+assert(/lighting\?\.turnShadow\(jitter\?turn:0\);/.test(viewer)&&/gathered=still&&jitter\?gathered%32\+1:0;const turn=still\?gathered:moved;/.test(viewer),'the pattern turns only with frames that are gathered');
 // The edge: as wide as the gap to the caster times the spread, between the sharpest and the widest.
 const width=(gap,radius,size)=>Math.min(SOFT_SHADOW.widest,Math.max(gap*SOFT_SHADOW.spread,SOFT_SHADOW.sharpest/size*2*radius));
 assert(width(.3,34,4096)<.03,'crisp where a post meets the ground');assert(width(10,34,4096)>3*width(.3,34,4096),'a tree’s shadow ten metres on is soft');assert.equal(width(100,34,4096),SOFT_SHADOW.widest);
