@@ -69,7 +69,7 @@ export const tiers:Record<Quality,TierSettings>={
  * most, Detailed-on-a-phone's shadow map and multisampling, and half the refining frames. */
 export const PHONE_EXTREME={park:false,pixelRatio:2,shadowSize:2048,samples:2,refineFrames:16,liveTrace:false,roomProbes:false,wetMirror:false,temporal:false,lampGlow:false,relief:false,leafDetail:false,living:false,lightCarry:false,crisp:false,softShadows:false,hdr:false,motionScale:.6} as const;
 /** The settings a viewer runs with. Detailed on a phone keeps the scene, materials and light, but fits a phone
- * browser's graphics memory: a 2048 shadow map and 2× multisampling need about 160 MB less at phone size. Extreme is
+ * browser's graphics memory: a 2048 shadow map and 2× multisampling need about 160 MB less at phone size, and the park is left out. Extreme is
  * for a computer's graphics card; a phone given it runs Detailed, unless its user chose it past the warning
  * (`extremeOnPhone`, PHONE_EXTREME). */
 /** Extreme is drawn by the WebGPU renderer only; a browser without it gets Detailed. Parts of Extreme that wait: `&try=crisp`
@@ -83,7 +83,7 @@ export const lacking=(tier:TierSettings,without:string[]=[]):TierSettings=>({...
 export const forWebGPU=(tier:TierSettings,tried:string[]=[],without:string[]=[]):TierSettings=>lacking({...tier,...Object.fromEntries(WEBGPU_PENDING.filter(k=>!tried.includes(k)).map(k=>[k,false])),...(tier.quality==='extreme'?{samples:Math.min(tier.samples,2)}:{})},without);
 export function tierFor(quality:Quality,phone=isPhone(),extremeOnPhone=false):TierSettings{
  if(phone&&quality==='extreme'&&extremeOnPhone)return {...tiers.extreme,...PHONE_EXTREME};
- if(phone&&(quality==='detailed'||quality==='extreme'))return {...tiers.detailed,shadowSize:2048,samples:2,clouds:false,mist:false};
+ if(phone&&(quality==='detailed'||quality==='extreme'))return {...tiers.detailed,park:false,shadowSize:2048,samples:2,clouds:false,mist:false};
  return tiers[quality];
 }
 export function isPhone(){
