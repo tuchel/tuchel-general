@@ -62,7 +62,8 @@ export function createLiveTrace(options:{renderer:T.WebGLRenderer;scene:T.Scene;
     const failed=(where:string)=>(error:unknown)=>{console.warn(`WebGPU path tracing ${where} unavailable`,error);return undefined;};
     let gpu=await m.createWorkerTracer(scene,camera,controller.signal).catch(failed('in a worker'));
     if(!gpu&&!controller.signal.aborted)gpu=await m.createWebGPUTracer(scene,camera,controller.signal).catch(failed('on the page'));
-    if(controller.signal.aborted){gpu?.dispose();throw cancelled();}
+    // The worker may have the points already and the page's copies be let go (letGo): the next start converts anew.
+    if(controller.signal.aborted){gpu?.dispose();cache.dispose();cache=undefined;throw cancelled();}
     if(!gpu){unavailable=true;throw new Error('no WebGPU tracer');}
     prepared={gpu,local,environment};
    }
@@ -108,8 +109,6 @@ export function createLiveTrace(options:{renderer:T.WebGLRenderer;scene:T.Scene;
   relight:()=>{lightStale=true;cameraStale=true;generation++;},
   /** What is shown changed (floor, renovations, grass around the walker): the next rest converts what changed. */
   invalidate:()=>{abort?.abort();abort=undefined;sceneStale=true;cameraStale=true;generation++;},
-  /** Frees the tracer (a photograph's own tracer needs the graphics card); the conversions are kept. */
-  release,
   dispose:()=>{disposed=true;release();cache?.dispose();},
  };
 }

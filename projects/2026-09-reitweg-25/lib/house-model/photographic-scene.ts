@@ -276,5 +276,6 @@ export async function photographicScene(source:T.Scene,environment:T.Texture,sig
  }catch(error){cleanup();throw error;}
  // Conversions nothing showed this time are let go.
  if(cache)for(const [mesh,entry] of cache.meshes)if(!used.has(mesh)){if(!(entry.mesh as T.InstancedMesh).isInstancedMesh)entry.mesh.geometry.dispose();cache.meshes.delete(mesh);}
+ if(cache){const shapes=new Set([...cache.meshes.values()].map(e=>e.mesh.geometry));for(const [source,shape] of archetypes)if(!shapes.has(shape)){shape.dispose();archetypes.delete(source);}}
  return {scene,dispose:cleanup};
 }

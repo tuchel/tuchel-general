@@ -26,7 +26,7 @@ assert(parts.length>10&&parts.every(p=>sizeOf(p)<=Math.max(2e6,biggest)),'pieces
 assert.equal(rest.geometries.length+rest.textures.length,0,'the scene follows without them');
 for(const part of parts)store.add(structuredClone(part));
 const rebuilt=store.scene(structuredClone(rest));
-const summary=scene=>{const rows=[];scene.updateMatrixWorld(true);scene.traverse(o=>{if(!o.isMesh)return;const n=o.geometry.attributes.position.count/3;rows.push({name:o.name,traced:n*(o.isInstancedMesh?o.count:1),attributes:Object.keys(o.geometry.attributes).sort().join(),matrix:o.matrixWorld.elements.map(e=>+e.toFixed(5)).join()});});return rows;};
+const summary=scene=>{const rows=[];scene.updateMatrixWorld(true);scene.traverse(o=>{if(!o.isMesh)return;const n=(o.geometry.index??o.geometry.attributes.position).count/3;rows.push({name:o.name,traced:n*(o.isInstancedMesh?o.count:1),attributes:Object.keys(o.geometry.attributes).sort().join(),matrix:o.matrixWorld.elements.map(e=>+e.toFixed(5)).join()});});return rows;};
 const a=summary(local.scene),b=summary(rebuilt);
 assert.equal(b.length,a.length,'every mesh arrives');
 assert.deepEqual(b.map(r=>r.traced),a.map(r=>r.traced),'with the same triangles and instances');
@@ -34,6 +34,19 @@ assert.deepEqual(b.map(r=>r.attributes),a.map(r=>r.attributes),'and the same att
 assert.deepEqual(b.map(r=>r.matrix),a.map(r=>r.matrix),'in the same place');
 // Materials keep their values and maps; instances their transforms and colours.
 const meshes=[],copies=[];local.scene.traverse(o=>{if(o.isMesh)meshes.push(o);});rebuilt.traverse(o=>{if(o.isMesh)copies.push(o);});
+// The worker keeps corners that are the same to the last bit once: every triangle reads the same numbers as on the page.
+const bytes=scene=>{const seen=new Set();let n=0;scene.traverse(o=>{if(!o.isMesh||seen.has(o.geometry))return;seen.add(o.geometry);n+=(o.geometry.index?.array.byteLength??0)+Object.values(o.geometry.attributes).reduce((t,a)=>t+a.array.byteLength,0);});return n/1e6;};
+const paged=bytes(local.scene),worked=bytes(rebuilt);
+meshes.forEach((m,i)=>{
+ const from=m.geometry,to=copies[i].geometry,n=from.attributes.position.count;
+ for(const [k,a] of Object.entries(from.attributes)){const x=new Uint32Array(a.array.buffer,a.array.byteOffset,a.array.length),y=to.attributes[k].array,z=new Uint32Array(y.buffer,y.byteOffset,y.length),w=a.itemSize;let same=true;
+  for(let c=0;c<n&&same;c++){const at=to.index?to.index.array[c]:c;for(let j=0;j<w;j++)if(x[c*w+j]!==z[at*w+j]){same=false;break;}}
+  assert(same,`${m.name} ${k} reads the same`);}
+});
+assert(worked<paged*.75,`the worker holds ${worked.toFixed(0)} MB of geometry, the page sent ${paged.toFixed(0)}`);
+// Once the worker has them, the page lets its points go.
+sender.letGo();
+assert.equal(bytes(local.scene),0,'no points left on the page');
 let textured=0;
 meshes.forEach((m,i)=>{
  const x=m.material,y=copies[i].material;
@@ -51,17 +64,23 @@ assert(rebuilt.environment?.image.width===8&&rebuilt.environment.minFilter===T.L
 const uses=new Map();local.scene.traverse(o=>{if(o.isMesh)uses.set(o.material,(uses.get(o.material)??0)+1);});
 let hidden;for(const [o,{mesh}] of cache.meshes)if(!hidden&&!o.isInstancedMesh&&uses.get(mesh.material)===1&&o.geometry.attributes.position.count>100)hidden=o;
 assert(hidden,'a mesh with a material of its own');hidden.visible=false;
+const shape=[...cache.archetypes].find(([g])=>[...cache.meshes].filter(([o])=>o.geometry===g).length<=3),trees=[...cache.meshes.keys()].filter(o=>o.geometry===shape[0]);for(const o of trees)o.visible=false;
 const next=await photographicScene(source,sky,new AbortController().signal,()=>{},options);
 const delta=structuredClone(sender.scene(next.scene));
 assert.equal(delta.geometries.length+delta.materials.length+delta.textures.length,0,'nothing already sent is sent again');
-assert.equal(delta.meshes.length,a.length-1,'the mesh list without the hidden one');
+assert.equal(delta.meshes.length,a.length-1-trees.length,'the mesh list without the hidden ones');
 const before=store.scene(delta);store.prune(before);
-let alive=0;before.traverse(o=>{if(o.isMesh)alive++;});assert.equal(alive,a.length-1);
-// Shown again, the mesh comes back whole: what the worker let go is sent again (the page keeps converted materials).
-hidden.visible=true;
+let alive=0;before.traverse(o=>{if(o.isMesh)alive++;});assert.equal(alive,a.length-1-trees.length);
+// Shown again, the mesh comes back whole: what the worker let go is converted and sent again (the page keeps converted
+// materials), trees' shared shapes too.
+hidden.visible=true;for(const o of trees)o.visible=true;
 const again=await photographicScene(source,sky,new AbortController().signal,()=>{},options);
-const back=store.scene(structuredClone(sender.scene(again.scene)));store.prune(back);
-const looks=scene=>{const rows=[];scene.traverse(o=>{if(o.isMesh)rows.push(`${o.name} ${o.geometry.attributes.position.count} ${o.material.type} ${o.material.color.getHexString()} ${o.material.roughness}`);});return rows;};
+// Its parts may arrive while the worker still finishes the scene before: finishing that one keeps them.
+const later=pieces(sender.scene(again.scene));for(const part of later.parts)store.add(structuredClone(part));
+store.prune(before);
+const back=store.scene(structuredClone(later.rest));store.prune(back);
+assert(back.children.filter(o=>o.isMesh).every(o=>o.geometry.attributes.position.array.length>0),'with its points');
+const looks=scene=>{const rows=[];scene.traverse(o=>{if(o.isMesh)rows.push(`${o.name} ${(o.geometry.index??o.geometry.attributes.position).count} ${o.material.type} ${o.material.color.getHexString()} ${o.material.roughness}`);});return rows;};
 assert.deepEqual(looks(back),looks(again.scene),'every mesh shown again has its geometry and material');
 // A map still loading is left out, and its material sent again once it has loaded.
 const late=new T.Texture(),plain=[];local.scene.traverse(o=>{if(o.isMesh&&!o.material.map&&!plain.length)plain.push(o);});
