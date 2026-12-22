@@ -237,10 +237,11 @@ export async function createWorkerTracer(scene:T.Scene,camera:T.PerspectiveCamer
  });
  started=undefined;
  if(!ok||signal?.aborted){worker.terminate();texture.dispose();return undefined;}
+ sender.letGo();
  return {
   reset:(width:number,height:number)=>{have=false;done=false;shown=0;denoised=0;demodulated=false;send({kind:'reset',camera:cameraData(camera),width,height,view:++view});},
   rescene:async(scene:T.Scene,signal?:AbortSignal)=>{
-   const rest=await deliver(sender.scene(scene));
+   const rest=await deliver(sender.scene(scene));sender.letGo();
    if(signal?.aborted||failed)return false;
    return new Promise<boolean>(resolve=>{
     const id=++next;waiting.set(id,ok=>{if(ok)current=scene;resolve(ok);});

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {indexExact} from './mesh-storage';
 
 /** The path-traced scene (photographic-scene.ts) as plain data for the tracing worker (live-trace-worker.ts): meshes,
  * their geometries, materials and textures by id, the lights and the sky. A sender includes only what the worker has
@@ -16,7 +17,7 @@ const KINDS={MeshStandardMaterial:T.MeshStandardMaterial,MeshPhysicalMaterial:T.
 export type MeshData={name:string;geometry:string;material:string;matrix:number[];castShadow:boolean;count?:number;instances?:Float32Array;colors?:Float32Array};
 export type LightData={kind:'directional'|'spot';color:number;intensity:number;position:number[];target:number[];angle?:number;penumbra?:number;distance?:number;decay?:number};
 export type SceneData={meshes:MeshData[];geometries:GeometryData[];materials:MaterialData[];textures:TextureData[];lights:LightData[];environment?:TextureData};
-export type SceneParts=Pick<SceneData,'geometries'|'textures'>;
+export type SceneParts=Pick<SceneData,'geometries'|'textures'>&{materials?:MaterialData[]};
 export type CameraData={matrix:number[];fov:number;aspect:number;near:number;far:number;zoom:number;filmGauge:number;filmOffset:number;focus:number};
 
 const MAPS=['map','normalMap','roughnessMap','metalnessMap','emissiveMap','alphaMap','transmissionMap','thicknessMap'] as const;
@@ -65,7 +66,7 @@ function lightsOf(scene:T.Scene):LightData[]{
 /** Keeps track of what the worker has: `scene` returns the data for a scene, new parts only. The worker lets go of what
  * the latest scene does not use (sceneStore's prune), and so does the sender. */
 export function sceneSender(){
- let sent=new Set<string>();
+ let sent=new Set<string>(),held:T.BufferGeometry[]=[];
  return {
   scene(scene:T.Scene):SceneData{
    const out:SceneData={meshes:[],geometries:[],materials:[],textures:[],lights:lightsOf(scene)},had=sent;
@@ -80,6 +81,7 @@ export function sceneSender(){
      const attributes:Record<string,AttributeData>={};
      for(const [name,a] of Object.entries(geometry.attributes)){const b=a as T.BufferAttribute;attributes[name]={array:b.array as Array32,itemSize:b.itemSize,normalized:b.normalized};}
      out.geometries.push({id:geometry.uuid,attributes,index:geometry.index?.array as Uint32Array|Uint16Array|undefined});
+     held.push(geometry);
     }
     // A material's maps count as in use whether or not the material itself is new. A map whose image is still loading
     // is left out, and the material sent again next time.
@@ -105,6 +107,9 @@ export function sceneSender(){
    });
    return out;
   },
+  /** The worker has the geometry sent so far: the page's points are let go (186 MB for the house). What drops out
+   * of a scene is converted anew when it returns (photographic-scene.ts, sceneCache), so none is asked for again. */
+  letGo(){for(const g of held)for(const a of Object.values(g.attributes))(a as T.BufferAttribute).array=new Float32Array(0);held=[];},
   /** The lights and sky alone, for a new sun. */
   lights(scene:T.Scene):Pick<SceneData,'lights'|'environment'>{
    const env=scene.environment;return {lights:lightsOf(scene),environment:env?textureData(env,'environment'):undefined};
@@ -113,7 +118,8 @@ export function sceneSender(){
 }
 
 /** A scene's geometry and textures in pieces of about `limit` bytes, a large geometry an attribute at a time, so cloning
- * any one into a message holds the page only briefly; `rest` is the scene without them. */
+ * any one into a message holds the page only briefly, and its materials last; `rest` is the scene without them. What the
+ * sender counts as sent is then with the worker even when a newer scene cancels this one before `rest` goes. */
 export function pieces(data:SceneData,limit=2e6){
  const parts:SceneParts[]=[];let part:SceneParts={geometries:[],textures:[]},bytes=0;
  const put=(size:number,add:()=>void)=>{if(bytes&&bytes+size>limit){parts.push(part);part={geometries:[],textures:[]};bytes=0;}add();bytes+=size;};
@@ -124,13 +130,15 @@ export function pieces(data:SceneData,limit=2e6){
  }
  for(const t of data.textures)put(t.data.byteLength,()=>part.textures.push(t));
  if(bytes)parts.push(part);
- return {parts,rest:{...data,geometries:[],textures:[]} as SceneData};
+ if(data.materials.length)parts.push({geometries:[],textures:[],materials:data.materials});
+ return {parts,rest:{...data,geometries:[],textures:[],materials:[]} as SceneData};
 }
 
 /** The worker's side: rebuilds scenes from data, keeping geometries, materials and textures by id. */
 export function sceneStore(){
  const geometries=new Map<string,T.BufferGeometry>(),materials=new Map<string,T.Material>(),textures=new Map<string,T.Texture>();
- let environment:T.Texture|undefined;
+ // What came ahead of a scene still to come: another scene finished meanwhile must not let it go.
+ const ahead=new Set<string>();let environment:T.Texture|undefined;
  const texture=(d:TextureData)=>{
   const t=new T.DataTexture(d.data as ArrayBufferView as Uint8Array,d.width,d.height,T.RGBAFormat,d.type);
   Object.assign(t,{colorSpace:d.colorSpace,wrapS:d.wrapS,wrapT:d.wrapT,flipY:d.flipY,mapping:d.mapping,minFilter:d.minFilter,magFilter:d.magFilter,generateMipmaps:d.generateMipmaps});
@@ -146,28 +154,32 @@ export function sceneStore(){
   else if(environment)scene.environment=scene.background=environment;
   scene.updateMatrixWorld(true);
  };
- /** Geometry and textures sent ahead of their scene (pieces). */
+ /** Geometry, textures and materials sent ahead of their scene (pieces). */
  const add=(data:SceneParts)=>{
-  for(const d of data.textures)textures.set(d.id,texture(d));
+  for(const d of data.textures){textures.set(d.id,texture(d));ahead.add(d.id);}
   for(const d of data.geometries){
    const g=d.more?geometries.get(d.id)!:new T.BufferGeometry();
    for(const [name,a] of Object.entries(d.attributes))g.setAttribute(name,new T.BufferAttribute(a.array,a.itemSize,a.normalized));
    if(d.index)g.setIndex(new T.BufferAttribute(d.index,1));
-   geometries.set(d.id,g);
+   geometries.set(d.id,g);ahead.add(d.id);
+  }
+  for(const d of data.materials??[]){
+   const Kind=KINDS[d.type as keyof typeof KINDS]??T.MeshStandardMaterial,m=new Kind() as T.MeshPhysicalMaterial;
+   const {normalScale,...rest}=d.params as {normalScale?:[number,number]}&Record<string,unknown>;
+   for(const [k,v] of Object.entries(rest)){if(!(k in m))continue;const target=(m as unknown as Record<string,unknown>)[k];if(target instanceof T.Color)target.setHex(v as number);else (m as unknown as Record<string,unknown>)[k]=v;}
+   if(normalScale&&m.normalScale)m.normalScale.set(...normalScale);
+   for(const [k,id] of Object.entries(d.maps))(m as unknown as Record<string,T.Texture|undefined>)[k]=textures.get(id);
+   materials.set(d.id,m);ahead.add(d.id);
   }
  };
  return {
   add,
   scene(data:SceneData){
    add(data);
-   for(const d of data.materials){
-    const Kind=KINDS[d.type as keyof typeof KINDS]??T.MeshStandardMaterial,m=new Kind() as T.MeshPhysicalMaterial;
-    const {normalScale,...rest}=d.params as {normalScale?:[number,number]}&Record<string,unknown>;
-    for(const [k,v] of Object.entries(rest)){if(!(k in m))continue;const target=(m as unknown as Record<string,unknown>)[k];if(target instanceof T.Color)target.setHex(v as number);else (m as unknown as Record<string,unknown>)[k]=v;}
-    if(normalScale&&m.normalScale)m.normalScale.set(...normalScale);
-    for(const [k,id] of Object.entries(d.maps))(m as unknown as Record<string,T.Texture|undefined>)[k]=textures.get(id);
-    materials.set(d.id,m);
-   }
+   // Triangles arrive with their own three corners each. Corners that are the same to the last bit are kept once: less
+   // for the worker and the graphics card to hold, and the same picture.
+   for(const id of ahead){const g=geometries.get(id);if(g)indexExact(g);}
+   ahead.clear();
    const scene=new T.Scene();
    for(const d of data.meshes){
     const geometry=geometries.get(d.geometry)!,material=materials.get(d.material)!;
@@ -188,9 +200,9 @@ export function sceneStore(){
   prune(scene:T.Scene){
    const g=new Set<T.BufferGeometry>(),m=new Set<T.Material>(),t=new Set<T.Texture>();
    scene.traverse(o=>{const mesh=o as T.Mesh;if(!mesh.isMesh)return;g.add(mesh.geometry);const mat=mesh.material as T.MeshPhysicalMaterial;m.add(mat);for(const k of MAPS){const x=(mat as unknown as Record<string,T.Texture|null>)[k];if(x)t.add(x);}});
-   for(const [id,x] of geometries)if(!g.has(x)){x.dispose();geometries.delete(id);}
-   for(const [id,x] of materials)if(!m.has(x)){x.dispose();materials.delete(id);}
-   for(const [id,x] of textures)if(!t.has(x)){x.dispose();textures.delete(id);}
+   for(const [id,x] of geometries)if(!g.has(x)&&!ahead.has(id)){x.dispose();geometries.delete(id);}
+   for(const [id,x] of materials)if(!m.has(x)&&!ahead.has(id)){x.dispose();materials.delete(id);}
+   for(const [id,x] of textures)if(!t.has(x)&&!ahead.has(id)){x.dispose();textures.delete(id);}
   },
  };
 }
