@@ -269,8 +269,6 @@ export default function StudioOverlay({viewer,level,onClose,onSnowing}:Props){
  // Snow falls through the welcome and the fly-in, then stops while she edits.
  // eslint-disable-next-line react-hooks/exhaustive-deps
  useEffect(()=>{onSnowing(!!intro);},[!!intro]);
- // Christmas snow lies and falls round the open floor while the studio is up.
- useEffect(()=>{viewer.snowInCutaway(true);return ()=>viewer.snowInCutaway(false);},[viewer]);
  // The camera: above the wing, the whole floor in view with room for the buttons; or standing in the yoga room.
  useLayoutEffect(()=>{
   // Inside: the whole house, nothing cut away, standing in the yoga room and free to walk.
