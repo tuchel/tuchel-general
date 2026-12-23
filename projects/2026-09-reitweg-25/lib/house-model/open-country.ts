@@ -69,6 +69,12 @@ export function openCountry(ground:(x:number)=>number,foliage:ReturnType<typeof 
   get visible(){return group.visible;},
   /** The farther woods in the colors of `day`. */
   season:(day:number)=>{today=day;for(const d of dress)d(day);},
+  /** The land's height as it is drawn, on the flat triangles between its posts. */
+  drawnAt:(x:number,z:number)=>{
+   const cell=(v:number)=>{let lo=0,hi=n-1;while(hi-lo>1){const m=(lo+hi)>>1;if(line[m]<=v)lo=m;else hi=m;}return [lo,T.MathUtils.clamp((v-line[lo])/(line[lo+1]-line[lo]),0,1)];};
+   const [i,u]=cell(x),[j,v]=cell(z),y=(a:number,b:number)=>position[(b*n+a)*3+1],p=y(i+1,j),q=y(i,j+1);
+   if(u+v<=1){const o=y(i,j);return o+u*(p-o)+v*(q-o);}const o=y(i+1,j+1);return o+(1-u)*(q-o)+(1-v)*(p-o);
+  },
   /** Shown with the whole house, not with a single floor. */
   show:(on:boolean)=>{outside=on;show();},
   load:async()=>{

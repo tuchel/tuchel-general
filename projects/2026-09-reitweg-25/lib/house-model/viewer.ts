@@ -8,6 +8,7 @@ import {farTreeSheet} from './far-trees';
 import {farBanks} from './far-banks';
 import {farShore} from './far-shore';
 import {villageLand} from './bernried';
+import {countryRoads} from './roads';
 import {leafDraws} from './leaf-draws';
 import {paceOrbit} from './orbit-pacing';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -440,7 +441,9 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   clouds?.shade([country.group]);snowSurfaces([country.group]);showCountry();live?.invalidate();invalidate();
   // Bernried stands on the ground as it is drawn: the park's, else the country's, eased out of the garden's.
   const ground=(x:number,z:number)=>park&&parkLand.covers(x,z)?park.groundAt(x,z):villageLand(x,z,T.MathUtils.lerp(terrain(x)-.035,land(x,z),T.MathUtils.smoothstep(Math.max(Math.abs(x),Math.abs(z)),COUNTRY.from,COUNTRY.from+COUNTRY.ease)));
-  await Promise.all([lakeside!.load(ground),banks!.load(panorama)]);if(disposed)return;placed=true;clouds?.shade([lakeside!.group]);snowSurfaces([lakeside!.group,banks!.group]);showCountry();live?.invalidate();invalidate();},()=>{});
+  await Promise.all([lakeside!.load(ground),banks!.load(panorama)]);if(disposed)return;
+  lakeside!.group.add(countryRoads((x,z)=>park&&parkLand.covers(x,z)?park.groundAt(x,z):country.drawnAt(x,z),banks!.drawnAt));
+  placed=true;clouds?.shade([lakeside!.group]);snowSurfaces([lakeside!.group,banks!.group]);showCountry();live?.invalidate();invalidate();},()=>{});
  const horizon=accelerated&&panorama?horizonRange(panorama):undefined;
  let leaves:Awaited<ReturnType<typeof leafDraws>>;
  clouds?.shade([scene]);
