@@ -1,4 +1,7 @@
 import './app';
+import { bush, conifer, rng } from './world/paint';
+import { mix, palette, type Palette } from './world/season';
+import { wash } from './world/wash';
 /* ---- one audio desk for the whole page; nothing sounds until someone presses something */
 type Voice = { src: AudioBufferSourceNode; gain: GainNode; an: AnalyserNode; el: HTMLElement };
 let ctx: AudioContext | null = null, out: DynamicsCompressorNode;
@@ -28,10 +31,10 @@ const still = matchMedia('(prefers-reduced-motion: reduce)'); let beat = 0; cons
 function pulse() { if (beat) return; const f = () => { if (!voices.size) { beat = 0; return; } if (!still.matches) for (const v of voices.values()) { v.an.getByteTimeDomainData(data); let s = 0; for (let i = 0; i < 512; i += 2) { const x = (data[i] - 128) / 128; s += x * x; } const l = Math.min(1, Math.sqrt(s / 256) * 3.6), o = +(v.el.dataset.l ?? 0), n = o + (l - o) * (l > o ? 0.6 : 0.16); v.el.dataset.l = String(n); v.el.style.setProperty('--l', n.toFixed(3)); } beat = requestAnimationFrame(f); }; beat = requestAnimationFrame(f); }
 
 /* ---- the choir */
-const mix = document.querySelector<HTMLElement>('.mix')!, n = document.getElementById('n')!, who = document.getElementById('who')!;
-function tally() { const L = [...voices.keys()].filter((e) => e.classList.contains('voice')); mix.hidden = !L.length; n.textContent = String(L.length); who.textContent = L.map((e) => e.querySelector('b')!.textContent).join(', '); }
+const bar = document.querySelector<HTMLElement>('.mix')!, n = document.getElementById('n')!, who = document.getElementById('who')!;
+function tally() { const L = [...voices.keys()].filter((e) => e.classList.contains('voice')); bar.hidden = !L.length; n.textContent = String(L.length); who.textContent = L.map((e) => e.querySelector('b')!.textContent).join(', '); }
 document.querySelectorAll<HTMLElement>('.voice').forEach((v) => v.addEventListener('click', () => { if (playing) stop(); if (!wanted.has(v)) birds.forEach(hush); wanted.has(v) ? hush(v) : sing(v); }));
-mix.querySelector('button')!.addEventListener('click', () => [...wanted].forEach(hush));
+bar.querySelector('button')!.addEventListener('click', () => [...wanted].forEach(hush));
 
 /* ---- the dawn */
 const dawn = document.querySelector<HTMLElement>('.dawn')!, range = dawn.querySelector('input')!, clock = document.getElementById('clock')!, cue = document.getElementById('cue')!, baton = dawn.querySelector<HTMLElement>('.baton')!;
@@ -54,21 +57,32 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
 addEventListener('pagehide', () => { stop(); [...wanted].forEach(hush); });
 
 /* a tree under every bird: the higher the perch, the farther back it stands */
-const svg = dawn.querySelector('.trees')!, NS = 'http://www.w3.org/2000/svg';
+const sheets = [...dawn.querySelectorAll<HTMLCanvasElement>('.trees')];
+// the same trees twice, once by night and once by day; the day comes up through the night as the sun does
+const LIGHT = [['#26315a', '#4d5f8f', '#5a6a99'], ['#4f7f63', '#a5c3a0', '#a3b9d3']];
 let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-function tree(x: number, y: number, w: number, H: number, spruce: boolean) {
-  if (!spruce) return `M${x - w} ${H}C${x - w * 1.35} ${y + w * 1.5} ${x - w * 0.95} ${y + 4} ${x} ${y}C${x + w * 0.95} ${y + 4} ${x + w * 1.35} ${y + w * 1.5} ${x + w} ${H}Z`;
-  const n = 8, R: string[] = [], L: string[] = [];
-  for (let i = 1; i <= n; i++) { const yy = y + (i * (H - y)) / n, ww = (w * i) / n; R.push(`L${x + ww} ${yy}L${x + ww * 0.6} ${yy - 5}`); L.unshift(`L${x - ww * 0.6} ${yy - 5}L${x - ww} ${yy}`); }
-  return `M${x} ${y}${R.join('')}V${H}H${x - w * 0.6}${L.join('')}Z`;
+type Tree = { x: number; y: number; w: number; spruce: boolean; far: number };
+const tint = (p: Palette, near: string, back: string, f: number): Palette => ({ ...p, pine: mix(near, back, f), pineLight: mix(near, back, f + 0.3), wood: mix(near, back, f) });
+/** `y` is where a bird can sit. */
+function tree(c: CanvasRenderingContext2D, t: Tree, H: number, near: string, back: string) {
+  const r = rng(Math.round(t.x * 7 + t.y)), col = mix(near, back, t.far), light = mix(near, back, Math.min(1, t.far + 0.38)), dark = mix(near, '#1c2540', 0.28 * (1 - t.far));
+  if (t.spruce) return conifer(c, r, t.x, H, H - t.y, tint(palette(6), col, light, 0));
+  c.fillStyle = dark; c.fillRect(t.x - t.w * 0.09, t.y + t.w, t.w * 0.18, H - t.y);
+  // a crown is a heap of smaller crowns, the lowest first
+  for (const [dx, dy, R] of [[-0.62, 1.75, 0.62], [0.6, 1.8, 0.64], [0, 1.95, 0.7], [-0.72, 1.1, 0.58], [0.74, 1.15, 0.56], [0.02, 1.2, 0.72], [-0.36, 0.72, 0.56], [0.4, 0.75, 0.54], [0, 0.55, 0.58]]) bush(c, r, t.x + dx * t.w, t.y + dy * t.w, R * t.w, tint(palette(6), near, back, 0), 34, [dark, col, light]);
 }
 function plant() {
-  seed = 7; const W = dawn.clientWidth, H = dawn.clientHeight, u = Math.max(46, W * 0.047); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren();
-  const put = (d: string, mix: number) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.style.setProperty('--f', `${mix}%`); svg.append(p); };
-  let far = `M0 ${H * 0.84}H${W}V${H}H0Z`; for (let x = 0; x < W + 40; x += u * 1.15) far += tree(x + rnd() * 20, H * (0.68 + rnd() * 0.1), u * (0.7 + rnd() * 0.3), H, rnd() > 0.5); put(far, 34);
+  seed = 7; const W = dawn.clientWidth, H = dawn.clientHeight, u = Math.max(46, W * 0.047), q = Math.min(devicePixelRatio || 1, 1.5), wood: Tree[] = [];
+  for (let x = 0; x < W + 40; x += u * 0.95) wood.push({ x: x + rnd() * 20, y: H * (0.68 + rnd() * 0.1), w: u * (0.7 + rnd() * 0.3), spruce: rnd() > 0.5, far: 0.66 });
   const b0 = dawn.getBoundingClientRect().top, P = birds.map((b, i) => { const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.bottom - b0 - Math.min(10, r.height * 0.07), i }; }).sort((a, b) => a.y - b.y);
-  P.forEach((p, k) => put(tree(p.x, p.y, u * (0.95 + (p.i % 3) * 0.14), H, p.i % 3 === 0 || (W < 900 && p.y < H * 0.62)), Math.max(0, 26 - (k / P.length) * 26)));
-  put(`M0 ${H * 0.86}Q${W * 0.3} ${H * 0.83} ${W * 0.55} ${H * 0.855}T${W} ${H * 0.845}V${H}H0Z`, 0);
+  P.forEach((p, k) => wood.push({ x: p.x, y: p.y, w: u * (0.95 + (p.i % 3) * 0.14), spruce: p.i % 3 === 0 || (W < 900 && p.y < H * 0.62), far: Math.max(0, 0.42 - (k / P.length) * 0.42) }));
+  sheets.forEach((cv, i) => {
+    cv.width = W * q; cv.height = H * q; const c = cv.getContext('2d')!, [near, back, hills] = LIGHT[i]; c.scale(q, q);
+    c.fillStyle = hills; c.fill(new Path2D(`M0 ${H * 0.66}C${W * 0.12} ${H * 0.58} ${W * 0.22} ${H * 0.62} ${W * 0.33} ${H * 0.6}S${W * 0.53} ${H * 0.54} ${W * 0.67} ${H * 0.59} ${W * 0.9} ${H * 0.63} ${W} ${H * 0.57}V${H}H0Z`));
+    for (const t of wood) tree(c, t, H, near, back);
+    c.fillStyle = near; c.fill(new Path2D(`M0 ${H * 0.86}Q${W * 0.3} ${H * 0.83} ${W * 0.55} ${H * 0.855}T${W} ${H * 0.845}V${H}H0Z`));
+    wash(cv, q, { seed: 3, loose: 0.8 });
+  });
 }
-plant(); let pw = innerWidth; addEventListener('resize', () => { if (innerWidth !== pw) { pw = innerWidth; plant(); } }); addEventListener('load', plant);
+plant(); let pw = innerWidth; addEventListener('resize', () => { if (innerWidth !== pw) { pw = innerWidth; plant(); } }); 
 draw();

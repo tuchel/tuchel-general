@@ -2,7 +2,7 @@
 """Cuts every animal out of its photograph and measures the result.
 
     python3 scripts/cutouts.py mask [part parts]   photographs -> .cache/cutouts/<id>.png (slow, about 8 s each on 2 cores)
-    python3 scripts/cutouts.py export              masks -> web/public/media/cut/<id>-{160,440,1000}.webp and web/src/data/cutouts.json
+    python3 scripts/cutouts.py export              masks -> watercolor (see watercolor.py) -> web/public/media/cut/<id>-{160,440,1000}.webp and web/src/data/cutouts.json
 
 `data/cutout-picks.json` says which photograph of an animal is used (default: the first), whether the animal is in
 flight, whether only the largest piece is kept (`alone`, for a second animal in the picture), and holds the source and
@@ -17,15 +17,21 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
 
+from watercolor import paint
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PHOTOS, OUT = f"{ROOT}/web/public/media/photos", f"{ROOT}/web/public/media/cut"
 CACHE, JSON = f"{ROOT}/.cache/cutouts", f"{ROOT}/web/src/data/cutouts.json"
 PICKS = json.load(open(f"{ROOT}/data/cutout-picks.json", encoding="utf8"))
 IDS = sorted(f[:-5] for f in os.listdir(f"{ROOT}/web/src/content/species") if f.endswith(".yaml"))
-# Portrait colors: field and ink.
-PAIRS = [("#ff5a36", "#2b0b33"), ("#ffcf33", "#1b2a70"), ("#ffaccb", "#7d0f3c"), ("#1f4fe0", "#ffe9a0"),
-         ("#1f7a45", "#fff0a8"), ("#86cfff", "#122c70"), ("#4a1f5c", "#ffb49c"), ("#9cebc0", "#0b4646"),
-         ("#a8321a", "#ffd9c0"), ("#101c4a", "#9fe0ff"), ("#c6b0ff", "#33146b"), ("#0c6e78", "#ffe36e")]
+# Portrait pigments: the wash behind the animal, and the ink that goes with it on paper.
+PAIRS = [("#e2937a", "#7a2f22"), ("#ecc96b", "#6b4a12"), ("#e6adbd", "#7d2c4c"), ("#7d9fd4", "#24407c"),
+         ("#8fb27a", "#2f5a33"), ("#a5cbe3", "#1f4f74"), ("#a08bb8", "#4b2f68"), ("#a4d0b6", "#1f5a4c"),
+         ("#c98a6b", "#6f3318"), ("#6f82a8", "#2a3866"), ("#c0b3de", "#4a3a80"), ("#7ab8b6", "#14545c")]
+
+
+# These two take turns crossing the title of the home page, large and without a wash of their own.
+LEADS = ("red-kite", "common-buzzard")
 
 
 def photo(id):
@@ -88,9 +94,15 @@ def measure(id):
     im = clean(Image.open(f"{CACHE}/{id}.png"), PICKS.get(id, {}).get("alone", False))
     w, h = im.size
     big = max(w, h)
-    for s in (160, 440, 1000):
-        k = min(s, big) / big
-        im.resize((max(1, round(w * k)), max(1, round(h * k))), Image.LANCZOS).save(f"{OUT}/{id}-{s}.webp", quality=80, alpha_quality=88, method=4)
+    for size, halo in ((1000, True), (440, False)):
+        k = min(size, big) / big
+        p = paint(im.resize((max(1, round(w * k)), max(1, round(h * k))), Image.LANCZOS), sum(map(ord, id)) * 7, halo)
+        p.save(f"{OUT}/{id}-{size}.webp", quality=80, alpha_quality=85, method=4)
+        if not halo:
+            p.thumbnail((166, 166), Image.LANCZOS)
+            p.save(f"{OUT}/{id}-160.webp", quality=80, alpha_quality=85, method=4)
+    if id in LEADS:
+        paint(im.resize((round(w * 1000 / big), round(h * 1000 / big)), Image.LANCZOS), sum(map(ord, id)) * 7, False).save(f"{OUT}/{id}-lead.webp", quality=80, alpha_quality=85, method=4)
     a = np.asarray(im.resize((max(1, round(w * 96 / big)), max(1, round(h * 96 / big))), Image.BOX), float)
     px = a[a[..., 3] > 200][:, :3]
     if len(px) < 20:
@@ -112,7 +124,7 @@ def measure(id):
 def export():
     os.makedirs(OUT, exist_ok=True)
     ids = [i for i in IDS if os.path.exists(f"{CACHE}/{i}.png")]
-    with ProcessPoolExecutor(2) as pool:
+    with ProcessPoolExecutor(4) as pool:
         done = dict(zip(ids, pool.map(measure, ids)))
     # Each animal gets the field color it stands out from best, while no color takes over the set.
     cap, used, out = len(ids) / len(PAIRS) * 1.5 + 1, [0] * len(PAIRS), {}

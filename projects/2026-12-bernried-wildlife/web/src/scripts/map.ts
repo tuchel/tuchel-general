@@ -8,7 +8,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let m = month(), W = 0, H = 0, wide = true, at = -1, cam = { x: 0, y: 0, s: 1 };
 
 /* the land through the year: white, then green, then straw, then rust */
-const SEASON = [['#eef4fb', '#cfdfea', '#dde3ee', '#2b57c9'], ['#eef4fb', '#cfdfea', '#dde3ee', '#2b57c9'], ['#cfdc9c', '#9fbf74', '#c4b98a', '#2a63d8'], ['#a9d97b', '#6fb95b', '#b9c574', '#2370e6'], ['#83cf6d', '#43a457', '#a5c264', '#1f6ff0'], ['#7ccb66', '#37964f', '#9cbf5c', '#1f6ff0'], ['#a6cf5d', '#3f9549', '#a9ba56', '#1c67ea'], ['#c9d163', '#5c9b46', '#b9b154', '#1c67ea'], ['#dccb6b', '#9d9c42', '#c5a553', '#2160dc'], ['#eab45c', '#cf7a35', '#c98d46', '#2458cf'], ['#d8c3a0', '#b08a62', '#bfa684', '#2b55bf'], ['#eef4fb', '#cfdfea', '#dde3ee', '#2b57c9']];
+const SEASON = [['#e6ebf2', '#c3d2da', '#d3d3dc', '#6d9cc0'], ['#e6ebf2', '#c3d2da', '#d3d3dc', '#6d9cc0'], ['#dbe0b4', '#a9bf87', '#cdc09b', '#69a3c4'], ['#cfdf9f', '#94b974', '#c6c98d', '#5fa6c2'], ['#c0d68c', '#7faa66', '#b7c67f', '#57a5be'], ['#bcd189', '#76a162', '#b1c07b', '#4fa1bb'], ['#ccd48a', '#7fa463', '#bbbe77', '#4c9db9'], ['#dcd890', '#93ab66', '#c6b979', '#4f9cb8'], ['#e6d596', '#b1ab66', '#cfb079', '#5a9ab6'], ['#ecc98d', '#d08f58', '#cb9b67', '#5f95b4'], ['#e0d0b7', '#b89a7c', '#c4ae92', '#6a94b3'], ['#e6ebf2', '#c3d2da', '#d3d3dc', '#6d9cc0']];
 
 /* where the camera stands for a stop: the place sits in the free part of the window, beside or above its card */
 function view(i: number) {
@@ -17,6 +17,7 @@ function view(i: number) {
 }
 function draw() {
   svg.setAttribute('viewBox', `${-cam.x / cam.s} ${-cam.y / cam.s} ${W / cam.s} ${H / cam.s}`);
+  svg.style.setProperty('--gx', `${cam.x.toFixed(1)}px`); svg.style.setProperty('--gy', `${cam.y.toFixed(1)}px`); // the grain of the paint travels with the land
   // crowded pins make room for each other
   const P = marks.slice(0, pins.length).map((k) => ({ x: cam.x + k.x * cam.s, y: cam.y + k.y * cam.s })), gap = wide ? 42 : 35;
   for (let n = 0; n < 24; n++) for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const dx = P[j].x - P[i].x, dy = P[j].y - P[i].y, d = Math.hypot(dx, dy) || 1; if (d < gap) { const q = (gap - d) / d / 2.2; P[i].x -= dx * q; P[i].y -= dy * q; P[j].x += dx * q; P[j].y += dy * q; } }

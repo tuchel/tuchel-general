@@ -10,14 +10,14 @@ for (const m of items) { tally.set(m.author, (tally.get(m.author) ?? 0) + 1); if
 const people = [...tally].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 const km = all[0].occ.local.radiusKm;
 ---
-<Base title="Credits" color="#ffcf33" description="Every photograph, plate, recording and dataset behind Wild Neighbors, with author, source and license.">
+<Base title="Credits" description="Every photograph, plate, recording and dataset behind Wild Neighbors, with author, source and license.">
   <main class="cred">
     <h1 class="fit" data-max=".3"><span>Thank you</span></h1>
     <p class="big">{people.length} photographers, recordists and painters share their work openly. All 345 animals are here because of them.</p>
     <p class="who">{people.map(([n, c]) => <><span style={`--c:${Math.min(1, Math.log(c + 1) / 4).toFixed(2)}`}>{n}</span>{' '}</>)}</p>
 
     <h2>What was changed</h2>
-    <p>Every cut-out is a real photograph with its background removed; nothing about the animal was generated or repainted. Photographs and plates are resized and some are cropped. Recordings are shortened to at most 18 seconds and leveled. Works under a ShareAlike license stay under that license in this form. The licenses in use are {[...licences].sort((a, b) => a[0].localeCompare(b[0])).map(([n, h], i, L) => <>{i > 0 && (i === L.length - 1 ? ' and ' : ', ')}{h ? <a href={h}>{n}</a> : n}</>)}.</p>
+    <p>Every animal is a real photograph with its background removed. Toward the edges a program turned it into watercolor, using only the photograph’s own colors; no animal and no detail was invented. The scenery is painted by code. Photographs and plates are resized and some are cropped. Recordings are shortened to at most 18 seconds and leveled. Works under a ShareAlike license stay under that license in this form. The licenses in use are {[...licences].sort((a, b) => a[0].localeCompare(b[0])).map(([n, h], i, L) => <>{i > 0 && (i === L.length - 1 ? ' and ' : ', ')}{h ? <a href={h}>{n}</a> : n}</>)}.</p>
 
     <h2>Data, maps and type</h2>
     <dl>
@@ -27,7 +27,7 @@ const km = all[0].occ.local.radiusKm;
       <div><dt>Families</dt><dd>Birds after the <a href="https://www.worldbirdnames.org/">IOC World Bird List</a>, everyone else after the <a href="https://www.gbif.org/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c">GBIF Backbone Taxonomy</a>.</dd></div>
       <div><dt>Red List and rarity</dt><dd>Categories and abundance from the <a href="https://www.lfu.bayern.de/natur/rote_listen_bayern/rote_liste_tiere/2016/index.htm">Rote Listen gefährdeter Tiere Bayerns</a>, Bayerisches Landesamt für Umwelt; for birds they refer to breeding birds. The five steps from everywhere to rare combine that abundance with the number of records within {km} km of Bernried, and are set by hand for animals that records under-report, such as bats and fish.</dd></div>
       <div><dt>Dawn times</dt><dd>After the <a href="https://www.nabu.de/natur-und-artenwissen/voegel/vogelwissen-und-verhalten/welcher-vogel-singt-wann">NABU bird clock</a>.</dd></div>
-      <div><dt>Type</dt><dd>Anybody by Tyler Finck, Instrument Sans by Rodrigo Fuenzalida and Jordan Egstad, Newsreader by Production Type. All under the SIL Open Font License.</dd></div>
+      <div><dt>Type</dt><dd>Fondamento by Astigmatic, La Belle Aurore by Kimberly Geswein, Alegreya by Juan Pablo del Peral, Huerta Tipográfica. All under the SIL Open Font License.</dd></div>
     </dl>
 
     <h2>Animal by animal</h2>
@@ -35,8 +35,8 @@ const km = all[0].occ.local.radiusKm;
       {all.map((s) => (
         <li id={s.id}><a class="a" href={url(`species/${s.id}/`)} data-id={s.id}><img src={cutSrc(s.id, 160)} alt="" loading="lazy" /><b>{s.names.en}</b> <i lang="de">{s.names.de}</i></a>
           <p>
-            {s.cut.credit && <>Cut-out: <a href={s.cut.credit.source}>{s.cut.credit.author}</a>, {s.cut.credit.licence}. </>}
-            {s.photos.map((p, i) => <>{i === 0 && 'Photographs: '}<a href={p.source}>{p.author}</a>, {p.licence}{!s.cut.credit && i === s.cut.photo - 1 && ' (cut out)'}{i < s.photos.length - 1 ? '; ' : '. '}</>)}
+            {s.cut.credit && <>Painted from: <a href={s.cut.credit.source}>{s.cut.credit.author}</a>, {s.cut.credit.licence}. </>}
+            {s.photos.map((p, i) => <>{i === 0 && 'Photographs: '}<a href={p.source}>{p.author}</a>, {p.licence}{!s.cut.credit && i === s.cut.photo - 1 && ' (painted)'}{i < s.photos.length - 1 ? '; ' : '. '}</>)}
             {s.plate && <>Plate: <a href={s.plate.source}>{s.plate.author}{s.plate.year && `, ${s.plate.year}`}</a>, {s.plate.licence}. </>}
             {s.audio && <>Recording: <a href={s.audio.source}>{s.audio.author}</a>, {s.audio.licence}{s.audio.xenoCanto && <>, <a href={s.audio.xenoCanto}>xeno-canto</a></>}.</>}
           </p></li>
@@ -45,11 +45,12 @@ const km = all[0].occ.local.radiusKm;
   </main>
 </Base>
 <style is:global>
-  .cred { background: var(--sun); color: var(--night); padding: 76px max(16px, 2.4vw) 70px; }
-  .cred .big { font: 850 clamp(24px, 3vw, 46px)/1 var(--display); font-stretch: 78%; margin-top: 18px; max-width: 26em; text-wrap: balance; }
-  .cred .who { margin: 40px 0 10px; line-height: 1.05; } .cred .who span { font: 850 calc(15px + var(--c) * 34px)/1.05 var(--display); font-stretch: calc(60% + var(--c) * 50%); margin-right: 0.35em; }
-  .cred h2 { font: 900 clamp(32px, 4.4vw, 64px)/0.9 var(--display); font-stretch: 82%; margin: 64px 0 16px; } .cred h2 + p { max-width: 46em; font-size: 19px; }
-  .cred dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 24px 34px; } .cred dt { font: 900 22px/1 var(--display); font-stretch: 78%; margin-bottom: 5px; }
-  .cred .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 24px 28px; font-size: 14px; line-height: 1.4; }
-  .cred .a { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0 9px; text-decoration: none; font-size: 16px; } .cred .a img { width: auto; height: 46px; max-width: 80px; object-fit: contain; } .cred .a b { font: 900 18px/1.1 var(--display); font-stretch: 76%; } .cred .a i { font-style: normal; font-weight: 600; } .cred .list p { margin-top: 6px; overflow-wrap: anywhere; }
+  .cred { padding: 82px max(20px, 3.4vw) 70px; }
+  .cred h1 { color: #3f7c80; }
+  .cred .big { font: 400 clamp(26px, 3vw, 46px)/1.08 var(--display); margin-top: 12px; max-width: 26em; text-wrap: balance; }
+  .cred .who { margin: 34px 0 10px; line-height: 1; } .cred .who span { font: 400 calc(23px + var(--c) * 34px)/1.02 var(--hand); margin-right: 0.4em; } .cred .who span:nth-child(3n + 2) { color: var(--sepia); } .cred .who span:nth-child(5n) { color: #3c6b4a; }
+  .cred h2 { font: 400 clamp(36px, 4.2vw, 62px)/1 var(--display); margin: 60px 0 14px; } .cred h2 + p { max-width: 46em; font-size: 21px; }
+  .cred dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 24px 34px; } .cred dt { font: 400 26px/1 var(--display); margin-bottom: 5px; }
+  .cred .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 26px 28px; font-size: 16px; line-height: 1.35; }
+  .cred .a { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0 9px; text-decoration: none; } .cred .a img { width: auto; height: 50px; max-width: 84px; object-fit: contain; } .cred .a b, .cred .a i { font: 400 21px/1.1 var(--display); } .cred .list p { margin-top: 6px; overflow-wrap: anywhere; }
 </style>

@@ -15,7 +15,7 @@ addEventListener('click', (e) => {
 addEventListener('pageshow', (e) => { if (e.persisted) setTimeout(() => document.querySelectorAll<HTMLElement>('a[data-id] img[style*="view-transition-name"]').forEach((x) => (x.style.viewTransitionName = '')), 700); });
 
 // a transition the browser skips (a quick second tap, a redirect) is not an error
-for (const t of ['pageswap', 'pagereveal']) addEventListener(t, (e) => { const v = (e as any).viewTransition; v?.ready?.catch(() => {}); v?.finished?.catch(() => {}); });
+for (const t of ['pageswap', 'pagereveal']) addEventListener(t, (e) => { const v = (e as any).viewTransition; v?.ready?.catch(() => {}); v?.finished?.catch(() => {}); v?.updateCallbackDone?.catch(() => {}); });
 
 /* ---- search */
 type Row = [string, string, string, string, string, number, number];
