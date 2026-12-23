@@ -38,6 +38,8 @@ for(const label of ['Full Gable','Aligned Mullions','Hold to compare','Turn all 
 assert(!list(garden).includes('Doors open')&&!list(garden).includes('Winter Garden version'));
 {const on=renderToStaticMarkup(createElement(plans.default,{value:rowToggled(off,rows[0]),highlight:'oakCorner',ready:true,onChange(){},onHighlight(){},onCompare(){}}));
  assert(/plan-look" aria-pressed="true"/.test(on),'the highlighted plan shows as such');}
+// Every plan is a button with a picture, as in Light.
+assert.equal(list(off).match(/class="plan-row"><button[^>]*><svg/g).length,rows.length,'a picture on each plan');
 // Only the Highlight button moves the view, and the way out of a cutaway is always on screen.
 {const page=fs.readFileSync('components/studio/model/house-model.tsx','utf8');
  assert(page.includes('<RenovationControls value={changes} onChange={setChanges} highlight={highlight?.id}'),'switching a plan leaves the view alone');
