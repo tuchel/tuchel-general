@@ -11,9 +11,9 @@
     "fetch": "node ../scripts/fetch-media.mjs && node ../scripts/fetch-occurrences.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/anybody": "^5.3.1",
-    "@fontsource-variable/instrument-sans": "^5.3.1",
-    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource-variable/alegreya": "^5.3.1",
+    "@fontsource/fondamento": "^5.3.1",
+    "@fontsource/la-belle-aurore": "^5.3.1",
     "astro": "^7.4.14"
   },
   "devDependencies": {
