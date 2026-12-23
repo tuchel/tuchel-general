@@ -109,8 +109,6 @@ export type MoreActions={
  air:AirState;heavy:boolean;
  /** `limit`: the largest PNG within that many bytes. */
  onSave:(limit?:number)=>void;onBreeze:(on:boolean)=>void;onSound:(on:boolean)=>void;onAbout:()=>void;
- /** Whether the neighbors' buildings are shown. */
- neighbors:boolean;onNeighbors:(on:boolean)=>void;
  /** Whether the two figures wander the house and grounds (Sims Mode). */
  sims:boolean;onSims:(on:boolean)=>void;
  /** Whether the map in the corner is shown. */
@@ -141,7 +139,6 @@ export function MorePanel(p:MoreActions){
   {study('Inspection','Findings and photographs',p.onInspect)}
   <h3>Settings</h3>
   <Switch on={p.map} label="Map" note="Where you are in the house, garden and park" onChange={p.onMap}/>
-  <Switch on={p.neighbors} label="Neighbors’ houses" onChange={p.onNeighbors}/>
   {realistic&&<Switch on={p.air.breeze} label="Breeze" onChange={p.onBreeze}/>}
   {p.onSmooth&&<Switch on={!!p.smooth} label="Smooth motion" note="Softer while turning, sharp at rest" onChange={p.onSmooth}/>}
   <div className="model-label"><span>Picture quality</span></div>

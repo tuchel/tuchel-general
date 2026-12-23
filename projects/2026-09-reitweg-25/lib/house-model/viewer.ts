@@ -310,10 +310,10 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const probes=realistic&&tier.roomProbes&&nodes?createRoomProbes(renderer,scene,[model.root],()=>batches.meshes.filter(b=>{for(let a:T.Object3D|null=b;a;a=a.parent)if(!a.visible)return false;return true;}),
   lens=>{treesAway=true;drawTrees(scene,[lens],2/ROOM_PROBES.size,lens);},nodes):undefined;
  let live:ReturnType<typeof createLiveTrace>|undefined=undefined;
- // The neighbors' buildings (neighbors.ts), built the first time they are shown; with the setting, outside only. No. 27's
- // garden is part of the setting and always there; its houses stand to match it (neighbor-lot.ts).
- let neighbors:T.Group|undefined,neighborsOn=false;
- const showNeighbors=()=>{if(neighbors)neighbors.visible=neighborsOn&&level==='exterior';};
+ // The neighbors' buildings (neighbors.ts), outside only. No. 27's garden is part of the setting; its houses stand to
+ // match it (neighbor-lot.ts).
+ const neighbors=setting?neighborLotHouses():new T.Group();if(textures)finishSurfaces(neighbors,textures,waterTime,tier.weathered,tier.relief);
+ {const floor=(x:number)=>stage.position.y+terrain(x);neighbors.add(setting?neighborVillage(floor,[21,23]):neighborHouses(floor));}scene.add(neighbors);
  // Sims Mode (sims.ts): the two figures, loaded the first time it is turned on and set off on their routines from the
  // start each time. The basement view leaves them out; the ground-floor cutaway, whichever of them is upstairs.
  let sims:{group:T.Group;routines:ReturnType<typeof createRoutines>;figures:Awaited<ReturnType<typeof loadSims>>['figures']}|undefined,simsOn=false,simsLoading=false;
@@ -408,7 +408,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   snow.cover(snowCovers(renovations));
   {const covers=snowCovers(renovations);drifts?.build((x,z)=>!model.footprints.indoors(x,z)&&!(renovations.kitchen&&insideEntrancePolygon(x,z,winterGardenOutline))&&!underCover(covers,x,.5,z));}
   if(lighting&&!settling&&snowNow()!==snow.amount)relight();showSlabs();drifts?.show(snow.amount);
-  displayWorld();stage.visible=level!=='basement';showCountry();showNeighbors();showSims();renderer.shadowMap.needsUpdate=true;
+  displayWorld();stage.visible=level!=='basement';showCountry();neighbors.visible=level==='exterior';showSims();renderer.shadowMap.needsUpdate=true;
   if(bake)bake.outdoors=level==='exterior';
   bake?.request();bounce?.request();probes?.request();live?.invalidate();invalidate();
  };
@@ -592,7 +592,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   const rect=canvas.getBoundingClientRect(),ray=new T.Raycaster();
   ray.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);
   const hit=ray.intersectObjects(pickables,false).find(h=>{for(let o:T.Object3D|null=h.object;o;o=o.parent)if(!o.visible)return false;return true;});
-  const found=spots.pick(ray.ray,neighbors?.visible?neighbors.children:[]),region=hit?.object.userData.region as Region|undefined;
+  const found=spots.pick(ray.ray,neighbors.visible?neighbors.children:[]),region=hit?.object.userData.region as Region|undefined;
   showSpot(found);
   // A click on open ground asks for a walk; the house's parts name themselves as well.
   if(region&&!(found&&region==='grounds'))options.onSelect(region);
@@ -1094,15 +1094,6 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   },
   /** Clouds and their shadows on or off (Extreme); room reflections and the traced image follow the re-baked sky. */
   setClouds:(on:boolean)=>{if(!lighting?.setClouds(on))return;settleClouds();changed();},
-  /** The neighbors' buildings on or off; their shadows and the traced image follow. */
-  setNeighbors:(on:boolean)=>{
-   if(on===neighborsOn)return;neighborsOn=on;
-   if(on&&!neighbors){
-    neighbors=setting?neighborLotHouses():new T.Group();if(textures)finishSurfaces(neighbors,textures,waterTime,tier.weathered,tier.relief);
-    const floor=(x:number)=>stage.position.y+terrain(x);neighbors.add(setting?neighborVillage(floor,[21,23]):neighborHouses(floor));scene.add(neighbors);clouds?.shade([neighbors]);snowSurfaces([neighbors]);
-   }
-   showNeighbors();renderer.shadowMap.needsUpdate=true;live?.invalidate();changed();
-  },
   /** Sims Mode on or off: the two figures go about their routines in the house and garden, from the start (sims.ts). */
   setSims:(on:boolean)=>{
    simsOn=on;if(on)sims?.routines.restart();showSims();changed();
