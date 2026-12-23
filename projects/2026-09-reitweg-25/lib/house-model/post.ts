@@ -122,6 +122,9 @@ export type Post={
  keepDepth(on:boolean):void;
  /** The scene's depth as last drawn. */
  readonly depth:T.Texture|null;
+ /** Something small moved in a resting view (the fire): its average goes on, counted as `most` frames at the most, so the
+  * new frames weigh enough to show the motion and the rest of the picture stays smooth. */
+ ease(most:number):void;
  reset():void;dispose():void;
 };
 /** How many frames of a resting view are drawn with the preset's samples. By then the average of shifted frames smooths
@@ -217,6 +220,7 @@ export function createPost(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camer
   },
   /** In metres from the camera (keepDepth). */
   get depth(){return depth?.enabled?depth.target.texture:null;},
+  ease:most=>{accumulate.frames=Math.min(accumulate.frames,most);},
   reset:()=>{accumulate.frames=0;},
   dispose:()=>{for(const p of composer.passes)(p as Pass&{dispose?:()=>void}).dispose?.();composer.dispose();target.dispose();},
  };

@@ -146,6 +146,8 @@ export function bakeSunBounce(occluders:T.Mesh[],receivers:T.Object3D[],sun:T.Di
   /** Starts a fresh bake after the current one; call when the sun or the shown geometry changes. */
   request:()=>{pending=true;},
   get baking(){return pending||busy;},
+  /** Lights by the bounce what is not part of the house (a season's dressing). */
+  receive,
   /** Meshes that arrive after the house (the garage's cars): lit by the bounced light and part of what it bounces off.
    * The workers start again with them, and a fresh bake follows. */
   add:(meshes:T.Mesh[],lit:T.Object3D[])=>{

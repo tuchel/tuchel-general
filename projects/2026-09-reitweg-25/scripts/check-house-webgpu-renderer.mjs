@@ -82,7 +82,7 @@ assert(/const shade=options\.ao&&gpu\.ao\?gpu\.ao\(texture\(depthOf\),null,camer
 assert(/radius\.value=\.7;[^\n]*distanceExponent\.value=1\.6;[^\n]*thickness\.value=1\.4;[^\n]*samples\.value=12;/.test(chain)&&/occlusion\.value=g\.occlusion;/.test(chain));
 assert(/\(refining&&shaded\?shaded:blend\)\.render\(renderer\);/.test(chain));
 // The night sky's stars and moon are drawn with the sky there too, using the shared catalog and the same lunar disc.
-assert(viewer.includes("import('./night-sky')")&&viewer.includes("scene.add(stars.group)"),'shared catalog on both renderers');
+assert(viewer.includes("import('./night-sky')")&&viewer.includes('arrive(stars.group)')&&/const arrive=\(group:T\.Group\)=>\{group\.visible=false;scene\.add\(group\);\}/.test(viewer),'shared catalog on both renderers');
 assert(/if\(!env\)\{[\s\S]*?uniform\(moon\.value\)[\s\S]*?\.greaterThan\(\.999\)/.test(lighting));
 // three refreshes an object's values each frame only when its material holds a node. A plain-coloured material whose
 // light is changed holds none of its own, so it is given its colour as one: otherwise it never learns a bake finished.
@@ -159,7 +159,7 @@ assert(/new T\.RenderTarget\(size,size,\{type:T\.HalfFloatType,depthBuffer:false
 assert(roomCode.split('maps3.depth(').length===2&&/If\(index\.greaterThanEqual\(0\),\(\)=>\{/.test(roomCode),'one room look-up');
 // The rooms' boxes and whether the camera stands in one are the same for every material: one set of uniforms for all,
 // in the group that is bound once a render, not one set per material.
-assert(/const \{low,high,middle,ready,active,maps3,oct\}=shared\?\?=/.test(roomCode)&&/active:uniform\(0\)\.setGroup\(renderGroup\)\.onRenderUpdate\(/.test(roomCode),'room uniforms shared');
+assert(/const \{low,high,middle,ready,kept,active,maps3,oct\}=shared\?\?=/.test(roomCode)&&/active:uniform\(0\)\.setGroup\(renderGroup\)\.onRenderUpdate\(/.test(roomCode),'room uniforms shared');
 assert(/export function softShadowFilter\(tsl:any\)/.test(softCode)&&/builder\.material\.userData\?\.plainShadow/.test(softCode)&&/if\(gpu&&options\.soft\)\(sun\.shadow as unknown as \{filterNode:unknown\}\)\.filterNode=softShadowFilter\(gpu\.tsl\);/.test(lighting));
 // Every tap reads the one map node through a function (a node per tap is updated per object, and cost a frame half
 // its script time), and the shadow's radius and size are one pair of uniforms for all materials.
