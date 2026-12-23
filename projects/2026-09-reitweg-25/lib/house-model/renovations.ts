@@ -10,7 +10,8 @@ import {buildFrontGarage} from './front-garage';
 import {loungeChair} from './lounge-chair';
 import {passable} from './walk';
 import {grain} from './static-batch';
-import {oakDoors,renovationState,type OakDoor,type RenovationId,type RenovationState} from './renovation-data';
+import {moves} from './moving-parts';
+import {oakDoors,renovationState,type RenovationId,type RenovationState} from './renovation-data';
 
 // Register the permit inset to the original ground plan with ONE uniform scale.
 // The northwest pier (310,275) maps to (794,182); kitchen south wall to z465.
@@ -38,11 +39,6 @@ const eased=(t:number)=>t<=0?0:t>=1?1:t*t*t*(t*(6*t-15)+10);
 /** Where a leaf stands that waits at `rest` until the leading one, at `lead`, takes it along; the catch is softened over the
  * last 25 cm between them. */
 const gathered=(lead:number,rest:number)=>{const h=Math.max(.25-Math.abs(lead-rest),0);return Math.max(lead,rest)+h*h;};
-/** Tells moving-parts.ts how a face's doors travel: `pose` sets the loose leaves, and `dot` with them, from shut (0) to open (1). */
-const moves=(door:{key:OakDoor;closed:T.Group;open:T.Group;fixed:T.Group;leaves:T.Group},seconds:number,dot:T.Vector3,pose:(t:number)=>void)=>{
- door.leaves.visible=false;pose(0);
- door.leaves.userData.moving={key:door.key,seconds,dot,targets:[door.closed.name,door.open.name,door.fixed.name],pose};
-};
 export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,material:Material,slate:T.Material){
  const groups={} as Record<RenovationId,T.Group>;
  for(const id of Object.keys(renovationState()) as RenovationId[]){const g=new T.Group();g.name='renovation-'+id;g.visible=false;(id==='front'||id==='garage'?site:ground).add(g);groups[id]=g;}
@@ -232,7 +228,7 @@ export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,mater
    }
    for(const [mat,list] of parts){
     const o=new T.Mesh(mergeGeometries(list),mat);list.forEach(g=>g.dispose());
-    o.castShadow=mat!==clear;o.receiveShadow=true;o.userData.dynamic=o.userData.skipPhotographic=true;leaf.add(o);
+    o.castShadow=mat!==clear;o.receiveShadow=true;leaf.add(o);
    }
    return leaf;
   };
@@ -257,12 +253,12 @@ export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,mater
    leaves.position.set(WG_WEST,FLOOR,WG_NORTH);leaves.rotation.y=turn;
    for(let i=0;i<3;i++){const leaf=loose(step,room,i===0);leaf.position.z=room*(.033+i*.065);leaves.add(leaf);}
    // The first leaf is drawn along and takes each of the others with it as it reaches them, to the fixed one at the end.
-   const dot=new T.Vector3(0,1.15,room*.1);
-   moves(doors,2.6,dot,t=>{
+   // The dot floats on the middle of the first leaf, clear of the corner post, and on the stack once open.
+   const middle=(i:number)=>[x(i),1.15,room*.1] as const;
+   moves(leaves,{key:doors.key,seconds:2.6,dot:[middle(0),middle(3)],labels:['Open the glass doors','Close the glass doors'],targets:[doors.closed,doors.open,doors.fixed].map(g=>g.name),pose:t=>{
     const lead=x(0)+3*step*eased(t);
     leaves.children.forEach((leaf,i)=>{leaf.position.x=i?gathered(lead,x(i)):lead;});
-    dot.x=lead-step/2+.026;
-   });
+   }});
   }
   // Fixed east return and south sidelight, with the 1 m door swinging
   // outward on the house-side hinge as in Layout 2.
@@ -276,10 +272,10 @@ export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,mater
    const hinge=place(parent,WG_WEST+3.22,WG_SOUTH-.04,parent===southDoor.open?Math.PI/2:0,FLOOR);
    sash(place(hinge,-.5,0,0,0),1,-1,true);
   }
-  {const {leaves}=southDoor,leaf=loose(1,-1,true),dot=new T.Vector3();
+  {const {leaves}=southDoor,leaf=loose(1,-1,true);
    leaves.position.set(WG_WEST+3.22,FLOOR,WG_SOUTH-.04);leaf.position.x=-.5;
    const hinge=new T.Group();hinge.add(leaf);leaves.add(hinge);
-   moves(southDoor,1.4,dot,t=>{const a=Math.PI/2*eased(t);hinge.rotation.y=a;dot.set(-.97*Math.cos(a),1.15,.97*Math.sin(a));});}
+   moves(leaves,{key:southDoor.key,seconds:1.4,dot:[[-.97,1.15,0],[0,1.15,.97]],labels:['Open the garden door','Close the garden door'],targets:[southDoor.closed,southDoor.open].map(g=>g.name),pose:t=>{hinge.rotation.y=Math.PI/2*eased(t);}});}
  }
  // Winter Garden · Zinc Roof: the main roof's west slope carries on over the west arm on one unbroken line from its eave
  // (x -6.55, 2.95 m), flattened to 10° there, in dark standing-seam zinc; the north arm takes the same pitch off the north

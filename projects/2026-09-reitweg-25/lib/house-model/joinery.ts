@@ -40,7 +40,10 @@ function locations(changes:Partial<RenovationState>):Record<string,Spec>{
    location:'West eave · beyond the bathtub',check:'Keep the pull-out path south of the tub. Verify splash limits, electrical protection, roof window access and a trapped local waste before placing any live equipment.',way:[[-5.04,3.29,-1.31],W],localDrain:true},
   northBath:{...bay([.955,5.22,-2.75],0,1310,470,510),
    location:'Gallery side · over shared bathroom',check:'Service above the door. Provide separate bathroom grilles, acoustic separation and independent extraction. Verify the lintel.',way:[[3.16,5.39,-3],E],localDrain:true},
-  study:{...bay(guest(-1.25,3.10,-4.26),wing+east,2060,450,560),hand:-1,
+  // With the Guest Office the daybed is gone: the unit is the base of the dining bench under the slope.
+  study:changes.guestOffice?{...bay(guest(-2.14,3.10,-4.26),wing+east,2060,450,560),hand:-1,
+   location:'Dining bench · base',check:'Lift-off seat cushions give access. Keep feet and bags off the grille. Check the garage fire separation, door tracks and frost risk.',
+   way:[guest(-2.35,2.49,-3.45),guest(-1.46,2.49,-3.2),guest(-1.46,2.49,1.25),guest(-2.74,2.49,1.25),guest(-2.74,2.49,2.86)]}:{...bay(guest(-1.25,3.10,-4.26),wing+east,2060,450,560),hand:-1,
    location:'Daybed · south drawer fronts',check:'Keep the mattress and braces. Drop at the south end, below the stair edge. Check the garage fire separation, door tracks and frost risk.',
    way:[guest(-1.46,2.49,-3.45),guest(-1.46,2.49,1.25),guest(-2.74,2.49,1.25),guest(-2.74,2.49,2.86)]},
   landing:{...bay(guest(.53,4.86,.35),wing+west,1240,420,560),hand:1,

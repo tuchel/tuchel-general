@@ -21,7 +21,7 @@ export const places:Record<Place,{label:string;short:string;position:[number,num
  kid1:{label:"The first children's room",short:"Kid's room 1",position:upper(996,312,4.72),target:upper(940,180,4.3),caption:'Standing height · toward the north gable window'},
  kid2:{label:"The second children's room",short:"Kid's room 2",position:upper(1150,312,4.72),target:upper(1190,190,4.3),caption:'Standing height · toward the north gable window'},
  gallery:{label:'The gallery',short:'Gallery',position:upper(1133,438,4.72),target:upper(1013,566,3.6),caption:'Standing height · across the open hall to the stair'},
- guestStudy:{label:'The guest study',short:'Guest study',position:upper(318,755,4.75),target:upper(283,584,4.3),caption:'Guest wing · standing height · looking north'},
+ guestStudy:{label:'The guest study',short:'Guest study',position:upper(314.5,773.5,4.75),target:upper(334.8,595.6,4.15),caption:'Guest wing · standing height · looking north'},
  kitchenette:{label:'The guest kitchenette',short:'Kitchenette',position:upper(292,927,4.75),target:upper(300,798,4.3),caption:'Guest wing · standing height · looking north'},
 };
 /** The Breeze and Sound switches, and a word when sound cannot start. */

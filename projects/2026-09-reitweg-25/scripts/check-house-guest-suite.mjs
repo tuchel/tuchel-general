@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import * as T from 'three';
 import {build} from 'esbuild';
 // The guest wing's upper floor as photographed: its roof frame stands under the west slope, not under the ridge.
-await build({entryPoints:['lib/house-model/build-model.ts','lib/house-model/renovation-data.ts','lib/house-model/site-data.ts'],outdir:'tmp/guest-suite-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'error'});
+await build({entryPoints:['lib/house-model/build-model.ts','lib/house-model/renovation-data.ts','lib/house-model/site-data.ts','lib/house-model/guest-office.ts'],outdir:'tmp/guest-suite-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'error'});
 const {buildHouseModel}=await import('../tmp/guest-suite-check/build-model.mjs');
 const {renovationState}=await import('../tmp/guest-suite-check/renovation-data.mjs');
 const {GUEST_FRAME}=await import('../tmp/guest-suite-check/site-data.mjs');
@@ -34,6 +34,26 @@ console.log(`Passed: the guest wing's roof frame stands ${GUEST_FRAME.offset} m 
  model.setLevel('ground');assert(!visible(basin)&&!visible(moved),'neither shows on the ground floor');
  for(const o of [basin,moved])assert(model.toggled.includes(o),'each toggles with the option, outside the batched states');
  console.log('Passed: Guest Suite Updates swaps the bedroom washbasin for one in the shower room, in the whole-house and upper-floor views.');}
+
+// Guest Office: the study's furniture goes and the new comes; the sofa is either closed or open; every piece keeps under
+// the slope, clear of the roof's posts and struts, out of the door's swing, and the bed leaves a way past the desk.
+{const {GUEST_OFFICE:O}=await import('../tmp/guest-suite-check/guest-office.mjs'),{offeredState}=await import('../tmp/guest-suite-check/renovation-data.mjs');
+ const visible=name=>{let o=root.getObjectByName(name);assert(o,name+' exists');for(;o;o=o.parent)if(!o.visible)return false;return true;};
+ const old=['guest-study-daybed-against-wall','guest-study-desk','guest-study-rug'],fresh=['guest-office-desk','guest-office-cupboards','guest-office-dining','guest-office-sofa-frame'];
+ for(const level of ['exterior','upper'])for(const [ids,office,open] of [[[],false,false],[['guestOffice'],true,false],[['guestOfficeBed'],true,true]]){
+  model.setLevel(level);model.setRenovations(offeredState(ids));
+  for(const name of old)assert.equal(visible(name),!office,`${level} ${ids}: ${name}`);for(const name of fresh)assert.equal(visible(name),office,`${level} ${ids}: ${name}`);
+  assert.equal(visible('guest-office-sofa-closed'),office&&!open);assert.equal(visible('guest-office-bed-open'),office&&open);}
+ model.setLevel('exterior');root.updateMatrixWorld(true);const frame=[];roof.traverse(o=>{if(['guest-post','guest-strut'].includes(o.name))frame.push(o);});
+ const toRoof=roof.matrixWorld.clone().invert(),point=new T.Vector3(),half=(o,p)=>{const q=o.worldToLocal(p.clone());return Math.max(Math.abs(q.x),Math.abs(q.y),Math.abs(q.z));};
+ let pieces=0;root.getObjectByName('guest-office').traverse(o=>{if(!o.isMesh)return;pieces++;o.geometry.computeBoundingBox();const {min,max}=o.geometry.boundingBox;
+  for(const a of [0,.25,.5,.75,1])for(const b of [0,.5,1])for(const c of [0,.25,.5,.75,1]){point.set(min.x+(max.x-min.x)*a,min.y+(max.y-min.y)*b,min.z+(max.z-min.z)*c);o.localToWorld(point);
+   for(const f of frame)assert(half(f,point)>.5,`${o.parent.name} stands clear of ${f.name}`);
+   const p=point.clone().applyMatrix4(toRoof),y=p.y-3.1;assert(y<3.325-.73*Math.abs(p.x)+.01,`${o.parent.name} under the slope at ${p.toArray().map(v=>v.toFixed(2))}`);
+   assert(p.x>-3.215&&p.x<1.395&&p.z>-8.95&&p.z<-2.76,`${o.parent.name} inside the room at ${p.toArray().map(v=>v.toFixed(2))}`);
+   assert(!(p.x>-.78&&p.x<.1&&p.z>-3.6),`${o.parent.name} out of the door's swing`);}});
+ const gap=O.east-O.desk.depth-(O.sofa.back+O.sofa.open);assert(gap>1,`a way past the open bed (${gap.toFixed(2)} m)`);
+ console.log(`Passed: Guest Office swaps the study's furniture for ${pieces} parts clear of the roof frame, the slope and the door; ${gap.toFixed(2)} m between the open bed and the desk.`);}
 
 // The gallery kitchenette stands in the corner: its worktop meets the east wall along its length and the bedroom wall at its end.
 {const counter=root.getObjectByName('guest-gallery-kitchenette');assert(counter,'the kitchenette exists');

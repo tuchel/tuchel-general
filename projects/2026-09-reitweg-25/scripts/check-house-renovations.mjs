@@ -10,8 +10,8 @@ const {renovations,renovationState,offered,offeredState}=await import('../tmp/re
 // The panel offers several renovations (two of them master windows, one at a time) for now, with the Oak Corner as the only
 // Winter Garden; the other Winter Gardens, terrace dining, fireside lounge, arrival wall (superseded by the front garage) and
 // solar stay in the model, set aside: off with "All on" and when a link names them.
-assert.deepEqual(offered.map(r=>r.id),['oakCorner','east','masterWindows','alignedGable','nookWindow','nook','garage','skylights','guestSuite','guestOpen','reformer','fourPoster','artWall'],'offered renovations');
-assert.deepEqual(offered.map(r=>r.title),['Winter Garden · Oak Corner','Lower East Façade Glass','Master Bedroom & Bath Windows','Master Windows · Aligned Mullions','Office Nook Window Expansion','Layout Updates','Front Garage','Guest Wing Skylights','Guest Suite Updates','Open Yoga & Wellness Rooms','Pilates Reformer','Four-Poster Bed','Entrance Art Wall'],'short names in the Changes panel');
+assert.deepEqual(offered.map(r=>r.id),['oakCorner','east','masterWindows','alignedGable','nookWindow','nook','garage','skylights','guestSuite','guestOffice','guestOfficeBed','guestOpen','reformer','fourPoster','artWall'],'offered renovations');
+assert.deepEqual(offered.map(r=>r.title),['Winter Garden · Oak Corner','Lower East Façade Glass','Master Bedroom & Bath Windows','Master Windows · Aligned Mullions','Office Nook Window Expansion','Layout Updates','Front Garage','Guest Wing Skylights','Guest Suite Updates','Guest Office','Guest Office · Bed Open','Open Yoga & Wellness Rooms','Pilates Reformer','Four-Poster Bed','Entrance Art Wall'],'short names in the Changes panel');
 for(const id of ['wideGlass','terrace','courtyard','front','solar','catslide'])assert.equal(offeredState()[id],false,`${id} stays off with All on`);
 {const old=offeredState(['kitchen','wideGlass']);assert(!old.kitchen&&!old.wideGlass,'a link to a Winter Garden set aside shows the house without one');
  const oak=offeredState(['oakCorner']);assert(oak.kitchen&&oak.oakCorner,'an Oak Corner link brings its base');assert(offeredState().oakCorner,'All on has the Oak Corner');
@@ -98,7 +98,7 @@ const before=snapshot();
   model.setLevel('ground');assert.equal(seen('oak-roof-slope').length,0);assert.equal(seen('oak-table').length,1);
  }
  // The loose leaves that show while a face's doors travel start where the shut ones stand and end where the open ones do,
- // move one way only, never past the ends, and take their dot along. Each face opens by itself.
+ // move one way only, never past the ends, and their dot rests on them at both. Each face opens by itself.
  model.setLevel('exterior',offeredState(['oakCorner']));
  const moving=[];model.root.traverse(o=>{if(o.userData.moving)moving.push(o);});
  const parts=moving.filter(o=>o.userData.moving.key.startsWith('oak'));
@@ -108,13 +108,13 @@ const before=snapshot();
  for(const o of parts){
   const {key,seconds,dot,targets,pose}=o.userData.moving,[shut,open]=targets.map(name=>model.root.getObjectByName(name));
   assert(!o.visible&&seconds>1&&seconds<4);o.traverse(m=>{if(m.isMesh)assert(m.userData.dynamic&&m.userData.skipPhotographic);});
-  assert.equal(targets.length,3);for(const name of targets)assert(model.root.getObjectByName(name),name);
-  pose(0);same(box(o),box(shut),key+' shut');const from=dot.clone();
+  for(const name of targets)assert(model.root.getObjectByName(name),name);
+  pose(0);same(box(o),box(shut),key+' shut');const near=(at,b)=>{const v=o.localToWorld(new T.Vector3(...at)).toArray();v.forEach((c,i)=>assert(c>b[i]-.12&&c<b[i+3]+.12,key+' dot'));};near(dot[0],box(shut));
   const leaves=[];o.traverse(m=>{if(m.isMesh)leaves.push(m);});
   const limit=[box(shut),box(open)],lo=[0,1,2].map(i=>Math.min(limit[0][i],limit[1][i])-.04),hi=[3,4,5].map(i=>Math.max(limit[0][i],limit[1][i])+.04);
-  let last=0;for(let k=1;k<=60;k++){pose(k/60);const b=box(o),gone=dot.distanceTo(from);
+  const travel=leaves[0].parent,where=()=>travel.localToWorld(new T.Vector3(-.4,0,0)),from=where();let last=0;for(let k=1;k<=60;k++){pose(k/60);const b=box(o),gone=where().distanceTo(from);
    assert(gone>=last-1e-6,key+' goes one way');last=gone;for(let i=0;i<3;i++)assert(b[i]>lo[i]&&b[i+3]<hi[i],key+' stays in its opening');}
-  same(box(o),box(open),key+' open');assert(dot.distanceTo(from)>.9);pose(0);
+  same(box(o),box(open),key+' open');near(dot[1],box(open));assert(last>.5);pose(0);
   model.setRenovations({...offeredState(['oakCorner']),[key]:true});
   for(const p of parts){const [a,b]=p.userData.moving.targets.map(name=>model.root.getObjectByName(name).visible);assert.deepEqual([a,b],p===o?[false,true]:[true,false],`${key} opens by itself`);}
  }
