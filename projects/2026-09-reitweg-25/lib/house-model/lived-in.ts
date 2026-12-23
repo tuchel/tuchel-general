@@ -67,5 +67,9 @@ export function dressHouse(root:T.Object3D,material:Material){
  // A lamp and a book by each bed: the bedside tables stand 0.42 m up, 0.42 m clear of the mattress, toward its head.
  for(const [name,width,sides] of [['garden-bedroom-bed',1.85,[-1,1]],['northwest-bed-against-divider',1.6,[1]],['guest-bedroom-bed-under-skylights',1.8,[-1,1]]] as const)
   on(name,g=>{for(const side of sides){const x=side*(width/2+.42);lamp(g,x-side*.03,.42,-.78,.4);if(side>0)stack(g,x-.02,.42,-.62,2,.17,.5);else mug(g,x+.04,.42,-.6);}});
+ // The refitted office's pieces are in the wing's own frame, metres.
+ on('guest-office-desk',g=>{const y=.75;lamp(g,1.1,y,-7.85,.44,m.black);mug(g,.95,y,-7.35);stack(g,1.12,y,-5.6,3,.28,1.4);box(g,.92,y,-6,.21,.006,.3,m.paper,.12);});
+ on('guest-office-dining',g=>{bowl(g,-1.85,.75,-4.25,.15,m.stoneware);candle(g,-1.85,.75,-4.62,.18);});
+ on('guest-office-ledge',g=>{lamp(g,-2.42,.485,-6.2,.42);stack(g,-2.98,.85,-3.3,3,.22,.3);});
  on('guest-study-desk',g=>{const y=.75;lamp(g,.12,y,.95,.44,m.black);mug(g,-.12,y,.35);box(g,.02,y,.1,.21,.006,.3,m.paper,.12);box(g,.05,y+.006,.08,.21,.004,.3,m.paper,-.2);});
 }
