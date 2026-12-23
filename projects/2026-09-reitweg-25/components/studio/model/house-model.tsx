@@ -307,6 +307,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   if(id==='guestSuite'){chooseView('guest');return;}
   // The office is seen standing in it, from beside its door.
   if(id==='guestOffice'||id==='guestOfficeBed'){chooseView('guestStudy');return;}
+  if(id==='guestTable'){chooseView('kitchenette');return;}
   // The reformer is seen standing in the yoga room.
   if(id==='reformer'){chooseView('yoga');return;}
   // The four-poster is seen standing in the master bedroom.

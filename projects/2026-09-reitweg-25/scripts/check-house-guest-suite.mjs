@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import * as T from 'three';
 import {build} from 'esbuild';
 // The guest wing's upper floor as photographed: its roof frame stands under the west slope, not under the ridge.
-await build({entryPoints:['lib/house-model/build-model.ts','lib/house-model/renovation-data.ts','lib/house-model/site-data.ts','lib/house-model/guest-office.ts','lib/house-model/moving-parts.ts'],outdir:'tmp/guest-suite-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'error'});
+await build({entryPoints:['lib/house-model/build-model.ts','lib/house-model/renovation-data.ts','lib/house-model/site-data.ts','lib/house-model/guest-office.ts','lib/house-model/guest-kitchenette.ts','lib/house-model/moving-parts.ts'],outdir:'tmp/guest-suite-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'error'});
 const {buildHouseModel}=await import('../tmp/guest-suite-check/build-model.mjs');
 const {renovationState}=await import('../tmp/guest-suite-check/renovation-data.mjs');
 const {GUEST_FRAME}=await import('../tmp/guest-suite-check/site-data.mjs');
@@ -88,3 +88,21 @@ console.log(`Passed: the guest wing's roof frame stands ${GUEST_FRAME.offset} m 
  for(const x of [-1.95,-.9,.4,1.95]){const gap=reach([x,1.2,0],[x,1.2,1])-.325;assert(gap<.001&&gap>-.02,`the worktop meets the east wall (${(gap*100).toFixed(1)} cm)`);}
  for(const z of [-.3,.3])for(const [to,wall] of [[-1,'bedroom'],[1,'study']]){const gap=reach([0,1.2,z],[to,1.2,z])-2.038;assert(gap<.005&&gap>-.02,`the cabinets meet the ${wall}'s wall (${(gap*100).toFixed(1)} cm)`);}
  console.log('Passed: the gallery kitchenette runs from the study wall to the bedroom wall along the east wall.');}
+
+// Kitchenette Table: the bistro table and kilim go and the benches and table come; every piece stands on the gallery's
+// floor clear of the roof frame, the stair's rail and the counter, with 0.95 m or more to the counter and the bedroom wall.
+{const {GUEST_BOOTH:B}=await import('../tmp/guest-suite-check/guest-kitchenette.mjs'),{offeredState}=await import('../tmp/guest-suite-check/renovation-data.mjs');
+ const visible=name=>{let o=root.getObjectByName(name);assert(o,name+' exists');for(;o;o=o.parent)if(!o.visible)return false;return true;};
+ for(const level of ['exterior','upper'])for(const on of [false,true]){model.setLevel(level);model.setRenovations(offeredState(on?['guestTable']:[]));
+  for(const name of ['guest-gallery-bistro-table','guest-gallery-kilim'])assert.equal(visible(name),!on,`${level}: ${name}`);assert.equal(visible('guest-booth'),on,`${level}: guest-booth`);}
+ model.setLevel('exterior');root.updateMatrixWorld(true);const frame=[];roof.traverse(o=>{if(/^guest-(post|strut|purlin|tie-beam)$/.test(o.name))frame.push(o);});assert(frame.length>10);
+ const toRoof=roof.matrixWorld.clone().invert(),box=new T.Box3(),point=new T.Vector3(),q=new T.Vector3();
+ root.getObjectByName('guest-booth').traverse(o=>{if(!o.isMesh)return;o.geometry.computeBoundingBox();const {min,max}=o.geometry.boundingBox;
+  for(const a of [0,.25,.5,.75,1])for(const b of [0,.5,1])for(const c of [0,.5,1]){point.set(min.x+(max.x-min.x)*a,min.y+(max.y-min.y)*b,min.z+(max.z-min.z)*c);o.localToWorld(point);
+   for(const f of frame){q.copy(point);f.worldToLocal(q);assert(Math.max(Math.abs(q.x),Math.abs(q.y),Math.abs(q.z))>.5,`${o.parent.name} clear of ${f.name}`);}
+   box.expandByPoint(point.applyMatrix4(toRoof));}});
+ const counter=.745-box.max.x,south=1.435-box.max.z,post=box.min.z+1.43;
+ assert(box.min.y>3.09,'it stands on the floor');assert(box.min.x>-1.43,`clear of the rail (${box.min.x.toFixed(3)})`);assert(post>.2,`clear of the post (${post.toFixed(2)})`);
+ assert(counter>.95&&south>.95,`walkways (${counter.toFixed(2)}, ${south.toFixed(2)})`);
+ const knees=B.table.z[1]-B.table.z[0],seats=B.bench.south[0]-B.bench.north[1];assert(knees-seats>0&&seats>=.55,'the tabletop laps the seats, with room for knees between them');
+ console.log(`Passed: Kitchenette Table swaps the bistro table for two benches and a table for four, ${counter.toFixed(2)} m from the counter and ${south.toFixed(2)} m from the bedroom wall.`);}

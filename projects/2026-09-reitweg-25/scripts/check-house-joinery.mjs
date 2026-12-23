@@ -32,7 +32,7 @@ model.dispose();
 const clear=(label,box)=>{
  for(const t of timbers)assert.ok(!t.box.intersectsOBB(box),label+' hits '+t.name);
 };
-for(const [name,options] of Object.entries({base:{},oak:{kitchen:true,oakCorner:true},glass:{kitchen:true},expanded:{kitchen:true,oakCorner:true,masterWindows:true,east:true,skylights:true,guestSuite:true,guestOffice:true,nookWindow:true}})){
+for(const [name,options] of Object.entries({base:{},oak:{kitchen:true,oakCorner:true},glass:{kitchen:true},expanded:{kitchen:true,oakCorner:true,masterWindows:true,east:true,skylights:true,guestSuite:true,guestOffice:true,guestTable:true,nookWindow:true}})){
  const st=study(options),plan=fitOut(st,options);
  const {west,east,gallery,guestBath,landing,master,southBath,winter}=plan;
  assert.equal(Object.keys(plan).length,st.rooms.length);
