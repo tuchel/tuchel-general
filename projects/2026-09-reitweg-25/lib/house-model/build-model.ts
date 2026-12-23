@@ -57,6 +57,9 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  // Parts built here go into one group, an original replaced by `id` or (into `additions`) a part it adds.
  const capture=(id:RenovationId,parent:T.Group,build:()=>void,into=originals)=>{const start=parent.children.length;build();const objects=parent.children.slice(start);const group=new T.Group();group.name=(into===originals?'original-':'added-')+id;parent.add(group);for(const o of objects)group.add(o);(into[id]??=[]).push(group);};
  upper.position.x=UPPER_PLAN_X_OFFSET;basement.position.x=BASEMENT_PLAN_X_OFFSET;
+ // The basement is drawn in every view though its group is then hidden; the doors, whose batches hang from their own
+ // groups (static-batch.ts), stand in a group beside it that never is.
+ const cellarDoors=new T.Group();cellarDoors.name='basement-doors';cellarDoors.position.copy(basement.position);root.add(cellarDoors);
  // The groups that a door's leaves hang in (doors.ts); each has batches of its own.
  const leaves:T.Object3D[]=[],hang=hangDoors(leaves);
  const garden=buildGarden(realistic);site.add(garden.group);
@@ -226,7 +229,7 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
    if(o.kind==='garage')garageFaces.push(parts);
    else if(door&&o.door&&parts.length){
     // A plain glazed door has a slim frame of its own round the glass.
-    if(!o.kind){const y=.12+o.sill,h=o.head-o.sill;for(const [lo,hi] of [[o.from+.035,o.from+.08],[o.to-.08,o.to-.035]])leaf(trim(part(lo,hi,y,h,m.dark,.05)));for(const [yy,hh] of [[y+.045,.08],[y+h-.05,.05]])leaf(trim(part(o.from+.035,o.to-.035,yy,hh,m.dark,.05)));}
+    if(!o.kind){const y=.12+o.sill,h=o.head-o.sill;for(const [lo,hi] of [[o.from+.035,o.from+.065],[o.to-.065,o.to-.035]])leaf(trim(part(lo,hi,y,h,m.dark,.05)));for(const [yy,hh] of [[y+.045,.08],[y+h-.05,.05]])leaf(trim(part(o.from+.035,o.to-.035,yy,hh,m.dark,.05)));}
     hang.door(parent,o.door[0],{what:o.door[1],leaves:[o.hung?{parts,hinge:hinge(o.to-.035,.155),turn:turning(back,inward)}:{parts,hinge:hinge(o.from+.035,.155),turn:turning(along,inward)}]});}
    // A window bench: a timber board along the opening at the frame's foot, from the glass to just proud of the room's
    // wall face, and the outside sill beyond the glass.
@@ -273,7 +276,7 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  // A door indoors: what `build` adds to `floor`, hung at the plan's (x, z) and turned from one direction of the plan to
  // another. A leaf built first as it stands open turns shut.
  type Swing={build:()=>void;at:[number,number];from:[number,number];to:[number,number]};
- const indoor=(floor:T.Group,key:HouseDoor,what:string,swings:Swing[],drawnOpen=false,y?:number)=>hang.door(floor,key,{what,drawnOpen,y,leaves:swings.map(({build,at,from,to})=>{const start=floor.children.length;build();return {parts:floor.children.slice(start),hinge:p(...at),turn:turning(from,to)};})});
+ const indoor=(floor:T.Group,key:HouseDoor,what:string,swings:Swing[],drawnOpen=false,y?:number)=>hang.door(floor===basement?cellarDoors:floor,key,{what,drawnOpen,y,leaves:swings.map(({build,at,from,to})=>{const start=floor.children.length;build();return {parts:floor.children.slice(start),hinge:p(...at),turn:turning(from,to)};})});
  // Kitchen to hall: black steel glazed door, open against the Flur wall (CA9A8382).
  // Link to hall: a black steel glazed door hinged on the passage's south jamb, standing open into the hall (8D147C45).
  indoor(ground,'door-passage','hall door',[{build:()=>{glazedLeaf(808,647,843,647,2.25).name='hall-passage-door';},at:[808,647],from:[1,0],to:[0,-1]}],true);
@@ -927,7 +930,7 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  const setRenovations=(next:RenovationState)=>{active={...next};applyRenovations();};
  // One consistent natural-material palette across the original house and all proposals.
  for(const mat of materials)mat.color.set(mat.userData.timber);garden.setFinish('timber');lineMat.opacity=.2;
- const floorOf=(o:T.Object3D)=>{let at=o.parent;while(at&&at!==upper&&at!==basement)at=at.parent;return at;};
+ const floorOf=(o:T.Object3D)=>{let at=o.parent;while(at&&at!==upper&&at!==basement&&at!==cellarDoors)at=at.parent;return at===cellarDoors?basement:at;};
  const setLevel=(level:Level,changes?:RenovationState)=>{if(changes)active={...changes};currentLevel=level;if(setting)setting.visible=level==='exterior';ceilings.visible=level==='exterior'||level==='upper';slats.visible=level==='exterior'||level==='upper';site.visible=level!=='basement';trees.visible=level==='exterior';roofs.visible=level==='exterior'||level==='upper';for(const mat of roofMaterials){mat.clippingPlanes=level==='upper'?[sectionCut]:null;mat.clipShadows=true;}if(cutHeight)cutHeight.value=level==='upper'?sectionCut.constant:1e6;ground.visible=level!=='basement';upper.visible=level==='upper';upperSwaps.visible=level==='exterior'||level==='upper';basement.visible=level==='basement';for(const mesh of cutWalls){const h=mesh.userData.height as number,y=mesh.userData.base as number;const floor=floorOf(mesh),cap=floor===upper?4.12:floor===basement?-1:1.17;const full=level==='exterior'||(level==='upper'&&floor!==upper),shown=full?h:Math.max(0,Math.min(h,cap-y));mesh.visible=shown>0;mesh.scale.y=Math.max(.001,shown);mesh.position.y=y+shown/2;}applyRenovations();};
  const dispose=()=>{const gs=new Set<T.BufferGeometry>(),ms=new Set<T.Material>();root.traverse(o=>{if(o instanceof T.Mesh||o instanceof T.Line){gs.add(o.geometry);(Array.isArray(o.material)?o.material:[o.material]).forEach(a=>ms.add(a));}});gs.forEach(g=>g.dispose());ms.forEach(m=>{if(m instanceof T.MeshStandardMaterial){m.map?.dispose();m.emissiveMap?.dispose();}m.dispose();});};
  // Every floor × renovation combination, for static batching: state = floor*combinations + renovation bits.
