@@ -80,11 +80,11 @@ console.log(`Passed: the guest wing's roof frame stands ${GUEST_FRAME.offset} m 
  const aside=part.moving.aside(-1.2,-7.7);assert(aside&&aside[1]>-6.6);assert.equal(part.moving.aside(.3,-7.7),undefined);
  console.log(`Passed: a tap folds the sofa bed out in ${part.moving.seconds} s, clear of the roof frame and the slope, and back.`);}
 
-// The gallery kitchenette stands in the corner: its worktop meets the east wall along its length and the bedroom wall at its end.
+// The gallery kitchenette runs wall to wall: its worktop meets the east wall along its length, its ends the study's and the bedroom's walls.
 {const counter=root.getObjectByName('guest-gallery-kitchenette');assert(counter,'the kitchenette exists');
  const own=new Set();counter.traverse(o=>own.add(o));const solids=[];root.getObjectByName('upper-floor').traverse(o=>{if(o.isMesh&&!own.has(o))solids.push(o);});
- // Local axes: +z to the east wall, −x to the bedroom wall. From inside the counter to the wall's face, just above the worktop.
+ // Local axes: +z to the east wall, −x to the bedroom wall, +x to the study's. From inside the counter to the wall's face, just above the worktop.
  const reach=(from,to)=>{const a=counter.localToWorld(new T.Vector3(...from)),b=counter.localToWorld(new T.Vector3(...to)).sub(a).normalize();const hit=new T.Raycaster(a,b,0,3).intersectObjects(solids,false)[0];assert(hit,'a wall stands behind the counter');return hit.distance;};
- for(const x of [-1.3,0,1.3]){const gap=reach([x,1.2,0],[x,1.2,1])-.325;assert(gap<.001&&gap>-.02,`the worktop meets the east wall (${(gap*100).toFixed(1)} cm)`);}
- for(const z of [-.3,.3]){const gap=reach([0,1.2,z],[-1,1.2,z])-1.4;assert(gap<.005&&gap>-.01,`the cabinets meet the bedroom wall (${(gap*100).toFixed(1)} cm)`);}
- console.log('Passed: the gallery kitchenette meets the east wall and the bedroom wall.');}
+ for(const x of [-1.95,-.9,.4,1.95]){const gap=reach([x,1.2,0],[x,1.2,1])-.325;assert(gap<.001&&gap>-.02,`the worktop meets the east wall (${(gap*100).toFixed(1)} cm)`);}
+ for(const z of [-.3,.3])for(const [to,wall] of [[-1,'bedroom'],[1,'study']]){const gap=reach([0,1.2,z],[to,1.2,z])-2.038;assert(gap<.005&&gap>-.02,`the cabinets meet the ${wall}'s wall (${(gap*100).toFixed(1)} cm)`);}
+ console.log('Passed: the gallery kitchenette runs from the study wall to the bedroom wall along the east wall.');}
