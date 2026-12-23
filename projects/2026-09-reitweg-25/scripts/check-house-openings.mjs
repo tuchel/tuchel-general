@@ -69,14 +69,14 @@ glass('front door side light',...linkNorth,1.6,slab+1.2,courtyard);
 for(const t of [2,4.2,6.41])solid(`a glazing post at ${t} m along`,...linkNorth,t,slab+1.2,courtyard);
 glass('north glazing between posts',...linkNorth,2.6,slab+1.2,courtyard);
 solid('courtyard door head 2.3 m',...linkSouth,7.9,slab+2.45,courtyard);glass('courtyard door glass up to 2.2 m',...linkSouth,7.4,slab+2.2,courtyard);
-// Two-leaf lift-and-slide doors: the east bathroom and living-room doors, the guest wing's two courtyard doors and the
-// link's east bay. A fixed leaf outside and a sliding leaf on the room side meet at mid-width behind wide stiles; a lever
+// Two-leaf lift-and-slide doors: the east bathroom and living-room doors, and the guest wing's two courtyard
+// doors. A fixed leaf outside and a sliding leaf on the room side meet at mid-width behind wide stiles; a lever
 // on the sliding leaf, inside. The link's other bays are fixed glass between posts, without a centre bar. The bedroom's
 // garden door is a pair of black steel glazed doors opening outward: two leaves in one plane, a mid-rail at handle height
 // and a lever on both faces.
 {const leaves=[],handles=[];root.traverse(o=>{if(/^lift-slide-(fixed|leaf)$/.test(o.name))leaves.push(o);if(o.name==='lift-slide-handle')handles.push(o);});
  const guestCourt=[p(367,671),p(316,1228)];
- for(const [what,[a,b],from,to,inside,slides] of [['bathroom door',east,6.45,8.95,main],['living-room door',east,15,17.45,main],['yoga room door',guestCourt,4.45,7.15,guest],['wellness room door',guestCourt,10.1,12.9,guest],['link east bay',linkNorth,6.41,8.7,courtyard,'to'],['link courtyard door',linkSouth,6.9,8.9,courtyard]]){
+ for(const [what,[a,b],from,to,inside] of [['bathroom door',east,6.45,8.95,main],['living-room door',east,15,17.45,main],['yoga room door',guestCourt,4.45,7.15,guest],['wellness room door',guestCourt,10.1,12.9,guest]]){
   const mid=(from+to)/2,len=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/len,uz=(b[1]-a[1])/len;
   // Along the wall (t) and into the room (depth) from the wall line.
   let nx=-uz,nz=ux;{const mx=a[0]+ux*mid,mz=a[1]+uz*mid;if(nx*(inside[0]-mx)+nz*(inside[1]-mz)<0){nx=-nx;nz=-nz;}}
@@ -85,9 +85,11 @@ solid('courtyard door head 2.3 m',...linkSouth,7.9,slab+2.45,courtyard);glass('c
   const fixed=here.filter(o=>o.name==='lift-slide-fixed'),sliding=here.filter(o=>o.name==='lift-slide-leaf');
   assert(fixed.length===1&&sliding.length===1,`${what}: a fixed leaf and a sliding leaf (${fixed.length}, ${sliding.length})`);
   const f=frame(fixed[0]),s=frame(sliding[0]);assert(s.depth>f.depth+.03,`${what}: the sliding leaf runs on the room side of the fixed one`);
-  if(slides)assert((s.t>mid)===(slides==='to'),`${what}: the sliding leaf parks over the fixed one from the ${slides==='to'?'far':'near'} side`);
   solid(`${what}: meeting stiles at mid-width`,a,b,mid,slab+1.2,inside);glass(`${what}: fixed leaf`,a,b,f.t,slab+1.2,inside);glass(`${what}: sliding leaf`,a,b,s.t,slab+1.2,inside);
   assert(handles.some(o=>{const h=frame(o);return Math.abs(h.t-mid)<.35&&h.depth>s.depth&&h.y>slab+.8&&h.y<slab+1.4;}),`${what}: a lever on the sliding leaf, inside`);}
+ // The entrance hall's two sliding doors are one leaf each, as wide as the bay (James, 2026-12-23): no stile at mid-width.
+ {let leaves=0,levers=0;root.traverse(o=>{if(o.name==='full-slide-leaf')leaves++;if(o.name==='full-slide-handle')levers++;});assert.deepEqual([leaves,levers],[2,2],'entrance hall: two full-width leaves, each with a lever');
+  for(const [line,from,to] of [[linkNorth,6.41,8.7],[linkSouth,6.9,8.9]])for(const k of [.2,.5,.8])glass('entrance hall: one pane across the bay',...line,from+(to-from)*k,slab+1.4,courtyard);}
  for(const t of [3.1,5.3])glass(`link: fixed bay without a centre bar at ${t} m`,...linkNorth,t,slab+1.2,courtyard);
  const french=[];root.traverse(o=>{if(o.name==='french-door-leaf')french.push(new T.Box3().setFromObject(o).getCenter(new T.Vector3()));});
  const bedroom=french.filter(c=>Math.abs(c.x-E)<.3&&c.z>-7.8&&c.z<-4.9);assert.equal(bedroom.length,2,'bedroom door: two steel glazed leaves');assert(Math.abs(bedroom[0].x-bedroom[1].x)<.01,'in one plane');

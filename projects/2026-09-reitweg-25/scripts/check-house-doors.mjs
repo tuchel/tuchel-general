@@ -27,7 +27,8 @@ for(const [ids,level] of [[[],'exterior'],[['garage'],'exterior'],[[],'basement'
  for(const d of dot){p.group.localToWorld(point.set(...d));assert(reach.clone().expandByScalar(.5).containsPoint(point),`${key}: the dot floats at the door`);}
  // Points through each leaf as it travels: none may enter a box of the house that it does not already touch at rest; a
  // hinge's own jamb and the edge that comes to the frame may graze by 4 cm.
- const others=solid.filter(o=>!own.has(o)&&shown(o)&&!o.userData.passable&&o.geometry.type==='BoxGeometry'&&box.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld).intersectsBox(reach)),size=new T.Vector3();
+ // The entrance hall's courtyard door slides into the wall beside it.
+ const others=solid.filter(o=>!own.has(o)&&!(key==='door-link-courtyard'&&o.userData.height)&&shown(o)&&!o.userData.passable&&o.geometry.type==='BoxGeometry'&&box.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld).intersectsBox(reach)),size=new T.Vector3();
  const inside=(t,seen)=>{move(t);for(const o of own){if(!o.isMesh||!shown(o))continue;const {min,max}=o.geometry.boundingBox;
   for(const a of [.02,.25,.5,.75,.98])for(const b of [.1,.5,.9])for(const c of [.02,.25,.5,.75,.98]){point.set(min.x+(max.x-min.x)*a,min.y+(max.y-min.y)*b,min.z+(max.z-min.z)*c);o.localToWorld(point);
    for(const f of others){const {min:lo,max:hi}=f.geometry.boundingBox;q.copy(point);f.worldToLocal(q);f.getWorldScale(size);
@@ -36,6 +37,8 @@ for(const [ids,level] of [[[],'exterior'],[['garage'],'exterior'],[[],'basement'
  for(const t of [.2,.35,.5,.65,.8,1])inside(t,f=>{if(!rest.has(f)){const names=[box.copy(f.geometry.boundingBox).applyMatrix4(f.matrixWorld).getCenter(q).toArray().map(v=>v.toFixed(2))+' '+box.getSize(point).toArray().map(v=>v.toFixed(2))];for(let a=f;a&&a!==root;a=a.parent)if(a.name)names.push(a.name);assert.fail(`${key} runs into ${names.join(' < ')} at ${t}`);}});
  move(0);
 }
+// The entrance hall's sliding doors clear their bays but for the stile with the lever.
+present([],'exterior');for(const n of ['north','courtyard']){const p=doors.find(d=>d.moving.key==='door-link-'+n),wide=t=>{p.moving.pose(t,false);root.updateMatrixWorld(true);return box.setFromObject(p.group);},shut=wide(0).clone(),left=wide(1).max.x-shut.min.x;assert(left>.05&&left<.15,`${n}: ${left.toFixed(2)} m of the leaf stays in the bay`);p.moving.pose(0,false);}
 // Garage doors end under the ceiling, out of the opening; in the cut-open floor what is lifted is out of sight.
 present([],'exterior');for(const n of ['north','south']){const p=doors.find(d=>d.moving.key==='door-garage-'+n);p.moving.pose(1,false);root.updateMatrixWorld(true);
  const [front,...rows]=[p.group.children[0],...p.targets.slice(1)];assert(!front.visible&&rows.length===4);for(const r of rows){box.setFromObject(r);assert(box.min.y>2.15&&box.max.y<2.79,`a section hangs between the head and the ceiling (${box.min.y.toFixed(2)}–${box.max.y.toFixed(2)})`);}
