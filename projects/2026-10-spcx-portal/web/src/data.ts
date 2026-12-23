@@ -57,6 +57,9 @@ export const SRC = {
   macquarieDec: { label: 'Quiver Quantitative, New analyst forecast: SPCX given $265 price target (Macquarie, Paul Golding), Dec 7, 2026', url: 'https://quiverquant.com/news/New+Analyst+Forecast:+$SPCX+Given+$265+Price+Target' },
   flight16: { label: 'SpacePolicyOnline, Starship Flight 16 lifts off, booster returns for a catch, Dec 21, 2026', url: 'https://spacepolicyonline.com/news/starship-flight-16-lifts-off-booster-returns-for-a-catch/' },
   freedomInit: { label: 'price-target.com, Freedom Broker initiates SpaceX at Buy, $220 price target (Lyaysyan Sedova), Dec 21, 2026', url: 'https://price-target.com/2026/12/21/180982/' },
+  doubleCatch: { label: 'Yahoo Finance, SpaceX stock pops after unprecedented Starship double catch, Dec 23, 2026', url: 'https://finance.yahoo.com/markets/stocks/article/spacex-stock-pops-after-unprecedented-starship-double-catch-reported-nvidia-chip-plan-172203851.html' },
+  stifelDec: { label: 'MarketBeat, SpaceX given new $225.00 price target at Stifel Nicolaus, Dec 23, 2026', url: 'https://www.marketbeat.com/instant-alerts/analyst-spacex-nasdaq-spcx-given-new-22500-price-target-at-stifel-nicolaus-2026-12-23/' },
+  bofaDec: { label: 'The Coin Republic, BofA\'s Ronald Epstein reaffirms Buy and $275 on SpaceX, Dec 22, 2026', url: 'https://www.thecoinrepublic.com/2026/12/22/spacex-stock-price-dips-but-analyst-sees-spcx-upside-to-275-heres-all/' },
   teslaTalksEnd: { label: 'TipRanks, Tesla and SpaceX end merger talks in regulatory filings, Dec 7, 2026', url: 'https://www.tipranks.com/news/spacex-stock-spcx-is-falling-in-pre-market-ahead-of-797-6-million-share-unlock-on-dec-8-what-investors-must-know' },
   fccStarmind: { label: 'TechCrunch, FCC approves SpaceX plan to put AI data centers in space, Nov 25, 2026', url: 'https://techcrunch.com/2026/11/25/fcc-approves-spacex-plan-to-put-ai-data-centers-in-space/' },
   cfraNov: { label: 'Motley Fool via Mitrade, CFRA keeps Sell and $115 target, Nov 17, 2026', url: 'https://www.mitrade.com/insights/news/live-news/article-8-2258831-20261117' },
@@ -149,7 +152,7 @@ export const EVENTS: KeyEvent[] = [
   { date: '2026-11-25', title: 'FCC clears orbital data centers', detail: 'Conditional approval for Starmind, up to 1 million data-center satellites; first due by 2033.', source: SRC.fccStarmind },
   { date: '2026-12-07', title: 'Tesla merger talks end', detail: 'Both companies said in filings they could not agree terms, including valuation.', source: SRC.teslaTalksEnd },
   { date: '2026-12-08', title: 'Last IPO lockup ends', detail: 'Up to 797.6 million shares became eligible for sale after the close; Musk stays locked until Jun 2027.', source: SRC.lockupEnd },
-  { date: '2026-12-21', title: 'Starship Flight 16; V3 booster caught', detail: 'Lifted off about 4:14 PM ET; first Version 3 Super Heavy caught by the tower. Ship catch was planned for Dec 22.', source: SRC.flight16 },
+  { date: '2026-12-21', title: 'Starship Flight 16; full recovery', detail: 'First V3 Super Heavy caught at launch; the ship was caught on Dec 22, the first full recovery of an orbital rocket.', source: SRC.doubleCatch },
 ];
 
 /** Daily closing price, USD. Jun 12–Oct 15 from Yahoo Finance; Oct 16–20 from StockAnalysis. */
@@ -287,6 +290,8 @@ const CLOSES = `
 2026-12-17 152.41
 2026-12-18 154.00
 2026-12-21 151.77
+2026-12-22 150.35
+2026-12-23 154.91
 `;
 
 /** `intraday` marks a price taken during the session, before the close. */
@@ -296,7 +301,6 @@ export const PRICES: Close[] = [
     const [date, close] = l.split(' ');
     return { date, close: Number(close) };
   }),
-  { date: '2026-12-22', close: 150.32, intraday: '3:26 PM ET' },
 ];
 
 export type TargetPoint = {
@@ -330,12 +334,12 @@ export const FIRMS: Firm[] = [
   { firm: 'Goldman Sachs', rating: 'Buy', points: [pt('2026-07-07', 205, SRC.coverage), pt('2026-10-20', 230, SRC.gsQ3), pt('2026-10-21', 245, SRC.gsQ3)] },
   { firm: 'Citi', rating: 'Buy', points: [pt('2026-07-07', 200, SRC.coverageMs), pt('2026-10-20', 200, SRC.q3MovesKucoin), pt('2026-10-21', 240, SRC.q3MovesKucoin), pt('2026-11-16', 280, SRC.citiNov)] },
   { firm: 'Bernstein', rating: 'Outperform', points: [pt('2026-07-07', 239, SRC.coverage), pt('2026-08-07', 248, SRC.bernsteinAug), pt('2026-10-26', 268, SRC.bernsteinOct), pt('2026-12-04', 268, SRC.bernsteinDec)] },
-  { firm: 'Bank of America', rating: 'Buy', points: [pt('2026-07-07', 235, SRC.coverage), pt('2026-10-22', 275, SRC.bofaQ3)] },
+  { firm: 'Bank of America', rating: 'Buy', points: [pt('2026-07-07', 235, SRC.coverage), pt('2026-10-22', 275, SRC.bofaQ3), pt('2026-12-22', 275, SRC.bofaDec)] },
   { firm: 'UBS', rating: 'Buy', points: [pt('2026-07-07', 210, SRC.coverage), pt('2026-10-20', 210, SRC.q3MovesKucoin), pt('2026-10-21', 230, SRC.q3MovesKucoin)] },
   { firm: 'RBC Capital Markets', rating: 'Outperform', points: [pt('2026-07-07', 225, SRC.coverage)] },
   { firm: 'TD Cowen', rating: 'Buy', points: [pt('2026-10-20', 200, SRC.q3Moves), pt('2026-10-21', 224, SRC.q3Moves), pt('2026-12-18', 224, SRC.cowenDec)] },
   { firm: 'Mizuho', rating: 'Outperform', points: [pt('2026-07-07', 200, SRC.coverage), pt('2026-10-21', 205, SRC.gsQ3)] },
-  { firm: 'Stifel', rating: 'Buy', points: [pt('2026-10-20', 190, SRC.gsQ3), pt('2026-10-21', 190, SRC.gsQ3)] },
+  { firm: 'Stifel', rating: 'Buy', points: [pt('2026-10-20', 190, SRC.gsQ3), pt('2026-10-21', 190, SRC.gsQ3), pt('2026-12-23', 225, SRC.stifelDec)] },
   { firm: 'Pivotal Research', rating: 'Buy', points: [pt('2026-09-08', 220, SRC.pivotalInit), pt('2026-10-20', 230, SRC.mbRatings), pt('2026-10-21', 260, SRC.mbRatings)] },
   { firm: 'Needham', rating: 'Buy', points: [pt('2026-10-21', 250, SRC.mbRatings)] },
   { firm: 'Susquehanna', rating: 'Neutral', points: [pt('2026-06-23', 170, SRC.susqInit), pt('2026-10-20', 173, SRC.mbRatings), pt('2026-10-21', 176, SRC.mbRatings)] },
