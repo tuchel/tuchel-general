@@ -16,7 +16,6 @@ export default function RenovationControls({value,onChange,highlight,onHighlight
   const on=rowOn(value,row),version=rowVersion(value,row),seen=on&&has(row,highlight);
   return <div className="plan-row" data-on={on||undefined} data-wide={wide||undefined}>
    <button aria-pressed={on} disabled={!ready} onClick={()=>onChange(rowToggled(value,row))}><i aria-hidden>{on&&<Check size={12} strokeWidth={3}/>}</i>{row.title}</button>
-   {version==='oakCorner'&&<button className="plan-doors" aria-pressed={!!value.oakDoorsOpen} disabled={!ready} onClick={()=>onChange({...value,oakDoorsOpen:!value.oakDoorsOpen})}>Doors open</button>}
    {on&&<button className="plan-look" aria-pressed={seen} aria-label={`Highlight ${row.title}`} title={seen?'Back to your view':'Highlight: see this change up close'} disabled={!ready} onClick={()=>onHighlight(seen?undefined:version??row.id)}><ScanSearch size={16} aria-hidden/><span>Highlight</span></button>}
   </div>;
  };
