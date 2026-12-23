@@ -22,14 +22,14 @@ export function createSpotFinder(surfaces:()=>T.Mesh[],land:()=>T.Object3D[]){
  const cast=(origin:T.Vector3,direction:T.Vector3,far:number,meshes:T.Mesh[])=>{ray.set(origin,direction);ray.near=0;ray.far=far;return ray.intersectObjects(meshes,false).filter(h=>!clipped(h));};
  const around=(n:number)=>Array.from({length:n},(_,i)=>new T.Vector3(Math.cos(i/n*Math.PI*2),0,Math.sin(i/n*Math.PI*2)));
  const eight=around(8),sixteen=around(16);
- /** The highest floor at (x, z) no higher than `top` with room to stand. */
+ /** The highest floor at (x, z) no higher than `top`, if it has room to stand: a floor below it is another room. */
  const standing=(x:number,z:number,top:number,meshes:T.Mesh[],ground:T.Object3D[])=>{
   for(const hit of cast(from.set(x,top+.05,z),down,60,meshes)){
    const y=hit.point.y;
    if(water(hit.object))return undefined;
    if(!ground.includes(hit.object)&&!FLOORS.some(([a,b])=>y>=a&&y<=b))continue;
-   if(cast(from.set(x,y+.05,z),up,HEAD,meshes).length)continue;
-   if(HEIGHTS.some(h=>eight.some(d=>cast(from.set(x,y+h,z),d,CLEAR,meshes).length)))continue;
+   if(cast(from.set(x,y+.05,z),up,HEAD,meshes).length)return undefined;
+   if(HEIGHTS.some(h=>eight.some(d=>cast(from.set(x,y+h,z),d,CLEAR,meshes).length)))return undefined;
    return new T.Vector3(x,y,z);
   }
  };
