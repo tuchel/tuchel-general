@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {overview,horizonRange} from './overview';
 import {COUNTRY,openCountry} from './open-country';
-import {createPark,parkLand} from './park';
+import {createPark,parkLand,PARK,PARK_LIGHT} from './park';
 import {parkPlaces,type ParkPlace} from './park-places';
 import {TRACED} from './carry';
 import {farTreeSheet} from './far-trees';
@@ -222,7 +222,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const stage=new T.Mesh(stageGeometry,stageMaterial);stage.position.y=realistic?-.035:-.53;stage.receiveShadow=true;stage.name='surrounding-ground';scene.add(stage);
  // Beyond the garden's setting lies the country itself (open-country.ts), and the level ground ends there.
  // Bernrieder Park between the house and the lake (park.ts); `?park=shore` starts at one of its places.
- const farTrees=setting&&foliage&&tier.park?farTreeSheet():undefined,park=farTrees&&foliage?createPark(scene,foliage,x=>terrain(x)-.035,()=>textures,farTrees):undefined;
+ const farTrees=setting&&foliage&&tier.park?farTreeSheet(tier.park==='light'):undefined,park=farTrees&&foliage?createPark(scene,foliage,x=>terrain(x)-.035,()=>textures,farTrees,tier.park==='light'?PARK_LIGHT:PARK,tier.grass):undefined;
  const country=setting&&foliage?openCountry(x=>terrain(x)-.035,foliage,tier.farWoodland,park&&parkLand,farTrees):undefined,wholeStage=stage.geometry,nearStage=country?terrainWithPoolOpening(groundOpenings(),COUNTRY.from):undefined;
  if(nearStage){const p=nearStage.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,terrain(p.getX(i)));nearStage.computeVertexNormals();}
  if(country&&setting){scene.add(country.group);setting.vegetation.add(country.woods);}
