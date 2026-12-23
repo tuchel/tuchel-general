@@ -540,8 +540,9 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
  g=wing(.05,-6.9);g.name='guest-study-rug';g.userData.replacedBy='guestOffice';rug(g,1.75,3.2,m.cream,true);
  // The study refitted: a long desk, a sofa bed and a table for four (guest-office.ts).
  g=wing(0,0);g.name='guest-office';g.userData.addedBy='guestOffice';guestOffice(g,material,chair);
- // Gallery kitchenette along the east wall.
- g=place(upper,342,878,Math.PI/2-.093);cabinets(g,2.8,.86,m.white);sink(g,-.63,0,.92);box(g,.73,.925,0,.47,.023,.44,m.charcoal);
+ // Gallery kitchenette in the south-east corner (owner photographs from the study door and the gallery): its oak top's back
+ // edge meets the east wall (inner face x 1.39), its south end the bedroom wall (z 1.435). Its length is an estimate.
+ g=wing(1.07,.035,Math.PI/2);g.name='guest-gallery-kitchenette';cabinets(g,2.8,.86,m.white);sink(g,-.63,0,.92);box(g,.73,.925,0,.47,.023,.44,m.charcoal);
  // The red folding bistro table, about 0.7 m across, stands against the bedroom wall between its door and the atrium
  // rail, a pink vase on it; a striped kilim runs down the middle of the gallery (owner photograph from the study door).
  g=wing(-1.1,1.04);g.name='guest-gallery-bistro-table';round(g,0,.7,0,.34,.02,coral);

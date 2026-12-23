@@ -156,7 +156,7 @@ export default function CoolingOverlay({schematic,viewer,level,changes,onClose}:
    <button key={n} style={{background:p.color}} aria-pressed={r.id===p.room} aria-label={st.rooms.find(a=>a.id===p.room)?.name+' '+p.text} onClick={()=>choose(p.room!)}>{p.text}</button>
    :<span key={n} style={{background:p.color}}>{p.text}</span>)}</div>
   <div className="cool-top cool-paper">
-   <div className="cool-row"><strong><Fan size={17}/> Cooling</strong>
+   <div className="cool-row"><strong aria-label="Cooling" title="Cooling"><Fan size={18}/></strong>
     <select aria-label="System" value={scheme.id} onChange={e=>pick(choices.find(s=>s.id===e.target.value)!)}>
      {choices.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}
     </select>
@@ -180,7 +180,7 @@ export default function CoolingOverlay({schematic,viewer,level,changes,onClose}:
     <span>{f(designWeek[index].temp)} out · {f(comfort(hour,eco)+offset/1.8)} set</span>
    </div>}
    {distribution&&<div className="cool-row cool-route">{(['branch','circuit','all'] as const).map((id,i)=>fit&&id==='circuit'&&r.id!=='guestBath'&&r.id!=='landing'?null:<button key={id} aria-pressed={route===id} onClick={()=>setExtent(id)}>{(fit?['Local','Shared air','All local']:['Branch','To plant','All lines'])[i]}</button>)}</div>}
-   <p>{note}</p>
+   <p>{note} <small>· {fit?'Fitted study':'Original pipe study'} · {targets[+eco]} night / day{Object.values(offsets).some(Boolean)?' + room settings':''} · {shade?'shaded':'no screens'}</small></p>
    <div className="cool-row cool-totals">
     <span>{winter?'Zone loss':daily||thermal?'Zone now':'Zone peak'}<b>{kw(winter?r.heat:thermal||daily?h.total:r.peak)}</b></span>
     <span>{winter?'House loss':daily||thermal?'House now':'House peak'}<b>{kw(winter?st.heat:thermal||daily?st.hours[index]:st.peak)}</b></span>
@@ -189,9 +189,8 @@ export default function CoolingOverlay({schematic,viewer,level,changes,onClose}:
      <Dialog.Portal>
       <Dialog.Overlay className="cool-scrim"/>
       <Dialog.Content className="cool-sheet cool-paper cool-data">
-       <header className="cool-row"><Dialog.Title>{r.name}</Dialog.Title><Dialog.Close aria-label="Close details"><X size={20}/></Dialog.Close></header>
+       <header className="cool-row"><Dialog.Title>{r.name}</Dialog.Title>{!fit&&<Dialog.Description>Original pipe study · {u.location}</Dialog.Description>}<Dialog.Close aria-label="Close details"><X size={20}/></Dialog.Close></header>
        {fit?<FittedDetails a={fit}/>:<>
-       <Dialog.Description>Original pipe study · {u.location}</Dialog.Description>
        <div className="cool-metrics">
         <span>Width × height × depth<b>{dims}</b></span><span>Coil duty<b>{kw(u.coil)}</b></span>
         <span>Air · peak / night<b>{Math.ceil(u.air)} / {Math.ceil(u.night)} m³/h</b></span><span>Water at 6 / 11°C<b>{Math.ceil(u.water)} L/h</b></span>
@@ -220,8 +219,7 @@ export default function CoolingOverlay({schematic,viewer,level,changes,onClose}:
      <Dialog.Portal>
       <Dialog.Overlay className="cool-scrim"/>
       <Dialog.Content className="cool-sheet cool-paper">
-       <header className="cool-row"><Dialog.Title>Cooling & heating</Dialog.Title><Dialog.Close aria-label="Close comparison"><X size={20}/></Dialog.Close></header>
-       <Dialog.Description>Whole-house screening · {st.rooms.length} zones · doors closed</Dialog.Description>
+       <header className="cool-row"><Dialog.Title>Cooling & heating</Dialog.Title><Dialog.Description>{st.rooms.length} zones · doors closed</Dialog.Description><Dialog.Close aria-label="Close comparison"><X size={20}/></Dialog.Close></header>
        <label>Installation<select aria-label="Installation" value={original?'original':'fitted'} onChange={e=>{setOriginal(e.target.value==='original');setExtent('branch');}}>
         <option value="fitted">Fitted cabinetry</option><option value="original">Original pipe study</option>
        </select></label>
@@ -268,7 +266,7 @@ export default function CoolingOverlay({schematic,viewer,level,changes,onClose}:
      </Dialog.Portal>
     </Dialog.Root>
    </div>
-   <small>{fit?'Fitted study':'Original pipe study'} · {targets[+eco]} night / day{Object.values(offsets).some(Boolean)?' + room settings':''} · {shade?'shaded':'no screens'}</small></>}
+   </>}
    {minimal&&<div className="cool-mini">{r.name} · {kw(winter?r.heat:thermal||daily?h.total:r.peak)}</div>}
   </div>
  </section>;
