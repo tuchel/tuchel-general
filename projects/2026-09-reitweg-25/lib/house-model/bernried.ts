@@ -4,6 +4,7 @@ import {pixels} from './alpine-terrain';
 import {persistent} from './downloads';
 import {gravel,ribbon} from './lanes';
 import {triangulate} from './neighbors';
+import {atBridge,onRoad,roadLand} from './roads';
 import data from './bernried.json';
 
 /** Bernried as far as `reach` metres from the house (scripts/panorama/10-bernried.py): every building's own walls and roof
@@ -24,10 +25,10 @@ for(let i=0;i<data.rects.length;i+=5){
  const w=data.rects.slice(i,i+5).map((v,k)=>v/(k<4?10:1000)),r=w[2]/2+8;
  for(let a=Math.floor((w[0]-r)/SQUARE);a<=Math.floor((w[0]+r)/SQUARE);a++)for(let b=Math.floor((w[1]-r)/SQUARE);b<=Math.floor((w[1]+r)/SQUARE);b++){const k=`${a},${b}`;(squares.get(k)??squares.set(k,[]).get(k)!).push(w);}
 }
-/** Whether no tree can stand at a point: in or within `by` metres of a building, in the pond, or in the graveyard. */
+/** Whether no tree can stand at a point: in or within `by` metres of a building, on or by a road or the railway, in the pond, or in the graveyard. */
 export function builtOn(x:number,z:number,by=2.5){
  if(squares.get(`${Math.floor(x/SQUARE)},${Math.floor(z/SQUARE)}`)?.some(([mx,mz,long,wide,turn])=>{const c=Math.cos(turn),s=Math.sin(turn),dx=x-mx,dz=z-mz;return Math.abs(dx*c+dz*s)<long/2+by&&Math.abs(dz*c-dx*s)<wide/2+by;}))return true;
- return inside(x,z,data.pond)||data.graveyard.grounds.some(r=>inside(x,z,r));
+ return onRoad(x,z)||inside(x,z,data.pond)||data.graveyard.grounds.some(r=>inside(x,z,r));
 }
 
 /** The Grundweiher lies level: the land eases to `level` round it. */
@@ -37,13 +38,14 @@ const GROUND={half:920,each:20,step:.25,low:-45,/** The garden's own ground ease
 let surveyed:Uint8ClampedArray|undefined;
 export const groundUnderBernried=async()=>{surveyed=await pixels('/assets/alps/bernried-ground.webp');};
 /** The land's height with the survey's ground in place of the elevation model's round Bernried's buildings (the model holds
- * roofs and treetops, up to 7 m of them at the monastery), and level round the pond. */
+ * roofs and treetops, up to 7 m of them at the monastery), made up to the roads and the railway, and level round the pond. */
 export function villageLand(x:number,z:number,height:number){
  const {half,each,step,low,from,to}=GROUND,n=half*2/each+1,out=T.MathUtils.smoothstep(Math.max(Math.abs(x),Math.abs(z)),from,to);
  if(surveyed&&out>0&&Math.abs(x)<half&&Math.abs(z)<half){
   const u=(x+half)/each,v=(z+half)/each,i=Math.floor(u),j=Math.floor(v),l=T.MathUtils.lerp,read=(k:number)=>{const at=(a:number,b:number)=>surveyed![(b*n+a)*4+k];return l(l(at(i,j),at(i+1,j),u-i),l(at(i,j+1),at(i+1,j+1),u-i),v-j);};
   height=l(height,read(0)*step+low,read(1)/255*out);
  }
+ height=roadLand(x,z,height);
  if(x>-145&&x<-10&&z>-320&&z<-120)height=T.MathUtils.lerp(POND.level,height,T.MathUtils.smoothstep(inside(x,z,data.pond)?0:fromRing(x,z,data.pond),POND.bank,POND.bank+POND.ease));
  return height;
 }
@@ -176,7 +178,7 @@ const fromPath=(x:number,z:number)=>{let best=Infinity;for(const l of data.grave
 
 /** The buildings, the graveyard's stones and hedges and one garden pool, standing on `at`. */
 export function bernriedHouses(list:Building[],at:Ground){
- const b=builder(),rand=random(8207);for(const h of list)build(b,h,at,rand);
+ const b=builder(),rand=random(8207);for(const h of list){const p=h.faces.flatMap(f=>f.ring),mid=(k:number)=>p.reduce((s,q)=>s+q[k],0)/p.length;if(!atBridge(mid(0),mid(2)))build(b,h,at,rand);}
  // The pool at the end of the flat-roofed house on Reitweg.
  const [x,z]=POOL;b.at(x,at(x,z),z,-.15);b.box(-1.7,1.7,-1,.12,-8.5,8.5,TRIM,new T.Color('#6fb4bd'));
  graveyard(b,at,rand);return b.geometry();

@@ -45,9 +45,11 @@ function setBack(material:T.Material){
 }
 
 export function farBanks(){
- const group=new T.Group();group.name='far-banks';group.visible=false;let loaded=false,outside=true;
+ const group=new T.Group();group.name='far-banks';group.visible=false;let loaded=false,outside=true,drawn:(x:number,z:number)=>number=()=>0;
  return {
   group,
+  /** The land's height as it is drawn, on the flat triangles between its posts; once loaded. */
+  drawnAt:(x:number,z:number)=>drawn(x,z),
   /** Shown with the country. */
   show:(on:boolean)=>{outside=on;reach.value=loaded&&outside?BANKS.reach:0;group.visible=reach.value>0;},
   load:async(panorama?:T.Mesh)=>{
@@ -66,6 +68,10 @@ export function farBanks(){
    const land=new T.Mesh(geometry,new T.MeshPhysicalMaterial({map,roughness:1,specularIntensity:0,/** Its haze is its own. */fog:false}));land.name='far-banks-land';
    const water=new T.Mesh(new T.RingGeometry(COUNTRY.half-2,half,96,24).rotateX(-Math.PI/2).translate(0,COUNTRY.lake,0),new T.MeshStandardMaterial({color:'#1c3a40',roughness:.22}));water.name='far-banks-lake';water.userData.skipSnow=true;
    for(const mesh of [land,water]){drawnIn(mesh.material as T.Material,true);mesh.frustumCulled=false;Object.assign(mesh.userData,{dynamic:true,skipPhotographic:true,passable:true});group.add(mesh);}
+   drawn=(x,z)=>{
+    const f=(v:number)=>T.MathUtils.clamp((v+half)/each,0,posts-1.001),i=Math.floor(f(x)),j=Math.floor(f(z)),u=f(x)-i,v=f(z)-j,y=(a:number,b:number)=>position[(b*posts+a)*3+1],p=y(i+1,j),q=y(i,j+1);
+    if(u+v<=1){const o=y(i,j);return o+u*(p-o)+v*(q-o);}const o=y(i+1,j+1);return o+(1-u)*(q-o)+(1-v)*(p-o);
+   };
    if(panorama)setBack(panorama.material as T.Material);
    loaded=true;
   },
