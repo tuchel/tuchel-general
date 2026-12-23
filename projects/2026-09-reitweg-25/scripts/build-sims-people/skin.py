@@ -30,7 +30,7 @@ cheek=sum(near(np.array([nose[0]+q*.043,nose[1]+.028,nose[2]+.004]),.017) for q 
 ears=group('ears'); front=np.clip((-full[:,1]-.0)/.12,0,1)
 if HIM: bt=tree(wc(old['grinsegold_beard_sigmund_wip']),[p.vertices for p in old['grinsegold_beard_sigmund_wip'].data.polygons]); bd=np.array([bt.find_nearest(tuple(p))[3] or 1 if i in set(()) or full[i,2]>1.5 else 1. for i,p in enumerate(full)]); beardw=np.clip(1-(bd-.004)/.009,0,1)
 else: beardw=np.zeros(len(full))
-tone={'him':'#d2a085','her':'#c99b7d'}[who]; flush={'him':(1.0,.80,.77),'her':(1.0,.80,.75)}[who]; lipcol=srgb({'him':'#b9776a','her':'#b0564f'}[who])
+tone={'him':'#d2a085','her':'#ad8663'}[who]; flush={'him':(1.0,.80,.77),'her':(1.0,.90,.86)}[who]; lipcol=srgb({'him':'#b9776a','her':'#a05a4c'}[who])
 fm=raster(np.stack([lips,cheek+.6*near(nose+[0,.004,0],.009)+.5*ears,eyes_,beardw,scalp],1),1024,*(lambda l,h:(l,h))(np.array([huv.min()*0,0]),np.array([1.,1.])),headf) if False else None
 def finish_skin(lin,lo,hi,res,faces,amount):
     wts=np.stack([lips,np.clip(cheek+.7*near(nose+np.array([0,.004,0]),.008)+.45*ears,0,1.2),np.clip(eyes_,0,1),beardw,scalp,np.clip(lidline,0,1)],1); M_,hit=raster(wts,res,lo,hi,faces)

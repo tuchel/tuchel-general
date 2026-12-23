@@ -60,7 +60,7 @@ def target(path):
     return d
 U='expression/units/caucasian/'
 FACE={'him':{U+'mouth-corner-puller':.42,U+'mouth-elevation':.05,'eyes/l-eye-height2-incr':.45,'eyes/r-eye-height2-incr':.45,'eyes/l-eye-height1-incr':.2,'eyes/r-eye-height1-incr':.2,'cheek/l-cheek-volume-incr':.15,'cheek/r-cheek-volume-incr':.15},
-      'her':{U+'mouth-corner-puller':.5,'mouth/mouth-upperlip-volume-incr':.08,'eyes/l-eye-height2-incr':.35,'eyes/r-eye-height2-incr':.35,'eyes/l-eye-scale-incr':.25,'eyes/r-eye-scale-incr':.25,'head/head-oval':.35,'cheek/l-cheek-volume-incr':.3,'cheek/r-cheek-volume-incr':.3,'neck/neck-scale-horiz-decr':.35}}[who]
+      'her':{U+'mouth-corner-puller':.42,'eyes/l-eye-height2-incr':.12,'eyes/r-eye-height2-incr':.12,'head/head-oval':.2,'cheek/l-cheek-volume-incr':.15,'cheek/r-cheek-volume-incr':.15,'neck/neck-scale-horiz-decr':.35}}[who]
 delta=sum(target(k)*v for k,v in FACE.items()); base=full.copy(); full=full+delta
 def follow(c):
     out=c.copy()
@@ -127,8 +127,8 @@ for s in (1,-1):
     e=bc[np.sign(bc[:,0])==s]; ax=np.abs(e[:,0]); x0,x1=ax.min(),ax.max(); bins=np.linspace(x0,x1,9); mid=[]; 
     for a,b_ in zip(bins,bins[1:]): q=e[(ax>=a-1e-3)&(ax<=b_+1e-3)]; mid.append((q[:,2].min()+q[:,2].max())/2)
     xs=(bins[1:]+bins[:-1])/2; L=x1-x0
-    for _ in range(210 if HIM else 170):
-        t=rng.random()**.9; x=x0+L*(.1+.82*t); hw=(.0036 if HIM else .0025)*(1-.6*max(0,(t-.35)/.65))*min(1,.55+t*2); z=np.interp(x,xs,mid)+rng.normal(0,.45)*hw
+    for _ in range(210 if HIM else 240):
+        t=rng.random()**.9; x=x0+L*(.1+.82*t); hw=(.0036 if HIM else .003)*(1-.6*max(0,(t-.35)/.65))*min(1,.55+t*2); z=np.interp(x,xs,mid)+rng.normal(0,.45)*hw
         p,n=snap((s*x,e[:,1].min()-.005,z)); up=.5*(1-t)**1.5-.12-(z-np.interp(x,xs,mid))/hw*.35; d=np.array([s*1.,0,up+rng.normal(0,.1)]); d-=n*d.dot(n); d/=np.linalg.norm(d); ln=(.0085 if HIM else .0072)*(.7+.5*rng.random())
         P=[];N=[]
         for k in range(4): q,nn=snap(p+d*ln*k/3); P.append(q+nn*(.0004+.0009*math.sin(k/3*2.2))); N.append(nn)
