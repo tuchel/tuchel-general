@@ -30,7 +30,7 @@ export function moves(group:T.Object3D,moving:Moving){
 /** What two renovation states disagree on; a key that is missing counts as false. */
 export const changedKeys=(a:RenovationState,b:RenovationState)=>[...new Set([...Object.keys(a),...Object.keys(b)] as (keyof RenovationState)[])].filter(k=>!!a[k]!==!!b[k]);
 
-export type MovingPart={group:T.Object3D;moving:Moving;targets:T.Object3D[];t:number;active:boolean;step?:{from:T.Vector3;by:T.Vector3}};
+export type MovingPart={group:T.Object3D;moving:Moving;targets:T.Object3D[];t:number;active:boolean;step?:{by:T.Vector3;turn:[number,number];done:number}};
 const shown=(o:T.Object3D|null)=>{for(;o;o=o.parent)if(!o.visible)return false;return true;};
 
 /** The moving parts of a model, and their clock. */

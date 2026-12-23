@@ -105,7 +105,7 @@ export function guestOffice(office:T.Group,material:Material,chair:(parent:T.Gro
   for(const q of [mid-.4,mid+.4]){const o=solid(g,plump,m.sheet,head+.2,.555,q,.46,.17,.7);o.rotation.z=.12;}}
  // The same sofa in motion, when it is tapped (moving-parts.ts): the cushions lift away into the back, the mattress folds
  // out in three on its steel deck, puffing up as it goes, and the bedding settles on it.
- const g=part('guest-office-sofa-moving'),start=back+.22,length=(open-.22)/3,copies=(from:T.Group)=>from.children.map(o=>{const c=(o as T.Mesh).clone();g.add(c);return {o:c,at:c.position.clone(),size:c.scale.clone()};});
+ const g=part('guest-office-sofa-moving'),start=back+.22,length=(open-.22)/3,foot=back+open,copies=(from:T.Group)=>from.children.map(o=>{const c=(o as T.Mesh).clone();g.add(c);return {o:c,at:c.position.clone(),size:c.scale.clone()};});
  const [seat,...cushions]=copies(closedParts),bed=copies(openParts),legs=bed.slice(1,5),[duvet,turnback,throwOver,...pillows]=bed.slice(6);
  // The bed's one deck and mattress, which three folding sections stand in for.
  g.remove(bed[0].o,bed[5].o);
@@ -128,8 +128,8 @@ export function guestOffice(office:T.Group,material:Material,chair:(parent:T.Gro
   grown(turnback,smooth(t,.62,.74),.1);grown(throwOver,smooth(t,.8,.96),.22);
   pillows.forEach((o,i)=>{const p=smooth(t,.76+i*.06,.94+i*.06);grown(o,p,.3,p+.12*Math.sin(Math.PI*p));});
  };
- moves(g,{key:'guestOfficeBed',seconds:2.4,dot:[[back+.8,.78,mid],[back+1.5,.78,mid]],labels:['Open the sofa bed','Fold the sofa bed away'],
+ moves(g,{key:'guestOfficeBed',seconds:2.4,dot:[[back+.95,.62,s0+.5],[foot-.5,.72,mid]],labels:['Open the sofa bed','Fold the sofa bed away'],
   targets:['guest-office-sofa-frame','guest-office-sofa-closed','guest-office-bed-open'],pose,
   // Off the rug to the south, where the way to the door is.
-  aside:(x,z)=>x<back+open+.35&&z<s1+.3?[Math.max(x,back+.95),s1+.45]:undefined});
+  aside:(x,z)=>x<back+open+.35&&z<s1+.3?[Math.max(x,back+.95),s1+.7]:undefined});
 }
