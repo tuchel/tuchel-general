@@ -24,8 +24,8 @@ export default function RenovationControls({value,onChange,highlight,onHighlight
      <button aria-pressed={on} disabled={!ready} onClick={()=>onChange(rowToggled(value,row))}><i aria-hidden>{on&&<Check size={13} strokeWidth={3}/>}</i>{row.title}</button>
      {on&&<button className="plan-look" aria-pressed={seen} aria-label={`Highlight ${row.title}`} title={seen?'Back to your view':'See this change up close'} disabled={!ready} onClick={()=>onHighlight(seen?undefined:version??row.id)}><ScanSearch size={15} aria-hidden/>Highlight</button>}
     </div>
-    {on&&row.versions&&<div className="plan-versions">
-     <div className="model-tiles model-tiles-low" role="group" aria-label={`${row.title} version`}>{row.versions.map(v=><button key={v.id} aria-pressed={version===v.id} disabled={!ready} onClick={()=>onChange(rowPicked(value,row,v.id))}>{v.label}</button>)}</div>
+    {on&&row.versions&&(row.versions.length>1||version==='oakCorner')&&<div className="plan-versions">
+     {row.versions.length>1&&<div className="model-tiles model-tiles-low" role="group" aria-label={`${row.title} version`}>{row.versions.map(v=><button key={v.id} aria-pressed={version===v.id} disabled={!ready} onClick={()=>onChange(rowPicked(value,row,v.id))}>{v.label}</button>)}</div>}
      {version==='oakCorner'&&<div className="model-tiles model-tiles-low"><button aria-pressed={!!value.oakDoorsOpen} disabled={!ready} onClick={()=>onChange({...value,oakDoorsOpen:!value.oakDoorsOpen})}>Doors open</button></div>}
     </div>}
    </div>;})}
