@@ -23,7 +23,13 @@ export const renovations = [
  {id:'solar',title:'Solar & battery storage',detail:'50 panels on the main roof · 22.5 kWp, with two battery placeholders. Gas heating retained; annual electricity balance, with winter grid support.',view:'east',center:[-7,2],span:38},
 ] as const;
 export type RenovationId=typeof renovations[number]['id'];
-export type RenovationState=Record<RenovationId,boolean>&{oakDoorsOpen?:boolean};
+/** The Oak Corner's doors, one key a face: the sliding north and west walls and the hinged door to the south. Each opens by
+ * itself, on a tap in the model (renovations.ts); they are absent or false while shut. */
+export const oakDoors=['oakNorthOpen','oakWestOpen','oakSouthOpen'] as const;
+export type OakDoor=typeof oakDoors[number];
+export type RenovationState=Record<RenovationId,boolean>&Partial<Record<OakDoor,boolean>>;
+/** The state with every one of those doors shut. */
+export const doorsShut=(state:RenovationState):RenovationState=>{if(!oakDoors.some(d=>d in state))return state;const next={...state};for(const d of oakDoors)delete next[d];return next;};
 export const renovationState=(enabled=false):RenovationState=>({kitchen:enabled,oakCorner:enabled,wideGlass:enabled,catslide:enabled,east:enabled,masterWindows:enabled,alignedGable:enabled,nookWindow:enabled,nook:enabled,terrace:enabled,courtyard:enabled,front:enabled,garage:enabled,skylights:enabled,guestSuite:enabled,guestOffice:enabled,guestOfficeBed:enabled,reformer:enabled,fourPoster:enabled,artWall:enabled,guestOpen:enabled,solar:enabled});
 /** Kept in the model but not offered for now (the arrival wall is superseded by the front garage, the other Winter Gardens by the Oak Corner): out of the panel, and off when a link names them. Taken off this list, a change is back in its place. */
 export const setAside:ReadonlySet<RenovationId>=new Set<RenovationId>(['kitchen','wideGlass','catslide','terrace','courtyard','front','solar']);
@@ -41,10 +47,11 @@ export const versionNormal=(state:RenovationState):RenovationState=>bases.reduce
 export const shownOn=(state:RenovationState,id:RenovationId)=>versionsOf[id]?state[id]&&!versionsOf[id]!.some(v=>state[v]):state[id];
 /** The state after a tile is pressed: any version turns the others of its base off. */
 export const toggled=(state:RenovationState,id:RenovationId):RenovationState=>{const on=!shownOn(state,id),base=baseOf(id);if(!base)return {...state,[id]:on};
- if(base==='kitchen'&&state.oakDoorsOpen)state={...state,oakDoorsOpen:false};
+ if(base==='kitchen')state=doorsShut(state);
  const off=Object.fromEntries(versionsOf[base]!.map(v=>[v,false]));return id===base?{...state,...off,[base]:on}:{...state,...off,[base]:on,[id]:on};};
-/** Offered renovations switched on: all of them (versions only where their base is set aside), or only those named (a link's `renovations` list). */
-export const offeredState=(ids?:readonly string[]):RenovationState=>versionNormal({...renovationState(),...(ids?.includes('oakCorner')&&ids.includes('oakDoorsOpen')?{oakDoorsOpen:true}:{}),...Object.fromEntries(offered.filter(r=>ids?ids.includes(r.id):!allVersions.includes(r.id)||setAside.has(baseOf(r.id)!)).map(r=>[r.id,true]))});
+/** Offered renovations switched on: all of them (versions only where their base is set aside), or only those named (a link's
+ * `renovations` list, where `oakDoorsOpen` stands for all of the Oak Corner's doors). */
+export const offeredState=(ids?:readonly string[]):RenovationState=>versionNormal({...renovationState(),...(ids?.includes('oakCorner')?Object.fromEntries(oakDoors.filter(d=>ids.includes(d)||ids.includes('oakDoorsOpen')).map(d=>[d,true])):{}),...Object.fromEntries(offered.filter(r=>ids?ids.includes(r.id):!allVersions.includes(r.id)||setAside.has(baseOf(r.id)!)).map(r=>[r.id,true]))});
 /** The Changes panel as one list in four parts (James, 2026-12-21, in place of the main list, "Other Changes" tab and
  * "All on"). A change with versions is one row: switching it on picks its first version, and a strip under it swaps
  * versions. Every offered change is in exactly one row. */

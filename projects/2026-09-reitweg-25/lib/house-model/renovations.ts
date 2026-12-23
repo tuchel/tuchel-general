@@ -9,7 +9,9 @@ import {buildFrontWall} from './front-wall';
 import {buildFrontGarage} from './front-garage';
 import {loungeChair} from './lounge-chair';
 import {passable} from './walk';
-import {renovationState,type RenovationId,type RenovationState} from './renovation-data';
+import {grain} from './static-batch';
+import {moves} from './moving-parts';
+import {oakDoors,renovationState,type RenovationId,type RenovationState} from './renovation-data';
 
 // Register the permit inset to the original ground plan with ONE uniform scale.
 // The northwest pier (310,275) maps to (794,182); kitchen south wall to z465.
@@ -32,6 +34,11 @@ const FLOOR=WG_FLOOR,FRAME=2.5,EDGE=2.65,FALL=Math.tan(3*Math.PI/180);
 const roofTop=(x:number,z:number)=>FLOOR+EDGE+FALL*Math.min(x-WG_WEST,z-WG_NORTH);
 /** The glass roof's lowest line, at its outer edges. */
 export const WG_GLASS_EDGE=FLOOR+EDGE;
+/** Slow at both ends of a door's travel. */
+const eased=(t:number)=>t<=0?0:t>=1?1:t*t*t*(t*(6*t-15)+10);
+/** Where a leaf stands that waits at `rest` until the leading one, at `lead`, takes it along; the catch is softened over the
+ * last 25 cm between them. */
+const gathered=(lead:number,rest:number)=>{const h=Math.max(.25-Math.abs(lead-rest),0);return Math.max(lead,rest)+h*h;};
 export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,material:Material,slate:T.Material){
  const groups={} as Record<RenovationId,T.Group>;
  for(const id of Object.keys(renovationState()) as RenovationId[]){const g=new T.Group();g.name='renovation-'+id;g.visible=false;(id==='front'||id==='garage'?site:ground).add(g);groups[id]=g;}
@@ -166,8 +173,12 @@ export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,mater
  // soffit, 30 cm inner and 16 cm outer posts are concept assumptions.
  const oak=groups.oakCorner,oakRoof=new T.Group();
  oakRoof.name='oak-corner-roof';kitchenRoof.add(oakRoof);
- const closed=new T.Group(),open=new T.Group();
- closed.name='oak-doors-closed';open.name='oak-doors-open';oak.add(closed,open);
+ // Each face's doors stand twice in the still model, shut and open, and a third time as loose leaves that show only while
+ // they travel between the two (moving-parts.ts). The parts that never move are named so that a tap finds them too.
+ const doors=oakDoors.map(key=>{
+  const name=`oak-doors-${key.slice(3,-4).toLowerCase()}`,part=(state:string)=>{const g=new T.Group();g.name=`${name}-${state}`;oak.add(g);return g;};
+  return {key,closed:part('closed'),open:part('open'),fixed:part('fixed'),leaves:part('moving')};
+ });
  {
   const inside=material('#d7c8ad','#c4a276');inside.userData.photo='oak';
   const width=WG_EAST-WG_WEST,length=WG_SOUTH-WG_NORTH,west=HOUSE_WEST-WG_WEST,north=HOUSE_NORTH-WG_NORTH;
@@ -207,9 +218,23 @@ export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,mater
    }
    if(pull)box(g,-w/2+.026,.9,room*.035,.02,.42,.014,m.metal);
   };
+  const [northDoors,westDoors,southDoor]=doors;
+  // One leaf as loose meshes, one to a material. The grain runs along each piece, as in the still model's batches.
+  const loose=(w:number,room:number,pull=false)=>{
+   const pieces=new T.Group(),leaf=new T.Group(),parts=new Map<T.Material,T.BufferGeometry[]>();sash(pieces,w,room,pull);
+   for(const o of pieces.children as T.Mesh[]){
+    o.updateMatrix();const geometry=o.geometry.clone().applyMatrix4(o.matrix),mat=o.material as T.Material;grain(geometry);
+    parts.set(mat,[...parts.get(mat)??[],geometry]);
+   }
+   for(const [mat,list] of parts){
+    const o=new T.Mesh(mergeGeometries(list),mat);list.forEach(g=>g.dispose());
+    o.castShadow=mat!==clear;o.receiveShadow=true;leaf.add(o);
+   }
+   return leaf;
+  };
   // Only the three traveling leaves on each face and the south door
   // change. Each leaf stays on its own track when parked at the far end.
-  for(const [span,turn,room] of [[width,0,1],[length,-Math.PI/2,-1]]){
+  for(const [doors,span,turn,room] of [[northDoors,width,0,1],[westDoors,length,-Math.PI/2,-1]] as const){
    const bay=place(oak,WG_WEST,WG_NORTH,turn,FLOOR),step=(span-.24)/4;
    box(bay,span-.04,0,room*.13,.08,FRAME,.22,inside);
    box(bay,span-.04,0,room*.01,.08,FRAME,.02,skin);
@@ -218,12 +243,22 @@ export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,mater
    for(let i=0;i<4;i++){
     const track=room*(.033+i*.065),park=.16+3.5*step;
     box(bay,span/2,.003,track,span,.012,.02,m.metal);
-    if(i===3){sash(place(bay,park,track,0,0),step,room);continue;}
-    for(const parent of [closed,open]){
+    if(i===3){sash(place(place(doors.fixed,WG_WEST,WG_NORTH,turn,FLOOR),park,track,0,0),step,room);continue;}
+    for(const parent of [doors.closed,doors.open]){
      const run=place(parent,WG_WEST,WG_NORTH,turn,FLOOR);
-     sash(place(run,parent===open?park:.16+(i+.5)*step,track,0,0),step,room,i===0);
+     sash(place(run,parent===doors.open?park:.16+(i+.5)*step,track,0,0),step,room,i===0);
     }
    }
+   const {leaves}=doors,x=(i:number)=>.16+(i+.5)*step;
+   leaves.position.set(WG_WEST,FLOOR,WG_NORTH);leaves.rotation.y=turn;
+   for(let i=0;i<3;i++){const leaf=loose(step,room,i===0);leaf.position.z=room*(.033+i*.065);leaves.add(leaf);}
+   // The first leaf is drawn along and takes each of the others with it as it reaches them, to the fixed one at the end.
+   // The dot floats on the middle of the first leaf, clear of the corner post, and on the stack once open.
+   const middle=(i:number)=>[x(i),1.15,room*.1] as const;
+   moves(leaves,{key:doors.key,seconds:2.6,dot:[middle(0),middle(3)],labels:['Open the glass doors','Close the glass doors'],targets:[doors.closed,doors.open,doors.fixed].map(g=>g.name),pose:t=>{
+    const lead=x(0)+3*step*eased(t);
+    leaves.children.forEach((leaf,i)=>{leaf.position.x=i?gathered(lead,x(i)):lead;});
+   }});
   }
   // Fixed east return and south sidelight, with the 1 m door swinging
   // outward on the house-side hinge as in Layout 2.
@@ -233,10 +268,14 @@ export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,mater
   sash(place(corner,1.23,length-.04,0,0),1.98,-1);
   box(corner,3.31,0,length-.049,.18,FRAME,.062,inside);
   box(corner,3.31,0,length-.009,.18,FRAME,.018,skin);
-  for(const parent of [closed,open]){
-   const hinge=place(parent,WG_WEST+3.22,WG_SOUTH-.04,parent===open?Math.PI/2:0,FLOOR);
+  for(const parent of [southDoor.closed,southDoor.open]){
+   const hinge=place(parent,WG_WEST+3.22,WG_SOUTH-.04,parent===southDoor.open?Math.PI/2:0,FLOOR);
    sash(place(hinge,-.5,0,0,0),1,-1,true);
   }
+  {const {leaves}=southDoor,leaf=loose(1,-1,true);
+   leaves.position.set(WG_WEST+3.22,FLOOR,WG_SOUTH-.04);leaf.position.x=-.5;
+   const hinge=new T.Group();hinge.add(leaf);leaves.add(hinge);
+   moves(leaves,{key:southDoor.key,seconds:1.4,dot:[[-.97,1.15,0],[0,1.15,.97]],labels:['Open the garden door','Close the garden door'],targets:[southDoor.closed,southDoor.open].map(g=>g.name),pose:t=>{hinge.rotation.y=Math.PI/2*eased(t);}});}
  }
  // Winter Garden · Zinc Roof: the main roof's west slope carries on over the west arm on one unbroken line from its eave
  // (x -6.55, 2.95 m), flattened to 10° there, in dark standing-seam zinc; the north arm takes the same pitch off the north
@@ -349,7 +388,7 @@ export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,mater
  const solarRoof=buildSolar(roofs,groups.solar);
  const cut=[kitchen,groups.wideGlass,oak].flatMap(g=>{const found:T.Object3D[]=[];g.traverse(o=>{if(o.name==='kitchen-retained-pier'||o.name==='kitchen-lintel')found.push(o);});return found;});
  const set=(state:RenovationState,level:Level)=>{for(const id of Object.keys(groups) as RenovationId[])groups[id].visible=state[id];kitchenRoof.visible=state.kitchen;catslideRoof.visible=state.catslide;wideRoof.visible=state.wideGlass;solarRoof.visible=state.solar;
-  closed.visible=!state.oakDoorsOpen;open.visible=!!state.oakDoorsOpen;oakRoof.visible=state.oakCorner;
+  for(const {key,closed,open} of doors){closed.visible=!state[key];open.visible=!!state[key];}oakRoof.visible=state.oakCorner;
   for(const o of cut){if(o.name==='kitchen-lintel'){o.visible=level==='exterior';continue;}o.scale.y=level==='exterior'?WALL_TOP-FLOOR:1.01;o.position.y=FLOOR+o.scale.y/2;}};
- return {groups,oakRoof,doors:[closed,open],kitchenRoof,catslideRoof,wideRoof,garageRoof:garage.roof,set};
+ return {groups,oakRoof,doors:doors.flatMap(d=>[d.closed,d.open]),kitchenRoof,catslideRoof,wideRoof,garageRoof:garage.roof,set};
 }

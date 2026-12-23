@@ -34,8 +34,8 @@ assert.equal(list(off).match(/class="plan-row"/g).length,rows.length);assert(!li
 const garden={...off,oakCorner:true,kitchen:true},gable={...off,masterWindows:true};assert.equal(list(garden).match(/plan-look/g).length,1);
 // A plan's versions stand under it in the list while it is on, and nowhere else; so do its Highlight button and Compare.
 for(const label of ['Full Gable','Aligned Mullions','Hold to compare','Turn all off'])assert(list(gable).includes(label)&&!list(off).includes(label),label);
-// The one Winter Garden offered has no versions to choose from, only its doors.
-assert(list(garden).includes('Doors open')&&!list(gable).includes('Doors open')&&!list(garden).includes('Winter Garden version'));
+// The one Winter Garden offered has no versions to choose from; its doors open on a tap in the model, not from here.
+assert(!list(garden).includes('Doors open')&&!list(garden).includes('Winter Garden version'));
 {const on=renderToStaticMarkup(createElement(plans.default,{value:rowToggled(off,rows[0]),highlight:'oakCorner',ready:true,onChange(){},onHighlight(){},onCompare(){}}));
  assert(/plan-look" aria-pressed="true"/.test(on),'the highlighted plan shows as such');}
 // Only the Highlight button moves the view, and the way out of a cutaway is always on screen.
