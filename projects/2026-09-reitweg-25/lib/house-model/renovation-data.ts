@@ -23,8 +23,8 @@ export const renovations = [
 export type RenovationId=typeof renovations[number]['id'];
 export type RenovationState=Record<RenovationId,boolean>&{oakDoorsOpen?:boolean};
 export const renovationState=(enabled=false):RenovationState=>({kitchen:enabled,oakCorner:enabled,wideGlass:enabled,catslide:enabled,east:enabled,masterWindows:enabled,alignedGable:enabled,nookWindow:enabled,nook:enabled,terrace:enabled,courtyard:enabled,front:enabled,garage:enabled,skylights:enabled,guestSuite:enabled,reformer:enabled,fourPoster:enabled,artWall:enabled,guestOpen:enabled,solar:enabled});
-/** Kept in the model but not offered for now (the arrival wall is superseded by the front garage, the Zinc Roof Winter Garden by the two that follow the permit): out of the panel, and off with "All on" or when a link names them. */
-export const setAside:ReadonlySet<RenovationId>=new Set<RenovationId>(['catslide','terrace','courtyard','front','solar']);
+/** Kept in the model but not offered for now (the arrival wall is superseded by the front garage, the other Winter Gardens by the Oak Corner): out of the panel, and off when a link names them. Taken off this list, a change is back in its place. */
+export const setAside:ReadonlySet<RenovationId>=new Set<RenovationId>(['kitchen','wideGlass','catslide','terrace','courtyard','front','solar']);
 export const offered=renovations.filter(r=>!setAside.has(r.id));
 /** Some changes come in versions that share one base: each version is the base with its own id on as well, so everything
  * the base changes follows any of them. The panel shows them as tiles, one on at a time. The Winter Gardens share one room
@@ -41,15 +41,16 @@ export const shownOn=(state:RenovationState,id:RenovationId)=>versionsOf[id]?sta
 export const toggled=(state:RenovationState,id:RenovationId):RenovationState=>{const on=!shownOn(state,id),base=baseOf(id);if(!base)return {...state,[id]:on};
  if(base==='kitchen'&&state.oakDoorsOpen)state={...state,oakDoorsOpen:false};
  const off=Object.fromEntries(versionsOf[base]!.map(v=>[v,false]));return id===base?{...state,...off,[base]:on}:{...state,...off,[base]:on,[id]:on};};
-/** Offered renovations switched on: all of them (with the permitted Winter Garden), or only those named (a link's `renovations` list). */
-export const offeredState=(ids?:readonly string[]):RenovationState=>versionNormal({...renovationState(),...(ids?.includes('oakCorner')&&ids.includes('oakDoorsOpen')?{oakDoorsOpen:true}:{}),...Object.fromEntries(offered.filter(r=>ids?ids.includes(r.id):!allVersions.includes(r.id)).map(r=>[r.id,true]))});
+/** Offered renovations switched on: all of them (versions only where their base is set aside), or only those named (a link's `renovations` list). */
+export const offeredState=(ids?:readonly string[]):RenovationState=>versionNormal({...renovationState(),...(ids?.includes('oakCorner')&&ids.includes('oakDoorsOpen')?{oakDoorsOpen:true}:{}),...Object.fromEntries(offered.filter(r=>ids?ids.includes(r.id):!allVersions.includes(r.id)||setAside.has(baseOf(r.id)!)).map(r=>[r.id,true]))});
 /** The Changes panel as one list in four parts (James, 2026-12-21, in place of the main list, "Other Changes" tab and
  * "All on"). A change with versions is one row: switching it on picks its first version, and a strip under it swaps
  * versions. Every offered change is in exactly one row. */
+const isOffered=({id}:{id:RenovationId})=>!setAside.has(id);
 export type ChangeRow={id:RenovationId;title:string;versions?:readonly {id:RenovationId;label:string}[]};
 export const changeMenu:readonly {title:string;rows:readonly ChangeRow[]}[]=[
  {title:'Main house',rows:[
-  {id:'kitchen',title:'Winter Garden',versions:[{id:'wideGlass',label:'Large Panes'},{id:'kitchen',label:'As Permitted'},{id:'oakCorner',label:'Oak Corner'}]},
+  {id:'kitchen',title:'Winter Garden',versions:([{id:'wideGlass',label:'Large Panes'},{id:'kitchen',label:'As Permitted'},{id:'oakCorner',label:'Oak Corner'}] as {id:RenovationId;label:string}[]).filter(isOffered)},
   {id:'east',title:'Lower East Façade Glass'},{id:'nookWindow',title:'Office Nook Window'},{id:'nook',title:'Layout Updates'},{id:'artWall',title:'Entrance Art Wall'},
   {id:'masterWindows',title:'Master Bedroom & Bath Windows',versions:[{id:'masterWindows',label:'Full Gable'},{id:'alignedGable',label:'Aligned Mullions'}]},{id:'fourPoster',title:'Four-Poster Bed'}]},
  {title:'Guest wing',rows:[{id:'guestOpen',title:'Open Yoga & Wellness Rooms'},{id:'reformer',title:'Pilates Reformer'},{id:'guestSuite',title:'Guest Suite Updates'},{id:'skylights',title:'Guest Wing Skylights'}]},

@@ -30,11 +30,12 @@ await build({entryPoints:['components/studio/model/renovation-controls.tsx'],out
 const plans=await import('../tmp/plans.mjs'),{changeMenu,renovationState,rowToggled}=await import('../lib/house-model/renovation-data.ts').catch(async()=>{await build({entryPoints:['lib/house-model/renovation-data.ts'],outfile:'tmp/plans-data.mjs',bundle:true,platform:'node',format:'esm',alias:{'@':process.cwd()}});return import('../tmp/plans-data.mjs');});
 const rows=changeMenu.flatMap(p=>p.rows),off=renovationState(),list=value=>renderToStaticMarkup(createElement(plans.default,{value,ready:true,onChange(){},onHighlight(){},onCompare(){}}));
 assert.equal(list(off).match(/class="plan-row"/g).length,rows.length);assert(!list(off).includes('plan-look')&&!list(off).includes('plan-count'),'no count with no plan on');
-const garden={...off,wideGlass:true,kitchen:true};assert.equal(list(garden).match(/plan-look/g).length,1);
+const garden={...off,oakCorner:true,kitchen:true},gable={...off,masterWindows:true};assert.equal(list(garden).match(/plan-look/g).length,1);
 // A plan's versions stand under it in the list while it is on, and nowhere else; so do its Highlight button and Compare.
-for(const label of ['Large Panes','As Permitted','Oak Corner','Hold to compare','Turn all off'])assert(list(garden).includes(label)&&!list(off).includes(label),label);
-assert(!list(garden).includes('Doors open')&&list({...off,kitchen:true,oakCorner:true}).includes('Doors open'));
-{const on=renderToStaticMarkup(createElement(plans.default,{value:rowToggled(off,rows[0]),highlight:'wideGlass',ready:true,onChange(){},onHighlight(){},onCompare(){}}));
+for(const label of ['Full Gable','Aligned Mullions','Hold to compare','Turn all off'])assert(list(gable).includes(label)&&!list(off).includes(label),label);
+// The one Winter Garden offered has no versions to choose from, only its doors.
+assert(list(garden).includes('Doors open')&&!list(gable).includes('Doors open')&&!list(garden).includes('Winter Garden version'));
+{const on=renderToStaticMarkup(createElement(plans.default,{value:rowToggled(off,rows[0]),highlight:'oakCorner',ready:true,onChange(){},onHighlight(){},onCompare(){}}));
  assert(/plan-look" aria-pressed="true"/.test(on),'the highlighted plan shows as such');}
 // Only the Highlight button moves the view, and the way out of a cutaway is always on screen.
 {const page=fs.readFileSync('components/studio/model/house-model.tsx','utf8');
