@@ -54,7 +54,8 @@ export const toggled=(state:RenovationState,id:RenovationId):RenovationState=>{c
 export const offeredState=(ids?:readonly string[]):RenovationState=>versionNormal({...renovationState(),...(ids?.includes('oakCorner')?Object.fromEntries(oakDoors.filter(d=>ids.includes(d)||ids.includes('oakDoorsOpen')).map(d=>[d,true])):{}),...Object.fromEntries(offered.filter(r=>ids?ids.includes(r.id):!allVersions.includes(r.id)||setAside.has(baseOf(r.id)!)).map(r=>[r.id,true]))});
 /** The Changes panel as one list in four parts (James, 2026-12-21, in place of the main list, "Other Changes" tab and
  * "All on"). A change with versions is one row: switching it on picks its first version, and a strip under it swaps
- * versions. Every offered change is in exactly one row. */
+ * versions. Every offered change is in exactly one row, but for the guest office's open bed, which opens on a tap in the
+ * model (moving-parts.ts). */
 const isOffered=({id}:{id:RenovationId})=>!setAside.has(id);
 export type ChangeRow={id:RenovationId;title:string;versions?:readonly {id:RenovationId;label:string}[]};
 export const changeMenu:readonly {title:string;rows:readonly ChangeRow[]}[]=[
@@ -62,7 +63,7 @@ export const changeMenu:readonly {title:string;rows:readonly ChangeRow[]}[]=[
   {id:'kitchen',title:'Winter Garden',versions:([{id:'wideGlass',label:'Large Panes'},{id:'kitchen',label:'As Permitted'},{id:'oakCorner',label:'Oak Corner'}] as {id:RenovationId;label:string}[]).filter(isOffered)},
   {id:'east',title:'Lower East Façade Glass'},{id:'nookWindow',title:'Office Nook Window'},{id:'nook',title:'Layout Updates'},{id:'artWall',title:'Entrance Art Wall'},
   {id:'masterWindows',title:'Master Bedroom & Bath Windows',versions:[{id:'masterWindows',label:'Full Gable'},{id:'alignedGable',label:'Aligned Mullions'}]},{id:'fourPoster',title:'Four-Poster Bed'}]},
- {title:'Guest wing',rows:[{id:'guestOpen',title:'Open Yoga & Wellness Rooms'},{id:'reformer',title:'Pilates Reformer'},{id:'guestOffice',title:'Guest Office',versions:[{id:'guestOffice',label:'Sofa'},{id:'guestOfficeBed',label:'Bed open'}]},{id:'guestSuite',title:'Guest Suite Updates'},{id:'skylights',title:'Guest Wing Skylights'}]},
+ {title:'Guest wing',rows:[{id:'guestOpen',title:'Open Yoga & Wellness Rooms'},{id:'reformer',title:'Pilates Reformer'},{id:'guestOffice',title:'Guest Office'},{id:'guestSuite',title:'Guest Suite Updates'},{id:'skylights',title:'Guest Wing Skylights'}]},
  {title:'Outside',rows:[{id:'garage',title:'Front Garage'}]},
 ];
 /** Whether a row is on (any of its versions). */
@@ -70,7 +71,7 @@ export const rowOn=(state:RenovationState,row:ChangeRow)=>!!state[row.id];
 /** The version of a row that is showing. */
 export const rowVersion=(state:RenovationState,row:ChangeRow)=>row.versions?.find(v=>shownOn(state,v.id))?.id;
 /** The state after a row's switch is pressed: on with its first version, or off with all of them. */
-export const rowToggled=(state:RenovationState,row:ChangeRow):RenovationState=>rowOn(state,row)?toggled(state,rowVersion(state,row)??row.id):toggled(state,row.versions?.[0].id??row.id);
+export const rowToggled=(state:RenovationState,row:ChangeRow):RenovationState=>rowOn(state,row)?toggled(state,versionsOf[row.id]?.find(v=>state[v])??row.id):toggled(state,row.versions?.[0].id??row.id);
 /** The state after a version is picked in a row's strip. */
 export const rowPicked=(state:RenovationState,row:ChangeRow,id:RenovationId):RenovationState=>shownOn(state,id)?state:toggled(state,id);
 /** How many rows are on. */
