@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import * as T from 'three';
 import {build} from 'esbuild';
-await build({entryPoints:['lib/house-model/build-model.ts','lib/house-model/entrance-garden.ts','lib/house-model/site-data.ts'],outdir:'tmp/entrance-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external'});
+await build({entryPoints:['lib/house-model/build-model.ts','lib/house-model/entrance-garden.ts','lib/house-model/site-data.ts','lib/house-model/foliage.ts'],outdir:'tmp/entrance-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external'});
 const {buildHouseModel}=await import('../tmp/entrance-check/build-model.mjs');
 const {entranceRoute,drivewayFootprint,insideEntrancePolygon}=await import('../tmp/entrance-check/entrance-garden.mjs');
-const {sitePoint}=await import('../tmp/entrance-check/site-data.mjs');
+const {sitePoint,guestRoofFrame}=await import('../tmp/entrance-check/site-data.mjs');
 for(const realistic of [false,true]){
  const model=buildHouseModel(realistic);model.root.updateMatrixWorld(true);
  const walk=model.root.getObjectByName('front-door-walkway');assert(walk);
@@ -43,3 +43,14 @@ for(const realistic of [false,true]){
  model.dispose();
 }
 console.log('Passed in both detail settings: continuous narrow approach, planted edges, removed slab, shallow step, and the front garden hedge, gravel path and trough.');
+// The two broadleaves along the guest wing's gable keep outside it: no leaf or bough comes within 10 cm of the study
+// behind the wall (the gable's inner face is at z −9 in the wing's own frame), drawn as leaf cards or as leaves.
+{const {foliageMaterials}=await import('../tmp/entrance-check/foliage.mjs');
+ const room=new T.Matrix4().makeRotationY(guestRoofFrame.rotation).setPosition(guestRoofFrame.center[0],0,guestRoofFrame.center[1]).invert(),v=new T.Vector3(),at=new T.Matrix4(),own=new T.Matrix4();
+ for(const style of ['hybrid','leaves']){const model=buildHouseModel(true,undefined,foliageMaterials(style),false);model.root.updateMatrixWorld(true);let near=0;
+  model.trees.traverse(o=>{if(!o.isInstancedMesh)return;const p=o.geometry.attributes.position;o.geometry.computeBoundingSphere();const {center,radius}=o.geometry.boundingSphere;
+   for(let i=0;i<o.count;i++){o.getMatrixAt(i,own);at.multiplyMatrices(o.matrixWorld,own).premultiply(room);v.copy(center).applyMatrix4(at);
+    if(Math.hypot(v.x,v.z+9)>radius*at.getMaxScaleOnAxis()+4)continue;near++;
+    for(let k=0;k<p.count;k++){v.fromBufferAttribute(p,k).applyMatrix4(at);assert(!(v.x>-3.2&&v.x<1.4&&v.z>-9.1&&v.z<9&&v.y>3.1&&v.y<6.6),`${style}: ${o.name||'leaves'} inside the guest study at ${v.toArray().map(n=>n.toFixed(2))}`);}}});
+  assert(near>0,'trees stand by the gable');model.dispose();}
+ console.log('Passed: the trees along the guest wing\u2019s gable stay out of the study.');}

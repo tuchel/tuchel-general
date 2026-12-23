@@ -32,13 +32,13 @@ export function fromPaths(x:number,z:number,lines:readonly number[][]=[SIDE_ROAD
  for(const [wide,...l] of lines)for(let i=0;i+3<l.length;i+=2){const [ax,az]=[l[i],l[i+1]],dx=l[i+2]-ax,dz=l[i+3]-az,t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz||1)));best=Math.min(best,Math.hypot(x-ax-t*dx,z-az-t*dz)-wide/2);}
  return best;
 }
-/** Ribbons laid on the ground `at` gives, a post every 2.5 m, the middle a little proud; `skip` leaves a piece out by where it starts.
+/** Ribbons laid on the ground `at` gives, a post every `each` metres, the middle a little proud; `skip` leaves a piece out by where it starts.
  * `even`: a made road with straight edges, not a trodden path; `flare` widens its first metres into the road it leaves. */
-export function ribbon(lines:readonly number[][],at:(x:number,z:number)=>number,{even=false,flare=0,skip}:{even?:boolean;flare?:number;skip?:(x:number,z:number)=>boolean}={}){
+export function ribbon(lines:readonly number[][],at:(x:number,z:number)=>number,{even=false,flare=0,each=2.5,skip}:{even?:boolean;/** How far apart the posts are (m). */each?:number;flare?:number;skip?:(x:number,z:number)=>boolean}={}){
  const position:number[]=[],uv:number[]=[],index:number[]=[];
  for(const [wide,...line] of lines){
   const run:[number,number][]=[];
-  for(let i=0;i+3<line.length;i+=2){const [ax,az,bx,bz]=line.slice(i,i+4),n=Math.max(1,Math.round(Math.hypot(bx-ax,bz-az)/2.5));for(let k=i?1:0;k<=n;k++)run.push([ax+(bx-ax)*k/n,az+(bz-az)*k/n]);}
+  for(let i=0;i+3<line.length;i+=2){const [ax,az,bx,bz]=line.slice(i,i+4),n=Math.max(1,Math.round(Math.hypot(bx-ax,bz-az)/each));for(let k=i?1:0;k<=n;k++)run.push([ax+(bx-ax)*k/n,az+(bz-az)*k/n]);}
   const first=position.length/3;let gone=0;
   run.forEach(([x,z],i)=>{
    if(i)gone+=Math.hypot(x-run[i-1][0],z-run[i-1][1]);

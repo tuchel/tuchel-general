@@ -5,7 +5,7 @@ import {Dialog} from 'radix-ui';
 import {Vector3} from 'three';
 import type {HouseViewer} from '@/lib/house-model/viewer';
 import type {Level} from '@/lib/house-model/site-data';
-import {renovationState,type RenovationState} from '@/lib/house-model/renovation-data';
+import {doorsShut,oakDoors,renovationState,type RenovationState} from '@/lib/house-model/renovation-data';
 import {study,comfort,designWeek,plant,terminal,systems,groundSystems,winterReserve,type System} from '@/lib/house-model/climate';
 import {climateScene,layers,type Layer} from '@/lib/house-model/climate-scene';
 import {runs,type Fit} from '@/lib/house-model/joinery';
@@ -76,7 +76,7 @@ export default function CoolingOverlay({schematic,viewer,level,changes,onClose}:
  const [hour,setHour]=useState(16),[playing,play]=useState(false),[heat,setHeat]=useState(false);
  const [minimal,minimize]=useState(false);
  const [reset,recenter]=useState(0),[open,setOpen]=useState(false);
- const selected=useMemo(()=>building==='current'?{...changes,oakDoorsOpen:false}:{...renovationState(),kitchen:building==='oak',oakCorner:building==='oak'},[building,changes]);
+ const selected=useMemo(()=>building==='current'?doorsShut(changes):{...renovationState(),kitchen:building==='oak',oakCorner:building==='oak'},[building,changes]);
  const pair=useMemo(()=>(all?[false,true]:[false]).map(economy=>study(selected,economy,shade,leaky,offsets)),[all,selected,shade,leaky,offsets]);
  const st=pair[+eco],r=st.rooms.find(a=>a.id===room)??st.rooms[0],i=st.rooms.indexOf(r);
  const daily=mode==='Summer day',thermal=mode==='Thermal',winter=thermal&&heat;
@@ -156,7 +156,7 @@ export default function CoolingOverlay({schematic,viewer,level,changes,onClose}:
    <button key={n} style={{background:p.color}} aria-pressed={r.id===p.room} aria-label={st.rooms.find(a=>a.id===p.room)?.name+' '+p.text} onClick={()=>choose(p.room!)}>{p.text}</button>
    :<span key={n} style={{background:p.color}}>{p.text}</span>)}</div>
   <div className="cool-top cool-paper">
-   <div className="cool-row"><strong><Fan size={17}/> Cooling</strong>
+   <div className="cool-row"><strong aria-label="Cooling" title="Cooling"><Fan size={18}/></strong>
     <select aria-label="System" value={scheme.id} onChange={e=>pick(choices.find(s=>s.id===e.target.value)!)}>
      {choices.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}
     </select>
@@ -180,7 +180,7 @@ export default function CoolingOverlay({schematic,viewer,level,changes,onClose}:
     <span>{f(designWeek[index].temp)} out · {f(comfort(hour,eco)+offset/1.8)} set</span>
    </div>}
    {distribution&&<div className="cool-row cool-route">{(['branch','circuit','all'] as const).map((id,i)=>fit&&id==='circuit'&&r.id!=='guestBath'&&r.id!=='landing'?null:<button key={id} aria-pressed={route===id} onClick={()=>setExtent(id)}>{(fit?['Local','Shared air','All local']:['Branch','To plant','All lines'])[i]}</button>)}</div>}
-   <p>{note}</p>
+   <p>{note} <small>· {fit?'Fitted study':'Original pipe study'} · {targets[+eco]} night / day{Object.values(offsets).some(Boolean)?' + room settings':''} · {shade?'shaded':'no screens'}</small></p>
    <div className="cool-row cool-totals">
     <span>{winter?'Zone loss':daily||thermal?'Zone now':'Zone peak'}<b>{kw(winter?r.heat:thermal||daily?h.total:r.peak)}</b></span>
     <span>{winter?'House loss':daily||thermal?'House now':'House peak'}<b>{kw(winter?st.heat:thermal||daily?st.hours[index]:st.peak)}</b></span>
@@ -189,9 +189,8 @@ export default function CoolingOverlay({schematic,viewer,level,changes,onClose}:
      <Dialog.Portal>
       <Dialog.Overlay className="cool-scrim"/>
       <Dialog.Content className="cool-sheet cool-paper cool-data">
-       <header className="cool-row"><Dialog.Title>{r.name}</Dialog.Title><Dialog.Close aria-label="Close details"><X size={20}/></Dialog.Close></header>
+       <header className="cool-row"><Dialog.Title>{r.name}</Dialog.Title>{!fit&&<Dialog.Description>Original pipe study · {u.location}</Dialog.Description>}<Dialog.Close aria-label="Close details"><X size={20}/></Dialog.Close></header>
        {fit?<FittedDetails a={fit}/>:<>
-       <Dialog.Description>Original pipe study · {u.location}</Dialog.Description>
        <div className="cool-metrics">
         <span>Width × height × depth<b>{dims}</b></span><span>Coil duty<b>{kw(u.coil)}</b></span>
         <span>Air · peak / night<b>{Math.ceil(u.air)} / {Math.ceil(u.night)} m³/h</b></span><span>Water at 6 / 11°C<b>{Math.ceil(u.water)} L/h</b></span>
@@ -220,14 +219,13 @@ export default function CoolingOverlay({schematic,viewer,level,changes,onClose}:
      <Dialog.Portal>
       <Dialog.Overlay className="cool-scrim"/>
       <Dialog.Content className="cool-sheet cool-paper">
-       <header className="cool-row"><Dialog.Title>Cooling & heating</Dialog.Title><Dialog.Close aria-label="Close comparison"><X size={20}/></Dialog.Close></header>
-       <Dialog.Description>Whole-house screening · {st.rooms.length} zones · doors closed</Dialog.Description>
+       <header className="cool-row"><Dialog.Title>Cooling & heating</Dialog.Title><Dialog.Description>{st.rooms.length} zones · doors closed</Dialog.Description><Dialog.Close aria-label="Close comparison"><X size={20}/></Dialog.Close></header>
        <label>Installation<select aria-label="Installation" value={original?'original':'fitted'} onChange={e=>{setOriginal(e.target.value==='original');setExtent('branch');}}>
         <option value="fitted">Fitted cabinetry</option><option value="original">Original pipe study</option>
        </select></label>
        {original&&<p>The earlier cabinets and full plant routes are retained for comparison. They do not describe the fitted layout.</p>}
        <label>House<select aria-label="House" value={building} onChange={e=>{setBuilding(e.target.value);if(room==='winter'&&e.target.value==='base')choose('kitchen');}}><option value="current">Current changes</option><option value="base">As built</option><option value="oak">As built + Oak Corner</option></select></label>
-       {building==='current'&&changes.oakDoorsOpen&&<p>Oak Corner sliders are closed for sizing. Cooling pauses locally with the doors open.</p>}
+       {building==='current'&&oakDoors.some(d=>changes[d])&&<p>Oak Corner sliders are closed for sizing. Cooling pauses locally with the doors open.</p>}
        <label><input type="checkbox" checked={shade} onChange={e=>setShade(e.target.checked)}/> Exterior screens on sunlit glass</label>
        <label><input type="checkbox" checked={leaky} onChange={e=>setLeaky(e.target.checked)}/> Test higher heat loss and air leakage</label>
        <h3>Heat wave · 22–36°C outside</h3>
@@ -268,7 +266,7 @@ export default function CoolingOverlay({schematic,viewer,level,changes,onClose}:
      </Dialog.Portal>
     </Dialog.Root>
    </div>
-   <small>{fit?'Fitted study':'Original pipe study'} · {targets[+eco]} night / day{Object.values(offsets).some(Boolean)?' + room settings':''} · {shade?'shaded':'no screens'}</small></>}
+   </>}
    {minimal&&<div className="cool-mini">{r.name} · {kw(winter?r.heat:thermal||daily?h.total:r.peak)}</div>}
   </div>
  </section>;

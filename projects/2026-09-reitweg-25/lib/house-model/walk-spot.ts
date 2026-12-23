@@ -45,6 +45,8 @@ export function createSpotFinder(surfaces:()=>T.Mesh[],land:()=>T.Object3D[]){
   return behind;
  };
  return {
+  /** Whether nothing solid stands on a sight line before `far` metres; glass does not count. */
+  clear:(line:T.Ray,far:number)=>!cast(line.origin,line.direction,far,solids()).some(h=>!glass(h.object)),
   /** The spot a sight line leads to. It passes through glass; under a roof it is the room below. */
   pick:(line:T.Ray,blockers:T.Object3D[]=[]):WalkSpot|undefined=>{
    const meshes=solids(),hit=cast(line.origin,line.direction,3000,meshes).find(h=>water(h.object)||!glass(h.object));

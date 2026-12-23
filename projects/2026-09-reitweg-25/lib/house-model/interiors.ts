@@ -8,6 +8,8 @@ import {loungeChair} from './lounge-chair';
 import {wineCellar} from './wine-cellar';
 import {hobbyRoom} from './hobby-room';
 import {garageFitout} from './garage-fitout';
+import {guestOffice} from './guest-office';
+import {guestBooth} from './guest-kitchenette';
 
 /** Recognizable existing pieces reconstructed from the original photo library.
  * Room registration follows the exposé. Furniture dimensions are visual estimates.
@@ -531,20 +533,26 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
  // behind the roof's posts, a grey mattress and cushions along the knee wall. A white desk about 2.4 m long stands on
  // the east wall between the door wall and the tie beam: drawer unit and printer at the north end, two white shelves
  // above, a black chair. No invented double bed.
- g=wing(-2.255,-6.05);g.name='guest-study-daybed-against-wall';box(g,0,0,0,1.91,.45,6.2,m.pine);box(g,-.45,.45,-.45,.95,.12,5,m.grey,true);
+ g=wing(-2.255,-6.05);g.name='guest-study-daybed-against-wall';g.userData.replacedBy='guestOffice';box(g,0,0,0,1.91,.45,6.2,m.pine);box(g,-.45,.45,-.45,.95,.12,5,m.grey,true);
  for(const [z,mat] of [[-2.6,m.grey],[-2.1,m.navy],[-1.5,m.grey],[-.6,m.rust],[.4,m.navy],[1.3,m.grey]] as [number,T.Material][]){const o=box(g,-.78,.57,z,.14,.36,.44,mat,true);o.rotation.z=-.3;}
  for(const z of [-2.3,-.75,.8,2.35]){box(g,.957,.06,z,.012,.33,1.5,m.pine);for(const d of [-.06,.06])round(group(g,.975,.3,z+d,0),0,0,0,.022,.02,m.charcoal).rotation.z=Math.PI/2;}
- g=wing(1.08,-4.25);g.name='guest-study-desk';box(g,0,.71,0,.62,.04,2.4,m.white);box(g,.02,0,-.94,.56,.71,.5,m.white);for(const y of [.1,.3,.5])box(g,-.266,y+.14,-.94,.012,.02,.16,m.charcoal);box(g,.02,0,1.17,.56,.71,.04,m.white);
+ g=wing(1.08,-4.25);g.name='guest-study-desk';g.userData.replacedBy='guestOffice';box(g,0,.71,0,.62,.04,2.4,m.white);box(g,.02,0,-.94,.56,.71,.5,m.white);for(const y of [.1,.3,.5])box(g,-.266,y+.14,-.94,.012,.02,.16,m.charcoal);box(g,.02,0,1.17,.56,.71,.04,m.white);
  box(g,.02,.75,-.92,.4,.19,.46,m.charcoal,true);for(const y of [1.25,1.62])box(g,.185,y,-.2,.25,.035,1.7,m.white);chair(g,-.72,.25,-Math.PI/2,m.charcoal);
- g=wing(.05,-6.9);rug(g,1.75,3.2,m.cream,true);
- // Gallery kitchenette along the east wall.
- g=place(upper,342,878,Math.PI/2-.093);cabinets(g,2.8,.86,m.white);sink(g,-.63,0,.92);box(g,.73,.925,0,.47,.023,.44,m.charcoal);
+ g=wing(.05,-6.9);g.name='guest-study-rug';g.userData.replacedBy='guestOffice';rug(g,1.75,3.2,m.cream,true);
+ // The study refitted: a long desk, a sofa bed and a table for four (guest-office.ts).
+ g=wing(0,0);g.name='guest-office';g.userData.addedBy='guestOffice';guestOffice(g,material,chair);
+ // Gallery kitchenette, wall to wall along the east side as on the upper plan and in the owner's photographs (IMG_1600,
+ // IMG_1601, DDB63751): its oak top's back edge meets the east wall (inner face x 1.39), its ends the study's wall
+ // (z −2.64) and the bedroom's (z 1.435). The sink stands at the middle, a black tray north of it.
+ g=wing(1.07,-.603,Math.PI/2);g.name='guest-gallery-kitchenette';cabinets(g,4.076,.86,m.white);sink(g,0,0,.92);box(g,.85,.925,0,.47,.023,.44,m.charcoal);
  // The red folding bistro table, about 0.7 m across, stands against the bedroom wall between its door and the atrium
  // rail, a pink vase on it; a striped kilim runs down the middle of the gallery (owner photograph from the study door).
- g=wing(-1.1,1.04);g.name='guest-gallery-bistro-table';round(g,0,.7,0,.34,.02,coral);
+ g=wing(-1.1,1.04);g.name='guest-gallery-bistro-table';g.userData.replacedBy='guestTable';round(g,0,.7,0,.34,.02,coral);
  for(const d of [-.2,.2]){rod(g,[-.24,0,d],[.24,.7,d],.018,coral);rod(g,[.24,0,d],[-.24,.7,d],.018,coral);}for(const x of [-.24,.24]){rod(g,[x,.012,-.2],[x,.012,.2],.018,coral);rod(g,[x*.4,.4,-.2],[x*.4,.4,.2],.014,coral);}
  round(g,.05,.72,0,.055,.1,m.pink);solid(g,ball,m.pink,.05,.85,0,.045,.045,.045);
- g=wing(-.32,-.62);g.name='guest-gallery-kilim';box(g,0,.004,0,1.2,.012,2.4,m.pink);[m.rust,m.grey,rugPink,m.rust,m.cream,m.grey,rugPink,m.rust,m.grey].forEach((mat,i)=>box(g,0,.016,-1.04+i*.26,1.2,.004,.13,mat));
+ g=wing(-.32,-.62);g.name='guest-gallery-kilim';g.userData.replacedBy='guestTable';box(g,0,.004,0,1.2,.012,2.4,m.pink);[m.rust,m.grey,rugPink,m.rust,m.cream,m.grey,rugPink,m.rust,m.grey].forEach((mat,i)=>box(g,0,.016,-1.04+i*.26,1.2,.004,.13,mat));
+ // The table for four with built-in benches, in the bistro table's and the kilim's place (guest-kitchenette.ts).
+ g=wing(0,0);g.name='guest-booth';g.userData.addedBy='guestTable';guestBooth(g,material);
  // Guest bedroom: the bed turned across the room, its head to the west knee wall, centred under the west slope's roof windows
  // (owner's request); a stump table either side.
  g=place(upper,214.6,1149.2,Math.PI/2-.093);g.name='guest-bedroom-bed-under-skylights';bed(g,1.8);

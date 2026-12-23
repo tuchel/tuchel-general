@@ -1,6 +1,6 @@
 'use client';
 import {parkPlaces,type ParkPlace} from '@/lib/house-model/park-places';
-import {lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react';
+import {lazy,Suspense,useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowLeft,ArrowUpRight,Bird,Box,Layers,MapPin,Menu,Sun,X} from 'lucide-react';
 import {Dialog} from 'radix-ui';
 import {defaultWorld,scenes,type World} from '@/lib/house-model/scenes';
@@ -8,6 +8,7 @@ import {SceneControls,useBernried} from './scene-controls';
 import RenovationControls from './renovation-controls';
 import {WalkJoysticks} from './walk-joysticks';
 import {WalkMarker} from './walk-marker';
+import {PartDots} from './part-dots';
 import {RoomsPanel,LightPanel,MorePanel,floors,type ViewKey,type Weather} from './model-panels';
 import {renovations,offered,offeredState,shownOn,renovationState,type RenovationState,type RenovationId} from '@/lib/house-model/renovation-data';
 import {places,initialAir,type Place,type AirState} from '@/lib/house-model/experience-data';
@@ -103,6 +104,8 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false),[materials,setMaterials]=useState<'loading'|'ready'>('ready');
  // The preset that could not run here, when the model dropped to a lighter one.
  const [fellBack,setFellBack]=useState<Quality|false>(false);
+ // A part of the house that moves was tapped, or its dot.
+ const movePart=useCallback((key:keyof RenovationState)=>setChanges(c=>({...c,[key]:!c[key]})),[]);
  const [level,setLevel]=useState<Level>('exterior'),[view,setView]=useState<ViewKey|null>('alps'),levelRef=useRef<Level>('exterior');
  const fly=useRef(()=>{});
  useEffect(()=>{levelRef.current=level;},[level]);
@@ -114,7 +117,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   return offeredState(ids);
  });
  // Clouds start off, so the sun's light reads alone while the time of day is scanned.
- const [manualSun,setSun]=useState(()=>asksForSnow()?{...START,day:SNOW_DAY}:START),[clouds,setClouds]=useState(false),[neighbors,setNeighbors]=useState(false),[sims,setSims]=useState(false),[air,setAir]=useState<AirState>(initialAir);
+ const [manualSun,setSun]=useState(()=>asksForSnow()?{...START,day:SNOW_DAY}:START),[clouds,setClouds]=useState(false),[sims,setSims]=useState(false),[air,setAir]=useState<AirState>(initialAir);
  const [manualSnow,setSnowing]=useState(asksForSnow);
  const [manualRain,setRaining]=useState(asksForRain);
  const [settings,setWorld]=useState<World>(defaultWorld),[planets,setPlanets]=useState<string[]>([]);
@@ -202,6 +205,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
      edge:safariBars()?{row:()=>-(host.current?.getBoundingClientRect().top??0),colour:css=>{if(shown.current)barColour(css);}}:undefined,
      onWander:setWandered,onHeading:deg=>{if(compass.current)compass.current.style.transform=`rotate(${deg}deg)`;},
      onSpot:next=>{setSpot(next);if(next){setRegion(null);setPanel(null);}},
+     onTouch:movePart,
      onRequest:request=>{if(request==='exit'){fly.current();return;}const next=levelRef.current==='exterior'?'alps':'top';setView(next);setRegion(null);api.current?.view(next);},
      onWhere:at=>{where.current=at;drawMap.current?.();},
     });
@@ -222,7 +226,6 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  useEffect(()=>{if(ready)api.current?.setWorld(cooling?defaultWorld:world);},[ready,world,cooling]);
  useEffect(()=>{if(ready&&!cooling)api.current?.setSun({enabled:true,...sun});},[ready,sun,cooling]);
  useEffect(()=>{if(ready)api.current?.setClouds(!cooling&&drifting);},[ready,drifting,cooling]);
- useEffect(()=>{if(ready)api.current?.setNeighbors(neighbors);},[ready,neighbors]);
  useEffect(()=>{if(ready)api.current?.setSims(!cooling&&sims);},[ready,sims,cooling]);
  useEffect(()=>{if(ready)api.current?.setSnowing(!cooling&&snowing);},[ready,snowing,cooling]);
  useEffect(()=>{if(ready)api.current?.setRaining(!cooling&&raining);},[ready,raining,cooling]);
@@ -302,6 +305,9 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   // seen from outside, each from its own overview.
   // The guest suite's changes are seen from inside it, standing in the bedroom.
   if(id==='guestSuite'){chooseView('guest');return;}
+  // The office is seen standing in it, from beside its door.
+  if(id==='guestOffice'||id==='guestOfficeBed'){chooseView('guestStudy');return;}
+  if(id==='guestTable'){chooseView('kitchenette');return;}
   // The reformer is seen standing in the yoga room.
   if(id==='reformer'){chooseView('yoga');return;}
   // The four-poster is seen standing in the master bedroom.
@@ -340,6 +346,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  const reading=sunStudyReading({enabled:true,...sun}),selected=region?regions[region]:undefined;
  const caption=place?{title:place.label,detail:place.caption}:room?{title:room.label,detail:room.detail}:view&&view in viewpoints?{title:level==='exterior'?viewpoints[view as Viewpoint].label:view==='top'?floors.find(f=>f.id===level)!.label:viewpoints[view as Viewpoint].label,detail:level==='exterior'?'':'Walls cut at window height'}:level!=='exterior'?{title:floors.find(f=>f.id===level)!.label,detail:'Walls cut at window height'}:undefined;
  const busy=!!air.message;
+ const close=<button className="model-panel-close" aria-label="Close" onClick={()=>setPanel(null)}><X size={18}/></button>;
  return <div className="house-model-page">
   <div className="model-stage">
    <div ref={host} className="model-canvas"/>
@@ -371,16 +378,16 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
    {liveMode&&!panel&&!busy&&<div className="model-scene-status" role="status">Bernried · {world.weather?`${world.weather.temp.toFixed(1)} °C`:bernried.error?'Weather unavailable':'Updating…'}</div>}
    {busy&&<div className="model-status" role="status"><div><small>{air.message}</small></div><button onClick={()=>api.current?.breeze?.quiet()}>Close</button></div>}
    {panel&&<section className={'model-panel model-panel-'+panel} role="dialog" aria-label={panelTitles[panel]}>
-    <header><h2>{panelTitles[panel]}</h2><button className="model-panel-close" aria-label="Close" onClick={()=>setPanel(null)}><X size={18}/></button></header>
-    {panel==='rooms'&&<RoomsPanel level={level} view={view} park={!!api.current?.visitPark} onView={v=>{chooseView(v);setPanel(null);}} onLevel={l=>{chooseLevel(l);setPanel(null);}}/>}
-    {panel==='plans'&&<RenovationControls value={changes} onChange={setChanges} highlight={highlight?.id} onHighlight={id=>id?highlightPlan(id):leaveHighlight()} onCompare={setComparing} ready={ready&&!failed}/>}
-    {panel==='light'&&<LightPanel instant={liveMode?bernried.clock.instant:undefined} day={sun.day} minutes={sun.minutes} onChange={setDate} weather={realistic?weather:undefined} offered={['clear',...(tiers[quality].clouds?['clouds' as const]:[]),'rain','snow','live']} onWeather={chooseWeather}
+    {panel==='rooms'&&<RoomsPanel close={close} level={level} view={view} park={!!api.current?.visitPark} onView={v=>{chooseView(v);setPanel(null);}} onLevel={l=>{chooseLevel(l);setPanel(null);}}/>}
+    {panel==='plans'&&<RenovationControls value={changes} onChange={setChanges} highlight={highlight?.id} onHighlight={id=>id?highlightPlan(id):leaveHighlight()} onCompare={setComparing} ready={ready&&!failed} close={close}/>}
+    {panel==='light'&&<LightPanel close={close} instant={liveMode?bernried.clock.instant:undefined} day={sun.day} minutes={sun.minutes} onChange={setDate} weather={realistic?weather:undefined} offered={['clear',...(tiers[quality].clouds?['clouds' as const]:[]),'rain','snow','live']} onWeather={chooseWeather}
      scene={world.mode} onScene={chooseScene} fire={!!world.fire} onFire={lit=>{fire(lit);if(lit){chooseView('fireside');setPanel(null);}}}>
      <SceneControls world={world} error={bernried.error} day={sun.day} dark={reading.elevation< -5} planets={planets} lines={()=>setWorld(prev=>({...prev,lines:!prev.lines}))} visit={v=>{chooseView(v);setPanel(null);}} fire={fire}/>
     </LightPanel>}
-    {panel==='more'&&<MorePanel onStudio={ready&&!busy?()=>{setPanel(null);setRegion(null);openStudio();}:undefined} onCooling={ready&&!busy?()=>{setPanel(null);setRegion(null);setCooling(api.current);}:undefined} onInspect={ready&&!busy?()=>{setPanel(null);setRegion(null);setInspecting(api.current);}:undefined} quality={quality} detected={detected} computer={computer} onQuality={chooseQuality} smooth={smooth} onSmooth={quality==='extreme'&&computer?chooseSmooth:undefined} air={air} heavy={tiers[quality].photographic} neighbors={neighbors} onNeighbors={setNeighbors} sims={sims} onSims={setSims} map={map} onMap={chooseMap}
+    {panel==='more'&&<MorePanel close={close} onStudio={ready&&!busy?()=>{setPanel(null);setRegion(null);openStudio();}:undefined} onCooling={ready&&!busy?()=>{setPanel(null);setRegion(null);setCooling(api.current);}:undefined} onInspect={ready&&!busy?()=>{setPanel(null);setRegion(null);setInspecting(api.current);}:undefined} quality={quality} detected={detected} computer={computer} onQuality={chooseQuality} smooth={smooth} onSmooth={quality==='extreme'&&computer?chooseSmooth:undefined} air={air} heavy={tiers[quality].photographic} sims={sims} onSims={setSims} map={map} onMap={chooseMap}
      onSave={limit=>{setPanel(null);void api.current?.saveImage(limit);}} onBreeze={on=>api.current?.breeze?.breeze(on)} onSound={on=>void api.current?.breeze?.sound(on)} onAbout={()=>{setPanel(null);setAbout(true);}}/>}
    </section>}
+   {ready&&!panel&&!comparing&&api.current&&<PartDots viewer={api.current} onTouch={movePart}/>}
    {spot&&ready&&!panel&&api.current&&<WalkMarker spot={spot} viewer={api.current} onWalk={walkHere}/>}
    {place&&touch&&ready&&!panel&&<WalkJoysticks onChange={(move,look)=>api.current?.joystick(move,look)}/>}
    {ready&&!busy&&(highlight||level!=='exterior')&&<button className="model-leave" onClick={leaveHighlight}><X size={17} aria-hidden/>{level!=='exterior'?'Close cutaway':'Back to your view'}</button>}
@@ -399,10 +406,11 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
    <ul>{sourceNotes.map(note=><li key={note}>{note}</li>)}
     <li>The garage’s cars are “2026 Tesla Model Y Performance” by BloxBloger (CC BY-NC 4.0) and “FREE 1975 Porsche 911 (930) Turbo” by Lionsharp Studios (CC BY 4.0), both from Sketchfab, scaled to their published lengths and compressed.</li>
     <li>The two figures of Sims Mode are built from MakeHuman’s base mesh, skins and system assets (CC0) and clothes from the MakeHuman community (makehumancommunity.org): the shirt, short trousers, trilby and blouse by Elvaerwyn (CC BY); the bodice and skirt by MargaretToigo, the knee socks by Joel Palmius, the beard by grinsegold and the hair bun by RehmanPolanski (CC0).</li>
-    <li>The neighbors’ buildings come from the Bavarian survey’s 3D building models (LoD2), © Bayerische Vermessungsverwaltung, geodaten.bayern.de, CC BY 4.0, on the model’s level ground. Their hedges, fence and shrubs stand only where the owner’s photographs show them, placed to about 2 m. No. 27’s lot is traced from an aerial photograph, to about 1.5 m; its plants’ heights are estimates, and its walls are blank because no photograph shows their windows. The lane beyond the plot follows <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a> (ODbL), by way of Overture Maps.</li>
+    <li>The neighbors’ buildings, and Bernried’s within 900 m, come from the Bavarian survey’s 3D building models (LoD2), © Bayerische Vermessungsverwaltung, geodaten.bayern.de, CC BY 4.0. Bernried’s roof colors are read off an aerial photograph where it shows them; walls, windows and chimneys are estimates. The neighbors’ hedges, fence and shrubs stand only where the owner’s photographs show them, placed to about 2 m. No. 27’s lot is traced from an aerial photograph, to about 1.5 m; its plants’ heights are estimates, and its walls are blank because no photograph shows their windows. The lane beyond the plot follows <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a> (ODbL), by way of Overture Maps.</li>
     <li>The distant land, the Alps included, stands at its true bearing and height as seen from the house, and the country around the garden on its own heights: Copernicus DEM GLO-30, produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. A few cut-off summits come from Terrain Tiles (Mapzen, on AWS Open Data): Austria terrain data © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich. Its colors contain modified Copernicus Sentinel data 2022–2025.</li>
     <li>Bernried Park’s outline, paths, benches, jetty, shore and buildings come from <a href="https://overturemaps.org/" target="_blank" rel="noreferrer">Overture Maps</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>, ODbL. Its trees stand where, and as tall as, the canopy height map by Meta and the World Resources Institute (CC BY 4.0) has them; their species are a guess.</li>
     <li>The churches of Bernried, Seeshaupt and Holzhausen, the villages’ houses and the woods round the lake stand where the same two maps have them. The towers’ shapes and heights are read off photographs; the houses’ roofs and colors are a guess.</li>
+    <li>The roads round Bernried, the Kochelseebahn, its platform and the road bridge over it follow the same map. Their widths are estimates, and where the masts of the overhead line stand is a guess.</li>
     <li>Live Bernried uses <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> weather estimates for the town. Snow cover, skyglow and meteor showers are illustrative. <a href="/assets/sky-credits.txt" target="_blank" rel="noreferrer">Night sky credits</a></li>
     <li>Surfaces use tileable textures generated to match the photographed cladding, roof slates, oak, limestone and lawn. Sunlight follows the calculated sun for the address; sky light inside rooms is precomputed from the building’s openings.</li></ul>
    <div className="button-row"><a href="/assets/expose.pdf#page=18" target="_blank" rel="noreferrer">Original exposé ↗</a><a href="/assets/house-model-source-notes.json" target="_blank" rel="noreferrer">Model assumptions ↗</a></div>

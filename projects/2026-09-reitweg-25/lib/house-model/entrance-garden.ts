@@ -19,12 +19,12 @@ export const roadsideInset=(()=>{const [n,a,b,south]=[[336,399],[365,422],[346,6
 export const drivewayIsland=[[-33.3,-4.40],[-31.6,-3.75],[-29.3,-2.90],[-27.2,-2.15],[-26.65,-1.7],[-27.1,-1.12],[-28.5,-1.32],[-30.2,-1.99],[-31.9,-2.67],[-33.3,-2.9]];
 /** Trees and a shrub along the walk that the owner's photographs show (the walk from the pedestrian gate in summer,
  * autumn and snow, the drive from both ends and from the guest roof, the frontage from the lane): world metres. Two
- * slender broadleaves in the bed along the guest wing's gable, their crowns up near its ridge; a Japanese-style pine in
+ * slender broadleaves in the bed along the guest wing's gable, their crowns up near its ridge and grown away from the wall, out of the study behind it; a Japanese-style pine in
  * the island between walk and drive, its trunk bending toward the walk; and a small multi-stemmed tree in the bed north
  * of the walk, just inside the gate. As garden trees: [x, z, crown radius, height, kind, tint, lean]. */
 const site=(x:number,z:number):[number,number]=>[x*181/12+874,z*181/12+531.5];
 export const ENTRANCE_TREES:(readonly [number,number,number,number,TreeKind,undefined,readonly [number,number]])[]=([
- [-23.7,-.65,1.7,6.5,'broadleaf',[0,-.4]],[-22.3,-.55,1.6,6.2,'broadleaf',[.1,-.35]],
+ [-23.7,-.85,1.35,6.5,'broadleaf',[0,-1.1]],[-22.3,-.8,1.25,6.2,'broadleaf',[.1,-1.1]],
  [-30.4,-2.7,2.4,4.8,'pine',[.4,-.7]],[-31.3,-6.3,1.3,4,'broadleaf',[0,-.3]],
 ] as [number,number,number,number,TreeKind,[number,number]][]).map(([x,z,r,h,kind,lean])=>[...site(x,z),r,h,kind,undefined,lean] as const);
 /** Rounded evergreen shrubs, [x, z, radius, height], world metres: a rhododendron about 1.7 m tall and 1.9 m across in

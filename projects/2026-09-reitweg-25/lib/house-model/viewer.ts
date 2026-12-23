@@ -1,12 +1,14 @@
 import * as T from 'three';
 import {overview,horizonRange} from './overview';
 import {COUNTRY,openCountry} from './open-country';
-import {createPark,parkLand} from './park';
+import {createPark,parkLand,PARK,PARK_LIGHT} from './park';
 import {parkPlaces,type ParkPlace} from './park-places';
 import {TRACED} from './carry';
 import {farTreeSheet} from './far-trees';
 import {farBanks} from './far-banks';
 import {farShore} from './far-shore';
+import {villageLand} from './bernried';
+import {countryRoads} from './roads';
 import {leafDraws} from './leaf-draws';
 import {paceOrbit} from './orbit-pacing';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -60,9 +62,10 @@ import {christmasTree} from './christmas-tree';
 import {buildPoolCover} from './pool-cover';
 import {createWalker,type WalkInput} from './walk';
 import {createSpotFinder,type WalkSpot} from './walk-spot';
+import {changedKeys,movingParts,smooth,type MovingPart} from './moving-parts';
 import {forWebGPU,lacking,smoothMotion,tierFor,type Quality} from './device-tier';
 import {createPerfReadout} from './perf-readout';
-import {neighborHouses} from './neighbors';
+import {neighborHouses,neighborVillage} from './neighbors';
 import {neighborLotHouses} from './neighbor-lot';
 import {renovationState,type RenovationState} from './renovation-data';
 import type {createRoutines,loadSims} from './sims';
@@ -70,6 +73,13 @@ import type {Where} from './mini-map';
 import {endStaleTouches} from './touches';
 import {HDR,hdrWanted} from './hdr';
 import {viewpoints,type Level,type Region,type Viewpoint} from './site-data';
+
+/** A hint on a part that moves when tapped: where it stands on the page. */
+export type PartDot={key:MovingPart['moving']['key'];label:string;x:number;y:number;seen:boolean};
+/** A part's hint shows once a metre there is this many pixels long. */
+const DOT_SCALE=20;
+/** Seconds to step out of the way of a part that opens. */
+const STEP_ASIDE=.8;
 
 export type ViewerOptions={
  quality:Quality;
@@ -94,6 +104,8 @@ export type ViewerOptions={
  cars?:Promise<CarModels|undefined>;
  /** A click or tap in an overview found a place to stand (walk-spot.ts), or the last one no longer applies. */
  onSpot?:(spot:WalkSpot|undefined)=>void;
+ /** A part of the house that moves was tapped (moving-parts.ts): its key in the renovation state should flip. */
+ onTouch?:(key:MovingPart['moving']['key'])=>void;
  onMaterials?:(status:'loading'|'ready')=>void;
  /** iPhone Safari paints its status bar solid: the mean colour of the drawn row `edge.row()` CSS pixels from the canvas
   * top, as a CSS colour, at most every 300 ms after a new frame, so the bar can take the colour of the view below it.
@@ -210,7 +222,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const stage=new T.Mesh(stageGeometry,stageMaterial);stage.position.y=realistic?-.035:-.53;stage.receiveShadow=true;stage.name='surrounding-ground';scene.add(stage);
  // Beyond the garden's setting lies the country itself (open-country.ts), and the level ground ends there.
  // Bernrieder Park between the house and the lake (park.ts); `?park=shore` starts at one of its places.
- const farTrees=setting&&foliage&&tier.park?farTreeSheet():undefined,park=farTrees&&foliage?createPark(scene,foliage,x=>terrain(x)-.035,()=>textures,farTrees):undefined;
+ const farTrees=setting&&foliage&&tier.park?farTreeSheet(tier.park==='light'):undefined,park=farTrees&&foliage?createPark(scene,foliage,x=>terrain(x)-.035,()=>textures,farTrees,tier.park==='light'?PARK_LIGHT:PARK,tier.grass):undefined;
  const country=setting&&foliage?openCountry(x=>terrain(x)-.035,foliage,tier.farWoodland,park&&parkLand,farTrees):undefined,wholeStage=stage.geometry,nearStage=country?terrainWithPoolOpening(groundOpenings(),COUNTRY.from):undefined;
  if(nearStage){const p=nearStage.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,terrain(p.getX(i)));nearStage.computeVertexNormals();}
  if(country&&setting){scene.add(country.group);setting.vegetation.add(country.woods);}
@@ -309,16 +321,15 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const probes=realistic&&tier.roomProbes&&nodes?createRoomProbes(renderer,scene,[model.root],()=>batches.meshes.filter(b=>{for(let a:T.Object3D|null=b;a;a=a.parent)if(!a.visible)return false;return true;}),
   lens=>{treesAway=true;drawTrees(scene,[lens],2/ROOM_PROBES.size,lens);},nodes):undefined;
  let live:ReturnType<typeof createLiveTrace>|undefined=undefined;
- // The neighbors' buildings (neighbors.ts), built the first time they are shown; with the setting, outside only. No. 27's
- // garden is part of the setting and always there; its houses stand to match it (neighbor-lot.ts).
- let neighbors:T.Group|undefined,neighborsOn=false;
- const showNeighbors=()=>{if(neighbors)neighbors.visible=neighborsOn&&level==='exterior';};
+ // The neighbors' buildings (neighbors.ts), outside only. No. 27's garden is part of the setting; its houses stand to
+ // match it (neighbor-lot.ts).
+ const neighbors=setting?neighborLotHouses():new T.Group();if(textures)finishSurfaces(neighbors,textures,waterTime,tier.weathered,tier.relief);
+ {const floor=(x:number)=>stage.position.y+terrain(x);neighbors.add(setting?neighborVillage(floor,[21,23]):neighborHouses(floor));}scene.add(neighbors);
  // Sims Mode (sims.ts): the two figures, loaded the first time it is turned on and set off on their routines from the
  // start each time. The basement view leaves them out; the ground-floor cutaway, whichever of them is upstairs.
  let sims:{group:T.Group;routines:ReturnType<typeof createRoutines>;figures:Awaited<ReturnType<typeof loadSims>>['figures']}|undefined,simsOn=false,simsLoading=false;
  const showSims=()=>{if(sims)sims.group.visible=simsOn&&level!=='basement';};
- // Snow lies by the sun study's date (snow.ts), and with it the light changes. Only in the whole-house view: a floor's
- // section opens its rooms to the sky.
+ // Snow lies by the sun study's date (snow.ts), and with it the light changes. Not in the upper floor's section.
  // Snow mode (snowfall.ts): while it falls the snow lies whatever the date, under a closed sky. Turned on over bare
  // ground, or off, the ground eases to its new state (`settling`); the light changes at once.
  let snowing=false,settling=false,settledAt=0,snowfall:Snowfall|undefined,flakesReady=false,snowSeconds=0;
@@ -345,10 +356,10 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  };
  // Mist lies at daybreak under an open sky (mist.ts), once there is a post chain to draw it; the horizon's colour is the air's.
  let mistFor:((r:LightReading)=>void)|undefined;
- // The studio lets the snow lie and fall around the cut-away ground floor too (`snowInCutaway`); the sky light's grid
- // still keeps it off the floors under the house's roof. The roof's own packed snow stays with the roof.
- let cutawaySnow=false;
- const outdoorLevel=()=>level==='exterior'||(cutawaySnow&&level==='ground');
+ // The date, the hour and the weather show round the cut-away ground floor as round the whole house, so a change seen up
+ // close is seen in the same conditions (James, 2026-12-23). The sky light's grid keeps the snow off the floors under
+ // the house's roof. The roof's own packed snow stays with the roof.
+ const outdoorLevel=()=>level==='exterior'||level==='ground';
  const snowNow=()=>study.enabled&&outdoorLevel()?groundSnow():0;
  const showSlabs=()=>slabs?.show(snow.amount>0&&level==='exterior');
  // The moments' own things: the stars, the seasons' and Christmas dressing and the fire. Built out of sight a while after
@@ -363,7 +374,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const met=new Set<T.Object3D>();
  const displayWorld=()=>{
   const reading=lighting?.reading;if(!reading)return;
-  const outside=level==='exterior',night=outside&&reading.elevation< -5;
+  const outside=outdoorLevel(),night=outside&&reading.elevation< -5;
   lighting?.deepen(world.mode==='stars'?STARLIT_SKY:1);
   if(night&&!stars)void loadStars();
   if(stars){
@@ -377,7 +388,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   if(dressed&&!decor)void loadDecor();
   if(decor){
    decor.group.visible=dressed&&outside;
-   decor.show(world.mode,renovations.garage,renovations.nook,reading.exposure,renovations.east);
+   decor.show(world.mode,renovations.garage,renovations.nook,reading.exposure,renovations.east,level==='exterior');
   }
   if(world.fire)kindle();
   if(fire){fire.group.visible=!!world.fire&&outside;fire.reset();if(!fire.group.visible)lighting?.setFire(0);}
@@ -402,12 +413,14 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   return moved;};
  // The wall shaded the floor in the sky and room bakes too, so they are baked again.
  const renovationsMoved=()=>{renderer.shadowMap.needsUpdate=true;bake?.request();bounce?.request();probes?.request();live?.invalidate();};
+ const parts=movingParts(model.root);
  const applyState=()=>{
+  parts.rest(renovations);
   model.setLevel(level,renovations);studioWallShown();batches.sync(model.stateOf(level,renovations));winterPool();
   snow.cover(snowCovers(renovations));
   {const covers=snowCovers(renovations);drifts?.build((x,z)=>!model.footprints.indoors(x,z)&&!(renovations.kitchen&&insideEntrancePolygon(x,z,winterGardenOutline))&&!underCover(covers,x,.5,z));}
   if(lighting&&!settling&&snowNow()!==snow.amount)relight();showSlabs();drifts?.show(snow.amount);
-  displayWorld();stage.visible=level!=='basement';showCountry();showNeighbors();showSims();renderer.shadowMap.needsUpdate=true;
+  displayWorld();if(lighting?.reading)mistFor?.(lighting.reading);stage.visible=level!=='basement';showCountry();neighbors.visible=level==='exterior';showSims();renderer.shadowMap.needsUpdate=true;
   if(bake)bake.outdoors=level==='exterior';
   bake?.request();bounce?.request();probes?.request();live?.invalidate();invalidate();
  };
@@ -437,7 +450,11 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    const start=new URLSearchParams(location.search).get('park')??wantPark;if(start&&start in parkPlaces)visitPark(start as ParkPlace);
   }
   clouds?.shade([country.group]);snowSurfaces([country.group]);showCountry();live?.invalidate();invalidate();
-  await Promise.all([lakeside!.load(),banks!.load(panorama)]);if(disposed)return;placed=true;clouds?.shade([lakeside!.group]);snowSurfaces([lakeside!.group,banks!.group]);showCountry();live?.invalidate();invalidate();},()=>{});
+  // Bernried stands on the ground as it is drawn: the park's, else the country's, eased out of the garden's.
+  const ground=(x:number,z:number)=>park&&parkLand.covers(x,z)?park.groundAt(x,z):villageLand(x,z,T.MathUtils.lerp(terrain(x)-.035,land(x,z),T.MathUtils.smoothstep(Math.max(Math.abs(x),Math.abs(z)),COUNTRY.from,COUNTRY.from+COUNTRY.ease)));
+  await Promise.all([lakeside!.load(ground),banks!.load(panorama)]);if(disposed)return;
+  lakeside!.group.add(countryRoads((x,z)=>park&&parkLand.covers(x,z)?park.groundAt(x,z):country.drawnAt(x,z),banks!.drawnAt));
+  placed=true;clouds?.shade([lakeside!.group]);snowSurfaces([lakeside!.group,banks!.group]);showCountry();live?.invalidate();invalidate();},()=>{});
  const horizon=accelerated&&panorama?horizonRange(panorama):undefined;
  let leaves:Awaited<ReturnType<typeof leafDraws>>;
  clouds?.shade([scene]);
@@ -463,7 +480,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  if(realistic&&gpu?.tsl&&nodes)shows=createPostGPU(renderer,scene,camera,{...image,crisp:tier.crisp||built.steerMotion,sharpen:()=>tier.crisp,lens:tier.lens&&lighting?{sun:lighting.sun}:undefined,contact:tier.weathered,wetMirror:tier.wetMirror,glowLamps:tier.lampGlow?lampsOutdoors():undefined,temporal:tier.temporal&&new URLSearchParams(location.search).get('taa')!=='off',hdr:()=>bright&&!plain?HDR.peak:0},{tsl:gpu.tsl,ao:gpu.ao,bloom:gpu.bloom,NodeMaterial:nodes.NodeMaterial,QuadMesh:nodes.QuadMesh});
  const post:Post|undefined=shows??(realistic?createPost(renderer,scene,camera,image):undefined);
  if(post){mistFor=r=>{if(scene.fog){
-  const outdoors=study.enabled&&level==='exterior',lies=outdoors&&!snowing&&!raining?Math.max(world.mode==='autumn'?.38:0,mistAmount(r.apparentElevation,study.minutes,study.day)):0;
+  const outdoors=study.enabled&&outdoorLevel(),lies=outdoors&&!snowing&&!raining?Math.max(world.mode==='autumn'?.38:0,mistAmount(r.apparentElevation,study.minutes,study.day)):0;
   // The lamps' glow hangs in mist, rain and falling snow, and faintly in any night's air (mist.ts).
   post.setMist(lies,scene.fog.color,outdoors?r.dusk*Math.max(lies,snowing||raining?1:0,AIR_GLOW.clear):0);}};if(lighting?.reading)mistFor(lighting.reading);}
  // Extreme: the pool mirrors the scene (pool-reflection.ts).
@@ -574,10 +591,66 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  };
  const focus=(x:number,z:number,y:number,span:number)=>{showSpot(undefined);leaveEyeLevel();rig.frame({target:new T.Vector3(x,y,z),direction:new T.Vector3(-8,12,10),span,exterior:false});changed();};
 
+ // The parts that move when tapped (moving-parts.ts). While one does, its resting copies stay out of sight.
+ const meshShown=(o:T.Object3D|null)=>{for(;o;o=o.parent)if(!o.visible)return false;return true;};
+ let shadowAt=0;
+ const setParts=(moved:MovingPart[],next:RenovationState)=>{
+  const before=new Set(batches.meshes.filter(meshShown));renovations={...next};
+  model.setRenovations(renovations);studioWallShown();batches.sync(model.stateOf(level,renovations));winterPool();
+  for(const b of batches.meshes)if(b.visible&&!before.has(b)&&meshShown(b))b.visible=false;
+  const eye=rig.lens.position;
+  for(const p of moved){
+   p.group.updateWorldMatrix(true,false);
+   const open=!!renovations[p.moving.key];parts.start(p,open);p.step=undefined;
+   if(!open||!rig.eyeLevel||!p.moving.aside)continue;
+   // Whoever stands where it opens steps aside.
+   const at=p.group.worldToLocal(eye.clone()),to=at.y>0&&at.y<2.4?p.moving.aside(at.x,at.z):undefined;
+   if(!to)continue;
+   // The eye turns with the step, so that the part stays in view.
+   const end=p.group.localToWorld(new T.Vector3(to[0],at.y,to[1])),aim=p.group.localToWorld(new T.Vector3(...p.moving.dot[1])).sub(end).normalize(),now=rig.lens.getWorldDirection(new T.Vector3());
+   const around=Math.atan2(aim.x,aim.z)-Math.atan2(now.x,now.z);
+   p.step={by:end.sub(eye),turn:[-Math.atan2(Math.sin(around),Math.cos(around)),Math.asin(now.y)-Math.asin(aim.y)],done:0};
+  }
+  live?.invalidate();changed();
+ };
+ const movePartsOn=(dt:number,time:number)=>{
+  const arrived=parts.step(dt,renovations);
+  for(const {step:s} of parts.parts)if(s&&s.done<1){
+   const was=smooth(s.done,0,1);s.done=Math.min(1,s.done+dt/STEP_ASIDE);const now=smooth(s.done,0,1);
+   rig.lens.position.addScaledVector(s.by,now-was);rig.lookBy(s.turn[0]*(now-was),s.turn[1]*(now-was));rig.lens.updateMatrixWorld();
+  }
+  if(time-shadowAt>60||arrived){shadowAt=time;renderer.shadowMap.needsUpdate=true;}
+  if(arrived){parts.rest(renovations);batches.sync(model.stateOf(level,renovations));winterPool();renovationsMoved();changed();}else redraw();
+ };
+ const sightAt=(x:number,y:number)=>{const rect=canvas.getBoundingClientRect(),ray=new T.Raycaster();ray.setFromCamera(new T.Vector2((x-rect.left)/rect.width*2-1,-(y-rect.top)/rect.height*2+1),rig.camera);return ray.ray;};
+ /** The moving part under a point of the page, if nothing solid stands before it. */
+ const partAt=(x:number,y:number)=>{
+  if(onProjection||!options.onTouch||!parts.parts.length)return undefined;
+  const line=sightAt(x,y),hit=parts.hit(line);return hit&&spots.clear(line,hit.distance-.03)?hit.part:undefined;
+ };
+ /** Where the hints' dots stand on the page. One shows where its part is in plain sight and large enough to tap. */
+ let onDots:((dots:PartDot[])=>void)|undefined,dotsAt=-Infinity;const dotSeen=new Map<MovingPart,boolean>(),dotPoint=new T.Vector3(),dotEye=new T.Vector3();
+ const moveDots=(now=performance.now())=>{
+  if(!onDots)return;
+  const camera=rig.camera,rect=canvas.getBoundingClientRect(),look=now-dotsAt>150;if(look)dotsAt=now;
+  onDots(parts.parts.map(p=>{
+   const open=p.active?p.t:renovations[p.moving.key]?1:0,[a,b]=p.moving.dot;
+   p.group.updateWorldMatrix(true,false);p.group.localToWorld(dotPoint.set(a[0]+(b[0]-a[0])*open,a[1]+(b[1]-a[1])*open,a[2]+(b[2]-a[2])*open));
+   const world=dotPoint.clone(),depth=dotEye.copy(world).applyMatrix4(camera.matrixWorldInverse).z;dotPoint.project(camera);
+   const metre=(camera instanceof T.PerspectiveCamera?camera.projectionMatrix.elements[5]/Math.max(.1,-depth):camera.projectionMatrix.elements[5])*rect.height/2;
+   let seen=!onProjection&&!p.active&&depth<-.3&&metre>DOT_SCALE&&Math.abs(dotPoint.x)<.97&&Math.abs(dotPoint.y)<.97&&parts.present(p);
+   if(seen&&look){const s=dotPoint,line=sightAt(rect.left+(s.x+1)/2*rect.width,rect.top+(1-s.y)/2*rect.height);dotSeen.set(p,spots.clear(line,world.distanceTo(line.origin)-.05));}
+   seen=seen&&!!dotSeen.get(p);
+   return {key:p.moving.key,label:p.moving.labels[renovations[p.moving.key]?1:0],x:rect.left+(dotPoint.x+1)/2*rect.width,y:rect.top+(1-dotPoint.y)/2*rect.height,seen};
+  }));
+ };
+
  // Eye-level look-around and pinch; overview input is OrbitControls'.
- const pointers=new Map<number,[number,number]>();let pinch=0,press:[number,number]=[0,0],several=false;
+ const pointers=new Map<number,[number,number]>();let pinch=0,press:[number,number]=[0,0],several=false,hoverAt=0;
  const down=(e:PointerEvent)=>{several=!e.isPrimary;press=[e.clientX,e.clientY];if(!rig.eyeLevel)return;pointers.set(e.pointerId,[e.clientX,e.clientY]);canvas.setPointerCapture(e.pointerId);if(pointers.size===2){const [a,b]=[...pointers.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);}};
  const move=(e:PointerEvent)=>{
+  // A mouse over a part that moves shows a hand.
+  if(e.pointerType==='mouse'&&!e.buttons&&performance.now()-hoverAt>80){hoverAt=performance.now();canvas.style.cursor=partAt(e.clientX,e.clientY)?'pointer':'';}
   if(!rig.eyeLevel||!pointers.has(e.pointerId))return;
   const last=pointers.get(e.pointerId)!;pointers.set(e.pointerId,[e.clientX,e.clientY]);
   if(pointers.size===2){const [a,b]=[...pointers.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch>0)rig.zoomBy(d/pinch);pinch=d;turned();return;}
@@ -585,11 +658,12 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  };
  const up=(e:PointerEvent)=>{
   pointers.delete(e.pointerId);pinch=0;
-  if(onProjection||e.type==='pointercancel'||rig.eyeLevel||several||e.button!==0||Math.hypot(e.clientX-press[0],e.clientY-press[1])>(e.pointerType==='touch'?10:5))return;
-  const rect=canvas.getBoundingClientRect(),ray=new T.Raycaster();
-  ray.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);
+  if(onProjection||e.type==='pointercancel'||several||e.button!==0||Math.hypot(e.clientX-press[0],e.clientY-press[1])>(e.pointerType==='touch'?10:5))return;
+  const part=partAt(e.clientX,e.clientY);if(part){options.onTouch?.(part.moving.key);return;}
+  if(rig.eyeLevel)return;
+  const ray=new T.Raycaster();ray.ray.copy(sightAt(e.clientX,e.clientY));ray.camera=rig.camera;
   const hit=ray.intersectObjects(pickables,false).find(h=>{for(let o:T.Object3D|null=h.object;o;o=o.parent)if(!o.visible)return false;return true;});
-  const found=spots.pick(ray.ray,neighbors?.visible?neighbors.children:[]),region=hit?.object.userData.region as Region|undefined;
+  const found=spots.pick(ray.ray,neighbors.visible?neighbors.children:[]),region=hit?.object.userData.region as Region|undefined;
   showSpot(found);
   // A click on open ground asks for a walk; the house's parts name themselves as well.
   if(region&&!(found&&region==='grounds'))options.onSelect(region);
@@ -705,6 +779,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    sims.routines.figures.forEach((w,i)=>{w.root.visible=level!=='ground'||w.y<2;for(const m of sims!.figures[i].materials)m.envMapIntensity=(m.userData.envBase??1)*(.25+.75*w.open);});
    redraw();
   }
+  if(parts.active)movePartsOn(delta,now);
   if(settling){
    const to=snowNow(),step=Math.min(now-settledAt,500)/1000/SNOWFALL.ease;settledAt=now;snow.amount=Math.abs(to-snow.amount)<=step?to:snow.amount+Math.sign(to-snow.amount)*step;showSlabs();drifts?.show(snow.amount);
    if(snow.amount===to){settling=false;renderer.shadowMap.needsUpdate=true;}
@@ -777,7 +852,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   if((chimney>0||snow.amount>0||raining)&&!smoke)lightFire();
   // The flue's vapour comes and goes over a couple of seconds with the rain; with snow it follows the snow.
   steam=Math.max(snow.amount,raining?Math.min(1,steam+delta/2):Math.max(0,steam-delta/2));
-  const plume=falling&&smokeReady&&(chimney>0||steam>0)?smoke:undefined;
+  const plume=falling&&level==='exterior'&&smokeReady&&(chimney>0||steam>0)?smoke:undefined;
   const fall=()=>{
    if(!post?.depth||!(flakes||drops||plume))return;
    snowSeconds+=delta;smokeSeconds+=delta;
@@ -819,7 +894,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   }else drawOverview(()=>timed('scene',()=>renderer.render(scene,rig.camera)));
   needsFrame=stale=false;
   reportHeading();reportWhere();
-  onProjection?.(rig.camera,canvas);moveSpot();
+  onProjection?.(rig.camera,canvas);moveSpot();moveDots(now);
   const programs=String(renderer.info.programs?.length??0);if(canvas.dataset.programs!==programs)canvas.dataset.programs=programs;
   if(!ready){
    ready=true;canvas.dataset.modelReady='true';options.onReady();drawn();
@@ -993,6 +1068,8 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  return {
   /** Reports where on the page the clicked spot is, now and as the view moves, and how steeply it is seen (0 level, 1 from
    * straight above). Returns a stop. */
+  /** Follows the hints on parts that move when tapped, frame by frame. */
+  trackDots:(moved:NonNullable<typeof onDots>)=>{onDots=moved;dotsAt=-Infinity;moveDots();return ()=>{if(onDots===moved)onDots=undefined;};},
   trackSpot:(moved:NonNullable<typeof onSpotMoved>)=>{onSpotMoved=moved;moveSpot();return ()=>{if(onSpotMoved===moved)onSpotMoved=undefined;};},
   clearSpot:()=>showSpot(undefined),
   /** The compass bearing of the view over the ground, in radians, 0 along +z. */
@@ -1061,7 +1138,10 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   },
   zoom:(factor:number)=>{rig.zoomBy(factor);changed();},
   setLevel:(l:Level)=>{steer?.forget();showSpot(undefined);leaveEyeLevel();const floorChanged=l!==level;level=l;if(floorChanged)applyState();if(floorChanged)controls.target.y=l==='basement'?-2:l==='upper'?3.1:1;rig.project();changed();},
-  setRenovations:(state:RenovationState)=>{if(state.oakDoorsOpen===renovations.oakDoorsOpen&&(Object.keys(renovations) as (keyof RenovationState)[]).every(k=>state[k]===renovations[k]))return;renovations={...state};showSpot(undefined);applyState();},
+  setRenovations:(state:RenovationState)=>{if(!changedKeys(renovations,state).length)return;
+   showSpot(undefined);const moved=reduced?undefined:parts.between(renovations,state);
+   if(moved?.length&&moved.every(p=>parts.present(p))){setParts(moved,state);return;}
+   renovations={...state};applyState();},
   // The trees and the snow follow the date (seasonTrees, relight); with the sun study off the trees stand in midsummer leaf.
   setWorld:(next:World)=>{
    if(!lighting||world===next)return;
@@ -1072,8 +1152,6 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    probes?.request();live?.invalidate();changed();
   },
   setSun:(next:SunStudy):LightReading|undefined=>{if(!lighting)return;if(next.enabled===study.enabled&&next.day===study.day&&next.minutes===study.minutes&&next.instant===study.instant)return lighting.reading;study=next;const r=relight(),day=study.enabled?study.day:initialSunStudy.day;if(foliage&&day!==season){season=day;seasonTrees(scene,foliage,day);country?.season(day);lakeside?.season(day);park?.season(day);model.meadow.season(day);renderer.shadowMap.needsUpdate=true;live?.invalidate();}fitShadowToView();clearTimeout(sunSettle);sunSettle=setTimeout(()=>{bounce?.request();probes?.request();live?.relight();changed();},SUN_SETTLE);changed();return r;},
-  /** Lets snow lie and fall around the cut-away ground floor (the Pilates studio). */
-  snowInCutaway:(on:boolean)=>{if(on===cutawaySnow)return;cutawaySnow=on;settling=true;settledAt=performance.now();relight();changed();},
   /** Snow mode on or off: snow falls, lies whatever the date, and the sky closes (snowfall.ts). The flakes are built and
    * their shader compiled, in the background, the first time. */
   setSnowing:(on:boolean)=>{
@@ -1091,15 +1169,6 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   },
   /** Clouds and their shadows on or off (Extreme); room reflections and the traced image follow the re-baked sky. */
   setClouds:(on:boolean)=>{if(!lighting?.setClouds(on))return;settleClouds();changed();},
-  /** The neighbors' buildings on or off; their shadows and the traced image follow. */
-  setNeighbors:(on:boolean)=>{
-   if(on===neighborsOn)return;neighborsOn=on;
-   if(on&&!neighbors){
-    neighbors=setting?neighborLotHouses():new T.Group();if(textures)finishSurfaces(neighbors,textures,waterTime,tier.weathered,tier.relief);
-    neighbors.add(neighborHouses(x=>stage.position.y+terrain(x),setting?[21,23]:undefined));scene.add(neighbors);clouds?.shade([neighbors]);snowSurfaces([neighbors]);
-   }
-   showNeighbors();renderer.shadowMap.needsUpdate=true;live?.invalidate();changed();
-  },
   /** Sims Mode on or off: the two figures go about their routines in the house and garden, from the start (sims.ts). */
   setSims:(on:boolean)=>{
    simsOn=on;if(on)sims?.routines.restart();showSims();changed();

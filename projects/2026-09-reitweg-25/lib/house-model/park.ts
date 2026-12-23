@@ -9,21 +9,29 @@ import {FAR_TREES,farTreeMaterial,farTreeMesh,farTreeTint,type FarKind,type FarT
 import {GRASS_SHEEN,litAsLawn,meadowYear,tuftGeometry} from './meadow';
 import {EAST_TREES} from './site-data';
 import {asphaltRoad,fromPaths,gravel,ribbon} from './lanes';
+import {builtOn,villageLand} from './bernried';
 import data from './park.json';
 
 /** Bernrieder Park, 89 ha between the house and the lake (scripts/panorama/7-park.py): its ground, 5,000 trees each where
  * and as tall as the canopy height map has it, paths, benches, jetty and shore. Only what is near is drawn in full: trees
  * within `close` metres of the camera as the garden's own, to `cards` metres as their lighter crowns, beyond that as
  * a picture (far-trees.ts); grass grows within `grass` metres. */
-export const PARK={close:42,cards:125,grass:26,tuft:.42,/** Short grass at one's feet: how far, how closely. */turf:11,blade:.15,cell:300,/** Trees this near the house are the garden setting's own. */own:120};
+export const PARK={close:42,cards:125,/** At most so many of each at a time. */most:[90,320],grass:26,tuft:.42,/** Short grass at one's feet: how far, how closely. */turf:11,blade:.15,small:false};
+/** The same park for a phone's graphics card and memory: trees turn into pictures sooner, and the pictures are smaller. */
+export const PARK_LIGHT:typeof PARK={close:20,cards:58,most:[24,70],grass:13,tuft:.5,turf:6,blade:.17,small:true};
+/** Metres: the cells far trees are drawn by, and how near the house the trees are the garden setting's own. */
+const CELL=300,OWN=120;
 const [I0,I1,J0,J1,SUB]=data.grid,POST=COUNTRY.half/90,X0=-COUNTRY.half+I0*POST,X1=-COUNTRY.half+I1*POST,Z0=-COUNTRY.half+J0*POST,Z1=-COUNTRY.half+J1*POST;
 const NX=(I1-I0)*SUB+1,NZ=(J1-J0)*SUB+1,STEP=POST/SUB;
 const outline=data.outline;
 const within=(x:number,z:number)=>{let on=false;for(let i=0,j=outline.length-2;i<outline.length;j=i,i+=2){const [ax,az,bx,bz]=[outline[i],outline[i+1],outline[j],outline[j+1]];if(az>z!==bz>z&&x<(bx-ax)*(z-az)/(bz-az)+ax)on=!on;}return on;};
 /** Roads with asphalt; the rest are gravel. */
 const ROADS=(data.paths as number[][]).filter(p=>p[0]===3.6).map(([,...l])=>[4,...l]),PATHS=(data.paths as number[][]).filter(p=>p[0]!==3.6);
+const roadBoxes=ROADS.map(l=>{const xs=l.filter((_,i)=>i%2),zs=l.filter((_,i)=>i&&!(i%2));return [Math.min(...xs)-4,Math.max(...xs)+4,Math.min(...zs)-4,Math.max(...zs)+4,l] as const;});
+/** Whether a cover cell round (x, z) reaches the asphalt. */
+const nearRoad=(x:number,z:number)=>roadBoxes.some(([a,b,c,d,l])=>x>a&&x<b&&z>c&&z<d&&fromPaths(x,z,[l])<1.5);
 /** What the open country leaves to the park: the ground of its box, and the trees inside its outline or on its roads. */
-export const parkLand={covers:(x:number,z:number)=>x>X0&&x<X1&&z>Z0&&z<Z1,holds:(x:number,z:number)=>parkLand.covers(x,z)&&Math.hypot(x,z)>PARK.own&&(within(x,z)||fromPaths(x,z,ROADS)<1.5)};
+export const parkLand={covers:(x:number,z:number)=>x>X0&&x<X1&&z>Z0&&z<Z1,holds:(x:number,z:number)=>parkLand.covers(x,z)&&Math.hypot(x,z)>OWN&&(within(x,z)||fromPaths(x,z,ROADS)<1.5)};
 /** The ground's picture holds its color as a share of the lawn's average, divided by this. */
 const GAIN=2.2;
 /** A clump of short grass: seven upright blades. */
@@ -34,9 +42,9 @@ function clump(){
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(at,3));g.setAttribute('normal',new T.Float32BufferAttribute(normal,3));g.setAttribute('color',new T.Float32BufferAttribute(color,3));return g;
 }
 
-export function createPark(scene:T.Scene,foliage:FoliageMaterials,terrain:(x:number)=>number,textures:()=>SurfaceTextures|undefined,sheet:FarTreeSheet){
+export function createPark(scene:T.Scene,foliage:FoliageMaterials,terrain:(x:number)=>number,textures:()=>SurfaceTextures|undefined,sheet:FarTreeSheet,reach=PARK,grassy=true){
  const group=new T.Group();group.name='bernrieder-park';group.visible=false;
- const heights=new Float32Array(NX*NZ),pictures=farTreeMaterial(sheet,PARK.cards-FAR_TREES.fade),walkable:T.Mesh[]=[];
+ const heights=new Float32Array(NX*NZ),pictures=farTreeMaterial(sheet,reach.cards-FAR_TREES.fade),walkable:T.Mesh[]=[];
  const groundAt=(x:number,z:number)=>{
   const u=Math.min(NX-1.001,Math.max(0,(x-X0)/STEP)),v=Math.min(NZ-1.001,Math.max(0,(z-Z0)/STEP)),i=Math.floor(u),j=Math.floor(v),l=T.MathUtils.lerp,at=j*NX+i;
   return l(l(heights[at],heights[at+1],u-i),l(heights[at+NX],heights[at+NX+1],u-i),v-j);
@@ -50,12 +58,14 @@ export function createPark(scene:T.Scene,foliage:FoliageMaterials,terrain:(x:num
   /** Fits what is drawn near to where the camera stands. */
   update:(eye:T.Vector3)=>{if(ready&&group.visible)refresh(eye);},
   load:async(country:(x:number,z:number)=>number)=>{
-   const [stored,cover,picture]=await Promise.all([pixels('/assets/alps/park-ground.webp'),pixels('/assets/alps/park-cover.webp'),persistent(async()=>{const image=new Image();image.src='/assets/alps/park.webp';await image.decode();return image;})]);
+   const [stored,cover,picture]=await Promise.all([pixels('/assets/alps/park-ground.webp'),pixels('/assets/alps/park-cover.webp'),persistent(async()=>{const image=new Image();image.src=reach.small?'/assets/alps/park-small.webp':'/assets/alps/park.webp';await image.decode();return image;})]);
    const [cw,ch]=data.cover;
+   // No grass on the asphalt: cover is stored every 2 m.
+   for(let j=0;j<ch;j++)for(let i=0;i<cw;i++)if(cover[(j*cw+i)*4]&&nearRoad(X0+(i+.5)*(X1-X0)/cw,Z0+(j+.5)*(Z1-Z0)/ch))cover[(j*cw+i)*4]=0;
    for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){
     const at=j*NX+i,x=X0+i*STEP,z=Z0+j*STEP,own=(stored[at*4]*256+stored[at*4+1])/100-60,rim=Math.min(i,j,NX-1-i,NZ-1-j)*STEP;
     const land=T.MathUtils.lerp(country(x,z),own,T.MathUtils.smoothstep(rim,0,60));
-    heights[at]=T.MathUtils.lerp(terrain(x),land,T.MathUtils.smoothstep(Math.max(Math.abs(x),Math.abs(z)),COUNTRY.from,COUNTRY.from+COUNTRY.ease));
+    heights[at]=villageLand(x,z,T.MathUtils.lerp(terrain(x),land,T.MathUtils.smoothstep(Math.max(Math.abs(x),Math.abs(z)),COUNTRY.from,COUNTRY.from+COUNTRY.ease)));
    }
    // Ground: the grid's posts, with the edge of the garden's own ground fitted in.
    {
@@ -93,27 +103,27 @@ export function createPark(scene:T.Scene,foliage:FoliageMaterials,terrain:(x:num
    const list=new Int16Array(Uint8Array.from(atob(data.trees),c=>c.charCodeAt(0)).buffer),specs:TreeSpec[]=[];
    for(let i=0;i<list.length;i+=4){
     const x=list[i]/10,z=list[i+1]/10,spruce=!!(list[i+3]&4096),r=(list[i+3]&4095)/10,height=list[i+2]/10;
-    if(Math.hypot(x,z)<PARK.own||x<150&&EAST_TREES.some(([a,b])=>Math.hypot(a-x,b-z)<6))continue;
+    if(Math.hypot(x,z)<OWN||builtOn(x,z,1.5)||x<150&&EAST_TREES.some(([a,b])=>Math.hypot(a-x,b-z)<6))continue;
     specs.push({x,z,r:spruce?Math.min(r,4.4):r,height:spruce?height*1.12:height,base:groundAt(x,z)-.05,kind:spruce?'spruce':'woodland',seed:70001+i*31,tint:spruce?[.66,.72,.7]:[.86,.9,.8]});
    }
-   const near=buildTrees(specs,foliage,'park-trees-close',true,{from:0,to:PARK.close,cap:90});
-   const mid=buildTrees(specs.map(s=>({...s,far:true})),foliage,'park-trees',false,{from:PARK.close,to:PARK.cards,cap:320});
+   const near=buildTrees(specs,foliage,'park-trees-close',true,{from:0,to:reach.close,cap:reach.most[0]});
+   const mid=buildTrees(specs.map(s=>({...s,far:true})),foliage,'park-trees',false,{from:reach.close,to:reach.cards,cap:reach.most[1]});
    group.add(near,mid);
    // Beyond, by cells of the park, pictures of trees; those nearer are left out.
    type Cell={x:number;z:number;ids:number[];kind:'woodland'|'spruce';key:string;far:ReturnType<typeof farTreeMesh>};const cells:Cell[]=[],by=new Map<string,number[]>();
-   specs.forEach((s,i)=>{const key=`${Math.floor((s.x-X0)/PARK.cell)},${Math.floor((s.z-Z0)/PARK.cell)},${s.kind}`;(by.get(key)??by.set(key,[]).get(key)!).push(i);});
+   specs.forEach((s,i)=>{const key=`${Math.floor((s.x-X0)/CELL)},${Math.floor((s.z-Z0)/CELL)},${s.kind}`;(by.get(key)??by.set(key,[]).get(key)!).push(i);});
    for(const [key,ids] of by){
     const [cx,cz,kind]=key.split(','),far=farTreeMesh(kind as FarKind,ids.length,pictures);far.mesh.name='park-far-trees';
     const box=new T.Box3();for(const i of ids){const s=specs[i];box.expandByPoint(new T.Vector3(s.x,s.base!,s.z)).expandByPoint(new T.Vector3(s.x,s.base!+s.height,s.z));}
     far.mesh.geometry.boundingBox=box;far.mesh.geometry.boundingSphere=box.getBoundingSphere(new T.Sphere());far.mesh.geometry.boundingSphere.radius+=12;group.add(far.mesh);
-    cells.push({x:X0+(+cx+.5)*PARK.cell,z:Z0+(+cz+.5)*PARK.cell,ids,kind:kind as Cell['kind'],key:'',far});
+    cells.push({x:X0+(+cx+.5)*CELL,z:Z0+(+cz+.5)*CELL,ids,kind:kind as Cell['kind'],key:'',far});
    }
-   const shades=specs.map((_,i)=>.78+.44*((i*.618034)%1)),tint=new T.Color(),first=PARK.cards-FAR_TREES.fade-6;
+   const shades=specs.map((_,i)=>.78+.44*((i*.618034)%1)),tint=new T.Color(),first=reach.cards-FAR_TREES.fade-6;
    const placed=new T.Vector3(1e6,0,0),grassAt=new T.Vector3(1e6,0,0);
    const fill=(eye:T.Vector3,all=false)=>{
     const bare=shedOn(day)>.5;
     for(const c of cells){
-     if(!all&&Math.hypot(Math.max(0,Math.abs(c.x-eye.x)-PARK.cell/2),Math.max(0,Math.abs(c.z-eye.z)-PARK.cell/2))>first&&c.key==='')continue;
+     if(!all&&Math.hypot(Math.max(0,Math.abs(c.x-eye.x)-CELL/2),Math.max(0,Math.abs(c.z-eye.z)-CELL/2))>first&&c.key==='')continue;
      const ids=c.ids.filter(i=>{const s=specs[i];return Math.hypot(s.x-eye.x,s.base!-eye.y,s.z-eye.z)>=first;}),key=ids.length===c.ids.length?'':String(ids.length)+':'+ids.reduce((a,b)=>(a*31+b)%1e9,7);
      if(!all&&key===c.key)continue;c.key=key;
      const {place,look,mesh,show}=c.far;if(all)show(c.kind==='woodland'&&bare?'bare':c.kind);
@@ -145,9 +155,9 @@ export function createPark(scene:T.Scene,foliage:FoliageMaterials,terrain:(x:num
      mesh.count=n;mesh.visible=n>0;for(const a of [mesh.instanceMatrix,mesh.instanceColor!]){a.clearUpdateRanges();a.addUpdateRange(0,n*a.itemSize);a.needsUpdate=true;}
     };
    };
-   const swards=[
-    sward(tuftGeometry(true),'park-tufts',PARK.tuft,PARK.grass,(x,z,a,b,share)=>[(.2+.22*hash(a,b,4)+.2*(.5+.5*Math.sin(x*.21)*Math.sin(z*.17+1)))*(.45+.55*share),.5+.35*hash(a,b,5)],.72),
-    sward(clump(),'park-turf',PARK.blade,PARK.turf,(_x,_z,a,b)=>[.11+.12*hash(a,b,4),1.3+.9*hash(a,b,5)],1),
+   const swards=!grassy?[]:[
+    sward(tuftGeometry(true),'park-tufts',reach.tuft,reach.grass,(x,z,a,b,share)=>[(.2+.22*hash(a,b,4)+.2*(.5+.5*Math.sin(x*.21)*Math.sin(z*.17+1)))*(.45+.55*share),.5+.35*hash(a,b,5)],.72),
+    sward(clump(),'park-turf',reach.blade,reach.turf,(_x,_z,a,b)=>[.11+.12*hash(a,b,4),1.3+.9*hash(a,b,5)],1),
    ];
    const grow=(eye:T.Vector3)=>{for(const s of swards)s(eye);};
    refresh=eye=>{

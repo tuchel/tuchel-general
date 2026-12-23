@@ -6,11 +6,11 @@ import {build} from 'esbuild';
 // outside the plot and off the lane, with no tree set by rule in its garden or court.
 await build({entryPoints:['lib/house-model/landscape-context.ts','lib/house-model/neighbor-lot.ts','lib/house-model/site-data.ts','lib/house-model/neighbors.ts','lib/house-model/foliage.ts'],outdir:'tmp/neighbor-lot-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'error',loader:{'.json':'json'}});
 const load=name=>import(`../tmp/neighbor-lot-check/${name}.mjs`);
-const {landscapeContext}=await load('landscape-context'),{NEIGHBOR_LOT,neighborLotHouses}=await load('neighbor-lot'),{NEIGHBORS,neighborHouses}=await load('neighbors'),{foliageMaterials}=await load('foliage'),{plotOutline,ROAD_WIDTH,fromLane}=await load('site-data');
+const {landscapeContext}=await load('landscape-context'),{NEIGHBOR_LOT,neighborLotHouses}=await load('neighbor-lot'),{NEIGHBORS,neighborHouses,neighborVillage}=await load('neighbors'),{foliageMaterials}=await load('foliage'),{plotOutline,ROAD_WIDTH,fromLane}=await load('site-data');
 const inside=([x,z],poly)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [xi,zi]=poly[i],[xj,zj]=poly[j];if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)c=!c;}return c;};
 const {group}=landscapeContext({foliage:foliageMaterials('leaves')});group.updateMatrixWorld(true);
 const lot=group.getObjectByName('neighbor-lot');assert(lot,'No. 27’s lot stands in the setting');
-// Its houses wait for the menu's neighbors switch; the court, garden and trees are always there.
+// Its houses stand beside the setting, not in it; the court, garden and trees are part of it.
 const lotHouses=neighborLotHouses();assert(!group.getObjectByName('neighbor-lot-roofs'),'no houses in the setting');
 for(const [part,names] of [[lotHouses,['neighbor-lot-white-walls','neighbor-lot-cream-walls','neighbor-lot-roofs','neighbor-lot-roof-glass','neighbor-garage-doors','neighbor-garage-frames']],[lot,['neighbor-lot-grass','neighbor-forecourt','neighbor-paving','neighbor-pond','neighbor-lot-trees']]])for(const name of names)assert(part.getObjectByName(name),`${name} in ${part.name}`);
 
@@ -38,6 +38,6 @@ for(const t of trunks)assert(!houses.some(h=>inside(t.at,h)),'no tree in a house
 for(const [x,z] of NEIGHBOR_LOT.shrubs)assert(!houses.some(h=>inside([x,z],h))&&!inside([x,z],NEIGHBOR_LOT.pond),`a shrub at (${x}, ${z}) clear of the houses and the pond`);
 assert(NEIGHBOR_LOT.forecourt.some(p=>fromLane(p)<3.6),'the court opens to the lane');
 // With the setting, the plain massing is only the houses to the north.
-const span=lots=>{const g=neighborHouses(()=>0,lots).geometry;g.computeBoundingBox();return g.boundingBox;};
+const span=lots=>new T.Box3().setFromObject(lots?neighborVillage(()=>0,lots):neighborHouses(()=>0));
 assert(span([21,23]).max.z<0&&span().max.z>80,'no plain massing where No. 27 stands');
 console.log(`Passed: No. 27's lot outside the plot and off the lane; ${(covered/tested*100).toFixed(1)}% of its houses roofed, roofs past ${past} of ${sides} long walls; none of ${trunks.length} trees misplaced.`);

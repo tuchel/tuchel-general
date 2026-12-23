@@ -146,10 +146,10 @@ function LinkRow({href,icon:Icon,children}:{href:string;icon:typeof FileText;chi
  return <a className="studio-doc" href={href} target="_blank" rel="noreferrer"><Icon size={16}/><span>{children}</span><ArrowUpRight size={14}/></a>;
 }
 
-/** A floating card with a title and a close button. */
-function Card({label,className='',onClose,children,actions}:{label:string;className?:string;onClose:()=>void;children:ReactNode;actions?:ReactNode}){
+/** A floating card. Its first row holds its first controls, `head`, and the close button; the lit button names the card. */
+function Card({label,className='',onClose,children,head}:{label:string;className?:string;onClose:()=>void;children:ReactNode;head:ReactNode}){
  return <section className={'studio-card-menu '+className} role="dialog" aria-label={label}>
-  <header><b>{label}</b>{actions}<button className="studio-close" aria-label={'Close '+label.toLowerCase()} onClick={onClose}><X size={18}/></button></header>
+  <header>{head}<button className="studio-close" aria-label={'Close '+label.toLowerCase()} onClick={onClose}><X size={18}/></button></header>
   {children}
  </section>;
 }
@@ -158,12 +158,11 @@ function Card({label,className='',onClose,children,actions}:{label:string;classN
 function Details({p,onClose,onAdd,onUse,onCompare,count}:{p:Product;onClose:()=>void;onAdd:()=>void;onUse?:()=>void;onCompare?:()=>void;count:number}){
  const ceiling=ceilingLine(p),known=facts.filter(([k])=>p.facts?.[k]),others=products.filter(x=>x.kind===p.kind).length;
  const docs:Link[]=p.links??[];
- return <Card label={single(p.kind)} className="studio-details" onClose={onClose}>
+ return <Card label={single(p.kind)} className="studio-details" onClose={onClose}
+  head={<div className="studio-details-head"><small>{p.brand}</small><b>{p.model}</b></div>}>
   <div className="studio-scroll">
    <Photo p={p} className="studio-photo-big"/>
-   <div className="studio-details-head">
-    <small>{p.brand}</small><b>{p.model}</b>{count>0&&<span className="studio-tag">{count} in this layout</span>}
-   </div>
+   {count>0&&<span className="studio-tag">{count} in this layout</span>}
    <p className="studio-details-note">{p.note}</p>
    <dl className="studio-facts">
     <dt>Size</dt><dd>{cm(p.size[0])} across × {cm(p.size[1])} long</dd>
@@ -269,8 +268,6 @@ export default function StudioOverlay({viewer,level,onClose,onSnowing}:Props){
  // Snow falls through the welcome and the fly-in, then stops while she edits.
  // eslint-disable-next-line react-hooks/exhaustive-deps
  useEffect(()=>{onSnowing(!!intro);},[!!intro]);
- // Christmas snow lies and falls round the open floor while the studio is up.
- useEffect(()=>{viewer.snowInCutaway(true);return ()=>viewer.snowInCutaway(false);},[viewer]);
  // The camera: above the wing, the whole floor in view with room for the buttons; or standing in the yoga room.
  useLayoutEffect(()=>{
   // Inside: the whole house, nothing cut away, standing in the yoga room and free to walk.
@@ -486,17 +483,16 @@ export default function StudioOverlay({viewer,level,onClose,onSnowing}:Props){
   {eye&&touch&&!chosen&&!sheet&&<WalkJoysticks className="studio-sticks" lookStick={false} onChange={(move,look)=>viewer.joystick(move,look)}/>}
   {!chosen&&!menu&&!infoProduct&&!shownLayout&&!(eye&&touch)&&<p className="studio-hint">{eye?(touch?'Walk with the stick, drag to look around. Press a piece to move it.':'Walk with W A S D, drag to look around. Press a piece to move it.'):'Press a piece and slide it to move it. Tap + to add equipment.'}</p>}
 
-  {menu==='plan'&&<Card label="Plan" className="studio-menu studio-menu-plan" onClose={()=>setMenu(undefined)}>
-   <Plan items={items} open={open} selected={selected} zones={zones} marks={marks} svgRef={plan} onGrab={grab} onMove={planMove} onDrop={drop} onEmpty={()=>{if(!drag.current)select(undefined);}}/>
-   <div className="studio-menu-foot">
+  {menu==='plan'&&<Card label="Plan" className="studio-menu studio-menu-plan" onClose={()=>setMenu(undefined)} head={<>
     <label className="studio-switch"><input type="checkbox" checked={zones} onChange={e=>showZones(e.target.checked)}/>Working space</label>
     <button className="studio-pill" onClick={reset} title="Back to one reformer and a mat">Start over</button>
-   </div>
+   </>}>
+   <Plan items={items} open={open} selected={selected} zones={zones} marks={marks} svgRef={plan} onGrab={grab} onMove={planMove} onDrop={drop} onEmpty={()=>{if(!drag.current)select(undefined);}}/>
   </Card>}
 
-  {menu==='shop'&&<Card label="Shopping list" className="studio-menu" onClose={()=>setMenu(undefined)}>
+  {menu==='shop'&&<Card label="Shopping list" className="studio-menu" onClose={()=>setMenu(undefined)}
+   head={<p className="studio-lead">Everything in {name?'“'+name+'”':'this layout'}. Every shop delivers to Bernried; ask each for a quote and a date.</p>}>
    <div className="studio-scroll">
-    <p className="studio-lead">Everything in {name?'“'+name+'”':'this layout'}, by shop. Every shop here delivers to Bernried. Ask each for a quote and a delivery date.</p>
     {cart.length===0&&<p className="studio-empty">Nothing to buy yet. Tap + to add equipment.</p>}
     {cart.map(({shop,lines})=><div key={shop} className="studio-shop">
      <h3>{vendors[shop].url?<a href={vendors[shop].url} target="_blank" rel="noreferrer">{vendors[shop].name}<ArrowUpRight size={13}/></a>:vendors[shop].name}</h3>
@@ -513,13 +509,13 @@ export default function StudioOverlay({viewer,level,onClose,onSnowing}:Props){
    {(cart.length>0||own.length>0)&&<a className="studio-wide studio-go studio-send" href={mailList()}><Mail size={18}/>Send to James</a>}
   </Card>}
 
-  {menu==='layouts'&&<Card label="Layouts" className="studio-menu" onClose={()=>setMenu(undefined)}>
-   <div className="studio-scroll">
+  {menu==='layouts'&&<Card label="Layouts" className="studio-menu" onClose={()=>setMenu(undefined)} head={
     <form className="studio-save" onSubmit={e=>{e.preventDefault();saveAs();}}>
      <input aria-label="Layout name" placeholder="Name this layout" value={name} maxLength={60} onChange={e=>setName(e.target.value)}/>
      <button className="studio-pill studio-go" type="submit"><Save size={16}/>Save</button>
      <button className="studio-pill" type="button" onClick={()=>share(name,items,open)} aria-label="Share this layout" title="Share a link"><Share2 size={16}/></button>
-    </form>
+    </form>}>
+   <div className="studio-scroll">
     <p className="studio-lead">Layouts stay on this device. Share sends a link that opens the layout on any phone or computer. Tick two to compare.</p>
     <div className="studio-saved">
      {[{id:'current',name:(name||'This layout')+' (open now)',items,saved:0,open},...saved].map(s=><div key={s.id} className="studio-row" data-picked={pair.includes(s.id)||undefined}>
@@ -551,10 +547,12 @@ export default function StudioOverlay({viewer,level,onClose,onSnowing}:Props){
   </Card>}
 
   {menu==='add'&&!infoProduct&&<Card label={swapping&&chosen?'Swap '+productOf(chosen).model:'Add equipment'} className="studio-sheet" onClose={()=>setMenu(undefined)}
-   actions={addKind!=='custom'&&products.filter(p=>p.kind===addKind).length>1&&<button className="studio-pill studio-compare-switch" aria-pressed={specs} onClick={()=>showSpecs(!specs)}><Scale size={15}/>Compare</button>}>
+   head={<>
    <div className="studio-chips" role="group" aria-label="Kind of equipment">
     {addKinds.map(k=><button key={k} aria-pressed={k===addKind} onClick={()=>{setAddKind(k);if(swapping&&chosen&&k!==kindOf(chosen))setSwapping(false);}}>{k==='custom'?'Your own':kinds[k].label}</button>)}
    </div>
+    {addKind!=='custom'&&products.filter(p=>p.kind===addKind).length>1&&<button className="studio-pill studio-compare-switch" aria-pressed={specs} onClick={()=>showSpecs(!specs)}><Scale size={15}/>Compare</button>}
+   </>}>
    {addKind==='custom'?<div className="studio-scroll"><p className="studio-lead">A piece of your own: a bench, a speaker, a Bosu. Give it a name and a size.</p><CustomForm onDone={c=>add(CUSTOM,c)}/></div>
     :<div className="studio-carousel" data-specs={specs||undefined} style={{'--rows':specs?specRows(addKind).length+4:2} as CSSProperties}>
      {products.filter(p=>p.kind===addKind).map(p=><ProductCard key={p.id} p={p} rows={specs?specRows(addKind):undefined} count={count(p.id)}

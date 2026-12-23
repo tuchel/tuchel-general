@@ -32,6 +32,7 @@ assert(!/defines|needsUpdate/.test(source),'the amount never recompiles a shader
 // frame; the viewer builds them when it is first turned on and draws them only while it is on, over the settled image.
 const fall=fs.readFileSync('lib/house-model/snowfall.ts','utf8'),viewer=fs.readFileSync('lib/house-model/viewer.ts','utf8');
 assert.equal(fall.match(/new T\.Points\(/g)?.length,1,'the flakes are one draw');assert(!/needsUpdate|setUsage/.test(fall),'no buffer is written while it snows');
+assert(viewer.includes("const outdoorLevel=()=>level==='exterior'||level==='ground';")&&/snowNow=\(\)=>study\.enabled&&outdoorLevel\(\)/.test(viewer),'the ground-floor cutaway keeps the season and the weather');
 assert(/const roofed=indoorOf\(room\)<\.5\|\|\(bake\?\.cover\.uSkyLinked\.value\?\?0\)>\.5;/.test(viewer)&&/outdoorLevel\(\)&&roofed/.test(viewer),'no flakes in a room before the roofs are mapped');
 assert(/if\(on&&!snowfall\)\{const made=snowfall=createSnowfall\(/.test(viewer),'the flakes are built when snow mode is first turned on');
 assert(/flakes=falling&&snowing&&flakesReady\?snowfall:undefined/.test(viewer)&&/if\(post\.accumulated>0\)\{post\.replay\(\);fall\(\);return;\}/.test(viewer),'a resting view is not drawn again under the flakes');

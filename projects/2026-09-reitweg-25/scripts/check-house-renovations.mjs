@@ -7,16 +7,19 @@ await build({entryPoints:['lib/house-model/build-model.ts','lib/house-model/sola
 const {buildHouseModel}=await import('../tmp/renovation-check/build-model.mjs');
 const {solarPanels,solarRoofs,solarModule,roofSkylights}=await import('../tmp/renovation-check/solar-layout.mjs');
 const {renovations,renovationState,offered,offeredState}=await import('../tmp/renovation-check/renovation-data.mjs');
-// The panel offers several renovations (three of them Winter Gardens and two of them master windows, one of each at a time) for
-// now; the zinc-roofed Winter Garden, terrace dining, fireside lounge, arrival wall (superseded by the front garage) and
+// The panel offers several renovations (two of them master windows, one at a time) for now, with the Oak Corner as the only
+// Winter Garden; the other Winter Gardens, terrace dining, fireside lounge, arrival wall (superseded by the front garage) and
 // solar stay in the model, set aside: off with "All on" and when a link names them.
-assert.deepEqual(offered.map(r=>r.id),['kitchen','oakCorner','wideGlass','east','masterWindows','alignedGable','nookWindow','nook','garage','skylights','guestSuite','guestOpen','reformer','fourPoster','artWall'],'offered renovations');
-assert.deepEqual(offered.map(r=>r.title),['Winter Garden · As Permitted','Winter Garden · Oak Corner','Winter Garden · Large Panes','Lower East Façade Glass','Master Bedroom & Bath Windows','Master Windows · Aligned Mullions','Office Nook Window Expansion','Layout Updates','Front Garage','Guest Wing Skylights','Guest Suite Updates','Open Yoga & Wellness Rooms','Pilates Reformer','Four-Poster Bed','Entrance Art Wall'],'short names in the Changes panel');
-for(const id of ['terrace','courtyard','front','solar','catslide'])assert.equal(offeredState()[id],false,`${id} stays off with All on`);
-// The Large Panes are the Winter Garden with other glazing: a link naming them turns the Winter Garden on too, and the two
-// tiles are one at a time.
-{const {toggled,shownOn}=await import('../tmp/renovation-check/renovation-data.mjs'),panes=offeredState(['wideGlass']);
- assert(panes.kitchen&&panes.wideGlass,'a Large Panes link brings its Winter Garden');assert(!shownOn(panes,'kitchen')&&shownOn(panes,'wideGlass'),'only the Large Panes tile shows on');
+assert.deepEqual(offered.map(r=>r.id),['oakCorner','east','masterWindows','alignedGable','nookWindow','nook','garage','skylights','guestSuite','guestOffice','guestOfficeBed','guestTable','guestOpen','reformer','fourPoster','artWall'],'offered renovations');
+assert.deepEqual(offered.map(r=>r.title),['Winter Garden · Oak Corner','Lower East Façade Glass','Master Bedroom & Bath Windows','Master Windows · Aligned Mullions','Office Nook Window Expansion','Layout Updates','Front Garage','Guest Wing Skylights','Guest Suite Updates','Guest Office','Guest Office · Bed Open','Kitchenette Table','Open Yoga & Wellness Rooms','Pilates Reformer','Four-Poster Bed','Entrance Art Wall'],'short names in the Changes panel');
+for(const id of ['wideGlass','terrace','courtyard','front','solar','catslide'])assert.equal(offeredState()[id],false,`${id} stays off with All on`);
+{const old=offeredState(['kitchen','wideGlass']);assert(!old.kitchen&&!old.wideGlass,'a link to a Winter Garden set aside shows the house without one');
+ const oak=offeredState(['oakCorner']);assert(oak.kitchen&&oak.oakCorner,'an Oak Corner link brings its base');assert(offeredState().oakCorner,'All on has the Oak Corner');
+ const doors=ids=>{const s=offeredState(ids);return [s.oakNorthOpen,s.oakWestOpen,s.oakSouthOpen].map(Boolean);};
+ assert.deepEqual([doors(['oakCorner','oakDoorsOpen']),doors(['oakCorner','oakWestOpen']),doors(['oakCorner']),doors(['oakDoorsOpen','east'])],[[true,true,true],[false,true,false],[false,false,false],[false,false,false]],'a link opens all the doors or one face, and none without the Oak Corner');}
+// The Large Panes, set aside, are the Winter Garden with other glazing: only one of the two is on at a time.
+{const {toggled,shownOn}=await import('../tmp/renovation-check/renovation-data.mjs'),panes=toggled(renovationState(),'wideGlass');
+ assert(panes.kitchen&&panes.wideGlass,'the Large Panes bring their Winter Garden');assert(!shownOn(panes,'kitchen')&&shownOn(panes,'wideGlass'),'only the Large Panes tile shows on');
  const permitted=toggled(panes,'kitchen');assert(permitted.kitchen&&!permitted.wideGlass,'the As Permitted tile swaps the glazing');
  assert.deepEqual([toggled(permitted,'kitchen'),toggled(panes,'wideGlass')].map(s=>[s.kitchen,s.wideGlass]),[[false,false],[false,false]],'either tile turns the Winter Garden off');}
 // The aligned master windows are a version of the glazed gable: a link naming them turns the gable on too, and the
@@ -32,19 +35,22 @@ for(const id of ['terrace','courtyard','front','solar','catslide'])assert.equal(
 {const {viewpoints}=await import('../tmp/renovation-check/site-data.mjs'),wall=renovations.find(r=>r.id==='front'),v=viewpoints[wall.view];
  assert.equal(wall.view,'wall','the arrival wall has its own overview');assert(v.position[1]>2.5&&v.position[1]<6,'a low flying view');assert(v.reach&&v.reach<=20,'held close on narrow screens');}
 // The panel is one list in four parts; a change with versions is one row. Switching a row on picks its first version
-// (Large Panes, the full gable); a version strip swaps them; switching it off clears every version and the Oak doors.
+// (Oak Corner, the full gable); a version strip swaps them; switching it off clears every version and the Oak doors.
 {const {changeMenu,rowOn,rowToggled,rowPicked,rowVersion,rowsOn,toggled}=await import('../tmp/renovation-check/renovation-data.mjs');
  const rows=changeMenu.flatMap(p=>p.rows),ids=rows.flatMap(r=>r.versions?r.versions.map(v=>v.id):[r.id]);
- assert.deepEqual([...ids].sort(),offered.map(r=>r.id).sort(),'every offered change is in the menu once');
+ assert.deepEqual([...ids].sort(),offered.map(r=>r.id).filter(id=>id!=='guestOfficeBed').sort(),'every offered change is in the menu once, but for the sofa bed, which opens on a tap');
  assert.deepEqual(changeMenu.map(p=>p.title),['Main house','Guest wing','Outside']);assert.equal(changeMenu[0].rows[0].title,'Winter Garden');
  const garden=rows.find(r=>r.id==='kitchen'),gable=rows.find(r=>r.id==='masterWindows'),none=renovationState();
- const on=rowToggled(none,garden);assert(on.kitchen&&on.wideGlass&&rowVersion(on,garden)==='wideGlass','a Winter Garden starts as Large Panes');
- const permitted=rowPicked(on,garden,'kitchen');assert(permitted.kitchen&&!permitted.wideGlass&&rowVersion(permitted,garden)==='kitchen','As Permitted');
- const oak={...rowPicked(permitted,garden,'oakCorner'),oakDoorsOpen:true};assert(oak.oakCorner&&!oak.wideGlass&&rowVersion(oak,garden)==='oakCorner');
- const off=rowToggled(oak,garden);assert(!off.kitchen&&!off.oakCorner&&!off.wideGlass&&!off.oakDoorsOpen&&!rowOn(off,garden),'off clears every version');
+ const on=rowToggled(none,garden);assert(on.kitchen&&on.oakCorner&&rowVersion(on,garden)==='oakCorner','the Winter Garden is the Oak Corner');
+ assert.deepEqual(garden.versions.map(v=>v.id),['oakCorner'],'the Winter Gardens set aside are out of the list');
+ const permitted=toggled(on,'kitchen');assert(permitted.kitchen&&!permitted.oakCorner&&!permitted.wideGlass);
+ const oak={...rowPicked(permitted,garden,'oakCorner'),oakWestOpen:true};assert(oak.oakCorner&&!oak.wideGlass&&rowVersion(oak,garden)==='oakCorner');
+ const off=rowToggled(oak,garden);assert(!off.kitchen&&!off.oakCorner&&!off.wideGlass&&!off.oakWestOpen&&!rowOn(off,garden),'off clears every version');
  assert.equal(rowToggled(rowToggled(none,garden),garden).kitchen,false);
  const g=rowToggled(none,gable);assert(g.masterWindows&&!g.alignedGable);const al=rowPicked(g,gable,'alignedGable');assert(al.masterWindows&&al.alignedGable);
  assert(!rowToggled(al,gable).masterWindows&&!rowToggled(al,gable).alignedGable);
+ const office=rows.find(r=>r.id==='guestOffice'),bed={...rowToggled(none,office),guestOfficeBed:true};assert(!office.versions&&rowOn(bed,office)&&rowsOn(bed)===1);
+ const gone=rowToggled(bed,office);assert(!gone.guestOffice&&!gone.guestOfficeBed,'the office goes in one press with its bed open');assert(!rowToggled(gone,office).guestOfficeBed,'and comes back with the sofa closed');
  assert.equal(rowsOn(offeredState()),rows.length,'every row on counts once');assert.equal(rowsOn(none),0);
  assert.deepEqual(toggled(al,'kitchen').alignedGable,true,'a Winter Garden leaves the master windows as they are');}
 assert.deepEqual(Object.entries(offeredState(['east','solar'])).filter(([,on])=>on).map(([id])=>id),['east'],'a link turns on only offered renovations');
@@ -92,6 +98,27 @@ const before=snapshot();
   }
   for(const path of [[6.8,-.4,0,1],[-.4,7.8,1,0]])assert.equal(new Set(hits(...path).filter(h=>h.object.material.transparent).map(h=>h.object)).size,open?4:1);
   model.setLevel('ground');assert.equal(seen('oak-roof-slope').length,0);assert.equal(seen('oak-table').length,1);
+ }
+ // The loose leaves that show while a face's doors travel start where the shut ones stand and end where the open ones do,
+ // move one way only, never past the ends, and their dot rests on them at both. Each face opens by itself.
+ model.setLevel('exterior',offeredState(['oakCorner']));
+ const moving=[];model.root.traverse(o=>{if(o.userData.moving)moving.push(o);});
+ const parts=moving.filter(o=>o.userData.moving.key.startsWith('oak'));
+ assert.deepEqual(parts.map(o=>o.userData.moving.key),['oakNorthOpen','oakWestOpen','oakSouthOpen']);
+ const box=o=>{o.updateWorldMatrix(true,true);const b=new T.Box3().setFromObject(o,true);return [...b.min.toArray(),...b.max.toArray()];};
+ const same=(a,b,what)=>a.forEach((v,i)=>assert(Math.abs(v-b[i])<1e-5,`${what}: ${a} is not ${b}`));
+ for(const o of parts){
+  const {key,seconds,dot,targets,pose}=o.userData.moving,[shut,open]=targets.map(name=>model.root.getObjectByName(name));
+  assert(!o.visible&&seconds>1&&seconds<4);o.traverse(m=>{if(m.isMesh)assert(m.userData.dynamic&&m.userData.skipPhotographic);});
+  for(const name of targets)assert(model.root.getObjectByName(name),name);
+  pose(0);same(box(o),box(shut),key+' shut');const near=(at,b)=>{const v=o.localToWorld(new T.Vector3(...at)).toArray();v.forEach((c,i)=>assert(c>b[i]-.12&&c<b[i+3]+.12,key+' dot'));};near(dot[0],box(shut));
+  const leaves=[];o.traverse(m=>{if(m.isMesh)leaves.push(m);});
+  const limit=[box(shut),box(open)],lo=[0,1,2].map(i=>Math.min(limit[0][i],limit[1][i])-.04),hi=[3,4,5].map(i=>Math.max(limit[0][i],limit[1][i])+.04);
+  const travel=leaves[0].parent,where=()=>travel.localToWorld(new T.Vector3(-.4,0,0)),from=where();let last=0;for(let k=1;k<=60;k++){pose(k/60);const b=box(o),gone=where().distanceTo(from);
+   assert(gone>=last-1e-6,key+' goes one way');last=gone;for(let i=0;i<3;i++)assert(b[i]>lo[i]&&b[i+3]<hi[i],key+' stays in its opening');}
+  same(box(o),box(open),key+' open');near(dot[1],box(open));assert(last>.5);pose(0);
+  model.setRenovations({...offeredState(['oakCorner']),[key]:true});
+  for(const p of parts){const [a,b]=p.userData.moving.targets.map(name=>model.root.getObjectByName(name).visible);assert.deepEqual([a,b],p===o?[false,true]:[true,false],`${key} opens by itself`);}
  }
  model.setLevel('exterior',renovationState());assert.deepEqual(snapshot(),before);
 }

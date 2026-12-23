@@ -14,6 +14,9 @@ export const renovations = [
  {id:'garage',title:'Front Garage',detail:'A two-car garage on the lane, under a slate roof at the guest wing’s pitch, reached from a new gate by one lane curving round to its doors. Beside it, a bin room for four bins opens to the lane, with a cobbled path from the drive. A 1.2 m timber fence and gates, the most the ordinance allows at the front, close the notch. The rest of the old drive and the notch is planted with ornamental grasses, like the island beside the walk, except a lawn between the walk’s border and the lane. The well garden and the drive’s south end, where cars no longer park, become one lawn bordered with roses edged in box, three cherry trees down its middle.',view:'garage',center:[-37,13],span:24},
  {id:'skylights',title:'Guest Wing Skylights',detail:'Four more roof windows in the guest wing’s west slope: two over the study and two over the bedroom, at the 1.9 m spacing of the three over the landing and shower room, and high enough up the slope to open from shoulder height.',view:'guestRoof',center:[-21,10],span:20},
  {id:'guestSuite',title:'Guest Suite Updates',detail:'Upstairs in the guest wing, the bedroom’s washbasin moves into the shower room, onto its north wall beside the toilet. Built-in wardrobes like the main house’s, spruce frames with linen panels, run 4.8 m along the bedroom’s east wall in its place. A built-in oak bench with four drawers, 2.4 m long, stands along the shower room’s wall.',view:'guestRoof',center:[-21,14],span:10},
+ {id:'guestOffice',title:'Guest Office',detail:'The guest wing’s upstairs study refitted to work, dine and sleep in. A straight oak desk, 2.9 m long, runs along the tall east wall from 0.85 m short of the garden window, with spruce drawers, a boarded spruce wall and two oak shelves; spruce cupboards 2.2 m high carry on to the door. Under the slope stand a sofa in sage linen and a built-in bench with an oak table for four.',view:'top',center:[-21.7,4],span:9},
+ {id:'guestOfficeBed',title:'Guest Office · Bed Open',detail:'The same office with the sofa opened into a queen bed, 1.60 × 2.00 m, reaching 2.45 m from its back, with 1.1 m left between its foot and the desk.',view:'top',center:[-21.7,4],span:9},
+ {id:'guestTable',title:'Kitchenette Table',detail:'Upstairs in the guest wing, a table for four in the gallery kitchenette, built like the main house’s dining alcove: two spruce benches with linen pads and backs face each other across an oak plank table, 1.10 × 0.70 m, its short end at the stair’s rail. It leaves about 1 m to the counter and to the bedroom’s wall. The red bistro table and the kilim go.',view:'top',center:[-21.2,9.6],span:7},
  {id:'guestOpen',title:'Open Yoga & Wellness Rooms',detail:'On the guest wing’s ground floor, the wall between the yoga room and the wellness room comes out, and the wellness room’s fireplace with it, so the two become one long room from the garden door to the sauna. A single black steel post at the old wall’s middle carries the floor above, like the column beside the sauna. A structural engineer would size the post and its beam, and the fireplace’s flue would be capped.',view:'courtyard',center:[-19.6,14.6],span:13},
  {id:'reformer',title:'Pilates Reformer',detail:'In the guest wing’s yoga room, a studio Pilates reformer, 2.41 × 0.70 m, along the stair wall with its head to the north, 0.6 m clear of the west and north walls and a 1.41 m walkway at its foot to the garden door. Maple frame, black upholstered carriage with headrest and shoulder blocks, five springs, padded footbar, standing platform, rope risers and loop straps. The yoga mat moves east beside it.',view:'courtyard',center:[-20.4,10.7],span:7},
  {id:'fourPoster',title:'Four-Poster Bed',detail:'In the master bedroom, the framed Swiss stone pine bed in the low bed’s place, head to the west wall: about 1.98 × 2.20 m and 2.15 m high around a 1.80 × 2.00 m mattress, square knotty posts joined by a full top rail, solid boards round the sides and foot and an upholstered linen headboard, with a tree-stump table and brass disc lamp each side; the television and its stand go. It leaves 1.4 m to the north wall and its door and 2 m to the gable, and its top rail is 1 m or more below the sloping ceiling.',view:'courtyard',center:[.6,6.4],span:7},
@@ -21,15 +24,21 @@ export const renovations = [
  {id:'solar',title:'Solar & battery storage',detail:'50 panels on the main roof · 22.5 kWp, with two battery placeholders. Gas heating retained; annual electricity balance, with winter grid support.',view:'east',center:[-7,2],span:38},
 ] as const;
 export type RenovationId=typeof renovations[number]['id'];
-export type RenovationState=Record<RenovationId,boolean>&{oakDoorsOpen?:boolean};
-export const renovationState=(enabled=false):RenovationState=>({kitchen:enabled,oakCorner:enabled,wideGlass:enabled,catslide:enabled,east:enabled,masterWindows:enabled,alignedGable:enabled,nookWindow:enabled,nook:enabled,terrace:enabled,courtyard:enabled,front:enabled,garage:enabled,skylights:enabled,guestSuite:enabled,reformer:enabled,fourPoster:enabled,artWall:enabled,guestOpen:enabled,solar:enabled});
-/** Kept in the model but not offered for now (the arrival wall is superseded by the front garage, the Zinc Roof Winter Garden by the two that follow the permit): out of the panel, and off with "All on" or when a link names them. */
-export const setAside:ReadonlySet<RenovationId>=new Set<RenovationId>(['catslide','terrace','courtyard','front','solar']);
+/** The Oak Corner's doors, one key a face: the sliding north and west walls and the hinged door to the south. Each opens by
+ * itself, on a tap in the model (renovations.ts); they are absent or false while shut. */
+export const oakDoors=['oakNorthOpen','oakWestOpen','oakSouthOpen'] as const;
+export type OakDoor=typeof oakDoors[number];
+export type RenovationState=Record<RenovationId,boolean>&Partial<Record<OakDoor,boolean>>;
+/** The state with every one of those doors shut. */
+export const doorsShut=(state:RenovationState):RenovationState=>{if(!oakDoors.some(d=>d in state))return state;const next={...state};for(const d of oakDoors)delete next[d];return next;};
+export const renovationState=(enabled=false):RenovationState=>({kitchen:enabled,oakCorner:enabled,wideGlass:enabled,catslide:enabled,east:enabled,masterWindows:enabled,alignedGable:enabled,nookWindow:enabled,nook:enabled,terrace:enabled,courtyard:enabled,front:enabled,garage:enabled,skylights:enabled,guestSuite:enabled,guestOffice:enabled,guestOfficeBed:enabled,guestTable:enabled,reformer:enabled,fourPoster:enabled,artWall:enabled,guestOpen:enabled,solar:enabled});
+/** Kept in the model but not offered for now (the arrival wall is superseded by the front garage, the other Winter Gardens by the Oak Corner): out of the panel, and off when a link names them. Taken off this list, a change is back in its place. */
+export const setAside:ReadonlySet<RenovationId>=new Set<RenovationId>(['kitchen','wideGlass','catslide','terrace','courtyard','front','solar']);
 export const offered=renovations.filter(r=>!setAside.has(r.id));
 /** Some changes come in versions that share one base: each version is the base with its own id on as well, so everything
  * the base changes follows any of them. The panel shows them as tiles, one on at a time. The Winter Gardens share one room
- * (`kitchen`); the aligned master windows are the glazed gable (`masterWindows`) narrowed to the windows below. */
-export const versionsOf:Partial<Record<RenovationId,readonly RenovationId[]>>={kitchen:['oakCorner','wideGlass','catslide'],masterWindows:['alignedGable']};
+ * (`kitchen`); the guest office's sofa bed is closed or open; the aligned master windows are the glazed gable (`masterWindows`) narrowed to the windows below. */
+export const versionsOf:Partial<Record<RenovationId,readonly RenovationId[]>>={kitchen:['oakCorner','wideGlass','catslide'],masterWindows:['alignedGable'],guestOffice:['guestOfficeBed']};
 const bases=Object.keys(versionsOf) as RenovationId[],allVersions=bases.flatMap(b=>versionsOf[b]!);
 const baseOf=(id:RenovationId)=>versionsOf[id]?id:bases.find(b=>versionsOf[b]!.includes(id));
 /** A state with at most one version of each base on, and that version's base on with it. */
@@ -39,20 +48,23 @@ export const versionNormal=(state:RenovationState):RenovationState=>bases.reduce
 export const shownOn=(state:RenovationState,id:RenovationId)=>versionsOf[id]?state[id]&&!versionsOf[id]!.some(v=>state[v]):state[id];
 /** The state after a tile is pressed: any version turns the others of its base off. */
 export const toggled=(state:RenovationState,id:RenovationId):RenovationState=>{const on=!shownOn(state,id),base=baseOf(id);if(!base)return {...state,[id]:on};
- if(base==='kitchen'&&state.oakDoorsOpen)state={...state,oakDoorsOpen:false};
+ if(base==='kitchen')state=doorsShut(state);
  const off=Object.fromEntries(versionsOf[base]!.map(v=>[v,false]));return id===base?{...state,...off,[base]:on}:{...state,...off,[base]:on,[id]:on};};
-/** Offered renovations switched on: all of them (with the permitted Winter Garden), or only those named (a link's `renovations` list). */
-export const offeredState=(ids?:readonly string[]):RenovationState=>versionNormal({...renovationState(),...(ids?.includes('oakCorner')&&ids.includes('oakDoorsOpen')?{oakDoorsOpen:true}:{}),...Object.fromEntries(offered.filter(r=>ids?ids.includes(r.id):!allVersions.includes(r.id)).map(r=>[r.id,true]))});
+/** Offered renovations switched on: all of them (versions only where their base is set aside), or only those named (a link's
+ * `renovations` list, where `oakDoorsOpen` stands for all of the Oak Corner's doors). */
+export const offeredState=(ids?:readonly string[]):RenovationState=>versionNormal({...renovationState(),...(ids?.includes('oakCorner')?Object.fromEntries(oakDoors.filter(d=>ids.includes(d)||ids.includes('oakDoorsOpen')).map(d=>[d,true])):{}),...Object.fromEntries(offered.filter(r=>ids?ids.includes(r.id):!allVersions.includes(r.id)||setAside.has(baseOf(r.id)!)).map(r=>[r.id,true]))});
 /** The Changes panel as one list in four parts (James, 2026-12-21, in place of the main list, "Other Changes" tab and
  * "All on"). A change with versions is one row: switching it on picks its first version, and a strip under it swaps
- * versions. Every offered change is in exactly one row. */
+ * versions. Every offered change is in exactly one row, but for the guest office's open bed, which opens on a tap in the
+ * model (moving-parts.ts). */
+const isOffered=({id}:{id:RenovationId})=>!setAside.has(id);
 export type ChangeRow={id:RenovationId;title:string;versions?:readonly {id:RenovationId;label:string}[]};
 export const changeMenu:readonly {title:string;rows:readonly ChangeRow[]}[]=[
  {title:'Main house',rows:[
-  {id:'kitchen',title:'Winter Garden',versions:[{id:'wideGlass',label:'Large Panes'},{id:'kitchen',label:'As Permitted'},{id:'oakCorner',label:'Oak Corner'}]},
+  {id:'kitchen',title:'Winter Garden',versions:([{id:'wideGlass',label:'Large Panes'},{id:'kitchen',label:'As Permitted'},{id:'oakCorner',label:'Oak Corner'}] as {id:RenovationId;label:string}[]).filter(isOffered)},
   {id:'east',title:'Lower East Façade Glass'},{id:'nookWindow',title:'Office Nook Window'},{id:'nook',title:'Layout Updates'},{id:'artWall',title:'Entrance Art Wall'},
   {id:'masterWindows',title:'Master Bedroom & Bath Windows',versions:[{id:'masterWindows',label:'Full Gable'},{id:'alignedGable',label:'Aligned Mullions'}]},{id:'fourPoster',title:'Four-Poster Bed'}]},
- {title:'Guest wing',rows:[{id:'guestOpen',title:'Open Yoga & Wellness Rooms'},{id:'reformer',title:'Pilates Reformer'},{id:'guestSuite',title:'Guest Suite Updates'},{id:'skylights',title:'Guest Wing Skylights'}]},
+ {title:'Guest wing',rows:[{id:'guestOpen',title:'Open Yoga & Wellness Rooms'},{id:'reformer',title:'Pilates Reformer'},{id:'guestOffice',title:'Guest Office'},{id:'guestTable',title:'Kitchenette Table'},{id:'guestSuite',title:'Guest Suite Updates'},{id:'skylights',title:'Guest Wing Skylights'}]},
  {title:'Outside',rows:[{id:'garage',title:'Front Garage'}]},
 ];
 /** Whether a row is on (any of its versions). */
@@ -60,7 +72,7 @@ export const rowOn=(state:RenovationState,row:ChangeRow)=>!!state[row.id];
 /** The version of a row that is showing. */
 export const rowVersion=(state:RenovationState,row:ChangeRow)=>row.versions?.find(v=>shownOn(state,v.id))?.id;
 /** The state after a row's switch is pressed: on with its first version, or off with all of them. */
-export const rowToggled=(state:RenovationState,row:ChangeRow):RenovationState=>rowOn(state,row)?toggled(state,rowVersion(state,row)??row.id):toggled(state,row.versions?.[0].id??row.id);
+export const rowToggled=(state:RenovationState,row:ChangeRow):RenovationState=>rowOn(state,row)?toggled(state,versionsOf[row.id]?.find(v=>state[v])??row.id):toggled(state,row.versions?.[0].id??row.id);
 /** The state after a version is picked in a row's strip. */
 export const rowPicked=(state:RenovationState,row:ChangeRow,id:RenovationId):RenovationState=>shownOn(state,id)?state:toggled(state,id);
 /** How many rows are on. */
