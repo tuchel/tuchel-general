@@ -319,8 +319,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  // start each time. The basement view leaves them out; the ground-floor cutaway, whichever of them is upstairs.
  let sims:{group:T.Group;routines:ReturnType<typeof createRoutines>;figures:Awaited<ReturnType<typeof loadSims>>['figures']}|undefined,simsOn=false,simsLoading=false;
  const showSims=()=>{if(sims)sims.group.visible=simsOn&&level!=='basement';};
- // Snow lies by the sun study's date (snow.ts), and with it the light changes. Only in the whole-house view: a floor's
- // section opens its rooms to the sky.
+ // Snow lies by the sun study's date (snow.ts), and with it the light changes. Not in the upper floor's section.
  // Snow mode (snowfall.ts): while it falls the snow lies whatever the date, under a closed sky. Turned on over bare
  // ground, or off, the ground eases to its new state (`settling`); the light changes at once.
  let snowing=false,settling=false,settledAt=0,snowfall:Snowfall|undefined,flakesReady=false,snowSeconds=0;
@@ -347,10 +346,10 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  };
  // Mist lies at daybreak under an open sky (mist.ts), once there is a post chain to draw it; the horizon's colour is the air's.
  let mistFor:((r:LightReading)=>void)|undefined;
- // The studio lets the snow lie and fall around the cut-away ground floor too (`snowInCutaway`); the sky light's grid
- // still keeps it off the floors under the house's roof. The roof's own packed snow stays with the roof.
- let cutawaySnow=false;
- const outdoorLevel=()=>level==='exterior'||(cutawaySnow&&level==='ground');
+ // The date, the hour and the weather show round the cut-away ground floor as round the whole house, so a change seen up
+ // close is seen in the same conditions (James, 2026-12-23). The sky light's grid keeps the snow off the floors under
+ // the house's roof. The roof's own packed snow stays with the roof.
+ const outdoorLevel=()=>level==='exterior'||level==='ground';
  const snowNow=()=>study.enabled&&outdoorLevel()?groundSnow():0;
  const showSlabs=()=>slabs?.show(snow.amount>0&&level==='exterior');
  // The moments' own things: the stars, the seasons' and Christmas dressing and the fire. Built out of sight a while after
@@ -365,7 +364,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const met=new Set<T.Object3D>();
  const displayWorld=()=>{
   const reading=lighting?.reading;if(!reading)return;
-  const outside=level==='exterior',night=outside&&reading.elevation< -5;
+  const outside=outdoorLevel(),night=outside&&reading.elevation< -5;
   lighting?.deepen(world.mode==='stars'?STARLIT_SKY:1);
   if(night&&!stars)void loadStars();
   if(stars){
@@ -379,7 +378,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   if(dressed&&!decor)void loadDecor();
   if(decor){
    decor.group.visible=dressed&&outside;
-   decor.show(world.mode,renovations.garage,renovations.nook,reading.exposure,renovations.east);
+   decor.show(world.mode,renovations.garage,renovations.nook,reading.exposure,renovations.east,level==='exterior');
   }
   if(world.fire)kindle();
   if(fire){fire.group.visible=!!world.fire&&outside;fire.reset();if(!fire.group.visible)lighting?.setFire(0);}
@@ -409,7 +408,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   snow.cover(snowCovers(renovations));
   {const covers=snowCovers(renovations);drifts?.build((x,z)=>!model.footprints.indoors(x,z)&&!(renovations.kitchen&&insideEntrancePolygon(x,z,winterGardenOutline))&&!underCover(covers,x,.5,z));}
   if(lighting&&!settling&&snowNow()!==snow.amount)relight();showSlabs();drifts?.show(snow.amount);
-  displayWorld();stage.visible=level!=='basement';showCountry();neighbors.visible=level==='exterior';showSims();renderer.shadowMap.needsUpdate=true;
+  displayWorld();if(lighting?.reading)mistFor?.(lighting.reading);stage.visible=level!=='basement';showCountry();neighbors.visible=level==='exterior';showSims();renderer.shadowMap.needsUpdate=true;
   if(bake)bake.outdoors=level==='exterior';
   bake?.request();bounce?.request();probes?.request();live?.invalidate();invalidate();
  };
@@ -469,7 +468,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  if(realistic&&gpu?.tsl&&nodes)shows=createPostGPU(renderer,scene,camera,{...image,crisp:tier.crisp||built.steerMotion,sharpen:()=>tier.crisp,lens:tier.lens&&lighting?{sun:lighting.sun}:undefined,contact:tier.weathered,wetMirror:tier.wetMirror,glowLamps:tier.lampGlow?lampsOutdoors():undefined,temporal:tier.temporal&&new URLSearchParams(location.search).get('taa')!=='off',hdr:()=>bright&&!plain?HDR.peak:0},{tsl:gpu.tsl,ao:gpu.ao,bloom:gpu.bloom,NodeMaterial:nodes.NodeMaterial,QuadMesh:nodes.QuadMesh});
  const post:Post|undefined=shows??(realistic?createPost(renderer,scene,camera,image):undefined);
  if(post){mistFor=r=>{if(scene.fog){
-  const outdoors=study.enabled&&level==='exterior',lies=outdoors&&!snowing&&!raining?Math.max(world.mode==='autumn'?.38:0,mistAmount(r.apparentElevation,study.minutes,study.day)):0;
+  const outdoors=study.enabled&&outdoorLevel(),lies=outdoors&&!snowing&&!raining?Math.max(world.mode==='autumn'?.38:0,mistAmount(r.apparentElevation,study.minutes,study.day)):0;
   // The lamps' glow hangs in mist, rain and falling snow, and faintly in any night's air (mist.ts).
   post.setMist(lies,scene.fog.color,outdoors?r.dusk*Math.max(lies,snowing||raining?1:0,AIR_GLOW.clear):0);}};if(lighting?.reading)mistFor(lighting.reading);}
  // Extreme: the pool mirrors the scene (pool-reflection.ts).
@@ -783,7 +782,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   if((chimney>0||snow.amount>0||raining)&&!smoke)lightFire();
   // The flue's vapour comes and goes over a couple of seconds with the rain; with snow it follows the snow.
   steam=Math.max(snow.amount,raining?Math.min(1,steam+delta/2):Math.max(0,steam-delta/2));
-  const plume=falling&&smokeReady&&(chimney>0||steam>0)?smoke:undefined;
+  const plume=falling&&level==='exterior'&&smokeReady&&(chimney>0||steam>0)?smoke:undefined;
   const fall=()=>{
    if(!post?.depth||!(flakes||drops||plume))return;
    snowSeconds+=delta;smokeSeconds+=delta;
@@ -1078,8 +1077,6 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    probes?.request();live?.invalidate();changed();
   },
   setSun:(next:SunStudy):LightReading|undefined=>{if(!lighting)return;if(next.enabled===study.enabled&&next.day===study.day&&next.minutes===study.minutes&&next.instant===study.instant)return lighting.reading;study=next;const r=relight(),day=study.enabled?study.day:initialSunStudy.day;if(foliage&&day!==season){season=day;seasonTrees(scene,foliage,day);country?.season(day);lakeside?.season(day);park?.season(day);model.meadow.season(day);renderer.shadowMap.needsUpdate=true;live?.invalidate();}fitShadowToView();clearTimeout(sunSettle);sunSettle=setTimeout(()=>{bounce?.request();probes?.request();live?.relight();changed();},SUN_SETTLE);changed();return r;},
-  /** Lets snow lie and fall around the cut-away ground floor (the Pilates studio). */
-  snowInCutaway:(on:boolean)=>{if(on===cutawaySnow)return;cutawaySnow=on;settling=true;settledAt=performance.now();relight();changed();},
   /** Snow mode on or off: snow falls, lies whatever the date, and the sky closes (snowfall.ts). The flakes are built and
    * their shader compiled, in the background, the first time. */
   setSnowing:(on:boolean)=>{

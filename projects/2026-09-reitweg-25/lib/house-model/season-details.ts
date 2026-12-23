@@ -79,10 +79,13 @@ export function seasonDetails(){
   }
  }
  garland(-.83,1.39,8.74,1.55,0,2,.095);
+ parts(holiday,petal,sprigs);parts(holiday,sphere,bulbs,light);sprigs.length=bulbs.length=0;
+ // Along the eaves, which a floor's section takes away.
+ const eaves=layer('Garlands along the eaves');
  garland(-15.1,2.72,3.98,9.1,0,4,.23);
  garland(-6,2.81,9.91,12,0,5,.21);
  garland(-15.84,2.76,4.22,-1.31,14.65,6,.24);
- parts(holiday,cube,gifts);parts(holiday,petal,sprigs);parts(holiday,sphere,bulbs,light);
+ parts(holiday,cube,gifts);parts(eaves,petal,sprigs);parts(eaves,sphere,bulbs,light);
  const dinner=layer('Christmas dinner'),plates:Piece[]=[],food:Piece[]=[],cloth:Piece[]=[],flames:Piece[]=[];
  cloth.push([0,.005,0,2.5,.008,.35,'#812f32']);
  for(const x of [-.84,0,.84])for(const side of [-1,1]){
@@ -101,10 +104,10 @@ export function seasonDetails(){
   flames.push([x,h+.08,0,.023,.058,.023,'#ffc162']);
  }
  parts(dinner,disc,plates);parts(dinner,sphere,food);parts(dinner,cube,cloth);parts(dinner,sphere,flames,light);
- return {group,show(mode:SceneMode,garage:boolean,nook:boolean,exposure:number,east=false){
+ return {group,show(mode:SceneMode,garage:boolean,nook:boolean,exposure:number,east=false,whole=true){
   orchard.visible=mode==='spring'&&!garage;cherries.visible=mode==='spring'&&garage;meadow.visible=mode==='spring';
   litter.visible=mode==='autumn';winter.visible=(mode==='winter'||mode==='christmas')&&!east;
-  holiday.visible=dinner.visible=mode==='christmas';
+  holiday.visible=dinner.visible=mode==='christmas';eaves.visible=mode==='christmas'&&whole;
   const [x,z]=planPoint(1132,nook?768.5:578);
   dinner.position.set(x,nook?.93:.91,z);dinner.rotation.y=nook?Math.PI/2:0;
   light.color.setScalar(4/Math.max(exposure,.01));
