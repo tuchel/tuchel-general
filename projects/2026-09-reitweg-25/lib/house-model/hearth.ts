@@ -4,6 +4,9 @@ import {planPoint} from './site-data';
 import {fireLevel} from './scenes';
 
 export const hearthAt=[planPoint(1010,877)[0],.36,9.61-.345-.35+.15] as const;
+/** The opening of the firebox (build-model.ts), which a tap lands on, and the dot at its brick sill, below the flames. */
+export const FIREBOX=new T.Box3(new T.Vector3(hearthAt[0]-.575,.16,8.915),new T.Vector3(hearthAt[0]+.575,1.18,9.24));
+export const FIRE_DOT=new T.Vector3(hearthAt[0],.22,8.9);
 
 const GLOW=.16;
 // Nested, tapering tubes bend independently. Reuse the same position buffer and one draw for all the flames.

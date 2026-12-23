@@ -1,6 +1,6 @@
 'use client';
 import {useMemo,useState,type CSSProperties,type ReactNode} from 'react';
-import {Sun,Sunrise,Sunset,Moon,Sprout,TreeDeciduous,Leaf,Snowflake,CloudRain,Cloud,Radio,Stars,TreePine,Flame,Download,Info,type LucideIcon} from 'lucide-react';
+import {Sun,Sunrise,Sunset,Moon,Sprout,TreeDeciduous,Leaf,Snowflake,CloudRain,Cloud,Radio,Stars,TreePine,Download,Info,type LucideIcon} from 'lucide-react';
 import {Slider} from '@/components/ui/slider';
 import {viewpoints,type Level,type Viewpoint} from '@/lib/house-model/site-data';
 import type {Place,AirState} from '@/lib/house-model/experience-data';
@@ -74,8 +74,8 @@ function Band({name,className,min,max,step,value,marks,near,onChange,style}:{nam
 /** When: the hour on a band of day and night and the day on a band of the year, each with four marks as buttons; and the
  * weather.
  * `weather`: undefined where the picture quality draws none (Model); `offered`: the kinds this quality can draw. */
-export function LightPanel({instant,day,minutes,onChange,weather,offered,onWeather,scene,onScene,fire,onFire,children,close}:Closing&{instant?:number;day:number;minutes:number;onChange:(day:number,minutes:number)=>void;weather?:Weather;offered:Weather[];onWeather:(w:Weather)=>void;
- scene:string;onScene:(s:'christmas'|'stars'|'manual')=>void;fire:boolean;onFire:(lit:boolean)=>void;children?:ReactNode}){
+export function LightPanel({instant,day,minutes,onChange,weather,offered,onWeather,scene,onScene,children,close}:Closing&{instant?:number;day:number;minutes:number;onChange:(day:number,minutes:number)=>void;weather?:Weather;offered:Weather[];onWeather:(w:Weather)=>void;
+ scene:string;onScene:(s:'christmas'|'stars'|'manual')=>void;children?:ReactNode}){
  const events=useMemo(()=>sunDayEvents(day),[day]),reading=sunStudyReading({enabled:true,day,minutes,instant});
  const direction=['north','northeast','east','southeast','south','southwest','west','northwest'][Math.round(reading.azimuth/45)%8];
  // "Now" at the house: the date and clock time in Bernried, whatever the viewer's time zone.
@@ -96,7 +96,6 @@ export function LightPanel({instant,day,minutes,onChange,weather,offered,onWeath
   <div className="model-tiles" role="group" aria-label="Moments">
    <button aria-pressed={scene==='christmas'} onClick={()=>onScene(scene==='christmas'?'manual':'christmas')}><TreePine size={16} aria-hidden/>Christmas</button>
    <button aria-pressed={scene==='stars'} onClick={()=>onScene(scene==='stars'?'manual':'stars')}><Stars size={16} aria-hidden/>Night sky</button>
-   <button aria-pressed={fire} onClick={()=>onFire(!fire)}><Flame size={16} aria-hidden/>Fireplace</button>
   </div></>}
   {children}
  </div>;
