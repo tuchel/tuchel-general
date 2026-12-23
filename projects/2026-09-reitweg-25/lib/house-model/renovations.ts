@@ -11,6 +11,7 @@ import {loungeChair} from './lounge-chair';
 import {passable} from './walk';
 import {grain} from './static-batch';
 import {moves} from './moving-parts';
+import type {hangDoors} from './doors';
 import {oakDoors,renovationState,type RenovationId,type RenovationState} from './renovation-data';
 
 // Register the permit inset to the original ground plan with ONE uniform scale.
@@ -39,7 +40,7 @@ const eased=(t:number)=>t<=0?0:t>=1?1:t*t*t*(t*(6*t-15)+10);
 /** Where a leaf stands that waits at `rest` until the leading one, at `lead`, takes it along; the catch is softened over the
  * last 25 cm between them. */
 const gathered=(lead:number,rest:number)=>{const h=Math.max(.25-Math.abs(lead-rest),0);return Math.max(lead,rest)+h*h;};
-export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,material:Material,slate:T.Material){
+export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,material:Material,slate:T.Material,hang:ReturnType<typeof hangDoors>){
  const groups={} as Record<RenovationId,T.Group>;
  for(const id of Object.keys(renovationState()) as RenovationId[]){const g=new T.Group();g.name='renovation-'+id;g.visible=false;(id==='front'||id==='garage'?site:ground).add(g);groups[id]=g;}
  const kitchenRoof=new T.Group();kitchenRoof.name='renovation-kitchen-roof';roofs.add(kitchenRoof);kitchenRoof.visible=false;
@@ -382,9 +383,9 @@ export function buildRenovations(ground:T.Group,roofs:T.Group,site:T.Group,mater
  // A leafy plant in the corner: broad leaves spiralling up out of a stone pot.
  {const plant=place(nook,...p(1203,552)),leaf=new T.IcosahedronGeometry(1,1);solid(plant,cyl,m.stone,0,.21,0,.19,.42,.19);
   for(let i=0;i<11;i++){const a=i*2.4,r=.06+.012*i;const o=solid(plant,leaf,m.leaf,Math.cos(a)*r,.55+i*.06,Math.sin(a)*r,.07,.2,.15);o.rotation.set(0,-a,.55);}}
- groups.front.add(buildFrontWall(material,true));
+ groups.front.add(buildFrontWall(material,true,hang));
  // The front garage stands on the site; its roof goes with the roofs, so the ground-floor cutaway looks into it.
- const garage=buildFrontGarage(material);groups.garage.add(garage.group);roofs.add(garage.roof);garage.roof.visible=false;
+ const garage=buildFrontGarage(material,hang);groups.garage.add(garage.group);roofs.add(garage.roof);garage.roof.visible=false;
  const solarRoof=buildSolar(roofs,groups.solar);
  const cut=[kitchen,groups.wideGlass,oak].flatMap(g=>{const found:T.Object3D[]=[];g.traverse(o=>{if(o.name==='kitchen-retained-pier'||o.name==='kitchen-lintel')found.push(o);});return found;});
  const set=(state:RenovationState,level:Level)=>{for(const id of Object.keys(groups) as RenovationId[])groups[id].visible=state[id];kitchenRoof.visible=state.kitchen;catslideRoof.visible=state.catslide;wideRoof.visible=state.wideGlass;solarRoof.visible=state.solar;

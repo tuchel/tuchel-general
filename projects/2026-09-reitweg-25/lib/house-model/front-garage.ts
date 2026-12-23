@@ -3,7 +3,7 @@ import {solid,type Material} from './kit';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {sitePoint as s,guestRoofFrame,GUEST_ROOF} from './site-data';
 import {timberBoards} from './front-wall';
-import {passable} from './walk';
+import {turning,type hangDoors} from './doors';
 
 /** The front garage (a renovation option): a two-car garage on the lane in the plot's south-west corner, its doors facing
  * north to a straight drive from a new gate; a slate roof at the guest wing's pitch, eaves along the lane; a bin room for
@@ -103,7 +103,7 @@ export const [ROSE_BEDS,ROSE_EDGING]=(()=>{
  return [beds,edging] as const;
 })();
 
-export function buildFrontGarage(material:Material){
+export function buildFrontGarage(material:Material,hang:ReturnType<typeof hangDoors>){
  const group=new T.Group();group.name='front-garage';
  const roof=new T.Group();roof.name='front-garage-roof';
  const clad=material('#e4e0d5','#6e5946'),doorWood=material('#a6a397','#493c31'),slate=material('#c3c4bc','#4d5453'),trim=material('#999d92','#3c443f'),slab=material('#d6d3c9','#b1afa4');
@@ -126,12 +126,14 @@ export function buildFrontGarage(material:Material){
  const gable=[[m1,0],[m1,eave],[mid,ridgeUnder],[m0,eave],[m0,0]];
  across(lane,[...doors.flatMap(([a,b])=>[[a,0],[a,head],[b,head],[b,0]]),...gable],v0,v0+wall,clad).name='front-garage-north-gable';
  across(lane,[[m0,0],...gable.slice(0,-1)],v1-wall,v1,clad).name='front-garage-south-gable';
- for(const [a,b] of doors){const door=new T.Group();door.name='front-garage-door';lane.add(door);
-  box(door,a+.02,b-.02,.02,head-.02,v0+.08,v0+.13,doorWood);
+ for(const [a,b] of doors){const face:T.Mesh[]=[box(lane,a+.02,b-.02,.02,head-.02,v0+.08,v0+.13,doorWood)];
   // Vertical boarding: shallow battens over the leaf, as on the guest wing's garage doors.
   const parts:T.BufferGeometry[]=[];for(let m=a+.16;m<b-.1;m+=.19)parts.push(new T.BoxGeometry(.03,head-.12,.015).translate(m,head/2,v0+.072));
-  solid(door,mergeGeometries(parts)!,doorWood);parts.forEach(part=>part.dispose());
-  box(door,b-.32,b-.18,1,1.04,v0+.05,v0+.07,trim);
+  face.push(solid(lane,mergeGeometries(parts)!,doorWood));parts.forEach(part=>part.dispose());
+  face.push(box(lane,b-.32,b-.18,1,1.04,v0+.05,v0+.07,trim));
+  // Inside, four sections that run up under the roof (doors.ts).
+  const tall=(head-.02)/4,sections=[0,1,2,3].map(k=>[box(lane,a-.03,b+.03,.1+k*tall+.004,.1+(k+1)*tall,v0+wall,v0+wall+.03,doorWood)]);
+  hang.lift(lane,a<mid?'door-front-garage-west':'door-front-garage-east',{name:'front-garage-door',what:'garage door',face,top:head,inside:lane,sections,z:v0+wall,y:.1,head:head-.02,cutAt:1.17,dot:[[(a+b)/2,1.12,v0+.1],[(a+b)/2,1.95,v0+.1]]});
   for(const [p,q] of [[a-.05,a],[b,b+.05]])box(lane,p,q,0,head+.05,v0-.02,v0+.02,trim);box(lane,a-.05,b+.05,head,head+.05,v0-.02,v0+.02,trim);}
 
  // The roof: two slate slopes on the walls' outer top edges, 0.15 m thick. On the lane side the eave stops short of the
@@ -156,10 +158,12 @@ export function buildFrontGarage(material:Material){
  box(lane,room.m0+.12,room.m1-.12,0,top(room.v1),room.v1-.12,room.v1,clad).name='bin-room-wall';
  const leanTo=box(over,.03,room.m1+.15,-.03,.03,room.v0,room.v1+.15,trim);leanTo.name='bin-room-roof';
  leanTo.position.y=top((room.v0+room.v1+.15)/2)+.03;leanTo.rotation.x=Math.atan(.13);
- {const g=new T.Group();g.name='bin-room-lane-door';lane.add(g);const w=(laneDoors[1]-laneDoors[0])/2;
-  for(const k of [0,1]){box(g,room.m0+.03,room.m0+.08,.05,doorTop-.02,laneDoors[0]+k*w+.01,laneDoors[0]+(k+1)*w-.01,doorWood);box(g,room.m0-.01,room.m0+.03,1,1.04,laneDoors[0]+w+(k?.08:-.12),laneDoors[0]+w+(k?.12:-.08),trim);}
-  box(g,room.m0,room.m0+.03,.05,doorTop-.02,laneDoors[0]+w-.04,laneDoors[0]+w+.04,doorWood);}
- {const g=new T.Group();g.name='bin-room-garden-door';lane.add(g);box(g,room.m1-.08,room.m1-.03,.05,doorTop-.02,gardenDoor[0]+.01,gardenDoor[1]-.01,doorWood);box(g,room.m1-.03,room.m1+.01,1,1.04,gardenDoor[1]-.16,gardenDoor[1]-.12,trim);}
+ {const g=lane,w=(laneDoors[1]-laneDoors[0])/2;
+  hang.door(lane,'door-bins-lane',{name:'bin-room-lane-door',what:'bin room’s doors',leaves:[0,1].map(k=>{const start=lane.children.length;box(g,room.m0+.03,room.m0+.08,.05,doorTop-.02,laneDoors[0]+k*w+.01,laneDoors[0]+(k+1)*w-.01,doorWood);box(g,room.m0-.01,room.m0+.03,1,1.04,laneDoors[0]+w+(k?.08:-.12),laneDoors[0]+w+(k?.12:-.08),trim);
+   if(k)box(g,room.m0,room.m0+.03,.05,doorTop-.02,laneDoors[0]+w-.04,laneDoors[0]+w+.04,doorWood);
+   return {parts:lane.children.slice(start),hinge:[room.m0+.02,laneDoors[k]+(k?-.01:.01)] as const,turn:turning([0,k?-1:1],[-1,0])};})});}
+ hang.door(lane,'door-bins-garden',{name:'bin-room-garden-door',what:'bin room’s garden door',leaves:[{hinge:[room.m1-.02,gardenDoor[0]+.01],turn:turning([0,1],[1,0]),
+  parts:[box(lane,room.m1-.08,room.m1-.03,.05,doorTop-.02,gardenDoor[0]+.01,gardenDoor[1]-.01,doorWood),box(lane,room.m1-.03,room.m1+.01,1,1.04,gardenDoor[1]-.16,gardenDoor[1]-.12,trim)]}]});
  // Four 240-litre wheeled bins (0.58 × 0.73 × 1.07 m), lids hinged to the lane so they roll straight out.
  const colours=[['#8f9290','#4a4d4c'],['#a58e7c','#5c4332'],['#8ea2bd','#2f5684'],['#d8c78f','#c79e2a']];
  const wheel=material('#777777','#222222',.9);
@@ -177,7 +181,10 @@ export function buildFrontGarage(material:Material){
  for(const [lo,hi] of [[0,DRIVE_GATE[0]],[DRIVE_GATE[1],PEDESTRIAN_GATE[0]],[PEDESTRIAN_GATE[1],ROAD_LENGTH]])boards(notch,lo,hi,TOP,FENCE);
  for(const [[lo,hi],name] of [[DRIVE_GATE,'garage-drive-gate'],[PEDESTRIAN_GATE,'garage-pedestrian-gate']] as const){
   for(const u of [lo,hi])post(notch,u,0,FENCE,.09,TOP+.045,.3,metal);
-  const leaf=new T.Group();leaf.name=name;notch.add(leaf);boards(leaf,lo+.045,hi-.045,TOP,FENCE);post(leaf,hi-.18,.82,FENCE-.17,.045,.27,.04,metal);passable(leaf);}
+  const start=notch.children.length;boards(notch,lo+.045,hi-.045,TOP,FENCE);post(notch,hi-.18,.82,FENCE-.17,.045,.27,.04,metal);const parts=notch.children.slice(start);
+  // The drive gate slides toward the garage, behind the fence; the pedestrian gate opens into the garden.
+  if(name==='garage-drive-gate')hang.door(notch,'door-drive-gate',{name,what:'driveway gate',y:.8,seconds:2.4,leaves:[{parts,slide:[lo-hi-.05,0,0],aside:[0,0,.26]}]});
+  else hang.door(notch,'door-walk-gate',{name,what:'garden gate',y:.8,seconds:1.4,leaves:[{parts,hinge:[lo+.045,FENCE+.1],turn:turning([1,0],[0,1])}]});}
  post(notch,PEDESTRIAN_GATE[0]-.45,.76,FENCE-.16,.31,.36,.06,metal).name='garage-letterbox';
  for(const [x,z] of [N,S])post(group,x,0,z,.12,TOP+.045,.12,metal);
  return {group,roof};

@@ -1,7 +1,8 @@
 import * as T from 'three';
 import {kit,random,type Material} from './kit';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {passable} from './walk';
+import {hangDoors,turning} from './doors';
+import type {HouseDoor} from './renovation-data';
 import {ASPHALT,dressAsphalt} from './lanes';
 import {COUNTRY_EDGE,sitePoint as s,streetPoint,ROAD_WIDTH,ROAD_AXIS,ROAD_CENTER} from './site-data';
 
@@ -26,7 +27,7 @@ export function timberBoards(material:Material,metal=material('#727970','#343d38
  * The photograph supplies proportions, not surveyed heights.
  * The runs round the notch sit in a group of their own, which the front garage replaces.
  */
-export function buildFrontWall(material:Material,renovated=false){
+export function buildFrontWall(material:Material,renovated=false,hang=hangDoors([])){
  const group=new T.Group();group.name=renovated?'proposed-timber-roadside-wall':'existing-roadside-wall';
  const lane=new T.Group();lane.name=(renovated?'proposed':'existing')+'-wall-on-the-road-line';lane.userData.replacedBy='garage';group.add(lane);
  const render=material('#dedcd2','#d7d2bc'),cap=material('#aaa99f','#686b65'),metal=material('#727970','#343d38'),road=material('#aaa99f',ASPHALT);
@@ -39,10 +40,19 @@ export function buildFrontWall(material:Material,renovated=false){
  const a=s(365,422),b=s(346,610),len=Math.hypot(b[0]-a[0],b[1]-a[1]);const g=new T.Group();g.position.set(a[0],0,a[1]);g.rotation.y=-Math.atan2(b[1]-a[1],b[0]-a[0]);lane.add(g);
  const wall=(lo:number,hi:number)=>{if(renovated){boards(g,lo,hi);return;}box(g,(lo+hi)/2,0,0,hi-lo,.18,.31,cap);box(g,(lo+hi)/2,.18,0,hi-lo,1.14,.28,render);box(g,(lo+hi)/2,1.32,0,hi-lo+.035,.045,.34,cap);};
  wall(0,1.15);wall(2.45,3.45);wall(5.7,7.65);wall(11.85,len);
- // Gate leaves let the walker through; the posts stay solid.
- const gate=(lo:number,hi:number,barred:boolean)=>{for(const x of [lo,hi])if(renovated)box(g,x,0,0,.09,2.15,.3,metal);else box(g,x,.05,0,.09,1.31,.1,metal);const leaves=g.children.length;leaf(lo,hi,barred);g.children.slice(leaves).forEach(passable);};
- const leaf=(lo:number,hi:number,barred:boolean)=>{if(renovated){boards(g,lo+.05,hi-.05);box(g,hi-.18,.92,-.17,.045,.27,.04,metal);return;}if(barred){for(let x=lo+.12;x<hi;x+=.13)box(g,x,.16,0,.035,1.04,.055,metal);for(const y of [.16,1.2])box(g,(lo+hi)/2,y,0,hi-lo,.065,.065,metal);}else{box(g,(lo+hi)/2,.08,0,hi-lo-.07,1.21,.06,metal);box(g,hi-.14,.71,-.055,.12,.03,.025,cap);}};
- gate(1.15,2.45,false);gate(3.45,5.7,false);gate(7.65,11.85,true);
+ // Gate leaves let the walker through; the posts stay solid. Each opens on a tap (doors.ts): the pedestrian
+ // gate as one leaf hinged on the north, the other two as pairs that meet in the middle. The yard's pair opens to the
+ // lane, as the shrubs stand close behind it; the others into the garden.
+ const gate=(key:HouseDoor,what:string,lo:number,hi:number,barred:boolean,pair:boolean)=>{for(const x of [lo,hi])if(renovated)box(g,x,0,0,.09,2.15,.3,metal);else box(g,x,.05,0,.09,1.31,.1,metal);
+  const mid=(lo+hi)/2,way=pair&&!barred?1:-1;
+  hang.door(g,key,{what,y:.8,seconds:barred?2:1.4,leaves:(pair?[[lo,mid],[mid,hi]]:[[lo,hi]]).map(([a,b])=>{const start=g.children.length,first=a===lo;leaf(a,b,barred,first,lo,hi);
+   return {parts:g.children.slice(start),hinge:[first?a+.05:b-.05,.04*way] as const,turn:turning([first?1:-1,0],[0,way])};})});};
+ // Half a pair is drawn from its post to the middle, its lock beside the meeting stiles.
+ const leaf=(a:number,b:number,barred:boolean,first:boolean,lo:number,hi:number)=>{const lock=first?b-.14:a+.14;
+  if(renovated){boards(g,a+(a===lo?.05:0),b-(b===hi?.05:0));box(g,lock,.92,-.17,.045,.27,.04,metal);return;}
+  if(barred){for(let x=lo+.12;x<hi;x+=.13)if(x>=a&&x<b)box(g,x,.16,0,.035,1.04,.055,metal);for(const y of [.16,1.2])box(g,(a+b)/2,y,0,b-a,.065,.065,metal);}
+  else{const from=a+(a===lo?.035:.004),to=b-(b===hi?.035:.004);box(g,(from+to)/2,.08,0,to-from,1.21,.06,metal);box(g,lock,.71,-.055,.12,.03,.025,cap);}};
+ gate('door-gate-walk','garden gate',1.15,2.45,false,false);gate('door-gate-yard','yard gate',3.45,5.7,false,true);gate('door-gate-drive','driveway gate',7.65,11.85,true,true);
  box(g,2.98,.88,-.16,.31,.36,.06,metal); // inset mailbox/intercom, facing the road
  run([346,610],[246,626],lane);
  // Road and cobbled approach, just outside the source-plan boundary.

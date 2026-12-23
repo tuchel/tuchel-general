@@ -8,6 +8,7 @@ import {loungeChair} from './lounge-chair';
 import {wineCellar} from './wine-cellar';
 import {hobbyRoom} from './hobby-room';
 import {garageFitout} from './garage-fitout';
+import {turning,type hangDoors} from './doors';
 import {guestOffice} from './guest-office';
 import {guestBooth} from './guest-kitchenette';
 
@@ -15,7 +16,7 @@ import {guestBooth} from './guest-kitchenette';
  * Room registration follows the exposé. Furniture dimensions are visual estimates.
  * Proposed renovation renders are deliberately not used as existing-state evidence.
  */
-export function furnishHouse(ground:T.Group,upper:T.Group,basement:T.Group,material:Material){
+export function furnishHouse(ground:T.Group,upper:T.Group,basement:T.Group,material:Material,hang:ReturnType<typeof hangDoors>,garageFaces:T.Object3D[][]){
  const m={outdoorWood:material('#c1baa7','#827e71'),oak:material('#c4b69f','#af8555'),pine:material('#d7c8ad','#c4a276'),cream:material('#ede9de','#eee6d5'),sage:material('#ced0bd','#a5ad8d'),charcoal:material('#737970','#323a35'),grey:material('#cecec3','#a2a493'),rust:material('#c3b5a5','#a35f49'),pink:material('#dacbc3','#c79992'),navy:material('#9ca7a5','#3b5260'),white:material('#f0eee5','#eeeae1'),brass:material('#c0b49b','#ad8c48'),marble:material('#9da79b','#45614f'),leaf:material('#95a382','#6e865a')};
  for(const [key,surface] of Object.entries({outdoorWood:'oak',oak:'oak',pine:'oak',cream:'linen',grey:'linen'}))m[key as keyof typeof m].userData.photo=surface;
  // The master bedroom rug in the photographed pink (IMG_1502).
@@ -132,7 +133,8 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
   edges.slice(0,-1).forEach((x0,i)=>{const x1=edges[i+1];if(i===1)return;box(run,(x0+x1)/2,plinth,(front+.03+back)/2,x1-x0-.02,doorTop-plinth,back-front-.03,m.sage);box(run,(x0+x1)/2,0,(front+.05+back)/2,x1-x0-.02,plinth,back-front-.05,m.sage);});
   edges.slice(0,-1).forEach((x0,i)=>{const x1=edges[i+1];
    if(i===1){// The pantry's door: one leaf, its false split and plinth with it, clear to walk through.
-    const door=group(run,0,0,0);door.name='kitchen-pantry-door';box(door,(x0+x1)/2,0,front+.04,x1-x0-.03,plinth,.02,m.sage);leaf(door,x0,x1,plinth,.8,front);leaf(door,x0,x1,.8,doorTop,front);box(door,(x0+x1)/2,.797,front-.0015,x1-x0,.006,.002,groove);knob(door,x1-.05,1.01,front);passable(door);return;}
+    const door=group(run,0,0,0);box(door,(x0+x1)/2,0,front+.04,x1-x0-.03,plinth,.02,m.sage);leaf(door,x0,x1,plinth,.8,front);leaf(door,x0,x1,.8,doorTop,front);box(door,(x0+x1)/2,.797,front-.0015,x1-x0,.006,.002,groove);knob(door,x1-.05,1.01,front);
+    hang.door(run,'door-pantry',{name:'kitchen-pantry-door',what:'pantry’s hidden door',leaves:[{parts:[door],hinge:[x0+.002,front-.003],turn:turning([1,0],[0,-1])}]});return;}
    if(i===3){leaf(run,x0,x1,plinth,.8,front);leaf(run,x0,x1,.8,doorTop,front);knob(run,(x0+x1)/2,.71,front);knob(run,x1-.05,1.01,front);return;}
    leaf(run,x0,x1,plinth,doorTop,front);knob(run,i===4?x0+.05:x1-.05,1.01,front);});
   // Shadow lines between the doors, at the false splits and under the shelf.
@@ -354,7 +356,7 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
   for(const [y,count] of [[.64,5],[.46,4]] as const)for(let i=0;i<count;i++){const w=2.3/count,x=-1.15+w*(i+.5);box(g,x,y+.01,-.225,w-.03,.16,.02,elm);round(group(g,x,y+.09,-.24),0,0,0,.018,.012,m.charcoal).rotation.x=Math.PI/2;}
   const lean=place(ground,1037.5,557.5,Math.PI/2);lean.name='hall-canvas';const canvas=group(lean,.35,.89,.12);canvas.rotation.x=.08;box(canvas,0,0,0,1.25,1.55,.035,m.oak);box(canvas,0,.03,-.019,1.19,1.49,.004,material('#d8dbc4','#bcc192',.9));}
  // Garage: worktop wall, shoe shelves, coat rail, door insides and openers as photographed (garage-fitout.ts).
- garageFitout(ground,material);
+ garageFitout(ground,material,hang,garageFaces);
  // Guest yoga room, rust lounge modules and glazed sauna. The Pilates Design Studio (studio.ts) hides the movable
  // pieces through their own group, which no Change switches.
  const clearable=group(ground,0,0,0);clearable.name='studio-clearable';clearable.userData.studioLoose=true;
@@ -406,7 +408,8 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
  g=place(ground,127,1143,-.093);g.name='guest-corner-sauna';
  box(g,0,0,0,2.72,.06,3.03,m.pine);box(g,-1.3,0,0,.12,2.1,3.03,clay);box(g,0,0,1.46,2.72,2.1,.1,clay);box(g,0,0,-1.46,2.72,2.1,.1,clay);
  box(g,0,2.1,0,2.72,.08,3.03,clay).name='guest-sauna-ceiling';
- passable(box(g,1.32,0,0,.03,2.1,3,clear));for(const z of [-1.46,-.3,.5,1.46])box(g,1.34,0,z,.05,2.1,.045,m.pine);box(g,1.34,2.1,0,.05,.05,3,m.pine);passable(box(g,1.37,1,.4,.045,.28,.045,m.oak));
+ passable(box(g,1.32,0,-.9,.03,2.1,1.2,clear));passable(box(g,1.32,0,1,.03,2.1,1,clear));for(const z of [-1.46,-.3,.5,1.46])box(g,1.34,0,z,.05,2.1,.045,m.pine);box(g,1.34,2.1,0,.05,.05,3,m.pine);
+ hang.door(g,'door-sauna',{what:'sauna’s door',leaves:[{parts:[box(g,1.32,0,.1,.03,2.1,.8,clear),box(g,1.37,1,.4,.045,.28,.045,m.oak)],hinge:[1.34,-.3],turn:turning([0,1],[1,0])}]});
  box(g,-.94,0,0,.65,.42,2.8,m.pine);box(g,-.64,0,1.08,1.94,.75,.69,m.pine);box(g,-.95,0,.1,.62,.75,2.63,m.pine);
  for(let i=0;i<12;i++)box(g,-.64,.755,.77+i*.054,1.93,.018,.025,m.oak);
  for(let i=0;i<11;i++)box(g,-1.25+i*.054,.755,.1,.026,.018,2.63,m.oak);
@@ -527,7 +530,8 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
  // One shower zone: screens stop short of both side entrances, with no middle wall.
  for(const [x,w] of [[1008,8],[1064,40],[1120,8]]){const screen=place(upper,x,340);box(screen,0,.05,0,w*12/434,2,.025,clear);box(screen,0,2.05,0,w*12/434,.022,.026,m.charcoal);}
  rod(shower,[0,.08,-.67],[0,2.12,-.67],.023,m.charcoal);rod(shower,[0,2.12,-.67],[0,2.12,-.34],.023,m.charcoal);box(shower,0,2.095,-.34,.22,.035,.22,m.charcoal);
- for(const [x,side] of [[1000,1],[1128,-1]]){const door=place(upper,x,379);door.name='north-bath-bedroom-door-'+x;box(door,side*.46,.015,0,.92,2.03,.045,m.pine);box(door,side*.78,1.02,-.047,.12,.023,.03,m.charcoal);passable(door);}
+ for(const [x,side] of [[1000,1],[1128,-1]]){const door=place(upper,x,379);door.name='north-bath-bedroom-door-'+x;box(door,side*.46,.015,0,.92,2.03,.045,m.pine);box(door,side*.78,1.02,-.047,.12,.023,.03,m.charcoal);
+  door.userData.hung=true;hang.door(door,x===1000?'door-bath-west':'door-bath-east',{what:'bathroom door',drawnOpen:true,leaves:[{parts:[...door.children],hinge:[0,0],turn:turning([side,0],[0,-1])}]});}
  // Guest upper study (owner photograph from its door). A built-in spruce daybed fills the west side under the slope from
  // the gable to the door wall: a platform about 1.9 m deep and 0.45 m high, drawers in its front, its front edge just
  // behind the roof's posts, a grey mattress and cushions along the knee wall. A white desk about 2.4 m long stands on
@@ -572,7 +576,8 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
  for(const y of [.3,1.65])box(g,-.2,y,-.95,.07,.06,.03,m.brass);round(group(g,-.84,1.02,-.97,0),0,0,0,.02,.04,m.brass).rotation.x=Math.PI/2;
  rod(g,[-.45,1.15,-.04],[-.45,2,-.04],.022,m.brass);rod(g,[-.45,1.9,-.04],[-.45,1.84,-.16],.02,m.brass);round(g,-.45,1.8,-.17,.05,.03,m.brass);rod(g,[-.58,1,-.05],[-.32,1,-.05],.025,m.brass);
  g=wing(-2.3,4.21);g.name='guest-upper-bath-towel-rail';for(const x of [-.24,.24])rod(g,[x,.58,-.07],[x,1.26,-.07],.03,m.brass);for(const y of [.64,.84,1.02,1.2])rod(g,[-.24,y,-.07],[.24,y,-.07],.025,m.brass);
- g=wing(-.87,2.32);g.name='guest-upper-bath-open-door';box(g,.44,.015,0,.8,2.03,.045,m.pine);box(g,.74,1.03,.04,.11,.024,.035,m.charcoal);passable(g);
+ g=wing(-.87,2.19);g.name='guest-upper-bath-open-door';box(g,.44,.015,0,.8,2.03,.045,m.pine);box(g,.74,1.03,.04,.11,.024,.035,m.charcoal);
+ g.userData.hung=true;hang.door(g,'door-guest-bath',{what:'bathroom door',drawnOpen:true,leaves:[{parts:[...g.children],hinge:[.04,0],turn:turning([1,0],[0,1])}]});
  // Guest Suite Updates. The washbasin leaves the bedroom for the shower room: the same oak stand, 0.55 m wide, on the
  // north wall between the toilet and the east wall, an oak mirror cabinet over it.
  g=wing(-1.235,1.87,Math.PI);g.name='guest-suite-bath-vanity';g.userData.addedBy='guestSuite';vanity(g,.55,false);box(g,0,1.3,.2,.42,.6,.12,m.oak);box(g,0,1.33,.138,.36,.54,.006,nickel);

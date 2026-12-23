@@ -45,8 +45,13 @@ export function createSpotFinder(surfaces:()=>T.Mesh[],land:()=>T.Object3D[]){
   return behind;
  };
  return {
-  /** Whether nothing solid stands on a sight line before `far` metres; glass does not count. */
-  clear:(line:T.Ray,far:number)=>!cast(line.origin,line.direction,far,solids()).some(h=>!glass(h.object)),
+  /** Whether nothing solid stands on a sight line before `far` metres; glass does not count. A door or gate that a walker
+   * passes hides what is behind it all the same, except the one looked at (`part`). */
+  clear:(line:T.Ray,far:number,part:T.Object3D[]=[])=>{
+   if(cast(line.origin,line.direction,far,solids()).some(h=>!glass(h.object)))return false;
+   const seen=(o:T.Object3D|null)=>{for(;o;o=o.parent)if(!o.visible||part.includes(o))return false;return true;};
+   return !cast(line.origin,line.direction,far,surfaces().filter(o=>o.userData.passable&&!glass(o)&&seen(o))).length;
+  },
   /** The spot a sight line leads to. It passes through glass; under a roof it is the room below. */
   pick:(line:T.Ray,blockers:T.Object3D[]=[]):WalkSpot|undefined=>{
    const meshes=solids(),hit=cast(line.origin,line.direction,3000,meshes).find(h=>water(h.object)||!glass(h.object));

@@ -28,7 +28,10 @@ export type RenovationId=typeof renovations[number]['id'];
  * itself, on a tap in the model (renovations.ts); they are absent or false while shut. */
 export const oakDoors=['oakNorthOpen','oakWestOpen','oakSouthOpen'] as const;
 export type OakDoor=typeof oakDoors[number];
-export type RenovationState=Record<RenovationId,boolean>&Partial<Record<OakDoor,boolean>>;
+/** Every other door, garage door and gate (doors.ts), one key each: absent or false while it stands as the house was
+ * drawn, which for some doors indoors is open. */
+export type HouseDoor=`door-${string}`;
+export type RenovationState=Record<RenovationId,boolean>&Partial<Record<OakDoor|HouseDoor,boolean>>;
 /** The state with every one of those doors shut. */
 export const doorsShut=(state:RenovationState):RenovationState=>{if(!oakDoors.some(d=>d in state))return state;const next={...state};for(const d of oakDoors)delete next[d];return next;};
 export const renovationState=(enabled=false):RenovationState=>({kitchen:enabled,oakCorner:enabled,wideGlass:enabled,catslide:enabled,east:enabled,masterWindows:enabled,alignedGable:enabled,nookWindow:enabled,nook:enabled,terrace:enabled,courtyard:enabled,front:enabled,garage:enabled,skylights:enabled,guestSuite:enabled,guestOffice:enabled,guestOfficeBed:enabled,guestTable:enabled,reformer:enabled,fourPoster:enabled,artWall:enabled,guestOpen:enabled,solar:enabled});
@@ -51,8 +54,8 @@ export const toggled=(state:RenovationState,id:RenovationId):RenovationState=>{c
  if(base==='kitchen')state=doorsShut(state);
  const off=Object.fromEntries(versionsOf[base]!.map(v=>[v,false]));return id===base?{...state,...off,[base]:on}:{...state,...off,[base]:on,[id]:on};};
 /** Offered renovations switched on: all of them (versions only where their base is set aside), or only those named (a link's
- * `renovations` list, where `oakDoorsOpen` stands for all of the Oak Corner's doors). */
-export const offeredState=(ids?:readonly string[]):RenovationState=>versionNormal({...renovationState(),...(ids?.includes('oakCorner')?Object.fromEntries(oakDoors.filter(d=>ids.includes(d)||ids.includes('oakDoorsOpen')).map(d=>[d,true])):{}),...Object.fromEntries(offered.filter(r=>ids?ids.includes(r.id):!allVersions.includes(r.id)||setAside.has(baseOf(r.id)!)).map(r=>[r.id,true]))});
+ * `renovations` list, where `oakDoorsOpen` stands for all of the Oak Corner's doors and a door's own key for that door). */
+export const offeredState=(ids?:readonly string[]):RenovationState=>versionNormal({...renovationState(),...Object.fromEntries((ids??[]).filter(id=>/^door-[a-z0-9-]+$/.test(id)).map(id=>[id,true])),...(ids?.includes('oakCorner')?Object.fromEntries(oakDoors.filter(d=>ids.includes(d)||ids.includes('oakDoorsOpen')).map(d=>[d,true])):{}),...Object.fromEntries(offered.filter(r=>ids?ids.includes(r.id):!allVersions.includes(r.id)||setAside.has(baseOf(r.id)!)).map(r=>[r.id,true]))});
 /** The Changes panel as one list in four parts (James, 2026-12-21, in place of the main list, "Other Changes" tab and
  * "All on"). A change with versions is one row: switching it on picks its first version, and a strip under it swaps
  * versions. Every offered change is in exactly one row, but for the guest office's open bed, which opens on a tap in the
