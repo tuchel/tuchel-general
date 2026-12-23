@@ -67,10 +67,10 @@ def main():
     Y, X = np.mgrid[:n, :n].astype(np.float32) - n / 2 + 0.5
     save("dot", density(n * 0.43 - np.hypot(X, Y) + (noise((n, n), 90, 61) - 0.5) * 20 + (noise((n, n), 24, 62) - 0.5) * 5, (n, n), 61))
     # a torn slip of paper to write on
-    w, h = 900, 340
-    Y, X = np.mgrid[:h, :w].astype(np.float32)
-    edge = np.minimum(np.minimum(X, w - 1 - X), np.minimum(Y, h - 1 - Y))
-    save("slip", np.clip((edge - 9 + (noise((h, w), 60, 71) - 0.5) * 12 + (noise((h, w), 9, 72, 2) - 0.5) * 6) / 1.5 + 0.5, 0, 1), 85)
+    for name, w, h in (("slip", 900, 340), ("slip-tall", 640, 860)):
+        Y, X = np.mgrid[:h, :w].astype(np.float32)
+        edge = np.minimum(np.minimum(X, w - 1 - X), np.minimum(Y, h - 1 - Y))
+        save(name, np.clip((edge - 9 + (noise((h, w), 60, 71) - 0.5) * 12 + (noise((h, w), 9, 72, 2) - 0.5) * 6) / 1.5 + 0.5, 0, 1), 85)
     # a window with dry-brushed sides, for whole photographs
     w, h = 1200, 860
     Y, X = np.mgrid[:h, :w].astype(np.float32)
