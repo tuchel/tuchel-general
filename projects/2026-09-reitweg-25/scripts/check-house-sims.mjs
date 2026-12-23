@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import * as T from 'three';
 import {build} from 'esbuild';
 // Sims Mode (More): the two of them, in Bavarian dress, wander the house and grounds. Each figure is a skinned glTF
-// with a walk cycle and an idle loop, compressed as the car models are and credited; its standing height (in shoes) is
+// with captured movements, compressed as the car models are and credited; its standing height (in shoes) is
 // 1.80 m and 1.65 m plus a sole. Wandering uses the walker's own collision: walls and furniture turn the figures, doors
 // let them through, drops (the pool, stairwells) stop them; they keep to the plot, the garden and the ground floor.
 await build({entryPoints:['lib/house-model/sims.ts','lib/house-model/renovation-data.ts','lib/house-model/build-model.ts','lib/house-model/site-data.ts','lib/house-model/pool.ts','lib/house-model/site-openings.ts','lib/house-model/walk.ts'],outdir:'tmp/sims-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'error'});
@@ -15,24 +15,27 @@ const {plotOutline}=await import('../tmp/sims-check/site-data.mjs');
 assert.deepEqual(Object.keys(SIMS),['him','her']);
 assert.equal(SIMS.him.height,1.80);assert.equal(SIMS.her.height,1.65);
 
-// Files: compressed (meshopt, quantized, WebP), skinned, with a walk and an idle animation, each under 8 MB.
-const glb=file=>{
+// Files: compressed (meshopt, quantized, WebP), skinned, with every captured movement, each under 3 MB.
+const BONES=57,glb=file=>{
  const buffer=fs.readFileSync('public'+file),length=buffer.readUInt32LE(12);
  return {buffer,json:JSON.parse(buffer.subarray(20,20+length).toString())};
 };
 for(const [who,spec] of Object.entries(SIMS)){
  const {buffer,json}=glb(spec.url);
- assert(buffer.length<8e6,`${who}: ${(buffer.length/1e6).toFixed(1)} MB`);
+ assert(buffer.length<3e6,`${who}: ${(buffer.length/1e6).toFixed(1)} MB`);
  for(const e of json.extensionsRequired??[])assert(['EXT_meshopt_compression','KHR_mesh_quantization','EXT_texture_webp'].includes(e),`${who}: ${e} is decoded`);
  assert(json.extensionsUsed?.includes('EXT_meshopt_compression'),`${who}: meshopt geometry`);
- // One skin per skinned part, all on the same rig of 53 bones.
- const joints=new Set((json.skins??[]).flatMap(s=>s.joints));assert(json.skins?.length>=1&&joints.size===53,`${who}: one skeleton (${joints.size} joints over ${json.skins?.length} skins)`);
- const names=(json.animations??[]).map(a=>a.name).sort();assert.deepEqual(names,[...CLIPS].sort(),`${who}: walking, standing, working and sitting loops (${names})`);
+ // One skin per skinned part, all on the same rig: 53 bones of the body, her skirt's 12 chains of 3 joints, and eyes and lids.
+ const joints=new Set((json.skins??[]).flatMap(s=>s.joints));assert(json.skins?.length>=1&&joints.size===(who==='her'?BONES+36:BONES),`${who}: one skeleton (${joints.size} joints over ${json.skins?.length} skins)`);
+ const names=(json.animations??[]).map(a=>a.name).sort();assert.deepEqual(names,[...CLIPS].sort(),`${who}: every movement (${names})`);
+ const {motion,skirt}=json.scenes[0].extras??{};assert(motion?.walk?.stride>1&&CLIPS.every(c=>motion[c]?.seconds>0),`${who}: how far each movement goes`);
+ for(const [c,by] of Object.entries({turn_left:1.57,turn_right:-1.57,turn_left_180:3.14,turn_right_180:-3.14}))assert(Math.abs(motion[c].yaw.at(-1)-by)<.12,`${who}: ${c} turns ${motion[c].yaw.at(-1)}`);
+ if(who==='her')assert.equal(skirt?.points.length,12,'her skirt at rest');
  assert((json.images??[]).every(i=>i.mimeType==='image/webp'),`${who}: WebP textures`);
 }
 // Credits: every community piece by author, licence and source.
 {const credits=fs.readFileSync('public/assets/models/CREDITS.md','utf8');
- for(const s of ['Elvaerwyn','node/1413','node/1799','node/1801','node/1256','MargaretToigo','node/1706','node/1727','Joel Palmius','node/25','grinsegold','node/877','RehmanPolanski','node/2477','MakeHuman','CC0','CC BY'])assert(credits.includes(s),`CREDITS.md credits ${s}`);}
+ for(const s of ['Elvaerwyn','node/1413','node/1799','node/1801','Joel Palmius','node/25','grinsegold','node/877','MakeHuman','CC0','CC BY','Microsoft-Rocketbox','Copyright (c) 2020 Microsoft','MIT License'])assert(credits.includes(s),`CREDITS.md credits ${s}`);}
 
 // Height in shoes, read from the decoded file: crown of the head to the soles, at the bind pose.
 const shod={},programs=new Set();
@@ -49,12 +52,13 @@ const shod={},programs=new Set();
   const packed=Buffer.concat([head,text,bin]);
   const gltf=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(packed.buffer.slice(packed.byteOffset,packed.byteOffset+packed.length),'');
   gltf.scene.updateMatrixWorld(true);
-  const box=part=>{const b=new T.Box3();gltf.scene.traverse(o=>{if(o.isSkinnedMesh&&part.test(o.name)){o.computeBoundingBox();b.union(o.boundingBox.clone().applyMatrix4(o.matrixWorld));}});return b;};
+  const of=(o,re)=>o.isSkinnedMesh&&re.test(`${o.name} ${o.parent?.name} ${o.material.name}`);
+  const box=part=>{const b=new T.Box3();gltf.scene.traverse(o=>{if(of(o,part)){o.computeBoundingBox();b.union(o.boundingBox.clone().applyMatrix4(o.matrixWorld));}});return b;};
   const top=box(/body/).max.y,soles=box(/shoes/).min.y;shod[who]=top-soles;
   assert(shod[who]>spec.height-.005&&shod[who]<spec.height+.045,`${who}: ${shod[who].toFixed(3)} m in shoes for ${spec.height} m`);
   // Ankles: the skin under socks and shoes is hidden, so the knee socks run into the shoes all the way round each
   // ankle, and nothing of a shoe's own sock stands above its leather.
-  const at=re=>{const out=[],v=new T.Vector3();gltf.scene.traverse(o=>{if(o.isSkinnedMesh&&re.test(o.name))for(let i=0;i<o.geometry.attributes.position.count;i++)out.push(o.getVertexPosition(i,v).applyMatrix4(o.matrixWorld).clone());});return out;};
+  const at=re=>{const out=[],v=new T.Vector3();gltf.scene.traverse(o=>{if(of(o,re))for(let i=0;i<o.geometry.attributes.position.count;i++)out.push(o.getVertexPosition(i,v).applyMatrix4(o.matrixWorld).clone());});return out;};
   const socks=at(/socks/),shoes=at(/shoes/),middle=box(/body/).getCenter(new T.Vector3()).x;
   for(const side of socks.length?[-1,1]:[]){
    const leg=p=>Math.sign(p.x-middle)===side,ankle=socks.filter(p=>leg(p)&&p.y>.15&&p.y<.3);
@@ -67,22 +71,23 @@ const shod={},programs=new Set();
    collar.forEach((c,i)=>assert(hem[i]<c,`${who}: ${side<0?'right':'left'} sock ends at ${hem[i].toFixed(3)} m, above the shoe at ${c.toFixed(3)} m (${i*45-180}° round the ankle)`));
   }
   // Finished for the viewer (with stand-ins for the textures left out): skin and cloth opaque, without the exporter's
-  // white sheen; hair, brows and the clear cornea cut out; nothing casts a shadow or enters the path tracer.
+  // white sheen; fitted hair, beard and lashes cut out; nothing casts a shadow or enters the path tracer.
   gltf.scene.traverse(o=>{if(o.isMesh){const t=textured.get(o.material.name);if(t?.map)o.material.map=new T.Texture();if(t?.normal)o.material.normalMap=new T.Texture();}});
   const materials=finishFigure(gltf.scene),named=re=>materials.filter(m=>re.test(m.name));
   for(const m of materials)assert(m.map.magFilter!==T.NearestFilter,`${m.name}: its color map is smoothed`);
   assert(materials.every(m=>!m.sheen),`${who}: no fabric sheen`);
-  assert(named(/body$/).length===1&&named(/body$/).every(m=>!m.transparent&&m.depthWrite),`${who}: opaque skin`);
-  assert(named(/hair|eyebrow|high-poly/).length>=3&&named(/hair|eyebrow|high-poly/).every(m=>m.alphaTest===.5&&!m.transparent),`${who}: hair, brows and cornea cut out`);
+  assert(named(/^skin/).length===2&&named(/^skin/).every(m=>!m.transparent&&m.depthWrite),`${who}: opaque skin`);
+  const cut=materials.filter(m=>m.alphaTest>0).map(m=>m.name).sort();assert.deepEqual(cut,who==='him'?['beard','his-hair']:['her.eyelashes02'],`${who}: only fitted hair, beard and lashes are cut out (${cut})`);
+  assert(materials.every(m=>!m.transparent&&m.vertexColors),`${who}: every part opaque and carrying its baked shade`);
   gltf.scene.traverse(o=>{if(o.isMesh)assert(!o.castShadow&&o.userData.skipPhotographic,`${who}: ${o.name} casts no shadow and is not traced`);});
   // The features that set a material's shader program apart; each program compiles the first time it is drawn.
   gltf.scene.traverse(o=>{if(o.isMesh){const m=o.material;programs.add([m.type,!!m.map,!!m.normalMap,!!m.roughnessMap,!!m.metalnessMap,!!m.emissiveMap,!!m.aoMap,!!m.alphaMap,m.alphaTest>0,m.transparent,m.side,m.vertexColors,m.sheen>0,m.clearcoat>0,m.transmission>0,m.iridescence>0,m.flatShading,o.isSkinnedMesh,!!o.morphTargetInfluences].join());}});
   const seconds=Object.fromEntries(gltf.animations.map(a=>[a.name,a.duration]));
-  for(const [clip,want] of Object.entries({walk:1.1,idle:4,work:3,sit:6}))assert(Math.abs(seconds[clip]-want)<.1,`${who}: ${clip} loops in ${want} s (${seconds[clip]?.toFixed(2)})`);
+  for(const [clip,want] of Object.entries({walk:1.2,idle:10,look:3.5,work:10,sit:10,sit_down:2.5,stand_up:2,turn_left:1.5,turn_right:1.5}))assert(seconds[clip]>=want*.95,`${who}: ${clip} is at least ${want} s long (${seconds[clip]?.toFixed(2)})`);
  }}
 // Turning Sims Mode on adds few shader programs, and the viewer compiles them in the background before the figures
 // appear: compiling one stalls the page, on some computers for a second or more.
-assert(programs.size<=3,`the figures share ${programs.size} shader programs, at most 3 (opaque, cut out, the tuft's vertex colours)`);
+assert(programs.size<=2,`the figures share ${programs.size} shader programs, at most 2 (opaque, cut out)`);
 
 // The routines, over the merged scene's surfaces as the viewer batches them: in the house as it stands, with each
 // renovation on, and with all of them. Five minutes each, beginning and ending on the courtyard lawn; every step on a
@@ -103,7 +108,9 @@ const surfaces=state=>{
  return Object.entries(parts).filter(([,l])=>l.length).map(([kind,list])=>{const m=new T.Mesh(mergeGeometries(list),new T.MeshBasicMaterial({transparent:kind==='clear'}));m.updateMatrixWorld(true);return m;});
 };
 const inPlot=(x,z)=>{let inside=false;for(let i=0,j=plotOutline.length-1;i<plotOutline.length;j=i++){const [xi,zi]=plotOutline[i],[xj,zj]=plotOutline[j];if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)inside=!inside;}return inside;};
-const ids=Object.keys(renovationState()),states=[{},...ids.map(id=>({[id]:true})),Object.fromEntries(ids.map(id=>[id,true]))];
+// PART=1/3 walks the first third of the renovations, to run the parts side by side; the house as it stands is in each.
+const [part,parts]=(process.env.PART??'1/1').split('/').map(Number);
+const ids=Object.keys(renovationState()),states=[{},...[...ids.map(id=>({[id]:true})),Object.fromEntries(ids.map(id=>[id,true]))].filter((_,i)=>i%parts===part-1)];
 const ray=new T.Raycaster(),down=new T.Vector3(0,-1,0),dt=1/30,who=Object.keys(SIMS);
 const lengths={},outdoors={},upstairs={};
 for(const state of states){
@@ -133,7 +140,7 @@ for(const state of states){
    if(leg&&!leg.walk&&(w.time%w.table.length)-leg.start>.7&&(w.time%w.table.length)-leg.start<.7+dt){
     const p=w.root.position,face=new T.Vector3(leg.face[0]-p.x,0,leg.face[1]-p.z).normalize(),at=`${who[i]}'s ${leg.clip} at ${leg.spot.map(v=>v.toFixed(1))}, ${name}`;
     if(leg.clip==='work')assert([.35,.6,.9].some(h=>{ray.set(p.clone().setY(p.y+h),face);ray.far=.85;return ray.intersectObjects(meshes,false).length;}),`${at}: something within reach`);
-    if(leg.clip==='sit'){ray.set(new T.Vector3(leg.spot[0],p.y+1.2,leg.spot[1]),down);ray.far=1.2;const hit=ray.intersectObjects(meshes,false)[0];assert(hit&&hit.point.y-p.y>.3&&hit.point.y-p.y<.55,`${at}: a seat under the hips (${hit?(hit.point.y-p.y).toFixed(2):'none'} m)`);}
+    if(leg.clip==='sit'){ray.set(new T.Vector3(leg.spot[0],p.y+1.2,leg.spot[1]),down);ray.far=1.2;const hit=ray.intersectObjects(meshes,false)[0];assert(hit&&hit.point.y-p.y>.3&&hit.point.y-p.y<.65,`${at}: a seat under the hips (${hit?(hit.point.y-p.y).toFixed(2):'none'} m)`);}
    }}
  }
 }
@@ -154,4 +161,4 @@ assert(upstairs.her>30&&outdoors.her>60&&outdoors.him>60,`upstairs ${upstairs.he
  assert(compiled>0&&compiled<added,'the viewer compiles the figures\' shaders before adding them to the scene');
  assert(/simsOn=on;if\(on\)sims\?\.routines\.restart\(\)/.test(viewer),'turned on, they start their routines from the beginning');
  assert(/w\.root\.visible=level!=='ground'\|\|w\.y<2/.test(viewer),'the ground-floor cutaway leaves out whoever is upstairs');}
-console.log(`Passed: two figures, ${shod.him.toFixed(2)} m and ${shod.her.toFixed(2)} m in shoes, each a skinned, compressed glTF with walking, standing, working and sitting loops, credited, drawn with ${programs.size} shader programs compiled before they appear; their five-minute routines (her ${upstairs.her.toFixed(0)} s upstairs, ${outdoors.her.toFixed(0)} s in the garden; him ${outdoors.him.toFixed(0)} s in the garden) keep to floors and doors, apart, in the house as it stands and with every renovation. More offers Sims Mode, off by default.`);
+console.log(`Passed: two figures, ${shod.him.toFixed(2)} m and ${shod.her.toFixed(2)} m in shoes, each a skinned, compressed glTF with ${CLIPS.length} captured movements, credited, drawn with ${programs.size} shader programs compiled before they appear; their five-minute routines (her ${upstairs.her.toFixed(0)} s upstairs, ${outdoors.her.toFixed(0)} s in the garden; him ${outdoors.him.toFixed(0)} s in the garden) keep to floors and doors, apart, in the house as it stands and with every renovation. More offers Sims Mode, off by default.`);

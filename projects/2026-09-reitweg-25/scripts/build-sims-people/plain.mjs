@@ -1,0 +1,4 @@
+import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';import {MeshoptDecoder,MeshoptEncoder} from 'meshoptimizer';import {dequantize,textureCompress} from '@gltf-transform/functions';import sharp from 'sharp';
+await MeshoptDecoder.ready;const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder,'meshopt.encoder':MeshoptEncoder});
+for(const w of ['him','her']){const d=await io.read(`../in/${w}.glb`);for(const e of d.getRoot().listExtensionsUsed())if(/meshopt/.test(e.extensionName))e.dispose();await d.transform(dequantize(),textureCompress({encoder:sharp,targetFormat:'png'}));for(const a of d.getRoot().listAnimations())a.dispose();await io.write(`../in/${w}-plain.glb`,d);
+ console.log(w,d.getRoot().listMaterials().map(m=>m.getName()+' '+m.getBaseColorTexture()?.getSize()+' '+m.getNormalTexture()?.getSize()+' '+m.getRoughnessFactor()).join('\n'));}
