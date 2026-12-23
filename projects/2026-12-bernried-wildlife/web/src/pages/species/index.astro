@@ -14,7 +14,7 @@ const fams = [...new Set([...all].sort((a, b) => GROUPS.findIndex((g) => g.id ==
 const area = (s: (typeof all)[number]) => { const r = Math.min(2.6, Math.max(0.5, s.cut.w / s.cut.h)); return Math.sqrt(r); };
 const sorts = [['color', 'Color'], ['size', 'Size'], ['month', 'Who’s home'], ['band', 'Common to rare'], ['kind', 'Kind'], ['family', 'Family'], ['name', 'A to Z']];
 ---
-<Base title="The crowd" page="crowd" color="#fff6dc" description={`All ${all.length} wild animals around Bernried in one picture. Line them up by color, size, month, rarity or family.`}>
+<Base title="The crowd" page="crowd" description={`All ${all.length} wild animals around Bernried in one picture. Line them up by color, size, month, rarity or family.`}>
   <main class="crowd" data-fams={JSON.stringify(fams)}>
     <h1 class="fit" data-max=".3"><span>{all.length} neighbors</span></h1>
     <ul class="mob">
@@ -25,7 +25,7 @@ const sorts = [['color', 'Color'], ['size', 'Size'], ['month', 'Who’s home'], 
       ))}
     </ul>
   </main>
-  <aside class="sortbar">
+  <aside class="sortbar slip">
     <div class="sorts" role="group" aria-label="Line them up by"><span>Line up by</span>{sorts.map(([k, t]) => <button type="button" data-sort={k} aria-pressed={k === 'color'}>{t}</button>)}</div>
     <div class="year" hidden></div>
     <div class="groups" role="group" aria-label="Show"><button type="button" data-group="" aria-pressed="true">All</button>{GROUPS.map((g) => <button type="button" data-group={g.id} aria-pressed="false">{g.label} <small>{all.filter((s) => s.group === g.id).length}</small></button>)}</div>
@@ -34,31 +34,35 @@ const sorts = [['color', 'Color'], ['size', 'Size'], ['month', 'Who’s home'], 
   <script>import '../../scripts/crowd';</script>
 </Base>
 <style is:global>
-  .crowd { padding: 70px max(12px, 1.6vw) 190px; --u: clamp(72px, 6.9vw, 120px); }
-  .crowd h1 { color: var(--red); margin-bottom: 26px; }
-  .mob { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 9px; }
+  .crowd { padding: 78px max(14px, 2vw) 190px; --u: clamp(76px, 7vw, 122px); }
+  .crowd h1 { color: #3f7c80; margin-bottom: 22px; }
+  .mob { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 10px; }
   .mob::after { content: ''; flex: 1 0 40%; }
   .mob li[hidden] { display: none; }
-  .mob li { flex: 0 1 auto; width: max(calc(var(--u) * var(--a) * var(--s, 1)), 84px); }
-  .mob a { display: block; text-decoration: none; position: relative; line-height: 1.02; }
-  .mob img { width: calc(var(--u) * var(--a) * var(--s, 1)); max-width: 100%; height: auto; aspect-ratio: var(--r); object-fit: contain; object-position: 0 100%; transition: transform 0.32s cubic-bezier(0.3, 1.9, 0.5, 1); transform-origin: 50% 100%; margin-bottom: 7px; max-height: calc(var(--u) * 1.5 * var(--s, 1)); }
-  .mob b { display: block; font: 850 14px/0.98 var(--display); font-stretch: 72%; } .mob i { display: block; font-style: normal; font-size: 13px; font-weight: 600; line-height: 1.1; margin-top: 2px; opacity: 0.78; hyphens: auto; }
+  .mob li { flex: 0 1 auto; width: max(calc(var(--u) * var(--a) * var(--s, 1)), 92px); }
+  .mob a { display: block; text-decoration: none; position: relative; }
+  .mob img { width: calc(var(--u) * var(--a) * var(--s, 1)); max-width: 100%; height: auto; aspect-ratio: var(--r); object-fit: contain; object-position: 0 100%; transition: transform 0.32s ease-out; transform-origin: 50% 100%; margin-bottom: 6px; max-height: calc(var(--u) * 1.5 * var(--s, 1)); }
+  .mob b, .mob i { display: block; font: 400 20px/0.92 var(--hand); -webkit-text-stroke: 0.3px; } .mob i { hyphens: auto; margin-top: 1px; }
   .mob .say { display: none; }
-  .mob .away img { filter: brightness(0); opacity: 0.16; } .mob .away b, .mob .away i { opacity: 0.6; }
-  .mob .cap { width: 100%; max-width: none; font: 900 clamp(34px, 5.6vw, 84px)/0.88 var(--display); font-stretch: 84%; padding-top: 22px; color: var(--red); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.3em; } .cap small { font: 600 18px/1.3 var(--body); color: var(--night); }
-  .mob .cap.fam { width: auto; max-width: 118px; font-size: 21px; line-height: 0.92; font-stretch: 74%; align-self: flex-end; padding: 0 0 4px 14px; border-left: 5px solid var(--red); display: block; }
+  .mob .away img { filter: brightness(0); opacity: 0.13; } .mob .away b, .mob .away i { opacity: 0.6; }
+  .mob .cap { width: 100%; max-width: none; font: 400 clamp(38px, 5vw, 78px)/1 var(--display); padding-top: 22px; color: #3f7c80; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.3em; } .cap small { font: 400 21px/1.3 var(--body); color: var(--ink); }
+  .mob .cap.fam { width: auto; max-width: 124px; font-size: 22px; line-height: 0.98; align-self: flex-end; padding: 0 0 4px 12px; border-left: 2px solid #3f7c80; display: block; }
   @media (hover: hover) {
-    .mob a:hover { z-index: 9; } .mob a:hover img { transform: scale(1.24) rotate(-3deg); }
-    .mob a:hover .say { display: block; position: absolute; z-index: 10; left: 0; bottom: calc(100% + 26px); width: max-content; max-width: 250px; background: var(--night); color: var(--cream); font: 850 20px/1 var(--display); font-stretch: 76%; padding: 12px 15px 13px; border-radius: 16px 16px 16px 3px; animation: pop 0.22s cubic-bezier(0.3, 1.9, 0.5, 1); pointer-events: none; }
-    .mob li:hover { z-index: 9; position: relative; } .mob .flip a:hover .say { left: auto; right: 0; border-radius: 16px 16px 3px 16px; }
+    .mob a:hover { z-index: 9; } .mob a:hover img { transform: scale(1.22) rotate(-2deg); }
+    .mob a:hover .say { display: block; position: absolute; z-index: 10; left: -16px; bottom: calc(100% + 22px); width: max-content; max-width: 290px; font: 400 22px/1.05 var(--display); padding: 20px 26px 22px; isolation: isolate; animation: pop 0.2s ease-out; pointer-events: none; filter: drop-shadow(0 1px 2px rgb(43 51 80 / 0.4)); }
+    .mob .say::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #fffaf0; mask: url('/tuchel-general/bernried/media/paint/slip.webp') 0 0 / 100% 100% no-repeat; -webkit-mask: url('/tuchel-general/bernried/media/paint/slip.webp') 0 0 / 100% 100% no-repeat; }
+    .mob li:hover { z-index: 9; position: relative; } .mob .flip a:hover .say { left: auto; right: 0; }
   }
-  @keyframes pop { from { scale: 0.7; opacity: 0; } }
-  .sortbar { position: fixed; z-index: 40; inset: auto 0 0 0; background: color-mix(in srgb, var(--night) 99%, transparent); color: var(--cream); padding: 9px 0 calc(8px + env(safe-area-inset-bottom, 0px)); }
+  @keyframes pop { from { opacity: 0; translate: 0 6px; } }
+  .sortbar { position: fixed; z-index: 40; inset: auto 0 0 0; padding: 7px 0 calc(6px + env(safe-area-inset-bottom, 0px)); filter: drop-shadow(0 -1px 1px rgb(43 51 80 / 0.3)); }
+  .sortbar::before { inset: -14px 0 0; }
   .sorts, .groups { display: flex; align-items: center; gap: 3px; overflow-x: auto; scrollbar-width: none; padding-inline: var(--edge); }
-  .sorts span { font-weight: 600; margin-right: 8px; white-space: nowrap; font-size: 16px; }
-  .sortbar .sorts button { font: 850 clamp(19px, 1.9vw, 27px)/1 var(--display); font-stretch: 78%; padding: 0 12px; min-height: 46px; white-space: nowrap; border-radius: 11px; } .sorts [aria-pressed='true'] { background: var(--sun); color: var(--night); }
-  .groups button { font-weight: 600; font-size: 16px; padding: 0 11px; min-height: 44px; white-space: nowrap; border-radius: 11px; } .groups [aria-pressed='true'] { background: var(--cream); color: var(--night); } .groups small { font-size: 13px; opacity: 0.8; }
+  .sorts span { margin-right: 8px; white-space: nowrap; }
+  .sortbar .sorts button, .groups button { position: relative; isolation: isolate; white-space: nowrap; }
+  .sortbar .sorts button { font: 400 clamp(22px, 1.9vw, 28px)/1 var(--display); padding: 0 15px; min-height: 46px; }
+  .groups button { font-size: 18px; padding: 0 13px; min-height: 44px; } .groups small { font-size: 15px; opacity: 0.8; }
+  .sortbar [aria-pressed='true']:is([data-sort], [data-group])::before { content: ''; position: absolute; inset: 2px -4px; z-index: -1; background: #efcf7d; mask: url('/tuchel-general/bernried/media/paint/stroke-1.webp') 0 0 / 100% 100% no-repeat; -webkit-mask: url('/tuchel-general/bernried/media/paint/stroke-1.webp') 0 0 / 100% 100% no-repeat; } .groups [aria-pressed='true']::before { background: #a9cfc4 !important; }
   .sortbar .year[hidden] { display: none; }
   .sortbar .year { margin: 2px var(--edge) 4px; }
-  @media (max-width: 899px) { .crowd { --u: 24vw; padding-top: 66px; } .mob { gap: 16px 8px; } .mob li { max-width: 47%; width: max(calc(var(--u) * var(--a) * var(--s, 1)), 22vw); } .mob b { font-size: 13px; font-stretch: 66%; } .mob i { font-size: 12px; } .sorts span { display: none; } .mob .cap.fam { max-width: 28vw; font-size: 18px; padding-left: 9px; } }
+  @media (max-width: 899px) { .crowd { --u: 19.5vw; padding-top: 72px; } .mob { gap: 16px 8px; } .mob li { max-width: 47%; width: max(calc(var(--u) * var(--a) * var(--s, 1)), 27vw); } .mob b, .mob i { font-size: 18px; overflow-wrap: anywhere; } .sorts span { display: none; } .mob .cap.fam { max-width: 28vw; font-size: 19px; padding-left: 9px; } }
 </style>

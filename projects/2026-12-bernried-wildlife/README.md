@@ -6,12 +6,14 @@ Live at <https://tuchel.github.io/tuchel-general/bernried/>.
 
 ## Concept
 
-One village, seen from top to bottom. The home page is a single scroll that starts 1,200 meters above the lake with the Alps on the horizon, comes down through treetops, forest floor, meadow and reeds, breaks the surface of the water and ends on the lake floor at 127.8 meters. Every animal is a real photograph with its background removed, standing, flying or swimming in a landscape painted by code. The month bar repaints the season and changes who is there.
+One village, seen from top to bottom. The home page is a single scroll that starts 1,200 meters above the lake with the Alps on the horizon, comes down through treetops, forest floor, meadow and reeds, breaks the surface of the water and ends on the lake floor at 127.8 meters. The month bar repaints the season and changes who is there.
+
+It looks like a watercolor wildlife journal. Every animal is a real photograph whose edges run out into paint, set into scenery that is painted by code in the same pigments, on the same paper, with its name written beside it: English in blue ink, German in red.
 
 | Page | What it does |
 | --- | --- |
 | `/` | The descent. Altitude, subtitles and a twelve-month bar in a fixed strip; opens on the current month (`?month=5` previews another) |
-| `species/<id>/` | A portrait of each animal in its own color: names as wide as the window, its call as a playable sonogram, texts, its year, its size in pretzels (15 cm), where to look, photographs, relatives, next-door neighbors by arrow key or swipe |
+| `species/<id>/` | A portrait of each animal on a wash of its own color: its names, its call as a playable sonogram in ink, texts, its year, its size in pretzels (15 cm), where to look, photographs, relatives, next-door neighbors by arrow key or swipe |
 | `species/` | The crowd. All 345 in one picture, lined up by color, size, who is home, rarity, kind, family or name, filtered by group (`?sort=month&group=fish`) |
 | `chorus/` | A dawn in May to conduct (starting times after the NABU bird clock), then 109 recordings to layer. Every singer moves to its own loudness. Nothing plays until pressed |
 | `map/` | The lake at true shoreline with twelve places; the camera follows the scroll and the animals to look for this month stand around each place (`map/#park`) |
@@ -31,9 +33,9 @@ web/         Astro site
   src/content/species/   one YAML file per animal
   src/data/              generated manifests (media, cutouts, occurrence summary, outlines) and the twelve places
   src/lib/neighbors.ts   joins an animal with its line, its cut-out and its place in the descent
-  src/scripts/world/     the painted landscape: seasons, scenery, sky and water shader, layout
-  src/scripts/           crowd, chorus, map, portrait; fit.ts sets names to full width
-  public/media/          photographs, cut-outs, plates, recordings, sonograms
+  src/scripts/world/     the painted landscape: seasons, scenery, sky and water shader, layout; wash.ts turns flat shapes into watercolor
+  src/scripts/           crowd, chorus, map, portrait; fit.ts sizes the lettering
+  public/media/          photographs, painted cut-outs, paper and paint textures, plates, recordings, sonograms
 ```
 
 ## Run and build
@@ -49,6 +51,8 @@ The site is served under `/tuchel-general/bernried/` (`base` in `web/astro.confi
 
 `npm run build` first runs `scripts/validate.mjs`. The build fails if a species lacks names in both languages, taxonomy, habitats, phenology, text, an introduction, a cut-out, local spots, two sources, an image or an occurrence snapshot, or if any photograph, plate or recording lacks an author, an open license or a source link.
 
+The scenery is repainted in the browser by a WebGL shader, sheet by sheet, nearest first. A browser without a graphics chip gets the plain shapes instead; `?patient` makes it paint anyway, which is what automated screenshots need.
+
 ## Refreshing the data
 
 All outside data is fetched ahead of time by scripts and committed; the built site makes no API calls. Each script is incremental and can be re-run. They need `ffmpeg` on the path (audio) and use the dependencies in `web/node_modules`.
@@ -59,7 +63,8 @@ All outside data is fetched ahead of time by scripts and committed; the built si
 | `scripts/fetch-occurrences.mjs` | `web/src/data/occurrence-summary.json`, `web/public/data/occ/<id>.json` | GBIF: density grid over Bavaria, records per month for Bavaria and within 12 km of Bernried, 2000 onward. Set `REFRESH=1` to refetch existing species, `LOCAL_ONLY=1` to refresh only the local counts |
 | `scripts/find-candidates.mjs` | `.cache/candidates.json` (not committed) | Lists candidate plates and recordings on Wikimedia Commons for review |
 | `scripts/fetch-media.mjs [photos\|plates\|audio\|all] [speciesId]` | `web/public/media/`, `web/src/data/media.json` | Photographs from iNaturalist; plates and recordings from Wikimedia Commons as pinned in `data/media-hints.json`; iNaturalist sounds where Commons has none |
-| `scripts/cutouts.py mask`, then `export` | `web/public/media/cut/`, `web/src/data/cutouts.json` | The photographs, separated from their background with BiRefNet_lite; also picks each portrait's color |
+| `scripts/cutouts.py mask`, then `export` | `web/public/media/cut/`, `web/src/data/cutouts.json` | The photographs, separated from their background with BiRefNet_lite, then turned into watercolor toward the edges (`scripts/watercolor.py`); also picks each portrait's color. `export` takes about three minutes |
+| `scripts/paper.py` | `web/public/media/paint/` | The masks for washes, torn paper and brushed edges that the pages color with CSS |
 | `scripts/fetch-media.mjs sono` | `web/public/media/sono/` | Redraws every sonogram from the stored clips; no download |
 | `scripts/fetch-standing.mjs` | `data/standing.json` | Bavarian Red Lists (LfU 2016 to 2021 xlsx): category and Bavaria-wide abundance per species |
 | `scripts/local-species.mjs [minRecords]` | nothing; prints a table | Every bird species with GBIF records within 12 km of Bernried since 2000, and its tier |

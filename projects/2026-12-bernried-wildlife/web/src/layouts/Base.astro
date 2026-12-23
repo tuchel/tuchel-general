@@ -1,14 +1,14 @@
 ---
 import '../styles/global.css';
 import { url, BASE } from '../lib/site';
-import anybody from '@fontsource-variable/anybody/files/anybody-latin-wdth-normal.woff2?url';
-interface Props { title?: string; description?: string; page?: string; color?: string; image?: string }
-const { title, description = 'The 345 wild animals that live in, over and under one small village on Starnberger See, from the kites above the Alps to the burbot 127 meters down.', page, color = '#0f1c45', image } = Astro.props;
+import lettering from '@fontsource/fondamento/files/fondamento-latin-400-normal.woff2?url';
+interface Props { title?: string; description?: string; page?: string; image?: string }
+const { title, description = 'The 345 wild animals that live in, over and under one small village on Starnberger See, from the kites above the Alps to the burbot 127 meters down.', page, image } = Astro.props;
 const full = title ? `${title} · Wild Neighbors` : 'Wild Neighbors · Wilde Nachbarn · Bernried am Starnberger See';
 const nav = [['species/', 'Crowd', 'crowd'], ['chorus/', 'Chorus', 'chorus'], ['map/', 'Map', 'map']];
 ---
 <!doctype html>
-<html lang="en" data-base={BASE} style={`--page:${color}`}>
+<html lang="en" data-base={BASE}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -17,9 +17,9 @@ const nav = [['species/', 'Crowd', 'crowd'], ['chorus/', 'Chorus', 'chorus'], ['
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />
     {image && <meta property="og:image" content={new URL(image, Astro.site).href} />}
-    <meta name="theme-color" content={color} />
+    <meta name="theme-color" content="#f8f2e5" />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
-    <link rel="preload" href={anybody} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={lettering} as="font" type="font/woff2" crossorigin />
     <script is:inline>document.documentElement.classList.add('js')</script>
     <slot name="head" />
   </head>
@@ -28,7 +28,7 @@ const nav = [['species/', 'Crowd', 'crowd'], ['chorus/', 'Chorus', 'chorus'], ['
       <a class="mark" href={url()} aria-label="Wild Neighbors, home"><span>Wild Neighbors<i lang="de">Wilde Nachbarn</i></span></a>
       <nav aria-label="Main">
         {nav.map(([h, t, id]) => <a href={url(h)} aria-current={page === id ? 'page' : undefined}>{t}</a>)}
-        <button type="button" data-find aria-label="Search the animals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><circle cx="10" cy="10" r="6.6" /><path d="m15.2 15.2 5.8 5.8" /></svg></button>
+        <button type="button" data-find aria-label="Search the animals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="6.6" /><path d="m15.2 15.2 5.8 5.8" /></svg></button>
       </nav>
     </header>
     <slot />

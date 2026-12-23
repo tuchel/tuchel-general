@@ -27,7 +27,7 @@ new IntersectionObserver(async (es, io) => {
   const d = await fetch(bav.dataset.occ!).then((r) => r.json()).catch(() => null); if (!d) return;
   const cv = bav.querySelector('canvas')!, svg = bav.querySelector('svg')!.getBoundingClientRect(), q = Math.min(devicePixelRatio, 2);
   cv.width = svg.width * q; cv.height = svg.height * q; cv.style.height = svg.height + 'px';
-  const c = cv.getContext('2d')!, s = (svg.width * q) / 206; c.setTransform(s, 0, 0, s, 3 * s, 3 * s); c.fillStyle = getComputedStyle(p).getPropertyValue('--ink');
+  const c = cv.getContext('2d')!, s = (svg.width * q) / 206; c.setTransform(s, 0, 0, s, 3 * s, 3 * s); c.fillStyle = getComputedStyle(p).getPropertyValue('--deep');
   const L = Math.log(d.max + 1); for (const [lon, lat, n] of d.cells) { const t = Math.log(n + 1) / L, [x, y] = project(lon, lat); c.globalAlpha = 0.45 + t * 0.55; c.beginPath(); c.arc(x, y, 0.7 + t * 1.6, 0, 6.3); c.fill(); }
 }, { rootMargin: '300px' }).observe(bav);
 

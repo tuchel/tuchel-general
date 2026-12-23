@@ -12,7 +12,7 @@ const stops = spots.map((s) => { const [x, y] = at(s.lon, s.lat); return { ...s,
 const used = [...new Set(stops.flatMap((s) => s.who))];
 const data = { w: LW, h: LH, stops: stops.map((s) => ({ id: s.id, x: +s.x.toFixed(1), y: +s.y.toFixed(1), reach: s.reach, who: s.who.map((a) => a.id) })), who: Object.fromEntries(used.map((a) => [a.id, [a.names.en, a.names.de, bits(a.phenology.present), bits(a.phenology.peak), a.band, WET.has(a.zone) ? 1 : 0, +(a.cut.w / a.cut.h).toFixed(3), Math.round(a.cm)]])) };
 ---
-<Base title="The map" page="map" color="#1f4fe0" description="Twelve places around Bernried to look for wild animals, and who is there this month.">
+<Base title="The map" page="map" description="Twelve places around Bernried to look for wild animals, and who is there this month.">
   <main class="chart" data-json={JSON.stringify(data)}>
     <div class="stage">
       <svg class="land" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -20,7 +20,7 @@ const data = { w: LW, h: LH, stops: stops.map((s) => ({ id: s.id, x: +s.x.toFixe
         <path class="park" d={parkPath} /><path class="bog" d={filzPath} /><path class="bog" d={karpfenPath} />
         <path class="ponds" d={osterseenPath} />
         <path class="lake" id="lake" d={lakePath} />
-        <g clip-path="url(#lk)"><path class="rim r1" d={lakePath} /><path class="rim r2" d={lakePath} /><path class="rim r3" d={lakePath} /></g>
+        <g clip-path="url(#lk)"><path class="pool" d={lakePath} /><path class="rim r1" d={lakePath} /><path class="rim r2" d={lakePath} /><path class="rim r3" d={lakePath} /></g>
         <path class="shore" d={lakePath} />
       </svg>
       <div class="names" aria-hidden="true">{villages.filter((v) => !['seeshaupt', 'stheinrich', 'seeseiten'].includes(v.id)).map((v) => { const [x, y] = at(v.lon, v.lat); return <span class={v.id === 'bernried' ? 'home' : undefined} data-x={x.toFixed(1)} data-y={y.toFixed(1)}>{v.name}</span>; })}</div>
@@ -40,36 +40,38 @@ const data = { w: LW, h: LH, stops: stops.map((s) => ({ id: s.id, x: +s.x.toFixe
       ))}
     </div>
   </main>
-  <aside class="strip mstrip"><div class="year" role="group" aria-label="Month"></div></aside>
+  <aside class="strip mstrip slip"><div class="year" role="group" aria-label="Month"></div></aside>
   <script>import '../../scripts/map';</script>
 </Base>
 <style is:global>
-  .chart { position: relative; --landc: #f1f5fb; --parkc: #cfe0ea; --bogc: #dfe3ea; --lakec: #1f4fe0; }
-  .stage { position: sticky; top: 0; height: 100svh; overflow: clip; background: var(--landc); transition: background-color 0.9s; }
-  .land { position: absolute; inset: 0; width: 100%; height: 100%; } .land path { transition: fill 0.9s; }
-  .park { fill: var(--parkc); } .bog { fill: var(--bogc); } .lake, .ponds { fill: var(--lakec); } .shore { fill: none; stroke: var(--cream); stroke-width: 3; vector-effect: non-scaling-stroke; }
-  .rim { fill: none; vector-effect: non-scaling-stroke; } .r1 { stroke: #fff; stroke-opacity: 0.13; stroke-width: 110; } .r2 { stroke: #fff; stroke-opacity: 0.15; stroke-width: 62; } .r3 { stroke: #fff; stroke-opacity: 0.2; stroke-width: 26; }
+  .chart { position: relative; --landc: #f1f5fb; --parkc: #cfe0ea; --bogc: #dfe3ea; --lakec: #6fa9c4; }
+  .stage { position: sticky; top: 0; height: 100svh; overflow: clip; background: var(--paper); }
+  .land { position: absolute; inset: 0; width: 100%; height: 100%; background: var(--landc); transition: background-color 0.9s; mask: var(--wash) var(--gx, 0) var(--gy, 0) / 512px; -webkit-mask: var(--wash) var(--gx, 0) var(--gy, 0) / 512px; } .land path { transition: fill 0.9s; }
+  .park { fill: var(--parkc); } .bog { fill: var(--bogc); } .lake, .ponds { fill: var(--lakec); } .park, .bog, .ponds { stroke: rgb(43 60 70 / 0.22); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+  .shore { fill: none; stroke: var(--paper); stroke-width: 9; stroke-opacity: 0.8; vector-effect: non-scaling-stroke; } .pool { fill: none; stroke: #1d5674; stroke-opacity: 0.5; stroke-width: 15; vector-effect: non-scaling-stroke; }
+  .rim { fill: none; vector-effect: non-scaling-stroke; } .r1 { stroke: #f8f2e5; stroke-opacity: 0.16; stroke-width: 150; } .r2 { stroke: #f8f2e5; stroke-opacity: 0.2; stroke-width: 84; } .r3 { stroke: #f8f2e5; stroke-opacity: 0.24; stroke-width: 42; }
   .names span, .pins a, .folk a { position: absolute; left: 0; top: 0; will-change: transform; }
-  .names span { font: 850 17px/1 var(--display); font-stretch: 78%; color: var(--night); padding: 0 0 0 14px; margin-top: -8px; } .names span::before { content: ''; position: absolute; left: -4px; top: 4px; width: 9px; height: 9px; background: var(--night); rotate: 45deg; } .names .home { translate: -100% 0; padding: 0 74px 0 0; font-size: 24px; margin-top: -4px; } .names .home::before { display: none; }
-  .pins a { width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: var(--red); color: var(--night); border: 3px solid var(--night); display: grid; place-items: center; font: 900 18px/1 var(--display); text-decoration: none; } .pins a.cur { background: var(--sun); z-index: 3; } .pins a:hover { background: var(--cream); }
-  .folk a { text-decoration: none; color: var(--night); width: var(--w); z-index: 2; } .folk a:hover { z-index: 6; }
-  .folk figure { translate: -50% -100%; animation: hop 0.62s calc(var(--i) * 70ms) cubic-bezier(0.25, 1.7, 0.45, 1) both; transform-origin: 50% 100%; } .folk .bye figure { animation: duck 0.24s ease-in both; }
-  .folk img { width: 100%; height: auto; transition: scale 0.3s cubic-bezier(0.3, 1.8, 0.5, 1); transform-origin: 50% 100%; } .folk a:hover img { scale: 1.12; }
-  .folk figcaption { position: absolute; top: 100%; left: 50%; translate: -50% 5px; margin: 0; width: max-content; max-width: 160px; text-align: center; background: var(--night); color: var(--cream); font: 850 15px/1 var(--display); font-stretch: 74%; padding: 6px 9px 7px; border-radius: 8px; } .folk i { display: block; font-style: normal; color: var(--sun); margin-top: 2px; }
-  @keyframes hop { from { transform: translateY(40px) scale(0.2) rotate(-16deg); opacity: 0; } } @keyframes duck { to { transform: scale(0); opacity: 0; } }
-  .osm { position: absolute; right: 10px; bottom: 86px; font-size: 12px; color: var(--night); background: color-mix(in srgb, var(--landc) 80%, transparent); padding: 1px 6px; border-radius: 4px; }
+  .names span { font: 400 21px/1 var(--display); padding: 0 0 0 13px; margin-top: -10px; } .names span::before { content: ''; position: absolute; left: -4px; top: 6px; width: 9px; height: 9px; background: var(--ink); border-radius: 50%; } .names .home { translate: -100% 0; padding: 0 74px 0 0; font-size: 31px; margin-top: -6px; } .names .home::before { display: none; }
+  .pins a { width: 46px; height: 46px; margin: -23px 0 0 -23px; isolation: isolate; color: var(--paper); display: grid; place-items: center; font: 400 22px/1 var(--display); text-decoration: none; } .pins a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #b3412a; mask: url('/tuchel-general/bernried/media/paint/dot.webp') 0 0 / 100% 100% no-repeat; -webkit-mask: url('/tuchel-general/bernried/media/paint/dot.webp') 0 0 / 100% 100% no-repeat; } .pins a.cur { z-index: 3; color: var(--ink); } .pins a.cur::before { background: #ecbd4c; inset: -5px; } .pins a:hover::before { background: var(--ink); } .pins a.cur:hover { color: var(--paper); }
+  .folk a { text-decoration: none; width: var(--w); z-index: 2; } .folk a:hover { z-index: 6; }
+  .folk figure { translate: -50% -100%; animation: hop 0.7s calc(var(--i) * 80ms) ease-out both; transform-origin: 50% 100%; } .folk .bye figure { animation: duck 0.24s ease-in both; }
+  .folk img { width: 100%; height: auto; transition: scale 0.3s; transform-origin: 50% 100%; } .folk a:hover img { scale: 1.1; }
+  .folk figcaption { position: absolute; top: 100%; left: 50%; translate: -50% 3px; margin: 0; width: max-content; max-width: 170px; text-align: center; color: var(--ink); font: 400 23px/0.92 var(--hand); -webkit-text-stroke: 0.35px; text-shadow: 0 0 3px var(--paper), 0 0 5px var(--paper), 0 0 9px var(--paper); } .folk i { display: block; }
+  @keyframes hop { from { transform: translateY(14px) scale(0.92); opacity: 0; filter: blur(6px); } } @keyframes duck { to { opacity: 0; filter: blur(5px); } }
+  .osm { position: absolute; right: 10px; bottom: 92px; font-size: 13.5px; background: color-mix(in srgb, var(--paper) 75%, transparent); padding: 1px 6px; }
   .stops { position: relative; margin-top: -100svh; pointer-events: none; }
-  .stop { min-height: 118svh; padding: 86px max(16px, 2.4vw) 100px; display: flex; align-items: center; scroll-margin-top: -9svh; } .stop.first { min-height: 100svh; } .stop:last-child { min-height: 100svh; scroll-margin-top: 0; }
-  .card { pointer-events: auto; width: min(100%, 400px); background: var(--cream); color: var(--night); border-radius: 26px 26px 26px 5px; padding: 22px 24px 24px; font-size: 17px; line-height: 1.36; }
-  .first .card { width: min(100%, 560px); background: none; padding: 0; } .first h1 { color: var(--night); } .first p { font: 850 clamp(21px, 2vw, 29px)/1.06 var(--display); font-stretch: 78%; margin-top: 16px; }
-  .card h2 { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; font: 900 34px/0.9 var(--display); font-stretch: 76%; margin-bottom: 13px; } .card h2 b { background: var(--sun); border-radius: 50%; width: 46px; height: 46px; display: grid; place-items: center; font-size: 22px; } .card h2 i { display: block; font-style: normal; color: #c23a18; font-size: 0.62em; line-height: 1; margin-top: 6px; }
-  .how { margin-top: 9px; font-weight: 700; } .tally { margin-top: 14px; font: 850 21px/1 var(--display); font-stretch: 76%; }
-  .here { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; } .here a { display: grid; place-items: center; width: 45px; height: 45px; } .here img { max-width: 45px; max-height: 41px; width: auto; height: auto; transition: scale 0.25s cubic-bezier(0.3, 1.8, 0.5, 1); } .here a:hover img { scale: 1.35; } .here .away { display: none; }
-  .mstrip { position: fixed; z-index: 40; inset: auto 0 0; background: color-mix(in srgb, var(--night) 99%, transparent); color: var(--cream); padding: 9px var(--edge) calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .stop { min-height: 118svh; padding: 86px max(20px, 2.6vw) 100px; display: flex; align-items: center; scroll-margin-top: -9svh; } .stop.first { min-height: 100svh; } .stop:last-child { min-height: 100svh; scroll-margin-top: 0; }
+  .card { position: relative; isolation: isolate; pointer-events: auto; width: min(100%, 430px); padding: 34px 38px 36px; font-size: 19px; line-height: 1.33; filter: drop-shadow(0 1px 2px rgb(43 51 80 / 0.35)); }
+  .card::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--paper); mask: url('/tuchel-general/bernried/media/paint/slip.webp') 0 0 / 100% 100% no-repeat; -webkit-mask: url('/tuchel-general/bernried/media/paint/slip.webp') 0 0 / 100% 100% no-repeat; }
+  .first .card { width: min(100%, 600px); padding: 0; filter: none; } .first .card::before { content: none; } .first p { font: 400 clamp(23px, 2vw, 30px)/1.14 var(--display); margin-top: 10px; }
+  .card h2 { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; font: 400 35px/0.98 var(--display); margin-bottom: 11px; } .card h2 b { position: relative; isolation: isolate; width: 50px; height: 50px; margin: -5px 0 0 -8px; display: grid; place-items: center; font-weight: 400; font-size: 24px; } .card h2 b::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #ecbd4c; mask: url('/tuchel-general/bernried/media/paint/dot.webp') 0 0 / 100% 100% no-repeat; -webkit-mask: url('/tuchel-general/bernried/media/paint/dot.webp') 0 0 / 100% 100% no-repeat; } .card h2 i { display: block; font-size: 0.7em; line-height: 1; margin-top: 4px; }
+  .how { margin-top: 8px; font-style: italic; } .tally { margin-top: 12px; font: 400 24px/1 var(--display); }
+  .here { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; } .here a { display: grid; place-items: center; width: 46px; height: 46px; } .here img { max-width: 46px; max-height: 42px; width: auto; height: auto; transition: scale 0.25s; } .here a:hover img { scale: 1.35; } .here .away { display: none; }
+  .mstrip { position: fixed; z-index: 40; inset: auto 0 0; padding: 7px var(--edge) calc(6px + env(safe-area-inset-bottom, 0px)); filter: drop-shadow(0 -1px 1px rgb(43 51 80 / 0.3)); } .mstrip::before { inset: -14px 0 0; }
   @media (max-width: 899px) {
-    .stop { min-height: 150svh; align-items: flex-end; padding: 0 10px 92px; scroll-margin-top: -50svh; } .stop.first { min-height: 100svh; padding: 76px 16px 0; align-items: flex-start; } .stop:last-child { min-height: 150svh; scroll-margin-top: -50svh; }
-    .card { padding: 15px 16px 14px; font-size: 16px; line-height: 1.3; border-radius: 20px 20px 20px 4px; width: 100%; } .card h2 { font-size: 26px; gap: 10px; margin-bottom: 8px; } .card h2 b { width: 38px; height: 38px; font-size: 18px; } .how { font-weight: 600; margin-top: 6px; } .tally { margin-top: 10px; font-size: 18px; }
-    .here { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
-    .first .card { width: 49%; } .first p { font-size: 17px; margin-top: 12px; } .folk figcaption { font-size: 13px; max-width: 110px; padding: 5px 7px; } .osm { bottom: auto; top: auto; bottom: 84px; font-size: 11px; right: 6px; } .pins a { width: 34px; height: 34px; margin: -17px 0 0 -17px; font-size: 15px; } .names span { font-size: 14px; } .names .home { font-size: 17px; padding-right: 58px; }
+    .stop { min-height: 150svh; align-items: flex-end; padding: 0 6px 92px; scroll-margin-top: -50svh; } .stop.first { min-height: 100svh; padding: 80px 18px 0; align-items: flex-start; } .stop:last-child { min-height: 150svh; scroll-margin-top: -50svh; }
+    .card { padding: 22px 24px 22px; font-size: 17.5px; line-height: 1.26; width: 100%; } .card h2 { font-size: 28px; gap: 8px; margin-bottom: 7px; } .card h2 b { width: 42px; height: 42px; font-size: 20px; } .how { margin-top: 5px; } .tally { margin-top: 8px; font-size: 21px; }
+    .here { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; }
+    .first .card { width: 49%; } .first p { font-size: 20px; margin-top: 8px; } .folk figcaption { font-size: 19px; max-width: 118px; } .osm { bottom: auto; top: 56px; font-size: 12px; right: 6px; } .pins a { width: 40px; height: 40px; margin: -20px 0 0 -20px; font-size: 19px; } .names span { font-size: 18px; } .names .home { font-size: 23px; padding-right: 58px; }
   }
 </style>

@@ -14,21 +14,20 @@ const parts: [string, string, Neighbor[]][] = [
   ['Songbirds', 'Singvögel', all.filter((s) => s.group === 'bird' && s.taxonomy.order === 'Passeriformes')],
   ['Everyone else with feathers', 'Alle anderen Vögel', all.filter((s) => s.group === 'bird' && s.taxonomy.order !== 'Passeriformes')],
 ];
-const h = [54, 47, 58, 44, 52, 60, 49, 56, 46]; // treetop heights under the nine
+const h = [45, 47, 58, 44, 52, 60, 49, 56, 46]; // treetop heights under the nine
 ---
-<Base title="The chorus" page="chorus" color="#0f1c45" description={`Conduct a dawn in May, then build a choir of your own from ${all.length} real recordings of animals around Bernried.`}>
+<Base title="The chorus" page="chorus" description={`Conduct a dawn in May, then build a choir of your own from ${all.length} real recordings of animals around Bernried.`}>
   <main class="chorus">
     <section class="dawn" style="--t:0" aria-label="Dawn in May">
       <div class="skies" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="stars"></i><i class="sun"></i></div>
-      <svg class="hills" viewBox="0 0 1200 340" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C140 60 260 90 400 70S640 20 800 62 1080 100 1200 48V340H0Z" /></svg>
-      <h1 class="fit" data-max=".22"><span>Conduct a dawn</span></h1>
+      <h1 class="fit" data-max=".19"><span>Conduct a dawn</span></h1>
       <p class="intro">May, no wind. Nobody starts together: each bird waits for its own amount of light.</p>
       <div class="perches">
         {dawn.map(([id, min, x, w], i) => { const s = by[id], b = cutBox(s.cut, 440); return (
           <button type="button" class="bird" data-id={id} data-min={min} data-file={url(s.audio!.file)} data-en={s.names.en} data-de={s.names.de} aria-label={`${s.names.en}, ${min} minutes before sunrise`} aria-pressed="false" style={`--x:${x};--w:${s.cut.w >= s.cut.h ? w : (w * s.cut.w) / s.cut.h * 1.15};--h:${h[i]};--i:${i}`}><img src={cutSrc(id, 440)} width={b.w} height={b.h} alt="" /></button>
         ); })}
       </div>
-      <svg class="trees" aria-hidden="true"></svg>
+      <canvas class="trees" aria-hidden="true"></canvas><canvas class="trees light" aria-hidden="true"></canvas>
       <div class="desk">
         <button type="button" class="baton"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="a" d="M14 7v34l28-17z" /><path class="b" d="M11 8h9v32h-9zM28 8h9v32h-9z" /></svg><span class="vh">Play the dawn</span></button>
         <div class="now"><b id="clock">65 minutes before sunrise</b><span id="cue">Silence.</span></div>
@@ -43,54 +42,55 @@ const h = [54, 47, 58, 44, 52, 60, 49, 56, 46]; // treetop heights under the nin
         <>
           <h3>{en} <i lang="de">{de}</i></h3>
           <ul>{L.map((s) => { const b = cutBox(s.cut, 440); return (
-            <li><button type="button" class="voice" data-id={s.id} data-file={url(s.audio!.file)} aria-pressed="false" style={`--bg:${s.cut.bg};--ink:${s.cut.ink}`}><img src={cutSrc(s.id, 160)} srcset={`${cutSrc(s.id, 160)} 160w, ${cutSrc(s.id, 440)} 440w`} sizes="160px" width={b.w} height={b.h} alt="" loading="lazy" /><b>{s.names.en}</b><i lang="de">{s.names.de}</i></button></li>
+            <li><button type="button" class="voice" data-id={s.id} data-file={url(s.audio!.file)} aria-pressed="false" style={`--bg:${s.cut.bg}`}><img src={cutSrc(s.id, 160)} srcset={`${cutSrc(s.id, 160)} 160w, ${cutSrc(s.id, 440)} 440w`} sizes="160px" width={b.w} height={b.h} alt="" loading="lazy" /><b>{s.names.en}</b><i lang="de">{s.names.de}</i></button></li>
           ); })}</ul>
         </>
       ))}
       <p class="fine">Starting times after the <a href="https://www.nabu.de/natur-und-artenwissen/voegel/vogelwissen-und-verhalten/welcher-vogel-singt-wann">NABU bird clock</a>. Each recording is credited with its animal and under <a href={url('credits/')}>credits</a>.</p>
     </section>
   </main>
-  <aside class="mix" hidden><b><span id="n">0</span> singing</b><span id="who"></span><button type="button">Hush</button></aside>
+  <aside class="mix slip" hidden><b><span id="n">0</span> singing</b><span id="who"></span><button type="button">Hush</button></aside>
   <script>import '../../scripts/chorus';</script>
 </Base>
 <style is:global>
-  .chorus { color: var(--cream); background: var(--night); }
-  .chorus .intro { font: 800 clamp(20px, 2vw, 31px)/1.08 var(--display); font-stretch: 78%; text-wrap: balance; max-width: 24em; }
-  .dawn { position: relative; height: 100svh; min-height: 560px; overflow: clip; padding: 72px max(16px, 2.4vw) 0; isolation: isolate; }
+  .chorus .intro { font: 400 clamp(22px, 2vw, 31px)/1.14 var(--display); text-wrap: balance; max-width: 24em; }
+  .dawn { position: relative; height: 100svh; min-height: 560px; overflow: clip; padding: 78px max(20px, 3.4vw) 0; isolation: isolate; color: var(--paper); }
   .skies, .skies i { position: absolute; inset: 0; z-index: -3; }
-  .s1 { background: linear-gradient(#070e2b, #14265e 55%, #2b3f86); } .s2 { background: linear-gradient(#22408f, #6f6cb8 40%, #f28b82 72%, #ffbd6b); opacity: calc((var(--t) - 0.12) * 1.9); } .s3 { background: linear-gradient(#5db7ee, #a6dcf5 45%, #ffe9a8 78%, #ffd277); opacity: calc((var(--t) - 0.66) * 2.6); }
-  .stars { opacity: calc(1 - var(--t) * 2.4); background-image: radial-gradient(circle, #fff 0 1.1px, transparent 1.6px), radial-gradient(circle, #ffe9b0 0 1.5px, transparent 2px), radial-gradient(circle, #cfe0ff 0 0.9px, transparent 1.4px); background-size: 173px 131px, 311px 257px, 97px 113px; background-position: 20px 40px, 90px 10px, 50px 70px; mask: linear-gradient(#000 40%, transparent 75%); }
-  .skies .sun { inset: auto auto 26% 76%; width: clamp(130px, 17vw, 270px); aspect-ratio: 1; border-radius: 50%; background: #ffdf5a; box-shadow: 0 0 120px 50px #ffd36588; translate: -50% calc(150% - (var(--t) - 0.6) * 480%); opacity: calc((var(--t) - 0.55) * 8); }
-  .hills { position: absolute; z-index: -2; inset: auto 0 4%; width: 100%; height: 41%; } .hills path { fill: color-mix(in oklab, #0b1740, #5b86ad calc(var(--t) * 100%)); }
-  .trees { position: absolute; z-index: 1; inset: auto 0 0; width: 100%; height: 100%; pointer-events: none; } .trees path { fill: color-mix(in oklab, color-mix(in oklab, #050b22, #1c5a45 calc(var(--t) * 100%)), color-mix(in oklab, #1a2c66, #6fb482 calc(var(--t) * 100%)) var(--f, 0%)); }
-  .dawn h1 { position: relative; z-index: 0; color: var(--cream); } .dawn .intro { margin-top: 12px; } .dawn h1, .dawn .intro { transition: color 0.8s; } .day h1, .day .intro { color: var(--night); }
+  .skies { background: color-mix(in oklab, #55648f, var(--paper) calc(var(--t) * 100%)); }
+  .skies i { mask: var(--wash) 0 0 / 512px; -webkit-mask: var(--wash) 0 0 / 512px; }
+  .s1 { background: linear-gradient(#26335f, #3f5185 55%, #6474a4); } .s2 { background: linear-gradient(#6d7fb6, #a995bd 40%, #e5a08f 72%, #f2c78d); opacity: calc((var(--t) - 0.12) * 1.9); } .s3 { background: linear-gradient(#94c1e2, #c9e0e6 45%, #f8ebc2 78%, #f6dc9c); opacity: calc((var(--t) - 0.66) * 2.6); }
+  .skies .stars { mask: linear-gradient(#000 40%, transparent 75%); -webkit-mask: linear-gradient(#000 40%, transparent 75%); opacity: calc(1 - var(--t) * 2.4); background-image: radial-gradient(circle, #f8f2e5 0 1.4px, transparent 2px), radial-gradient(circle, #f3e3b8 0 1.9px, transparent 2.6px), radial-gradient(circle, #dfe6f2 0 1px, transparent 1.6px); background-size: 173px 131px, 311px 257px, 97px 113px; background-position: 20px 40px, 90px 10px, 50px 70px; }
+  .skies .sun { inset: auto auto 26% 76%; width: clamp(150px, 18vw, 290px); aspect-ratio: 1; background: #f3c65b; mask: url('/tuchel-general/bernried/media/paint/dot.webp') 0 0 / 100% 100% no-repeat; -webkit-mask: url('/tuchel-general/bernried/media/paint/dot.webp') 0 0 / 100% 100% no-repeat; translate: -50% calc(150% - (var(--t) - 0.6) * 480%); opacity: calc((var(--t) - 0.55) * 8); }
+  .trees { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; } .trees.light { opacity: var(--t); }
+  .dawn h1 { position: relative; z-index: 0; } .dawn .intro { margin-top: 6px; } .dawn h1, .dawn .intro { transition: color 0.8s; } .day h1, .day .intro { color: var(--ink); }
   .perches { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-  .bird { position: absolute; left: calc(var(--x) * 1%); bottom: calc(var(--h) * 0.47%  * 1.58); width: calc(var(--w) * 1vw); translate: -50% 0; pointer-events: auto; transform-origin: 50% 100%; }
-  .bird img { width: 100%; height: auto; filter: brightness(0.06); transition: filter 0.7s; transform-origin: 50% 100%; } .bird.on img { filter: none; }
+  .bird { position: absolute; left: calc(var(--x) * 1%); bottom: calc(var(--h) * 0.47% * 1.58); width: calc(var(--w) * 1vw); translate: -50% 0; pointer-events: auto; transform-origin: 50% 100%; }
+  .bird img { width: 100%; height: auto; filter: brightness(0.16) saturate(0.6); transition: filter 0.9s; transform-origin: 50% 100%; } .bird.on img { filter: none; }
   .bird img, .voice img { transform: scale(calc(1 + var(--l, 0) * 0.22), calc(1 + var(--l, 0) * 0.34)); }
-  .desk { position: absolute; z-index: 3; inset: auto 0 0; padding: 0 max(16px, 2.4vw) calc(20px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: auto minmax(0, 390px) minmax(0, 1fr); gap: 10px 24px; align-items: center; }
-  .baton { width: 92px; height: 92px; border-radius: 50%; background: var(--sun); color: var(--night); display: grid; place-items: center; transition: scale 0.25s cubic-bezier(0.3, 1.8, 0.5, 1); } .baton:hover { scale: 1.07; } .baton svg { width: 42px; fill: currentColor; } .baton .b, .playing .baton .a { display: none; } .playing .baton .b { display: block; }
-  .now b { display: block; font: 900 26px/0.95 var(--display); font-stretch: 76%; } .now span { font-weight: 600; display: block; margin-top: 4px; line-height: 1.25; }
-  .line { position: relative; padding-bottom: 26px; }
-  .line input { appearance: none; -webkit-appearance: none; width: 100%; height: 44px; margin: 0; background: linear-gradient(var(--cream), var(--cream)) center / 100% 6px no-repeat; cursor: grab; display: block; }
-  .line input::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; border-radius: 50%; background: var(--sun); border: 6px solid var(--night); } .line input::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--sun); border: 6px solid var(--night); }
-  .line ol { position: absolute; inset: 0 17px; pointer-events: none; } .line li { position: absolute; top: 34px; translate: -50% 0; font: 800 14px/1 var(--display); font-stretch: 78%; text-align: center; } .line li::before { content: ''; display: block; width: 3px; height: 10px; background: var(--cream); margin: 0 auto 5px; } .line .up { color: var(--sun); } .line .up::before { background: var(--sun); }
+  .desk { position: absolute; z-index: 3; inset: auto 0 0; padding: 0 max(20px, 3.4vw) calc(20px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: auto minmax(0, 390px) minmax(0, 1fr); gap: 10px 24px; align-items: center; color: var(--paper); }
+  .baton { position: relative; isolation: isolate; width: 104px; height: 104px; color: var(--ink); display: grid; place-items: center; transition: scale 0.25s; } .baton::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #f3c65b; mask: url('/tuchel-general/bernried/media/paint/dot.webp') 0 0 / 100% 100% no-repeat; -webkit-mask: url('/tuchel-general/bernried/media/paint/dot.webp') 0 0 / 100% 100% no-repeat; } .baton::after { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--paper); mask: url('/tuchel-general/bernried/media/paint/dot.webp') 0 0 / 100% 100%; -webkit-mask: url('/tuchel-general/bernried/media/paint/dot.webp') 0 0 / 100% 100%; } .baton:hover { scale: 1.06; } .baton svg { width: 42px; fill: currentColor; } .baton .b, .playing .baton .a { display: none; } .playing .baton .b { display: block; }
+  .now b { display: block; font: 400 30px/1 var(--display); } .now span { display: block; margin-top: 3px; font-size: 20px; line-height: 1.2; }
+  .line { position: relative; padding-bottom: 28px; }
+  .line input { appearance: none; -webkit-appearance: none; width: 100%; height: 44px; margin: 0; background: linear-gradient(var(--paper), var(--paper)) center / 100% 3px no-repeat; cursor: grab; display: block; }
+  .line input::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; border-radius: 48% 52% 45% 55% / 55% 47% 53% 45%; background: #f3c65b; border: 2px solid var(--ink); } .line input::-moz-range-thumb { width: 30px; height: 30px; border-radius: 50%; background: #f3c65b; border: 2px solid var(--ink); }
+  .line ol { position: absolute; inset: 0 17px; pointer-events: none; } .line li { position: absolute; top: 34px; translate: -50% 0; font: 400 18px/1 var(--display); text-align: center; } .line li::before { content: ''; display: block; width: 2px; height: 10px; background: var(--paper); margin: 0 auto 4px; } .line .up { color: #f3c65b; } .line .up::before { background: #f3c65b; }
 
-  .choir { padding: clamp(40px, 5vw, 80px) max(10px, 1.6vw) 130px; } .choir > .intro { margin: 14px 4px 0; } .choir h2 { color: var(--sun); }
-  .choir h3 { font: 900 clamp(28px, 3.4vw, 50px)/0.92 var(--display); font-stretch: 80%; margin: 40px 4px 12px; } .choir h3 i { font-style: normal; color: var(--sun); }
-  .choir ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(31%, 158px), 1fr)); gap: 6px; }
-  .voice { width: 100%; height: 100%; min-height: 190px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 12px 12px 13px; border-radius: 14px; background: #1a2a5e; position: relative; transition: background-color 0.35s, color 0.35s; overflow: clip; }
+  .choir { padding: clamp(40px, 5vw, 80px) max(14px, 2.4vw) 130px; } .choir > .intro { margin: 6px 4px 0; } .choir h2 { color: #3f7c80; }
+  .choir h3 { font: 400 clamp(32px, 3.4vw, 50px)/1 var(--display); margin: 40px 4px 8px; }
+  .choir ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(31%, 166px), 1fr)); gap: 8px; }
+  .voice { position: relative; isolation: isolate; width: 100%; height: 100%; min-height: 196px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 18px 16px 18px; }
+  .voice::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--bg); mask: url('/tuchel-general/bernried/media/paint/patch-square.webp') 0 0 / 100% 100% no-repeat; -webkit-mask: url('/tuchel-general/bernried/media/paint/patch-square.webp') 0 0 / 100% 100% no-repeat; opacity: 0; scale: 0.7; transition: opacity 0.5s, scale 0.6s cubic-bezier(0.2, 0.9, 0.3, 1); }
   .voice img { width: 100%; height: 118px; object-fit: contain; object-position: 0 100%; margin-bottom: auto; transform-origin: 30% 100%; }
-  .voice b { font: 900 18px/0.95 var(--display); font-stretch: 74%; margin-top: 11px; } .voice i { font-style: normal; font-weight: 600; font-size: 14px; line-height: 1.15; margin-top: 3px; }
-  .voice.on { background: var(--bg); color: var(--ink); } .voice.wait { background: color-mix(in srgb, var(--bg) 45%, #1a2a5e); }
-  @media (hover: hover) { .voice:not(.on):hover { background: #27397a; } }
-  .fine { margin: 40px 4px 0; font-size: 14px; }
-  .mix { position: fixed; z-index: 45; inset: auto 0 0; background: var(--sun); color: var(--night); display: flex; align-items: center; gap: 18px; padding: 10px var(--edge) calc(10px + env(safe-area-inset-bottom, 0px)); animation: up 0.35s cubic-bezier(0.3, 1.5, 0.5, 1); } .mix[hidden] { display: none; } @keyframes up { from { translate: 0 100%; } }
-  .mix b { font: 900 26px/1 var(--display); font-stretch: 78%; white-space: nowrap; } #who { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 600; } .mix button { font: 900 20px/1 var(--display); background: var(--night); color: var(--sun); padding: 14px 20px; border-radius: 12px; }
+  .voice b, .voice i { max-width: 100%; hyphens: auto; overflow-wrap: anywhere; font: 400 23px/0.92 var(--hand); -webkit-text-stroke: 0.3px; } .voice b { margin-top: 11px; } .voice i { margin-top: 2px; }
+  .voice.on::before { opacity: 1; scale: 1; } .voice.wait::before { opacity: 0.45; scale: 0.9; }
+  @media (hover: hover) { .voice:not(.on):hover::before { opacity: 0.35; scale: 0.92; } }
+  .fine { margin: 40px 4px 0; font-size: 16px; color: var(--faint); }
+  .mix { position: fixed; z-index: 45; inset: auto 0 0; display: flex; align-items: center; gap: 18px; padding: 8px var(--edge) calc(8px + env(safe-area-inset-bottom, 0px)); filter: drop-shadow(0 -1px 1px rgb(43 51 80 / 0.3)); animation: up 0.35s ease-out; } .mix::before { inset: -14px 0 0; } .mix[hidden] { display: none; } @keyframes up { from { translate: 0 100%; } }
+  .mix b { font: 400 29px/1 var(--display); white-space: nowrap; } #who { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .mix button { position: relative; isolation: isolate; font: 400 24px/1 var(--display); padding: 13px 26px; } .mix button::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #e9a58c; mask: url('/tuchel-general/bernried/media/paint/stroke-2.webp') 0 0 / 100% 100% no-repeat; -webkit-mask: url('/tuchel-general/bernried/media/paint/stroke-2.webp') 0 0 / 100% 100% no-repeat; }
   @media (max-width: 899px) {
-    .dawn { padding-top: 66px; } .bird { width: calc(var(--w) * 2.05vw); left: calc((var(--x) * 0.92 + 4) * 1%); bottom: calc((var(--h) * 0.47% * 1.58) * 0.82 + (var(--up, 0) * 13%)); } .bird:nth-child(3n + 2) { --up: 1; } .bird:nth-child(3n) { --up: 2; } .now b { font-stretch: 66%; }
-    .skies .sun { width: 40vw; }
-    .desk { grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; } .baton { width: 74px; height: 74px; } .baton svg { width: 34px; } .now b { font-size: 23px; } .line { grid-column: 1 / -1; }
-    .voice { min-height: 160px; padding: 9px 9px 11px; } .voice img { height: 84px; } .voice b { font-size: 15px; font-stretch: 68%; } .voice i { font-size: 13px; } #who { font-size: 15px; }
+    .dawn { padding-top: 72px; } .bird { width: calc(var(--w) * 2.05vw); left: calc((var(--x) * 0.92 + 4) * 1%); bottom: calc((var(--h) * 0.47% * 1.58) * 0.82 + (var(--up, 0) * 13%)); } .bird:nth-child(3n + 2) { --up: 1; } .bird:nth-child(3n) { --up: 2; }
+    .skies .sun { width: 42vw; }
+    .desk { grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; } .baton { width: 82px; height: 82px; } .baton svg { width: 32px; } .now b { font-size: 25px; } .line { grid-column: 1 / -1; } .line li { font-size: 16px; }
+    .voice { min-height: 160px; padding: 12px 10px 14px; } .voice img { height: 84px; } .voice b, .voice i { font-size: 19.5px; }
   }
 </style>

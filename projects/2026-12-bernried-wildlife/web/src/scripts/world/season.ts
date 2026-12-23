@@ -1,4 +1,7 @@
-// The colors of the year. Four hand-mixed palettes, blended by month, so April really is between March and May.
+// The colors of the year. Four hand-mixed boxes of pigment, blended by month, so April really is between March and May.
+/** Unpainted paper. */
+export const PAPER = '#f8f2e5';
+
 export interface Palette {
   skyTop: string; skyMid: string; skyLow: string; sun: string;
   far: string; farLight: string; near: string; nearLight: string;
@@ -13,47 +16,47 @@ export interface Palette {
 }
 
 const winter: Palette = {
-  skyTop: '#2a5bb8', skyMid: '#8fc0ee', skyLow: '#ffc9bd', sun: '#fff1d6',
-  far: '#7f9bd6', farLight: '#ffffff', near: '#4d6fb0', nearLight: '#f3f6ff',
-  wood: '#3f2f3f', woodLight: '#8a6a6c', deep: '#24406b',
-  leafA: '#a8683a', leafB: '#c98947', leafC: '#80482e', pine: '#17404d', pineLight: '#2c6a69',
-  floor: '#c4d3f5', floorLight: '#ffffff', litterA: '#9a5b34', litterB: '#c98a4a',
-  meadow: '#d5e0fa', meadowLight: '#ffffff', blade: '#c09a63', bladeLight: '#e4c58d', flowerA: '#8b5e3c', flowerB: '#b98852', flowerC: '#6e4a3a',
-  reed: '#c98a35', reedLight: '#efc06a', plume: '#8a4f2b',
-  water: '#2c86a8', waterLight: '#a9e0ea', waterDark: '#1c5d88', mid: '#0d3a6e', abyss: '#040817', ink: '#0f1c45',
+  skyTop: '#7f9fcf', skyMid: '#b9cfe6', skyLow: '#f3d3c4', sun: '#f9e3bd',
+  far: '#9fb1d8', farLight: '#fbf8f1', near: '#7c91bd', nearLight: '#f4f3f0',
+  wood: '#5d4a4a', woodLight: '#a48873', deep: '#6f84a6',
+  leafA: '#b98255', leafB: '#d0a06a', leafC: '#94664b', pine: '#48696c', pineLight: '#75948c',
+  floor: '#cfd9ec', floorLight: '#fbf9f4', litterA: '#a8744c', litterB: '#cd9b62',
+  meadow: '#dce3ef', meadowLight: '#fbf9f4', blade: '#b79a6c', bladeLight: '#dcc394', flowerA: '#97704f', flowerB: '#bf9a6a', flowerC: '#7f6050',
+  reed: '#c39a58', reedLight: '#e2c48b', plume: '#93674a',
+  water: '#7fb0bd', waterLight: '#d3e6e2', waterDark: '#5689a4', mid: '#3a6590', abyss: '#26365f', ink: '#2b3350',
   leaf: 0.05, snow: 1, bloom: 0, blossom: 0,
 };
 const spring: Palette = {
-  skyTop: '#2f7fe0', skyMid: '#8fd0f7', skyLow: '#fff2b0', sun: '#fffbe0',
-  far: '#6c93d8', farLight: '#f7fbff', near: '#3f7fa0', nearLight: '#8fc0a0',
-  wood: '#4a3038', woodLight: '#8e5f55', deep: '#1f5a4a',
-  leafA: '#9fd23c', leafB: '#d3ea5b', leafC: '#5fae3a', pine: '#1c5a4a', pineLight: '#3d8a5a',
-  floor: '#3f7d3c', floorLight: '#7fb84a', litterA: '#ffffff', litterB: '#fff08a',
-  meadow: '#5fb63f', meadowLight: '#a9dc4a', blade: '#3d9438', bladeLight: '#b7e455', flowerA: '#ffd62e', flowerB: '#ffffff', flowerC: '#e58bd0',
-  reed: '#b9a145', reedLight: '#e6d37a', plume: '#94693a',
-  water: '#1f9db0', waterLight: '#b5f0e4', waterDark: '#0f6f95', mid: '#0b427c', abyss: '#040a1c', ink: '#0d2a50',
+  skyTop: '#7fb2dd', skyMid: '#bfdcec', skyLow: '#f7ecc4', sun: '#fbeeb8',
+  far: '#94aed8', farLight: '#fbf8f1', near: '#7ba1b4', nearLight: '#b5cdb2',
+  wood: '#66504c', woodLight: '#a98a72', deep: '#5d8474',
+  leafA: '#a8c25c', leafB: '#d0db83', leafC: '#7ba556', pine: '#4a7564', pineLight: '#7ba07b',
+  floor: '#86a566', floorLight: '#b9cb83', litterA: '#fbf6ea', litterB: '#f3e59a',
+  meadow: '#a0be66', meadowLight: '#cbd985', blade: '#79a350', bladeLight: '#c3d67c', flowerA: '#edc53f', flowerB: '#fdf8ec', flowerC: '#cf95bd',
+  reed: '#c1ae6a', reedLight: '#e1d59d', plume: '#a07f58',
+  water: '#7cc0bc', waterLight: '#d5ecdc', waterDark: '#4f98a8', mid: '#377298', abyss: '#263c68', ink: '#2a3d50',
   leaf: 0.7, snow: 0, bloom: 0.8, blossom: 1,
 };
 const summer: Palette = {
-  skyTop: '#1467d2', skyMid: '#63bdf5', skyLow: '#ffe28c', sun: '#fff6c8',
-  far: '#5f86cf', farLight: '#d9e4fb', near: '#2f6f8c', nearLight: '#5aa08a',
-  wood: '#42292f', woodLight: '#86524a', deep: '#10432f',
-  leafA: '#3f9a3a', leafB: '#86c743', leafC: '#1f6b38', pine: '#124a3c', pineLight: '#2f7a4e',
-  floor: '#245c37', floorLight: '#4f9440', litterA: '#c8e05a', litterB: '#ff8fb0',
-  meadow: '#8db83a', meadowLight: '#e2d64e', blade: '#5c9a35', bladeLight: '#f0df6c', flowerA: '#ff5a3c', flowerB: '#7a4fd0', flowerC: '#ffffff',
-  reed: '#4f9443', reedLight: '#9fd05a', plume: '#8c4a5c',
-  water: '#0f93a8', waterLight: '#a8f0dc', waterDark: '#0b638a', mid: '#093b75', abyss: '#03081a', ink: '#0b2448',
+  skyTop: '#6ba4d8', skyMid: '#acd3ea', skyLow: '#f8e6b3', sun: '#fcebae',
+  far: '#8ba7d3', farLight: '#e6ebf1', near: '#6f9aa8', nearLight: '#9fc0a5',
+  wood: '#5f4745', woodLight: '#a38068', deep: '#4c7562',
+  leafA: '#7fa551', leafB: '#b5c86a', leafC: '#588653', pine: '#40695a', pineLight: '#719672',
+  floor: '#6f9560', floorLight: '#a5bd74', litterA: '#cfd886', litterB: '#e3a0ab',
+  meadow: '#b3bf62', meadowLight: '#e2d886', blade: '#86a352', bladeLight: '#e5d98c', flowerA: '#df6a4c', flowerB: '#8c78bf', flowerC: '#fdf8ec',
+  reed: '#87a565', reedLight: '#bdcd84', plume: '#996d74',
+  water: '#70b9b8', waterLight: '#cfecdd', waterDark: '#458fa4', mid: '#336c95', abyss: '#243a68', ink: '#2a3a50',
   leaf: 1, snow: 0, bloom: 1, blossom: 0,
 };
 const autumn: Palette = {
-  skyTop: '#3558b0', skyMid: '#a9b6e0', skyLow: '#ffb469', sun: '#ffe7b0',
-  far: '#7d84c4', farLight: '#eef0ff', near: '#5b5f8f', nearLight: '#a8876a',
-  wood: '#3b2430', woodLight: '#84504a', deep: '#5a2a24',
-  leafA: '#e8791c', leafB: '#ffc02e', leafC: '#bf3a1e', pine: '#1c4640', pineLight: '#3c7050',
-  floor: '#a8461f', floorLight: '#e58a2a', litterA: '#ffc53a', litterB: '#d63f22',
-  meadow: '#b9a03a', meadowLight: '#ecc95a', blade: '#96822f', bladeLight: '#f2d679', flowerA: '#c25fc0', flowerB: '#fff0c0', flowerC: '#8c4a30',
-  reed: '#d08a2c', reedLight: '#f5bf55', plume: '#7c3f2a',
-  water: '#2a7f95', waterLight: '#ffd9a0', waterDark: '#1c5578', mid: '#0f3768', abyss: '#040716', ink: '#241a45',
+  skyTop: '#8b9fce', skyMid: '#c9cfe2', skyLow: '#f6cfa0', sun: '#f9dfa8',
+  far: '#a3a8d2', farLight: '#f7f4f0', near: '#8a8cae', nearLight: '#c1a98f',
+  wood: '#5c4546', woodLight: '#a07c69', deep: '#8a6156',
+  leafA: '#d98c43', leafB: '#ebbd58', leafC: '#b65f3f', pine: '#4a6c60', pineLight: '#789278',
+  floor: '#c0805a', floorLight: '#dfa866', litterA: '#ecc262', litterB: '#c8593d',
+  meadow: '#c4b169', meadowLight: '#e8d08b', blade: '#a59556', bladeLight: '#e9d594', flowerA: '#b780b6', flowerB: '#fbf1d5', flowerC: '#9a6a52',
+  reed: '#cc9950', reedLight: '#ebc684', plume: '#8d5d49',
+  water: '#79a9b1', waterLight: '#f0dcbc', waterDark: '#547f98', mid: '#3d6189', abyss: '#29355e', ink: '#353050',
   leaf: 0.85, snow: 0, bloom: 0.25, blossom: 0,
 };
 

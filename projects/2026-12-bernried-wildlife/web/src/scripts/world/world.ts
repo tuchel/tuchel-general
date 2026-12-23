@@ -1,8 +1,9 @@
 // The descent: lays out who is at home this month and moves the air, the water and the light as you scroll.
 import { month as startMonth } from '../app';
-import { MONTHS, palette, type Palette } from './season';
-import { alps, bed, canopy, fillBelow, reeds, ridge, rng, terrace, village, wave, weeds, type Perch } from './paint';
+import { MONTHS, mix, palette, PAPER, type Palette } from './season';
+import { alps, bed, canopy, drips, fillBelow, reeds, ridge, rng, terrace, village, wave, weeds, type Perch } from './paint';
 import { airAndWater, weather } from './sky';
+import { wash, type Wash } from './wash';
 
 type Row = [string, string, string, string, string, string, number, number, number, number, number];
 interface Animal { id: string; en: string; de: string; line: string; zone: string; pose: string; home: number; band: number; cm: number; w: number; h: number }
@@ -27,11 +28,11 @@ const longSide = (a: Animal) => {
 const box = (a: Animal, f = 1): [number, number] => { const L = longSide(a) * f, r = a.w / a.h; return r >= 1 ? [L, L / r] : [L * r, L]; };
 
 /* ------------------------------------------------------------------ making things */
-function sheet(parent: HTMLElement, top: number, h: number, z: number, draw: (c: CanvasRenderingContext2D, w: number, h: number) => void, over = 0) {
+function sheet(parent: HTMLElement, top: number, h: number, z: number, draw: (c: CanvasRenderingContext2D, w: number, h: number) => void, over = 0, how: Wash = {}) {
   const cv = document.createElement('canvas'), w = W + over * 2, q = dpr;
   cv.width = Math.round(w * q); cv.height = Math.round(h * q);
   cv.style.cssText = `top:${top}px;left:${-over}px;width:${w}px;height:${h}px;z-index:${z}`;
-  const c = cv.getContext('2d')!; c.scale(q, q); draw(c, w, h); parent.append(cv); cv.dataset.made = '';
+  const c = cv.getContext('2d')!; c.scale(q, q); draw(c, w, h); wash(cv, q, { seed: top * 0.013 + z, ...how }); parent.append(cv); cv.dataset.made = '';
   return cv;
 }
 interface Actor { el: HTMLAnchorElement; a: Animal; x: number; y: number; w: number; h: number; top: number; deep: number }
@@ -45,6 +46,7 @@ function actor(parent: HTMLElement, a: Animal, x: number, y: number, w: number, 
   const s = document.createElement('span'), i = new Image(); i.alt = ''; i.decoding = 'async'; i.loading = 'lazy'; i.width = Math.round(w); i.height = Math.round(h);
   i.src = `${base}media/cut/${a.id}-${Math.max(w, h) * Math.min(devicePixelRatio, 2) > 180 ? 440 : 160}.webp`;
   s.append(i); el.append(s); parent.append(el);
+  const note = document.createElement('em'), de = document.createElement('i'); note.ariaHidden = 'true'; note.textContent = a.en; de.lang = 'de'; de.textContent = a.de; note.append(de); el.append(note);
   actors.push({ el, a, x, y, w, h, top: 0, deep: opt.deep ?? 0 });
   return el;
 }
@@ -85,6 +87,7 @@ let waterY = 0, skyEnd = 0, total = 0;
 function headBox(z: HTMLElement): [number, number, number, number][] {
   const h = z.querySelector<HTMLElement>('.fit'), p = z.querySelector<HTMLElement>('.head p, .lede'); if (!h) return [];
   const zr = z.getBoundingClientRect(), out: [number, number, number, number][] = [];
+  for (const e of h.children) { const b = e.getBoundingClientRect(); out.push([b.left - zr.left, b.top - zr.top, b.width, b.height * 0.8]); }
   if (p) { const b = p.getBoundingClientRect(); out.push([b.left - zr.left - 6, b.top - zr.top - 6, b.width + 12, b.height + 12]); }
   return out;
 }
@@ -102,7 +105,7 @@ function build() {
   const nFloor = Math.max(2, Math.ceil(need(who('floor', 'stand'), small ? 1.02 : 1.1))), nMeadow = Math.max(small ? 3 : 2, Math.ceil(need(who('meadow', 'stand'), small ? 1.02 : 1.1))), nLake = Math.max(4, Math.ceil(need(who('surface'), small ? 1.12 : 1.05)) + 1);
   const nTree = Math.max(3, Math.min(small ? 12 : 6, Math.ceil(need(who('canopy'), small ? 1.02 : 1.05) * (small ? 1.25 : 1.35))));
   const stepLand = small ? 0.235 : 0.3, stepLake = small ? 0.2 : 0.235, startF = small ? 0.62 : 0.56, startM = small ? 0.66 : 0.62;
-  ROWS = { canopy: (small ? 0.72 : 0.7) + nTree * (small ? 0.23 : 0.29), floor: startF + nFloor * stepLand, meadow: startM + nMeadow * stepLand, surface: 0.4 + nLake * stepLake };
+  ROWS = { canopy: (small ? 0.72 : 0.7) + nTree * (small ? 0.23 : 0.29), floor: startF + nFloor * stepLand, meadow: startM + nMeadow * stepLand, surface: (small ? 0.62 : 0.5) + nLake * stepLake };
   for (const [k, z] of Object.entries(zones)) if (k !== 'bottom') z.style.setProperty('--h', String(ROWS[k] ?? HEIGHTS[k]));
   const H = (k: string) => zones[k].offsetHeight;
 
@@ -112,14 +115,14 @@ function build() {
     sheet(z, h - U * 0.42, U * 0.56, 1, (c, w, hh) => village(c, w, hh, P));
     const t = $('.title', z).getBoundingClientRect(), zt = z.getBoundingClientRect().top, birds = who('sky');
     // the red kite, or whoever is largest today, crosses the title
-    const lead = birds.find((b) => b.id === 'red-kite') ?? birds.find((b) => b.id === 'common-buzzard') ?? birds[0], s = small ? 0.8 : 0.4, lw = W * s, lh = (lw * lead.h) / lead.w;
+    const lead = birds.find((b) => b.id === 'red-kite') ?? birds.find((b) => b.id === 'common-buzzard')!, s = small ? 0.8 : 0.4, lw = W * s, lh = (lw * lead.h) / lead.w;
     const fit = $('.title .fit', z).getBoundingClientRect(), ly = small ? t.bottom - zt + lh * 0.24 : t.bottom - zt - lh * 0.72, lx = small ? W * 0.21 : W * 0.56;
-    actor(z, lead, lx, ly, lw, lh, { deep: 0.12, z: 4 }).querySelector('img')!.setAttribute('src', `${base}media/cut/${lead.id}-1000.webp`);
+    actor(z, lead, lx, ly, lw, lh, { deep: 0.12, z: 4 }).querySelector('img')!.src = `${base}media/cut/${lead.id}-lead.webp`;
     scatter(z, birds.filter((b) => b !== lead).slice(0, small ? 13 : 24), t.bottom - zt + 10, h - U * 0.4, { avoid: [[lx, ly, lw, lh]], deep: true, f: small ? 1.05 : 1 }); }
 
   /* treetops */
   { const z = zones.canopy, h = H('canopy'); let perches: Perch[] = []; const n = nTree;
-    sheet(z, -U * 0.17, h + U * (0.17 + startF), 0, (c, w, hh) => { perches = canopy(c, w, hh, P, U, n, h + U * 0.17); });
+    sheet(z, -U * 0.17, h + U * (0.17 + startF) + 24, 0, (c, w, hh) => { perches = canopy(c, w, hh, P, U, n, h + U * 0.17); }, 0, { merge: 0.9 });
     const list = who('canopy'), taken: [number, number, number, number][] = headBox(z), r = rng(3 + month);
     perches.map((p) => ({ ...p, k: r() })).sort((a, b) => a.k - b.k).forEach((p) => {
       const y = p.y - U * 0.17;
@@ -139,7 +142,7 @@ function build() {
       sheet(row, 0, th, 0, (c, w, hh) => { g = terrace(c, fc, w, hh, fh, th0 * 0.3, P, key === 'floor' ? 'forest' : 'meadow', i, n, U); });
       const take = stand.splice(0, small ? Math.max(rowsOf, 4) : Math.max(rowsOf, 9));
       const rest = line(row, take, g, { z: 1, f: small ? 1.02 : 1.1 }); stand.push(...rest);
-      front.style.cssText = `top:${th0 * 0.3 - fh * 0.62}px;width:${W}px;height:${fh}px;z-index:3`; row.append(front);
+      front.style.cssText = `top:${th0 * 0.3 - fh * 0.62}px;width:${W}px;height:${fh}px;z-index:3`; wash(front, q, { seed: i, loose: 0.6 }); row.append(front);
     }
     const flit = who(key, 'flit'), top = document.createElement('div'); top.className = 'strip-row'; top.dataset.made = ''; top.style.cssText = `top:0;height:${h}px;z-index:9`; z.append(top);
     const busy = actors.filter((a) => a.el.closest('.zone') === z).map((a) => { const o = (a.el.parentElement as HTMLElement).offsetTop; return [a.x, a.y + o, a.w, a.h] as [number, number, number, number]; });
@@ -149,16 +152,16 @@ function build() {
 
   /* reeds */
   { const z = zones.reeds, h = H('reeds'); let stems: Perch[] = [];
-    sheet(z, U * 0.3, h + U * 0.35, 0, (c, w, hh) => { const g = c.createLinearGradient(0, 0, 0, hh); g.addColorStop(0, P.skyLow); g.addColorStop(0.6, P.waterLight); const f = ridge(rng(8), U * 0.02, U * 0.05, w); fillBelow(c, f, w, hh, g); reeds(c, w, h * 0.62, P, U, 21, 1.1, 0.5); });
-    sheet(z, h * 0.26, h * 0.76, 2, (c, w, hh) => { stems = reeds(c, w, hh, P, U, 22, 1.25, 0.12); });
+    sheet(z, U * 0.3, h + U * 0.35, 0, (c, w, hh) => { const g = c.createLinearGradient(0, 0, 0, hh); g.addColorStop(0, PAPER); g.addColorStop(0.35, mix(P.waterLight, PAPER, 0.3)); g.addColorStop(0.8, P.waterLight); g.addColorStop(1, PAPER); const f = ridge(rng(8), U * 0.02, U * 0.05, w); fillBelow(c, f, w, hh, g); reeds(c, w, h * 0.62, P, U, 21, 1.1, 0.5); });
+    sheet(z, h * 0.26, h * 0.76, 2, (c, w, hh) => { stems = reeds(c, w, hh, P, U, 22, 1.25, 0.12); drips(c, w, hh, U, 5); });
     const r = rng(9 + month), sit = who('reeds', 'sit'), stand = who('reeds', 'stand'), taken = headBox(z);
     stems.map((s) => ({ ...s, k: r() })).sort((a, b) => a.k - b.k).forEach((s) => { const a = sit[0]; if (!a) return; const [w, hh] = box(a, 1.05), x = s.x - w / 2, y = s.y + h * 0.26 - hh * 0.7; if (x < 0 || x + w > W || taken.some(([bx, by, bw, bh]) => x + w > bx && x < bx + bw && y + hh > by && y < by + bh)) return; taken.push([x, y, w, hh]); sit.shift(); actor(z, a, x, y, w, hh, { z: 4, flip: r() < 0.5 }); });
     let left = stand; for (let i = 0; i < (small ? 4 : 2) && left.length; i++) { const yy = h * (small ? 0.62 + i * 0.12 : 0.76 + i * 0.2); const before = actors.length; left = line(z, left, () => yy, { z: 4 + i }); actors.slice(before).forEach((a) => taken.push([a.x, a.y, a.w, a.h])); }
     scatter(z, [...who('reeds', 'flit').slice(0, small ? 16 : 30), ...who('reeds', 'fly')], U * 0.2, h * 0.92, { avoid: taken, z: 5 });
-    sheet(z, h * 0.5, h * 0.56, 8, (c, w, hh) => { reeds(c, w, hh, P, U * 0.82, 23, small ? 0.85 : 0.75, 0, small ? 0.36 : 0.42); }); }
+    sheet(z, h * 0.5, h * 0.56, 8, (c, w, hh) => { reeds(c, w, hh, P, U * 0.82, 23, small ? 0.85 : 0.75, 0, small ? 0.36 : 0.42); drips(c, w, hh, U, 6); }); }
 
   /* the lake as a stage set: strips of water, ducks riding between them */
-  { const z = zones.surface, h = H('surface'), n = nLake, start = U * 0.3, step = (h - start) / n; let list = who('surface');
+  { const z = zones.surface, h = H('surface'), n = nLake, start = U * (small ? 0.52 : 0.4), step = (h - start) / n; let list = who('surface');
     for (let i = 0; i < n; i++) {
       const last = i === n - 1, crest = small ? 26 : 38, hh = last ? U * 0.34 : step + crest + 8, top = start + step * (i + 1) - step * 0.42, row = document.createElement('div');
       row.className = 'strip-row rock'; row.dataset.made = ''; row.style.cssText = `top:${top}px;height:${hh}px;z-index:${2 + i}`; z.append(row);
@@ -181,8 +184,22 @@ function build() {
   document.querySelectorAll<HTMLElement>('.tally').forEach((t) => { const z = t.closest<HTMLElement>('.zone')!.dataset.zone!, of = +t.dataset.of!, n = home.filter((a) => a.zone === z).length; t.textContent = n === of ? ` In ${MONTHS[month - 1]} all ${of} are at home.` : n === 0 ? ` In ${MONTHS[month - 1]} none of its ${of} residents show themselves.` : ` In ${MONTHS[month - 1]}, ${n} of ${of} are around.`; });
   $('.now').textContent = ` In ${MONTHS[month - 1]}, ${home.length} of them are around.`;
   document.querySelectorAll<HTMLElement>('.strip .year button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.m! === month)));
-  air?.size(innerWidth, innerHeight, small ? 0.8 : 0.6); air?.world(innerHeight / U, skyEnd / U, waterY / U, (zones.bottom.offsetTop + U * 0.6) / U); air?.colors(P); bits.size(innerWidth, innerHeight);
-  watch(); lastY = -1; ask = true;
+  air?.size(innerWidth, innerHeight, small ? 0.8 : 0.6); air?.world(innerHeight / U, skyEnd / U, waterY / U, (zones.bottom.offsetTop + U * 0.6) / U, U); air?.colors(P); bits.size(innerWidth, innerHeight);
+  notes(); watch(); lastY = -1; ask = true;
+}
+
+/** Keep the names that have room. Where the page is crowded, the strip at the bottom still says who is who. */
+function notes() {
+  type Box = { l: number; t: number; r: number; b: number; z: Element | null };
+  const box = (el: Element, dx = 0, dy = 0): Box => { const b = el.getBoundingClientRect(); return { l: b.left + b.width * dx, r: b.right - b.width * dx, t: b.top + b.height * dy, b: b.bottom - b.height * dy, z: el.closest('.zone') }; };
+  const hit = (a: Box, b: Box) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
+  const bodies = actors.map((a) => box(a.el.querySelector('span')!, 0.12, 0.1)), names = actors.map((a) => box(a.el.querySelector('em')!, 0.02, 0.06));
+  const kept: Box[] = [...document.querySelectorAll('.head p, .head .fit > span, .title .fit > span, .lede')].map((e) => box(e));
+  const edge = world.getBoundingClientRect().left + (small ? 8 : 20);
+  actors.map((a, i) => i).sort((p, q) => bodies[p].t - bodies[q].t).forEach((i) => {
+    const n = names[i], out = n.l < edge || n.r > edge + W - (small ? 16 : 40) || kept.some((k) => hit(k, n)) || bodies.some((b, j) => j !== i && hit(b, n));
+    actors[i].el.querySelector('em')!.classList.toggle('away', out); if (!out) kept.push(n);
+  });
 }
 
 /* ------------------------------------------------------------------ living */
@@ -202,7 +219,6 @@ function altitude(y: number) {
 const NAMES: Record<string, string> = Object.fromEntries(Object.entries(zones).map(([k]) => [k, k === 'sky' ? 'Sky' : k === 'bottom' ? 'The bottom' : zones[k].querySelector('h2 span')!.textContent!]));
 const alt = $('#alt'), where = $('#where'), sub = $<HTMLAnchorElement>('#sub');
 let here: Actor | null = null, hover: Actor | null = null, lastY = -1, ask = true, lastPick = 0, lastDraw = 0, prev = performance.now(), prevY = scrollY;
-const BAR: Record<string, string> = { sky: '#0f1c45', canopy: '#0f1c45', floor: '#0f1c45', meadow: '#0f1c45', reeds: '#0f1c45', surface: '#0f1c45', shallows: '#0a2f5c', open: '#082552', deep: '#060d26', bottom: '#050a1a' };
 
 function name(a: Actor | null) {
   if (a === here) return; here?.el.classList.remove('here'); here = a; if (!a) return; a.el.classList.add('here');
@@ -218,7 +234,7 @@ function frame(now: number) {
     const mid = y + innerHeight / 2;
     for (const a of seen) if (a.deep) a.el.style.translate = `${a.x.toFixed(1)}px ${(a.y + (a.top + a.h / 2 - mid) * a.deep).toFixed(1)}px`;
     const m = altitude(mid); alt.textContent = Math.abs(m) < 0.5 ? '0 m' : `${m > 0 ? '+' : '−'}${Math.abs(m) >= 127.7 && m < 0 ? '127.8' : Math.round(Math.abs(m)).toLocaleString('en-US')} m`;
-    let z = 'sky'; for (const k in zones) if (zones[k].offsetTop <= mid) z = k; where.textContent = NAMES[z]; document.documentElement.style.setProperty('--bar', BAR[z]);
+    let z = 'sky'; for (const k in zones) if (zones[k].offsetTop <= mid) z = k; where.textContent = NAMES[z];
     lastY = y; ask = true;
   }
   if (ask && now - lastPick > 90) {
@@ -244,9 +260,9 @@ $('#up').addEventListener('click', (e) => {
   const step = (t: number) => { if (stop) return; const k = Math.min(1, (t - t0) / T), q = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; scrollTo({ top: from * (1 - q), behavior: 'instant' as ScrollBehavior }); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step);
 });
 let rw = innerWidth, rt = 0;
-addEventListener('resize', () => { if (Math.abs(innerWidth - rw) < 2 && innerWidth < 900) { air?.size(innerWidth, innerHeight, 0.8); air?.world(innerHeight / U, skyEnd / U, waterY / U, (zones.bottom.offsetTop + U * 0.6) / U); bits.size(innerWidth, innerHeight); lastY = -1; return; } rw = innerWidth; clearTimeout(rt); rt = window.setTimeout(build, 200); });
+addEventListener('resize', () => { if (Math.abs(innerWidth - rw) < 2 && innerWidth < 900) { air?.size(innerWidth, innerHeight, 0.8); air?.world(innerHeight / U, skyEnd / U, waterY / U, (zones.bottom.offsetTop + U * 0.6) / U, U); bits.size(innerWidth, innerHeight); lastY = -1; return; } rw = innerWidth; clearTimeout(rt); rt = window.setTimeout(build, 200); });
 
-document.fonts.load('900 40px Anybody').catch(() => {}).then(() => requestAnimationFrame(() => {
+Promise.all([document.fonts.load('40px Fondamento'), document.fonts.load('20px "La Belle Aurore"')]).catch(() => {}).then(() => requestAnimationFrame(() => {
   build(); requestAnimationFrame(frame);
   if (history.scrollRestoration === 'auto') { const s = sessionStorage.getItem('depth'); if (s && performance.getEntriesByType('navigation')[0] && (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming).type === 'back_forward') scrollTo({ top: +s, behavior: 'instant' as ScrollBehavior }); }
 }));

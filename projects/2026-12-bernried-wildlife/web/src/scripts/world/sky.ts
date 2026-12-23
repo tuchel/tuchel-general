@@ -1,42 +1,57 @@
 // The air and the water behind everything: one shader for the whole height of the world.
 import { toRgb, type Palette } from './season';
+import { NOISE } from './wash';
 
 const FRAG = `precision highp float;
-uniform vec2 res; uniform float top,span,t,skyEnd,water,bottom,snow;
+uniform vec2 res; uniform float top,span,t,skyEnd,water,bottom,snow,unit;
 uniform vec3 c0,c1,c2,sun,far,w0,w1,w2,w3,w4;
-float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+vec2(17.,9.2);a*=.5;}return s;}
+${NOISE}
+vec3 pig(vec3 c,float d){return c-(c-c*c)*(d-1.);}
 void main(){
   vec2 uv=vec2(gl_FragCoord.x/res.x,1.-gl_FragCoord.y/res.y);
   float asp=res.x/res.y, y=top+uv.y*span; vec2 p=vec2(uv.x*asp*span,y);
-  vec3 col;
-  float grain=(h(gl_FragCoord.xy)-.5)*.022;
+  vec3 paper=vec3(.972,.948,.896), col;
+  float gr=tooth(p*unit*1.6), slow=fbm(p*vec2(.9,1.5)+3.), mid=fbm(p*4.2+8.), wet=fbm(p*vec2(1.6,2.6)+vec2(mid)*.5+40.);
   if(y<water){
-    float k=clamp(y/skyEnd,0.,1.);
-    float br=(n(vec2(p.x*1.3,p.y*5.))-.5)*.10;            // brushy bands in the wash
-    col=mix(c0,c1,smoothstep(0.,.52,k+br)); col=mix(col,c2,smoothstep(.5,.92,k+br));
-    vec2 sp=vec2(asp*span*.76,.62); float d=length(p-sp);
-    col=mix(col,sun,smoothstep(.115,.110,d)); col=mix(col,sun,.34*smoothstep(.62,.12,d));
+    float k=clamp(y/skyEnd,0.,1.), br=(slow-.47)*.34+(mid-.47)*.08;
+    col=mix(c0,c1,smoothstep(.04,.42,k+br)); col=mix(col,c2,smoothstep(.40,.80,k+br));
+    float d=1.+(slow-.47)*1.1+(mid-.47)*.5+(gr-.5)*.55;
+    // where a second, wetter wash ran into the first
+    d+=step(.53,wet)*exp((.53-wet)/.02)*.22-.10*smoothstep(.44,.53,wet)*step(wet,.53);
+    // the sun is bare paper with a warm glaze around it
+    vec2 sp=vec2(asp*span*.78,.60); float r=length(p-sp)+(mid-.47)*.07;
+    float disk=smoothstep(.118,.108,r); d+=step(.113,r)*exp((.113-r)/.02)*.35;
+    col=mix(col,sun,.75*smoothstep(.55,.10,r));
+    // clouds are left out of the wash: hard on the sunny side, soft and gray-violet underneath
+    float lift=0.;
     for(int i=0;i<2;i++){ float fi=float(i);
-      vec2 q=vec2(p.x*(1.25+fi*.6)-t*(.010+fi*.007)+fi*7.3,p.y*(3.4+fi*.9)+fi*3.);
-      q.y+=.35*n(q*2.); float f=fbm(q), th=.665-.075*smoothstep(.22,.5,k)+.05*smoothstep(.7,.95,k);
-      float a=smoothstep(th,th+.02,f), b=smoothstep(th+.045,th+.065,fbm(q+vec2(.04,.09)));
-      col=mix(col,mix(col,vec3(1.),.72),a*(.8-.3*fi)); col=mix(col,vec3(1.),a*b*.9);
+      vec2 q=vec2(p.x*(1.05+fi*.55)-t*(.006+fi*.004)+fi*7.3,p.y*(2.5+fi*.8)+fi*3.);
+      float f=fbm(q+.5*n(q*1.7)), th=.60-.05*smoothstep(.22,.5,k)+.07*smoothstep(.7,.95,k), under=fbm(q+vec2(-.05,-.16)+.5*n(q*1.7));
+      float a=smoothstep(th-.004,th+.016,f)*(1.-.3*fi);
+      d+=step(f,th)*exp((f-th)/.022)*.30;
+      col=mix(col,mix(paper,mix(c1,vec3(.62,.60,.74),.55),clamp((under-f)*3.2+.16,0.,.55)),a*.93); lift=max(lift,a);
     }
-    float land=smoothstep(skyEnd,skyEnd+.4,y); col=mix(col,mix(c2,w0,.35),land);
+    d=mix(d,1.+(d-1.)*.35,lift); col=mix(col,vec3(.995,.975,.90),disk);
+    col=pig(col,d); col=mix(col,paper,clamp((.42-slow)*1.2+(.40-mid)*.4+(gr-.6)*.5,0.,.42)*(1.-disk));
+    float land=smoothstep(skyEnd,skyEnd+.4,y); col=mix(col,pig(paper*.995,1.+(d-1.)*.6),land);
   } else {
-    float d=(y-water)/(bottom-water);
-    float br=(n(vec2(p.x*1.1,p.y*4.))-.5)*.05;
-    col=mix(w1,w2,smoothstep(0.,.17,d+br)); col=mix(col,w3,smoothstep(.12,.5,d+br)); col=mix(col,w4,smoothstep(.42,.86,d+br));
-    float dy=y-water;
-    float r=0.; for(int i=0;i<3;i++){float fi=float(i); r+=smoothstep(.55,1.,sin((p.x+dy*(.22+fi*.05))*(5.+fi*3.7)+t*(.13+fi*.06)+fi*2.)*.5+.5)*(.5-.1*fi);}
-    col+=w0*r*.30*exp(-dy*.85);
-    vec2 q=p*5.5; float c=0.; for(int i=0;i<3;i++){q+=vec2(sin(q.y+t*.5),cos(q.x*1.1-t*.4))*.75; c+=1./max(.35,abs(sin(q.x+q.y))*7.);}
-    col+=w0*c*.11*exp(-dy*3.2);
-    for(int i=0;i<3;i++){float fi=float(i),s=13.+fi*9.; vec2 g=p*s+vec2(sin(t*.1+fi)*.6,-t*(.05+.03*fi)),id=floor(g),f=fract(g)-.5; float e=h(id+fi*31.); if(e>.86){vec2 o=(vec2(h(id+3.1),h(id+7.7))-.5)*.6; col+=mix(w0,vec3(.6,.8,1.),.4)*smoothstep(.09,.0,length(f-o))*(.20+.35*h(id+1.7))*(.55+.45*sin(t+e*90.));}}
+    float D=(y-water)/(bottom-water), br=(slow-.47)*.20+(mid-.47)*.05;
+    col=mix(w1,w2,smoothstep(.0,.16,D+br)); col=mix(col,w3,smoothstep(.14,.46,D+br)); col=mix(col,w4,smoothstep(.46,.84,D+br));
+    float dy=y-water, deep=smoothstep(.1,.8,D);
+    float d=1.+(slow-.47)*1.5+(mid-.47)*.7+(gr-.5)*.6;
+    d+=step(.51,wet)*exp((.51-wet)/.025)*.34-.16*smoothstep(.42,.51,wet)*step(wet,.51);
+    float wet2=fbm(p*vec2(1.1,1.7)+vec2(mid)*.7+77.); d+=step(wet2,.45)*exp((wet2-.45)/.022)*.26-.12*smoothstep(.54,.45,wet2)*step(.45,wet2);
+    col=pig(col,d);
+    // light coming down: strokes lifted out with a clean brush
+    float r=0.; for(int i=0;i<3;i++){float fi=float(i); r+=smoothstep(.62,.80,sin((p.x+dy*(.22+fi*.05)+(mid-.47)*.12)*(5.+fi*3.7)+t*(.10+fi*.05)+fi*2.)*.5+.5)*(.5-.1*fi);}
+    col=mix(col,mix(w0,paper,.35),clamp(r*.42*exp(-dy*.8),0.,.6));
+    vec2 q=p*5.5+(mid-.47); float c=0.; for(int i=0;i<3;i++){q+=vec2(sin(q.y+t*.4),cos(q.x*1.1-t*.32))*.75; c+=1./max(.35,abs(sin(q.x+q.y))*7.);}
+    col=mix(col,paper,clamp(c*.13*exp(-dy*3.),0.,.6));
+    // flecks of white gouache: whatever drifts in the water
+    for(int i=0;i<3;i++){float fi=float(i),s=11.+fi*9.; vec2 g=p*s+vec2(sin(t*.1+fi)*.6,-t*(.04+.02*fi)),id=floor(g),f=fract(g)-.5; float e=h(id+fi*31.); if(e>.88){vec2 o=(vec2(h(id+3.1),h(id+7.7))-.5)*.6; float R=.03+.07*h(id+1.7); col=mix(col,mix(w0,paper,.6),smoothstep(R,R*.6,length(f-o))*(.20+.45*h(id+4.7)));}}
+    col=mix(col,paper,clamp((.38-slow)*.9+(gr-.62)*.45,0.,.22)*(1.-.45*deep));
   }
-  gl_FragColor=vec4(col+grain,1.);
+  gl_FragColor=vec4(col,1.);
 }`;
 
 export function airAndWater(canvas: HTMLCanvasElement, still: boolean) {
@@ -54,7 +69,7 @@ export function airAndWater(canvas: HTMLCanvasElement, still: boolean) {
   const uTop = u('top'), uT = u('t');
   return {
     size(w: number, h: number, q: number) { canvas.width = Math.round(w * q); canvas.height = Math.round(h * q); gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(u('res'), canvas.width, canvas.height); },
-    world(span: number, skyEnd: number, water: number, bottom: number) { gl.uniform1f(u('span'), span); gl.uniform1f(u('skyEnd'), skyEnd); gl.uniform1f(u('water'), water); gl.uniform1f(u('bottom'), bottom); },
+    world(span: number, skyEnd: number, water: number, bottom: number, unit: number) { gl.uniform1f(u('unit'), unit); gl.uniform1f(u('span'), span); gl.uniform1f(u('skyEnd'), skyEnd); gl.uniform1f(u('water'), water); gl.uniform1f(u('bottom'), bottom); },
     colors(p: Palette) { v3('c0', p.skyTop); v3('c1', p.skyMid); v3('c2', p.skyLow); v3('sun', p.sun); v3('w0', p.waterLight); v3('w1', p.water); v3('w2', p.waterDark); v3('w3', p.mid); v3('w4', p.abyss); },
     draw(top: number, time: number) { gl.uniform1f(uTop, top); gl.uniform1f(uT, still ? 20 : time); gl.drawArrays(gl.TRIANGLES, 0, 3); },
   };
