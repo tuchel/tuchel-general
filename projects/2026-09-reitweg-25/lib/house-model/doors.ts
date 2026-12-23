@@ -13,7 +13,7 @@ export type Leaf={parts:T.Object3D[];
  hinge?:readonly [number,number];turn?:number;
  /** Or the way a sliding leaf goes, and what it first moves off its line to pass behind what it slides along. */
  slide?:readonly [number,number,number];aside?:readonly [number,number,number]};
-export type DoorSpec={name?:string;/** What the hint calls it: 'front door'. */what:string;leaves:Leaf[];/** Drawn standing open. */drawnOpen?:boolean;seconds?:number;summer?:boolean;/** The dot's height. */y?:number};
+export type DoorSpec={name?:string;/** What the hint calls it: 'front door'. */what:string;leaves:Leaf[];/** Drawn standing open. */drawnOpen?:boolean;seconds?:number;summer?:boolean;/** The dot's height. */y?:number;/** Where the dot stands on the open leaf, from its middle: what a wall it slides into leaves in sight. */shows?:readonly [number,number]};
 
 const eased=(t:number)=>t<=0?0:t>=1?1:t*t*t*(t*(6*t-15)+10);
 const yaw=([x,z]:readonly [number,number])=>Math.atan2(-z,x);
@@ -24,7 +24,7 @@ const labels=(what:string,drawnOpen=false):[string,string]=>{const l:[string,str
 /** `hung` collects the groups that need batches of their own. */
 export function hangDoors(hung:T.Object3D[]){
  const group=(parent:T.Object3D,parts:T.Object3D[],x=0,y=0,z=0)=>{const g=new T.Group();g.position.set(x,y,z);parent.add(g);for(const o of parts){o.position.x-=x;o.position.y-=y;o.position.z-=z;g.add(o);}passable(g);hung.push(g);return g;};
- const door=(parent:T.Object3D,key:HouseDoor,{name=key,what,leaves,drawnOpen,seconds=1.1,summer,y}:DoorSpec)=>{
+ const door=(parent:T.Object3D,key:HouseDoor,{name=key,what,leaves,drawnOpen,seconds=1.1,summer,y,shows=[0,0]}:DoorSpec)=>{
   const g=new T.Group();g.name=name;
   const hang=leaves.map(l=>{const leaf=group(g,l.parts,l.hinge?.[0],0,l.hinge?.[1]);return {...l,leaf,at:leaf.position.clone()};});
   const pose=(t:number)=>{for(const {leaf,at,turn=0,slide,aside} of hang){
@@ -33,7 +33,7 @@ export function hangDoors(hung:T.Object3D[]){
   // The dot floats at the middle of the leaves, a little over a metre up: just under the height at which a floor is cut.
   const middle=(t:number):[number,number,number]=>{pose(t);const c=new T.Vector3(),box=new T.Box3();let foot=Infinity;
    for(const {leaf} of hang){g.updateMatrixWorld(true);box.setFromObject(leaf);foot=Math.min(foot,box.min.y);c.add(box.getCenter(new T.Vector3()));}
-   c.divideScalar(hang.length);return [c.x,y??foot+1,c.z];};
+   c.divideScalar(hang.length);return [c.x+shows[0]*t,y??foot+1,c.z+shows[1]*t];};
   const dot=[middle(0),middle(1)] as const;
   parent.add(g);moves(g,{key,seconds,dot,labels:labels(what,drawnOpen),targets:[],pose,still:true,summer});
   return g;};
