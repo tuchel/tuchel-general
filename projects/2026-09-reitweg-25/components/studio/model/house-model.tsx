@@ -18,7 +18,7 @@ import {clockLabel,initialSunStudy,sunStudyReading} from '@/lib/house-model/sun-
 import {snowOn} from '@/lib/house-model/snow-season';
 import {rendererSession} from '@/lib/house-model/frame-resources';
 import {detectQuality,qualityFromParam,isPhone,tiers,type Quality} from '@/lib/house-model/device-tier';
-import type {HouseViewer} from '@/lib/house-model/viewer';
+import type {HouseViewer,TouchKey} from '@/lib/house-model/viewer';
 import type {WalkSpot} from '@/lib/house-model/walk-spot';
 import type {Where} from '@/lib/house-model/mini-map';
 
@@ -105,7 +105,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  // The preset that could not run here, when the model dropped to a lighter one.
  const [fellBack,setFellBack]=useState<Quality|false>(false);
  // A part of the house that moves was tapped, or its dot.
- const movePart=useCallback((key:keyof RenovationState)=>setChanges(c=>({...c,[key]:!c[key]})),[]);
+ const touchPart=useCallback((key:TouchKey)=>{if(key==='fire')setWorld(w=>({...w,fire:w.fire?0:Date.now()}));else setChanges(c=>({...c,[key]:!c[key]}));},[]);
  const [level,setLevel]=useState<Level>('exterior'),[view,setView]=useState<ViewKey|null>('alps'),levelRef=useRef<Level>('exterior');
  const fly=useRef(()=>{});
  useEffect(()=>{levelRef.current=level;},[level]);
@@ -205,7 +205,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
      edge:safariBars()?{row:()=>-(host.current?.getBoundingClientRect().top??0),colour:css=>{if(shown.current)barColour(css);}}:undefined,
      onWander:setWandered,onHeading:deg=>{if(compass.current)compass.current.style.transform=`rotate(${deg}deg)`;},
      onSpot:next=>{setSpot(next);if(next){setRegion(null);setPanel(null);}},
-     onTouch:movePart,
+     onTouch:touchPart,
      onRequest:request=>{if(request==='exit'){fly.current();return;}const next=levelRef.current==='exterior'?'alps':'top';setView(next);setRegion(null);api.current?.view(next);},
      onWhere:at=>{where.current=at;drawMap.current?.();},
     });
@@ -381,13 +381,13 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
     {panel==='rooms'&&<RoomsPanel close={close} level={level} view={view} park={!!api.current?.visitPark} onView={v=>{chooseView(v);setPanel(null);}} onLevel={l=>{chooseLevel(l);setPanel(null);}}/>}
     {panel==='plans'&&<RenovationControls value={changes} onChange={setChanges} highlight={highlight?.id} onHighlight={id=>id?highlightPlan(id):leaveHighlight()} onCompare={setComparing} ready={ready&&!failed} close={close}/>}
     {panel==='light'&&<LightPanel close={close} instant={liveMode?bernried.clock.instant:undefined} day={sun.day} minutes={sun.minutes} onChange={setDate} weather={realistic?weather:undefined} offered={['clear',...(tiers[quality].clouds?['clouds' as const]:[]),'rain','snow','live']} onWeather={chooseWeather}
-     scene={world.mode} onScene={chooseScene} fire={!!world.fire} onFire={lit=>{fire(lit);if(lit){chooseView('fireside');setPanel(null);}}}>
+     scene={world.mode} onScene={chooseScene}>
      <SceneControls world={world} error={bernried.error} day={sun.day} dark={reading.elevation< -5} planets={planets} lines={()=>setWorld(prev=>({...prev,lines:!prev.lines}))} visit={v=>{chooseView(v);setPanel(null);}} fire={fire}/>
     </LightPanel>}
     {panel==='more'&&<MorePanel close={close} onStudio={ready&&!busy?()=>{setPanel(null);setRegion(null);openStudio();}:undefined} onCooling={ready&&!busy?()=>{setPanel(null);setRegion(null);setCooling(api.current);}:undefined} onInspect={ready&&!busy?()=>{setPanel(null);setRegion(null);setInspecting(api.current);}:undefined} quality={quality} detected={detected} computer={computer} onQuality={chooseQuality} smooth={smooth} onSmooth={quality==='extreme'&&computer?chooseSmooth:undefined} air={air} heavy={tiers[quality].photographic} sims={sims} onSims={setSims} map={map} onMap={chooseMap}
      onSave={limit=>{setPanel(null);void api.current?.saveImage(limit);}} onBreeze={on=>api.current?.breeze?.breeze(on)} onSound={on=>void api.current?.breeze?.sound(on)} onAbout={()=>{setPanel(null);setAbout(true);}}/>}
    </section>}
-   {ready&&!panel&&!comparing&&api.current&&<PartDots viewer={api.current} onTouch={movePart}/>}
+   {ready&&!panel&&!comparing&&api.current&&<PartDots viewer={api.current} onTouch={touchPart}/>}
    {spot&&ready&&!panel&&api.current&&<WalkMarker spot={spot} viewer={api.current} onWalk={walkHere}/>}
    {place&&touch&&ready&&!panel&&<WalkJoysticks onChange={(move,look)=>api.current?.joystick(move,look)}/>}
    {ready&&!busy&&(highlight||level!=='exterior')&&<button className="model-leave" onClick={leaveHighlight}><X size={17} aria-hidden/>{level!=='exterior'?'Close cutaway':'Back to your view'}</button>}
