@@ -66,7 +66,7 @@ function* tiles(canvas: HTMLCanvasElement, scale: number, { loose = 1, merge = 1
   // the source must stay untouched until every tile that overlaps it is finished
   const out = document.createElement('canvas'); out.width = canvas.width; out.height = canvas.height; const oc = out.getContext('2d')!;
   for (let y = 0; y < canvas.height; y += step) for (let x = 0; x < canvas.width; x += step) {
-    s.clearRect(0, 0, TILE, TILE); s.drawImage(canvas, PAD - x, PAD - y);
+    const t = performance.now(); s.clearRect(0, 0, TILE, TILE); s.drawImage(canvas, PAD - x, PAD - y);
     // carry the picture past its border, so the edge of the sheet does not dry like the edge of a shape
     const r = canvas.width - x + PAD, b = canvas.height - y + PAD;
     if (x === 0) s.drawImage(src, PAD, 0, 1, TILE, 0, 0, PAD, TILE); if (r < TILE) s.drawImage(src, r - 1, 0, 1, TILE, r, 0, TILE - r, TILE);
@@ -75,31 +75,44 @@ function* tiles(canvas: HTMLCanvasElement, scale: number, { loose = 1, merge = 1
     g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, src); g.generateMipmap(g.TEXTURE_2D);
     g.uniform2f(u('at'), x - PAD, y - PAD); g.drawArrays(g.TRIANGLES, 0, 3);
     oc.drawImage(cv, PAD, PAD, step, step, x, y, step, step);
-    yield;
+    // without a graphics chip a tile takes about a second; then the plain shapes have to do
+    if (!patient && performance.now() - t > 350 && ++slow > 1) gl = null;
+    yield; if (!gl) return;
   }
   c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'copy'; c.drawImage(out, 0, 0); c.restore();
   out.width = 0; src.width = 0;
 }
 
-/* Sheets wait their turn, the one nearest to the window first, and fade in when they are dry. */
-interface Job { canvas: HTMLCanvasElement; work: Generator<void> }
-let queue: Job[] = [], now: Job | null = null, pumping = false, slow = 0;
+/* Sheets wait their turn, the one nearest to the window first. */
+interface Job { on: HTMLCanvasElement; work: Generator<void>; end: () => void }
+let queue: Job[] = [], pumping = false, slow = 0, held = false;
 const patient = new URLSearchParams(location.search).has('patient');
-const distance = (el: Element) => { const r = el.getBoundingClientRect(); return Math.max(0, r.top - innerHeight, -r.bottom); };
+/** How far a sheet is from the window, in pixels. */
+export const distance = (el: Element) => { const r = el.getBoundingClientRect(); return Math.max(0, r.top - innerHeight, -r.bottom); };
 function pump() {
-  if (now && !now.canvas.isConnected) now = null;
-  queue = queue.filter((j) => j.canvas.isConnected);
-  if (!now && queue.length) { const d = queue.map((j) => distance(j.canvas)); now = queue.splice(d.indexOf(Math.min(...d)), 1)[0]; }
-  if (!now) { pumping = false; return; }
-  const t = performance.now(), done = now.work.next().done;
-  // without a graphics chip a tile takes about a second; then the plain shapes have to do
-  if (!patient && performance.now() - t > 350 && ++slow > 1) { for (const j of [now, ...queue]) j.canvas.classList.remove('wet'); now = null; queue = []; gl = null; pumping = false; return; }
-  if (done) { now.canvas.classList.remove('wet'); now = null; }
+  queue = queue.filter((j) => j.on.isConnected);
+  if (!queue.length) { pumping = false; return; }
+  // while one season turns into the next, whatever is out of sight can wait
+  for (let k = 0; k < 2 && queue.length; k++) {
+    const d = queue.map((j) => distance(j.on)), near = Math.min(...d), j = queue[d.indexOf(near)];
+    if (near > 0 && (held || k)) break;
+    if (j.work.next().done) { queue = queue.filter((x) => x !== j); j.end(); }
+  }
   if (document.hidden) setTimeout(pump, 30); else requestAnimationFrame(pump);
 }
+export function enqueue(job: Job) { queue.push(job); if (!pumping) { pumping = true; requestAnimationFrame(pump); } }
+/** Drop unfinished work on these sheets, because something newer is coming. */
+export const forget = (sheets: Set<HTMLCanvasElement>) => { queue = queue.filter((j) => !sheets.has(j.on)); };
+export const hold = (yes: boolean) => { held = yes; };
+
+/** The steps that turn a finished drawing into watercolor. Without a graphics chip the drawing stays as it is. */
+export function* paint(canvas: HTMLCanvasElement, scale: number, how: Wash = {}): Generator<void> {
+  if (gl === undefined) start();
+  if (gl) yield* tiles(canvas, scale, how);
+}
+/** For a first look: the sheet stays hidden until it is dry, then fades in. */
 export function wash(canvas: HTMLCanvasElement, scale: number, how: Wash = {}) {
   if (gl === undefined) start();
   if (!gl) return;
-  canvas.classList.add('wet'); queue.push({ canvas, work: tiles(canvas, scale, how) });
-  if (!pumping) { pumping = true; requestAnimationFrame(pump); }
+  canvas.classList.add('wet'); enqueue({ on: canvas, work: paint(canvas, scale, how), end: () => canvas.classList.remove('wet') });
 }

@@ -74,11 +74,16 @@ export const mix = (a: string, b: string, t: number) => {
   return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('');
 };
 
+/** A box of pigment part of the way from one to another. */
+export function between(a: Palette, b: Palette, t: number): Palette {
+  const A = a as any, B = b as any, out: any = {};
+  for (const k of Object.keys(A)) out[k] = typeof A[k] === 'number' ? A[k] + (B[k] - A[k]) * t : mix(A[k], B[k], t);
+  return out;
+}
+
 export function palette(month: number): Palette {
   const [a, b, t] = YEAR[month - 1];
-  const A = S[a] as any, B = S[b] as any;
-  const out: any = {};
-  for (const k of Object.keys(A)) out[k] = typeof A[k] === 'number' ? A[k] + (B[k] - A[k]) * t : mix(A[k], B[k], t);
+  const out = between(S[a], S[b], t);
   if (month === 11 || month === 3) out.snow = 0;
   return out;
 }

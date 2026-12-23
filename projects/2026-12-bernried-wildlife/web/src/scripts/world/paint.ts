@@ -9,6 +9,8 @@ export const rng = (seed: number): Rng => () => {
   t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
+/** A stream of its own for one detail. It costs its parent one number whatever the season, so the picture around it stays put all year. */
+const own = (r: Rng): Rng => rng(Math.floor(r() * 4294967296));
 const TAU = Math.PI * 2;
 const pick = <T,>(r: Rng, a: T[]) => a[Math.floor(r() * a.length)];
 
@@ -129,7 +131,6 @@ export function foliage(c: Ctx, r: Rng, x: number, y: number, R: number, p: Pale
     const a = r() * TAU, d = Math.pow(r(), 0.6) * (1 + (r() < 0.08 ? 0.18 : 0)), dx = Math.cos(a) * d * R, dy = Math.sin(a) * d * R * 0.72;
     const k = i / n, up = (-dy * 1.1 - dx * 0.45) / R + (r() - 0.5) * 0.8;
     const col = k < 0.35 ? dark : up > 0.55 ? p.leafB : up > -0.05 ? p.leafA : p.leafC;
-    if (p.blossom > 0.5 && k > 0.8 && r() < 0.0) continue;
     dab(c, x + dx, y + dy, size * (0.9 + r() * 0.7), size * 0.34, a + r() * 1.6, col);
   }
 }
@@ -200,9 +201,10 @@ export function canopy(c: Ctx, w: number, h: number, p: Palette, u: number, rows
     const fade = 0.5 - layer * 0.22, step = (small ? 46 : 74) - layer * 6;
     for (let x = -30 + layer * 17; x < w + 40; x += step * (0.6 + r() * 0.8)) {
       const hh = u * (0.26 + r() * 0.2 + layer * 0.03), base = edge + hh * 0.62 + layer * u * 0.05;
-      if (r() < 0.62) conifer(c, r, x, base, hh, p, fade, p.skyLow);
-      else if (p.leaf > 0.3) foliage(c, r, x, base - hh * 0.34, hh * 0.3, { ...p, leafA: mix(p.leafA, p.skyLow, fade), leafB: mix(p.leafB, p.skyLow, fade), leafC: mix(p.leafC, p.skyLow, fade), deep: mix(p.deep, p.skyLow, fade) }, small ? 8 : 11);
-      else twigs(c, r, x, base, -Math.PI / 2, hh * 0.24, 5, 5, { ...p, wood: mix(p.wood, p.skyLow, fade) }, []);
+      const t = own(r), crown = own(r);
+      if (r() < 0.62) { conifer(c, t, x, base, hh, p, fade, p.skyLow); continue; }
+      twigs(c, t, x, base, -Math.PI / 2, hh * 0.24, 5, 5, { ...p, wood: mix(p.wood, p.skyLow, fade) }, []);
+      if (p.leaf > 0.3) foliage(c, crown, x, base - hh * 0.34, hh * 0.3, { ...p, leafA: mix(p.leafA, p.skyLow, fade), leafB: mix(p.leafB, p.skyLow, fade), leafC: mix(p.leafC, p.skyLow, fade), deep: mix(p.deep, p.skyLow, fade) }, small ? 8 : 11);
     }
   }
   // the wood behind
@@ -223,7 +225,8 @@ export function canopy(c: Ctx, w: number, h: number, p: Palette, u: number, rows
   const trunks = small ? [w * 0.96, w * 0.02] : [w * 0.93, w * 0.06];
   const leafSize = small ? 13 : 19;
   const soft = { ...p, leafA: mix(p.leafA, deep, 0.6), leafB: mix(p.leafB, deep, 0.45), leafC: mix(p.leafC, deep, 0.6), deep };
-  if (p.leaf > 0.2) for (let i = 0; i < (small ? 26 : 46) * p.leaf; i++) foliage(c, r, r() * w, edge + u * 0.3 + r() * (h - edge - u * 0.5), u * (0.07 + r() * 0.08), soft, leafSize * 0.8, 0.5);
+  const r2 = own(r);
+  if (p.leaf > 0.2) for (let i = 0; i < (small ? 26 : 46) * p.leaf; i++) foliage(c, own(r2), r2() * w, edge + u * 0.3 + r2() * (h - edge - u * 0.5), u * (0.07 + r2() * 0.08), soft, leafSize * 0.8, 0.5);
   trunks.forEach((x, i) => limb(c, r, x + (i ? -8 : 8), h + 20, x + (i ? 14 : -14), edge - u * 0.02, small ? 58 : 104, small ? 3 : 5, p));
   // limbs, alternating sides
   const top = edge + u * 0.34, gap = (floorAt - top) / rows;
@@ -233,12 +236,14 @@ export function canopy(c: Ctx, w: number, h: number, p: Palette, u: number, rows
     // twigs and leaves first, so animals and the limb itself stay in front
     const tips: [number, number][] = [], m = small ? 7 : 12;
     for (let k = 1; k <= m; k++) { const t = k / (m + 0.4), bx = x0 + (x1 - x0) * t, by = y0 + (y1 - y0) * t; twigs(c, r, bx, by, (right ? Math.PI : 0) + (r() < 0.5 ? -1 : 1) * (0.5 + r() * 0.5) * (right ? 1 : -1) * -1, u * (0.035 + r() * 0.03), small ? 3.4 : 5, 3, p, tips); }
-    if (p.leaf > 0.2) for (const [tx, ty] of tips) if (r() < p.leaf * 0.55) foliage(c, r, tx, ty, leafSize * (1.1 + r() * 0.7), p, leafSize * 0.72, 0.75);
-    if (p.blossom > 0.5) for (const [tx, ty] of tips) if (r() < 0.5 * p.blossom) for (let q = 0; q < 5; q++) { c.fillStyle = r() < 0.6 ? '#ffd3e2' : '#ffffff'; c.beginPath(); c.arc(tx + (r() - 0.5) * leafSize * 2, ty + (r() - 0.5) * leafSize * 2, leafSize * 0.2, 0, TAU); c.fill(); }
-    if (p.leaf < 0.3 && p.leaf > 0) for (const [tx, ty] of tips) if (r() < 0.12) dab(c, tx, ty + 4, leafSize * 0.8, leafSize * 0.3, Math.PI / 2 + r() - 0.5, r() < 0.5 ? p.leafA : p.leafB);
+    // each twig keeps its own luck, so the leaves of April are still there in June, among more
+    const leaves = own(r), buds = own(r), last = own(r);
+    if (p.leaf > 0.2) for (const [tx, ty] of tips) { const t = own(leaves); if (t() < p.leaf * 0.55) foliage(c, t, tx, ty, leafSize * (1.1 + t() * 0.7), p, leafSize * 0.72, 0.75); }
+    if (p.blossom > 0.5) for (const [tx, ty] of tips) if (buds() < 0.5 * p.blossom) for (let q = 0; q < 5; q++) { c.fillStyle = buds() < 0.6 ? '#ffd3e2' : '#ffffff'; c.beginPath(); c.arc(tx + (buds() - 0.5) * leafSize * 2, ty + (buds() - 0.5) * leafSize * 2, leafSize * 0.2, 0, TAU); c.fill(); }
+    if (p.leaf < 0.3 && p.leaf > 0) for (const [tx, ty] of tips) if (last() < 0.12) dab(c, tx, ty + 4, leafSize * 0.8, leafSize * 0.3, Math.PI / 2 + last() - 0.5, last() < 0.5 ? p.leafA : p.leafB);
     const L = limb(c, r, x0, y0, x1, y1, W0, small ? 5 : 8, p, (r() - 0.5) * 10);
-    snowOn(c, r, L.top, L.pts.map((q) => q[2]), p.snow);
-    const n = small ? 3 : 7;
+    snowOn(c, own(r), L.top, L.pts.map((q) => q[2]), p.snow);
+    const n = small ? 7 : 18;
     for (let k = 0; k < n; k++) { const t = 0.1 + (0.84 * (k + 0.5)) / n, q = L.top[Math.round(t * (L.top.length - 1))]; perches.push({ x: q[0], y: q[1] + 1, s: 1 - t * 0.12 }); }
   }
   return perches;
@@ -249,8 +254,10 @@ export function canopy(c: Ctx, w: number, h: number, p: Palette, u: number, rows
 export type Ground = 'forest' | 'meadow';
 /** One terrace of ground, like a strip of stage scenery. `front` paints what stands before the animals' feet. */
 export function terrace(back: Ctx, front: Ctx, w: number, h: number, frontH: number, lip: number, p: Palette, kind: Ground, i: number, n: number, u: number) {
-  const r = rng(100 + i * 17 + (kind === 'forest' ? 0 : 500)), small = w < 700;
-  const f = ridge(r, u * 0.022, lip, w, 0.6), k = n > 1 ? i / (n - 1) : 0;
+  const seed = 100 + i * 17 + (kind === 'forest' ? 0 : 500), small = w < 700;
+  // one stream for each layer, so that a layer which only exists in one season moves nothing else
+  const [line, edge, ground, snow, bloom, grow, end, feet] = Array.from({ length: 8 }, (_, q) => rng(seed + q * 7919)); let r = edge;
+  const f = ridge(line, u * 0.022, lip, w, 0.6), k = n > 1 ? i / (n - 1) : 0;
   const A = kind === 'forest' ? p.floor : p.meadow, B = kind === 'forest' ? p.floorLight : p.meadowLight;
   const base = mix(B, A, 0.25 + k * 0.4);
   // standing plants along the lip
@@ -262,20 +269,22 @@ export function terrace(back: Ctx, front: Ctx, w: number, h: number, frontH: num
       else { back.fillStyle = p.wood; }
     }
   }
-  const stalk = (c: Ctx, x: number, y: number, hh: number) => {
+  const stalk = (c: Ctx, x: number, y: number, hh: number, r: Rng) => {
     const lean = (r() - 0.45) * hh * 0.5;
     blade(c, x, y, hh, lean, (small ? 2.6 : 3.6) * (0.7 + r() * 0.8), r() < 0.45 ? p.bladeLight : r() < 0.6 ? p.blade : mix(p.blade, A, 0.5));
     if (kind === 'meadow' && r() < 0.035 + p.bloom * 0.12) flower(c, r, x + lean, y - hh, (small ? 3.4 : 5) * (0.7 + r() * 0.7), p);
   };
-  if (kind === 'meadow') for (let x = -5; x < w + 5; x += step) if (p.snow < 0.5 || r() < 0.3) stalk(back, x + r() * 4, f(x) + 6, tall * (0.5 + r()));
+  if (kind === 'meadow') for (let x = -5; x < w + 5; x += step) { const t = own(r); if (t() < 0.3 || p.snow < 0.5) stalk(back, x + t() * 4, f(x) + 6, tall * (0.5 + t()), t); }
   fillBelow(back, f, w, h, vgrad(back, lip, lip + u * 0.2, mix(base, A, 0.5), mix(base, PAPER, 0.45)));
   // brushwork on the ground itself
   for (let q = 0; q < (w * h) / (small ? 900 : 1500); q++) {
-    const x = r() * w, y = f(x) + 4 + Math.pow(r(), 1.3) * (h - lip);
+    const x = ground() * w, y = f(x) + 4 + Math.pow(ground(), 1.3) * (h - lip);
+    const r = own(ground);
     if (p.snow > 0.5) dab(back, x, y, 14 + r() * 30, 1.5 + r() * 2.5, (r() - 0.5) * 0.3, r() < 0.55 ? '#ffffff' : mix(A, p.skyTop, 0.12));
     else if (kind === 'forest') dab(back, x, y, 7 + r() * 9, 2.5 + r() * 2, r() * TAU, r() < 0.12 + (p.leafA === p.litterB ? 0 : p.leaf < 0.9 ? 0.25 : 0) ? pick(r, [p.litterA, p.litterB]) : r() < 0.5 ? B : mix(A, p.deep, 0.35));
     else blade(back, x, y + 8, 8 + r() * 16, (r() - 0.5) * 10, 2.4, r() < 0.5 ? B : r() < 0.5 ? p.bladeLight : p.blade);
   }
+  r = snow;
   if (p.snow > 0.5) {
     for (let q = 0; q < 3 + w / 400; q++) { const x = r() * w, y = f(x) + (h - lip) * (0.12 + r() * 0.55), R = u * (0.08 + r() * 0.16); back.fillStyle = mix(A, p.skyTop, 0.1); back.beginPath(); back.ellipse(x, y, R, R * 0.13, 0, 0, TAU); back.fill(); back.fillStyle = '#ffffff'; back.beginPath(); back.ellipse(x - R * 0.06, y - R * 0.05, R * 0.95, R * 0.11, 0, 0, TAU); back.fill(); }
     // somebody walked through here earlier
@@ -285,23 +294,24 @@ export function terrace(back: Ctx, front: Ctx, w: number, h: number, frontH: num
       else if (kindOf === 1) { back.beginPath(); back.ellipse(x, y + (k % 2 ? 3 : -3), 3.4, 2.3, 0, 0, TAU); back.fill(); }
       else { back.strokeStyle = back.fillStyle as string; back.lineWidth = 1.6; back.beginPath(); for (const a of [-0.5, 0, 0.5]) { back.moveTo(x, y + (k % 2 ? 4 : -4)); back.lineTo(x + Math.cos(a) * 8, y + (k % 2 ? 4 : -4) + Math.sin(a) * 6); } back.stroke(); } }
   }
-  if (kind === 'meadow' && p.bloom > 0.2) for (let q = 0; q < (w / (small ? 9 : 11)) * p.bloom; q++) { const x = r() * w, y = f(x) + 6 + r() * h * 0.5; flower(back, r, x, y, (small ? 2.6 : 3.6) * (0.6 + r() * 0.8), p); }
+  if (kind === 'meadow' && p.bloom > 0.2) for (let q = 0; q < (w / (small ? 9 : 11)) * p.bloom; q++) { const r = own(bloom), x = r() * w, y = f(x) + 6 + r() * h * 0.5; flower(back, r, x, y, (small ? 2.6 : 3.6) * (0.6 + r() * 0.8), p); }
   if (kind === 'forest' && p.snow < 0.5) for (let q = 0; q < w / (small ? 60 : 85); q++) {
-    const x = r() * w, y = f(x) + (h - lip) * (0.12 + r() * 0.7), k2 = r();
+    const r = own(grow), x = r() * w, y = f(x) + (h - lip) * (0.12 + r() * 0.7), k2 = r();
     if (k2 < 0.55) fern(back, r, x, y, u * (0.03 + r() * 0.035), p);
     else if (p.bloom < 0.35) { back.fillStyle = '#fff3df'; back.fillRect(x - 3, y - 12, 6, 13); back.fillStyle = '#cc4f38'; back.beginPath(); back.ellipse(x, y - 12, 12, 9, 0, Math.PI, 0); back.fill(); back.fillStyle = '#fff'; for (const [a, b] of [[-5, -16], [1, -18], [6, -15]]) { back.beginPath(); back.arc(x + a, y + b, 1.6, 0, TAU); back.fill(); } }
     else for (let j = 0; j < 5; j++) flower(back, r, x + (r() - 0.5) * 30, y + (r() - 0.5) * 10, 3, { ...p, flowerA: '#ffffff', flowerB: '#fff08a', flowerC: '#e7c0ff' });
   }
   // the stroke of paint ends here; below it is bare paper
-  const e = ridge(r, u * 0.045, lip + u * 0.15, w, 2.2), e2 = ridge(r, u * 0.012, 0, w * 0.17, 2);
+  const e = ridge(end, u * 0.045, lip + u * 0.15, w, 2.2), e2 = ridge(end, u * 0.012, 0, w * 0.17, 2);
   fillBelow(back, (x) => Math.min(e(x) + e2(x), h - 6), w, h, PAPER);
   // in front of the feet
+  r = feet;
   const fy = (x: number) => f(x) - lip + frontH * 0.62;
   if (p.snow > 0.5) {
     for (let x = -10; x < w + 10; x += small ? 13 : 18) { front.fillStyle = r() < 0.7 ? '#ffffff' : mix(B, A, 0.5); front.beginPath(); front.ellipse(x, fy(x) + 9 + r() * 4, 16 + r() * 16, 5 + r() * 5, 0, 0, TAU); front.fill(); }
-    for (let x = 0; x < w; x += step * 5) if (r() < 0.5) stalk(front, x + r() * 9, fy(x) + 9, tall * (0.35 + r() * 0.75));
+    for (let x = 0; x < w; x += step * 5) if (r() < 0.5) stalk(front, x + r() * 9, fy(x) + 9, tall * (0.35 + r() * 0.75), r);
   } else if (kind === 'meadow') {
-    for (let x = -5; x < w + 5; x += step * 0.9) stalk(front, x + r() * 4, fy(x) + 12 + r() * 6, tall * (0.22 + r() * (r() < 0.12 ? 1.1 : 0.42)));
+    for (let x = -5; x < w + 5; x += step * 0.9) { const t = own(r); stalk(front, x + t() * 4, fy(x) + 12 + t() * 6, tall * (0.22 + t() * (t() < 0.12 ? 1.1 : 0.42)), t); }
   } else {
     for (let x = -5; x < w + 5; x += step * 1.1) { if (r() < 0.55) blade(front, x + r() * 6, fy(x) + 11, u * (0.012 + r() * 0.025), (r() - 0.5) * 12, 3, r() < 0.5 ? p.leafA : p.leafC); else dab(front, x, fy(x) + 6 + r() * 6, 12, 4, r() * TAU, pick(r, [p.litterA, p.litterB, p.leafA, p.leafC])); }
   }
@@ -340,7 +350,7 @@ export function reeds(c: Ctx, w: number, h: number, p: Palette, u: number, seed:
     // plume
     const px = x + lean, py = h - hh, pl = mix(p.plume, p.skyLow, tone);
     for (let k = 0; k < 16; k++) { const t = k / 16; dab(c, px + (t * 0.6 + r() * 0.35) * u * 0.02, py - u * 0.05 + t * u * 0.075, u * 0.03, u * 0.005, 1.1 + r() * 0.5, r() < 0.3 ? mix(pl, '#ffffff', 0.35) : pl); }
-    if (p.snow > 0.5 && r() < 0.6) { c.fillStyle = '#ffffff'; c.beginPath(); c.ellipse(px + 3, py - u * 0.045, u * 0.009, u * 0.014, 0.4, 0, TAU); c.fill(); }
+    if (r() < 0.6 && p.snow > 0.5) { c.fillStyle = '#ffffff'; c.beginPath(); c.ellipse(px + 3, py - u * 0.045, u * 0.009, u * 0.014, 0.4, 0, TAU); c.fill(); }
     if (hh > u * 0.6) stems.push({ x: x + lean * 0.4, y: h - hh * (0.35 + r() * 0.4), s: 1 });
   }
   return stems;

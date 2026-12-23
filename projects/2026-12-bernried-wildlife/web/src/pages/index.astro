@@ -98,15 +98,20 @@ const text: Record<Z, string> = {
 
   .an { position: absolute; z-index: 2; left: 0; top: 0; display: block; pointer-events: auto; -webkit-tap-highlight-color: transparent; contain: layout style; }
   /* names, written beside the animals */
-  .an em { position: absolute; top: calc(100% + 3px); left: 50%; translate: -50% 0; width: max-content; max-width: 150px; font: 400 21px/0.92 var(--hand); text-align: center; text-wrap: balance; pointer-events: none; -webkit-text-stroke: 0.35px currentColor; text-shadow: 0 0 3px var(--glow), 0 0 5px var(--glow), 0 0 8px var(--glow); --glow: rgb(248 242 229 / 0.75); }
-  .strip-row .stand em { top: calc(100% + 15px); }
-  .an.sit em { top: calc(100% + 13px); }
-  #shallows .an em { --glow: rgb(25 84 104 / 0.75); }
-  :is(#open, #deep) .an em { --glow: rgb(38 54 95 / 0.5); }
-  :is(#canopy, #reeds) .an em { --glow: rgb(248 242 229 / 0.95); }
-  .an em i { display: block; color: var(--de, var(--sepia)); }
-  .an em.away { visibility: hidden; }
-  @media (max-width: 699px) { #world { --margin: 11px; } .an em { font-size: 17px; max-width: 104px; } }
+  .names { position: absolute; z-index: 2; left: 0; width: 100%; height: 0; pointer-events: none; }
+  .names em { position: absolute; top: 0; left: 0; width: max-content; max-width: 150px; font: 400 21px/0.92 var(--hand); text-align: center; text-wrap: balance; pointer-events: none; -webkit-text-stroke: 0.35px currentColor; text-shadow: 0 0 3px var(--glow), 0 0 5px var(--glow), 0 0 8px var(--glow); --glow: rgb(248 242 229 / 0.75); }
+  .names:is([data-z='shallows'], [data-z='open'], [data-z='deep']) { color: var(--paper); --de: #f6dfa6; }
+  .names[data-z='shallows'] em { --glow: rgb(25 84 104 / 0.75); }
+  .names:is([data-z='open'], [data-z='deep']) em { --glow: rgb(38 54 95 / 0.5); }
+  .names:is([data-z='canopy'], [data-z='reeds']) em { --glow: rgb(248 242 229 / 0.95); }
+  .names em i { display: block; color: var(--de, var(--sepia)); }
+  /* the month turns: whoever stays walks to a new place, others leave or arrive */
+  .turning :is(.an, .names em) { transition: translate 2.2s cubic-bezier(0.45, 0, 0.25, 1), opacity 0.8s; }
+  .turning .coming { transition: none; }
+  .going { opacity: 0; pointer-events: none; }
+  .coming { animation: come 1.3s 1.2s ease-out backwards; }
+  @keyframes come { from { opacity: 0; scale: 0.8; } }
+  @media (max-width: 699px) { #world { --margin: 11px; } .names em { font-size: 17px; max-width: 104px; } }
   .an img { width: 100%; height: 100%; max-width: none; transform-origin: 50% 90%; transition: scale 0.35s cubic-bezier(0.3, 1.7, 0.5, 1); }
   .an.flip img { transform: scaleX(-1); }
   .an.here img { scale: 1.12 1.12; }
@@ -123,8 +128,6 @@ const text: Record<Z, string> = {
   @keyframes perk { 0%, 78% { transform: none; } 84% { transform: translateY(-3%) rotate(-2deg) scaleY(1.03); } 90%, 100% { transform: none; } }
   @keyframes bob { from { transform: translateY(-2.5%) rotate(-1.6deg); } to { transform: translateY(3%) rotate(1.8deg); } }
   @keyframes glide { from { transform: translate(-14%, 2%) rotate(-1.5deg); } to { transform: translate(14%, -3%) rotate(1.5deg); } }
-  .rock { animation: rock 7s ease-in-out infinite alternate; }
-  .rock:nth-of-type(even) { animation-direction: alternate-reverse; animation-duration: 8.5s; }
   @keyframes rock { from { transform: translateX(-1.6%); } to { transform: translateX(1.6%); } }
 
   .end { padding-top: calc(var(--u) * 0.1); max-width: 1500px; margin-inline: auto; padding-bottom: calc(var(--u) * 0.36); }

@@ -35,7 +35,7 @@ const data = { w: LW, h: LH, stops: stops.map((s) => ({ id: s.id, x: +s.x.toFixe
           <h2><b>{s.n}</b><span>{s.name}{s.de && s.de !== s.name && <i lang="de">{s.de}</i>}</span></h2>
           <p>{s.blurb}</p><p class="how">{s.access}</p>
           <p class="tally" aria-live="off"></p>
-          <ul class="here">{s.who.map((a) => <li data-w={a.id}><a href={url(`species/${a.id}/`)} data-id={a.id} title={`${a.names.en}, ${a.names.de}`}><img src={cutSrc(a.id, 160)} alt={`${a.names.en}, ${a.names.de}`} loading="lazy" /></a></li>)}</ul>
+          <ul class="here">{s.who.map((a) => <li data-w={a.id}><a href={url(`species/${a.id}/`)} data-id={a.id}><img src={cutSrc(a.id, 160)} alt="" loading="lazy" /><b>{a.names.en}</b><i lang="de">{a.names.de}</i></a></li>)}</ul>
         </div></section>
       ))}
     </div>
@@ -66,12 +66,12 @@ const data = { w: LW, h: LH, stops: stops.map((s) => ({ id: s.id, x: +s.x.toFixe
   .first .card { width: min(100%, 600px); padding: 0; filter: none; } .first .card::before { content: none; } .first p { font: 400 clamp(23px, 2vw, 30px)/1.14 var(--display); margin-top: 10px; }
   .card h2 { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; font: 400 35px/0.98 var(--display); margin-bottom: 11px; } .card h2 b { position: relative; isolation: isolate; width: 50px; height: 50px; margin: -5px 0 0 -8px; display: grid; place-items: center; font-weight: 400; font-size: 24px; } .card h2 b::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #ecbd4c; mask: url('/tuchel-general/bernried/media/paint/dot.webp') 0 0 / 100% 100% no-repeat; -webkit-mask: url('/tuchel-general/bernried/media/paint/dot.webp') 0 0 / 100% 100% no-repeat; } .card h2 i { display: block; font-size: 0.7em; line-height: 1; margin-top: 4px; }
   .how { margin-top: 8px; font-style: italic; } .tally { margin-top: 12px; font: 400 24px/1 var(--display); }
-  .here { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; } .here a { display: grid; place-items: center; width: 46px; height: 46px; } .here img { max-width: 46px; max-height: 42px; width: auto; height: auto; transition: scale 0.25s; } .here a:hover img { scale: 1.35; } .here .away { display: none; }
+  .here { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 6px; margin-top: 11px; } .here a { display: grid; grid-template-rows: 44px auto auto; place-items: center; text-align: center; text-decoration: none; font: 400 16px/0.95 var(--hand); hyphens: auto; overflow-wrap: anywhere; } .here b { font-weight: 400; margin-top: 3px; } .here i { color: var(--sepia); font-style: normal; } .here img { max-width: 46px; max-height: 42px; width: auto; height: auto; transition: scale 0.25s; } .here a:hover img { scale: 1.35; } .here .away { display: none; }
   .mstrip { position: fixed; z-index: 40; inset: auto 0 0; padding: 7px var(--edge) calc(6px + env(safe-area-inset-bottom, 0px)); filter: drop-shadow(0 -1px 1px rgb(43 51 80 / 0.3)); } .mstrip::before { inset: -14px 0 0; }
   @media (max-width: 899px) {
     .stop { min-height: 150svh; align-items: flex-end; padding: 0 6px 92px; scroll-margin-top: -50svh; } .stop.first { min-height: 100svh; padding: 80px 18px 0; align-items: flex-start; } .stop:last-child { min-height: 150svh; scroll-margin-top: -50svh; }
     .card { padding: 22px 24px 22px; font-size: 17.5px; line-height: 1.26; width: 100%; } .card::before { mask-image: url('/tuchel-general/bernried/media/paint/slip.webp'); -webkit-mask-image: url('/tuchel-general/bernried/media/paint/slip.webp'); } .card h2 { font-size: 28px; gap: 8px; margin-bottom: 7px; } .card h2 b { width: 42px; height: 42px; font-size: 20px; } .how { margin-top: 5px; } .tally { margin-top: 8px; font-size: 21px; }
-    .here { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; }
+    .here { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; } .here li { flex: 0 0 84px; }
     .first .card { width: 49%; } .first p { font-size: 20px; margin-top: 8px; } .folk figcaption { font-size: 19px; max-width: 118px; } .osm { bottom: auto; top: 56px; font-size: 12px; right: 6px; } .pins a { width: 40px; height: 40px; margin: -20px 0 0 -20px; font-size: 19px; } .names span { font-size: 18px; } .names .home { font-size: 23px; padding-right: 58px; }
   }
 </style>

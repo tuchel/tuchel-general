@@ -6,7 +6,7 @@ Live at <https://tuchel.github.io/tuchel-general/bernried/>.
 
 ## Concept
 
-One village, seen from top to bottom. The home page is a single scroll that starts 1,200 meters above the lake with the Alps on the horizon, comes down through treetops, forest floor, meadow and reeds, breaks the surface of the water and ends on the lake floor at 127.8 meters. The month bar repaints the season and changes who is there.
+One village, seen from top to bottom. The home page is a single scroll that starts 1,200 meters above the lake with the Alps on the horizon, comes down through treetops, forest floor, meadow and reeds, breaks the surface of the water and ends on the lake floor at 127.8 meters. The month bar repaints the season and changes who is there. One month turns into the next in place: the old picture soaks into the new one, animals that stay keep their spot, and every animal has its name beside it.
 
 It looks like a watercolor wildlife journal. Every animal is a real photograph whose edges run out into paint, set into scenery that is painted by code in the same pigments, on the same paper, with its name written beside it: English in blue ink, German in red.
 
@@ -33,7 +33,7 @@ web/         Astro site
   src/content/species/   one YAML file per animal
   src/data/              generated manifests (media, cutouts, occurrence summary, outlines) and the twelve places
   src/lib/neighbors.ts   joins an animal with its line, its cut-out and its place in the descent
-  src/scripts/world/     the painted landscape: seasons, scenery, sky and water shader, layout; wash.ts turns flat shapes into watercolor
+  src/scripts/world/     the painted landscape: seasons, scenery, sky and water shader, layout; wash.ts turns flat shapes into watercolor, turn.ts one season into the next
   src/scripts/           crowd, chorus, map, portrait; fit.ts sizes the lettering
   public/media/          photographs, painted cut-outs, paper and paint textures, plates, recordings, sonograms
 ```
