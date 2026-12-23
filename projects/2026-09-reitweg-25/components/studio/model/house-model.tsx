@@ -339,6 +339,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  const reading=sunStudyReading({enabled:true,...sun}),selected=region?regions[region]:undefined;
  const caption=place?{title:place.label,detail:place.caption}:room?{title:room.label,detail:room.detail}:view&&view in viewpoints?{title:level==='exterior'?viewpoints[view as Viewpoint].label:view==='top'?floors.find(f=>f.id===level)!.label:viewpoints[view as Viewpoint].label,detail:level==='exterior'?'':'Walls cut at window height'}:level!=='exterior'?{title:floors.find(f=>f.id===level)!.label,detail:'Walls cut at window height'}:undefined;
  const busy=!!air.message;
+ const close=<button className="model-panel-close" aria-label="Close" onClick={()=>setPanel(null)}><X size={18}/></button>;
  return <div className="house-model-page">
   <div className="model-stage">
    <div ref={host} className="model-canvas"/>
@@ -370,14 +371,13 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
    {liveMode&&!panel&&!busy&&<div className="model-scene-status" role="status">Bernried · {world.weather?`${world.weather.temp.toFixed(1)} °C`:bernried.error?'Weather unavailable':'Updating…'}</div>}
    {busy&&<div className="model-status" role="status"><div><small>{air.message}</small></div><button onClick={()=>api.current?.breeze?.quiet()}>Close</button></div>}
    {panel&&<section className={'model-panel model-panel-'+panel} role="dialog" aria-label={panelTitles[panel]}>
-    <header><h2>{panelTitles[panel]}</h2><button className="model-panel-close" aria-label="Close" onClick={()=>setPanel(null)}><X size={18}/></button></header>
-    {panel==='rooms'&&<RoomsPanel level={level} view={view} park={!!api.current?.visitPark} onView={v=>{chooseView(v);setPanel(null);}} onLevel={l=>{chooseLevel(l);setPanel(null);}}/>}
-    {panel==='plans'&&<RenovationControls value={changes} onChange={setChanges} highlight={highlight?.id} onHighlight={id=>id?highlightPlan(id):leaveHighlight()} onCompare={setComparing} ready={ready&&!failed}/>}
-    {panel==='light'&&<LightPanel instant={liveMode?bernried.clock.instant:undefined} day={sun.day} minutes={sun.minutes} onChange={setDate} weather={realistic?weather:undefined} offered={['clear',...(tiers[quality].clouds?['clouds' as const]:[]),'rain','snow','live']} onWeather={chooseWeather}
+    {panel==='rooms'&&<RoomsPanel close={close} level={level} view={view} park={!!api.current?.visitPark} onView={v=>{chooseView(v);setPanel(null);}} onLevel={l=>{chooseLevel(l);setPanel(null);}}/>}
+    {panel==='plans'&&<RenovationControls value={changes} onChange={setChanges} highlight={highlight?.id} onHighlight={id=>id?highlightPlan(id):leaveHighlight()} onCompare={setComparing} ready={ready&&!failed} close={close}/>}
+    {panel==='light'&&<LightPanel close={close} instant={liveMode?bernried.clock.instant:undefined} day={sun.day} minutes={sun.minutes} onChange={setDate} weather={realistic?weather:undefined} offered={['clear',...(tiers[quality].clouds?['clouds' as const]:[]),'rain','snow','live']} onWeather={chooseWeather}
      scene={world.mode} onScene={chooseScene} fire={!!world.fire} onFire={lit=>{fire(lit);if(lit){chooseView('fireside');setPanel(null);}}}>
      <SceneControls world={world} error={bernried.error} day={sun.day} dark={reading.elevation< -5} planets={planets} lines={()=>setWorld(prev=>({...prev,lines:!prev.lines}))} visit={v=>{chooseView(v);setPanel(null);}} fire={fire}/>
     </LightPanel>}
-    {panel==='more'&&<MorePanel onStudio={ready&&!busy?()=>{setPanel(null);setRegion(null);openStudio();}:undefined} onCooling={ready&&!busy?()=>{setPanel(null);setRegion(null);setCooling(api.current);}:undefined} onInspect={ready&&!busy?()=>{setPanel(null);setRegion(null);setInspecting(api.current);}:undefined} quality={quality} detected={detected} computer={computer} onQuality={chooseQuality} smooth={smooth} onSmooth={quality==='extreme'&&computer?chooseSmooth:undefined} air={air} heavy={tiers[quality].photographic} sims={sims} onSims={setSims} map={map} onMap={chooseMap}
+    {panel==='more'&&<MorePanel close={close} onStudio={ready&&!busy?()=>{setPanel(null);setRegion(null);openStudio();}:undefined} onCooling={ready&&!busy?()=>{setPanel(null);setRegion(null);setCooling(api.current);}:undefined} onInspect={ready&&!busy?()=>{setPanel(null);setRegion(null);setInspecting(api.current);}:undefined} quality={quality} detected={detected} computer={computer} onQuality={chooseQuality} smooth={smooth} onSmooth={quality==='extreme'&&computer?chooseSmooth:undefined} air={air} heavy={tiers[quality].photographic} sims={sims} onSims={setSims} map={map} onMap={chooseMap}
      onSave={limit=>{setPanel(null);void api.current?.saveImage(limit);}} onBreeze={on=>api.current?.breeze?.breeze(on)} onSound={on=>void api.current?.breeze?.sound(on)} onAbout={()=>{setPanel(null);setAbout(true);}}/>}
    </section>}
    {spot&&ready&&!panel&&api.current&&<WalkMarker spot={spot} viewer={api.current} onWalk={walkHere}/>}
