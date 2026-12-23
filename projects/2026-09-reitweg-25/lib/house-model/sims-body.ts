@@ -43,7 +43,7 @@ export function createBody(root:T.Object3D,scene:T.Object3D){
  };
 
  // ---- feet
- const legs=['l','r'].map(s=>({thigh:bone(`thigh_${s}`),calf:bone(`calf_${s}`),foot:bone(`foot_${s}`),rise:0}));
+ const legs=['l','r'].map(s=>({thigh:bone(`thigh_${s}`),calf:bone(`calf_${s}`),foot:bone(`foot_${s}`),rise:0,read:new T.Vector3(1e9,0,0),floor:0}));
  const a=new T.Vector3(),b=new T.Vector3(),c3=new T.Vector3(),goal=new T.Vector3(),knee=new T.Vector3(),pole=new T.Vector3(),line=new T.Vector3(),from=new T.Vector3(),to=new T.Vector3(),footQ=new T.Quaternion(),ahead=new T.Vector3();
  let base:number|undefined;
  const reach=(leg:{thigh?:T.Object3D;calf?:T.Object3D;foot?:T.Object3D},lift:number)=>{
@@ -63,7 +63,15 @@ export function createBody(root:T.Object3D,scene:T.Object3D){
   const ease=1-Math.exp(-dt*13);
   if(base===undefined||Math.abs(base-c.floor)>.6)base=c.floor;
   // The floor under each foot and just ahead of it, so a foot swings clear of the next tread.
-  const floors=legs.map(leg=>{if(!c.walking)return c.floor;position(leg.foot!,a);ahead.set(0,0,.13).applyQuaternion(root.quaternion).add(a);const here=c.ground(a.x,a.z)??c.floor,next=c.ground(ahead.x,ahead.z)??here;return Math.abs(Math.max(here,next)-c.floor)>.45?c.floor:Math.max(here,next);});
+  const floors=legs.map(leg=>{
+   if(!c.walking)return c.floor;position(leg.foot!,a);
+   // Read again only once the foot has moved a little: a planted foot costs nothing.
+   if(Math.hypot(a.x-leg.read.x,a.z-leg.read.z)>.05||Math.abs(leg.floor-c.floor)>.45){
+    leg.read.copy(a);ahead.set(0,0,.13).applyQuaternion(root.quaternion).add(a);
+    const here=c.ground(a.x,a.z)??c.floor,next=c.ground(ahead.x,ahead.z)??here;leg.floor=Math.max(here,next);
+   }
+   return Math.abs(leg.floor-c.floor)>.45?c.floor:leg.floor;
+  });
   const level=(floors[0]+floors[1])/2,gap=Math.abs(floors[0]-floors[1]);
   base+=(level-gap*.12-base)*(1-Math.exp(-dt*7));scene.position.y=base-c.floor;
   root.updateWorldMatrix(true,true);
@@ -155,7 +163,7 @@ export function createBody(root:T.Object3D,scene:T.Object3D){
  return {
   /** Takes off what the last step added; call before the movement mixer runs. */
   undo,
-  reset:()=>{undo();base=undefined;settled=false;look=0;scene.position.y=0;for(const l of legs)l.rise=1e3;},
+  reset:()=>{undo();base=undefined;settled=false;look=0;scene.position.y=0;for(const l of legs){l.rise=1e3;l.read.x=1e9;}},
   step:(dt:number,c:BodyContext)=>{root.updateWorldMatrix(true,true);feet(dt,c);face(dt,c);skirt(dt,c);hands(c);},
  };
 }

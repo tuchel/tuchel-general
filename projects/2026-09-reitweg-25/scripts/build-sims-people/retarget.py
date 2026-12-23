@@ -51,9 +51,9 @@ leg=lambda P:(P['thigh_l'][0]-P['calf_l'][0]).length+(P['calf_l'][0]-P['foot_l']
 legT=(H['thigh_l']-H['calf_l']).length+(H['calf_l']-H['foot_l']).length; k=legT/leg(ref)
 ankS=(ref['foot_l'][0].z+ref['foot_r'][0].z)/2; SOLE=float(os.environ.get('SOLE',{'him':.022,'her':.012}[who])); ankT=H['foot_l'].z+SOLE   # the shoe's sole lifts the ankle
 print('leg ratio',k,'src ankle',ankS,'tgt',ankT,'legT',legT)
-ABD=math.radians({'him':-3,'her':-8}[who]); PITCH=Matrix.Rotation(math.radians(-8.8),3,'Z')
+ARM={'him':1.,'her':.4}[who]; ABD=math.radians({'him':-3,'her':-8}[who]); PITCH=Matrix.Rotation(math.radians(-8.8),3,'Z')
 clavref={s:ref['spine_03'][1].inverted()@ref[f'clavicle_{s}'][1] for s in 'lr'}
-def solve(P,origin,rot):
+def solve(P,origin,rot,upright=0.):
     """World rotation and head position of every target bone for one source frame, in the figure's own frame."""
     W={}
     for n in order:
@@ -73,6 +73,11 @@ def solve(P,origin,rot):
         # Half the wrist's turn is carried by the forearm.
         l,ha=f'lowerarm_{s}',f'hand_{s}'; Fl=W[l]@R0[l].inverted()@FT[l]; x=Fl.col[0]; rel0=FT[l].inverted()@FT[ha]; Fh=W[ha]@R0[ha].inverted()@FT[ha]@rel0.inverted()
         y=Fh.col[1]-x*Fh.col[1].dot(x); y.normalize(); an=math.atan2(x.dot(Fl.col[1].cross(y)),Fl.col[1].dot(y)); W[l]=Matrix.Rotation(an*.5,3,x)@W[l]
+    if upright:   # a counter is higher than the captured table: the trunk stands straighter, the head still bent to the hands
+        up=(W['spine_03']@R0['spine_03'].inverted()).col[2]; a=max(0,math.atan2(-up.y,up.z)-.06)*upright
+        low={'Root','pelvis'}|{f'{q}_{s}' for q in ('thigh','calf','foot','ball') for s in 'lr'}
+        for n in order:
+            if n not in low: W[n]=Matrix.Rotation(-a*{'spine_01':.5,'head':.35,'neck_01':.7}.get(n,ARM if n.split('_')[0] in ('upperarm','lowerarm','hand','thumb','index','middle','ring','pinky') else 1.),3,'X')@W[n]
     X={}
     def pos(n):
         p=par[n]
@@ -106,7 +111,7 @@ for clip,name in CL.items():
         if clip=='walk': org=V(o.x+travel[0]*t,o.y+travel[1]*t,0)
         if clip.startswith(('turn','sit_down','stand_up')):   # travel and turn go to the figure itself (the viewer reads them as curves)
             org=V(hipxy[i,0],hipxy[i,1],0); rot=Matrix.Rotation(-(ys[i]-ys[0]) if clip.startswith('turn') else 0,3,'Z')
-        W,X=solve(P,org,rot)
+        W,X=solve(P,org,rot,.65 if clip=='work' else 0.)
         for j,b_ in enumerate(order):
             p=par[b_]; rl=(R0[p].inverted()@R0[b_]) if p else R0[b_]
             m=rl.inverted()@((W[p].inverted()@W[b_]) if p else W[b_]); q=m.to_quaternion()
