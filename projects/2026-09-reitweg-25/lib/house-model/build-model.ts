@@ -287,6 +287,24 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  // another. A leaf built first as it stands open turns shut.
  type Swing={build:()=>void;at:[number,number];from:[number,number];to:[number,number]};
  const indoor=(floor:T.Group,key:HouseDoor,what:string,swings:Swing[],drawnOpen=false,y?:number)=>hang.door(floor===basement?cellarDoors:floor,key,{what,drawnOpen,y,leaves:swings.map(({build,at,from,to})=>{const start=floor.children.length;build();return {parts:floor.children.slice(start),hinge:p(...at),turn:turning(from,to)};})});
+ // A door between two rooms, hung at the face of the wall it opens from: hinged at the first point of the plan and shutting
+ // toward the second, 2.03 m high from `y`, opening to the right of that line (`side` 1) or to its left (-1). Spruce boards laid across, as in the owner's
+ // photographs, or `glazed` in black steel; a black lever on each face. Drawn open unless `shut`.
+ const boardSeam=material('#a98a5d','#7d5528',.8),jamb=.045;
+ const roomDoor=(floor:T.Group,key:HouseDoor,what:string,[from,to]:[[number,number],[number,number]],side:1|-1,y:number,{shut=false,glazed=false,face=.125}:{shut?:boolean;glazed?:boolean;face?:number}={})=>{
+  const a=p(...from),b=p(...to),len=Math.hypot(b[0]-a[0],b[1]-a[1]),line=[(b[0]-a[0])/len,(b[1]-a[1])/len] as const,into=[-line[1]*side,line[0]*side] as const;
+  const hinge=[a[0]+line[0]*jamb+into[0]*face,a[1]+line[1]*jamb+into[1]*face] as const,along=shut?line:into,off=shut?[-into[0],-into[1]]:line,W=len-2*jamb,H=2.03,parts:T.Object3D[]=[];
+  const piece=(lo:number,hi:number,at:number,h:number,t:number,mat:T.Material,d=0)=>{const u=(lo+hi)/2,o=passable(box(floor,hinge[0]+along[0]*u+off[0]*(.0225+d),y+at,hinge[1]+along[1]*u+off[1]*(.0225+d),hi-lo,h,t,mat));
+   o.rotation.y=-Math.atan2(along[1],along[0]);o.userData.base=y+at;o.userData.height=h;cutWalls.push(o);parts.push(o);return o;};
+  if(glazed){piece(0,W,.01,H,.012,glass);for(const [lo,hi] of [[0,.05],[W-.05,W],[W/2-.0125,W/2+.0125]])piece(lo,hi,.01,H,.045,m.dark);for(const [at,h] of [[.01,.07],[H-.04,.05],...[.25,.5,.75].map(k=>[k*H,.025])])piece(0,W,at,h,.045,m.dark);}
+  else{piece(0,W,.01,H,.045,m.spruce).name='spruce-door';if(realistic)for(let k=1;k<9;k++)piece(0,W,.01+H*k/9,.004,.047,boardSeam);}
+  for(const d of [-.045,.045])piece(W-.17,W-.05,1.03,.022,.022,m.switch,d).name='room-door-lever';
+  hang.door(floor===basement?cellarDoors:floor,key,{what,drawnOpen:!shut,leaves:[{parts,hinge,turn:shut?turning(line,into):turning(into,line)}]});};
+ // The spruce frame round such a door, cut with the walls in floor views, and the wall over it, whose top is `top`.
+ const roomDoorway=(floor:T.Group,[a,b]:[[number,number],[number,number]],y:number,top:number,framed=true)=>{
+  const [ax,az]=p(...a),[bx,bz]=p(...b),len=Math.hypot(bx-ax,bz-az),k=.04/len,at=(t:number):[number,number]=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+  passable(wall(floor,...a,...b,top-y-2.05,y+2.05));
+  if(framed){for(const [lo,hi,yy,h] of [[-k,k,0,2.05],[1-k,1+k,0,2.05],[-2*k,1+2*k,2.05,.08]]){const o=wall(floor,...at(lo),...at(hi),h,y+yy,m.spruce);o.scale.z=.25;o.name='room-door-frame';if(yy)passable(o);}}};
  // Kitchen to hall: black steel glazed door, open against the Flur wall (CA9A8382).
  // Link to hall: a black steel glazed door hinged on the passage's south jamb, standing open into the hall (8D147C45).
  indoor(ground,'door-passage','hall door',[{build:()=>{glazedLeaf(808,647,843,647,2.25).name='hall-passage-door';},at:[808,647],from:[1,0],to:[0,-1]}],true);
@@ -360,6 +378,14 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
   // batching keeps it; the viewer hides it.
   const post=new T.Group();post.name='guest-middle-post';post.userData.studioPost=true;post.userData.addedBy='guestOpen';ground.add(post);
   const [px,pz]=p(287,950.5),column=add(cylinderGeo,m.dark,post);column.scale.set(.07,2.67,.07);column.position.set(px,.12+1.335,pz);column.name='guest-middle-post-column';column.userData.base=.12;column.userData.height=2.67;cutWalls.push(column);}
+ // From the guest hall to the yoga room, opening into the hall, as on the ground plan (the owner's photograph from the hall
+ // shows its spruce frame). Between the yoga and wellness rooms the plan has a sliding door on the yoga room's side of the
+ // middle wall, and it goes with that wall.
+ {const way:[[number,number],[number,number]]=[[193.6,935],[198,894]];roomDoorway(ground,way,.12,2.79);roomDoor(ground,'door-yoga-hall','yoga room’s hall door',way,-1,.14);
+  const middle=new T.Group();middle.name='guest-middle-door';middle.userData.studioWall=true;middle.userData.replacedBy='guestOpen';ground.add(middle);const [ax,az]=p(236,945),[bx,bz]=p(338,956),len=Math.hypot(bx-ax,bz-az),x=(bx-ax)/len,z=(bz-az)/len,W=1.12;passable(wall(middle,194,940.4,236,945,.62,.12+2.05));
+  const parts:T.Object3D[]=[],piece=(lo:number,hi:number,y:number,h:number,t:number,mat:T.Material,d=0)=>{const u=(lo+hi)/2,off=.125+d,o=passable(box(middle,ax+x*u+z*off,y,az+z*u-x*off,hi-lo,h,t,mat));o.rotation.y=-Math.atan2(z,x);o.userData.base=y;o.userData.height=h;cutWalls.push(o);parts.push(o);return o;};
+  piece(.02,W+.02,.14,2.06,.04,m.spruce).name='spruce-door';if(realistic)for(let k=1;k<9;k++)piece(.02,W+.02,.14+2.06*k/9,.004,.042,boardSeam);piece(.07,.095,1.02,.3,.02,m.switch,.03);
+  hang.door(middle,'door-yoga-wellness',{what:'sliding door to the wellness room',drawnOpen:true,leaves:[{parts,slide:[-x*(W-.02),0,-z*(W-.02)]}],seconds:1.3});}
  // Guest WC door on its east wall, open against the WC's north wall.
  indoor(ground,'door-guest-wc','guest WC’s door',[{build:()=>{panel(191,945,156,947.5,.16,2.05,.045,m.wood).name='guest-wc-door';},at:[191,945],from:[-35,2.5],to:[-2,35]}],true);
  // The sauna's glass front opens onto the wellness room beside a black steel column (10064ED8).
@@ -380,7 +406,7 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  // Open stairwell in the slab, rather than an opaque dark patch.
  const slabShape=new T.Shape([[westKnee-3,183],[eastKnee+3,183],[eastKnee+3,875],[westKnee-3,875]].map(([x,z])=>{const a=p(x,z);return new T.Vector2(a[0],-a[1])}));
  const voidPath=new T.Path([[958,458],[1000,458],[1000,466],[1096,466],[1096,668],[958,668]].map(([x,z])=>{const a=p(x,z);return new T.Vector2(a[0],-a[1])}));slabShape.holes.push(voidPath);const slabGeo=new T.ExtrudeGeometry(slabShape,{depth:.15,bevelEnabled:false});slabGeo.rotateX(-Math.PI/2);const slab=add(slabGeo,m.floor,upper);slab.position.y=2.92;slab.name='main-floor-with-atrium';
- const upperWalls=[[westKnee,407,966,407],[1064,196,1064,279],[1000,282,1128,282],[1000,282,1000,345],[1000,379,1000,407],[1128,282,1128,345],[1128,379,1128,407],[1064,341,1064,407],[1000,407,1128,407],[westKnee,668,1100,668],[1150,668,eastKnee,668],[1042,669,1042,824],[1042,860,1042,875],[925,674,925,721],[925,721,938,721],[974,674,974,721],[1164,409,eastKnee,409],[1164,409,1164,425],[1164,449,1164,487],[1164,487,eastKnee,487]];
+ const upperWalls=[[westKnee,407,964,407],[1064,196,1064,279],[1000,282,1128,282],[1000,282,1000,345],[1000,379,1000,407],[1128,282,1128,345],[1128,379,1128,407],[1064,341,1064,407],[992,407,1136,407],[westKnee,668,1100,668],[1132,668,eastKnee,668],[1042,669,1042,824],[1042,860,1042,875],[925,674,925,721],[925,721,938,721],[974,674,974,721],[1164,409,eastKnee,409],[1164,409,1164,425],[1164,449,1164,487],[1164,487,eastKnee,487]];
  const partitions:{walls:number[][];floor:number;roof:'main'|'guest'}[]=[{walls:upperWalls,floor:3.07,roof:'main'}];
  // Full double-height Luftraum from the upper plan, with galleries on both sides.
  for(const rail of [[958,458,958,668],[1000,466,1096,466],[1096,466,1096,668]])galleryRail(upper,...rail as [number,number,number,number]);
@@ -458,7 +484,14 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
   piece(from,along?x2:z2,BASEMENT_WALL,-2.3);
  }
  // Doors from the Diele into Abstell, HWR, wine room and hobby room; Abstell and HWR are separate rooms.
- for(const a of [[983,199,983,287],[1065,199,1065,322],[841,344,984,344],[984,344,984,456],[1065,352,1065,407],[1065,439,1065,497],[1065,524,1065,669],[1065,387,1220,387],[1065,462,1220,462],[841,460,995,460],[914,463,914,630],[841,669,1011,669],[1051,669,1220,669]])wall(basement,...a as [number,number,number,number],BASEMENT_WALL,-2.3);
+ for(const a of [[983,199,983,287],[1065,199,1065,322],[841,344,984,344],[984,318,984,415],[984,447,984,456],[1065,352,1065,407],[1065,439,1065,497],[1065,524,1065,669],[1065,387,1220,387],[1065,462,1220,462],[841,460,1023,460],[1054,460,1065,460],[914,463,914,630],[841,669,1011,669],[1051,669,1220,669]])wall(basement,...a as [number,number,number,number],BASEMENT_WALL,-2.3);
+ // Their doors, as on the basement plan: spruce in spruce frames off the hallway, and to the laundry a black steel glazed leaf
+ // that stands open (owner photographs from the Diele, the boiler room and the laundry). The store room's door opens on the
+ // plan's other jamb, clear of the cabinets.
+ for(const [key,what,way,side,glazed] of [
+  ['door-cellar-hall','cellar hallway’s door',[[1054,460],[1023,460]],1],['door-boiler','boiler room door',[[983.5,318],[983.5,287]],-1],['door-storage','storage room door',[[984,447],[984,415]],1],
+  ['door-cellar','cellar room’s door',[[1065,322],[1065,352]],-1],['door-store','small store room’s door',[[1065,439],[1065,407]],1],['door-laundry','laundry door',[[1065,497],[1065,524]],-1,true],
+ ] as [HouseDoor,string,[[number,number],[number,number]],1|-1,boolean?][]){roomDoorway(basement,way,-2.3,-2.3+BASEMENT_WALL,!glazed);roomDoor(basement,key,what,way,side,-2.3,{shut:!glazed,glazed});}
  // The wine cellar's door off the Diele (owner photograph, December 2026): a black steel leaf glazed in two columns of
  // five panes, the top row tallest, filling the opening in the cellar's east wall under a plaster head; a black lock
  // case over the north pane of the middle row.
@@ -761,6 +794,14 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
   for(const [x1,z1,x2,z2] of walls)partition(unders[roof],floor,p(x1,z1),p(x2,z2));
   for(const [a,b] of doorways(walls)){passable(partition(unders[roof],floor,a,b,2.05));if(realistic)doorFrame(floor,a,b);}
  }
+ // The upper rooms' doors, as the owner's photographs show them (the gallery WC's and the second children's room's as on the
+ // upper plan). The guest bedroom's door stands deep in its frame, clear of the shower room's door beside it.
+ for(const [key,what,way,side,face] of [
+  ['door-kid-west','first children’s room’s door',[[992,407],[964,407]],1],['door-kid-east','second children’s room’s door',[[1136,407],[1164,409]],-1],
+  ['door-bath-west','first children’s bathroom door',[[1000,379],[1000,345]],1],['door-bath-east','second children’s bathroom door',[[1128,379],[1128,345]],-1],
+  ['door-gallery-wc','gallery WC’s door',[[1164,449],[1164,425]],-1],['door-master','master bedroom door',[[1132,668],[1100,668]],-1],['door-master-bath','master bathroom door',[[1042,860],[1042,824]],-1],
+  ['door-guest-study','guest study door',[[292,789],[324,793]],-1],['door-guest-bedroom','guest bedroom door',[[277.5,943.4],[309.6,946.4]],1,0],['door-guest-bath','guest bathroom door',[[271.7,971.1],[268.8,1001.7]],-1],
+ ] as [HouseDoor,string,[[number,number],[number,number]],1|-1,number?][])roomDoor(upperSwaps,key,what,way,side,3.07,{face});
  // The low corner under the guest roof between the stair's foot and the end of the gallery rail is walled off up to the
  // roof (owner): plastered walls from the hall ceiling, along the stair's foot and the rail's line.
  for(const [x1,z1,x2,z2] of [[193,934,198,884],[198,884,133,884]])partition(guestUnder,2.85,p(x1,z1),p(x2,z2));
@@ -911,7 +952,7 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  // The upper-floor view is a section: roofs, gables and roof windows stay, cut at the same height as the walls,
  // so the envelope rises from the ground-floor cladding in both wings.
  const sectionCut=new T.Plane(new T.Vector3(0,-1,0),4.12),roofMaterials=new Set<T.Material>();
- roofs.traverse(o=>{if(o instanceof T.Mesh)for(const mat of [o.material].flat())roofMaterials.add(mat);});roofMaterials.add(m.upperPlaster);roofMaterials.add(m.spruce);for(const mat of fittingMaterials)roofMaterials.add(mat);
+ roofs.traverse(o=>{if(o instanceof T.Mesh)for(const mat of [o.material].flat())roofMaterials.add(mat);});roofMaterials.add(m.upperPlaster);roofMaterials.add(m.spruce);roofMaterials.add(boardSeam);for(const mat of fittingMaterials)roofMaterials.add(mat);
  // The WebGPU renderer ignores a material's clipping planes: there the same materials mask out what lies above the cut,
  // at a height that is out of reach except on the upper floor. One uniform, so no shader changes with the floor.
  let cutHeight:{value:number}|undefined;

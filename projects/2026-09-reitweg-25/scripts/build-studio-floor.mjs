@@ -9,7 +9,7 @@ const {toStudio,STUDIO_BOUNDS:[x0,z0,x1,z1]}=await import('../tmp/studio-floor/s
 const model=buildHouseModel(false);model.setLevel('ground');model.root.updateMatrixWorld(true);
 const ground=model.root.getObjectByName('ground-floor');
 // Kept out of the plan: furniture the studio clears, and everything on the courtyard side of the east wall.
-const skip=/^(garage|courtyard|loggia|lift-slide-leaf$)/;
+const skip=/^(garage|courtyard|loggia|guest-middle-door$|lift-slide-leaf$)/;
 const fixedNames={'guest-ground-turning-stair':'Stair','guest-corner-sauna':'Sauna','guest-shower':'Shower','guest-wc-toilet':'WC','guest-wc-trough':'Basin','wellness-fireplace':'Fireplace','wellness-steel-column':'Column','lift-slide-fixed':'Garden door'};
 const hull=pts=>{pts=[...pts].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];
  for(const p of pts){while(lo.length>1&&cr(lo.at(-2),lo.at(-1),p)<=0)lo.pop();lo.push(p);}

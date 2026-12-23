@@ -18,7 +18,7 @@ const courtyardDoor:Point[]=[[-6.6,7.4],[-6.58,4.4],[-6.58,3.3],[-6.2,2.75]];
 const courtyardToHall:Point[]=[...courtyardDoor,[-5.6,2.75],[-3.6,2.75],[-1.3,2.75]];
 const hallToStove:Point[]=[[-1.3,2.75],[-1.3,-1.4],[-1.35,-2.9],[-2.7,-3.6],[-2.7,-5.33]];
 const stairFoot:Point=[-2.35,2.4],stairHead:Point=[-2.35,-2.45],STAIR=.55;
-const galleryToBedroom:Point[]=[stairHead,[-1.9,-2.75],[1.55,-2.75],[1.55,3.3],[1.69,4.3],[2.25,5.2],[2.25,6]];
+const galleryToBedroom:Point[]=[stairHead,[-1.9,-2.75],[1.55,-2.75],[1.44,3.3],[1.44,4.9],[2.25,5.4],[2.25,6]];
 const back=(p:Point[])=>[...p].reverse();
 
 /** Five minutes each, starting and ending where Sims Mode first shows them, on the courtyard lawn. */
