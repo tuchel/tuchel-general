@@ -78,6 +78,8 @@ import {viewpoints,type Level,type Region,type Viewpoint} from './site-data';
 export type PartDot={key:MovingPart['moving']['key'];label:string;x:number;y:number;seen:boolean};
 /** A part's hint shows once a metre there is this many pixels long. */
 const DOT_SCALE=20;
+/** Seconds to step out of the way of a part that opens. */
+const STEP_ASIDE=.8;
 
 export type ViewerOptions={
  quality:Quality;
@@ -603,14 +605,21 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    if(!open||!rig.eyeLevel||!p.moving.aside)continue;
    // Whoever stands where it opens steps aside.
    const at=p.group.worldToLocal(eye.clone()),to=at.y>0&&at.y<2.4?p.moving.aside(at.x,at.z):undefined;
-   if(to)p.step={from:eye.clone(),by:p.group.localToWorld(new T.Vector3(to[0],at.y,to[1])).sub(eye)};
+   if(!to)continue;
+   // The eye turns with the step, so that the part stays in view.
+   const end=p.group.localToWorld(new T.Vector3(to[0],at.y,to[1])),aim=p.group.localToWorld(new T.Vector3(...p.moving.dot[1])).sub(end).normalize(),now=rig.lens.getWorldDirection(new T.Vector3());
+   const around=Math.atan2(aim.x,aim.z)-Math.atan2(now.x,now.z);
+   p.step={by:end.sub(eye),turn:[-Math.atan2(Math.sin(around),Math.cos(around)),Math.asin(now.y)-Math.asin(aim.y)],done:0};
   }
   live?.invalidate();changed();
  };
- const movePartsOn=(dt:number,now:number)=>{
+ const movePartsOn=(dt:number,time:number)=>{
   const arrived=parts.step(dt,renovations);
-  for(const p of parts.parts)if(p.step){const s=smooth(p.t,0,.3);rig.lens.position.copy(p.step.from).addScaledVector(p.step.by,s);rig.lens.updateMatrixWorld();if(s===1)p.step=undefined;}
-  if(now-shadowAt>60||arrived){shadowAt=now;renderer.shadowMap.needsUpdate=true;}
+  for(const {step:s} of parts.parts)if(s&&s.done<1){
+   const was=smooth(s.done,0,1);s.done=Math.min(1,s.done+dt/STEP_ASIDE);const now=smooth(s.done,0,1);
+   rig.lens.position.addScaledVector(s.by,now-was);rig.lookBy(s.turn[0]*(now-was),s.turn[1]*(now-was));rig.lens.updateMatrixWorld();
+  }
+  if(time-shadowAt>60||arrived){shadowAt=time;renderer.shadowMap.needsUpdate=true;}
   if(arrived){parts.rest(renovations);batches.sync(model.stateOf(level,renovations));winterPool();renovationsMoved();changed();}else redraw();
  };
  const sightAt=(x:number,y:number)=>{const rect=canvas.getBoundingClientRect(),ray=new T.Raycaster();ray.setFromCamera(new T.Vector2((x-rect.left)/rect.width*2-1,-(y-rect.top)/rect.height*2+1),rig.camera);return ray.ray;};
