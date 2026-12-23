@@ -167,6 +167,15 @@ body:has(.house-model-page){overscroll-behavior:none}
 /* Where the panel, at its widest, would reach the centred dock, it sits above the dock instead. */
 @media(min-width:768px) and (max-width:1210px){.model-status{bottom:80px}}
 .model-scene-status{position:absolute;z-index:2;right:max(14px,env(safe-area-inset-right));top:calc(72px + env(safe-area-inset-top));font-size:12px;padding:6px 12px;background:var(--model-card);border-radius:20px;pointer-events:none}
+.model-part-dots{position:absolute;z-index:1;inset:0;overflow:hidden;pointer-events:none}
+.model-part-dots>button{position:absolute;left:-22px;top:-22px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;pointer-events:auto;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.model-part-dots i{position:relative;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--model-accent);box-shadow:0 1px 5px #0007;box-sizing:border-box;animation:model-part-dot .3s ease-out;transition:transform .16s}
+.model-part-dots i::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:2px solid #fff;animation:model-part-ring 2.6s ease-out infinite}
+.model-part-dots>button:hover i{transform:scale(1.35)}
+.model-part-dots>button:focus-visible{outline:2px solid var(--model-accent);outline-offset:-6px}
+@keyframes model-part-dot{from{opacity:0;transform:scale(.2)}}
+@keyframes model-part-ring{0%{opacity:.9;transform:scale(1)}60%,100%{opacity:0;transform:scale(2.5)}}
+@media (prefers-reduced-motion:reduce){.model-part-dots i,.model-part-dots i::after{animation:none}.model-part-dots i::after{opacity:0}}
 .model-walk-marker-layer{position:absolute;z-index:1;inset:0;overflow:hidden;pointer-events:none}
 .model-walk-marker{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto}
 .model-walk-marker::before{content:'';position:absolute;left:-32px;top:-32px;width:64px;height:64px;border-radius:50%}

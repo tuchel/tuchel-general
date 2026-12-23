@@ -62,6 +62,7 @@ import {christmasTree} from './christmas-tree';
 import {buildPoolCover} from './pool-cover';
 import {createWalker,type WalkInput} from './walk';
 import {createSpotFinder,type WalkSpot} from './walk-spot';
+import {changedKeys,movingParts,smooth,type MovingPart} from './moving-parts';
 import {forWebGPU,lacking,smoothMotion,tierFor,type Quality} from './device-tier';
 import {createPerfReadout} from './perf-readout';
 import {neighborHouses,neighborVillage} from './neighbors';
@@ -72,6 +73,11 @@ import type {Where} from './mini-map';
 import {endStaleTouches} from './touches';
 import {HDR,hdrWanted} from './hdr';
 import {viewpoints,type Level,type Region,type Viewpoint} from './site-data';
+
+/** A hint on a part that moves when tapped: where it stands on the page. */
+export type PartDot={key:MovingPart['moving']['key'];label:string;x:number;y:number;seen:boolean};
+/** A part's hint shows once a metre there is this many pixels long. */
+const DOT_SCALE=20;
 
 export type ViewerOptions={
  quality:Quality;
@@ -96,6 +102,8 @@ export type ViewerOptions={
  cars?:Promise<CarModels|undefined>;
  /** A click or tap in an overview found a place to stand (walk-spot.ts), or the last one no longer applies. */
  onSpot?:(spot:WalkSpot|undefined)=>void;
+ /** A part of the house that moves was tapped (moving-parts.ts): its key in the renovation state should flip. */
+ onTouch?:(key:MovingPart['moving']['key'])=>void;
  onMaterials?:(status:'loading'|'ready')=>void;
  /** iPhone Safari paints its status bar solid: the mean colour of the drawn row `edge.row()` CSS pixels from the canvas
   * top, as a CSS colour, at most every 300 ms after a new frame, so the bar can take the colour of the view below it.
@@ -403,7 +411,9 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   return moved;};
  // The wall shaded the floor in the sky and room bakes too, so they are baked again.
  const renovationsMoved=()=>{renderer.shadowMap.needsUpdate=true;bake?.request();bounce?.request();probes?.request();live?.invalidate();};
+ const parts=movingParts(model.root);
  const applyState=()=>{
+  parts.rest(renovations);
   model.setLevel(level,renovations);studioWallShown();batches.sync(model.stateOf(level,renovations));winterPool();
   snow.cover(snowCovers(renovations));
   {const covers=snowCovers(renovations);drifts?.build((x,z)=>!model.footprints.indoors(x,z)&&!(renovations.kitchen&&insideEntrancePolygon(x,z,winterGardenOutline))&&!underCover(covers,x,.5,z));}
@@ -579,10 +589,59 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  };
  const focus=(x:number,z:number,y:number,span:number)=>{showSpot(undefined);leaveEyeLevel();rig.frame({target:new T.Vector3(x,y,z),direction:new T.Vector3(-8,12,10),span,exterior:false});changed();};
 
+ // The parts that move when tapped (moving-parts.ts). While one does, its resting copies stay out of sight.
+ const meshShown=(o:T.Object3D|null)=>{for(;o;o=o.parent)if(!o.visible)return false;return true;};
+ let shadowAt=0;
+ const setParts=(moved:MovingPart[],next:RenovationState)=>{
+  const before=new Set(batches.meshes.filter(meshShown));renovations={...next};
+  model.setRenovations(renovations);studioWallShown();batches.sync(model.stateOf(level,renovations));winterPool();
+  for(const b of batches.meshes)if(b.visible&&!before.has(b)&&meshShown(b))b.visible=false;
+  const eye=rig.lens.position;
+  for(const p of moved){
+   p.group.updateWorldMatrix(true,false);
+   const open=!!renovations[p.moving.key];parts.start(p,open);p.step=undefined;
+   if(!open||!rig.eyeLevel||!p.moving.aside)continue;
+   // Whoever stands where it opens steps aside.
+   const at=p.group.worldToLocal(eye.clone()),to=at.y>0&&at.y<2.4?p.moving.aside(at.x,at.z):undefined;
+   if(to)p.step={from:eye.clone(),by:p.group.localToWorld(new T.Vector3(to[0],at.y,to[1])).sub(eye)};
+  }
+  live?.invalidate();changed();
+ };
+ const movePartsOn=(dt:number,now:number)=>{
+  const arrived=parts.step(dt,renovations);
+  for(const p of parts.parts)if(p.step){const s=smooth(p.t,0,.3);rig.lens.position.copy(p.step.from).addScaledVector(p.step.by,s);rig.lens.updateMatrixWorld();if(s===1)p.step=undefined;}
+  if(now-shadowAt>60||arrived){shadowAt=now;renderer.shadowMap.needsUpdate=true;}
+  if(arrived){parts.rest(renovations);batches.sync(model.stateOf(level,renovations));winterPool();renovationsMoved();changed();}else redraw();
+ };
+ const sightAt=(x:number,y:number)=>{const rect=canvas.getBoundingClientRect(),ray=new T.Raycaster();ray.setFromCamera(new T.Vector2((x-rect.left)/rect.width*2-1,-(y-rect.top)/rect.height*2+1),rig.camera);return ray.ray;};
+ /** The moving part under a point of the page, if nothing solid stands before it. */
+ const partAt=(x:number,y:number)=>{
+  if(onProjection||!options.onTouch||!parts.parts.length)return undefined;
+  const line=sightAt(x,y),hit=parts.hit(line);return hit&&spots.clear(line,hit.distance-.03)?hit.part:undefined;
+ };
+ /** Where the hints' dots stand on the page. One shows where its part is in plain sight and large enough to tap. */
+ let onDots:((dots:PartDot[])=>void)|undefined,dotsAt=-Infinity;const dotSeen=new Map<MovingPart,boolean>(),dotPoint=new T.Vector3(),dotEye=new T.Vector3();
+ const moveDots=(now=performance.now())=>{
+  if(!onDots)return;
+  const camera=rig.camera,rect=canvas.getBoundingClientRect(),look=now-dotsAt>150;if(look)dotsAt=now;
+  onDots(parts.parts.map(p=>{
+   const open=p.active?p.t:renovations[p.moving.key]?1:0,[a,b]=p.moving.dot;
+   p.group.updateWorldMatrix(true,false);p.group.localToWorld(dotPoint.set(a[0]+(b[0]-a[0])*open,a[1]+(b[1]-a[1])*open,a[2]+(b[2]-a[2])*open));
+   const world=dotPoint.clone(),depth=dotEye.copy(world).applyMatrix4(camera.matrixWorldInverse).z;dotPoint.project(camera);
+   const metre=(camera instanceof T.PerspectiveCamera?camera.projectionMatrix.elements[5]/Math.max(.1,-depth):camera.projectionMatrix.elements[5])*rect.height/2;
+   let seen=!onProjection&&!p.active&&depth<-.3&&metre>DOT_SCALE&&Math.abs(dotPoint.x)<.97&&Math.abs(dotPoint.y)<.97&&parts.present(p);
+   if(seen&&look){const s=dotPoint,line=sightAt(rect.left+(s.x+1)/2*rect.width,rect.top+(1-s.y)/2*rect.height);dotSeen.set(p,spots.clear(line,world.distanceTo(line.origin)-.05));}
+   seen=seen&&!!dotSeen.get(p);
+   return {key:p.moving.key,label:p.moving.labels[renovations[p.moving.key]?1:0],x:rect.left+(dotPoint.x+1)/2*rect.width,y:rect.top+(1-dotPoint.y)/2*rect.height,seen};
+  }));
+ };
+
  // Eye-level look-around and pinch; overview input is OrbitControls'.
- const pointers=new Map<number,[number,number]>();let pinch=0,press:[number,number]=[0,0],several=false;
+ const pointers=new Map<number,[number,number]>();let pinch=0,press:[number,number]=[0,0],several=false,hoverAt=0;
  const down=(e:PointerEvent)=>{several=!e.isPrimary;press=[e.clientX,e.clientY];if(!rig.eyeLevel)return;pointers.set(e.pointerId,[e.clientX,e.clientY]);canvas.setPointerCapture(e.pointerId);if(pointers.size===2){const [a,b]=[...pointers.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);}};
  const move=(e:PointerEvent)=>{
+  // A mouse over a part that moves shows a hand.
+  if(e.pointerType==='mouse'&&!e.buttons&&performance.now()-hoverAt>80){hoverAt=performance.now();canvas.style.cursor=partAt(e.clientX,e.clientY)?'pointer':'';}
   if(!rig.eyeLevel||!pointers.has(e.pointerId))return;
   const last=pointers.get(e.pointerId)!;pointers.set(e.pointerId,[e.clientX,e.clientY]);
   if(pointers.size===2){const [a,b]=[...pointers.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch>0)rig.zoomBy(d/pinch);pinch=d;turned();return;}
@@ -590,9 +649,10 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  };
  const up=(e:PointerEvent)=>{
   pointers.delete(e.pointerId);pinch=0;
-  if(onProjection||e.type==='pointercancel'||rig.eyeLevel||several||e.button!==0||Math.hypot(e.clientX-press[0],e.clientY-press[1])>(e.pointerType==='touch'?10:5))return;
-  const rect=canvas.getBoundingClientRect(),ray=new T.Raycaster();
-  ray.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);
+  if(onProjection||e.type==='pointercancel'||several||e.button!==0||Math.hypot(e.clientX-press[0],e.clientY-press[1])>(e.pointerType==='touch'?10:5))return;
+  const part=partAt(e.clientX,e.clientY);if(part){options.onTouch?.(part.moving.key);return;}
+  if(rig.eyeLevel)return;
+  const ray=new T.Raycaster();ray.ray.copy(sightAt(e.clientX,e.clientY));ray.camera=rig.camera;
   const hit=ray.intersectObjects(pickables,false).find(h=>{for(let o:T.Object3D|null=h.object;o;o=o.parent)if(!o.visible)return false;return true;});
   const found=spots.pick(ray.ray,neighbors.visible?neighbors.children:[]),region=hit?.object.userData.region as Region|undefined;
   showSpot(found);
@@ -710,6 +770,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    sims.routines.figures.forEach((w,i)=>{w.root.visible=level!=='ground'||w.y<2;for(const m of sims!.figures[i].materials)m.envMapIntensity=(m.userData.envBase??1)*(.25+.75*w.open);});
    redraw();
   }
+  if(parts.active)movePartsOn(delta,now);
   if(settling){
    const to=snowNow(),step=Math.min(now-settledAt,500)/1000/SNOWFALL.ease;settledAt=now;snow.amount=Math.abs(to-snow.amount)<=step?to:snow.amount+Math.sign(to-snow.amount)*step;showSlabs();drifts?.show(snow.amount);
    if(snow.amount===to){settling=false;renderer.shadowMap.needsUpdate=true;}
@@ -824,7 +885,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   }else drawOverview(()=>timed('scene',()=>renderer.render(scene,rig.camera)));
   needsFrame=stale=false;
   reportHeading();reportWhere();
-  onProjection?.(rig.camera,canvas);moveSpot();
+  onProjection?.(rig.camera,canvas);moveSpot();moveDots(now);
   const programs=String(renderer.info.programs?.length??0);if(canvas.dataset.programs!==programs)canvas.dataset.programs=programs;
   if(!ready){
    ready=true;canvas.dataset.modelReady='true';options.onReady();drawn();
@@ -998,6 +1059,8 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  return {
   /** Reports where on the page the clicked spot is, now and as the view moves, and how steeply it is seen (0 level, 1 from
    * straight above). Returns a stop. */
+  /** Follows the hints on parts that move when tapped, frame by frame. */
+  trackDots:(moved:NonNullable<typeof onDots>)=>{onDots=moved;dotsAt=-Infinity;moveDots();return ()=>{if(onDots===moved)onDots=undefined;};},
   trackSpot:(moved:NonNullable<typeof onSpotMoved>)=>{onSpotMoved=moved;moveSpot();return ()=>{if(onSpotMoved===moved)onSpotMoved=undefined;};},
   clearSpot:()=>showSpot(undefined),
   /** The compass bearing of the view over the ground, in radians, 0 along +z. */
@@ -1066,7 +1129,10 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   },
   zoom:(factor:number)=>{rig.zoomBy(factor);changed();},
   setLevel:(l:Level)=>{steer?.forget();showSpot(undefined);leaveEyeLevel();const floorChanged=l!==level;level=l;if(floorChanged)applyState();if(floorChanged)controls.target.y=l==='basement'?-2:l==='upper'?3.1:1;rig.project();changed();},
-  setRenovations:(state:RenovationState)=>{if(state.oakDoorsOpen===renovations.oakDoorsOpen&&(Object.keys(renovations) as (keyof RenovationState)[]).every(k=>state[k]===renovations[k]))return;renovations={...state};showSpot(undefined);applyState();},
+  setRenovations:(state:RenovationState)=>{if(!changedKeys(renovations,state).length)return;
+   showSpot(undefined);const moved=reduced?undefined:parts.between(renovations,state);
+   if(moved?.length&&moved.every(p=>parts.present(p))){setParts(moved,state);return;}
+   renovations={...state};applyState();},
   // The trees and the snow follow the date (seasonTrees, relight); with the sun study off the trees stand in midsummer leaf.
   setWorld:(next:World)=>{
    if(!lighting||world===next)return;

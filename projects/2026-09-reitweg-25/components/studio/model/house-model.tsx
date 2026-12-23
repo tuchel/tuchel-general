@@ -1,6 +1,6 @@
 'use client';
 import {parkPlaces,type ParkPlace} from '@/lib/house-model/park-places';
-import {lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react';
+import {lazy,Suspense,useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowLeft,ArrowUpRight,Bird,Box,Layers,MapPin,Menu,Sun,X} from 'lucide-react';
 import {Dialog} from 'radix-ui';
 import {defaultWorld,scenes,type World} from '@/lib/house-model/scenes';
@@ -8,6 +8,7 @@ import {SceneControls,useBernried} from './scene-controls';
 import RenovationControls from './renovation-controls';
 import {WalkJoysticks} from './walk-joysticks';
 import {WalkMarker} from './walk-marker';
+import {PartDots} from './part-dots';
 import {RoomsPanel,LightPanel,MorePanel,floors,type ViewKey,type Weather} from './model-panels';
 import {renovations,offered,offeredState,shownOn,renovationState,type RenovationState,type RenovationId} from '@/lib/house-model/renovation-data';
 import {places,initialAir,type Place,type AirState} from '@/lib/house-model/experience-data';
@@ -103,6 +104,8 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false),[materials,setMaterials]=useState<'loading'|'ready'>('ready');
  // The preset that could not run here, when the model dropped to a lighter one.
  const [fellBack,setFellBack]=useState<Quality|false>(false);
+ // A part of the house that moves was tapped, or its dot.
+ const movePart=useCallback((key:keyof RenovationState)=>setChanges(c=>({...c,[key]:!c[key]})),[]);
  const [level,setLevel]=useState<Level>('exterior'),[view,setView]=useState<ViewKey|null>('alps'),levelRef=useRef<Level>('exterior');
  const fly=useRef(()=>{});
  useEffect(()=>{levelRef.current=level;},[level]);
@@ -202,6 +205,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
      edge:safariBars()?{row:()=>-(host.current?.getBoundingClientRect().top??0),colour:css=>{if(shown.current)barColour(css);}}:undefined,
      onWander:setWandered,onHeading:deg=>{if(compass.current)compass.current.style.transform=`rotate(${deg}deg)`;},
      onSpot:next=>{setSpot(next);if(next){setRegion(null);setPanel(null);}},
+     onTouch:movePart,
      onRequest:request=>{if(request==='exit'){fly.current();return;}const next=levelRef.current==='exterior'?'alps':'top';setView(next);setRegion(null);api.current?.view(next);},
      onWhere:at=>{where.current=at;drawMap.current?.();},
     });
@@ -382,6 +386,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
     {panel==='more'&&<MorePanel close={close} onStudio={ready&&!busy?()=>{setPanel(null);setRegion(null);openStudio();}:undefined} onCooling={ready&&!busy?()=>{setPanel(null);setRegion(null);setCooling(api.current);}:undefined} onInspect={ready&&!busy?()=>{setPanel(null);setRegion(null);setInspecting(api.current);}:undefined} quality={quality} detected={detected} computer={computer} onQuality={chooseQuality} smooth={smooth} onSmooth={quality==='extreme'&&computer?chooseSmooth:undefined} air={air} heavy={tiers[quality].photographic} sims={sims} onSims={setSims} map={map} onMap={chooseMap}
      onSave={limit=>{setPanel(null);void api.current?.saveImage(limit);}} onBreeze={on=>api.current?.breeze?.breeze(on)} onSound={on=>void api.current?.breeze?.sound(on)} onAbout={()=>{setPanel(null);setAbout(true);}}/>}
    </section>}
+   {ready&&!panel&&!comparing&&api.current&&<PartDots viewer={api.current} onTouch={movePart}/>}
    {spot&&ready&&!panel&&api.current&&<WalkMarker spot={spot} viewer={api.current} onWalk={walkHere}/>}
    {place&&touch&&ready&&!panel&&<WalkJoysticks onChange={(move,look)=>api.current?.joystick(move,look)}/>}
    {ready&&!busy&&(highlight||level!=='exterior')&&<button className="model-leave" onClick={leaveHighlight}><X size={17} aria-hidden/>{level!=='exterior'?'Close cutaway':'Back to your view'}</button>}
