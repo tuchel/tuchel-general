@@ -18,7 +18,7 @@ const courtyardDoor:Point[]=[[-6.6,7.4],[-6.58,4.4],[-6.58,3.3],[-6.2,2.75]];
 const courtyardToHall:Point[]=[...courtyardDoor,[-5.6,2.75],[-3.6,2.75],[-1.3,2.75]];
 const hallToStove:Point[]=[[-1.3,2.75],[-1.3,-1.4],[-1.35,-2.9],[-2.7,-3.6],[-2.7,-5.33]];
 const stairFoot:Point=[-2.35,2.4],stairHead:Point=[-2.35,-2.45],STAIR=.55;
-const galleryToBedroom:Point[]=[stairHead,[-1.9,-2.75],[1.55,-2.75],[1.44,3.3],[1.44,4.9],[2.25,5.4],[2.25,6]];
+const galleryToBedroom:Point[]=[stairHead,[-1.9,-2.75],[1.55,-2.75],[1.44,3.3],[1.44,4.9],[2.25,5.4],[2.1,6]];
 const back=(p:Point[])=>[...p].reverse();
 
 /** Five minutes each, starting and ending where Sims Mode first shows them, on the courtyard lawn. */
@@ -33,9 +33,9 @@ export const ROUTINES:{him:Step[];her:Step[]}={
   {path:[stairFoot,stairHead],pace:STAIR},
   {path:galleryToBedroom},
   {stay:'work',face:[1.2,6],seconds:14},
-  {stay:'sit',at:[1.42,6],face:[3.8,6],seconds:18},
-  {path:[[2.25,6],[2.4,8],[2.35,8.9]]},
-  {stay:'idle',face:[2.35,10],seconds:6},
+  {stay:'sit',at:[1.42,6],face:[3.8,6],seconds:30},
+  {path:[[2.1,6],[2.4,8],[2.35,8.9]]},
+  {stay:'idle',face:[2.35,10],seconds:8},
   // Down to the family room's fireplace.
   {path:[[2.35,8.9],[2.3,5.2],...back(galleryToBedroom).slice(2)]},
   {path:[stairHead,stairFoot],pace:STAIR},
@@ -43,24 +43,24 @@ export const ROUTINES:{him:Step[];her:Step[]}={
   {stay:'work',face:[-.06,9.3],seconds:11},
   // Out by the loggia door and round the pool, back to the courtyard.
   {path:[[-.06,8.5],[-.95,7.9],[-.95,5],[-5.4,5],[-5.5,5.8],[-6.7,5.8],[-6.6,7.4],[-7.6,15.3],[12.3,15.3],[12.6,22.8],[-7,22.8],[-8.6,17.5],[-11.2,10.1]]},
-  {stay:'idle',face:[-9,8],seconds:2},
+  {stay:'idle',face:[-9,8],seconds:5},
  ],
  him:[
   {stay:'idle',face:[-13,12],seconds:3},
   // A turn by the pool first.
   {path:[[-11.9,11.1],[-11.6,14.2],[-8.4,17.6],[-7.2,23.1],[4,23.1]]},
-  {stay:'idle',face:[4,18.8],seconds:6},
+  {stay:'idle',face:[4,18.8],seconds:12},
   // To the garage passage bench, through the link.
   {path:[[4,23.1],[12.4,23.1],[12.6,15],[-7.8,15],[-7.4,9.6],...courtyardDoor.slice(0,3),[-7.2,2.2],[-12,2.2],...passage,[-16.64,2.56]]},
-  {stay:'work',face:[-16.64,3.3],seconds:35},
+  {stay:'work',face:[-16.64,3.3],seconds:42},
   // Out of the front door to the gate for the post.
   {path:[[-16.64,2.56],...back(passage),[-14.16,1.75],[-14.16,.7],[-14.16,-1.05],[-25.1,-2.22],[-33.2,-5.4]]},
-  {stay:'idle',face:[-34.2,-5.45],seconds:8},
+  {stay:'idle',face:[-34.2,-5.45],seconds:14},
   // Back in for a coffee at the stove.
   {path:[[-33.2,-5.4],[-25.1,-2.22],[-14.16,-1.05],[-14.16,.7],[-14.16,2],[-12,2.2],[-7.2,2.2],...courtyardToHall.slice(3),...hallToStove.slice(1)]},
   {stay:'work',face:[-1.8,-5.33],seconds:25},
   // Out to the courtyard to read the post.
   {path:[...back(hallToStove),...back(courtyardToHall),[-8,9.2],[-11.9,11.1]]},
-  {stay:'idle',face:[-13,12],seconds:25},
+  {stay:'idle',face:[-13,12],seconds:35},
  ],
 };

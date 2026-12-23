@@ -16,19 +16,42 @@ plate). Colours and shapes are as modelled.
 # People (Sims Mode)
 
 `sims-him.glb` and `sims-her.glb` are two figures in Bavarian dress, built in Blender with MPFB from MakeHuman's base
-mesh (CC0), its system skins, eyes, eyebrows, eyelashes, teeth, hair and shoes (CC0) and the community clothes below.
-Skin and hair are recoloured, the clothes re-dressed in generated fabrics, and the braces, chest bar, trouser flap, horn
-buttons, hat cord, chamois tuft and dirndl apron are modelled for these figures. Compressed as the cars are (meshopt
-geometry, WebP textures at up to 1,024 px), with an in-place walk cycle and an idle loop.
+mesh (CC0), its system skins, eyes, eyelashes, his short hair and both pairs of shoes (CC0), and the community pieces
+below. Skin is recoloured and the clothes re-dressed in generated fabrics. Modelled for these figures: his braces, chest
+bar, trouser flap, horn buttons, hat cord, chamois tuft and beard strands; her blouse, bodice with its lacing, skirt,
+apron and bow, and her braided hair; the eyebrows of both. Compressed as the cars are (meshopt geometry, WebP textures at
+up to 1,024 px). Build scripts: `scripts/build-sims-people.py`, then `scripts/build-sims-people/`.
 
 - Shirt (`elvs_male_shirt_tie_tucked1`, tie removed) by Elvaerwyn, http://www.makehumancommunity.org/node/1799, CC BY.
 - Short trousers (`elvs_male_trouser_short_1`, chain removed) by Elvaerwyn, http://www.makehumancommunity.org/node/1801, CC BY.
 - Trilby (`elvs_male_trilby_hat`, re-felted in loden green) by Elvaerwyn, http://www.makehumancommunity.org/node/1413, CC BY.
-- Peasant blouse (`elvs_ruffle_sleeve_peasant_blouse_1`) by Elvaerwyn, http://www.makehumancommunity.org/node/1256, CC BY.
-- Bodice dress (`toigo_bodice_dress_with_lace_ruffle_skirt`, bodice only) by MargaretToigo, http://www.makehumancommunity.org/node/1706, CC0.
-- Long full skirt (`toigo_long_full_skirt`, shortened to midi) by MargaretToigo, http://www.makehumancommunity.org/node/1727, CC0.
 - Knee socks (`joepal_crude_high_socks`) by Joel Palmius, http://www.makehumancommunity.org/node/25, CC0.
-- Beard (`grinsegold_beard_sigmund_wip`) by grinsegold, http://www.makehumancommunity.org/node/877, CC0.
-- Hair bun (`rehmanpolanski_hair_bun_brown`) by RehmanPolanski, http://www.makehumancommunity.org/node/2477, CC0.
+- Beard (`grinsegold_beard_sigmund_wip`, under the modelled strands) by grinsegold, http://www.makehumancommunity.org/node/877, CC0.
 
 CC BY: Creative Commons Attribution; the MakeHuman community's asset pack list gives it as CC-BY, without a version.
+
+Their movements (walking, standing, looking about, working with the hands, sitting down, sitting, standing up and turning)
+are motion captures from Microsoft Rocketbox, https://github.com/microsoft/Microsoft-Rocketbox, fitted to the two
+figures, under this licence:
+
+> MIT License
+>
+> Copyright (c) 2020 Microsoft
+>
+> Permission is hereby granted, free of charge, to any person obtaining a copy
+> of this software and associated documentation files (the "Software"), to deal
+> in the Software without restriction, including without limitation the rights
+> to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+> copies of the Software, and to permit persons to whom the Software is
+> furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all
+> copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+> IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+> FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+> LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+> SOFTWARE.
