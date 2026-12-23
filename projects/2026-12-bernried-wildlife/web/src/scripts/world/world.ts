@@ -111,7 +111,7 @@ function line(places: Row[], list: Animal[], f: number) {
 }
 
 /* ------------------------------------------------------------------ build */
-const HEIGHTS: Record<string, number> = { sky: 2.5, reeds: 1.35, shallows: 1.45, open: 1.15, deep: 1.2 };
+const HEIGHTS: Record<string, number> = { reeds: 1.35, open: 1.15, deep: 1.2 };
 let waterY = 0, skyEnd = 0;
 
 type Box4 = [x: number, y: number, w: number, h: number];
@@ -130,15 +130,17 @@ let spots: { perches: Perch[]; stems: Perch[]; high: number; row: Record<string,
 /** The landscape. Its shape is made for the busiest month, so that it can stay where it is while the seasons change. */
 function scenery() {
   cancel(); document.querySelectorAll('[data-made]').forEach((x) => x.remove()); actors = []; sheets = []; old.clear();
-  W = world.clientWidth; U = Math.max(560, Math.min(innerHeight, 1100)); small = W < 700; dpr = Math.min(devicePixelRatio || 1, small ? 2 : 1.5);
+  W = world.clientWidth; U = Math.max(560, Math.min(innerHeight, 1100)); small = W < 700; dpr = Math.min(devicePixelRatio || 1, small ? 1.6 : 1.5);
   world.style.setProperty('--u', U + 'px'); spots = { perches: [], stems: [], high: 0, row: { floor: [], meadow: [], surface: [], reeds: [] }, on: {} };
-  const need = (z: string, pose: string | undefined, f: number) => Math.max(...MONTHS.map((_, m) => atHome(m + 1, z, pose).reduce((t, a) => t + box(a, f)[0], 0))) / (W * 0.93);
-  const nFloor = Math.max(2, Math.ceil(need('floor', 'stand', small ? 1.02 : 1.1))), nMeadow = Math.max(small ? 3 : 2, Math.ceil(need('meadow', 'stand', small ? 1.02 : 1.1))), nLake = Math.max(4, Math.ceil(need('surface', undefined, small ? 1.12 : 1.05)));
-  const nTree = Math.max(3, Math.min(small ? 16 : 9, Math.ceil(need('canopy', undefined, small ? 1.02 : 1.05) * (small ? 1.6 : 1.7))));
-  const stepLand = small ? 0.27 : 0.3, stepLake = small ? 0.2 : 0.235, startF = small ? 0.62 : 0.56, startM = small ? 0.66 : 0.62;
-  const tall: Record<string, number> = { canopy: (small ? 0.72 : 0.7) + nTree * (small ? 0.23 : 0.29), floor: startF + nFloor * stepLand, meadow: startM + nMeadow * stepLand, surface: (small ? 0.62 : 0.5) + nLake * stepLake };
+  // how much of a row the animals may fill: a few at a time are company, a hundred are a crowd
+  const share = 0.6;
+  const need = (z: string, pose: string | undefined, f: number, fill = share) => Math.max(...MONTHS.map((_, m) => atHome(m + 1, z, pose).reduce((t, a) => t + box(a, f)[0], 0))) / (W * fill);
+  const nFloor = Math.max(2, Math.ceil(need('floor', 'stand', small ? 1.02 : 1.1))), nMeadow = Math.max(small ? 3 : 2, Math.ceil(need('meadow', 'stand', small ? 1.02 : 1.1))), nLake = Math.max(4, Math.ceil(need('surface', undefined, small ? 1.12 : 1.05, 0.85)));
+  const nTree = Math.max(3, Math.min(small ? 24 : 12, Math.ceil(need('canopy', undefined, small ? 1.02 : 1.05, small ? 0.42 : 0.44))));
+  const stepLand = small ? 0.33 : 0.34, stepLake = small ? 0.2 : 0.235, startF = small ? 0.62 : 0.56, startM = small ? 0.66 : 0.62;
+  const tall: Record<string, number> = { canopy: (small ? 0.72 : 0.7) + nTree * (small ? 0.25 : 0.3), floor: startF + nFloor * stepLand, meadow: startM + nMeadow * stepLand, surface: (small ? 0.86 : 0.5) + nLake * stepLake };
   // the reeds are as deep as their crowd needs
-  const nReeds = Math.max(...MONTHS.map((_, m) => atHome(m + 1, 'reeds').length)); tall.reeds = Math.max(HEIGHTS.reeds, 0.45 + (nReeds * (small ? 15500 : 17500)) / (W * U));
+  const nReeds = Math.max(...MONTHS.map((_, m) => atHome(m + 1, 'reeds').length)); tall.shallows = small ? 2 : 1.6; tall.sky = small ? 2.9 : 2.6; tall.reeds = Math.max(HEIGHTS.reeds, 0.45 + (nReeds * (small ? 21000 : 32000)) / (W * U));
   for (const [k, z] of Object.entries(zones)) if (k !== 'bottom') z.style.setProperty('--h', String(tall[k] ?? HEIGHTS[k]));
   const H = (k: string) => zones[k].offsetHeight;
   for (const k of ['sky', 'canopy', 'reeds', 'shallows', 'open', 'deep']) spots.on[k] = stage(k, k, zones[k]);
@@ -172,11 +174,11 @@ function scenery() {
     };
     sheet(z, U * 0.3, h + U * 0.35, 0, (c, w, hh) => { const g = c.createLinearGradient(0, 0, 0, hh); g.addColorStop(0, PAPER); g.addColorStop(0.35, mix(P.waterLight, PAPER, 0.3)); g.addColorStop(0.8, P.waterLight); g.addColorStop(1, PAPER); const f = ridge(rng(8), U * 0.02, U * 0.05, w); fillBelow(c, f, w, hh, g); bank(c, w, h * 0.62, 21, 1.1, 0.5); });
     sheet(z, h * 0.26, h * 0.76, 2, (c, w, hh) => { spots.stems = bank(c, w, hh, 22, 1.25, 0.12); drips(c, w, hh, U, 5); });
-    for (let i = 0; i < (small ? 4 : 2); i++) { const y = h * (small ? 0.56 + i * 0.14 : 0.76 + i * 0.2); spots.row.reeds.push({ st: { ...spots.on.reeds, id: 'bank' + i }, ground: () => y, z: 4 + i }); }
+    for (let i = 0; i < (small ? 4 : 2); i++) { const y = h * (small ? 0.31 + i * 0.21 : 0.52 + i * 0.42); spots.row.reeds.push({ st: { ...spots.on.reeds, id: 'bank' + i }, ground: () => y, z: 4 + i }); }
     sheet(z, h * 0.5, h * 0.56, 8, (c, w, hh) => { reeds(c, w, hh, P, U * 0.82, 23, small ? 0.85 : 0.75, 0, small ? 0.36 : 0.42); drips(c, w, hh, U, 6); }); }
 
   /* the lake as a stage set: strips of water, ducks riding between them */
-  { const z = zones.surface, h = H('surface'), n = nLake, start = U * (small ? 0.52 : 0.4), step = (h - start) / (n + 1);
+  { const z = zones.surface, h = H('surface'), n = nLake, start = U * (small ? 0.76 : 0.4), step = (h - start) / (n + 1);
     for (let i = 0; i <= n; i++) {
       const last = i === n, crest = small ? 26 : 38, hh = last ? U * 0.34 : step + crest + 8, el = row(z, start + step * (i + 1) - step * 0.42, hh, 2 + i);
       const st = stage('wave' + i, 'surface', el, `rock ${i % 2 ? 8.5 : 7}s ease-in-out infinite ${i % 2 ? 'alternate-reverse' : 'alternate'}`);

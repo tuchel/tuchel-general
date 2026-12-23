@@ -99,7 +99,7 @@ const text: Record<Z, string> = {
   .an { position: absolute; z-index: 2; left: 0; top: 0; display: block; pointer-events: auto; -webkit-tap-highlight-color: transparent; contain: layout style; }
   /* names, written beside the animals */
   .names { position: absolute; z-index: 2; left: 0; width: 100%; height: 0; pointer-events: none; }
-  .names em { position: absolute; top: 0; left: 0; width: max-content; max-width: 150px; font: 400 21px/0.92 var(--hand); text-align: center; text-wrap: balance; pointer-events: none; -webkit-text-stroke: 0.35px currentColor; text-shadow: 0 0 3px var(--glow), 0 0 5px var(--glow), 0 0 8px var(--glow); --glow: rgb(248 242 229 / 0.75); }
+  .names em { position: absolute; top: 0; left: 0; min-width: min-content; width: max-content; max-width: 150px; font: 400 21px/0.92 var(--hand); text-align: center; text-wrap: balance; pointer-events: none; -webkit-text-stroke: 0.35px currentColor; text-shadow: 0 0 3px var(--glow), 0 0 5px var(--glow), 0 0 8px var(--glow); --glow: rgb(248 242 229 / 0.75); }
   .names:is([data-z='shallows'], [data-z='open'], [data-z='deep']) { color: var(--paper); --de: #f6dfa6; }
   .names[data-z='shallows'] em { --glow: rgb(25 84 104 / 0.75); }
   .names:is([data-z='open'], [data-z='deep']) em { --glow: rgb(38 54 95 / 0.5); }
