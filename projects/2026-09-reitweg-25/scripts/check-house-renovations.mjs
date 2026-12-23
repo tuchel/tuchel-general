@@ -38,7 +38,7 @@ for(const id of ['wideGlass','terrace','courtyard','front','solar','catslide'])a
 // (Oak Corner, the full gable); a version strip swaps them; switching it off clears every version and the Oak doors.
 {const {changeMenu,rowOn,rowToggled,rowPicked,rowVersion,rowsOn,toggled}=await import('../tmp/renovation-check/renovation-data.mjs');
  const rows=changeMenu.flatMap(p=>p.rows),ids=rows.flatMap(r=>r.versions?r.versions.map(v=>v.id):[r.id]);
- assert.deepEqual([...ids].sort(),offered.map(r=>r.id).sort(),'every offered change is in the menu once');
+ assert.deepEqual([...ids].sort(),offered.map(r=>r.id).filter(id=>id!=='guestOfficeBed').sort(),'every offered change is in the menu once, but for the sofa bed, which opens on a tap');
  assert.deepEqual(changeMenu.map(p=>p.title),['Main house','Guest wing','Outside']);assert.equal(changeMenu[0].rows[0].title,'Winter Garden');
  const garden=rows.find(r=>r.id==='kitchen'),gable=rows.find(r=>r.id==='masterWindows'),none=renovationState();
  const on=rowToggled(none,garden);assert(on.kitchen&&on.oakCorner&&rowVersion(on,garden)==='oakCorner','the Winter Garden is the Oak Corner');
@@ -49,6 +49,8 @@ for(const id of ['wideGlass','terrace','courtyard','front','solar','catslide'])a
  assert.equal(rowToggled(rowToggled(none,garden),garden).kitchen,false);
  const g=rowToggled(none,gable);assert(g.masterWindows&&!g.alignedGable);const al=rowPicked(g,gable,'alignedGable');assert(al.masterWindows&&al.alignedGable);
  assert(!rowToggled(al,gable).masterWindows&&!rowToggled(al,gable).alignedGable);
+ const office=rows.find(r=>r.id==='guestOffice'),bed={...rowToggled(none,office),guestOfficeBed:true};assert(!office.versions&&rowOn(bed,office)&&rowsOn(bed)===1);
+ const gone=rowToggled(bed,office);assert(!gone.guestOffice&&!gone.guestOfficeBed,'the office goes in one press with its bed open');assert(!rowToggled(gone,office).guestOfficeBed,'and comes back with the sofa closed');
  assert.equal(rowsOn(offeredState()),rows.length,'every row on counts once');assert.equal(rowsOn(none),0);
  assert.deepEqual(toggled(al,'kitchen').alignedGable,true,'a Winter Garden leaves the master windows as they are');}
 assert.deepEqual(Object.entries(offeredState(['east','solar'])).filter(([,on])=>on).map(([id])=>id),['east'],'a link turns on only offered renovations');
