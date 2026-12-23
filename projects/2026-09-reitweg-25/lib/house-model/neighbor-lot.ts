@@ -110,7 +110,7 @@ const adder=(group:T.Group)=>(name:string,geometry:T.BufferGeometry,material:T.M
 /** `over`: which of the ground's skins lies on top, for the depth test; they are millimetres apart. */
 const paint=(color:string,roughness=.9,photo?:string,over=0)=>{const m=new T.MeshStandardMaterial({color,roughness,...(over?{polygonOffset:true,polygonOffsetFactor:-2*over,polygonOffsetUnits:-4*over}:{})});if(photo)m.userData.photo=photo;return m;};
 const merge=(list:T.BufferGeometry[])=>{const g=mergeGeometries(list)!;list.forEach(x=>x.dispose());return g;};
-/** No. 27's houses and garage, standing on the setting's level ground (`base`). The menu's neighbors switch shows them. */
+/** No. 27's houses and garage, standing on the setting's level ground (`base`). */
 export function neighborLotHouses(base=-.035){
  const group=new T.Group(),mesh=adder(group),all=slopes(),houses=footprints();group.name='neighbor-lot-houses';
  const white=paint('#f0eee8'),cream=paint('#e6dcc8'),slate=paint('#4d5453',.8,'roof'),glass=paint('#1b232b',.32),frame=paint('#8e9ba3',.7);
@@ -140,7 +140,7 @@ export function neighborLotHouses(base=-.035){
  return group;
 }
 
-/** No. 27's court, garden and trees, always there, on the setting's level ground (`base`). */
+/** No. 27's court, garden and trees, on the setting's level ground (`base`). */
 export function neighborLot(foliage:FoliageMaterials,base=-.035){
  const group=new T.Group(),mesh=adder(group),lot=NEIGHBOR_LOT;group.name='neighbor-lot';
  // The ground: mown lawn, long grass and the paler sheets where it has gone to seed, one skin over the setting's level ground.
