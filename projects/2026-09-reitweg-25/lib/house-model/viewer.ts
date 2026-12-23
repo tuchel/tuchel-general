@@ -56,7 +56,7 @@ import {mistAmount,AIR_GLOW} from './mist';
 import {gardenLightPoints,GARDEN_LIGHTS} from './garden-lights';
 import {snowDrifts} from './snow-drift';
 import {snowSlabs} from './snow-slab';
-import {hearth} from './hearth';
+import {FIREBOX,FIRE_DOT,hearth} from './hearth';
 import {defaultWorld,fireLevel,STARLIT_SKY,type World} from './scenes';
 import {christmasTree} from './christmas-tree';
 import {buildPoolCover} from './pool-cover';
@@ -75,7 +75,9 @@ import {HDR,hdrWanted} from './hdr';
 import {viewpoints,type Level,type Region,type Viewpoint} from './site-data';
 
 /** A hint on a part that moves when tapped: where it stands on the page. */
-export type PartDot={key:MovingPart['moving']['key'];label:string;x:number;y:number;seen:boolean};
+/** What a tap can work: a part that moves, by its key in the renovation state, or the family room's fire. */
+export type TouchKey=MovingPart['moving']['key']|'fire';
+export type PartDot={key:TouchKey;label:string;x:number;y:number;seen:boolean};
 /** A part's hint shows once a metre there is this many pixels long. */
 const DOT_SCALE=20;
 /** Seconds to step out of the way of a part that opens. */
@@ -104,8 +106,8 @@ export type ViewerOptions={
  cars?:Promise<CarModels|undefined>;
  /** A click or tap in an overview found a place to stand (walk-spot.ts), or the last one no longer applies. */
  onSpot?:(spot:WalkSpot|undefined)=>void;
- /** A part of the house that moves was tapped (moving-parts.ts): its key in the renovation state should flip. */
- onTouch?:(key:MovingPart['moving']['key'])=>void;
+ /** A part of the house that moves was tapped (moving-parts.ts), or the fire: what it stands for should flip. */
+ onTouch?:(key:TouchKey)=>void;
  onMaterials?:(status:'loading'|'ready')=>void;
  /** iPhone Safari paints its status bar solid: the mean colour of the drawn row `edge.row()` CSS pixels from the canvas
   * top, as a CSS colour, at most every 300 ms after a new frame, so the bar can take the colour of the view below it.
@@ -628,29 +630,41 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   if(onProjection||!options.onTouch||!parts.parts.length)return undefined;
   const line=sightAt(x,y),hit=parts.hit(line);return hit&&spots.clear(line,hit.distance-.03)?hit.part:undefined;
  };
+ /** Whether there is a fire to light: the family room shows and has light to be lit by. */
+ const fireThere=()=>!!lighting?.reading&&outdoorLevel();
+ /** What a tap at a point of the page works. */
+ const touchAt=(x:number,y:number):TouchKey|undefined=>{
+  const part=partAt(x,y);if(part)return part.moving.key;
+  if(onProjection||!options.onTouch||!fireThere())return undefined;
+  const line=sightAt(x,y),at=line.intersectBox(FIREBOX,new T.Vector3());
+  return at&&spots.clear(line,at.distanceTo(line.origin)-.03)?'fire':undefined;
+ };
  /** Where the hints' dots stand on the page. One shows where its part is in plain sight and large enough to tap. */
- let onDots:((dots:PartDot[])=>void)|undefined,dotsAt=-Infinity;const dotSeen=new Map<MovingPart,boolean>(),dotPoint=new T.Vector3(),dotEye=new T.Vector3();
+ let onDots:((dots:PartDot[])=>void)|undefined,dotsAt=-Infinity;const dotSeen=new Map<TouchKey,boolean>(),dotPoint=new T.Vector3(),dotEye=new T.Vector3();
  const moveDots=(now=performance.now())=>{
   if(!onDots)return;
   const camera=rig.camera,rect=canvas.getBoundingClientRect(),look=now-dotsAt>150;if(look)dotsAt=now;
-  onDots(parts.parts.map(p=>{
-   const open=p.active?p.t:renovations[p.moving.key]?1:0,[a,b]=p.moving.dot;
-   p.group.updateWorldMatrix(true,false);p.group.localToWorld(dotPoint.set(a[0]+(b[0]-a[0])*open,a[1]+(b[1]-a[1])*open,a[2]+(b[2]-a[2])*open));
-   const world=dotPoint.clone(),depth=dotEye.copy(world).applyMatrix4(camera.matrixWorldInverse).z;dotPoint.project(camera);
+  const dotAt=(key:TouchKey,label:string,world:T.Vector3,there:()=>boolean):PartDot=>{
+   const depth=dotEye.copy(world).applyMatrix4(camera.matrixWorldInverse).z;dotPoint.copy(world).project(camera);
    const metre=(camera instanceof T.PerspectiveCamera?camera.projectionMatrix.elements[5]/Math.max(.1,-depth):camera.projectionMatrix.elements[5])*rect.height/2;
-   let seen=!onProjection&&!p.active&&depth<-.3&&metre>DOT_SCALE&&Math.abs(dotPoint.x)<.97&&Math.abs(dotPoint.y)<.97&&parts.present(p);
-   if(seen&&look){const s=dotPoint,line=sightAt(rect.left+(s.x+1)/2*rect.width,rect.top+(1-s.y)/2*rect.height);dotSeen.set(p,spots.clear(line,world.distanceTo(line.origin)-.05));}
-   seen=seen&&!!dotSeen.get(p);
-   return {key:p.moving.key,label:p.moving.labels[renovations[p.moving.key]?1:0],x:rect.left+(dotPoint.x+1)/2*rect.width,y:rect.top+(1-dotPoint.y)/2*rect.height,seen};
-  }));
+   let seen=!onProjection&&depth<-.3&&metre>DOT_SCALE&&Math.abs(dotPoint.x)<.97&&Math.abs(dotPoint.y)<.97&&there();
+   if(seen&&look){const s=dotPoint,line=sightAt(rect.left+(s.x+1)/2*rect.width,rect.top+(1-s.y)/2*rect.height);dotSeen.set(key,spots.clear(line,world.distanceTo(line.origin)-.05));}
+   seen=seen&&!!dotSeen.get(key);
+   return {key,label,x:rect.left+(dotPoint.x+1)/2*rect.width,y:rect.top+(1-dotPoint.y)/2*rect.height,seen};
+  };
+  onDots([...parts.parts.map(p=>{
+   const open=p.active?p.t:renovations[p.moving.key]?1:0,[a,b]=p.moving.dot;
+   p.group.updateWorldMatrix(true,false);const world=p.group.localToWorld(new T.Vector3(a[0]+(b[0]-a[0])*open,a[1]+(b[1]-a[1])*open,a[2]+(b[2]-a[2])*open));
+   return dotAt(p.moving.key,p.moving.labels[renovations[p.moving.key]?1:0],world,()=>!p.active&&parts.present(p));
+  }),dotAt('fire',world.fire?'Put out the fire':'Light the fire',FIRE_DOT,fireThere)]);
  };
 
  // Eye-level look-around and pinch; overview input is OrbitControls'.
  const pointers=new Map<number,[number,number]>();let pinch=0,press:[number,number]=[0,0],several=false,hoverAt=0;
  const down=(e:PointerEvent)=>{several=!e.isPrimary;press=[e.clientX,e.clientY];if(!rig.eyeLevel)return;pointers.set(e.pointerId,[e.clientX,e.clientY]);canvas.setPointerCapture(e.pointerId);if(pointers.size===2){const [a,b]=[...pointers.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);}};
  const move=(e:PointerEvent)=>{
-  // A mouse over a part that moves shows a hand.
-  if(e.pointerType==='mouse'&&!e.buttons&&performance.now()-hoverAt>80){hoverAt=performance.now();canvas.style.cursor=partAt(e.clientX,e.clientY)?'pointer':'';}
+  // A mouse over what a tap works shows a hand.
+  if(e.pointerType==='mouse'&&!e.buttons&&performance.now()-hoverAt>80){hoverAt=performance.now();canvas.style.cursor=touchAt(e.clientX,e.clientY)?'pointer':'';}
   if(!rig.eyeLevel||!pointers.has(e.pointerId))return;
   const last=pointers.get(e.pointerId)!;pointers.set(e.pointerId,[e.clientX,e.clientY]);
   if(pointers.size===2){const [a,b]=[...pointers.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch>0)rig.zoomBy(d/pinch);pinch=d;turned();return;}
@@ -659,7 +673,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
  const up=(e:PointerEvent)=>{
   pointers.delete(e.pointerId);pinch=0;
   if(onProjection||e.type==='pointercancel'||several||e.button!==0||Math.hypot(e.clientX-press[0],e.clientY-press[1])>(e.pointerType==='touch'?10:5))return;
-  const part=partAt(e.clientX,e.clientY);if(part){options.onTouch?.(part.moving.key);return;}
+  const touched=touchAt(e.clientX,e.clientY);if(touched){options.onTouch?.(touched);return;}
   if(rig.eyeLevel)return;
   const ray=new T.Raycaster();ray.ray.copy(sightAt(e.clientX,e.clientY));ray.camera=rig.camera;
   const hit=ray.intersectObjects(pickables,false).find(h=>{for(let o:T.Object3D|null=h.object;o;o=o.parent)if(!o.visible)return false;return true;});

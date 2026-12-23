@@ -19,11 +19,12 @@ for(const quality of ['model','balanced','detailed','extreme']){
  }
 }
 // Light: the weather that is on, and only the kinds this quality draws. Plans: one row a plan, "Show" beside those that are on.
-const {LightPanel,RoomsPanel}=await import('../tmp/controls.mjs'),light=(weather,offered)=>renderToStaticMarkup(createElement(LightPanel,{day:253,minutes:1050,onChange(){},weather,offered,onWeather(){},scene:'manual',onScene(){},fire:false,onFire(){}}));
+const {LightPanel,RoomsPanel}=await import('../tmp/controls.mjs'),light=(weather,offered)=>renderToStaticMarkup(createElement(LightPanel,{day:253,minutes:1050,onChange(){},weather,offered,onWeather(){},scene:'manual',onScene(){}}));
 for(const weather of ['clear','clouds','rain','snow','live'])assert.equal(light(weather,['clear','clouds','rain','snow','live']).split('aria-label="Weather"')[1].match(/aria-pressed="true"/g).length>=1,true,weather);
 assert(!light('clear',['clear','rain']).includes('Clouds')&&!light(undefined,[]).includes('Weather'));assert(light('clear',['clear']).includes('value="2026-09-10"')||/value="\d{4}-09-10"/.test(light('clear',['clear'])),'the exact day');
+assert(!light('clear',['clear']).includes('Fireplace'),'the fire is lit at the hearth (viewer.ts, touchAt), not in the panel');
 // Four marks stand on the hours' band and four on the year's; the one the slider is at shows as on.
-{const at=(day,minutes)=>renderToStaticMarkup(createElement(LightPanel,{day,minutes,onChange(){},weather:'clear',offered:['clear'],onWeather(){},scene:'manual',onScene(){},fire:false,onFire(){}})),bands=html=>html.split('model-band ').slice(1).map(b=>b.split('model-tiles')[0].match(/<button\b.*?<\/button>/g)),on=b=>b.filter(x=>x.includes('aria-pressed="true"')).map(x=>x.match(/aria-label="(\w+)/)[1]);
+{const at=(day,minutes)=>renderToStaticMarkup(createElement(LightPanel,{day,minutes,onChange(){},weather:'clear',offered:['clear'],onWeather(){},scene:'manual',onScene(){}})),bands=html=>html.split('model-band ').slice(1).map(b=>b.split('model-tiles')[0].match(/<button\b.*?<\/button>/g)),on=b=>b.filter(x=>x.includes('aria-pressed="true"')).map(x=>x.match(/aria-label="(\w+)/)[1]);
  const [hours,year]=bands(at(253,1050));assert.deepEqual([...hours,...year].map(x=>x.match(/aria-label="(\w+)/)[1]),['Morning','Midday','Golden','Dusk','Spring','Summer','Autumn','Winter']);assert.deepEqual([on(hours),on(year)],[[],[]]);
  assert.deepEqual(bands(at(15,1037)).map(on),[['Dusk'],['Winter']]);}
 for(const level of ['exterior','ground','upper','basement']){const html=renderToStaticMarkup(createElement(RoomsPanel,{level,view:null,onView(){},onLevel(){}}));assert.equal(html.match(/role="tab"/g).length,4);assert(level==='basement'?html.includes('Wine cellar'):html.includes('view-map-marker'));}

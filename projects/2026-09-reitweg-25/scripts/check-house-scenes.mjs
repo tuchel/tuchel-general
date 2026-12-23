@@ -40,11 +40,13 @@ sky.dispose();
 // The moment darkens the sky that is seen, never the light it gives.
 {const l=fs.readFileSync('lib/house-model/lighting.ts','utf8'),v=fs.readFileSync('lib/house-model/viewer.ts','utf8');
  assert(/env\?'':'\\ntexColor\*=uDeep;/.test(l)&&/if\(!env\)\{\n\s*colour=colour\.mul\(uniform\(1\)\.onRenderUpdate\(\(\)=>deep\.value\)\)/.test(l)&&v.includes("lighting?.deepen(world.mode==='stars'?STARLIT_SKY:1)"));}
-const {hearth}=await import('../tmp/scene-check/hearth.mjs');
+const {hearth,FIREBOX,FIRE_DOT}=await import('../tmp/scene-check/hearth.mjs');
 const fire=hearth();camera.position.copy(fire.group.position);
 assert(fire.tick(20,camera,1,false));assert(!fire.tick(20.001,camera,1,false));
 assert(fire.tick(20.1,camera,1,false));
 assert(fire.light>0);
+// The fire is lit and put out by tapping it: the firebox holds the flames, and its dot stays below and before them.
+assert(FIREBOX.containsPoint(fire.group.position)&&FIRE_DOT.z<FIREBOX.min.z&&FIRE_DOT.y<fire.group.position.y);
 fire.tick(1800,camera,1,false);
 assert.equal(fire.light,0);
 // The flames change the picture 24 times a second. They keep its average going instead of starting it over, or its edges and
