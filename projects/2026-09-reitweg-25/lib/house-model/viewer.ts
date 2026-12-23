@@ -417,7 +417,10 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   return moved;};
  // The wall shaded the floor in the sky and room bakes too, so they are baked again.
  const renovationsMoved=()=>{renderer.shadowMap.needsUpdate=true;bake?.request();bounce?.request();probes?.request();live?.invalidate();};
+ // Counts what changes what stands in the house, so that the dots look afresh for what hides them.
+ let dotTurn=0;
  const applyState=()=>{
+  dotTurn++;
   parts.shown({cut:level==='ground'});parts.rest(renovations);
   model.setLevel(level,renovations);studioWallShown();batches.sync(model.stateOf(level,renovations));winterPool();
   snow.cover(snowCovers(renovations));
@@ -614,7 +617,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    const around=Math.atan2(aim.x,aim.z)-Math.atan2(now.x,now.z);
    p.step={by:end.sub(eye),turn:[-Math.atan2(Math.sin(around),Math.cos(around)),Math.asin(now.y)-Math.asin(aim.y)],done:0};
   }
-  live?.invalidate();changed();
+  dotTurn++;live?.invalidate();changed();
  };
  const movePartsOn=(dt:number,time:number)=>{
   const arrived=parts.step(dt,renovations);
@@ -623,7 +626,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    rig.lens.position.addScaledVector(s.by,now-was);rig.lookBy(s.turn[0]*(now-was),s.turn[1]*(now-was));rig.lens.updateMatrixWorld();
   }
   if(time-shadowAt>60||arrived){shadowAt=time;renderer.shadowMap.needsUpdate=true;}
-  if(arrived){parts.rest(renovations);batches.sync(model.stateOf(level,renovations));winterPool();renovationsMoved();changed();}else redraw();
+  if(arrived){dotTurn++;parts.rest(renovations);batches.sync(model.stateOf(level,renovations));winterPool();renovationsMoved();changed();}else redraw();
  };
  const sightAt=(x:number,y:number)=>{const rect=canvas.getBoundingClientRect(),ray=new T.Raycaster();ray.setFromCamera(new T.Vector2((x-rect.left)/rect.width*2-1,-(y-rect.top)/rect.height*2+1),rig.camera);return ray.ray;};
  /** The moving part under a point of the page, if nothing solid stands before it. */
@@ -641,16 +644,16 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   return at&&spots.clear(line,at.distanceTo(line.origin)-.03)?'fire':undefined;
  };
  /** Where the hints' dots stand on the page. One shows where its part is in plain sight and large enough to tap. */
- let onDots:((dots:PartDot[])=>void)|undefined,dotsAt=-Infinity;const dotSeen=new Map<TouchKey,boolean>(),dotPoint=new T.Vector3(),dotEye=new T.Vector3();
+ let onDots:((dots:PartDot[])=>void)|undefined;const dotSeen=new Set<TouchKey>(),dotSight=new Map<TouchKey,{at:number;view:string;clear:boolean}>(),dotPoint=new T.Vector3(),dotEye=new T.Vector3();
  const moveDots=(now=performance.now())=>{
   if(!onDots)return;
-  const camera=rig.camera,rect=canvas.getBoundingClientRect(),look=now-dotsAt>150;if(look)dotsAt=now;
+  const camera=rig.camera,rect=canvas.getBoundingClientRect(),view=[...camera.matrixWorld.elements,...camera.projectionMatrix.elements,level,dotTurn].join();
   const dotAt=(key:TouchKey,label:string,world:T.Vector3,there:boolean,own:T.Object3D[]=[])=>{
    const depth=dotEye.copy(world).applyMatrix4(camera.matrixWorldInverse).z,{x,y}=dotPoint.copy(world).project(camera);
    const metre=(camera instanceof T.PerspectiveCamera?camera.projectionMatrix.elements[5]/Math.max(.1,-depth):camera.projectionMatrix.elements[5])*rect.height/2;
    // The fire's dot comes first, then what is near by and toward the middle of the view; one that shows keeps its place
    // while others come close.
-   return {key,label,world,own,x:(x+1)/2*rect.width,y:(1-y)/2*rect.height,near:key==='fire'?0:(1+Math.hypot(x,y))/metre*(dotSeen.get(key)?.8:1),
+   return {key,label,world,own,x:(x+1)/2*rect.width,y:(1-y)/2*rect.height,near:key==='fire'?0:(1+Math.hypot(x,y))/metre*(dotSeen.has(key)?.8:1),
     fits:there&&!onProjection&&depth<-.3&&metre>DOT_SCALE&&Math.abs(x)<.97&&Math.abs(y)<.97};
   };
   // Two versions of a gate can share a key: only the one that is there has a dot.
@@ -659,16 +662,17 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
    p.group.updateWorldMatrix(true,false);const world=p.group.localToWorld(new T.Vector3(a[0]+(b[0]-a[0])*at,a[1]+(b[1]-a[1])*at,a[2]+(b[2]-a[2])*at));
    return dotAt(p.moving.key,p.moving.labels[parts.open(p,renovations)?1:0],world,!p.active,p.targets);
   }),dotAt('fire',world.fire?'Put out the fire':'Light the fire',FIRE_DOT,fireThere())];
-  if(look){
-   const taken:[number,number][]=[],order=dots.filter(d=>d.fits).sort((a,b)=>a.near-b.near);dotSeen.clear();
-   for(const {key,x,y,world,own} of order){
-    if(taken.length===DOTS)break;
-    if(taken.some(([a,b])=>Math.hypot(a-x,b-y)<DOT_GAP))continue;
-    const line=sightAt(rect.left+x,rect.top+y),seen=spots.clear(line,world.distanceTo(line.origin)-.05,own);
-    dotSeen.set(key,seen);if(seen)taken.push([x,y]);
-   }
+  // Whether something stands before a dot takes a sight line through the whole house: a millisecond's worth of them a
+  // frame, the longest ago first, and none for a view that holds still. Frames follow until every one is up to date.
+  const order=dots.filter(d=>d.fits).sort((a,b)=>a.near-b.near),stale=order.filter(d=>dotSight.get(d.key)?.view!==view).sort((a,b)=>(dotSight.get(a.key)?.at??0)-(dotSight.get(b.key)?.at??0)),until=performance.now()+1;
+  while(stale.length&&performance.now()<until){
+   const {key,x,y,world,own}=stale.shift()!,line=sightAt(rect.left+x,rect.top+y);
+   dotSight.set(key,{at:now,view,clear:spots.clear(line,world.distanceTo(line.origin)-.05,own)});
   }
-  onDots(dots.map(({key,label,x,y,fits})=>({key,label,x:rect.left+x,y:rect.top+y,seen:fits&&!!dotSeen.get(key)})));
+  if(stale.length)needsFrame=true;
+  const taken:[number,number][]=[];dotSeen.clear();
+  for(const {key,x,y} of order)if(taken.length<DOTS&&dotSight.get(key)?.clear&&!taken.some(([a,b])=>Math.hypot(a-x,b-y)<DOT_GAP)){dotSeen.add(key);taken.push([x,y]);}
+  onDots(dots.map(({key,label,x,y,fits})=>({key,label,x:rect.left+x,y:rect.top+y,seen:fits&&dotSeen.has(key)})));
  };
 
  // Eye-level look-around and pinch; overview input is OrbitControls'.
@@ -1095,7 +1099,7 @@ export function createHouseViewer(host:HTMLDivElement,options:ViewerOptions){
   /** Reports where on the page the clicked spot is, now and as the view moves, and how steeply it is seen (0 level, 1 from
    * straight above). Returns a stop. */
   /** Follows the hints on parts that move when tapped, frame by frame. */
-  trackDots:(moved:NonNullable<typeof onDots>)=>{onDots=moved;dotsAt=-Infinity;moveDots();return ()=>{if(onDots===moved)onDots=undefined;};},
+  trackDots:(moved:NonNullable<typeof onDots>)=>{onDots=moved;moveDots();return ()=>{if(onDots===moved)onDots=undefined;};},
   trackSpot:(moved:NonNullable<typeof onSpotMoved>)=>{onSpotMoved=moved;moveSpot();return ()=>{if(onSpotMoved===moved)onSpotMoved=undefined;};},
   clearSpot:()=>showSpot(undefined),
   /** The compass bearing of the view over the ground, in radians, 0 along +z. */
