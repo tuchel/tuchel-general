@@ -530,8 +530,6 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
  // One shower zone: screens stop short of both side entrances, with no middle wall.
  for(const [x,w] of [[1008,8],[1064,40],[1120,8]]){const screen=place(upper,x,340);box(screen,0,.05,0,w*12/434,2,.025,clear);box(screen,0,2.05,0,w*12/434,.022,.026,m.charcoal);}
  rod(shower,[0,.08,-.67],[0,2.12,-.67],.023,m.charcoal);rod(shower,[0,2.12,-.67],[0,2.12,-.34],.023,m.charcoal);box(shower,0,2.095,-.34,.22,.035,.22,m.charcoal);
- for(const [x,side] of [[1000,1],[1128,-1]]){const door=place(upper,x,379);door.name='north-bath-bedroom-door-'+x;box(door,side*.46,.015,0,.92,2.03,.045,m.pine);box(door,side*.78,1.02,-.047,.12,.023,.03,m.charcoal);
-  door.userData.hung=true;hang.door(door,x===1000?'door-bath-west':'door-bath-east',{what:'bathroom door',drawnOpen:true,leaves:[{parts:[...door.children],hinge:[0,0],turn:turning([side,0],[0,-1])}]});}
  // Guest upper study (owner photograph from its door). A built-in spruce daybed fills the west side under the slope from
  // the gable to the door wall: a platform about 1.9 m deep and 0.45 m high, drawers in its front, its front edge just
  // behind the roof's posts, a grey mattress and cushions along the knee wall. A white desk about 2.4 m long stands on
@@ -576,8 +574,6 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
  for(const y of [.3,1.65])box(g,-.2,y,-.95,.07,.06,.03,m.brass);round(group(g,-.84,1.02,-.97,0),0,0,0,.02,.04,m.brass).rotation.x=Math.PI/2;
  rod(g,[-.45,1.15,-.04],[-.45,2,-.04],.022,m.brass);rod(g,[-.45,1.9,-.04],[-.45,1.84,-.16],.02,m.brass);round(g,-.45,1.8,-.17,.05,.03,m.brass);rod(g,[-.58,1,-.05],[-.32,1,-.05],.025,m.brass);
  g=wing(-2.3,4.21);g.name='guest-upper-bath-towel-rail';for(const x of [-.24,.24])rod(g,[x,.58,-.07],[x,1.26,-.07],.03,m.brass);for(const y of [.64,.84,1.02,1.2])rod(g,[-.24,y,-.07],[.24,y,-.07],.025,m.brass);
- g=wing(-.87,2.19);g.name='guest-upper-bath-open-door';box(g,.44,.015,0,.8,2.03,.045,m.pine);box(g,.74,1.03,.04,.11,.024,.035,m.charcoal);
- g.userData.hung=true;hang.door(g,'door-guest-bath',{what:'bathroom door',drawnOpen:true,leaves:[{parts:[...g.children],hinge:[.04,0],turn:turning([1,0],[0,1])}]});
  // Guest Suite Updates. The washbasin leaves the bedroom for the shower room: the same oak stand, 0.55 m wide, on the
  // north wall between the toilet and the east wall, an oak mirror cabinet over it.
  g=wing(-1.235,1.87,Math.PI);g.name='guest-suite-bath-vanity';g.userData.addedBy='guestSuite';vanity(g,.55,false);box(g,0,1.3,.2,.42,.6,.12,m.oak);box(g,0,1.33,.138,.36,.54,.006,nickel);
@@ -600,7 +596,7 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
  g=place(basement,885,800,Math.PI/2);table(g,2,.95);for(const x of [-.6,.6])chair(g,x,.85,0,m.charcoal);rug(place(basement,1130,782),.7,1.8,m.grey);
  cabinets(place(basement,902,219,Math.PI),2.3,1.7,m.white,false);
  // Heating room: network rack and a small wall-mounted gas vessel (78D1A634, 0AAC2C54).
- g=place(basement,969,300,-Math.PI/2);box(g,0,0,0,.6,1.2,.6,m.charcoal);round(place(basement,950,207),0,1.05,0,.18,.55,m.white);
+ g=place(basement,969,250,-Math.PI/2);box(g,0,0,0,.6,1.2,.6,m.charcoal);round(place(basement,950,207),0,1.05,0,.18,.55,m.white);
  cabinets(place(basement,1142,401,Math.PI),3.5,2.1,m.pink,false);
  return fixedKitchen;
 }

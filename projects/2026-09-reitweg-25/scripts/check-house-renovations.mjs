@@ -202,7 +202,8 @@ assert(southAt(-.7).some(h=>[h.object.material].flat().some(m=>!m.transparent)),
 // chimney to the east knee wall and the master bathroom's from the chimney to the west knee wall, up to about 3 m and
 // under the roof slope. As built, each keeps its single window, and the wall beside the chimney stays solid. The ground
 // floor's east façade leaves the gable as it is.
-const gableAt=(x,y)=>{southRay.set(new T.Vector3(x,y,8.6),new T.Vector3(0,0,1));southRay.far=1.4;return southRay.intersectObject(model.root,true).filter(h=>h.object.isMesh&&visible(h.object));};
+// The master bathroom's door, open beside the gable, is not part of it.
+const gableAt=(x,y)=>{southRay.set(new T.Vector3(x,y,8.6),new T.Vector3(0,0,1));southRay.far=1.4;return southRay.intersectObject(model.root,true).filter(h=>h.object.isMesh&&visible(h.object)&&h.object.name!=='spruce-door');};
 const opaque=hits=>hits.some(h=>[h.object.material].flat().some(m=>!m.transparent));
 const bedroom=[[.75,3.3],[1.2,5.95],[3.65,4.2],[3,4.9],[4.7,3.35],[4.6,3.6]],bathroom=bedroom.map(([x,y])=>[-.11-x,y]);
 for(const [east,masterWindows] of [[false,false],[true,false],[false,true],[true,true]]){model.setRenovations({...renovationState(),east,masterWindows});model.setLevel('exterior');model.root.updateMatrixWorld(true);

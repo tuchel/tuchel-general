@@ -9,7 +9,8 @@ await build({entryPoints:['build-model','moving-parts','renovation-data'].map(n=
 const {buildHouseModel}=await import('../tmp/doors-check/build-model.mjs'),{movingParts}=await import('../tmp/doors-check/moving-parts.mjs'),{offeredState}=await import('../tmp/doors-check/renovation-data.mjs');
 const model=buildHouseModel(true),{root}=model,parts=movingParts(root),doors=parts.parts.filter(p=>p.moving.still);
 const shown=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true;};
-const HOUSE=['front','link-north','link-courtyard','passage','kitchen','bedroom','bath','dining','sitting','wc','pantry','bedroom-garden','bath-garden','sitting-garden','sitting-courtyard','dining-garden','kitchen-terrace','north','garage-corridor','guest-garden','guest-wc','yoga','wellness','sauna','bath-west','bath-east','guest-bath','guest-basement','wine','hobby','garage-north','garage-south'];
+const HOUSE=['front','link-north','link-courtyard','passage','kitchen','bedroom','bath','dining','sitting','wc','pantry','bedroom-garden','bath-garden','sitting-garden','sitting-courtyard','dining-garden','kitchen-terrace','north','garage-corridor','guest-garden','guest-wc','yoga','wellness','sauna','bath-west','bath-east','guest-bath','guest-basement','wine','hobby','garage-north','garage-south',
+ 'yoga-hall','yoga-wellness','kid-west','kid-east','gallery-wc','master','master-bath','guest-study','guest-bedroom','cellar-hall','boiler','storage','cellar','store','laundry'];
 const GATES=['gate-walk','gate-yard','gate-drive'],GARAGE=['front-garage-west','front-garage-east','bins-lane','bins-garden','drive-gate','walk-gate'];
 const present=(ids,level)=>{model.setLevel(level,offeredState(ids));return doors.filter(parts.present);};
 const keys=ids=>[...new Set(['exterior','basement'].flatMap(level=>present(ids,level)).map(p=>p.moving.key.slice(5)))].sort();
@@ -28,12 +29,12 @@ for(const [ids,level] of [[[],'exterior'],[['garage'],'exterior'],[[],'basement'
  // Points through each leaf as it travels: none may enter a box of the house that it does not already touch at rest; a
  // hinge's own jamb and the edge that comes to the frame may graze by 4 cm.
  // The entrance hall's courtyard door slides into the wall beside it.
- const others=solid.filter(o=>!own.has(o)&&!(key==='door-link-courtyard'&&o.userData.height)&&shown(o)&&!o.userData.passable&&o.geometry.type==='BoxGeometry'&&box.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld).intersectsBox(reach)),size=new T.Vector3();
+ const others=solid.filter(o=>!own.has(o)&&!(key==='door-link-courtyard'&&o.userData.height)&&shown(o)&&!o.userData.passable&&(o.geometry.type==='BoxGeometry'||o.name==='upper-partition')&&box.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld).intersectsBox(reach)),size=new T.Vector3();
  const inside=(t,seen)=>{move(t);for(const o of own){if(!o.isMesh||!shown(o))continue;const {min,max}=o.geometry.boundingBox;
   for(const a of [.02,.25,.5,.75,.98])for(const b of [.1,.5,.9])for(const c of [.02,.25,.5,.75,.98]){point.set(min.x+(max.x-min.x)*a,min.y+(max.y-min.y)*b,min.z+(max.z-min.z)*c);o.localToWorld(point);
    for(const f of others){const {min:lo,max:hi}=f.geometry.boundingBox;q.copy(point);f.worldToLocal(q);f.getWorldScale(size);
     if(['x','y','z'].every(k=>Math.min(q[k]-lo[k],hi[k]-q[k])*Math.abs(size[k])>.04))seen(f);}}}};
- const rest=new Set();inside(0,f=>rest.add(f));
+ const rest=new Set();inside(0,f=>{assert(f.name!=='upper-partition',`${key} stands clear of the walls`);rest.add(f);});
  for(const t of [.2,.35,.5,.65,.8,1])inside(t,f=>{if(!rest.has(f)){const names=[box.copy(f.geometry.boundingBox).applyMatrix4(f.matrixWorld).getCenter(q).toArray().map(v=>v.toFixed(2))+' '+box.getSize(point).toArray().map(v=>v.toFixed(2))];for(let a=f;a&&a!==root;a=a.parent)if(a.name)names.push(a.name);assert.fail(`${key} runs into ${names.join(' < ')} at ${t}`);}});
  move(0);
 }
