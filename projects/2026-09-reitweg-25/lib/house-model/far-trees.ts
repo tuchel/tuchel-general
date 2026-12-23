@@ -23,9 +23,10 @@ const F=FAR_TREES,INSET=(1-2*F.margin).toFixed(4),g=(v:number)=>v.toFixed(4);
 const START=F.heights[0]*Math.PI/180,EACH=(F.heights[1]-F.heights[0])*Math.PI/180,ROWS=F.heights.length;
 
 /** The sheet, for the materials that draw from it. */
-export function farTreeSheet(){
+/** `small`: the sheet at half size, a quarter of the memory. */
+export function farTreeSheet(small=false){
  const sheet=new T.Texture();sheet.colorSpace=T.NoColorSpace;sheet.anisotropy=4;sheet.premultiplyAlpha=false;
- return {sheet,load:async()=>{sheet.image=await persistent(async()=>{const image=new Image();image.src='/assets/alps/far-trees.webp';await image.decode();return image;});sheet.needsUpdate=true;}};
+ return {sheet,load:async()=>{sheet.image=await persistent(async()=>{const image=new Image();image.src=small?'/assets/alps/far-trees-small.webp':'/assets/alps/far-trees.webp';await image.decode();return image;});sheet.needsUpdate=true;}};
 }
 export type FarTreeSheet=ReturnType<typeof farTreeSheet>;
 /** `from`: how near (m) the pictures begin; they are there at any distance without it. */
