@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {kit} from './kit';
-import {passable} from './walk';
+import {turning,type hangDoors} from './doors';
 import {planPoint as p,PLAN_SCALE} from './site-data';
 
 /** Openings in the ground: the guest basement's external stair and the basement light wells.
@@ -27,16 +27,23 @@ export function mainBasementFootprint():[number,number][]{const [x0,z0,x1,z1]=MA
 /** Every opening cut from the ground around and under the house (the viewer's surrounding ground, the lawn and soil). */
 export const groundOpenings=()=>[basementStairWell(),hallStairWell()];
 
-export function buildBasementStair(stone:T.Material,steel:T.Material,door:T.Material){
+/** The jambs of the door at the foot of the stair, metres along it, and where they stand on the ground. */
+const DOOR=[length-1.3,length-.4] as const;
+export const basementDoorway=()=>DOOR.map(u=>at(u,-WIDTH/2));
+
+export function buildBasementStair(stone:T.Material,steel:T.Material,door:T.Material,hang:ReturnType<typeof hangDoors>){
  const g=new T.Group();g.name='guest-basement-external-stair';g.position.set(top[0],0,top[1]);g.rotation.y=-Math.atan2(uz,ux);
  const {box}=kit();
  const rise=-FLOOR/RISERS,tread=RUN/(RISERS-1);
  for(let i=0;i<RISERS-1;i++)box(g,(i+.5)*tread,-(i+1)*rise-.3,0,tread+.01,.3,WIDTH,stone);
  box(g,(RUN+length)/2+.05,FLOOR-.12,0,length-RUN+.1,.12,WIDTH,stone);
  // Retaining walls on both sides and at the landing end; the north side is the basement wall.
- for(const v of [-1,1])box(g,length/2+.1,FLOOR-.15,v*(WIDTH/2+.1),length+.3,-FLOOR+.23,.2,stone);
+ box(g,length/2+.1,FLOOR-.15,WIDTH/2+.1,length+.3,-FLOOR+.23,.2,stone);
+ for(const [a,b,y] of [[-.05,DOOR[0],-.15],[DOOR[1],length+.25,-.15],[DOOR[0],DOOR[1],2.05]])box(g,(a+b)/2,FLOOR+y,-(WIDTH/2+.1),b-a,-FLOOR+.08-y,.2,stone);
+ box(g,(DOOR[0]+DOOR[1])/2,FLOOR-.15,-(WIDTH/2+.1),DOOR[1]-DOOR[0],.15,.2,stone);
  box(g,length+.15,FLOOR-.15,0,.2,-FLOOR+.23,WIDTH+.4,stone);
- passable(box(g,length-.85,FLOOR,-(WIDTH/2)+.015,.9,2.05,.03,door));
+ // It opens onto the landing, hinged at its far end.
+ hang.door(g,'door-guest-basement',{what:'basement door',leaves:[{parts:[box(g,length-.85,FLOOR,-(WIDTH/2)+.015,.9,2.05,.03,door)],hinge:[DOOR[1],-(WIDTH/2)+.03],turn:turning([-1,0],[0,1])}]});
  // Guard rail along the open south edge and the landing end.
  for(let u=.1;u<=length+.1;u+=1.1)box(g,u,.08,WIDTH/2+.1,.04,.95,.04,steel);
  box(g,length/2+.1,1.01,WIDTH/2+.1,length+.05,.04,.05,steel);

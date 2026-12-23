@@ -25,10 +25,11 @@ import {dressHouse} from './lived-in';
 import {upperFixtures,groundFixtures,FITTINGS} from './ceiling-lights';
 import {roofSkylights,guestSkylightsAdded} from './solar-layout';
 import {buildRenovations,winterGardenOutline} from './renovations';
-import {renovationState,type RenovationId,type RenovationState} from './renovation-data';
+import {renovationState,type HouseDoor,type RenovationId,type RenovationState} from './renovation-data';
 import {planPoint as p,sitePoint as s,plotOutline,treePositions,UNSEEN_TREES,MEADOW_TREES,guestRoofFrame,GUEST_ROOF,GUEST_FRAME,UPPER_PLAN_X_OFFSET,BASEMENT_PLAN_X_OFFSET,PLAN_SCALE,type Level,type Region} from './site-data';
-import {basementStairWell,hallStairWell,mainBasementFootprint,MAIN_BASEMENT,HALL_WELL,buildBasementStair,buildLightWells,BASEMENT_WINDOWS} from './site-openings';
+import {basementStairWell,hallStairWell,mainBasementFootprint,MAIN_BASEMENT,HALL_WELL,basementDoorway,buildBasementStair,buildLightWells,BASEMENT_WINDOWS} from './site-openings';
 import {passable} from './walk';
+import {hangDoors,turning} from './doors';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {addShaderFeature,drawsWithNodes} from './shader-features';
 
@@ -56,6 +57,8 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  // Parts built here go into one group, an original replaced by `id` or (into `additions`) a part it adds.
  const capture=(id:RenovationId,parent:T.Group,build:()=>void,into=originals)=>{const start=parent.children.length;build();const objects=parent.children.slice(start);const group=new T.Group();group.name=(into===originals?'original-':'added-')+id;parent.add(group);for(const o of objects)group.add(o);(into[id]??=[]).push(group);};
  upper.position.x=UPPER_PLAN_X_OFFSET;basement.position.x=BASEMENT_PLAN_X_OFFSET;
+ // The groups that a door's leaves hang in (doors.ts); each has batches of its own.
+ const leaves:T.Object3D[]=[],hang=hangDoors(leaves);
  const garden=buildGarden(realistic);site.add(garden.group);
  const pickables:T.Object3D[]=[];const materials:T.MeshStandardMaterial[]=[];const edges:T.LineSegments[]=[];const cutWalls:T.Mesh[]=[];
  const material=(model:string,timber=model,roughness=.8,sheen=1)=>{const m=sheen<1?new T.MeshPhysicalMaterial({color:model,roughness,specularIntensity:sheen}):new T.MeshStandardMaterial({color:model,roughness});m.userData={model,timber};materials.push(m);return m;};
@@ -130,8 +133,8 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  const slabs=material('#bcb8ae','#78756e');slabs.userData.photo='stone';
  poly([[1233,240],[1319,240],[1319,421],[1254,421],[1254,533],[1233,533]].map(([x,z])=>p(x,z)),.05,0,slabs,site);capture('terrace',site,()=>planBox(site,1233,533,1301,877,.05,0,slabs));
  // Basement light-well grates and the guest basement's external stair.
- site.add(buildLightWells(m.dark,m.edge,BASEMENT_PLAN_X_OFFSET),buildBasementStair(m.stone,m.dark,m.dark));
- capture('front',site,()=>site.add(buildFrontWall(material)));
+ site.add(buildLightWells(m.dark,m.edge,BASEMENT_PLAN_X_OFFSET),buildBasementStair(m.stone,m.dark,m.dark,hang));
+ capture('front',site,()=>site.add(buildFrontWall(material,false,hang)));
  // Round granite well trough with a gooseneck tap, on a brick circle ringed by segmented raised timber beds (202CD83B, C9253C3B).
  {const [fx,fz]=s(340,765),well=new T.Group();well.position.set(fx,0,fz);well.name='granite-well-and-raised-beds';site.add(well);(originals.garage??=[]).push(well);
   const brick=material('#c9a896','#9c6650');add(new T.CylinderGeometry(2.6,2.6,.04,48),brick,well).position.y=.02;
@@ -169,40 +172,41 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  // Lining the hall's west wall out to the stairs' wall side, from the basement floor to the gallery: both flights and the
  // gallery's edge are flush with it in the photographs (the plan's wall here is thicker than the 0.18 m partition).
  {const lining=wall(ground,901.3,467.25,901.3,609,2.82,-.03);lining.scale.z=10.1*PLAN_SCALE;lining.userData.noSkirting=true;}
- const summerDoors:T.Group[]=[];
- function facade(parent:T.Group,a:[number,number],b:[number,number],openings:{from:number;to:number;sill:number;head:number;kind?:'garage'|'sliding'|'passage'|'oak'|'lift'|'fixed'|'french';slides?:'from'|'to';mullion?:number;bench?:boolean}[],region:Region){
+ // The boarded faces of the garage doors, for the doors that lift them (garage-fitout.ts).
+ const garageFaces:T.Object3D[][]=[];
+ function facade(parent:T.Group,a:[number,number],b:[number,number],openings:{from:number;to:number;sill:number;head:number;kind?:'garage'|'sliding'|'passage'|'oak'|'lift'|'fixed'|'french';slides?:'from'|'to';mullion?:number;bench?:boolean;door?:[HouseDoor,string];hung?:'to'}[],region:Region){
   const len=Math.hypot(b[0]-a[0],b[1]-a[1]),dx=(b[0]-a[0])/len,dz=(b[1]-a[1])/len;
   // External walls are about 0.45 m thick on the plans: the cladding face stays 0.105 m outside the traced outline and the wall grows inward.
   const center=region==='guest'?p(230,870):region==='courtyard'?p(625,620):[0,0],side=(-dz)*(center[0]-(a[0]+b[0])/2)+dx*(center[1]-(a[1]+b[1])/2)>0?1:-1;
   const part=(lo:number,hi:number,y:number,h:number,mat:T.Material,deep?:number)=>{if(hi<=lo||h<=0)return;const x=a[0]+dx*(lo+hi)/2-dz*side*.12,z=a[1]+dz*(lo+hi)/2+dx*side*.12;const obj=box(parent,x,y,z,hi-lo,h,deep??(mat===glass?.028:mat===m.dark?.09:mat===m.wall||mat===m.garage?.45:.47),mat,region);obj.rotation.y=-Math.atan2(dz,dx);if(realistic&&mat===m.wall){const faces:T.Material[]=Array(6).fill(m.wall);faces[side>0?4:5]=m.plaster;(obj as T.Mesh).material=faces;}if(mat===m.wall||mat===m.garage){obj.userData.base=y;obj.userData.height=h;cutWalls.push(obj)}return obj;};
   // Moves a part toward the room (d > 0) or the outside.
   const shift=(obj:T.Object3D|undefined,d:number)=>{if(obj){obj.position.x-=dz*side*d;obj.position.z+=dx*side*d;}return obj;};
+  // Points and directions for a door's hinge: `t` along the wall, `d` into the room from the traced line.
+  const along=[dx,dz] as const,inward=[-dz*side,dx*side] as const,back=[-dx,-dz] as const,outward=[dz*side,-dx*side] as const;
+  const hinge=(t:number,d:number)=>[a[0]+dx*t-dz*side*d,a[1]+dz*t+dx*side*d] as const;
   // Timber-aluminium frames: black outside, oak on the room face (owner photos from inside).
   const oakInside=(obj:T.Object3D|undefined)=>{if(realistic&&obj instanceof T.Mesh){const faces:T.Material[]=Array(6).fill(m.dark);faces[side>0?4:5]=m.wood;obj.material=faces;}return obj;};
   // A pair of glazed doors opening outward, meeting at mid-width: slim stiles and rails, black outside and oak on the room
   // face, a mid-rail at handle height and a lever on each face at the meeting stiles (owner photos from the east terrace
   // and the bed).
-  const frenchDoor=(from:number,to:number,y:number,h:number,leaf:(obj:T.Object3D|undefined)=>void)=>{const mid=(from+to)/2;
-   for(const [lo,hi] of [[from,mid],[mid,to]]){const first=lo===from,pane=part(lo,hi,y,h,glass);if(pane)pane.name='french-door-leaf';leaf(pane);
+  const frenchDoor=(from:number,to:number,y:number,h:number,[key,what]:[HouseDoor,string])=>{const mid=(from+to)/2;
+   hang.door(parent,key,{what,leaves:[[from,mid],[mid,to]].map(([lo,hi])=>{const first=lo===from,parts:T.Object3D[]=[],leaf=(obj:T.Object3D|undefined)=>{if(obj)parts.push(obj);},pane=part(lo,hi,y,h,glass);if(pane)pane.name='french-door-leaf';leaf(pane);
     const frame=(obj:T.Object3D|undefined)=>{if(obj)obj.name='french-door-frame';leaf(oakInside(obj));};
     for(const [a,b] of first?[[lo+.035,lo+.075],[hi-.045,hi]]:[[lo,lo+.045],[hi-.075,hi-.035]])frame(part(a,b,y,h,m.dark,.05));
     for(const [yy,hh] of [[y+.045,.06],[y+h-.045,.04],[y+.98,.04]])frame(part(lo,hi,yy,hh,m.dark,.05));
-    if(realistic&&!first)for(const d of [-.045,.045]){const lever=shift(part(lo+.06,lo+.19,y+.97,.022,m.edge,.022),d);if(lever)lever.name='french-door-handle';leaf(lever);}}};
+    if(realistic&&!first)for(const d of [-.045,.045]){const lever=shift(part(lo+.06,lo+.19,y+.97,.022,m.edge,.022),d);if(lever)lever.name='french-door-handle';leaf(lever);}
+    return {parts,hinge:hinge(first?from+.035:to-.035,.09),turn:first?turning(along,outward):turning(back,outward)};})});};
   // A two-leaf lift-and-slide door: a fixed leaf outside and a sliding leaf on the room side, overlapping behind their
   // meeting stiles at mid-width; each leaf framed, with a deeper bottom rail, and a long lever inside on the sliding leaf.
-  const liftSlide=(from:number,to:number,y:number,h:number,slides:'from'|'to',leaf:(obj:T.Object3D|undefined)=>void)=>{const mid=(from+to)/2,far=slides==='to';
+  const liftSlide=(from:number,to:number,y:number,h:number,slides:'from'|'to',[key,what]:[HouseDoor,string])=>{const mid=(from+to)/2,far=slides==='to',travel=(far?-1:1)*((to-from)/2-.09);
    for(const [lo,hi,d,name] of [[...(far?[from,mid+.03]:[mid-.03,to]),-.03,'lift-slide-fixed'],[...(far?[mid-.03,to]:[from,mid+.03]),.03,'lift-slide-leaf']] as [number,number,number,string][]){
-    // Keep the courtyard and guest sliders in moving groups, clear of the fixed leaf.
-    const panel=realistic&&d>0&&(region==='guest'||region==='courtyard')?new T.Group():undefined;
-    if(panel){
-     const travel=(far?-1:1)*((to-from)/2-.09);
-     panel.name='summer-slider';panel.userData.travel=[dx*travel,0,dz*travel];parent.add(panel);summerDoors.push(panel);
-    }
-    const mount=(o:T.Object3D|undefined)=>{leaf(o);if(o&&panel)panel.add(o);};
+    const parts:T.Object3D[]=[],mount=(o:T.Object3D|undefined)=>{if(o)parts.push(o);};
     const pane=shift(part(lo,hi,y,h,glass),d);if(pane)pane.name=name;mount(pane);const toMid=(lo+hi)/2<mid,stile=toMid?hi-.04:lo+.04;
     for(const [a,b] of [toMid?[lo+.035,lo+.08]:[hi-.08,hi-.035],[stile-.04,stile+.04]])mount(oakInside(shift(part(a,b,y,h,m.dark),d)));
     for(const [yy,hh] of [[y+.045,.08],[y+h-.05,.05]])mount(oakInside(shift(part(lo,hi,yy,hh,m.dark),d)));
-    if(realistic&&d>0){const lever=shift(part(stile-.0125,stile+.0125,y+.95,.3,m.edge,.03),.09);if(lever)lever.name='lift-slide-handle';mount(lever);}}};
+    if(realistic&&d>0){const lever=shift(part(stile-.0125,stile+.0125,y+.95,.3,m.edge,.03),.09);if(lever)lever.name='lift-slide-handle';mount(lever);}
+    // The summer scene stands the courtyard's and the guest wing's sliding leaves open.
+    if(d>0)hang.door(parent,key,{what,leaves:[{parts,slide:[dx*travel,0,dz*travel]}],seconds:1.3,summer:region==='guest'||region==='courtyard'});else parts.forEach(passable);}};
   // Floor-level openings are doors: their glazing, leaves and handles let the walker through; frames stay solid. Fixed
   // glazing is not a door.
   // Outside each glazed opening that reaches near the floor, a pool of lamplight on the ground: as wide as the glass at
@@ -213,11 +217,17 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
    for(let j=0;j<n;j++)for(let i=0;i<n;i++){const q=j*(n+1)+i;idx.push(q,q+1,q+n+1,q+1,q+n+2,q+n+1);}
    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setIndex(idx);
    const mid=(o.from+o.to)/2,pool=new T.Mesh(g,spill);pool.name='lamp-spill';pool.position.set(a[0]+dx*mid+dz*side*.11,SPILL.height,a[1]+dz*mid-dx*side*.11);pool.rotation.y=-Math.atan2(dz,dx);pool.userData.skipPhotographic=pool.userData.dynamic=true;parent.add(pool);}
-  let cursor=0;for(const o of openings){const door=o.sill<=.15&&o.kind!=='passage'&&o.kind!=='sliding'&&o.kind!=='fixed'&&o.to-o.from>.6,leaf=(obj:T.Object3D|undefined)=>{if(door&&obj)passable(obj);};part(cursor,o.from,.12,2.67,m.wall);part(o.from,o.to,.12,o.sill-(o.bench?BENCH:0),m.wall);part(o.from,o.to,.12+o.head,2.67-o.head,m.wall);if(o.kind!=='sliding'&&o.kind!=='passage'&&o.kind!=='lift'&&o.kind!=='french'){const leafPart=o.kind==='oak'?part(o.from+.035,o.to-.035,.12+o.sill,o.head-o.sill-.045,doorSpruce,.06):part(o.from,o.to,.12+o.sill,o.head-o.sill,o.kind==='garage'?m.garage:glass);if(realistic&&o.kind==='oak')for(const d of [-.05,.05]){const lever=shift(part(o.to-.23,o.to-.09,.12+o.sill+1.02,.022,m.edge,.022),d);if(lever)lever.name='front-door-handle';leaf(lever);}if(leafPart&&(o.kind==='garage'||o.kind==='oak'))leafPart.name=o.kind==='garage'?'garage-door':'front-door';leaf(leafPart);}if(o.kind==='lift')liftSlide(o.from,o.to,.12+o.sill,o.head-o.sill,o.slides??'to',leaf);if(o.kind==='french')frenchDoor(o.from,o.to,.12+o.sill,o.head-o.sill,leaf);if(o.kind==='garage'){for(let t=o.from+.12;t<o.to;t+=.15){const batten=part(t,t+.014,.12,o.head,m.edge);if(batten){batten.name='garage-door';batten.userData.base=.12;batten.userData.height=o.head;cutWalls.push(batten);}leaf(batten);}}const trim=o.kind==='french'||o.kind==='lift'||((!o.kind||o.kind==='sliding'||o.kind==='fixed')&&(region==='main'||region==='kitchen'))?oakInside:(obj:T.Object3D|undefined)=>obj;for(const t of [o.from,o.to])trim(part(t-.035,t+.035,.12+o.sill,o.head-o.sill,m.dark));for(const y of [o.sill,o.head])trim(part(o.from,o.to,.12+y,.045,m.dark));
+  let cursor=0;for(const o of openings){const door=o.sill<=.15&&o.kind!=='passage'&&o.kind!=='sliding'&&o.kind!=='fixed'&&o.to-o.from>.6,parts:T.Object3D[]=[],leaf=(obj:T.Object3D|undefined)=>{if(door&&obj){passable(obj);parts.push(obj);}};part(cursor,o.from,.12,2.67,m.wall);part(o.from,o.to,.12,o.sill-(o.bench?BENCH:0),m.wall);part(o.from,o.to,.12+o.head,2.67-o.head,m.wall);if(o.kind!=='sliding'&&o.kind!=='passage'&&o.kind!=='lift'&&o.kind!=='french'){const leafPart=o.kind==='oak'?part(o.from+.035,o.to-.035,.12+o.sill,o.head-o.sill-.045,doorSpruce,.06):part(o.from,o.to,.12+o.sill,o.head-o.sill,o.kind==='garage'?m.garage:glass,o.kind==='garage'?.06:undefined);if(realistic&&o.kind==='oak')for(const d of [-.05,.05]){const lever=shift(part(o.to-.23,o.to-.09,.12+o.sill+1.02,.022,m.edge,.022),d);if(lever)lever.name='front-door-handle';leaf(lever);}if(leafPart&&(o.kind==='garage'||o.kind==='oak'))leafPart.name=o.kind==='garage'?'garage-door':'front-door';if(o.kind==='garage')shift(leafPart,-.195);leaf(leafPart);}if(o.kind==='lift')liftSlide(o.from,o.to,.12+o.sill,o.head-o.sill,o.slides??'to',o.door!);if(o.kind==='french')frenchDoor(o.from,o.to,.12+o.sill,o.head-o.sill,o.door!);if(o.kind==='garage'){for(let t=o.from+.12;t<o.to;t+=.15){const batten=part(t,t+.014,.12,o.head,m.edge,.07);if(batten){shift(batten,-.2);batten.name='garage-door';batten.userData.base=.12;batten.userData.height=o.head;cutWalls.push(batten);}leaf(batten);}}const trim=o.kind==='french'||o.kind==='lift'||((!o.kind||o.kind==='sliding'||o.kind==='fixed')&&(region==='main'||region==='kitchen'))?oakInside:(obj:T.Object3D|undefined)=>obj;for(const t of [o.from,o.to])trim(part(t-.035,t+.035,.12+o.sill,o.head-o.sill,m.dark));for(const y of [o.sill,o.head])trim(part(o.from,o.to,.12+y,.045,m.dark));
    // Reveals are plastered from the frame to the room (the cladding wraps in only outside the glass); a passage between two
    // rooms is plastered through the wall (owner photographs from the hall, the kitchen and the living room).
    if(realistic&&o.kind!=='garage'){const [inner,outer]=o.kind==='passage'?[-.105,.345]:[.165,.345],liner=(lo:number,hi:number,y:number,h:number)=>{const obj=shift(part(lo,hi,y,h,m.plaster,outer-inner),(inner+outer)/2-.12);if(obj){obj.name='reveal-plaster';obj.castShadow=false;passable(obj);}};
-    liner(o.from,o.from+.012,.12+o.sill,o.head-o.sill);liner(o.to-.012,o.to,.12+o.sill,o.head-o.sill);liner(o.from,o.to,.12+o.head-.012,.012);if(o.sill>.15&&!o.bench)liner(o.from,o.to,.12+o.sill,.012);}if(o.kind==='sliding'){const middle=(o.from+o.to)/2;const pane=part(o.from,middle,.12+o.sill,o.head-o.sill,glass);if(pane)pane.name='kitchen-fixed-glass';const moving=part(o.from+.22,middle+.22,.12+o.sill,o.head-o.sill,glass);if(moving){moving.position.x+=dz*.07;moving.position.z-=dx*.07;moving.name='kitchen-sliding-leaf';}for(const t of [o.from+.22,middle+.22])part(t-.026,t+.026,.12,o.head,m.dark);part(o.from,o.to,.125,.025,m.edge);part(middle+.14,middle+.18,.96,.28,m.dark);}const bar=o.mullion??(o.from+o.to)/2;if(!o.kind&&(o.mullion!==undefined||o.to-o.from>2))leaf(trim(part(bar-.025,bar+.025,.12+o.sill,o.head-o.sill,m.dark)));if(realistic&&o.kind!=='garage'&&o.kind!=='passage'){for(const t of [o.from-.067,o.to+.067])part(t-.025,t+.025,.12+o.sill,o.head-o.sill,m.wood);if(!o.bench)part(o.from,o.to,.12+o.sill-.035,.035,m.stone);const handle=o.mullion===undefined?o.to-.12:o.mullion+(o.mullion-o.from<o.to-o.mullion?-.1:.1);if(o.kind!=='lift'&&o.kind!=='fixed'&&o.kind!=='french')leaf(part(handle-.01,handle+.01,o.bench?.12+o.sill+.55:1.07,.16,m.edge));}
+    liner(o.from,o.from+.012,.12+o.sill,o.head-o.sill);liner(o.to-.012,o.to,.12+o.sill,o.head-o.sill);liner(o.from,o.to,.12+o.head-.012,.012);if(o.sill>.15&&!o.bench)liner(o.from,o.to,.12+o.sill,.012);}if(o.kind==='sliding'){const middle=(o.from+o.to)/2;const pane=part(o.from,middle,.12+o.sill,o.head-o.sill,glass);if(pane)pane.name='kitchen-fixed-glass';const moving=part(o.from+.22,middle+.22,.12+o.sill,o.head-o.sill,glass);if(moving){moving.position.x+=dz*.07;moving.position.z-=dx*.07;moving.name='kitchen-sliding-leaf';}const sash=[moving,...[o.from+.22,middle+.22].map(t=>part(t-.026,t+.026,.12,o.head,m.dark)),part(middle+.14,middle+.18,.96,.28,m.dark)].filter(x=>!!x);part(o.from,o.to,.125,.025,m.edge);
+   {const [key,what]=o.door!,go=(o.to-o.from)/2-.22;hang.door(parent,key,{what,leaves:[{parts:sash,slide:[dx*go,0,dz*go]}],drawnOpen:true,seconds:1.3});}}const bar=o.mullion??(o.from+o.to)/2;if(!o.kind&&(o.mullion!==undefined||o.to-o.from>2))leaf(trim(part(bar-.025,bar+.025,.12+o.sill,o.head-o.sill,m.dark)));if(realistic&&o.kind!=='garage'&&o.kind!=='passage'){for(const t of [o.from-.067,o.to+.067])part(t-.025,t+.025,.12+o.sill,o.head-o.sill,m.wood);if(!o.bench)part(o.from,o.to,.12+o.sill-.035,.035,m.stone);const handle=o.hung?o.from+.12:o.mullion===undefined?o.to-.12:o.mullion+(o.mullion-o.from<o.to-o.mullion?-.1:.1);if(o.kind!=='lift'&&o.kind!=='fixed'&&o.kind!=='french')leaf(part(handle-.01,handle+.01,o.bench?.12+o.sill+.55:1.07,.16,m.edge));}
+   if(o.kind==='garage')garageFaces.push(parts);
+   else if(door&&o.door&&parts.length){
+    // A plain glazed door has a slim frame of its own round the glass.
+    if(!o.kind){const y=.12+o.sill,h=o.head-o.sill;for(const [lo,hi] of [[o.from+.035,o.from+.08],[o.to-.08,o.to-.035]])leaf(trim(part(lo,hi,y,h,m.dark,.05)));for(const [yy,hh] of [[y+.045,.08],[y+h-.05,.05]])leaf(trim(part(o.from+.035,o.to-.035,yy,hh,m.dark,.05)));}
+    hang.door(parent,o.door[0],{what:o.door[1],leaves:[o.hung?{parts,hinge:hinge(o.to-.035,.155),turn:turning(back,inward)}:{parts,hinge:hinge(o.from+.035,.155),turn:turning(along,inward)}]});}
    // A window bench: a timber board along the opening at the frame's foot, from the glass to just proud of the room's
    // wall face, and the outside sill beyond the glass.
    if(o.bench){const run=(lo:number,hi:number,y:number,h:number,inner:number,outer:number,mat:T.Material,name:string)=>{const mid=(lo+hi)/2,depth=(inner+outer)/2,x=a[0]+dx*mid-dz*side*depth,z=a[1]+dz*mid+dx*side*depth;const obj=box(parent,x,y,z,hi-lo,h,inner-outer,mat,region);obj.rotation.y=-Math.atan2(dz,dx);obj.name=name;return obj;};
@@ -235,15 +245,15 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  // The dining alcove's stretch of the east wall, between its partitions, belongs to Office Nook Window Expansion, not to
  // the east façade: its window and garden door stay as they are until that option makes them one pane.
  const alcoveNorth=p(1229,524)[1]-N,alcoveSouth=p(1229,669)[1]-N;
- capture('east',ground,()=>{facade(ground,[E,N],[E,N+alcoveNorth],[{from:1.9,to:4.6,sill:.1,head:2.2,kind:'french'},{from:6.45,to:8.95,sill:0,head:2.2,kind:'lift'}],'main');facade(ground,[E,N+alcoveSouth],[E,S],[{from:15-alcoveSouth,to:17.45-alcoveSouth,sill:.1,head:2.25,kind:'lift'}],'main');});
- capture('nookWindow',ground,()=>facade(ground,[E,N+alcoveNorth],[E,N+alcoveSouth],[{from:10.3-alcoveNorth,to:11.15-alcoveNorth,sill:.95,head:2.2},{from:12-alcoveNorth,to:13-alcoveNorth,sill:0,head:2.2}],'main'));
+ capture('east',ground,()=>{facade(ground,[E,N],[E,N+alcoveNorth],[{from:1.9,to:4.6,sill:.1,head:2.2,kind:'french',door:['door-bedroom-garden','bedroom’s garden doors']},{from:6.45,to:8.95,sill:0,head:2.2,kind:'lift',door:['door-bath-garden','bathroom’s garden door']}],'main');facade(ground,[E,N+alcoveSouth],[E,S],[{from:15-alcoveSouth,to:17.45-alcoveSouth,sill:.1,head:2.25,kind:'lift',door:['door-sitting-garden','living room’s garden door']}],'main');});
+ capture('nookWindow',ground,()=>facade(ground,[E,N+alcoveNorth],[E,N+alcoveSouth],[{from:10.3-alcoveNorth,to:11.15-alcoveNorth,sill:.95,head:2.2},{from:12-alcoveNorth,to:13-alcoveNorth,sill:0,head:2.2,door:['door-dining-garden','dining room’s garden door']}],'main'));
  const kitchenSouth=p(795,464)[1],kitchenEast=p(970,182)[0],westSplit=kitchenSouth-N,northSplit=kitchenEast-W;
- capture('kitchen',ground,()=>facade(ground,[W,N],[W,kitchenSouth],[{from:2.75,to:5.74,sill:0,head:2.1,kind:'sliding'}],'kitchen'));
- facade(ground,[W,kitchenSouth],[W,S],[{from:9.1-westSplit,to:9.93-westSplit,sill:1.05,head:2.1},{from:11.92-westSplit,to:12.89-westSplit,sill:0,head:2.3,kind:'passage'},{from:14.86-westSplit,to:15.94-westSplit,sill:0,head:2.2}],'main');
+ capture('kitchen',ground,()=>facade(ground,[W,N],[W,kitchenSouth],[{from:2.75,to:5.74,sill:0,head:2.1,kind:'sliding',door:['door-kitchen-terrace','kitchen’s terrace door']}],'kitchen'));
+ facade(ground,[W,kitchenSouth],[W,S],[{from:9.1-westSplit,to:9.93-westSplit,sill:1.05,head:2.1},{from:11.92-westSplit,to:12.89-westSplit,sill:0,head:2.3,kind:'passage'},{from:14.86-westSplit,to:15.94-westSplit,sill:0,head:2.2,door:['door-sitting-courtyard','living room’s courtyard door']}],'main');
  // The breakfast window is two casements on a centre mullion (owner photographs of the kitchen).
  capture('kitchen',ground,()=>facade(ground,[W,N],[kitchenEast,N],[{from:1.8,to:3,sill:.7,head:2.15,mullion:2.4}],'kitchen'));
  // The garden bedroom's north wall, behind the bed, has no window (owner).
- facade(ground,[kitchenEast,N],[E,N],[{from:5.48-northSplit,to:6.55-northSplit,sill:0,head:2.2}],'main');
+ facade(ground,[kitchenEast,N],[E,N],[{from:5.48-northSplit,to:6.55-northSplit,sill:0,head:2.2,door:['door-north','north door'],hung:'to'}],'main');
  // The living room's two south windows (SOUTH_WINDOWS).
  capture('east',ground,()=>facade(ground,[W,S],[E,S],SOUTH_WINDOWS,'main'));
  for(const [a,b,c,d] of [[965,194,965,382],[964,386,1003,386],[1030,388,1043,388],[988,389,988,464],[814,464,833,464],[868,464,906,464],[946,464,952,464],[980,464,1001,464],[1029,464,1043,464],[1043,388,1126,388],[1175,388,1218,388],[1050,388,1050,462],[1114,428,1114,462],[1050,462,1114,462],[1050,470,1050,620],[1050,653,1050,669],[1050,524,1215,524],[1037,669,1078,669],[814,669,959,669],[893,464,893,609],[893,652,893,669],[829,507,893,507],[869,559,893,559],[869,598,893,598],[829,598,833,598]])wall(ground,a,b,c,d);
@@ -260,23 +270,29 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  // Steel glazed leaves: six panes between slim bars, and a black lever on both faces of doors (owner photos).
  const glazedLeaf=(x1:number,z1:number,x2:number,z2:number,height=2.1,door=true)=>{const at=(t:number):[number,number]=>[x1+(x2-x1)*t,z1+(z2-z1)*t];const pane=panel(x1,z1,x2,z2,.14,height,.02,glass,door);for(const [a,b] of [[0,.07],[.93,1]])panel(...at(a),...at(b),.14,height,.05,m.dark,door);for(const [y,h] of [[.14,.14],[.14+height-.06,.06],...[1,2,3,4,5].map(k=>[.28+k*(height-.34)/6-.015,.03])])panel(x1,z1,x2,z2,y,h,.05,m.dark,door);
   if(door){const [ax,az]=p(...at(.86)),[bx,bz]=p(x2,z2),[cx,cz]=p(x1,z1),len=Math.hypot(bx-cx,bz-cz),nx=-(bz-cz)/len,nz=(bx-cx)/len;for(const d of [-1,1]){const lever=passable(box(ground,ax+nx*d*.045,1.04,az+nz*d*.045,.13,.022,.022,m.switch));lever.rotation.y=-Math.atan2(bz-cz,bx-cx);}}return pane;};
+ // A door indoors: what `build` adds to `floor`, hung at the plan's (x, z) and turned from one direction of the plan to
+ // another. A leaf built first as it stands open turns shut.
+ type Swing={build:()=>void;at:[number,number];from:[number,number];to:[number,number]};
+ const indoor=(floor:T.Group,key:HouseDoor,what:string,swings:Swing[],drawnOpen=false,y?:number)=>hang.door(floor,key,{what,drawnOpen,y,leaves:swings.map(({build,at,from,to})=>{const start=floor.children.length;build();return {parts:floor.children.slice(start),hinge:p(...at),turn:turning(from,to)};})});
  // Kitchen to hall: black steel glazed door, open against the Flur wall (CA9A8382).
  // Link to hall: a black steel glazed door hinged on the passage's south jamb, standing open into the hall (8D147C45).
- glazedLeaf(808,647,843,647,2.25).name='hall-passage-door';
- glazedLeaf(978,464,978,437);panel(1001,464,1001,437,.14,2.08,.045,m.wood);
+ indoor(ground,'door-passage','hall door',[{build:()=>{glazedLeaf(808,647,843,647,2.25).name='hall-passage-door';},at:[808,647],from:[1,0],to:[0,-1]}],true);
+ indoor(ground,'door-kitchen','kitchen door',[{build:()=>glazedLeaf(978,464,978,437),at:[978,464],from:[0,-1],to:[-1,0]}],true);
+ indoor(ground,'door-bedroom','bedroom door',[{build:()=>panel(1001,464,1001,437,.14,2.08,.045,m.wood),at:[1001,464],from:[0,-1],to:[1,0]}],true);
  // Bedroom to bath: glazed steel double doors, both leaves open into the bath (IMG_1451).
- glazedLeaf(1128,391,1128,414);glazedLeaf(1174,391,1174,414);
+ indoor(ground,'door-bath','bathroom’s doors',([[1128,1],[1174,-1]] as const).map(([x,way])=>({build:()=>glazedLeaf(x,391,x,414),at:[x,391],from:[0,1],to:[way,0]})),true);
  // Hall to dining room: a black steel glazed door, closed at the dining room's face of the wall, under a plaster head
  // level with the sitting-room doors (owner photograph of the hall; hinged on the north jamb on the ground plan).
- glazedLeaf(1052,620,1052,653,2.3).name='hall-dining-door';panel(1050,620,1050,653,2.44,.35,.18,m.plaster,false);
+ indoor(ground,'door-dining','dining room’s door',[{build:()=>{glazedLeaf(1052,620,1052,653,2.3).name='hall-dining-door';},at:[1052,620],from:[0,1],to:[1,0]}]);panel(1050,620,1050,653,2.44,.35,.18,m.plaster,false);
  // The hall's opening into the west corridor has a plaster head at the same height (owner photograph from the hall).
  panel(893,609,893,652,2.44,.35,.18,m.plaster,false);
  // Hall to sitting room: steel-framed glazed double doors between fixed side panels (IMG_1461).
- {const screen=[[959,669,978,669],[978,669,998,669],[998,669,1018,669],[1018,669,1037,669]];screen.forEach(([x1,z1,x2,z2],i)=>glazedLeaf(x1,z1,x2,z2,2.3,i===1||i===2));panel(959,669,1037,669,2.44,.35,.18,m.plaster,false);}
+ {for(const [x1,x2] of [[959,978],[1018,1037]])glazedLeaf(x1,669,x2,669,2.3,false);
+  indoor(ground,'door-sitting','living room’s doors',([[978,1],[1018,-1]] as const).map(([x,way])=>({build:()=>glazedLeaf(x,669,998,669,2.3),at:[x,669],from:[way,0],to:[0,1]})));panel(959,669,1037,669,2.44,.35,.18,m.plaster,false);}
  const at=(x:number,z:number)=>p(x,z);let q:[number,number];
  mainStair(ground);
  // Hall WC: the south doorway opens from the Diele; the east partition ends before the hall passage.
- const bathroomDoor=wall(ground,833,598,833,566,2.1,.14,m.wood);bathroomDoor.name='hall-wc-open-door';
+ indoor(ground,'door-wc','WC’s door',[{build:()=>{panel(833,598,833,563,.14,2.1,.045,m.wood).name='hall-wc-open-door';},at:[833,598],from:[0,-1],to:[1,0]}],true);
  // The living room's chimney breast stands 0.35 m proud of the south wall; its open firebox, a third of a metre deep, is
  // pale firebrick sooted at the back, over a raised brick floor (owner photograph of the fire).
  q=at(1010,877);{const face=S-.345-.35,back=q[1]+.4,mid=(face+back)/2,open=.575,top=1.18,deep=.33,brick=material('#d9cfbd','#c9b89a',.9),soot=material('#6b6760','#2e2a26',.95);
@@ -291,11 +307,12 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  const linkOutline=[[459,574],[811,574],[811,672],[367,671],[370,647],[449,646]].map(([x,z])=>p(x,z));poly(linkOutline,.16,0,m.tile,ground,'courtyard');
  // The front door: one flush leaf of pale spruce, hinged at the west corner, its lever on the east side, then a
  // full-height glazed side light up to the first glazing post (owner photographs from the walk and the corridor).
- facade(ground,p(478,574),p(811,574),[{from:.05,to:1.15,sill:0,head:2.3,kind:'oak'},{from:1.15,to:2,sill:0,head:2.3,kind:'fixed'},{from:2,to:4.2,sill:0,head:2.3,kind:'fixed'},{from:4.2,to:6.41,sill:0,head:2.3,kind:'fixed'},{from:6.41,to:8.7,sill:0,head:2.3,kind:'lift',slides:'to'}],'courtyard');
+ facade(ground,p(478,574),p(811,574),[{from:.05,to:1.15,sill:0,head:2.3,kind:'oak',door:['door-front','front door']},{from:1.15,to:2,sill:0,head:2.3,kind:'fixed'},{from:2,to:4.2,sill:0,head:2.3,kind:'fixed'},{from:4.2,to:6.41,sill:0,head:2.3,kind:'fixed'},{from:6.41,to:8.7,sill:0,head:2.3,kind:'lift',slides:'to',door:['door-link-north','entrance’s sliding door']}],'courtyard');
  // The courtyard door matches the entrance glazing opposite: a 2.30 m two-leaf lift-and-slide door (James, Dec 2026).
- facade(ground,p(464,667),p(811,667),[{from:6.9,to:8.9,sill:0,head:2.3,kind:'lift'}],'courtyard');
- facade(ground,p(93,766),p(49,1208),[{from:3.05,to:4.2,sill:0,head:2.2},{from:5,to:5.9,sill:1,head:2.15},{from:9.1,to:10,sill:1,head:2.15}],'guest');
- facade(ground,p(367,671),p(316,1228),[{from:4.45,to:7.15,sill:0,head:2.3,kind:'lift'},{from:10.1,to:12.9,sill:0,head:2.3,kind:'lift'}],'guest');
+ facade(ground,p(464,667),p(811,667),[{from:6.9,to:8.9,sill:0,head:2.3,kind:'lift',door:['door-link-courtyard','courtyard door']}],'courtyard');
+ // The garden door is hinged on its south side: the stair's foot stands beside the north one.
+ facade(ground,p(93,766),p(49,1208),[{from:3.05,to:4.2,sill:0,head:2.2,door:['door-guest-garden','guest wing’s garden door'],hung:'to'},{from:5,to:5.9,sill:1,head:2.15},{from:9.1,to:10,sill:1,head:2.15}],'guest');
+ facade(ground,p(367,671),p(316,1228),[{from:4.45,to:7.15,sill:0,head:2.3,kind:'lift',door:['door-yoga','yoga room’s door']},{from:10.1,to:12.9,sill:0,head:2.3,kind:'lift',door:['door-wellness','wellness room’s door']}],'guest');
  facade(ground,p(49,1208),p(316,1228),[],'guest');
  facade(ground,p(116,535),p(475,573),[{from:5,to:5.85,sill:.95,head:2.05},{from:6.15,to:7,sill:.95,head:2.05},{from:7.3,to:8.15,sill:.95,head:2.05}],'guest');
  // The door from the garage passage sits in the south half of the guest wing's east wall, 1.03–2.04 m from its north
@@ -317,7 +334,8 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  // At the link's west end a full-height timber door stands closed in the passage to the garage corridor (photographs from
  // the hall and the link's east end).
  {const [ax,az]=p(475,573),[bx,bz]=p(466,647),len=Math.hypot(bx-ax,bz-az),ux=(bx-ax)/len,uz=(bz-az)/len,t=(GARAGE_DOOR[0]+GARAGE_DOOR[1])/2;
-  const garageDoor=passable(box(ground,ax+ux*t-uz*.12,.16,az+uz*t+ux*.12,.05,2.04,GARAGE_DOOR[1]-GARAGE_DOOR[0]-.02,m.wood));garageDoor.name='garage-corridor-door';garageDoor.rotation.y=Math.atan2(ux,uz);}
+  const garageDoor=passable(box(ground,ax+ux*t-uz*.12,.16,az+uz*t+ux*.12,.05,2.04,GARAGE_DOOR[1]-GARAGE_DOOR[0]-.02,m.wood));garageDoor.name='garage-corridor-door';garageDoor.rotation.y=Math.atan2(ux,uz);
+  const t0=GARAGE_DOOR[0]+.01;hang.door(ground,'door-garage-corridor',{what:'door to the garage',leaves:[{parts:[garageDoor],hinge:[ax+ux*t0-uz*.15,az+uz*t0+ux*.15],turn:turning([ux,uz],[-uz,ux])}]});}
  // Two opaque boarded garage doors on the west façade.
  facade(ground,p(116,535),p(93,766),[{from:.7,to:3.3,sill:0,head:2.05,kind:'garage'},{from:3.85,to:6.35,sill:0,head:2.05,kind:'garage'}],'guest');
  for(const a of [[106,766,350,790],[210,781,198,893],[92,929,193,940],[80,987,183,997],[189,981,188,1000],[145,1000,143,1052],[80,1078,145,1082]])wall(ground,...a as [number,number,number,number]);
@@ -330,7 +348,7 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
   const post=new T.Group();post.name='guest-middle-post';post.userData.studioPost=true;post.userData.addedBy='guestOpen';ground.add(post);
   const [px,pz]=p(287,950.5),column=add(cylinderGeo,m.dark,post);column.scale.set(.07,2.67,.07);column.position.set(px,.12+1.335,pz);column.name='guest-middle-post-column';column.userData.base=.12;column.userData.height=2.67;cutWalls.push(column);}
  // Guest WC door on its east wall, open against the WC's north wall.
- panel(188,949,160,951,.16,2.05,.045,m.wood).name='guest-wc-door';
+ indoor(ground,'door-guest-wc','guest WC’s door',[{build:()=>{panel(191,945,156,947.5,.16,2.05,.045,m.wood).name='guest-wc-door';},at:[191,945],from:[-35,2.5],to:[-2,35]}],true);
  // The sauna's glass front opens onto the wellness room beside a black steel column (10064ED8).
  {q=at(183,1083);const column=add(cylinderGeo,m.dark,ground);column.scale.set(.07,2.67,.07);column.position.set(q[0],.12+1.335,q[1]);column.name='wellness-steel-column';column.userData.base=.12;column.userData.height=2.67;cutWalls.push(column);}
  ground.add(guestStair(m.wood,m.dark));
@@ -431,25 +449,25 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  // The wine cellar's door off the Diele (owner photograph, December 2026): a black steel leaf glazed in two columns of
  // five panes, the top row tallest, filling the opening in the cellar's east wall under a plaster head; a black lock
  // case over the north pane of the middle row.
- {const x=914,z1=630,z2=665.7,H=2.08,y0=-2.3,f=.05/PLAN_SCALE,mid=(z1+z2)/2;
+ wall(basement,914,628,914,669,BASEMENT_WALL-2.08,-2.3+2.08);
+ indoor(basement,'door-wine','wine cellar’s door',[{at:[914,665.7],from:[0,-1],to:[1,-.14],build:()=>{const x=914,z1=630,z2=665.7,H=2.08,y0=-2.3,f=.05/PLAN_SCALE,mid=(z1+z2)/2;
   const pane=(za:number,zb:number,y:number,h:number,t:number,mat:T.Material)=>{const o=wall(basement,x,za,x,zb,h,y,mat);o.scale.z=t;return passable(o);};
-  wall(basement,x,628,x,669,BASEMENT_WALL-H,y0+H);
   pane(z1,z2,y0,H,.012,glass);
   for(const [a,b] of [[z1,z1+f],[z2-f,z2],[mid-.0125/PLAN_SCALE,mid+.0125/PLAN_SCALE]])pane(a,b,y0,H,.045,m.dark);
   for(const [y,h] of [[0,.07],[H-.05,.05],...[.18,.365,.552,.75].map(k=>[k*H-.0125,.025])])pane(z1,z2,y0+y,h,.045,m.dark);
   pane(z1+f,z1+f+.2/PLAN_SCALE,y0+.4*H,.33,.06,m.dark);
-  for(const d of [-1,1]){const lever=passable(box(basement,p(x,0)[0]+d*.045,y0+1.02,p(0,z1+f+.05/PLAN_SCALE)[1],.022,.022,.12,m.dark));lever.name='wine-door-lever';}}
+  for(const d of [-1,1]){const lever=passable(box(basement,p(x,0)[0]+d*.045,y0+1.02,p(0,z1+f+.05/PLAN_SCALE)[1],.022,.022,.12,m.dark));lever.name='wine-door-lever';}}}],false,-1.02);
  // The hobby room's door off the Diele (owner photograph from the room's east end, December 2026): the same black steel
  // glazed leaf as the wine cellar's, two columns of four panes, filling the opening in the room's north wall under a
  // plaster head, its lever on the west side. Pane rows are read from the photograph.
- {const z=669,x1=1011,x2=1051,H=2.08,y0=-2.3,f=.05/PLAN_SCALE,mid=(x1+x2)/2;
+ wall(basement,1011,669,1051,669,BASEMENT_WALL-2.08,-2.3+2.08);
+ indoor(basement,'door-hobby','hobby room’s door',[{at:[1051,669],from:[-1,0],to:[0,-1],build:()=>{const z=669,x1=1011,x2=1051,H=2.08,y0=-2.3,f=.05/PLAN_SCALE,mid=(x1+x2)/2;
   const pane=(xa:number,xb:number,y:number,h:number,t:number,mat:T.Material)=>{const o=wall(basement,xa,z,xb,z,h,y,mat);o.scale.z=t;return passable(o);};
-  wall(basement,x1,z,x2,z,BASEMENT_WALL-H,y0+H);
   pane(x1,x2,y0,H,.012,glass);
   for(const [a,b] of [[x1,x1+f],[x2-f,x2],[mid-.0125/PLAN_SCALE,mid+.0125/PLAN_SCALE]])pane(a,b,y0,H,.045,m.dark);
   for(const [y,h] of [[0,.07],[H-.05,.05],...[.25,.5,.75].map(k=>[k*H-.0125,.025])])pane(x1,x2,y0+y,h,.045,m.dark);
   pane(x1+f,x1+f+.2/PLAN_SCALE,y0+.4*H,.33,.06,m.dark);
-  for(const d of [-1,1]){const lever=passable(box(basement,p(x1+f+.05/PLAN_SCALE,0)[0],y0+1.02,p(0,z)[1]+d*.045,.12,.022,.022,m.dark));lever.name='hobby-door-lever';}}
+  for(const d of [-1,1]){const lever=passable(box(basement,p(x1+f+.05/PLAN_SCALE,0)[0],y0+1.02,p(0,z)[1]+d*.045,.12,.022,.022,m.dark));lever.name='hobby-door-lever';}}}],false,-1.02);
  // The flight down, under the flight up and against the same wall (owner photographs, December 2026): a deep square oak
  // landing one step below the hall in the corner of the kitchen and WC walls, entered from the hall, then twelve open oak
  // treads between a flat steel plate on the wall and a deep one on the open side, down to the Diele. Basement sheet
@@ -464,18 +482,22 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
   pitched(flight,x1+.008,edge-.03,nose(edge-.03)-.17,end,nose(end)-.17,.016,.4,m.dark);
   wall(basement,921.8,463.25,921.8,612,BASEMENT_WALL,-2.3).scale.z=9.1*PLAN_SCALE;}
  const guestBasement=[[110,930],[353,955],[326,1226],[79,1205]];poly(guestBasement.map(([x,z])=>p(x,z)),.15,-2.45,m.stone,basement,'guest');
- guestBasement.forEach((a,i)=>{const b=guestBasement[(i+1)%4];wall(basement,a[0],a[1],b[0],b[1],BASEMENT_WALL,-2.3);});
+ guestBasement.forEach((a,i)=>{const b=guestBasement[(i+1)%4],run=(t0:number,t1:number,h=BASEMENT_WALL,y=-2.3)=>wall(basement,a[0]+(b[0]-a[0])*t0,a[1]+(b[1]-a[1])*t0,a[0]+(b[0]-a[0])*t1,a[1]+(b[1]-a[1])*t1,h,y);
+  if(i!==2){run(0,1);return;}
+  // The south wall is open behind the door at the foot of the external stair (site-openings.ts).
+  const [ax,az]=p(a[0],a[1]),[bx,bz]=p(b[0],b[1]),len=Math.hypot(bx-ax,bz-az),[t0,t1]=basementDoorway().map(([x,z])=>((x-BASEMENT_PLAN_X_OFFSET-ax)*(bx-ax)+(z-az)*(bz-az))/len/len).sort((s,t)=>s-t);
+  run(0,t0);run(t1,1);run(t0,t1,BASEMENT_WALL-1.9,-2.3+1.9);});
  {q=at(262,1074);const column=add(cylinderGeo,m.plaster,basement);column.scale.set(.15,BASEMENT_WALL,.15);column.position.set(q[0],-2.3+BASEMENT_WALL/2,q[1]);column.userData.base=-2.3;column.userData.height=BASEMENT_WALL;cutWalls.push(column);}
- const fixedKitchen=furnishHouse(ground,upper,basement,material);
+ const fixedKitchen=furnishHouse(ground,upper,basement,material,hang,garageFaces);
  // What a lived-in house has lying about (lived-in.ts), in the photographic settings.
  if(realistic)dressHouse(root,material);
  // The light fittings upstairs (ceiling-lights.ts); the section cut clips their materials with the roof's.
  const fittingMaterials=realistic&&FITTINGS.mesh?upperFixtures(upper):[];
- // Upper-floor furniture that a renovation adds or replaces stands in a group of its own beside the upper floor's: its
+ // Upper-floor furniture that a renovation adds or replaces, and the doors that open there, stand in a group of its own beside the upper floor's: its
  // batches hang from its own groups (static-batch.ts), which the upper floor's group, hidden in the whole-house view,
  // would hide with it.
  const upperSwaps=new T.Group();upperSwaps.name='upper-floor-swaps';upperSwaps.position.copy(upper.position);root.add(upperSwaps);
- for(const o of [...upper.children])if(o.userData.addedBy||o.userData.replacedBy)upperSwaps.add(o);
+ for(const o of [...upper.children])if(o.userData.addedBy||o.userData.replacedBy||o.userData.hung)upperSwaps.add(o);
  // `cars`: modelled cars for the garage's bays; false leaves the garage empty, for addCars to fill once they are loaded.
  if(cars!==false)ground.add(garageCars(cars));
  const addCars=(models?:CarModels)=>{const group=garageCars(models);ground.add(group);return group;};
@@ -806,7 +828,7 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  // It also turns the drive's south end to lawn with a rose bed; the drive's cobbles there go with its originals.
  const roses=buildRoseGarden(foliage);roses.visible=false;site.add(roses);additions.garage!.push(roses);
  trees.add(buildEastGarden(foliage));
- const renovation=buildRenovations(ground,roofs,site,material,m.roof);
+ const renovation=buildRenovations(ground,roofs,site,material,m.roof,hang);
  (additions.oakCorner??=[]).push(renovation.oakRoof);
  // The Zinc Roof Winter Garden's roof: its walls are its group, the glass walls and roof it replaces are tagged replacedBy.
  (additions.catslide??=[]).push(renovation.catslideRoof);
@@ -901,11 +923,12 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
    {paving:rect(...s(455,719),...s(478,803))},{paving:ring(wellX,wellZ,2.6),when:on=>!on.garage}];
  })()):undefined;
  if(wear)site.add(wear.fringe);
- const applyRenovations=()=>{for(const id of Object.keys(originals) as RenovationId[])for(const o of originals[id]!)o.visible=!active[id];for(const id of Object.keys(additions) as RenovationId[])for(const o of additions[id]!)o.visible=active[id];fixedKitchen.visible=!active.kitchen||active.oakCorner;renovation.set(active,currentLevel);garden.setRenovations(active);wear?.set(active);};
+ const applyRenovations=()=>{for(const id of Object.keys(originals) as RenovationId[])for(const o of originals[id]!)o.visible=!active[id];for(const id of Object.keys(additions) as RenovationId[])for(const o of additions[id]!)o.visible=active[id];fixedKitchen.visible=!active.kitchen||active.oakCorner;renovation.set(active,currentLevel);garden.setRenovations(active);wear?.set(active as Record<RenovationId,boolean>);};
  const setRenovations=(next:RenovationState)=>{active={...next};applyRenovations();};
  // One consistent natural-material palette across the original house and all proposals.
  for(const mat of materials)mat.color.set(mat.userData.timber);garden.setFinish('timber');lineMat.opacity=.2;
- const setLevel=(level:Level,changes?:RenovationState)=>{if(changes)active={...changes};currentLevel=level;if(setting)setting.visible=level==='exterior';ceilings.visible=level==='exterior'||level==='upper';slats.visible=level==='exterior'||level==='upper';site.visible=level!=='basement';trees.visible=level==='exterior';roofs.visible=level==='exterior'||level==='upper';for(const mat of roofMaterials){mat.clippingPlanes=level==='upper'?[sectionCut]:null;mat.clipShadows=true;}if(cutHeight)cutHeight.value=level==='upper'?sectionCut.constant:1e6;ground.visible=level!=='basement';upper.visible=level==='upper';upperSwaps.visible=level==='exterior'||level==='upper';basement.visible=level==='basement';for(const mesh of cutWalls){const h=mesh.userData.height as number,y=mesh.userData.base as number;const cap=mesh.parent===upper?4.12:mesh.parent===basement?-1:1.17;const full=level==='exterior'||(level==='upper'&&mesh.parent!==upper),shown=full?h:Math.max(0,Math.min(h,cap-y));mesh.visible=shown>0;mesh.scale.y=Math.max(.001,shown);mesh.position.y=y+shown/2;}applyRenovations();};
+ const floorOf=(o:T.Object3D)=>{let at=o.parent;while(at&&at!==upper&&at!==basement)at=at.parent;return at;};
+ const setLevel=(level:Level,changes?:RenovationState)=>{if(changes)active={...changes};currentLevel=level;if(setting)setting.visible=level==='exterior';ceilings.visible=level==='exterior'||level==='upper';slats.visible=level==='exterior'||level==='upper';site.visible=level!=='basement';trees.visible=level==='exterior';roofs.visible=level==='exterior'||level==='upper';for(const mat of roofMaterials){mat.clippingPlanes=level==='upper'?[sectionCut]:null;mat.clipShadows=true;}if(cutHeight)cutHeight.value=level==='upper'?sectionCut.constant:1e6;ground.visible=level!=='basement';upper.visible=level==='upper';upperSwaps.visible=level==='exterior'||level==='upper';basement.visible=level==='basement';for(const mesh of cutWalls){const h=mesh.userData.height as number,y=mesh.userData.base as number;const floor=floorOf(mesh),cap=floor===upper?4.12:floor===basement?-1:1.17;const full=level==='exterior'||(level==='upper'&&floor!==upper),shown=full?h:Math.max(0,Math.min(h,cap-y));mesh.visible=shown>0;mesh.scale.y=Math.max(.001,shown);mesh.position.y=y+shown/2;}applyRenovations();};
  const dispose=()=>{const gs=new Set<T.BufferGeometry>(),ms=new Set<T.Material>();root.traverse(o=>{if(o instanceof T.Mesh||o instanceof T.Line){gs.add(o.geometry);(Array.isArray(o.material)?o.material:[o.material]).forEach(a=>ms.add(a));}});gs.forEach(g=>g.dispose());ms.forEach(m=>{if(m instanceof T.MeshStandardMaterial){m.map?.dispose();m.emissiveMap?.dispose();}m.dispose();});};
  // Every floor × renovation combination, for static batching: state = floor*combinations + renovation bits.
  // A renovation whose parts each sit in a group of their own (its group and its additions), as do its originals, toggles
@@ -913,7 +936,7 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  // their visibility, on top of the states of any group around them (the east façade's centred dining table).
  const renovationIds=Object.keys(renovationState()) as RenovationId[],grouped=new Set<RenovationId>(['masterWindows','alignedGable','nook','nookWindow','garage','skylights','catslide','wideGlass','oakCorner','guestSuite','reformer','fourPoster','artWall','guestOpen','guestOffice','guestOfficeBed','guestTable']);
  const stateIds=renovationIds.filter(id=>!grouped.has(id)),combinations=1<<stateIds.length;
- const toggled=[...summerDoors,fixedKitchen,...renovation.doors,...[...grouped].flatMap(id=>[renovation.groups[id],...(originals[id]??[]),...(additions[id]??[])])];
+ const toggled=[...leaves,fixedKitchen,...renovation.doors,...[...grouped].flatMap(id=>[renovation.groups[id],...(originals[id]??[]),...(additions[id]??[])])];
  const stateOf=(level:Level,state:RenovationState)=>levels.indexOf(level)*combinations+stateIds.reduce((bits,id,i)=>bits|(state[id]?1<<i:0),0);
  const applyState=(index:number)=>{
   // Renovations toggle already-built groups. Only floor changes resize walls and piers.
@@ -925,6 +948,6 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  };
  // Upper-floor rooms stay visible behind the roofs in the whole-house view.
  const rendered=(mesh:T.Object3D)=>{for(let o:T.Object3D|null=mesh;o;o=o.parent){if(o.visible||o===basement)continue;if(o===upper&&currentLevel==='exterior'&&mesh.userData.alsoExterior)continue;return false;}return true;};
- return {summerDoors,meadow:garden.meadow,root,site,trees,upper,basement,ceilings,pickables,solidWalls:cutWalls.filter(o=>o.geometry===boxGeo),detail,setRenovations,setLevel,dispose,/** The house's parts in plan (main house, guest wing, link), and whether a point is inside one. */footprints:{outlines:[mainFootprint,guestOutline,linkOutline],indoors},stateCount:levels.length*combinations,stateOf,applyState,rendered,toggled,addCars};
+ return {meadow:garden.meadow,root,site,trees,upper,basement,ceilings,pickables,solidWalls:cutWalls.filter(o=>o.geometry===boxGeo),detail,setRenovations,setLevel,dispose,/** The house's parts in plan (main house, guest wing, link), and whether a point is inside one. */footprints:{outlines:[mainFootprint,guestOutline,linkOutline],indoors},stateCount:levels.length*combinations,stateOf,applyState,rendered,toggled,addCars};
 }
 export const levels:Level[]=['exterior','ground','upper','basement'];
