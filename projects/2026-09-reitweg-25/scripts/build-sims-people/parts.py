@@ -118,8 +118,9 @@ def strands(name,paths,m,root=.35):
             t=i/(n-1); h=wd/2*min(1,root+t*3.2)*(1-.88*max(0,(t-.45)/.55)**1.5); V_+=[P[i]-S[i]*h,P[i]+S[i]*h]; UV+=[(sh,t),(min(sh+.04,1),t)]; W_+=[w[i] if isinstance(w,list) else w]*2
             if i: F_.append((b0_+2*i-2,b0_+2*i-1,b0_+2*i+1,b0_+2*i))
     return mk(name,V_,F_,m,UV,[x or skin_from(v) for x,v in zip(W_,V_)])
+SLEEK=0. if HIM else .7       # near-black hair reflects its own color, not a gray film of sky
 def hairmat(name,dark,light,rough):
-    y,x=np.mgrid[0:64,0:128]; t=np.clip(.12+.75*(x/127)**1.6+.18*(y/63)-.1*(1-y/63)+.1*np.sin(x*1.7),0,1)[...,None]; return mat(name,image(name,srgb(dark)*(1-t)+srgb(light)*t),rough=rough)
+    y,x=np.mgrid[0:64,0:128]; t=np.clip(.12+.75*(x/127)**1.6+.18*(y/63)-.1*(1-y/63)+.1*np.sin(x*1.7),0,1)[...,None]; return mat(name,image(name,srgb(dark)*(1-t)+srgb(light)*t),rough=rough,metal=SLEEK)
 def snap(p): l,n,i,d=ftree.find_nearest(tuple(p)); n=np.array(n); return np.array(l),n
 browc={'him':('#2a1c13','#6d4c34'),'her':('#120d0a','#3a2b21')}[who]; HAIR=hairmat('hair',*browc,.62)
 brow=next(n for n in old if 'eyebrow' in n); bc=wc(old[brow]); gone('eyebrow'); paths=[]

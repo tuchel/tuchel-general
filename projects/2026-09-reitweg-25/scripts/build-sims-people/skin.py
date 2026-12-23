@@ -30,7 +30,7 @@ cheek=sum(near(np.array([nose[0]+q*.043,nose[1]+.028,nose[2]+.004]),.017) for q 
 ears=group('ears'); front=np.clip((-full[:,1]-.0)/.12,0,1)
 if HIM: bt=tree(wc(old['grinsegold_beard_sigmund_wip']),[p.vertices for p in old['grinsegold_beard_sigmund_wip'].data.polygons]); bd=np.array([bt.find_nearest(tuple(p))[3] or 1 if i in set(()) or full[i,2]>1.5 else 1. for i,p in enumerate(full)]); beardw=np.clip(1-(bd-.004)/.009,0,1)
 else: beardw=np.zeros(len(full))
-tone={'him':'#d2a085','her':'#ad8663'}[who]; flush={'him':(1.0,.80,.77),'her':(1.0,.90,.86)}[who]; lipcol=srgb({'him':'#b9776a','her':'#a05a4c'}[who])
+tone={'him':'#d2a085','her':'#9a724e'}[who]; flush={'him':(1.0,.80,.77),'her':(1.0,.90,.86)}[who]; lipcol=srgb({'him':'#b9776a','her':'#8f4c40'}[who])
 fm=raster(np.stack([lips,cheek+.6*near(nose+[0,.004,0],.009)+.5*ears,eyes_,beardw,scalp],1),1024,*(lambda l,h:(l,h))(np.array([huv.min()*0,0]),np.array([1.,1.])),headf) if False else None
 def finish_skin(lin,lo,hi,res,faces,amount):
     wts=np.stack([lips,np.clip(cheek+.7*near(nose+np.array([0,.004,0]),.008)+.45*ears,0,1.2),np.clip(eyes_,0,1),beardw,scalp,np.clip(lidline,0,1)],1); M_,hit=raster(wts,res,lo,hi,faces)
@@ -42,7 +42,7 @@ med=np.median(lin[int(.33*H_):int(.67*H_),int(.80*W__):int(.93*W__)].reshape(-1,
 lo=huv.min(0)-.004; hi=huv.max(0)+.004; res=1024
 Y,X=np.mgrid[0:res,0:res]; sx=(lo[0]+(X+.5)/res*(hi[0]-lo[0]))*W__-.5; sy=(lo[1]+(Y+.5)/res*(hi[1]-lo[1]))*H_-.5; x0=np.clip(sx.astype(int),0,W__-2); y0=np.clip(sy.astype(int),0,H_-2); fx=np.clip(sx-x0,0,1)[...,None]; fy=np.clip(sy-y0,0,1)[...,None]
 head_lin=(lin[y0,x0]*(1-fx)+lin[y0,x0+1]*fx)*(1-fy)+(lin[y0+1,x0]*(1-fx)+lin[y0+1,x0+1]*fx)*fy
-MHEAD=mat('skin-head',image('skin-head',finish_skin(head_lin,lo,hi,res,headf,1.)),rough=.48); MBODY=mat('skin',image('skin',lin*(1+.04*smoothnoise(H_,W__,300,5,1)[...,None])),rough=.55)
+MHEAD=mat('skin-head',image('skin-head',finish_skin(head_lin,lo,hi,res,headf,1.)),rough=.48 if HIM else .58); MBODY=mat('skin',image('skin',lin*(1+.04*smoothnoise(H_,W__,300,5,1)[...,None])),rough=.55 if HIM else .62)
 body.data.materials.clear(); body.data.materials.append(MBODY); body.data.materials.append(MHEAD)
 for f in headf: body.data.polygons[f].material_index=1
 uv[fl]=(uv[fl]-lo)/(hi-lo); uvl.foreach_set('uv',uv.ravel().astype(np.float32))
