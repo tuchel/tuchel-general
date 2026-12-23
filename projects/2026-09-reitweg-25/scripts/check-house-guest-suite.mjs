@@ -91,7 +91,8 @@ console.log(`Passed: the guest wing's roof frame stands ${GUEST_FRAME.offset} m 
 
 // Kitchenette Table: the bistro table and kilim go and the benches and table come; every piece stands on the gallery's
 // floor clear of the roof frame, the stair's rail and the counter, with 0.95 m or more to the counter and the bedroom wall.
-{const {GUEST_BOOTH:B}=await import('../tmp/guest-suite-check/guest-kitchenette.mjs'),{offeredState}=await import('../tmp/guest-suite-check/renovation-data.mjs');
+{assert(!root.getObjectByName('guest-booth-panel'),'nothing closes the rail beside the benches');
+ const {GUEST_BOOTH:B}=await import('../tmp/guest-suite-check/guest-kitchenette.mjs'),{offeredState}=await import('../tmp/guest-suite-check/renovation-data.mjs');
  const visible=name=>{let o=root.getObjectByName(name);assert(o,name+' exists');for(;o;o=o.parent)if(!o.visible)return false;return true;};
  for(const level of ['exterior','upper'])for(const on of [false,true]){model.setLevel(level);model.setRenovations(offeredState(on?['guestTable']:[]));
   for(const name of ['guest-gallery-bistro-table','guest-gallery-kilim'])assert.equal(visible(name),!on,`${level}: ${name}`);assert.equal(visible('guest-booth'),on,`${level}: guest-booth`);}
