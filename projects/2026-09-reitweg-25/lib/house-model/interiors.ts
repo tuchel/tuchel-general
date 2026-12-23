@@ -9,6 +9,7 @@ import {wineCellar} from './wine-cellar';
 import {hobbyRoom} from './hobby-room';
 import {garageFitout} from './garage-fitout';
 import {guestOffice} from './guest-office';
+import {guestBooth} from './guest-kitchenette';
 
 /** Recognizable existing pieces reconstructed from the original photo library.
  * Room registration follows the exposé. Furniture dimensions are visual estimates.
@@ -546,10 +547,12 @@ const cooker=group(g,-1.1,0,-.03);box(cooker,0,0,-.04,1.13,.91,.64,m.charcoal);f
  g=wing(1.07,-.603,Math.PI/2);g.name='guest-gallery-kitchenette';cabinets(g,4.076,.86,m.white);sink(g,0,0,.92);box(g,.85,.925,0,.47,.023,.44,m.charcoal);
  // The red folding bistro table, about 0.7 m across, stands against the bedroom wall between its door and the atrium
  // rail, a pink vase on it; a striped kilim runs down the middle of the gallery (owner photograph from the study door).
- g=wing(-1.1,1.04);g.name='guest-gallery-bistro-table';round(g,0,.7,0,.34,.02,coral);
+ g=wing(-1.1,1.04);g.name='guest-gallery-bistro-table';g.userData.replacedBy='guestTable';round(g,0,.7,0,.34,.02,coral);
  for(const d of [-.2,.2]){rod(g,[-.24,0,d],[.24,.7,d],.018,coral);rod(g,[.24,0,d],[-.24,.7,d],.018,coral);}for(const x of [-.24,.24]){rod(g,[x,.012,-.2],[x,.012,.2],.018,coral);rod(g,[x*.4,.4,-.2],[x*.4,.4,.2],.014,coral);}
  round(g,.05,.72,0,.055,.1,m.pink);solid(g,ball,m.pink,.05,.85,0,.045,.045,.045);
- g=wing(-.32,-.62);g.name='guest-gallery-kilim';box(g,0,.004,0,1.2,.012,2.4,m.pink);[m.rust,m.grey,rugPink,m.rust,m.cream,m.grey,rugPink,m.rust,m.grey].forEach((mat,i)=>box(g,0,.016,-1.04+i*.26,1.2,.004,.13,mat));
+ g=wing(-.32,-.62);g.name='guest-gallery-kilim';g.userData.replacedBy='guestTable';box(g,0,.004,0,1.2,.012,2.4,m.pink);[m.rust,m.grey,rugPink,m.rust,m.cream,m.grey,rugPink,m.rust,m.grey].forEach((mat,i)=>box(g,0,.016,-1.04+i*.26,1.2,.004,.13,mat));
+ // The table for four with built-in benches, in the bistro table's and the kilim's place (guest-kitchenette.ts).
+ g=wing(0,0);g.name='guest-booth';g.userData.addedBy='guestTable';guestBooth(g,material);
  // Guest bedroom: the bed turned across the room, its head to the west knee wall, centred under the west slope's roof windows
  // (owner's request); a stump table either side.
  g=place(upper,214.6,1149.2,Math.PI/2-.093);g.name='guest-bedroom-bed-under-skylights';bed(g,1.8);
