@@ -193,7 +193,7 @@ AP,AZ=121,34; pa=np.radians(np.linspace(-54,54,AP)); az=np.linspace(0,1,AZ); V2=
 R_=np.array([[max(E_at(z,a+o) for o in (-.05,0,.05)) for a in pa] for z in WAIST-(WAIST-.355)*az])
 for i,t in enumerate(az):
     z=WAIST-(WAIST-.355)*t; sw=.0028+.0145*max(0,(WAIST-z)/(WAIST-HEM))**.85
-    for k,a in enumerate(pa): g=math.sin(a*33+.4)*.6+math.sin(a*21+2)*.4; r=R_[i,k]+sw*1.02+.0045+(.0022+.0035*t)*g; V2.append((math.sin(a)*r,cy(z)-math.cos(a)*r,z)); U2.append((k/(AP-1),1-t))
+    for k,a in enumerate(pa): g=math.sin(a*33+.4)*.6+math.sin(a*21+2)*.4; r=R_[i,k]+sw*1.02+.0085+(.0022+.0035*t)*g; V2.append((math.sin(a)*r,cy(z)-math.cos(a)*r,z)); U2.append((k/(AP-1),1-t))
 F2=[(i*AP+k,(i+1)*AP+k,(i+1)*AP+k+1,i*AP+k+1) for i in range(AZ-1) for k in range(AP-1)]
 y,x=np.mgrid[0:512,0:512]; st_=(np.sin(x*2*np.pi/14)>.55)[...,None]; aimg=np.where(st_,srgb('#cf9ea2'),srgb('#b77d86'))*(1+.06*smoothnoise(512,512,14,9))[...,None]; hemb=(y<26)&(y>20); aimg[hemb]=srgb('#e2c6c4')
 silk=mat('apron',image('apron',aimg),rough=.5); mk('apron',V2,F2,silk,U2,[skirtw(p) for p in V2])
@@ -237,7 +237,7 @@ def halo(a):
 NB=190; ring=[halo(2*np.pi*k/NB) for k in range(NB)]; RP=np.array([p for p,n in ring]); RN=np.array([n for p,n in ring])
 for _ in range(8): RP=(np.roll(RP,1,0)+2*RP+np.roll(RP,-1,0))/4; RN=(np.roll(RN,1,0)+2*RN+np.roll(RN,-1,0))/4
 RN/=np.linalg.norm(RN,axis=1)[:,None]; RP+=RN*.013; RT=np.roll(RP,-1,0)-np.roll(RP,1,0); RT/=np.linalg.norm(RT,axis=1)[:,None]; RB=np.cross(RT,RN); arc=np.linalg.norm(np.roll(RP,-1,0)-RP,axis=1).sum(); turns=round(arc/.040)
-y,x=np.mgrid[0:64,0:128]; st_=.35+.35*np.sin((x+y*.6)*2*np.pi/9)+.2*np.sin((x+y*.6)*2*np.pi/23+1)+.2*smoothnoise(64,128,20,3); st_=np.clip(st_,0,1)[...,None]; BR=mat('hair-braid',image('hair-braid',srgb(browc[0])*(1-st_)*.8+srgb(browc[1])*st_),rough=.45)
+y,x=np.mgrid[0:64,0:128]; st_=.35+.35*np.sin((x+y*.6)*2*np.pi/9)+.2*np.sin((x+y*.6)*2*np.pi/23+1)+.2*smoothnoise(64,128,20,3); st_=np.clip(st_,0,1)[...,None]; BR=mat('hair-braid',image('hair-braid',srgb(browc[0])*(1-st_)*.8+srgb(browc[1])*st_),rough=.5,metal=SLEEK)
 for q in range(3):
     V_=[];F_=[];UV=[];NS=9; MM=NB+60
     for i in range(MM):
@@ -249,7 +249,7 @@ for q in range(3):
     mk(f'braid-{q}',V_,F_,BR,UV,[{'head':1.}]*len(V_))
 rkd=KDTree(NB); [rkd.insert(p,i) for i,p in enumerate(RP)]; rkd.balance()
 # A dark cap under the strands, held back from the hairline.
-capf=[p for p in FP if min(scalp[list(p)])>.5]; ids=sorted({i for p in capf for i in p}); mp={i:j for j,i in enumerate(ids)}; CAPM=mat('hair-cap',colour=browc[0],rough=.6); nrm=np.array([body.data.vertices[i].normal[:] for i in ids]); mk('hair-cap',full[ids]+nrm*.0022,[[mp[i] for i in p] for p in capf],CAPM,ws=[{'head':1.}]*len(ids))
+capf=[p for p in FP if min(scalp[list(p)])>.5]; ids=sorted({i for p in capf for i in p}); mp={i:j for j,i in enumerate(ids)}; CAPM=mat('hair-cap',colour=browc[0],rough=.7,metal=SLEEK); nrm=np.array([body.data.vertices[i].normal[:] for i in ids]); mk('hair-cap',full[ids]+nrm*.0022,[[mp[i] for i in p] for p in capf],CAPM,ws=[{'head':1.}]*len(ids))
 sf=[p for p in FP if max(scalp[list(p)])>.5]; ar=[]; 
 for p in sf: a,b_,c=full[p[0]],full[p[1]],full[p[2]]; ar.append(np.linalg.norm(np.cross(b_-a,c-a)))
 ar=np.array(ar); cnt=np.array([sum(scalp[list(p)]>.5) for p in sf]); pick=ar*(np.where(cnt<4,4.,1.)); pick/=pick.sum(); paths=[]
