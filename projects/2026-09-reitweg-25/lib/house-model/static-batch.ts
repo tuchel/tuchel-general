@@ -137,6 +137,18 @@ function expand(plan:BatchPlan,model:StaticModel,meshes:T.Mesh[]){
  model.apply(model.states-1);model.root.updateMatrixWorld(true);
  return variants;
 }
+/** Grain follows the long axis of an individual piece before it is merged. On a top
+ * face the normal projection runs along z. On an upright face it runs along y. */
+export const grain=(g:T.BufferGeometry)=>{
+ g.computeBoundingBox();const size=g.boundingBox!.getSize(new T.Vector3()),normal=g.attributes.normal;
+ const turn=new Float32Array(normal.count);
+ for(let i=0;i<normal.count;i++){
+  const x=Math.abs(normal.getX(i)),y=Math.abs(normal.getY(i)),z=Math.abs(normal.getZ(i));
+  const horizontal=y>=x&&y>=z;
+  if((horizontal?size.x:x>=z?size.z:size.x)>1.5*(horizontal?size.z:size.y))turn[i]=1;
+ }
+ g.setAttribute('grainTurn',new T.BufferAttribute(turn,1));
+};
 export function batchStatic(model:StaticModel,plan?:BatchPlan):StaticBatches{
  const {root,states}=model,external=new Set(model.externalRoots||[]),meshes=sources(root);
  const valid=plan&&plan.shape===shape(meshes,states,root)?plan:undefined;
@@ -157,18 +169,6 @@ export function batchStatic(model:StaticModel,plan?:BatchPlan):StaticBatches{
    }
   });
  });
- // Grain follows the long axis of an individual piece before it is merged. On a top
- // face the normal projection runs along z. On an upright face it runs along y.
- const grain=(g:T.BufferGeometry)=>{
-  g.computeBoundingBox();const size=g.boundingBox!.getSize(new T.Vector3()),normal=g.attributes.normal;
-  const turn=new Float32Array(normal.count);
-  for(let i=0;i<normal.count;i++){
-   const x=Math.abs(normal.getX(i)),y=Math.abs(normal.getY(i)),z=Math.abs(normal.getZ(i));
-   const horizontal=y>=x&&y>=z;
-   if((horizontal?size.x:x>=z?size.z:size.x)>1.5*(horizontal?size.z:size.y))turn[i]=1;
-  }
-  g.setAttribute('grainTurn',new T.BufferAttribute(turn,1));
- };
  const batches:T.Mesh[]=[];let runs=0;
  for(const {items,material,signature,mesh,parent} of buckets.values()){
   const uv=needsUV(material),colors=!!(material as T.MeshStandardMaterial).vertexColors;

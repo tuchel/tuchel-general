@@ -5,7 +5,7 @@ import {Dialog} from 'radix-ui';
 import {Vector3} from 'three';
 import type {HouseViewer} from '@/lib/house-model/viewer';
 import type {Level} from '@/lib/house-model/site-data';
-import {renovationState,type RenovationState} from '@/lib/house-model/renovation-data';
+import {doorsShut,oakDoors,renovationState,type RenovationState} from '@/lib/house-model/renovation-data';
 import {study,comfort,designWeek,plant,terminal,systems,groundSystems,winterReserve,type System} from '@/lib/house-model/climate';
 import {climateScene,layers,type Layer} from '@/lib/house-model/climate-scene';
 import {runs,type Fit} from '@/lib/house-model/joinery';
@@ -76,7 +76,7 @@ export default function CoolingOverlay({schematic,viewer,level,changes,onClose}:
  const [hour,setHour]=useState(16),[playing,play]=useState(false),[heat,setHeat]=useState(false);
  const [minimal,minimize]=useState(false);
  const [reset,recenter]=useState(0),[open,setOpen]=useState(false);
- const selected=useMemo(()=>building==='current'?{...changes,oakDoorsOpen:false}:{...renovationState(),kitchen:building==='oak',oakCorner:building==='oak'},[building,changes]);
+ const selected=useMemo(()=>building==='current'?doorsShut(changes):{...renovationState(),kitchen:building==='oak',oakCorner:building==='oak'},[building,changes]);
  const pair=useMemo(()=>(all?[false,true]:[false]).map(economy=>study(selected,economy,shade,leaky,offsets)),[all,selected,shade,leaky,offsets]);
  const st=pair[+eco],r=st.rooms.find(a=>a.id===room)??st.rooms[0],i=st.rooms.indexOf(r);
  const daily=mode==='Summer day',thermal=mode==='Thermal',winter=thermal&&heat;
@@ -225,7 +225,7 @@ export default function CoolingOverlay({schematic,viewer,level,changes,onClose}:
        </select></label>
        {original&&<p>The earlier cabinets and full plant routes are retained for comparison. They do not describe the fitted layout.</p>}
        <label>House<select aria-label="House" value={building} onChange={e=>{setBuilding(e.target.value);if(room==='winter'&&e.target.value==='base')choose('kitchen');}}><option value="current">Current changes</option><option value="base">As built</option><option value="oak">As built + Oak Corner</option></select></label>
-       {building==='current'&&changes.oakDoorsOpen&&<p>Oak Corner sliders are closed for sizing. Cooling pauses locally with the doors open.</p>}
+       {building==='current'&&oakDoors.some(d=>changes[d])&&<p>Oak Corner sliders are closed for sizing. Cooling pauses locally with the doors open.</p>}
        <label><input type="checkbox" checked={shade} onChange={e=>setShade(e.target.checked)}/> Exterior screens on sunlit glass</label>
        <label><input type="checkbox" checked={leaky} onChange={e=>setLeaky(e.target.checked)}/> Test higher heat loss and air leakage</label>
        <h3>Heat wave · 22–36°C outside</h3>
