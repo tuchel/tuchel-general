@@ -114,7 +114,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
   return offeredState(ids);
  });
  // Clouds start off, so the sun's light reads alone while the time of day is scanned.
- const [manualSun,setSun]=useState(()=>asksForSnow()?{...START,day:SNOW_DAY}:START),[clouds,setClouds]=useState(false),[neighbors,setNeighbors]=useState(false),[sims,setSims]=useState(false),[air,setAir]=useState<AirState>(initialAir);
+ const [manualSun,setSun]=useState(()=>asksForSnow()?{...START,day:SNOW_DAY}:START),[clouds,setClouds]=useState(false),[sims,setSims]=useState(false),[air,setAir]=useState<AirState>(initialAir);
  const [manualSnow,setSnowing]=useState(asksForSnow);
  const [manualRain,setRaining]=useState(asksForRain);
  const [settings,setWorld]=useState<World>(defaultWorld),[planets,setPlanets]=useState<string[]>([]);
@@ -222,7 +222,6 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
  useEffect(()=>{if(ready)api.current?.setWorld(cooling?defaultWorld:world);},[ready,world,cooling]);
  useEffect(()=>{if(ready&&!cooling)api.current?.setSun({enabled:true,...sun});},[ready,sun,cooling]);
  useEffect(()=>{if(ready)api.current?.setClouds(!cooling&&drifting);},[ready,drifting,cooling]);
- useEffect(()=>{if(ready)api.current?.setNeighbors(neighbors);},[ready,neighbors]);
  useEffect(()=>{if(ready)api.current?.setSims(!cooling&&sims);},[ready,sims,cooling]);
  useEffect(()=>{if(ready)api.current?.setSnowing(!cooling&&snowing);},[ready,snowing,cooling]);
  useEffect(()=>{if(ready)api.current?.setRaining(!cooling&&raining);},[ready,raining,cooling]);
@@ -378,7 +377,7 @@ export default function HouseModel({onNavigate}:{onNavigate?:(id:string)=>void})
      scene={world.mode} onScene={chooseScene} fire={!!world.fire} onFire={lit=>{fire(lit);if(lit){chooseView('fireside');setPanel(null);}}}>
      <SceneControls world={world} error={bernried.error} day={sun.day} dark={reading.elevation< -5} planets={planets} lines={()=>setWorld(prev=>({...prev,lines:!prev.lines}))} visit={v=>{chooseView(v);setPanel(null);}} fire={fire}/>
     </LightPanel>}
-    {panel==='more'&&<MorePanel onStudio={ready&&!busy?()=>{setPanel(null);setRegion(null);openStudio();}:undefined} onCooling={ready&&!busy?()=>{setPanel(null);setRegion(null);setCooling(api.current);}:undefined} onInspect={ready&&!busy?()=>{setPanel(null);setRegion(null);setInspecting(api.current);}:undefined} quality={quality} detected={detected} computer={computer} onQuality={chooseQuality} smooth={smooth} onSmooth={quality==='extreme'&&computer?chooseSmooth:undefined} air={air} heavy={tiers[quality].photographic} neighbors={neighbors} onNeighbors={setNeighbors} sims={sims} onSims={setSims} map={map} onMap={chooseMap}
+    {panel==='more'&&<MorePanel onStudio={ready&&!busy?()=>{setPanel(null);setRegion(null);openStudio();}:undefined} onCooling={ready&&!busy?()=>{setPanel(null);setRegion(null);setCooling(api.current);}:undefined} onInspect={ready&&!busy?()=>{setPanel(null);setRegion(null);setInspecting(api.current);}:undefined} quality={quality} detected={detected} computer={computer} onQuality={chooseQuality} smooth={smooth} onSmooth={quality==='extreme'&&computer?chooseSmooth:undefined} air={air} heavy={tiers[quality].photographic} sims={sims} onSims={setSims} map={map} onMap={chooseMap}
      onSave={limit=>{setPanel(null);void api.current?.saveImage(limit);}} onBreeze={on=>api.current?.breeze?.breeze(on)} onSound={on=>void api.current?.breeze?.sound(on)} onAbout={()=>{setPanel(null);setAbout(true);}}/>}
    </section>}
    {spot&&ready&&!panel&&api.current&&<WalkMarker spot={spot} viewer={api.current} onWalk={walkHere}/>}

@@ -10,7 +10,7 @@ const {landscapeContext}=await load('landscape-context'),{NEIGHBOR_LOT,neighborL
 const inside=([x,z],poly)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [xi,zi]=poly[i],[xj,zj]=poly[j];if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)c=!c;}return c;};
 const {group}=landscapeContext({foliage:foliageMaterials('leaves')});group.updateMatrixWorld(true);
 const lot=group.getObjectByName('neighbor-lot');assert(lot,'No. 27’s lot stands in the setting');
-// Its houses wait for the menu's neighbors switch; the court, garden and trees are always there.
+// Its houses stand beside the setting, not in it; the court, garden and trees are part of it.
 const lotHouses=neighborLotHouses();assert(!group.getObjectByName('neighbor-lot-roofs'),'no houses in the setting');
 for(const [part,names] of [[lotHouses,['neighbor-lot-white-walls','neighbor-lot-cream-walls','neighbor-lot-roofs','neighbor-lot-roof-glass','neighbor-garage-doors','neighbor-garage-frames']],[lot,['neighbor-lot-grass','neighbor-forecourt','neighbor-paving','neighbor-pond','neighbor-lot-trees']]])for(const name of names)assert(part.getObjectByName(name),`${name} in ${part.name}`);
 

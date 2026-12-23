@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as T from 'three';
 import {build} from 'esbuild';
-// Neighbors (a More toggle, off at first): the buildings across the fence, Nos. 21 and 23 to the north and No. 27 to
+// Neighbors (always there): the buildings across the fence, Nos. 21 and 23 to the north and No. 27 to
 // the south, from the Bavarian survey's LoD2 building models in plain off-white massing. They are placed by the
 // house's own LoD2 building, which covers the model's roofs; each stands on the model's ground at its own height,
-// outside the plot, with its faces turned outward. Shown outside only; the traced image follows.
+// outside the plot, with its faces turned outward. Shown outside only.
 await build({entryPoints:['lib/house-model/neighbors.ts','lib/house-model/build-model.ts','lib/house-model/site-data.ts'],outdir:'tmp/neighbors-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'error',loader:{'.json':'json'}});
 const {NEIGHBORS,neighborHouses,neighborVillage}=await import('../tmp/neighbors-check/neighbors.mjs'),{buildHouseModel}=await import('../tmp/neighbors-check/build-model.mjs'),{plotOutline}=await import('../tmp/neighbors-check/site-data.mjs');
 
@@ -65,11 +65,8 @@ assert.equal(start,p.count,'every face accounted for');
 {const dressed=new T.Box3().setFromObject(neighborVillage(groundAt,[21,23])),plain=new T.Box3();for(const b of NEIGHBORS.buildings)if(b.lot!==27)for(let i=0;i<b.footprint.length;i+=2)plain.expandByPoint(new T.Vector3(b.footprint[i],0,b.footprint[i+1]));
  for(const k of ['x','z'])assert(Math.abs(dressed.min[k]-plain.min[k]+.7)<.75&&Math.abs(dressed.max[k]-plain.max[k]-.7)<.75,`Nos. 21 and 23 stand on their footprints, eaves aside (${k})`);}
 
-// The wiring: off at first, a More toggle on every detail setting, built when first shown, outside only, credited.
-{const read=f=>fs.readFileSync(f,'utf8'),viewer=read('lib/house-model/viewer.ts'),page=read('components/studio/model/house-model.tsx'),panels=read('components/studio/model/model-panels.tsx');
- assert(/\[neighbors,setNeighbors\]=useState\(false\)/.test(page)&&/api\.current\?\.setNeighbors\(neighbors\)/.test(page),'off at first, sent to the view');
- assert(/^ *<Switch on=\{p\.neighbors\}.*onChange=\{p\.onNeighbors\}/m.test(panels),'a switch in the menu, in every detail setting');
- assert(/if\(on&&!neighbors\)\{\s*neighbors=setting\?neighborLotHouses\(\):[^]*?neighbors\.add\(setting\?neighborVillage\(floor,\[21,23\]\):neighborHouses\(/.test(viewer)&&/neighbors\.visible=neighborsOn&&level==='exterior'/.test(viewer),'built when first shown; outside only');
- assert(/setNeighbors:[^]*?live\?\.invalidate\(\);changed\(\);/.test(viewer),'the traced image follows');
+// The wiring: built with the scene at every detail setting, outside only, credited.
+{const read=f=>fs.readFileSync(f,'utf8'),viewer=read('lib/house-model/viewer.ts'),page=read('components/studio/model/house-model.tsx');
+ assert(/const neighbors=setting\?neighborLotHouses\(\):[^]*?neighbors\.add\(setting\?neighborVillage\(floor,\[21,23\]\):neighborHouses\(floor\)\);\}scene\.add\(neighbors\)/.test(viewer)&&/neighbors\.visible=level==='exterior'/.test(viewer),'built with the scene; outside only');
  assert(/Bayerische Vermessungsverwaltung, geodaten\.bayern\.de, CC BY 4\.0/.test(page),'credited in About this model');}
-console.log(`Passed: ${NEIGHBORS.buildings.length} neighbors' buildings (Nos. 21 and 23 north, No. 27 south) stand outside the plot, at their own heights on the model's ground, every wall facing out; the house's LoD2 roofs cover ${(covered*100).toFixed(1)}% on the model's roofs (overlap ${overlap.toFixed(3)} with the eaves); off at first, a More toggle, outside only, credited.`);
+console.log(`Passed: ${NEIGHBORS.buildings.length} neighbors' buildings (Nos. 21 and 23 north, No. 27 south) stand outside the plot, at their own heights on the model's ground, every wall facing out; the house's LoD2 roofs cover ${(covered*100).toFixed(1)}% on the model's roofs (overlap ${overlap.toFixed(3)} with the eaves); always there, outside only, credited.`);
