@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import * as T from 'three';
 import {build} from 'esbuild';
 // The guest wing's upper floor as photographed: its roof frame stands under the west slope, not under the ridge.
-await build({entryPoints:['lib/house-model/build-model.ts','lib/house-model/renovation-data.ts','lib/house-model/site-data.ts','lib/house-model/guest-office.ts'],outdir:'tmp/guest-suite-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'error'});
+await build({entryPoints:['lib/house-model/build-model.ts','lib/house-model/renovation-data.ts','lib/house-model/site-data.ts','lib/house-model/guest-office.ts','lib/house-model/moving-parts.ts'],outdir:'tmp/guest-suite-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'error'});
 const {buildHouseModel}=await import('../tmp/guest-suite-check/build-model.mjs');
 const {renovationState}=await import('../tmp/guest-suite-check/renovation-data.mjs');
 const {GUEST_FRAME}=await import('../tmp/guest-suite-check/site-data.mjs');
@@ -54,6 +54,31 @@ console.log(`Passed: the guest wing's roof frame stands ${GUEST_FRAME.offset} m 
    assert(!(p.x>-.78&&p.x<.1&&p.z>-3.6),`${o.parent.name} out of the door's swing`);}});
  const gap=O.east-O.desk.depth-(O.sofa.back+O.sofa.open);assert(gap>1,`a way past the open bed (${gap.toFixed(2)} m)`);
  console.log(`Passed: Guest Office swaps the study's furniture for ${pieces} parts clear of the roof frame, the slope and the door; ${gap.toFixed(2)} m between the open bed and the desk.`);}
+
+// The sofa bed in motion (moving-parts.ts): at its ends it fills what the resting sofa and bed fill, and on the way it stays
+// under the slope and clear of the roof frame. It is hidden at rest and outside the batches and the traced pictures.
+{const {movingParts}=await import('../tmp/guest-suite-check/moving-parts.mjs'),{offeredState}=await import('../tmp/guest-suite-check/renovation-data.mjs');
+ model.setLevel('exterior');model.setRenovations(offeredState(['guestOffice']));root.updateMatrixWorld(true);
+ const parts=movingParts(root),part=parts.parts.find(p=>p.moving.key==='guestOfficeBed');assert(part,'the sofa bed moves');assert(!part.group.visible&&parts.present(part));
+ part.group.traverse(o=>{if(o.isMesh)assert(o.userData.dynamic&&o.userData.skipPhotographic&&o.userData.passable,'the moving copy stays out of batches, traced pictures and the walker’s way');});
+ const box=(g,all=true)=>{const b=new T.Box3(),q=new T.Box3(),toOffice=g.parent.matrixWorld.clone().invert();g.updateMatrixWorld(true);const add=o=>{if(!o.visible)return;if(o.isMesh){o.geometry.computeBoundingBox();b.union(q.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld.clone().premultiply(toOffice)));}o.children.forEach(add);};g.children.forEach(add);return b;};
+ const frame=[];roof.traverse(o=>{if(['guest-post','guest-strut'].includes(o.name))frame.push(o);});const toRoof=roof.matrixWorld.clone().invert(),point=new T.Vector3();
+ const office=offeredState(['guestOffice']),open=offeredState(['guestOfficeBed']);
+ assert.deepEqual(parts.between(office,open),[part],'the bed alone differs');assert.equal(parts.between(offeredState([]),open),undefined,'a whole plan does not fold in');
+ for(const [name,t] of [['guest-office-sofa-closed',0],['guest-office-bed-open',1]]){part.moving.pose(t);const a=box(part.group),b=box(root.getObjectByName(name));
+  for(const k of ['min','max'])for(const x of ['x','y','z'])assert(Math.abs(a[k][x]-b[k][x])<.03,`${name}: the moving copy ends where it rests (${k} ${x} ${a[k][x].toFixed(3)}, ${b[k][x].toFixed(3)})`);}
+ parts.start(part,true);let steps=0;
+ while(!parts.step(1/30,open)){steps++;part.group.updateMatrixWorld(true);part.group.traverse(o=>{for(let a=o;a!==part.group;a=a.parent)if(!a.visible)return;if(!o.isMesh)return;assert(o.matrixWorld.elements.every(Number.isFinite));const {min,max}=o.geometry.boundingBox??(o.geometry.computeBoundingBox(),o.geometry.boundingBox);
+   for(const x of [min.x,0,max.x])for(const y of [min.y,max.y])for(const z of [min.z,0,max.z]){point.set(x,y,z).applyMatrix4(o.matrixWorld);for(const f of frame){const q=f.worldToLocal(point.clone());assert(Math.max(Math.abs(q.x),Math.abs(q.y),Math.abs(q.z))>.5,`the moving bed misses ${f.name}`);}
+    const p=point.clone().applyMatrix4(toRoof);assert(p.y-3.1<3.325-.73*Math.abs(p.x)&&p.y>3.09,`the moving bed keeps under the slope and above the floor (${p.toArray().map(v=>v.toFixed(2))})`);}});}
+ assert(Math.abs(steps/30-part.moving.seconds)<.1);
+ // Tapped again half way, it turns back from where it is.
+ parts.rest(office);parts.start(part,true);for(let i=0;i<30;i++)parts.step(1/30,open);const half=part.t;parts.start(part,false);parts.step(1/30,office);assert(part.t<half&&part.t>half-.05,'it turns back without a jump');
+ // A sight line onto the sofa finds it, and none does while the plan is off.
+ parts.rest(office);const eye=part.group.localToWorld(new T.Vector3(.2,1.6,-6)),seat=part.group.localToWorld(new T.Vector3(-2.2,.45,-7.7)),line=new T.Ray(eye,seat.sub(eye).normalize());
+ assert.equal(parts.hit(line)?.part,part);model.setRenovations(offeredState([]));assert.equal(parts.hit(line),undefined);assert(!parts.present(part));
+ const aside=part.moving.aside(-1.2,-7.7);assert(aside&&aside[1]>-6.6);assert.equal(part.moving.aside(.3,-7.7),undefined);
+ console.log(`Passed: a tap folds the sofa bed out in ${part.moving.seconds} s, clear of the roof frame and the slope, and back.`);}
 
 // The gallery kitchenette stands in the corner: its worktop meets the east wall along its length and the bedroom wall at its end.
 {const counter=root.getObjectByName('guest-gallery-kitchenette');assert(counter,'the kitchenette exists');

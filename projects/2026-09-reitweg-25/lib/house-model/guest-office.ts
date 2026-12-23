@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {kit,oldRandom,palette,solid,span,type Material} from './kit';
+import {moves,smooth} from './moving-parts';
 
 /**
  * The guest wing's upstairs study refitted as an office that sleeps and dines guests (James's pick, layout A with a
@@ -91,14 +92,44 @@ export function guestOffice(office:T.Group,material:Material,chair:(parent:T.Gro
  {const g=part('guest-office-sofa-frame');
   put(g,m.sageDark,[back,back+.24],[.1,.84],[s0,s1],soft);for(const z of [[s0,s0+arm],[s1-arm,s1]])put(g,m.sageDark,[back,back+closed-.04],[.1,.62],z,soft);
   for(const z of [s0+.08,s1-.08])for(const x of [back+.1,back+closed-.14])solid(g,cyl,m.black,x,.05,z,.018,.1,.018);}
- {const g=part('guest-office-sofa-closed');g.userData.replacedBy='guestOfficeBed';
+ const closedParts=part('guest-office-sofa-closed'),openParts=part('guest-office-bed-open');
+ {const g=closedParts;g.userData.replacedBy='guestOfficeBed';
   put(g,m.sageDark,[back+.2,back+closed-.02],[.12,.31],[s0+arm,s1-arm],soft);
   for(const z of [[s0+arm+.004,mid-.003],[mid+.003,s1-arm-.004]]){put(g,m.sage,[back+.28,back+closed],[.31,.48],z,soft);const o=solid(g,plump,m.sage,back+.33,.66,(z[0]+z[1])/2,.2,.42,z[1]-z[0]-.01);o.rotation.z=.14;}
   for(const [z,mat] of [[s0+arm+.24,m.ochre],[s1-arm-.24,m.linen]] as const){const o=solid(g,plump,mat,back+.52,.66,z,.14,.4,.42);o.rotation.z=.3;}}
- {const g=part('guest-office-bed-open');g.userData.addedBy='guestOfficeBed';const foot=back+open,head=foot-2,z=[mid-.8,mid+.8];
+ {const g=openParts;g.userData.addedBy='guestOfficeBed';const foot=back+open,head=foot-2,z=[mid-.8,mid+.8];
   put(g,m.black,[back+.24,foot-.02],[.24,.3],[z[0]+.01,z[1]-.01]);for(const x of [head+.75,foot-.1])for(const q of [z[0]+.08,z[1]-.08])solid(g,cyl,m.black,x,.12,q,.016,.24,.016);
   put(g,m.sheet,[back+.22,foot],[.3,.46],z,soft);
   // A linen duvet turned back at the pillows, and a folded throw across the foot.
   put(g,m.linen,[head+.62,foot+.025],[.36,.52],[z[0]-.035,z[1]+.035],soft);put(g,m.sheet,[head+.5,head+.8],[.47,.535],[z[0]-.03,z[1]+.03],soft);put(g,m.sage,[foot-.5,foot+.035],[.34,.535],[z[0]-.045,z[1]+.045],soft);
   for(const q of [mid-.4,mid+.4]){const o=solid(g,plump,m.sheet,head+.2,.555,q,.46,.17,.7);o.rotation.z=.12;}}
+ // The same sofa in motion, when it is tapped (moving-parts.ts): the cushions lift away into the back, the mattress folds
+ // out in three on its steel deck, puffing up as it goes, and the bedding settles on it.
+ const g=part('guest-office-sofa-moving'),start=back+.22,length=(open-.22)/3,foot=back+open,copies=(from:T.Group)=>from.children.map(o=>{const c=(o as T.Mesh).clone();g.add(c);return {o:c,at:c.position.clone(),size:c.scale.clone()};});
+ const [seat,...cushions]=copies(closedParts),bed=copies(openParts),legs=bed.slice(1,5),[duvet,turnback,throwOver,...pillows]=bed.slice(6);
+ // The bed's one deck and mattress, which three folding sections stand in for.
+ g.remove(bed[0].o,bed[5].o);
+ const sections=span(3).map(()=>{const s=new T.Group();g.add(s);return {s,deck:solid(s,unit,m.black),mattress:solid(s,soft,m.sheet)};});
+ type Piece=(typeof bed)[number];
+ /** A piece at `p` of its size, `lift` metres above its place while it is small. */
+ const grown=({o,at,size}:Piece,p:number,lift:number,scale=p)=>{o.visible=p>.01;if(!o.visible)return;o.position.copy(at);o.position.y+=lift*(1-p);o.scale.copy(size).multiplyScalar(scale);};
+ const pose=(t:number)=>{
+  // Loose cushions first, then the back's, then the seat's.
+  cushions.forEach((c,i)=>{const from=i>3?0:i%2?.05:.12,p=smooth(t,from,from+.17);grown(c,1-p,.16);if(c.o.visible)c.o.position.x-=(c.at.x-back-.2)*p*.7;});
+  const drawn=1-smooth(t,.24,.5);seat.o.visible=drawn>.01;seat.o.scale.x=seat.size.x*Math.max(drawn,.01);seat.o.position.x=seat.at.x-seat.size.x*(1-drawn)/2;
+  // Folded, the three sections lie on each other as thin as the seat; the middle one turns over and carries the last.
+  const turn=Math.PI*(1-smooth(t,.26,.64)),k=.3+.7*smooth(t,.34,.7),thick=.16*k,deck=.06*k,top=.3+thick,deep=thick+deck;
+  const [a,b,c]=sections;a.s.position.set(start,top,mid);b.s.position.set(start+length,top,mid);b.s.rotation.z=turn;
+  c.s.position.set(start+length+length*Math.cos(turn)+deep*Math.sin(turn),top+length*Math.sin(turn)-deep*Math.cos(turn)+deep,mid);
+  for(const {s,deck:steel,mattress} of sections){s.visible=t>.1;mattress.position.set(length/2,-thick/2,0);mattress.scale.set(length,thick,1.6);steel.position.set(length/2,-thick-deck/2,0);steel.scale.set(length-.004,deck,1.58);}
+  const down=smooth(t,.56,.72);for(const {o,size} of legs){o.visible=down>.01;o.scale.y=size.y*Math.max(down,.01);o.position.y=.24-o.scale.y/2;}
+  // The duvet draws down from the pillows to the foot.
+  const cover=smooth(t,.64,.88),from=duvet.at.x-duvet.size.x/2;duvet.o.visible=cover>.01;duvet.o.scale.x=duvet.size.x*Math.max(cover,.01);duvet.o.position.x=from+duvet.o.scale.x/2;
+  grown(turnback,smooth(t,.62,.74),.1);grown(throwOver,smooth(t,.8,.96),.22);
+  pillows.forEach((o,i)=>{const p=smooth(t,.76+i*.06,.94+i*.06);grown(o,p,.3,p+.12*Math.sin(Math.PI*p));});
+ };
+ moves(g,{key:'guestOfficeBed',seconds:2.4,dot:[[back+.95,.62,s0+.5],[foot-.5,.72,mid]],labels:['Open the sofa bed','Fold the sofa bed away'],
+  targets:['guest-office-sofa-frame','guest-office-sofa-closed','guest-office-bed-open'],pose,
+  // Off the rug to the south, where the way to the door is.
+  aside:(x,z)=>x<back+open+.35&&z<s1+.3?[Math.max(x,back+.95),s1+.7]:undefined});
 }
