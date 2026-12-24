@@ -301,6 +301,7 @@ export const PRICES: Close[] = [
     const [date, close] = l.split(' ');
     return { date, close: Number(close) };
   }),
+  { date: '2026-12-24', close: 155.15, intraday: '3:14 PM ET' },
 ];
 
 export type TargetPoint = {
