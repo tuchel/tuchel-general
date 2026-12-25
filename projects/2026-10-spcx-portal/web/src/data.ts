@@ -60,6 +60,7 @@ export const SRC = {
   doubleCatch: { label: 'Yahoo Finance, SpaceX stock pops after unprecedented Starship double catch, Dec 23, 2026', url: 'https://finance.yahoo.com/markets/stocks/article/spacex-stock-pops-after-unprecedented-starship-double-catch-reported-nvidia-chip-plan-172203851.html' },
   stifelDec: { label: 'MarketBeat, SpaceX given new $225.00 price target at Stifel Nicolaus, Dec 23, 2026', url: 'https://www.marketbeat.com/instant-alerts/analyst-spacex-nasdaq-spcx-given-new-22500-price-target-at-stifel-nicolaus-2026-12-23/' },
   bofaDec: { label: 'The Coin Republic, BofA\'s Ronald Epstein reaffirms Buy and $275 on SpaceX, Dec 22, 2026', url: 'https://www.thecoinrepublic.com/2026/12/22/spacex-stock-price-dips-but-analyst-sees-spcx-upside-to-275-heres-all/' },
+  ivesDec: { label: 'Yahoo Finance (Proactive Investors), Dan Ives raises SpaceX price target to $250 after Starship breakthrough, Dec 23, 2026', url: 'https://finance.yahoo.com/markets/stocks/articles/dan-ives-raises-spacex-price-135800755.html' },
   teslaTalksEnd: { label: 'TipRanks, Tesla and SpaceX end merger talks in regulatory filings, Dec 7, 2026', url: 'https://www.tipranks.com/news/spacex-stock-spcx-is-falling-in-pre-market-ahead-of-797-6-million-share-unlock-on-dec-8-what-investors-must-know' },
   fccStarmind: { label: 'TechCrunch, FCC approves SpaceX plan to put AI data centers in space, Nov 25, 2026', url: 'https://techcrunch.com/2026/11/25/fcc-approves-spacex-plan-to-put-ai-data-centers-in-space/' },
   cfraNov: { label: 'Motley Fool via Mitrade, CFRA keeps Sell and $115 target, Nov 17, 2026', url: 'https://www.mitrade.com/insights/news/live-news/article-8-2258831-20261117' },
@@ -292,6 +293,7 @@ const CLOSES = `
 2026-12-21 151.77
 2026-12-22 150.35
 2026-12-23 154.91
+2026-12-24 155.15
 `;
 
 /** `intraday` marks a price taken during the session, before the close. */
@@ -301,7 +303,6 @@ export const PRICES: Close[] = [
     const [date, close] = l.split(' ');
     return { date, close: Number(close) };
   }),
-  { date: '2026-12-24', close: 155.15, intraday: '3:14 PM ET' },
 ];
 
 export type TargetPoint = {
@@ -355,6 +356,7 @@ export const FIRMS: Firm[] = [
   { firm: 'China Renaissance', rating: 'Buy', points: [pt('2026-11-05', 194.2, SRC.crInit)] },
   { firm: 'HSBC', rating: 'Hold', points: [pt('2026-11-20', 150, SRC.hsbcNov)] },
   { firm: 'BNP Paribas Exane', rating: 'Underperform', points: [pt('2026-12-09', 100, SRC.bnpInit)] },
+  { firm: 'Yorkville Ives', rating: 'Outperform', points: [pt('2026-12-23', 250, SRC.ivesDec)] },
   { firm: 'Freedom Broker', rating: 'Buy', points: [pt('2026-12-21', 220, SRC.freedomInit)] },
   { firm: 'Wolfe Research', rating: 'Outperform', points: [pt('2026-06-12', 175, SRC.wolfeInit)] },
   { firm: 'Jefferies', rating: 'Buy', points: [pt('2026-11-23', 210, SRC.jefferiesInit, { horizon: '2027-11-23' }), pt('2026-12-01', 210, SRC.jefferiesDec)] },
