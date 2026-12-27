@@ -21,7 +21,13 @@ const CEILING=.28;
 const mainCeiling=(x:number)=>8-(8-2.95)*Math.abs(x)/6.55-.045-CEILING;
 /** A point in the guest roof's frame (x across, 0 at the ridge, west negative; z along, north negative) in world m. */
 const wingPoint=(x:number,z:number):[number,number]=>{const {center:[cx,cz],rotation:r}=guestRoofFrame;return [cx+x*Math.cos(r)+z*Math.sin(r),cz-x*Math.sin(r)+z*Math.cos(r)];};
-const guestCeiling=(x:number)=>GUEST_ROOF.ridge-(GUEST_ROOF.ridge-GUEST_ROOF.eave)*Math.abs(x)/((guestRoofFrame.width+GUEST_ROOF.overhang*2)/2)-.045-CEILING;
+/** The guest wing's plastered slope: the roof slab is .15 thick square to the slope, and the lining hangs CEILING under it. */
+const GUEST_SLOPE=(GUEST_ROOF.ridge-GUEST_ROOF.eave)/((guestRoofFrame.width+GUEST_ROOF.overhang*2)/2);
+const guestCeiling=(x:number)=>GUEST_ROOF.ridge-GUEST_SLOPE*Math.abs(x)-.15*Math.hypot(1,GUEST_SLOPE)-CEILING;
+
+/** The guest stair hall's bar and spots, in the guest roof's frame: the bar's x, its ends and its height (world m), and
+ * each spot's x and z (BCB428AA, to about 0.2 m). */
+export const GUEST_HALL_LIGHTS={x:-4.525,from:-2.7,to:1.4,y:2.74,spots:[[-4.25,1.2],[-4.25,-.55]]} as const;
 
 /** The upper rooms' and garden bedroom's own light, as unshadowed downward spots (room-lamps.ts): world
  * x, y, z; `reach` (m), the distance at which three's falloff ends; `gain` on the lamps' intensity. Each lights only
@@ -33,6 +39,8 @@ export const FIXTURE_LIGHTS:Lamp[]=[
  {at:[-2.9,5.2,.6],reach:6,gain:1.25},
  // Guest wing upstairs: study, kitchenette, bedroom.
  ...[[0,-6],[.4,-.6],[0,6.5]].map(([x,z])=>{const [wx,wz]=wingPoint(x,z);return {at:[wx,5.4,wz] as [number,number,number],reach:6,gain:1.25};}),
+ // Guest stair hall: the two spots over its outer wall, lighting the floor by the outside door.
+ {at:[...((q)=>[q[0],2.9,q[1]])(wingPoint(-4.1,.3))] as [number,number,number],reach:4.5,gain:.6},
  // Garden bedroom (ground floor), under its ceiling cylinders.
  {at:[...((q)=>[q[0],2.62,q[1]])(p(1100,286))] as [number,number,number],reach:11,gain:1},
  // Main hall: the gallery's rafter spots over the open stairwell light the hall floor through it (owner photograph of the
@@ -53,7 +61,7 @@ const makeMaterials=():FixtureMaterials=>{
  const brass=new T.MeshStandardMaterial({color:'#a8874a',roughness:.35,metalness:.8});
  return {black,glow,shade,brass};
 };
-const cylinder=new T.CylinderGeometry(1,1,1,16),sphere=new T.SphereGeometry(1,16,10),disc=new T.CircleGeometry(1,16);
+const block=new T.BoxGeometry(1,1,1),cylinder=new T.CylinderGeometry(1,1,1,16),sphere=new T.SphereGeometry(1,16,10),disc=new T.CircleGeometry(1,16);
 
 function kit(parent:T.Object3D,offset:number,m:FixtureMaterials){
  const add=(geo:T.BufferGeometry,mat:T.Material,x:number,y:number,z:number,sx:number,sy:number,sz:number,name:string)=>{const o=new T.Mesh(geo,mat);o.position.set(x-offset,y,z);o.scale.set(sx,sy,sz);o.name=name;o.receiveShadow=true;parent.add(o);return o;};
@@ -115,6 +123,13 @@ export function upperFixtures(upper:T.Group){
  for(const [x,z] of [[.8,-7.6],[-.8,-6.1],[.8,-4.4]])wingSpot(x,z,'guest-study-spot');
  for(const [x,z] of [[.8,-1.8],[-.6,-.4],[.8,.6]])wingSpot(x,z,'guest-gallery-spot');
  for(const [x,z] of [[.8,5.3],[.8,7.6],[0,8.6]])wingSpot(x,z,'guest-bedroom-spot');
+ // Guest stair hall, along its outer wall (BCB428AA, IMG_1594): a black bar from end wall to end wall just below the
+ // slope, and two black spots on the slope above it, each on a small canopy: in the south corner and north of the door.
+ {const {x,from,to,y,spots}=GUEST_HALL_LIGHTS,r=guestRoofFrame.rotation,[bx,bz]=wingPoint(x,(from+to)/2);
+  // Seen from the hall below as well as upstairs, so it shows in the whole-house view too (build-model.ts, alsoExterior).
+  const bar=g.add(block,m.black,bx,y,bz,.05,.08,to-from,'guest-hall-bar');bar.rotation.y=r;bar.userData.alsoExterior=true;
+  for(const [sx,sz] of spots){wingSpot(sx,sz,'guest-hall-spot');const [cx,cz]=wingPoint(sx,sz);
+   const canopy=g.add(cylinder,m.black,cx,guestCeiling(sx)-.006,cz,.045,.02,.045,'guest-hall-spot-canopy');canopy.rotation.set(0,r,Math.atan(GUEST_SLOPE),'YXZ');}}
  // A black swing-arm wall light with a glass globe over the guest bedroom's washbasin (IMG_1563, IMG_1615); it goes with
  // the basin when Guest Suite Updates moves it.
  const basin=upper.getObjectByName('guest-bedroom-corner-vanity');

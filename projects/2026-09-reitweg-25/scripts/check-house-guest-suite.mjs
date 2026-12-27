@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import * as T from 'three';
 import {build} from 'esbuild';
 // The guest wing's upper floor as photographed: its roof frame stands under the west slope, not under the ridge.
-await build({entryPoints:['lib/house-model/build-model.ts','lib/house-model/renovation-data.ts','lib/house-model/site-data.ts','lib/house-model/guest-office.ts','lib/house-model/guest-kitchenette.ts','lib/house-model/moving-parts.ts'],outdir:'tmp/guest-suite-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'error'});
+await build({entryPoints:['lib/house-model/build-model.ts','lib/house-model/renovation-data.ts','lib/house-model/site-data.ts','lib/house-model/guest-office.ts','lib/house-model/guest-kitchenette.ts','lib/house-model/moving-parts.ts','lib/house-model/ceiling-lights.ts'],outdir:'tmp/guest-suite-check',outExtension:{'.js':'.mjs'},bundle:true,platform:'node',format:'esm',packages:'external',logLevel:'error'});
 const {buildHouseModel}=await import('../tmp/guest-suite-check/build-model.mjs');
 const {renovationState}=await import('../tmp/guest-suite-check/renovation-data.mjs');
 const {GUEST_FRAME}=await import('../tmp/guest-suite-check/site-data.mjs');
@@ -31,7 +31,7 @@ console.log(`Passed: the guest wing's roof frame stands ${GUEST_FRAME.offset} m 
  const at=(x,y,z)=>new T.Vector3(F.center[0]+x*cos+z*sin,y,F.center[1]-x*sin+z*cos),slope=x=>6.29-.73*Math.abs(x);
  model.setLevel('exterior');model.setRenovations(renovationState());root.updateMatrixWorld(true);
  const shown=o=>{if(o.userData.alsoExterior)return true;for(;o;o=o.parent)if(!o.visible)return false;return true;},hall=new T.Box3().setFromPoints([at(-5,1.2,-3.5),at(-1.4,5,-3.5),at(-5,1.2,2),at(-1.4,5,2)]),walls=[];
- root.traverse(o=>{if(!o.isMesh||!shown(o)||/-roof-slope-/.test(o.name))return;for(let a=o;a;a=a.parent)if(/stair$|bookshelves|strut|purlin|window/.test(a.name))return;if(new T.Box3().setFromObject(o).intersectsBox(hall))walls.push(o);});
+ root.traverse(o=>{if(!o.isMesh||!shown(o)||/-roof-slope-/.test(o.name))return;for(let a=o;a;a=a.parent)if(/stair$|bookshelves|strut|purlin|window|guest-hall-bar/.test(a.name))return;if(new T.Box3().setFromObject(o).intersectsBox(hall))walls.push(o);});
  const ray=new T.Raycaster(),reach=(from,to)=>{const d=to.clone().sub(from);ray.set(from,d.clone().normalize());ray.far=6;return ray.intersectObjects(walls,false)[0]?.distance??Infinity;};
  let rays=0;for(const [name,dir,z] of [['north',-1,-1.7],['south',1,1.22]])for(const x of [-2.2,-2.6,-3,-3.18,-3.4,-3.8,-4.2]){const found=[];
   for(let y=2.25;y<slope(x)-.01;y+=.06){found.push(reach(at(x,y,z),at(x,y,z+dir)));rays++;}
@@ -39,6 +39,17 @@ console.log(`Passed: the guest wing's roof frame stands ${GUEST_FRAME.offset} m 
  for(const z of [-2.4,-1.5,-.6,.3,1.1]){const found=[];for(let y=2.42;y<2.9;y+=.04){found.push(reach(at(-3.5,y,z),at(-4.5,y,z)));rays++;}
   assert(Math.max(...found)-Math.min(...found)<.03,`the hall's outer wall is flush up to the slope at ${z} m`);}
  console.log(`Passed: the guest stair hall's three outer walls are flush from the hall to the slope (${rays} sightlines).`);}
+
+// The stair hall's bar runs from end wall to end wall on the outer wall, and its two spots hang from the slope above it.
+{const {GUEST_HALL_LIGHTS:L}=await import('../tmp/guest-suite-check/ceiling-lights.mjs'),{guestRoofFrame:F}=await import('../tmp/guest-suite-check/site-data.mjs'),cos=Math.cos(F.rotation),sin=Math.sin(F.rotation);
+ const at=(x,y,z)=>new T.Vector3(F.center[0]+x*cos+z*sin,y,F.center[1]-x*sin+z*cos),hall=new T.Box3().setFromPoints([at(-5,2.3,-3.5),at(-3.5,3.6,-3.5),at(-5,2.3,2),at(-3.5,3.6,2)]),around=[],bars=[],spots=[];
+ root.traverse(o=>{if(!o.isMesh)return;if(o.name==='guest-hall-bar')bars.push(o);else if(o.name==='guest-hall-spot')spots.push(o);else if(!/^guest-hall|light-cord/.test(o.name)&&new T.Box3().setFromObject(o).intersectsBox(hall))around.push(o);});
+ assert.equal(bars.length,1,'one bar');assert(bars[0].userData.alsoExterior,'the bar shows in the hall in the whole-house view');assert.equal(spots.length,L.spots.length,'two spots');
+ const ray=new T.Raycaster(),gap=(from,to)=>{ray.set(from,to.clone().sub(from).normalize());ray.far=3;return ray.intersectObjects(around,false)[0]?.distance??Infinity;},y=L.y,mid=(L.from+L.to)/2,x=L.x+.1;
+ const wall=[-2.4,mid,1.1].map(z=>gap(at(x,y,z),at(x-1,y,z))-.1-.025),ends=[gap(at(x,y,mid),at(x,y,mid-1))-(mid-L.from),gap(at(x,y,mid),at(x,y,mid+1))-(L.to-mid)];
+ assert(wall.every(g=>Math.abs(g)<.04),`the bar lies on the outer wall (${wall.map(g=>g.toFixed(3))})`);assert(ends.every(g=>Math.abs(g)<.06),`the bar reaches both end walls (${ends.map(g=>g.toFixed(3))})`);
+ for(const [sx,sz] of L.spots){const slope=2.6+gap(at(sx,2.6,sz),at(sx,4,sz)),drop=Math.min(...spots.map(o=>Math.abs(slope-new T.Box3().setFromObject(o).max.y-.1)));assert(drop<.02,`the spot hangs 0.1 m under the slope (off by ${drop.toFixed(3)} m)`);}
+ console.log(`Passed: the stair hall's bar on the outer wall (gaps ${wall.map(g=>g.toFixed(3))}; ends ${ends.map(g=>g.toFixed(3))}) and its two spots.`);}
 
 // Guest Suite Updates: the bedroom's washbasin goes and the shower room's comes, in the whole-house view (where the upper
 // floor's own group is hidden) and on the upper floor; neither shows on the ground floor.
