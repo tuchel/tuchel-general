@@ -24,6 +24,22 @@ for(const {at,size} of [...posts,...purlin])assert(at.x+size.x/2<-.5,'posts and 
 for(const {at} of struts)assert(at.x<-1.5,'struts run down to the west');
 console.log(`Passed: the guest wing's roof frame stands ${GUEST_FRAME.offset} m west of the ridge on ${posts.length} posts, with ${ties.length} tie beams to the east wall clear of a head and ${struts.length} raking struts; nothing stands under the ridge.`);
 
+// The stair hall beside the gallery is one open space up to the slope: its north, south and west walls each stand in one
+// plane from the hall floor to the ceiling (BCB428AA, IMG_1594), nothing stands boxed in under the slope, and the low
+// spaces behind the knee walls are closed.
+{const {guestRoofFrame:F}=await import('../tmp/guest-suite-check/site-data.mjs'),cos=Math.cos(F.rotation),sin=Math.sin(F.rotation);
+ const at=(x,y,z)=>new T.Vector3(F.center[0]+x*cos+z*sin,y,F.center[1]-x*sin+z*cos),slope=x=>6.29-.73*Math.abs(x);
+ model.setLevel('exterior');model.setRenovations(renovationState());root.updateMatrixWorld(true);
+ const shown=o=>{if(o.userData.alsoExterior)return true;for(;o;o=o.parent)if(!o.visible)return false;return true;},hall=new T.Box3().setFromPoints([at(-5,1.2,-3.5),at(-1.4,5,-3.5),at(-5,1.2,2),at(-1.4,5,2)]),walls=[];
+ root.traverse(o=>{if(!o.isMesh||!shown(o)||/-roof-slope-/.test(o.name))return;for(let a=o;a;a=a.parent)if(/stair$|bookshelves|strut|purlin|window/.test(a.name))return;if(new T.Box3().setFromObject(o).intersectsBox(hall))walls.push(o);});
+ const ray=new T.Raycaster(),reach=(from,to)=>{const d=to.clone().sub(from);ray.set(from,d.clone().normalize());ray.far=6;return ray.intersectObjects(walls,false)[0]?.distance??Infinity;};
+ let rays=0;for(const [name,dir,z] of [['north',-1,-1.7],['south',1,1.22]])for(const x of [-2.2,-2.6,-3,-3.18,-3.4,-3.8,-4.2]){const found=[];
+  for(let y=2.25;y<slope(x)-.01;y+=.06){found.push(reach(at(x,y,z),at(x,y,z+dir)));rays++;}
+  assert(Math.max(...found)-Math.min(...found)<.03,`the hall's ${name} wall is flush up to the slope ${-x} m west of the ridge (${Math.min(...found).toFixed(2)} to ${Math.max(...found).toFixed(2)} m away)`);}
+ for(const z of [-2.4,-1.5,-.6,.3,1.1]){const found=[];for(let y=2.42;y<2.9;y+=.04){found.push(reach(at(-3.5,y,z),at(-4.5,y,z)));rays++;}
+  assert(Math.max(...found)-Math.min(...found)<.03,`the hall's outer wall is flush up to the slope at ${z} m`);}
+ console.log(`Passed: the guest stair hall's three outer walls are flush from the hall to the slope (${rays} sightlines).`);}
+
 // Guest Suite Updates: the bedroom's washbasin goes and the shower room's comes, in the whole-house view (where the upper
 // floor's own group is hidden) and on the upper floor; neither shows on the ground floor.
 {const visible=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true;};

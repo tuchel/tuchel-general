@@ -11,7 +11,7 @@ export function guestStair(timber:T.Material,steel:T.Material){
  const rail=(a:number[],b:number[],width=.03)=>{const u=new T.Vector3(...a),v=new T.Vector3(...b);const o=box(g,0,0,0,width,u.distanceTo(v),width,steel);o.position.copy(u.clone().add(v).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.sub(u).normalize());};
  // Local frame: x east, z south. The flight starts at the plan's start circle (z 884), clear of the entrance door.
  const base=.16,top=3.1,risers=16,rise=(top-base)/risers,step=(i:number)=>base+(i+1)*rise;
- const west=-.28,east=.72,northFlightSouth=.44,north=-.55,start=2.1,end=2.3;
+ const west=-.28,east=.72,northFlightSouth=.44,north=-.79,start=2.1,end=2.3;
  // West flight: six treads rising north.
  const westDepth=(start-northFlightSouth)/6;
  for(let i=0;i<6;i++){const zc=start-(i+.5)*westDepth;box(g,(west+east)/2,step(i)-.055,zc,east-west,.055,westDepth+.03,timber);box(g,east-.02,step(i),zc,.025,.92,.025,steel);}

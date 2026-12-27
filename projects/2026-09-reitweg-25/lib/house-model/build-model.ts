@@ -369,7 +369,12 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
   const t0=GARAGE_DOOR[0]+.01;hang.door(ground,'door-garage-corridor',{what:'door to the garage',leaves:[{parts:[garageDoor],hinge:[ax+ux*t0-uz*.15,az+uz*t0+ux*.15],turn:turning([ux,uz],[-uz,ux])}]});}
  // Two opaque boarded garage doors on the west façade.
  facade(ground,p(116,535),p(93,766),[{from:.7,to:3.3,sill:0,head:2.05,kind:'garage'},{from:3.85,to:6.35,sill:0,head:2.05,kind:'garage'}],'guest');
+ // The guest hall's end walls, along the stair in the north and by the bedroom in the south, run flush from the hall floor
+ // up to the slope, with no ledge between (BCB428AA, IMG_1594). Their center lines, in the upper plan's trace pixels.
+ const atriumNorth=(x:number)=>780+(x-207)*9/85,atriumSouth=(x:number)=>934+(x-193)*9.4/84.5;
  for(const a of [[106,766,350,790],[210,781,198,893],[92,929,193,940],[80,987,183,997],[189,981,188,1000],[145,1000,143,1052],[80,1078,145,1082]])wall(ground,...a as [number,number,number,number]);
+ // The hall's north wall stands flush under the study's wall above it (BCB428AA).
+ wall(ground,90,atriumNorth(142),207,atriumNorth(259));
  // The middle wall between the yoga room and the wellness room, in a group of its own so the Pilates studio, and the Open
  // Yoga & Wellness Rooms change, can take it out.
  {const middle=new T.Group();middle.name='guest-middle-wall';middle.userData.studioWall=true;middle.userData.replacedBy='guestOpen';ground.add(middle);wall(middle,236,945,338,956);
@@ -413,18 +418,16 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  // A steel hanger rod ties the stair-side rail up to the ceiling a little south of the stair's head (owner photograph).
  bar(upper,p(958,0)[0],4.08,p(0,505)[1],5.27-4.08).name='gallery-rail-hanger';
  // The upper-floor view keeps the real ground floor beneath, seen through the atrium.
- // The guest gallery has a real open stair atrium along its west side.
- const guestUpper=[[222,544],[397,563],[332,1221],[163,1209],[188,934],[254,932],[267,802],[200,796]].map(([x,z])=>p(x,z));
+ // The guest gallery has a real open stair atrium along its west side, from the study's wall to the bedroom's.
+ const guestUpper=[[222,544],[397,563],[332,1221],[163,1209],[188,atriumSouth(188)],[253,atriumSouth(253)],[267,802],[246,797],[246,atriumNorth(246)],[202,atriumNorth(202)]].map(([x,z])=>p(x,z));
  const guestSlabShape=new T.Shape(guestUpper.map(([x,z])=>new T.Vector2(x,-z)));
- const guestAtrium=[[212,796],[267,802],[254,932],[198,926]].map(([x,z])=>p(x,z));
- // The stair opening meets the west edge; a notch avoids floor crossing the turning flight.
  const guestSlabGeo=new T.ExtrudeGeometry(guestSlabShape,{depth:.15,bevelEnabled:false});guestSlabGeo.rotateX(-Math.PI/2);const guestSlab=add(guestSlabGeo,m.floor,upper,'guest');guestSlab.position.y=2.95;guestSlab.name='guest-floor-with-atrium';
  // The bedroom's door lines up with the study's across the gallery, and the shower room's east wall with its west jamb;
  // the shower room's door is at the shower's side (upper plan; owner photographs from the study door and the bedroom).
  partitions.push({walls:[[207,780,292,789],[324,793,371,798],[193,934,277.5,943.4],[309.6,946.4,356,951],[186,1035,264.8,1043.9],[193,934,186,1035],[274.3,943,271.7,971.1],[268.8,1001.7,264.8,1043.9]],floor:3.07,roof:'guest'});
  // Named without "stair": the whole-house view leaves out upper-floor pieces named for stairs (duplicates of the ground ones).
  const guestLanding=poly([[246,797],[267,802],[263,839],[242,836]].map(([x,z])=>p(x,z)),.15,2.95,m.floor,upper);guestLanding.name='guest-upper-landing';
- for(const [a,b] of [[p(263,839),guestAtrium[2]],[guestAtrium[2],guestAtrium[3]]] as [number[],number[]][]){
+ {const a=p(263,839),b=p(253.5,936.5);
   for(const y of [3.28,3.52,3.76,4.02])segment(upper,[a[0],y,a[1]],[b[0],y,b[1]],.025,m.dark);
   for(let t=0;t<=1.01;t+=.25)box(upper,a[0]+(b[0]-a[0])*t,3.1,a[1]+(b[1]-a[1])*t,.045,.96,.045,m.dark);
  }
@@ -766,11 +769,11 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
    pile.forEach((list,k)=>{if(!list.length)return;const o=new T.Mesh(mergeGeometries(list),colours[k]);list.forEach(g=>g.dispose());o.castShadow=o.receiveShadow=true;stack.add(o);});}
  }
  knee(mainUnder,3.07,eastKnee,185,eastKnee,873,true);knee(mainUnder,3.07,eastKnee,185,eastKnee,873,true);
- knee(guestUnder,3.1,222,546,200,794);knee(guestUnder,3.1,188,936,163,1207);knee(guestUnder,3.1,395,565,334,1219);
+ knee(guestUnder,3.1,222,546,201,atriumNorth(201));knee(guestUnder,3.1,188,936,163,1207);knee(guestUnder,3.1,395,565,334,1219);
  // Upper partitions rise to the ceiling. Doorways (gaps of 0.55–1.45 m between wall runs on one line) get a head piece,
  // a pale spruce frame and a black round switch on each side (owner photos).
- const partition=(under:(x:number,z:number)=>number,floor:number,a:[number,number],b:[number,number],from=0)=>{
-  const len=Math.hypot(b[0]-a[0],b[1]-a[1]),dx=(b[0]-a[0])/len,dz=(b[1]-a[1])/len,steps=Math.max(2,Math.ceil(len/.1));
+ const partition=(under:(x:number,z:number)=>number,floor:number,a:[number,number],b:[number,number],from=0,pieces=0)=>{
+  const len=Math.hypot(b[0]-a[0],b[1]-a[1]),dx=(b[0]-a[0])/len,dz=(b[1]-a[1])/len,steps=pieces||Math.max(2,Math.ceil(len/.1));
   const outline=[new T.Vector2(0,from),new T.Vector2(len,from)];
   for(let i=steps;i>=0;i--){const u=len*i/steps;outline.push(new T.Vector2(u,Math.max(from+.05,under(a[0]+dx*u+UPPER_PLAN_X_OFFSET,a[1]+dz*u)-CEILING+.01-floor)));}
   const geometry=new T.ExtrudeGeometry(new T.Shape(outline),{depth:.18,bevelEnabled:false});geometry.translate(0,0,-.09);
@@ -802,9 +805,13 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
   ['door-gallery-wc','gallery WC’s door',[[1164,449],[1164,425]],-1],['door-master','master bedroom door',[[1132,668],[1100,668]],-1],['door-master-bath','master bathroom door',[[1042,860],[1042,824]],-1],
   ['door-guest-study','guest study door',[[292,789],[324,793]],-1],['door-guest-bedroom','guest bedroom door',[[277.5,943.4],[309.6,946.4]],1,0],['door-guest-bath','guest bathroom door',[[271.7,971.1],[268.8,1001.7]],-1],
  ] as [HouseDoor,string,[[number,number],[number,number]],1|-1,number?][])roomDoor(upperSwaps,key,what,way,side,3.07,{face});
- // The low corner under the guest roof between the stair's foot and the end of the gallery rail is walled off up to the
- // roof (owner): plastered walls from the hall ceiling, along the stair's foot and the rail's line.
- for(const [x1,z1,x2,z2] of [[193,934,198,884],[198,884,133,884]])partition(guestUnder,2.85,p(x1,z1),p(x2,z2));
+ // The atrium's end walls run on west to the outer wall and close the low space behind the knee walls, each with one
+ // straight top under the slope. Strips fill the depth of the floor under the study's and bedroom's walls, and the outer
+ // wall reaches up to the slope.
+ for(const [line,west,knee,floorEdge] of [[atriumNorth,143,207,246],[atriumSouth,130,193,254]] as const){
+  partition(guestUnder,2.79,p(west,line(west)),p(knee,line(knee)),0,1).userData.alsoExterior=true;
+  wall(upper,knee,line(knee),floorEdge,line(floorEdge),.28,2.79,m.upperPlaster).userData.alsoExterior=true;}
+ wall(upper,153.6,774,138.3,928,.21,2.79,m.upperPlaster).userData.alsoExterior=true;
  // The entrance roof runs east–west and covers the north courtyard loggia.
  // The entrance roof's ridge dies into the guest and main roof slopes; its ends sit just inside them.
  const connector=p(625,663),linkRidge=4.75,meets=(under:(x:number,z:number)=>number,from:number,to:number)=>{let a=from,b=to;for(let i=0;i<40;i++){const mid=(a+b)/2;if((under(mid,connector[1])+.045>linkRidge)===(under(a,connector[1])+.045>linkRidge))a=mid;else b=mid;}return (a+b)/2;};
@@ -917,7 +924,7 @@ export function buildHouseModel(realistic=false,setting?:T.Object3D,foliageIn?:R
  // height, the gap between ceiling and floor (and the openings' uncapped sides) never shows through.
  const edge=(opening:number[][],top:number)=>opening.forEach((a,i)=>{const b=opening[(i+1)%opening.length],u=p(a[0],a[1]),v=p(b[0],b[1]);
   const band=box(ceilings,(u[0]+v[0])/2,2.79,(u[1]+v[1])/2,Math.hypot(v[0]-u[0],v[1]-u[1])+.03,top-2.79,.03,m.plaster);band.rotation.y=-Math.atan2(v[1]-u[1],v[0]-u[0]);band.name='stair-opening-edge';band.castShadow=false;passable(band);});
- const mainOpening=[[906,458],[948,458],[948,466],[1044,466],[1044,668],[906,668]],guestOpening=[[96,782],[215,792],[202,932],[146,926],[146,884],[93,884]];
+ const mainOpening=[[906,458],[948,458],[948,466],[1044,466],[1044,668],[906,668]],guestOpening=[[97,atriumNorth(149)],[215,atriumNorth(267)],[201,atriumSouth(253)],[81,atriumSouth(133)]];
  ceiling([[795,182],[1229,182],[1229,877],[795,877]],mainOpening).name='main-ground-ceiling';edge(mainOpening,3.07);
  ceiling([[116,535],[475,573],[461,668],[367,671],[316,1228],[49,1208]],guestOpening).name='guest-ground-ceiling';edge(guestOpening,2.95);
  // The link's ceiling is plastered and pitched over the corridor, rising from the wall heads to a ridge along its middle,
