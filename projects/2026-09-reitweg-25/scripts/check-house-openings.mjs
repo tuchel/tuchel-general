@@ -65,6 +65,7 @@ glass('guest north window sill 0.95 m',...guestNorth,5.4,slab+1,guest);
 const courtyard=p(625,620),linkNorth=[p(478,574),p(811,574)],linkSouth=[p(464,667),p(811,667)];
 for(const t of [.3,.6,.9]){const r=probe(...linkNorth,t,slab+1.5,courtyard);assert(r==='front-door',`the front door is solid at ${t} m along (${r})`);}
 glass('front door side light',...linkNorth,1.6,slab+1.2,courtyard);
+{const leaves=[];root.traverse(o=>{if(o.name==='guest-outside-door')leaves.push(o);});assert.equal(leaves.length,1,'the guest hall has one solid outside door');const light=c=>c.getHSL({},T.SRGBColorSpace).l,[inside,outside]=[4,5].map(i=>light(leaves[0].material[i].color)).sort((a,b)=>b-a);assert(inside>.6&&outside<.5,'pale spruce toward the hall, stained brown outside');}
 {let tone;root.traverse(o=>{if(o.name==='front-door')tone=o.material.color;});assert(tone&&tone.getHSL({},T.SRGBColorSpace).l>.6,'the front door is pale spruce');}
 for(const t of [2,4.2,6.41])solid(`a glazing post at ${t} m along`,...linkNorth,t,slab+1.2,courtyard);
 glass('north glazing between posts',...linkNorth,2.6,slab+1.2,courtyard);
