@@ -154,6 +154,7 @@ const ROWS = `
 2026-12-21 43.3 27897.92 17.00
 2026-12-22 48.9 27528.26 17.35
 2026-12-23 51.7 27865.04 15.68
+2026-12-24 54.3 28003.51 -
 `;
 
 export type MarketDay = { date: string; mood: number; ndx: number; vix: number };

@@ -163,9 +163,17 @@ export function whatIf(close: number, mood: number, ndx: number): WhatIf {
   return { close, position: pos, target, relative, sales, credit, mood, score: (credit + mood) / 2, was: ((target + relative) / 2 + mood) / 2 };
 }
 
-/** The next weekday after a date (exchange holidays aside), for placing the what-if on the time axis. */
+/** US exchange full-day holidays (NYSE/Nasdaq calendar), from Dec 2026 through 2027. */
+const HOLIDAYS = new Set([
+  '2026-12-25',
+  '2027-01-01', '2027-01-18', '2027-02-15', '2027-03-26', '2027-05-31', '2027-06-18',
+  '2027-07-05', '2027-09-06', '2027-11-25', '2027-12-24',
+]);
+
+/** The next trading day after a date (weekends and HOLIDAYS skipped), for placing the what-if on the time axis. */
 export function nextSession(iso: string): string {
   const d = new Date(`${iso}T00:00:00Z`);
-  do d.setUTCDate(d.getUTCDate() + 1); while (d.getUTCDay() === 0 || d.getUTCDay() === 6);
+  const closed = () => d.getUTCDay() === 0 || d.getUTCDay() === 6 || HOLIDAYS.has(d.toISOString().slice(0, 10));
+  do d.setUTCDate(d.getUTCDate() + 1); while (closed());
   return d.toISOString().slice(0, 10);
 }

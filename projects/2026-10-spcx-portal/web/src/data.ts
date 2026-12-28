@@ -61,6 +61,7 @@ export const SRC = {
   stifelDec: { label: 'MarketBeat, SpaceX given new $225.00 price target at Stifel Nicolaus, Dec 23, 2026', url: 'https://www.marketbeat.com/instant-alerts/analyst-spacex-nasdaq-spcx-given-new-22500-price-target-at-stifel-nicolaus-2026-12-23/' },
   bofaDec: { label: 'The Coin Republic, BofA\'s Ronald Epstein reaffirms Buy and $275 on SpaceX, Dec 22, 2026', url: 'https://www.thecoinrepublic.com/2026/12/22/spacex-stock-price-dips-but-analyst-sees-spcx-upside-to-275-heres-all/' },
   ivesDec: { label: 'Yahoo Finance (Proactive Investors), Dan Ives raises SpaceX price target to $250 after Starship breakthrough, Dec 23, 2026', url: 'https://finance.yahoo.com/markets/stocks/articles/dan-ives-raises-spacex-price-135800755.html' },
+  dbDec: { label: 'Benzinga, SpaceX stock slips: what\'s going on? (Deutsche Bank\'s Edison Yu, Buy, $250, Wednesday note), Dec 28, 2026', url: 'https://www.benzinga.com/trading-ideas/movers/26/12/64454282/spacex-stock-slips-whats-going-on' },
   teslaTalksEnd: { label: 'TipRanks, Tesla and SpaceX end merger talks in regulatory filings, Dec 7, 2026', url: 'https://www.tipranks.com/news/spacex-stock-spcx-is-falling-in-pre-market-ahead-of-797-6-million-share-unlock-on-dec-8-what-investors-must-know' },
   fccStarmind: { label: 'TechCrunch, FCC approves SpaceX plan to put AI data centers in space, Nov 25, 2026', url: 'https://techcrunch.com/2026/11/25/fcc-approves-spacex-plan-to-put-ai-data-centers-in-space/' },
   cfraNov: { label: 'Motley Fool via Mitrade, CFRA keeps Sell and $115 target, Nov 17, 2026', url: 'https://www.mitrade.com/insights/news/live-news/article-8-2258831-20261117' },
@@ -303,6 +304,7 @@ export const PRICES: Close[] = [
     const [date, close] = l.split(' ');
     return { date, close: Number(close) };
   }),
+  { date: '2026-12-28', close: 153.61, intraday: '10:59 AM ET' },
 ];
 
 export type TargetPoint = {
@@ -330,7 +332,7 @@ export const FIRMS: Firm[] = [
   { firm: 'Cantor Fitzgerald', rating: 'Overweight', points: [pt('2026-10-20', 246, SRC.cantorQ3), pt('2026-10-21', 345, SRC.cantorQ3)] },
   { firm: 'Barclays', rating: 'Overweight', points: [pt('2026-10-20', 254, SRC.q3Moves), pt('2026-10-21', 300, SRC.q3Moves)] },
   { firm: 'Wells Fargo', rating: 'Overweight', points: [pt('2026-07-07', 230, SRC.coverageMs), pt('2026-10-20', 214, SRC.q3MovesKucoin), pt('2026-10-21', 274, SRC.q3MovesKucoin), pt('2026-12-14', 240, SRC.wellsDec)] },
-  { firm: 'Deutsche Bank', rating: 'Buy', points: [pt('2026-07-07', 255, SRC.coverage)] },
+  { firm: 'Deutsche Bank', rating: 'Buy', points: [pt('2026-07-07', 255, SRC.coverage), pt('2026-12-23', 250, SRC.dbDec)] },
   { firm: 'Macquarie', rating: 'Outperform', points: [pt('2026-07-07', 250, SRC.coverage), pt('2026-12-07', 265, SRC.macquarieDec)] },
   { firm: 'Clear Street', rating: 'Not stated', points: [pt('2026-10-20', 217, SRC.q3Moves), pt('2026-10-21', 248, SRC.q3Moves)] },
   { firm: 'Goldman Sachs', rating: 'Buy', points: [pt('2026-07-07', 205, SRC.coverage), pt('2026-10-20', 230, SRC.gsQ3), pt('2026-10-21', 245, SRC.gsQ3)] },
