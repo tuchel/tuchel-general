@@ -62,6 +62,7 @@ export const SRC = {
   bofaDec: { label: 'The Coin Republic, BofA\'s Ronald Epstein reaffirms Buy and $275 on SpaceX, Dec 22, 2026', url: 'https://www.thecoinrepublic.com/2026/12/22/spacex-stock-price-dips-but-analyst-sees-spcx-upside-to-275-heres-all/' },
   ivesDec: { label: 'Yahoo Finance (Proactive Investors), Dan Ives raises SpaceX price target to $250 after Starship breakthrough, Dec 23, 2026', url: 'https://finance.yahoo.com/markets/stocks/articles/dan-ives-raises-spacex-price-135800755.html' },
   dbDec: { label: 'Benzinga, SpaceX stock slips: what\'s going on? (Deutsche Bank\'s Edison Yu, Buy, $250, Wednesday note), Dec 28, 2026', url: 'https://www.benzinga.com/trading-ideas/movers/26/12/64454282/spacex-stock-slips-whats-going-on' },
+  cowenDec29: { label: 'Invezz, SpaceX stock is up but Big Short investor is betting against Musk (TD Cowen reiterates Buy, $224), Dec 29, 2026', url: 'https://invezz.com/news/2026/12/29/spacex-stock-is-up-but-big-short-investor-is-betting-against-musk/' },
   teslaTalksEnd: { label: 'TipRanks, Tesla and SpaceX end merger talks in regulatory filings, Dec 7, 2026', url: 'https://www.tipranks.com/news/spacex-stock-spcx-is-falling-in-pre-market-ahead-of-797-6-million-share-unlock-on-dec-8-what-investors-must-know' },
   fccStarmind: { label: 'TechCrunch, FCC approves SpaceX plan to put AI data centers in space, Nov 25, 2026', url: 'https://techcrunch.com/2026/11/25/fcc-approves-spacex-plan-to-put-ai-data-centers-in-space/' },
   cfraNov: { label: 'Motley Fool via Mitrade, CFRA keeps Sell and $115 target, Nov 17, 2026', url: 'https://www.mitrade.com/insights/news/live-news/article-8-2258831-20261117' },
@@ -295,6 +296,7 @@ const CLOSES = `
 2026-12-22 150.35
 2026-12-23 154.91
 2026-12-24 155.15
+2026-12-28 154.47
 `;
 
 /** `intraday` marks a price taken during the session, before the close. */
@@ -304,7 +306,7 @@ export const PRICES: Close[] = [
     const [date, close] = l.split(' ');
     return { date, close: Number(close) };
   }),
-  { date: '2026-12-28', close: 153.61, intraday: '10:59 AM ET' },
+  { date: '2026-12-29', close: 156.86, intraday: '1:35 PM ET' },
 ];
 
 export type TargetPoint = {
@@ -341,7 +343,7 @@ export const FIRMS: Firm[] = [
   { firm: 'Bank of America', rating: 'Buy', points: [pt('2026-07-07', 235, SRC.coverage), pt('2026-10-22', 275, SRC.bofaQ3), pt('2026-12-22', 275, SRC.bofaDec)] },
   { firm: 'UBS', rating: 'Buy', points: [pt('2026-07-07', 210, SRC.coverage), pt('2026-10-20', 210, SRC.q3MovesKucoin), pt('2026-10-21', 230, SRC.q3MovesKucoin)] },
   { firm: 'RBC Capital Markets', rating: 'Outperform', points: [pt('2026-07-07', 225, SRC.coverage)] },
-  { firm: 'TD Cowen', rating: 'Buy', points: [pt('2026-10-20', 200, SRC.q3Moves), pt('2026-10-21', 224, SRC.q3Moves), pt('2026-12-18', 224, SRC.cowenDec)] },
+  { firm: 'TD Cowen', rating: 'Buy', points: [pt('2026-10-20', 200, SRC.q3Moves), pt('2026-10-21', 224, SRC.q3Moves), pt('2026-12-18', 224, SRC.cowenDec), pt('2026-12-29', 224, SRC.cowenDec29)] },
   { firm: 'Mizuho', rating: 'Outperform', points: [pt('2026-07-07', 200, SRC.coverage), pt('2026-10-21', 205, SRC.gsQ3)] },
   { firm: 'Stifel', rating: 'Buy', points: [pt('2026-10-20', 190, SRC.gsQ3), pt('2026-10-21', 190, SRC.gsQ3), pt('2026-12-23', 225, SRC.stifelDec)] },
   { firm: 'Pivotal Research', rating: 'Buy', points: [pt('2026-09-08', 220, SRC.pivotalInit), pt('2026-10-20', 230, SRC.mbRatings), pt('2026-10-21', 260, SRC.mbRatings)] },
