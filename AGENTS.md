@@ -67,6 +67,15 @@ Solo repo. Feature branches off `main`; never push `main`. `cursor/{topic}` agen
 - **Human-in-loop:** user-facing work shared outside the repo, deletions/renames, building when a named incumbent already does the core job, any edit under `wiki/`.
 - **Confirm:** force-push, deleting remotes you did not create, publish/deploy, cron, secrets.
 
+## Builds & deploys
+
+Every merge to `main` that touches a published project redeploys the whole site.
+
+- Group small related tweaks into one PR; merge when the set is done, not after each tweak. An urgent fix or an explicit ask to ship now goes alone.
+- Run the affected project's typecheck and checks locally before pushing. Push once per finished change, not per attempt.
+- New workflows: set `timeout-minutes`, a `paths` filter, the npm cache, and `concurrency` that cancels superseded PR runs. Never cancel a running Pages deploy.
+- New published sites: add the build to `.github/scripts/build-sites.sh`, and its paths and lockfile to `deploy-pages.yml`.
+
 ## Privacy
 
 Never commit credentials or private personal documents. Summarize `raw/` into that project's notes.
