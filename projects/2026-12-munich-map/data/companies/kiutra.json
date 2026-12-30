@@ -1,0 +1,78 @@
+{
+  "id": "kiutra",
+  "name": "kiutra",
+  "sector": "quantum",
+  "sign": "Colder than outer space",
+  "hover": "Makes cooling machines that take quantum chips almost to absolute zero.",
+  "telling": "Its coldest model reaches 0.05 degrees above absolute zero.",
+  "address": "Flößergasse 2, 81369 München",
+  "door": [
+    11.5372,
+    48.1065
+  ],
+  "plot": [
+    -215,
+    610
+  ],
+  "levels": {
+    "dinner": "Quantum computers only work when they are extremely cold, far colder than space. Most fridges that cold need a very rare form of helium. kiutra does it with magnets.",
+    "engineer": "Cooling comes from magnetizing and demagnetizing solid materials in a controlled cycle, with no helium-3. The L-Type Rapid cryostat reaches 50 mK in its three-stage version, with cooldown in under 4 hours.",
+    "investor": "Raised €13 million in October 2025, led by NovaCapital and 55 North, for more than €30 million in total. The pitch is supply security: helium-3 is scarce and quantum labs depend on it."
+  },
+  "facts": [
+    {
+      "value": "2018",
+      "label": "founded, out of the Technical University of Munich",
+      "source": 1
+    },
+    {
+      "value": "0.05 K",
+      "label": "lowest temperature, or 50 millikelvin",
+      "source": 0
+    },
+    {
+      "value": "under 4 h",
+      "label": "to load a sample and cool it down",
+      "source": 0
+    },
+    {
+      "value": "€30M+",
+      "label": "raised in total",
+      "source": 2
+    }
+  ],
+  "today": "Sells cryostats and rents out cold lab time in Munich.",
+  "next": "Larger cooling platforms for full quantum computers.",
+  "timeline": [
+    {
+      "date": "2025-10",
+      "text": "Raises €13 million led by NovaCapital and 55 North",
+      "source": 2
+    }
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://kiutra.com"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Company product page and address",
+      "url": "https://kiutra.com/products/l-type-rapid-cryostat"
+    },
+    {
+      "title": "Munich Startup profile",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/kiutra-gmbh"
+    },
+    {
+      "title": "Munich Startup, funding round",
+      "url": "https://munich-startup.de/en/news/kiutra-secures-e13-million-in-funding"
+    },
+    {
+      "title": "HTGF, how magnetic cooling works",
+      "url": "https://www.htgf.de/en/htgf-financing-round-kiutra/"
+    }
+  ],
+  "checked": "2026-12-30"
+}

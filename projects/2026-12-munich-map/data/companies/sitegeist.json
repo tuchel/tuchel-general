@@ -1,0 +1,69 @@
+{
+  "id": "sitegeist",
+  "name": "Sitegeist",
+  "sector": "robotics",
+  "sign": "Robots that repair concrete",
+  "hover": "Builds robots that strip crumbling concrete from bridges and garages.",
+  "telling": "It says they work up to 10 times faster than people.",
+  "address": "Zielstattstraße 13, 81379 München",
+  "door": [
+    11.5341,
+    48.1018
+  ],
+  "plot": [
+    -260,
+    200
+  ],
+  "levels": {
+    "dinner": "Old bridges and parking garages are crumbling, and removing the bad concrete is loud, dusty, exhausting work. Sitegeist builds robots to do it.",
+    "engineer": "Modular robots use sensors and adaptive control to remove damaged concrete without a 3D model made in advance, while leaving the steel reinforcement unharmed. Sandblasting and drilling are planned next.",
+    "investor": "Raised a €4 million pre-seed round in February 2026, led by b2venture and OpenOcean, with UnternehmerTUM Funding for Innovators."
+  },
+  "facts": [
+    {
+      "value": "10×",
+      "label": "faster than manual work at best, by its own estimate",
+      "source": 1
+    },
+    {
+      "value": "€4M",
+      "label": "raised in February 2026",
+      "source": 1
+    },
+    {
+      "value": "TUM",
+      "label": "spun out of Matthias Althoff’s robotics group",
+      "source": 2
+    }
+  ],
+  "today": "Bringing its concrete removal robots to building sites.",
+  "next": "Adding sandblasting and drilling.",
+  "timeline": [
+    {
+      "date": "2026-02",
+      "text": "Raises €4 million led by b2venture and OpenOcean",
+      "source": 1
+    }
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://sitegeist-robotics.com"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Company legal notice",
+      "url": "https://sitegeist-robotics.com/impressum/"
+    },
+    {
+      "title": "SiliconANGLE, funding round",
+      "url": "https://siliconangle.com/2026/02/16/construction-robotics-startup-sitegeist-raises-e4m-automate-concrete-repair/"
+    },
+    {
+      "title": "Munich Startup, funding round",
+      "url": "https://www.munich-startup.de/en/news/sitegeist-can-build-on-4-million-euros"
+    }
+  ],
+  "checked": "2026-12-30"
+}

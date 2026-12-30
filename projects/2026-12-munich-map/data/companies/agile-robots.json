@@ -1,0 +1,97 @@
+{
+  "id": "agile-robots",
+  "name": "Agile Robots",
+  "sector": "robotics",
+  "sign": "Arms, hands and humanoids",
+  "hover": "Builds robot arms, hands and humanoids that work in factories.",
+  "telling": "Raised €450 million in November 2026.",
+  "address": "Plinganserstraße 134, 81369 München",
+  "door": [
+    11.5403,
+    48.1031
+  ],
+  "plot": [
+    300,
+    250
+  ],
+  "levels": {
+    "dinner": "They make robots for factories: arms that assemble things, hands that pick things up, and a full humanoid called Agile One. The company grew out of the German space program’s robotics research.",
+    "engineer": "A full-stack robotics company: arms, dexterous hands, mobile platforms and the Agile One humanoid, tied together by one software layer called AgileCore. Agile One targets material transport, pick and place, machine tending and fine manipulation.",
+    "investor": "Raised €450 million in a Series F led by SoftBank at a €7.6 billion valuation, with Nvidia and Hitachi taking part. It has grown by acquisition too, buying Franka Emika in 2023 and large parts of Thyssenkrupp Automation Engineering in 2025."
+  },
+  "facts": [
+    {
+      "value": "2018",
+      "label": "founded, out of the German Aerospace Center",
+      "source": 1
+    },
+    {
+      "value": "€7.6B",
+      "label": "valuation in November 2026",
+      "source": 1
+    },
+    {
+      "value": "20,000+",
+      "label": "robot systems installed, by its own count",
+      "source": 1
+    },
+    {
+      "value": "€1.8B",
+      "label": "raised in total",
+      "source": 1
+    }
+  ],
+  "today": "Sells robot arms, hands and automation systems to industry.",
+  "next": "Expanding in the US and producing Agile One in Bavaria.",
+  "timeline": [
+    {
+      "date": "2026-11",
+      "text": "Raises €450 million led by SoftBank",
+      "source": 1
+    },
+    {
+      "date": "2026-04",
+      "text": "Starts a research partnership with Google DeepMind",
+      "source": 3
+    },
+    {
+      "date": "2025-11",
+      "text": "Shows Agile One, its first industrial humanoid",
+      "source": 2
+    },
+    {
+      "date": "2023-11",
+      "text": "Buys its neighbor Franka Emika out of insolvency",
+      "source": 4
+    }
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://agile-robots.com/en/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Company imprint",
+      "url": "https://agile-robots.com/en/imprint"
+    },
+    {
+      "title": "Munich Startup, Series F",
+      "url": "https://www.munich-startup.de/news/agile-robots-series-f?category=deals"
+    },
+    {
+      "title": "Munich Startup, humanoid and acquisition",
+      "url": "https://www.munich-startup.de/en/news/agile-robots-acquisition-and-humanoid-drive-next-growth-surge"
+    },
+    {
+      "title": "Munich Startup, robotics news",
+      "url": "https://www.munich-startup.de/en/tag/robotics/"
+    },
+    {
+      "title": "The Robot Report, Franka acquisition",
+      "url": "https://www.therobotreport.com/agile-robots-acquires-franka-emika/"
+    }
+  ],
+  "checked": "2026-12-30"
+}
