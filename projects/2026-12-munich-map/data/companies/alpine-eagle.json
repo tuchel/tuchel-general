@@ -1,0 +1,24 @@
+{
+  "id": "alpine-eagle",
+  "name": "Alpine Eagle",
+  "sector": "defense",
+  "depth": "light",
+  "hover": "Develops airborne systems that defend against drones.",
+  "district": "Munich",
+  "at": [
+    11.5755,
+    48.1374
+  ],
+  "founded": 2023,
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.alpineeagle.com/imprint"
+    },
+    {
+      "title": "Clera, Munich startups",
+      "url": "https://www.getclera.com/map/city/munich/all"
+    }
+  ],
+  "checked": "2026-12-30"
+}

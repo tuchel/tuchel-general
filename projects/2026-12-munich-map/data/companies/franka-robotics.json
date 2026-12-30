@@ -6,14 +6,6 @@
   "hover": "Makes the sensitive robot arm that researchers use to teach robots new skills.",
   "telling": "Part of Agile Robots since 2023.",
   "address": "Koppstraße 12, 81379 München",
-  "door": [
-    11.5343,
-    48.0942
-  ],
-  "plot": [
-    -164,
-    -734
-  ],
   "levels": {
     "dinner": "When a university wants to teach a robot to fold laundry or crack an egg, it needs an arm to practice on. Franka makes one of those arms.",
     "engineer": "Its main product is the Franka Research 3 arm. The range also covers a two-arm version, a mobile two-arm version, a tactile mobile robot and Franka GELLO.",
@@ -74,5 +66,16 @@
       "url": "https://www.therobotreport.com/agile-robots-acquires-franka-emika/"
     }
   ],
-  "checked": "2026-12-30"
+  "checked": "2026-12-30",
+  "at": [
+    11.5343,
+    48.0942
+  ],
+  "offset": [
+    0,
+    0
+  ],
+  "depth": "scene",
+  "founded": 2016,
+  "stage": "Acquired"
 }

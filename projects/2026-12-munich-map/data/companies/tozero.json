@@ -1,0 +1,23 @@
+{
+  "id": "tozero",
+  "name": "tozero",
+  "sector": "climate",
+  "depth": "light",
+  "hover": "Recovers lithium and graphite from old batteries.",
+  "address": "Rosa-Bavarese-Straße 3, 80639 München",
+  "at": [
+    11.50255,
+    48.14672
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.tozero.solutions/imprint"
+    },
+    {
+      "title": "Munich ecosystem overview",
+      "url": "https://www.scalablepod.it/en/ecosystem/munich/"
+    }
+  ],
+  "checked": "2026-12-30"
+}

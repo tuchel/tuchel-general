@@ -1,0 +1,24 @@
+{
+  "id": "proglove",
+  "name": "ProGlove",
+  "sector": "robotics",
+  "depth": "light",
+  "hover": "Makes gloves with built-in barcode scanners for warehouse workers.",
+  "address": "Rupert-Mayer-Straße 44, 81379 München",
+  "at": [
+    11.53703,
+    48.09658
+  ],
+  "stage": "Acquired",
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://proglove.com/imprint/"
+    },
+    {
+      "title": "Munich ecosystem overview",
+      "url": "https://www.scalablepod.it/en/ecosystem/munich/"
+    }
+  ],
+  "checked": "2026-12-30"
+}

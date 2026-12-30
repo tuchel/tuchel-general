@@ -1,0 +1,26 @@
+{
+  "id": "amsilk",
+  "name": "AMSilk",
+  "sector": "life",
+  "depth": "light",
+  "hover": "Makes silk proteins without spiders, for yarns and materials.",
+  "address": "Anna-Sigmund-Straße 1, 82061 Neuried",
+  "at": [
+    11.47093,
+    48.08995
+  ],
+  "raised": 52,
+  "raisedYear": 2025,
+  "stage": "Strategic round",
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.amsilk.com/imprint"
+    },
+    {
+      "title": "Munich ecosystem overview",
+      "url": "https://www.scalablepod.it/en/ecosystem/munich/"
+    }
+  ],
+  "checked": "2026-12-30"
+}

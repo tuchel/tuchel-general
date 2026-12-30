@@ -1,0 +1,24 @@
+{
+  "id": "magazino",
+  "name": "Magazino",
+  "sector": "robotics",
+  "depth": "light",
+  "hover": "Makes robots and software that move goods through warehouses.",
+  "address": "Landsberger Straße 234, 80687 München",
+  "at": [
+    11.51097,
+    48.14254
+  ],
+  "stage": "Acquired",
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.magazino.eu/imprint/"
+    },
+    {
+      "title": "Munich ecosystem overview",
+      "url": "https://www.scalablepod.it/en/ecosystem/munich/"
+    }
+  ],
+  "checked": "2026-12-30"
+}

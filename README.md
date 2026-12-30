@@ -11,3 +11,4 @@ Operator schema: [`AGENTS.md`](AGENTS.md) (already in agent context). Work lives
 - [Austin luxury gyms](https://tuchel.github.io/tuchel-general/gyms/) — Equinox-level clubs mapped from 427 Ridgewood Road
 - [Schools for Finn](https://tuchel.github.io/tuchel-general/daycare-search/) — ranked daycare explorer from West Lake Hills
 - [Wild Neighbors](https://tuchel.github.io/tuchel-general/bernried/) — the 345 wild animals in, over and under Bernried am Starnberger See
+- [Munich, building](https://tuchel.github.io/tuchel-general/munich/) — a 3D map of startups in greater Munich

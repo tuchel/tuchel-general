@@ -1,0 +1,27 @@
+{
+  "id": "twaice",
+  "name": "TWAICE",
+  "sector": "climate",
+  "depth": "light",
+  "hover": "Predicts how batteries age, so they last longer.",
+  "address": "Rosenheimer Straße 143, 81671 München",
+  "at": [
+    11.60462,
+    48.12319
+  ],
+  "founded": 2018,
+  "raised": 24,
+  "raisedYear": 2026,
+  "stage": "Debt",
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.twaice.com/imprint"
+    },
+    {
+      "title": "Munich ecosystem overview",
+      "url": "https://www.scalablepod.it/en/ecosystem/munich/"
+    }
+  ],
+  "checked": "2026-12-30"
+}

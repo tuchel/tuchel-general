@@ -1,0 +1,28 @@
+{
+  "id": "reverion",
+  "name": "Reverion",
+  "sector": "climate",
+  "depth": "light",
+  "hover": "Builds fuel-cell power plants that can also run in reverse and make gas.",
+  "address": "Am Mittelfeld 11, 86922 Eresing",
+  "at": [
+    11.0217,
+    48.0833
+  ],
+  "approximate": true,
+  "founded": 2022,
+  "raised": 150,
+  "raisedYear": 2026,
+  "stage": "Series B",
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://reverion.com/imprint/"
+    },
+    {
+      "title": "Munich Startup, climate news",
+      "url": "https://www.munich-startup.de/en/tag/climatetech/"
+    }
+  ],
+  "checked": "2026-12-30"
+}

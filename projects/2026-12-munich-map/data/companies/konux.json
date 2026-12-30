@@ -1,0 +1,23 @@
+{
+  "id": "konux",
+  "name": "KONUX",
+  "sector": "mobility",
+  "depth": "light",
+  "hover": "Uses sensors to predict when railway switches will fail.",
+  "address": "Flößergasse 2, 81369 München",
+  "at": [
+    11.53716,
+    48.10646
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://konux.com/imprint/"
+    },
+    {
+      "title": "Munich ecosystem overview",
+      "url": "https://www.scalablepod.it/en/ecosystem/munich/"
+    }
+  ],
+  "checked": "2026-12-30"
+}

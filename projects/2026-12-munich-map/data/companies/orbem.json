@@ -1,0 +1,27 @@
+{
+  "id": "orbem",
+  "name": "Orbem",
+  "sector": "life",
+  "depth": "light",
+  "hover": "Uses fast MRI scans to look inside eggs, seeds and food.",
+  "address": "Wilhelmine-Reichard-Straße 7, 80935 München",
+  "at": [
+    11.5479,
+    48.19063
+  ],
+  "founded": 2019,
+  "raised": 55.5,
+  "raisedYear": 2026,
+  "stage": "Series B",
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://orbem.ai/"
+    },
+    {
+      "title": "Munich ecosystem overview",
+      "url": "https://www.scalablepod.it/en/ecosystem/munich/"
+    }
+  ],
+  "checked": "2026-12-30"
+}

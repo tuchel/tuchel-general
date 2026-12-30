@@ -1,0 +1,23 @@
+{
+  "id": "airmo",
+  "name": "Airmo",
+  "sector": "climate",
+  "depth": "light",
+  "hover": "Finds methane leaks from the air and from space.",
+  "address": "Gotzinger Straße 8, 81371 München",
+  "at": [
+    11.55006,
+    48.12129
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://airmo.io/imprint"
+    },
+    {
+      "title": "Munich ecosystem overview",
+      "url": "https://www.scalablepod.it/en/ecosystem/munich/"
+    }
+  ],
+  "checked": "2026-12-30"
+}

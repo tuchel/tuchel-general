@@ -6,14 +6,6 @@
   "hover": "Builds robot arms, hands and humanoids that work in factories.",
   "telling": "Raised €450 million in November 2026.",
   "address": "Plinganserstraße 134, 81369 München",
-  "door": [
-    11.5403,
-    48.1031
-  ],
-  "plot": [
-    300,
-    250
-  ],
   "levels": {
     "dinner": "They make robots for factories: arms that assemble things, hands that pick things up, and a full humanoid called Agile One. The company grew out of the German space program’s robotics research.",
     "engineer": "A full-stack robotics company: arms, dexterous hands, mobile platforms and the Agile One humanoid, tied together by one software layer called AgileCore. Agile One targets material transport, pick and place, machine tending and fine manipulation.",
@@ -93,5 +85,18 @@
       "url": "https://www.therobotreport.com/agile-robots-acquires-franka-emika/"
     }
   ],
-  "checked": "2026-12-30"
+  "checked": "2026-12-30",
+  "at": [
+    11.5403,
+    48.1031
+  ],
+  "offset": [
+    18,
+    -6
+  ],
+  "depth": "scene",
+  "founded": 2018,
+  "raised": 1800,
+  "raisedYear": 2026,
+  "stage": "Series F"
 }

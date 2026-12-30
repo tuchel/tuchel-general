@@ -1,0 +1,25 @@
+{
+  "id": "tubulis",
+  "name": "Tubulis",
+  "sector": "life",
+  "depth": "light",
+  "hover": "Develops targeted cancer drugs; bought by Gilead in 2026.",
+  "address": "Am Klopferspitz 19, 82152 Planegg",
+  "at": [
+    11.45981,
+    48.10767
+  ],
+  "founded": 2019,
+  "stage": "Acquired",
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://tubulis.com/imprint/"
+    },
+    {
+      "title": "Munich Startup, unicorns",
+      "url": "https://www.munich-startup.de/en/news/these-munich-unicorns-shape-the-startup-scene-in-2026"
+    }
+  ],
+  "checked": "2026-12-30"
+}

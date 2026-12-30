@@ -1,0 +1,24 @@
+{
+  "id": "planet-a-foods",
+  "name": "Planet A Foods",
+  "sector": "food",
+  "depth": "light",
+  "hover": "Makes a chocolate alternative without cocoa.",
+  "address": "Fraunhoferstraße 11, 82152 Planegg",
+  "at": [
+    11.44944,
+    48.1122
+  ],
+  "founded": 2021,
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.planet-a-foods.com/imprint"
+    },
+    {
+      "title": "Munich Startup, food news",
+      "url": "https://www.munich-startup.de/en/tag/foodtech/"
+    }
+  ],
+  "checked": "2026-12-30"
+}

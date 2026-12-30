@@ -1,0 +1,27 @@
+{
+  "id": "enmacc",
+  "name": "Enmacc",
+  "sector": "finance",
+  "depth": "light",
+  "hover": "Runs a platform where companies trade electricity and gas.",
+  "address": "Ridlerstraße 57, 80339 München",
+  "at": [
+    11.53155,
+    48.13439
+  ],
+  "founded": 2016,
+  "raised": 75,
+  "raisedYear": 2026,
+  "stage": "Series C",
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://enmacc.com/"
+    },
+    {
+      "title": "Munich Startup, deals",
+      "url": "https://www.munich-startup.de/en/news/?category=deals"
+    }
+  ],
+  "checked": "2026-12-30"
+}

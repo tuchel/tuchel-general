@@ -1,0 +1,27 @@
+{
+  "id": "holidu",
+  "name": "Holidu",
+  "sector": "consumer",
+  "depth": "light",
+  "hover": "Runs a search engine for vacation rentals.",
+  "address": "Riesstraße 24, 80992 München",
+  "at": [
+    11.53805,
+    48.17899
+  ],
+  "founded": 2014,
+  "raised": 46,
+  "raisedYear": 2025,
+  "stage": "Growth round",
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.holidu.com/imprint"
+    },
+    {
+      "title": "Munich ecosystem overview",
+      "url": "https://www.scalablepod.it/en/ecosystem/munich/"
+    }
+  ],
+  "checked": "2026-12-30"
+}

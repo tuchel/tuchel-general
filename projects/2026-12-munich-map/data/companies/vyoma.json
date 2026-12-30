@@ -1,0 +1,24 @@
+{
+  "id": "vyoma",
+  "name": "Vyoma",
+  "sector": "space",
+  "depth": "light",
+  "hover": "Tracks satellites and debris so they do not collide.",
+  "address": "Karl-Theodor-Straße 55, 80803 München",
+  "at": [
+    11.57761,
+    48.16657
+  ],
+  "founded": 2020,
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.vyoma.space/"
+    },
+    {
+      "title": "Munich Startup, space news",
+      "url": "https://www.munich-startup.de/en/tag/spacetech/"
+    }
+  ],
+  "checked": "2026-12-30"
+}

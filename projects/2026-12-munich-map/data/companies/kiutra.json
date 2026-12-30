@@ -6,14 +6,6 @@
   "hover": "Makes cooling machines that take quantum chips almost to absolute zero.",
   "telling": "Its coldest model reaches 0.05 degrees above absolute zero.",
   "address": "Flößergasse 2, 81369 München",
-  "door": [
-    11.5372,
-    48.1065
-  ],
-  "plot": [
-    -215,
-    610
-  ],
   "levels": {
     "dinner": "Quantum computers only work when they are extremely cold, far colder than space. Most fridges that cold need a very rare form of helium. kiutra does it with magnets.",
     "engineer": "Cooling comes from magnetizing and demagnetizing solid materials in a controlled cycle, with no helium-3. The L-Type Rapid cryostat reaches 50 mK in its three-stage version, with cooldown in under 4 hours.",
@@ -74,5 +66,18 @@
       "url": "https://www.htgf.de/en/htgf-financing-round-kiutra/"
     }
   ],
-  "checked": "2026-12-30"
+  "checked": "2026-12-30",
+  "at": [
+    11.5372,
+    48.1065
+  ],
+  "offset": [
+    -267,
+    -24
+  ],
+  "depth": "scene",
+  "founded": 2018,
+  "raised": 30,
+  "raisedYear": 2025,
+  "stage": "Venture round"
 }

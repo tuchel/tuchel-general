@@ -1,0 +1,27 @@
+{
+  "id": "avelios",
+  "name": "Avelios Medical",
+  "sector": "life",
+  "depth": "light",
+  "hover": "Builds software that runs hospitals.",
+  "address": "Ridlerstraße 39, 80339 München",
+  "at": [
+    11.53394,
+    48.13308
+  ],
+  "founded": 2020,
+  "raised": 30,
+  "raisedYear": 2025,
+  "stage": "Series A",
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://avelios.com/imprint"
+    },
+    {
+      "title": "Munich ecosystem overview",
+      "url": "https://www.scalablepod.it/en/ecosystem/munich/"
+    }
+  ],
+  "checked": "2026-12-30"
+}

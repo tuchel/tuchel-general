@@ -1,0 +1,25 @@
+{
+  "id": "olivaw",
+  "name": "Olivaw",
+  "sector": "robotics",
+  "depth": "light",
+  "hover": "Writes software that lets robots from different makers work together.",
+  "address": "Otto-Hahn-Ring 6, 81739 München",
+  "at": [
+    11.6497,
+    48.09164
+  ],
+  "raisedYear": 2026,
+  "stage": "Seed",
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://olivaw.ai/imprint"
+    },
+    {
+      "title": "Munich Startup, robotics news",
+      "url": "https://www.munich-startup.de/en/tag/robotics/"
+    }
+  ],
+  "checked": "2026-12-30"
+}

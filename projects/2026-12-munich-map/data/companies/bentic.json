@@ -1,0 +1,23 @@
+{
+  "id": "bentic",
+  "name": "Bentic",
+  "sector": "robotics",
+  "depth": "light",
+  "hover": "Teaches robots to handle soft things such as laundry; formerly sewts.",
+  "address": "Flößergasse 2, 81369 München",
+  "at": [
+    11.53716,
+    48.10646
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.sewts.com/legal-notice"
+    },
+    {
+      "title": "Munich Startup, robotics news",
+      "url": "https://www.munich-startup.de/en/tag/robotics/"
+    }
+  ],
+  "checked": "2026-12-30"
+}

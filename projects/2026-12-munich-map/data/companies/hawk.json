@@ -1,0 +1,27 @@
+{
+  "id": "hawk",
+  "name": "Hawk",
+  "sector": "finance",
+  "depth": "light",
+  "hover": "Spots money laundering and fraud with AI.",
+  "address": "Friedenstraße 22, 81671 München",
+  "at": [
+    11.60998,
+    48.12744
+  ],
+  "founded": 2018,
+  "raised": 50,
+  "raisedYear": 2025,
+  "stage": "Series C",
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://hawk.ai/imprint"
+    },
+    {
+      "title": "Munich ecosystem overview",
+      "url": "https://www.scalablepod.it/en/ecosystem/munich/"
+    }
+  ],
+  "checked": "2026-12-30"
+}

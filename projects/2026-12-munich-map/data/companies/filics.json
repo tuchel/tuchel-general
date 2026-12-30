@@ -6,14 +6,6 @@
   "hover": "Makes flat robots that slide under a pallet and carry it away.",
   "telling": "Two low robots replace a forklift and its turning circle.",
   "address": "Geretsrieder Straße 10, 81379 München",
-  "door": [
-    11.5339,
-    48.1004
-  ],
-  "plot": [
-    -150,
-    -90
-  ],
   "levels": {
     "dinner": "Forklifts need room to turn. Filics replaces them with two flat robots that slip under a pallet, lift it a little and drive off in any direction. Warehouses can use the saved space for goods.",
     "engineer": "The Filics Unit is a pair of omnidirectional runners for Euro pallets. They drive in under the load, lift up to 1.2 tons and move without turning, which the company says saves up to 30% of space.",
@@ -70,5 +62,17 @@
       "url": "https://www.roboticstomorrow.com/story/2025/07/filics-secures-%E2%82%AC135m-in-financing-to-expand-and-roll-out-its-robotics-platform-/25125"
     }
   ],
-  "checked": "2026-12-30"
+  "checked": "2026-12-30",
+  "at": [
+    11.5339,
+    48.1004
+  ],
+  "offset": [
+    43,
+    -46
+  ],
+  "depth": "scene",
+  "raised": 13.5,
+  "raisedYear": 2025,
+  "stage": "Venture round"
 }

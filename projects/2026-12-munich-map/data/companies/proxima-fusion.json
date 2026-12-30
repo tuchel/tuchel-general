@@ -6,14 +6,6 @@
   "hover": "Designs fusion power plants that hold a tiny star inside twisted magnets.",
   "telling": "Raised €411 million in July 2026.",
   "address": "Flößergasse 2, 81369 München",
-  "door": [
-    11.5372,
-    48.1065
-  ],
-  "plot": [
-    95,
-    690
-  ],
   "levels": {
     "dinner": "The sun makes energy by squeezing atoms together. Proxima wants to do that on Earth, using oddly twisted magnets to hold a cloud of gas hotter than 100 million degrees so it never touches the walls.",
     "engineer": "Proxima designs quasi-isodynamic stellarators with high-temperature superconducting magnets, building on the Wendelstein 7-X experiment. Unlike a tokamak, a stellarator can run continuously instead of in pulses.",
@@ -86,5 +78,18 @@
       "url": "https://www.mpg.de/25464702/proxima-fusion-on-the-home-stretch-to-fusion-power?c=2249"
     }
   ],
-  "checked": "2026-12-30"
+  "checked": "2026-12-30",
+  "at": [
+    11.5372,
+    48.1065
+  ],
+  "offset": [
+    43,
+    56
+  ],
+  "depth": "scene",
+  "founded": 2023,
+  "raised": 411,
+  "raisedYear": 2026,
+  "stage": "Series A"
 }

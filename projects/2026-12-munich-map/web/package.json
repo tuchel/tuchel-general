@@ -1,0 +1,22 @@
+{
+  "name": "munich-map",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run check && vite",
+    "check": "node ../scripts/check.mjs --write",
+    "build": "npm run check && tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^5.2.0",
+    "three": "^0.184.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/three": "^0.184.0",
+    "typescript": "~5.9.2",
+    "vite": "^8.1.1"
+  }
+}

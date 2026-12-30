@@ -6,14 +6,6 @@
   "hover": "Builds robots that strip crumbling concrete from bridges and garages.",
   "telling": "It says they work up to 10 times faster than people.",
   "address": "Zielstattstraße 13, 81379 München",
-  "door": [
-    11.5341,
-    48.1018
-  ],
-  "plot": [
-    -260,
-    200
-  ],
   "levels": {
     "dinner": "Old bridges and parking garages are crumbling, and removing the bad concrete is loud, dusty, exhausting work. Sitegeist builds robots to do it.",
     "engineer": "Modular robots use sensors and adaptive control to remove damaged concrete without a 3D model made in advance, while leaving the steel reinforcement unharmed. Sandblasting and drilling are planned next.",
@@ -65,5 +57,17 @@
       "url": "https://www.munich-startup.de/en/news/sitegeist-can-build-on-4-million-euros"
     }
   ],
-  "checked": "2026-12-30"
+  "checked": "2026-12-30",
+  "at": [
+    11.5341,
+    48.1018
+  ],
+  "offset": [
+    -82,
+    89
+  ],
+  "depth": "scene",
+  "raised": 4,
+  "raisedYear": 2026,
+  "stage": "Pre-seed"
 }

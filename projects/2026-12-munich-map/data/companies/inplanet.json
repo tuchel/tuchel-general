@@ -1,0 +1,23 @@
+{
+  "id": "inplanet",
+  "name": "InPlanet",
+  "sector": "climate",
+  "depth": "light",
+  "hover": "Spreads ground rock on fields to take carbon out of the air.",
+  "address": "Schellingstraße 109, 80798 München",
+  "at": [
+    11.56627,
+    48.15257
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://inplanet.earth/"
+    },
+    {
+      "title": "Munich Startup, climate news",
+      "url": "https://www.munich-startup.de/en/tag/climatetech/"
+    }
+  ],
+  "checked": "2026-12-30"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "nuuenergy",
+  "name": "nuuEnergy",
+  "sector": "climate",
+  "depth": "light",
+  "hover": "Plans, installs and maintains heat pumps through regional specialists.",
+  "address": "Holzstraße 28, 80469 München",
+  "at": [
+    11.56786,
+    48.12901
+  ],
+  "founded": 2023,
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.nuuenergy.com/impressum"
+    },
+    {
+      "title": "Munich Startup, climate news",
+      "url": "https://www.munich-startup.de/en/tag/climatetech/"
+    }
+  ],
+  "checked": "2026-12-30"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "exploration-company",
+  "name": "The Exploration Company",
+  "sector": "space",
+  "depth": "light",
+  "hover": "Builds reusable space capsules that carry cargo to orbit and back.",
+  "address": "Galileostraße 502, 82131 Gauting",
+  "at": [
+    11.29779,
+    48.08155
+  ],
+  "approximate": true,
+  "founded": 2021,
+  "raised": 402,
+  "raisedYear": 2026,
+  "stage": "Series C",
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.exploration.space/imprint"
+    },
+    {
+      "title": "Munich ecosystem overview",
+      "url": "https://www.scalablepod.it/en/ecosystem/munich/"
+    }
+  ],
+  "checked": "2026-12-30"
+}

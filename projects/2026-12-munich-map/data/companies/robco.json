@@ -1,0 +1,27 @@
+{
+  "id": "robco",
+  "name": "RobCo",
+  "sector": "robotics",
+  "depth": "light",
+  "hover": "Makes factory robots from modules that snap together like building blocks.",
+  "address": "Augustenstraße 12, 80333 München",
+  "at": [
+    11.56059,
+    48.14531
+  ],
+  "founded": 2020,
+  "raised": 85,
+  "raisedYear": 2026,
+  "stage": "Series C",
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.rob.co/imprint"
+    },
+    {
+      "title": "Munich Startup, robotics news",
+      "url": "https://www.munich-startup.de/en/tag/robotics/"
+    }
+  ],
+  "checked": "2026-12-30"
+}

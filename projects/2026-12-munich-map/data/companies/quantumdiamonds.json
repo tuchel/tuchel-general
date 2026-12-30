@@ -1,0 +1,26 @@
+{
+  "id": "quantumdiamonds",
+  "name": "QuantumDiamonds",
+  "sector": "quantum",
+  "depth": "light",
+  "hover": "Finds faults in computer chips with diamond sensors.",
+  "address": "St.-Martin-Straße 76, 81541 München",
+  "at": [
+    11.59815,
+    48.11598
+  ],
+  "raised": 15,
+  "raisedYear": 2026,
+  "stage": "Equity round",
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.qd-st.com/legal/imprint"
+    },
+    {
+      "title": "Munich Startup, deep tech news",
+      "url": "https://www.munich-startup.de/en/tag/deeptech/"
+    }
+  ],
+  "checked": "2026-12-30"
+}

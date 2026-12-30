@@ -1,0 +1,24 @@
+{
+  "id": "kinexon",
+  "name": "KINEXON",
+  "sector": "software",
+  "depth": "light",
+  "hover": "Tracks people and objects live, from factories to sports.",
+  "address": "Schellingstraße 35, 80799 München",
+  "at": [
+    11.57463,
+    48.15049
+  ],
+  "founded": 2012,
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://kinexon.com/imprint/"
+    },
+    {
+      "title": "Failory, Munich startups",
+      "url": "https://www.failory.com/startups/munich"
+    }
+  ],
+  "checked": "2026-12-30"
+}

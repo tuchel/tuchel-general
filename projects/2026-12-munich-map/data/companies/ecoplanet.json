@@ -1,0 +1,27 @@
+{
+  "id": "ecoplanet",
+  "name": "ecoplanet",
+  "sector": "climate",
+  "depth": "light",
+  "hover": "Shows companies where they use energy and how to cut it.",
+  "address": "Marsstraße 46, 80335 München",
+  "at": [
+    11.55427,
+    48.14499
+  ],
+  "founded": 2022,
+  "raised": 16,
+  "raisedYear": 2025,
+  "stage": "Series A",
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.ecoplanet.tech/impressum"
+    },
+    {
+      "title": "Munich ecosystem overview",
+      "url": "https://www.scalablepod.it/en/ecosystem/munich/"
+    }
+  ],
+  "checked": "2026-12-30"
+}
