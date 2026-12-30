@@ -21,7 +21,7 @@ on:
       - 'projects/2026-12-bernried-wildlife/data/**'
       - 'shared/charts/src/**'
       - '.github/workflows/deploy-pages.yml'
-      - '.github/workflows/deploy-metro-budget-tax.yml'
+      - '.github/scripts/build-sites.sh'
   workflow_dispatch:
 
 permissions:
@@ -35,9 +35,14 @@ concurrency:
   # deployment on abort, which left whale social.json stuck on stale snapshots.
   cancel-in-progress: false
 
+# One job: a separate deploy job waits for a second runner, about 20 seconds each time.
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -61,82 +66,24 @@ jobs:
             projects/2026-12-bernried-wildlife/web/package-lock.json
             shared/charts/package-lock.json
 
-      - name: Install & build Metro Budget Tax
-        working-directory: projects/2026-07-metro-budget-tax/web
-        run: |
-          npm ci
-          npm run build
-
-      - name: Install & build STAR MIND
-        working-directory: projects/2026-07-star-mind/game
-        run: |
-          npm ci
-          npm run build
-
       - name: Refresh Bluesky social snapshot
         working-directory: projects/2026-07-san-juan-whale-map
         continue-on-error: true
         run: python3 scripts/pull_social.py
 
-      - name: Install & build San Juan Whale Odds
-        working-directory: projects/2026-07-san-juan-whale-map/web
-        run: |
-          npm ci
-          npm run build
+      # Reitweg 25 is the slowest build by far. Its output depends only on its own folder, so other projects' deploys
+      # reuse the last one. The script and Node version are in the key because they also decide the output.
+      - name: Reuse Reitweg 25 if unchanged
+        id: reitweg
+        uses: actions/cache@v4
+        with:
+          path: projects/2026-09-reitweg-25/dist-pages
+          key: reitweg-25-pages-node22-${{ hashFiles('projects/2026-09-reitweg-25/**', '.github/scripts/build-sites.sh') }}
 
-      - name: Install & build APL Storytime
-        working-directory: projects/2026-08-apl-storytime/web
-        run: |
-          npm ci
-          npm run build
-
-      - name: Install & build Austin luxury gyms
-        working-directory: projects/2026-08-austin-luxury-gyms/web
-        run: |
-          npm ci
-          npm run build
-
-      - name: Install & build How a Drone Flies
-        working-directory: projects/2026-09-drone-guide/web
-        run: |
-          npm ci
-          npm run build
-
-      - name: Install & build Reitweg 25
-        working-directory: projects/2026-09-reitweg-25
-        run: |
-          npm run install:ci
-          npx tsc --noEmit
-          mkdir -p tmp
-          node scripts/check-house-sun.mjs
-          npm run build:pages
-
-      - name: Install & build Schools for Finn
-        working-directory: daycare-search
-        run: |
-          npm ci
-          npm run build
-
-      # The portal imports the shared chart kit, whose types come from its own devDependencies.
-      - name: Install & build SPCX portal
-        run: |
-          (cd shared/charts && npm ci)
-          cd projects/2026-10-spcx-portal/web
-          npm ci
-          npm run build
-
-      - name: Install & build CONSTELLATION ZERO
-        working-directory: projects/2026-11-constellation-zero
-        run: |
-          npm ci
-          npm test
-          npm run build
-
-      - name: Install & build Wild Neighbors (Bernried)
-        working-directory: projects/2026-12-bernried-wildlife/web
-        run: |
-          npm ci
-          npm run build
+      - name: Build sites
+        env:
+          SKIP_REITWEG: ${{ steps.reitweg.outputs.cache-hit }}
+        run: bash .github/scripts/build-sites.sh
 
       - name: Stage Pages artifact
         run: |
@@ -228,13 +175,6 @@ jobs:
         with:
           path: _site
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

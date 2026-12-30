@@ -13,7 +13,9 @@ const run=name=>new Promise(resolve=>{
  for(const stream of [child.stdout,child.stderr])stream.on('data',d=>{out+=d;});
  child.on('close',code=>resolve({name,code,out,seconds:(Date.now()-from)/1000}));
 });
-const queue=[...(asked.length?asked:all)],count=queue.length,failed=[],from=Date.now();
+// The longest checks start first; begun late, one would run on alone after the rest are done.
+const longest=['renovations','compiler','batching','grass','garage','sims','snow','published','sky-links'],rank=name=>(longest.indexOf(name)+longest.length+1)%(longest.length+1);
+const queue=[...(asked.length?asked:all)].sort((a,b)=>rank(a)-rank(b)),count=queue.length,failed=[],from=Date.now();
 await Promise.all(Array.from({length:Math.max(1,availableParallelism()-1)},async()=>{
  for(let name;(name=queue.shift());){const r=await run(name);console.log(`${r.code?'FAILED':'passed'}  ${name}  ${r.seconds.toFixed(1)} s`);if(r.code)failed.push(name);}
 }));
