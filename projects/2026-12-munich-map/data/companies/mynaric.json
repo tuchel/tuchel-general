@@ -26,9 +26,19 @@
     {
       "title": "Overture Maps, address",
       "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Munich Startup, purchase",
+      "url": "https://www.munich-startup.de/en/news/e130-million-deal-munich-laser-startup-mynaric-becomes-part-of-rocket-lab"
+    },
+    {
+      "title": "Rocket Lab, purchase completed",
+      "url": "https://www.nasdaq.com/press-release/rocket-lab-completes-mynaric-acquisition-adding-laser-optical-communications-growing"
     }
   ],
   "website": "https://mynaric.com",
+  "stage": "Acquired",
+  "history": "The rocket maker Rocket Lab completed its purchase in April 2026.",
   "checked": "2026-12-31",
   "collected": true
 }

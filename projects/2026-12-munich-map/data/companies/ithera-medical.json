@@ -26,9 +26,14 @@
     {
       "title": "Overture Maps, address",
       "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/ithera_medical"
     }
   ],
   "website": "https://www.ithera-medical.com",
+  "stage": "Series D",
   "checked": "2026-12-31",
   "collected": true
 }

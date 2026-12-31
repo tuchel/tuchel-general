@@ -11,7 +11,7 @@
     48.12398
   ],
   "founded": 2023,
-  "raised": 6.6,
+  "raised": 7.5,
   "stage": "Seed",
   "team": "11-50",
   "teamText": "11 to 50",
@@ -34,6 +34,10 @@
     {
       "title": "Overture Maps, address",
       "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Munich Startup, seed round",
+      "url": "https://www.munich-startup.de/news/futurail-secures-e7-5-million"
     }
   ],
   "website": "https://www.futurail.com",

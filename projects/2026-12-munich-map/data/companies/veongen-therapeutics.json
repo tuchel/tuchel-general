@@ -26,8 +26,13 @@
     {
       "title": "IZB Martinsried, startups",
       "url": "https://www.izb-online.de/en/hotspot-for-life-sciences/start-ups-at-izb/"
+    },
+    {
+      "title": "GlobeNewswire, Series A",
+      "url": "https://www.globenewswire.com/news-release/2019/11/28/1953525/0/en/ViGeneron-announces-closing-of-series-A-financing-to-drive-development-of-next-generation-gene-therapy-pipeline.html"
     }
   ],
+  "stage": "Series A",
   "checked": "2026-12-31",
   "collected": true
 }

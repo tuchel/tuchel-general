@@ -26,8 +26,13 @@
     {
       "title": "Munich Quantum Valley, startups",
       "url": "https://munich-quantum-valley.de/industry/entrepreneurship"
+    },
+    {
+      "title": "MCQST, European grant",
+      "url": "https://www.mcqst.de/news-and-events/news/qlibrinano-selected-to-take-novel-technologies-from-lab-to-market-readiness.html"
     }
   ],
+  "stage": "Grant",
   "checked": "2026-12-31",
   "collected": true
 }

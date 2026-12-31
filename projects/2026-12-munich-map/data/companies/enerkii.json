@@ -1,0 +1,35 @@
+{
+  "id": "enerkii",
+  "name": "enerkii",
+  "sector": "climate",
+  "kit": "battery",
+  "depth": "light",
+  "hover": "Plans, pays for and runs solar power and batteries at factories.",
+  "address": "Frauenlobstraße 2, 80337 München",
+  "at": [
+    11.56446,
+    48.13089
+  ],
+  "founded": 2024,
+  "stage": "Pre-seed",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, pre-seed",
+      "url": "https://www.munich-startup.de/en/news/enerkii-secures-fresh-capital"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.enerkii.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

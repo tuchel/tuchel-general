@@ -1,0 +1,25 @@
+{
+  "id": "hive-robotics",
+  "name": "Hive Robotics",
+  "sector": "defense",
+  "kit": "drone",
+  "depth": "light",
+  "hover": "Lets many unmanned machines work together as one team.",
+  "raised": 2.0,
+  "stage": "Pre-seed",
+  "score": 70,
+  "ratings": [
+    4,
+    3,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, pre-seed",
+      "url": "https://www.munich-startup.de/en/news/hive-robotics-closes-pre-seed-funding-round"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

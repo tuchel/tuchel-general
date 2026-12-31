@@ -17,8 +17,13 @@
     {
       "title": "Munich Startup, city directory",
       "url": "https://www.munich-startup.de/en/startups-and-ecosystem/luma-vision-gmbh"
+    },
+    {
+      "title": "Munich Startup, funding",
+      "url": "https://www.munich-startup.de/en/140795/medtech-startup-luma-vision-raises-e20-million/"
     }
   ],
+  "raised": 20,
   "checked": "2026-12-31",
   "collected": true
 }

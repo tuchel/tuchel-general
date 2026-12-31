@@ -26,9 +26,15 @@
     {
       "title": "Overture Maps, address",
       "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Munich Startup, seed round",
+      "url": "https://www.munich-startup.de/en/news/pulsetrain-secures-e6-1-million"
     }
   ],
   "website": "https://pulsetrain.com",
+  "stage": "Seed",
+  "raised": 6.1,
   "team": "51-250",
   "teamText": "51 to 200",
   "checked": "2026-12-31",

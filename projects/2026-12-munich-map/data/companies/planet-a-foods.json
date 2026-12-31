@@ -18,6 +18,10 @@
     {
       "title": "Munich Startup, food news",
       "url": "https://www.munich-startup.de/en/tag/foodtech/"
+    },
+    {
+      "title": "Munich Startup, Series B",
+      "url": "https://www.munich-startup.de/news/planet-a-foods-closes-series-b-funding"
     }
   ],
   "checked": "2026-12-30",
@@ -30,5 +34,6 @@
     4
   ],
   "team": "11-50",
-  "teamText": "11 to 50"
+  "teamText": "11 to 50",
+  "stage": "Series B"
 }

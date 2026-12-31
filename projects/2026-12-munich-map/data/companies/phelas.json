@@ -17,10 +17,15 @@
     {
       "title": "Munich Startup, city directory",
       "url": "https://www.munich-startup.de/en/startups-and-ecosystem/phelas"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/phelas"
     }
   ],
   "team": "1-10",
-  "teamText": "1 to 10",
+  "teamText": "2 to 10",
+  "stage": "Seed",
   "checked": "2026-12-31",
   "collected": true
 }

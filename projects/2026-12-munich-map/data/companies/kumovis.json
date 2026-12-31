@@ -25,8 +25,14 @@
     {
       "title": "Seedtable, hardware startups in Munich",
       "url": "https://www.seedtable.com/hardware-startups-munich"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/kumovis"
     }
   ],
+  "stage": "Acquired",
+  "history": "The American printer maker 3D Systems bought it in February 2022.",
   "checked": "2026-12-31",
   "collected": true
 }

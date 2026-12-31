@@ -30,9 +30,15 @@
     {
       "title": "EU-Startups, biotechnology in Munich",
       "url": "https://www.eu-startups.com/52-top-biotechnology-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/eisbach_bio"
     }
   ],
   "website": "https://www.eisbach.bio",
+  "team": "11-50",
+  "teamText": "11 to 50",
   "checked": "2026-12-31",
   "collected": true
 }

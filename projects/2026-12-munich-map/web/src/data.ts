@@ -69,7 +69,7 @@ const band = (v: number | undefined, edges: [number, string][]) => (v === undefi
 
 const STAGES: [RegExp, string][] = [
   [/acquired/i, 'acquired'],
-  [/pre-seed|seed|early/i, 'seed'],
+  [/pre-seed|seed|early|pre-series/i, 'seed'],
   [/series a/i, 'a'],
   [/series b/i, 'b'],
   [/series|growth|stock/i, 'c'],

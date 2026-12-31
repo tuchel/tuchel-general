@@ -32,9 +32,14 @@
     {
       "title": "Overture Maps, address",
       "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Medtech Dive, deal blocked",
+      "url": "https://www.medtechdive.com/news/Edwards-ends-JenaValve-acquisition-FTC-blocks/809346/"
     }
   ],
   "website": "https://www.jenavalve.de",
+  "history": "Edwards Lifesciences agreed to buy it, but a court blocked the deal in January 2026.",
   "checked": "2026-12-31",
   "collected": true
 }

@@ -21,6 +21,10 @@
     {
       "title": "Dealroom, company page",
       "url": "https://app.dealroom.co/companies/inplanet"
+    },
+    {
+      "title": "Munich Startup, seed round",
+      "url": "https://www.munich-startup.de/en/news/inplanet-raises-4-3-million-euros"
     }
   ],
   "checked": "2026-12-30",
@@ -34,5 +38,6 @@
   ],
   "team": "51-250",
   "teamText": "51 to 200",
-  "founded": 2022
+  "founded": 2022,
+  "stage": "Seed"
 }

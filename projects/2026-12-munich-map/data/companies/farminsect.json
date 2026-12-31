@@ -17,8 +17,14 @@
     {
       "title": "Munich Startup, city directory",
       "url": "https://www.munich-startup.de/en/startups-and-ecosystem/farminsect-gmbh"
+    },
+    {
+      "title": "Tech.eu, Series A",
+      "url": "https://tech.eu/2023/10/23/farminsects-eur8m-funding-boosts-scale-up-of-insect-based-livestock-feed-technology"
     }
   ],
+  "stage": "Series A",
+  "raised": 8,
   "checked": "2026-12-31",
   "collected": true
 }

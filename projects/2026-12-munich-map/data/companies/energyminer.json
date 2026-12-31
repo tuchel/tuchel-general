@@ -21,8 +21,14 @@
     {
       "title": "Company website",
       "url": "https://energyminer.eu/impressum/"
+    },
+    {
+      "title": "Osborne Clarke, financing round",
+      "url": "https://www.osborneclarke.com/news/osborne-clarke-advises-energyminer-pre-series-financing-round-around-eur-75-million"
     }
   ],
+  "stage": "Pre-Series A",
+  "raised": 7.5,
   "checked": "2026-12-31",
   "collected": true
 }

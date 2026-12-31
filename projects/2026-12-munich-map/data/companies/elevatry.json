@@ -1,0 +1,25 @@
+{
+  "id": "elevatry",
+  "name": "Elevatry",
+  "sector": "software",
+  "kit": "factory",
+  "depth": "light",
+  "hover": "Helps companies plan what they buy and from whom, with AI.",
+  "raised": 3.0,
+  "stage": "Pre-seed",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, deals in October 2026",
+      "url": "https://www.munich-startup.de/en/news?category=deals"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

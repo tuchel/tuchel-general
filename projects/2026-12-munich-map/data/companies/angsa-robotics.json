@@ -17,6 +17,10 @@
     {
       "title": "Munich Startup, TUM incubator",
       "url": "https://www.munich-startup.de/en/news/robotics-made-in-munich-tum-incubator-secures-e3-5-million"
+    },
+    {
+      "title": "Munich Startup, funding",
+      "url": "https://www.munich-startup.de/en/news/angsa-robotics-secures-e2-5-million"
     }
   ],
   "checked": "2026-12-30",
@@ -27,5 +31,6 @@
     2,
     5,
     4
-  ]
+  ],
+  "raised": 2.5
 }

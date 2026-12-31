@@ -26,9 +26,14 @@
     {
       "title": "Overture Maps, address",
       "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/cevotec"
     }
   ],
   "website": "https://cevotec.com",
+  "stage": "Seed",
   "checked": "2026-12-31",
   "collected": true
 }

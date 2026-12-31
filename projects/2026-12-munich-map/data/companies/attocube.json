@@ -26,9 +26,15 @@
     {
       "title": "Overture Maps, address",
       "url": "https://overturemaps.org"
+    },
+    {
+      "title": "WITTENSTEIN group, attocube",
+      "url": "https://www.wittenstein-group.com/en-uk/company/wittenstein-group/attocube-systems"
     }
   ],
   "website": "https://www.attocube.com",
+  "stage": "Acquired",
+  "history": "Now part of the drive maker WITTENSTEIN.",
   "checked": "2026-12-31",
   "collected": true
 }

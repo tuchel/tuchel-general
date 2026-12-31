@@ -16,8 +16,16 @@
     {
       "title": "Euronews, space startups in Bavaria",
       "url": "https://de.euronews.com/2026/09/28/made-in-bavaria-startups-muenchen-raumfahrt"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/reflex_aerospace"
     }
   ],
+  "team": "51-250",
+  "teamText": "51 to 200",
+  "stage": "Series A",
+  "founded": 2021,
   "checked": "2026-12-31",
   "collected": true
 }
