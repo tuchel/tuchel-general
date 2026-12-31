@@ -1,0 +1,24 @@
+{
+  "id": "simpleclub",
+  "name": "simpleclub",
+  "sector": "software",
+  "kit": "book",
+  "depth": "light",
+  "hover": "Explains school and trade subjects in short videos.",
+  "founded": 2015,
+  "score": 50,
+  "ratings": [
+    2,
+    2,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/simpleclub-gmbh"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,41 @@
+{
+  "id": "metismotion",
+  "name": "MetisMotion",
+  "sector": "robotics",
+  "kit": "motor",
+  "depth": "light",
+  "hover": "Makes strong, light actuators that replace hydraulics.",
+  "address": "Paulsdorfferstraße 36, 81549 München",
+  "at": [
+    11.60296,
+    48.10428
+  ],
+  "raised": 5.9,
+  "stage": "Seed",
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "score": 70,
+  "ratings": [
+    4,
+    3,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Seedtable, hardware startups in Munich",
+      "url": "https://www.seedtable.com/hardware-startups-munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=5"
+    }
+  ],
+  "website": "https://www.metismotion.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

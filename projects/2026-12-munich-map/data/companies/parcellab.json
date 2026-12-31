@@ -1,0 +1,33 @@
+{
+  "id": "parcellab",
+  "name": "parcelLab",
+  "sector": "consumer",
+  "kit": "parcel",
+  "depth": "light",
+  "hover": "Tells shoppers where their parcel is.",
+  "address": "Kapellenweg 6, 81371 München",
+  "at": [
+    11.5498,
+    48.12345
+  ],
+  "score": 38,
+  "ratings": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of tech companies in Munich",
+      "url": "https://www.github.com/rmellojunior/tech_companies_munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.parcellab.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

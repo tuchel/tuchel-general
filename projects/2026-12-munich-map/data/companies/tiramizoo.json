@@ -1,0 +1,33 @@
+{
+  "id": "tiramizoo",
+  "name": "tiramizoo",
+  "sector": "mobility",
+  "kit": "parcel",
+  "depth": "light",
+  "hover": "Plans parcel deliveries within cities.",
+  "address": "Garmischer Straße 7, 80339 München",
+  "at": [
+    11.53329,
+    48.13259
+  ],
+  "score": 38,
+  "ratings": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.tiramizoo.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

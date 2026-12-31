@@ -1,0 +1,23 @@
+{
+  "id": "picsure",
+  "name": "Picsure",
+  "sector": "finance",
+  "kit": "car",
+  "depth": "light",
+  "hover": "Assesses damage and objects from photos.",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

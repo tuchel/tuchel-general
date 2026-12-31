@@ -1,0 +1,50 @@
+{
+  "id": "hades-mining",
+  "name": "Hades Mining",
+  "sector": "climate",
+  "kit": "drill",
+  "depth": "light",
+  "hover": "Drills with high-power beams that never touch the rock.",
+  "address": "Flößergasse 4, 81369 München",
+  "at": [
+    11.53697,
+    48.10626
+  ],
+  "founded": 2025,
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 88,
+  "ratings": [
+    5,
+    3,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, company page",
+      "url": "https://www.getclera.com/companies/hades-mining"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=5"
+    },
+    {
+      "title": "Sifted, pre-seed round",
+      "url": "https://sifted.eu/articles/hades-fundraise-mining-critical-minerals-europe"
+    },
+    {
+      "title": "Annual accounts 2025, address",
+      "url": "https://www.lobbyregister.bundestag.de/media/a8/fd/836318/1006107_-_Jahresabschluss_2025_-_deutsch.pdf"
+    },
+    {
+      "title": "Mining SEE, seed round",
+      "url": "https://www.miningsee.eu/german-deep-tech-startup-hades-mining-secures-e15-million-to-transform-europes-critical-minerals-and-geothermal-energy-sector/"
+    }
+  ],
+  "stage": "Seed",
+  "raised": 15,
+  "checked": "2026-12-31",
+  "collected": true,
+  "raisedYear": 2026
+}

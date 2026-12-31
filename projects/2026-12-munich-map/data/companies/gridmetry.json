@@ -1,0 +1,24 @@
+{
+  "id": "gridmetry",
+  "name": "gridmetry",
+  "sector": "climate",
+  "kit": "office",
+  "depth": "light",
+  "hover": "Builds data centers that help steady the power grid.",
+  "founded": 2021,
+  "score": 70,
+  "ratings": [
+    4,
+    3,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/gridmetry"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

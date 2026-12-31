@@ -1,0 +1,35 @@
+{
+  "id": "beatvest",
+  "name": "Beatvest",
+  "sector": "finance",
+  "kit": "book",
+  "depth": "light",
+  "hover": "Teaches investing in short daily lessons.",
+  "address": "Landwehrstraße 9, 80336 München",
+  "at": [
+    11.56341,
+    48.13624
+  ],
+  "raised": 1.2,
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "score": 42,
+  "ratings": [
+    2,
+    1,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, finance startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/fintech-startups-munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=2"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,41 @@
+{
+  "id": "revel8",
+  "name": "Revel8",
+  "sector": "software",
+  "kit": "shield",
+  "depth": "light",
+  "hover": "Trains staff against scams with simulated AI phone calls and messages.",
+  "address": "Sandstraße 3, 80335 München",
+  "at": [
+    11.55464,
+    48.14677
+  ],
+  "founded": 2023,
+  "raised": 6.4,
+  "stage": "Seed",
+  "team": "51-250",
+  "teamText": "51 to 200",
+  "score": 56,
+  "ratings": [
+    3,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, company page",
+      "url": "https://www.getclera.com/companies/revel8"
+    },
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

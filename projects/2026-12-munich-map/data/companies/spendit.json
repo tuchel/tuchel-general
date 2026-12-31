@@ -1,0 +1,35 @@
+{
+  "id": "spendit",
+  "name": "SPENDIT",
+  "sector": "finance",
+  "kit": "coins",
+  "depth": "light",
+  "hover": "Gives employees tax-free extras such as lunch money.",
+  "address": "Reichenbachstr. 31, 80469 München",
+  "at": [
+    11.57605,
+    48.13035
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Seedtable, finance startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/fintech-startups-munich"
+    }
+  ],
+  "website": "https://www.spendit.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

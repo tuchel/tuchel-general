@@ -1,0 +1,44 @@
+{
+  "id": "inveox",
+  "name": "inveox",
+  "sector": "life",
+  "kit": "lab",
+  "depth": "light",
+  "hover": "Automates how tissue samples travel through a lab.",
+  "address": "Lichtenbergstraße 8, 85748 Garching",
+  "at": [
+    11.66452,
+    48.26865
+  ],
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, AI startups in Munich",
+      "url": "https://www.seedtable.com/ai-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem"
+    },
+    {
+      "title": "Unternehmeredition, sale",
+      "url": "https://www.unternehmeredition.de/?p=74147"
+    }
+  ],
+  "website": "https://inveox.com",
+  "stage": "Acquired",
+  "founded": 2017,
+  "history": "Filed for insolvency in 2024. A new investor bought it that November and carries on with a smaller team.",
+  "checked": "2026-12-31",
+  "collected": true
+}

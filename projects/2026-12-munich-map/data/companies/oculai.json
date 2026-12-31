@@ -1,0 +1,42 @@
+{
+  "id": "oculai",
+  "name": "oculai",
+  "sector": "software",
+  "kit": "crane",
+  "depth": "light",
+  "hover": "Watches building sites with cameras and writes the daily report.",
+  "address": "Am Kartoffelgarten 14, 81671 München",
+  "at": [
+    11.60756,
+    48.12349
+  ],
+  "raised": 2.5,
+  "stage": "Seed",
+  "score": 60,
+  "ratings": [
+    3,
+    3,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=2"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/oculai"
+    }
+  ],
+  "website": "https://www.oculai.de",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "founded": 2020,
+  "checked": "2026-12-31",
+  "collected": true
+}

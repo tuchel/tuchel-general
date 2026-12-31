@@ -1,0 +1,29 @@
+{
+  "id": "neoshare",
+  "name": "neoshare",
+  "sector": "finance",
+  "kit": "coins",
+  "depth": "light",
+  "hover": "Brings banks and builders together to finance real estate.",
+  "address": "Mommsenstraße 6, 80805 München",
+  "at": [
+    11.5997,
+    48.16422
+  ],
+  "raised": 18.6,
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=3"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

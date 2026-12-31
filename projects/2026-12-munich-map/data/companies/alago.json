@@ -1,0 +1,29 @@
+{
+  "id": "alago",
+  "name": "Alago",
+  "sector": "software",
+  "kit": "crane",
+  "depth": "light",
+  "hover": "Turns building site notes and documents into reports.",
+  "address": "Am Kartoffelgarten 14, 81671 München",
+  "at": [
+    11.60756,
+    48.12349
+  ],
+  "stage": "Pre-seed",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

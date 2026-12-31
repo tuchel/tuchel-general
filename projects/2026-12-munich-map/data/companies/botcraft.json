@@ -1,0 +1,26 @@
+{
+  "id": "botcraft",
+  "name": "BotCraft",
+  "sector": "software",
+  "kit": "factory",
+  "depth": "light",
+  "hover": "Connects machines and automates factories with ready-made parts.",
+  "founded": 2018,
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/botcraft-gmbh"
+    }
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,36 @@
+{
+  "id": "tidely",
+  "name": "Tidely",
+  "sector": "finance",
+  "kit": "coins",
+  "depth": "light",
+  "hover": "Shows small companies how much cash they will have.",
+  "address": "Chiemgaustraße 148, 81549 München",
+  "at": [
+    11.60501,
+    48.10844
+  ],
+  "stage": "Seed",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Seedtable, finance startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/fintech-startups-munich"
+    }
+  ],
+  "website": "https://www.tidely.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

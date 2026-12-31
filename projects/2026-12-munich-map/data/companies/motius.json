@@ -1,0 +1,34 @@
+{
+  "id": "motius",
+  "name": "Motius",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Develops new technology for companies in project teams.",
+  "address": "Walter-Gropius Str. 17, 80807 München",
+  "at": [
+    11.59549,
+    48.17954
+  ],
+  "founded": 2013,
+  "score": 50,
+  "ratings": [
+    2,
+    2,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.motius.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

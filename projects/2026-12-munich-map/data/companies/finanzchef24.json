@@ -1,0 +1,35 @@
+{
+  "id": "finanzchef24",
+  "name": "Finanzchef24",
+  "sector": "finance",
+  "kit": "coins",
+  "depth": "light",
+  "hover": "Compares insurance for the self-employed.",
+  "address": "Hohenlindener Str. 1, 81677 München",
+  "at": [
+    11.62541,
+    48.13679
+  ],
+  "team": "51-250",
+  "teamText": "101 to 250",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, finance startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/fintech-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.finanzchef24.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,31 @@
+{
+  "id": "olive-robotics",
+  "name": "Olive Robotics",
+  "sector": "robotics",
+  "depth": "light",
+  "hover": "Makes modular building blocks for robots.",
+  "address": "Daimlerstraße 7, 85521 Ottobrunn",
+  "at": [
+    11.65136,
+    48.06471
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.olive-robotics.com/imprint"
+    },
+    {
+      "title": "Munich Startup, TUM incubator",
+      "url": "https://www.munich-startup.de/en/news/robotics-made-in-munich-tum-incubator-secures-e3-5-million"
+    }
+  ],
+  "checked": "2026-12-30",
+  "kit": "sensor",
+  "score": 54,
+  "ratings": [
+    3,
+    2,
+    2,
+    4
+  ]
+}

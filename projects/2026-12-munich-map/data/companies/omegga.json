@@ -1,0 +1,36 @@
+{
+  "id": "omegga",
+  "name": "Omegga",
+  "sector": "food",
+  "kit": "egg",
+  "depth": "light",
+  "hover": "Reads an egg with light to tell if the chick is male or female before day seven.",
+  "score": 78,
+  "ratings": [
+    4,
+    3,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, deep technology news",
+      "url": "https://www.munich-startup.de/en/tag/deeptech/"
+    },
+    {
+      "title": "Munich Startup, company entry",
+      "url": "https://www.munich-startup.de/en/startups/omegga-gmbh/"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/omegga"
+    }
+  ],
+  "founded": 2022,
+  "website": "https://omegga.com",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "stage": "Seed",
+  "checked": "2026-12-31",
+  "collected": true
+}

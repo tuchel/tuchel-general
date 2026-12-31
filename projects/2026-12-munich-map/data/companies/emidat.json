@@ -1,0 +1,35 @@
+{
+  "id": "emidat",
+  "name": "Emidat",
+  "sector": "climate",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Calculates the climate footprint of building materials for their makers.",
+  "address": "Sandstraße 33, 80335 München",
+  "at": [
+    11.55646,
+    48.14958
+  ],
+  "raised": 4.0,
+  "stage": "Seed",
+  "score": 56,
+  "ratings": [
+    3,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all"
+    }
+  ],
+  "website": "https://www.emidat.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,24 @@
+{
+  "id": "intellegam",
+  "name": "Intellegam",
+  "sector": "software",
+  "kit": "chat",
+  "depth": "light",
+  "hover": "Makes a company's scattered data searchable with AI.",
+  "founded": 2023,
+  "score": 46,
+  "ratings": [
+    2,
+    2,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

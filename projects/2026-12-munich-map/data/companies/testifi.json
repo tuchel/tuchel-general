@@ -1,0 +1,33 @@
+{
+  "id": "testifi",
+  "name": "TESTIFI",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Automates software testing.",
+  "address": "Charles-de-Gaulle-Straße 2, 81737 München",
+  "at": [
+    11.64384,
+    48.10182
+  ],
+  "score": 38,
+  "ratings": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://testifi.io",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,34 @@
+{
+  "id": "cqse",
+  "name": "CQSE",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Checks the quality of software code.",
+  "address": "Centa-Hafenbrädl-Straße 59, 81249 München",
+  "at": [
+    11.40826,
+    48.13573
+  ],
+  "founded": 2009,
+  "score": 46,
+  "ratings": [
+    2,
+    2,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.cqse.eu",
+  "checked": "2026-12-31",
+  "collected": true
+}

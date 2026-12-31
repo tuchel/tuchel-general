@@ -1,0 +1,31 @@
+name: Munich map checks
+
+on:
+  pull_request:
+    paths:
+      - 'projects/2026-12-munich-map/**'
+      - '.github/workflows/munich-map-checks.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: munich-map-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: projects/2026-12-munich-map/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: projects/2026-12-munich-map/web/package-lock.json
+      - run: npm ci
+      - run: npm run build # checks every company file and the types first

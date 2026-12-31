@@ -1,0 +1,33 @@
+{
+  "id": "vayu-sense",
+  "name": "Vayu Sense",
+  "sector": "life",
+  "kit": "lab",
+  "depth": "light",
+  "hover": "Improves fermentation with sensors and AI.",
+  "address": "Max-Joseph-Straße 7, 80333 München",
+  "at": [
+    11.56959,
+    48.14358
+  ],
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "EU-Startups, biotechnology in Munich",
+      "url": "https://www.eu-startups.com/52-top-biotechnology-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.vayusense.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

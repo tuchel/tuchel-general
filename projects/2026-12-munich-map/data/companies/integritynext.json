@@ -1,0 +1,30 @@
+{
+  "id": "integritynext",
+  "name": "IntegrityNext",
+  "sector": "climate",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Checks suppliers for environmental and labor problems.",
+  "address": "Schillerstr. 23A, 80336 München",
+  "at": [
+    11.56114,
+    48.13661
+  ],
+  "stage": "Series D or later",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "website": "https://www.integritynext.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

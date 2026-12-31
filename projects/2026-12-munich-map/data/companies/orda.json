@@ -1,0 +1,34 @@
+{
+  "id": "orda",
+  "name": "Orda",
+  "sector": "software",
+  "kit": "shop",
+  "depth": "light",
+  "hover": "Lets restaurant guests order and pay by phone.",
+  "address": "Atelierstraße 29, 81671 München",
+  "at": [
+    11.60842,
+    48.12391
+  ],
+  "founded": 2018,
+  "score": 32,
+  "ratings": [
+    1,
+    1,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.orda-app.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

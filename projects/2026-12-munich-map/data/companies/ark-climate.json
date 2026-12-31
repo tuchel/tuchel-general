@@ -1,0 +1,35 @@
+{
+  "id": "ark-climate",
+  "name": "Ark Climate",
+  "sector": "climate",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Helps towns measure emissions and plan climate action.",
+  "address": "Am Kartoffelgarten 14, 81671 München",
+  "at": [
+    11.60756,
+    48.12349
+  ],
+  "raised": 2.1,
+  "raisedYear": 2026,
+  "stage": "Pre-seed",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Munich Startup, climate news",
+      "url": "https://www.munich-startup.de/en/tag/climatetech/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

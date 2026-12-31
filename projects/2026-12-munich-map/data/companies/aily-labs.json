@@ -1,0 +1,31 @@
+{
+  "id": "aily-labs",
+  "name": "Aily Labs",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Gives executives AI answers about their company.",
+  "address": "Müllerstraße 27, 80469 München",
+  "at": [
+    11.57062,
+    48.13072
+  ],
+  "founded": 2020,
+  "raised": 17.5,
+  "stage": "Series A",
+  "score": 46,
+  "ratings": [
+    2,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Failory, startups in Munich",
+      "url": "https://www.failory.com/startups/munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

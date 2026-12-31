@@ -1,0 +1,40 @@
+{
+  "id": "pactos",
+  "name": "Pactos",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Handles temporary workers and contractors for companies in one system.",
+  "address": "Pettenkoferstraße 33, 80336 München",
+  "at": [
+    11.55422,
+    48.13485
+  ],
+  "founded": 2023,
+  "raised": 2.5,
+  "stage": "Pre-seed",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Failory, startups in Munich",
+      "url": "https://www.failory.com/startups/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all"
+    }
+  ],
+  "website": "https://pactos.ai",
+  "checked": "2026-12-31",
+  "collected": true
+}

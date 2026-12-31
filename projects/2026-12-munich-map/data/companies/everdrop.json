@@ -1,0 +1,34 @@
+{
+  "id": "everdrop",
+  "name": "everdrop",
+  "sector": "consumer",
+  "kit": "bottle",
+  "depth": "light",
+  "hover": "Makes cleaning products as tablets, so no water or plastic is shipped.",
+  "address": "Isarwinkel 4, 81379 München",
+  "at": [
+    11.54362,
+    48.09603
+  ],
+  "raised": 101,
+  "score": 50,
+  "ratings": [
+    2,
+    2,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=2"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.everdrop.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

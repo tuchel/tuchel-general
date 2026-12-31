@@ -1,0 +1,31 @@
+{
+  "id": "tactilia",
+  "name": "Tactilia",
+  "sector": "robotics",
+  "kit": "arm",
+  "depth": "light",
+  "hover": "Builds a robot hand that comes close to human dexterity.",
+  "score": 74,
+  "ratings": [
+    4,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/tactilia"
+    },
+    {
+      "title": "Robotics Tomorrow, spin-off",
+      "url": "https://www.roboticstomorrow.com/news/2026/11/18/schunk-spin-off-for-humanoid-robot-hands-becomes-tactilia-robotics/27409/"
+    }
+  ],
+  "founded": 2026,
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "history": "Spun out of the gripper maker SCHUNK in November 2026.",
+  "checked": "2026-12-31",
+  "collected": true
+}

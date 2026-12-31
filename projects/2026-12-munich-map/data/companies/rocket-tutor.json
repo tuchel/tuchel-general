@@ -1,0 +1,36 @@
+{
+  "id": "rocket-tutor",
+  "name": "Rocket Tutor",
+  "sector": "consumer",
+  "kit": "book",
+  "depth": "light",
+  "hover": "Teaches math with an AI tutor that adapts to each student.",
+  "address": "Grimmeisenstraße 20, 81927 München",
+  "at": [
+    11.64207,
+    48.16725
+  ],
+  "stage": "Pre-seed",
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Seedtable, AI startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/ai-startups-munich"
+    }
+  ],
+  "website": "https://rockettutor.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

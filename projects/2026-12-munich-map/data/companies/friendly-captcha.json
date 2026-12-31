@@ -1,0 +1,23 @@
+{
+  "id": "friendly-captcha",
+  "name": "Friendly Captcha",
+  "sector": "software",
+  "kit": "shield",
+  "depth": "light",
+  "hover": "Keeps bots off websites without picture puzzles.",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=6"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

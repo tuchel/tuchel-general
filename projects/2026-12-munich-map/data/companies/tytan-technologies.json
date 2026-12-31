@@ -1,0 +1,40 @@
+{
+  "id": "tytan-technologies",
+  "name": "Tytan Technologies",
+  "sector": "defense",
+  "kit": "shield",
+  "depth": "light",
+  "hover": "Develops air defense that stops hostile drones; production is in Aubing.",
+  "district": "Milbertshofen",
+  "at": [
+    11.575,
+    48.183
+  ],
+  "stage": "Series A",
+  "score": 78,
+  "ratings": [
+    4,
+    4,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Munich Startup, defense news",
+      "url": "https://www.munich-startup.de/en/tag/defencetech/"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/tytan_technologies"
+    }
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "founded": 2023,
+  "checked": "2026-12-31",
+  "collected": true
+}

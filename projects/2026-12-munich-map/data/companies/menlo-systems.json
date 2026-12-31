@@ -1,0 +1,104 @@
+{
+  "id": "menlo-systems",
+  "name": "Menlo Systems",
+  "sector": "quantum",
+  "kit": "laser",
+  "depth": "scene",
+  "hover": "Makes rulers out of laser light, based on Nobel Prize research.",
+  "address": "Bunsenstraße 5, 82152 Planegg",
+  "at": [
+    11.44626,
+    48.10288
+  ],
+  "founded": 2001,
+  "score": 96,
+  "ratings": [
+    5,
+    4,
+    5,
+    5
+  ],
+  "sources": [
+    {
+      "title": "World of Photonics, interview",
+      "url": "https://world-of-photonics.com/en/photonics-industry-portal/detail/interview-menlo.html"
+    },
+    {
+      "title": "Wiley Industry News, 20 years",
+      "url": "https://wileyindustrynews.com/en/news/anniversary-20-years-menlo-systems"
+    },
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "Max Planck Institute of Quantum Optics, spin-offs",
+      "url": "https://www.mpq.mpg.de/7005226/spin-off-companies"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/menlo_systems"
+    }
+  ],
+  "website": "https://www.menlosystems.com",
+  "team": "51-250",
+  "teamText": "More than 200",
+  "checked": "2026-12-31",
+  "sign": "Rulers made of light",
+  "telling": "One of its founders won the Nobel Prize for the idea it sells.",
+  "levels": {
+    "dinner": "Light swings hundreds of trillions of times a second, too fast to count. Menlo Systems sells a laser that shines in thousands of evenly spaced colors, like the marks on a ruler. Hold unknown light against it and you can read off its color exactly.",
+    "engineer": "The product is an optical frequency comb: a stabilized pulsed laser whose spectrum is a row of evenly spaced lines. It links optical and radio frequencies, so an optical clock can be read out. Combs also calibrate telescopes that search for planets.",
+    "investor": "Founded in 2001 out of the Max Planck Institute of Quantum Optics. Thorlabs and Hamamatsu are partners and shareholders. Customers are laboratories, quantum firms and makers of chips and optics."
+  },
+  "facts": [
+    {
+      "value": "2005",
+      "label": "Nobel Prize in Physics for co-founder Theodor Hänsch, shared with two others",
+      "source": 0
+    },
+    {
+      "value": "200+",
+      "label": "employees",
+      "source": 0
+    },
+    {
+      "value": "18 digits",
+      "label": "of stability is what optical clocks need",
+      "source": 0
+    }
+  ],
+  "today": "Combs, short-pulse lasers and terahertz systems on sale worldwide.",
+  "next": "No plans published beyond further growth abroad.",
+  "timeline": [
+    {
+      "date": "2021-04",
+      "text": "Turns 20 in new headquarters in Martinsried",
+      "source": 1
+    },
+    {
+      "date": "2005",
+      "text": "Theodor Hänsch shares the Nobel Prize in Physics",
+      "source": 0
+    },
+    {
+      "date": "2001",
+      "text": "Founded",
+      "source": 0
+    }
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://www.menlosystems.com"
+    }
+  ],
+  "offset": [
+    0,
+    0
+  ]
+}

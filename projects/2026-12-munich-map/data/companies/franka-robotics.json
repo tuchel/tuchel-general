@@ -1,0 +1,97 @@
+{
+  "id": "franka-robotics",
+  "name": "Franka Robotics",
+  "sector": "robotics",
+  "sign": "The arm robot labs use",
+  "hover": "Makes the sensitive robot arm that researchers use to teach robots new skills.",
+  "telling": "Part of Agile Robots since 2023.",
+  "address": "Koppstraße 12, 81379 München",
+  "levels": {
+    "dinner": "When a university wants to teach a robot to fold laundry or crack an egg, it needs an arm to practice on. Franka makes one of those arms.",
+    "engineer": "Its main product is the Franka Research 3 arm. The range also covers a two-arm version, a mobile two-arm version, a tactile mobile robot and Franka GELLO.",
+    "investor": "Franka Emika filed for insolvency in September 2023, citing shareholder differences. Agile Robots bought it two months later and kept a team of about 100. Handelsblatt put the price above €30 million."
+  },
+  "facts": [
+    {
+      "value": "2016",
+      "label": "founded in Munich",
+      "source": 1
+    },
+    {
+      "value": "2023",
+      "label": "bought by Agile Robots",
+      "source": 3
+    },
+    {
+      "value": "5,500 m²",
+      "label": "in its new Obersendling building",
+      "source": 2
+    }
+  ],
+  "today": "Sells arms and mobile robots to research labs.",
+  "next": "Works more closely with Agile Robots, now 1 km up the road.",
+  "timeline": [
+    {
+      "date": "2026-02",
+      "text": "Announces its move to Koppstraße in Obersendling",
+      "source": 2
+    },
+    {
+      "date": "2023-11",
+      "text": "Agile Robots takes over the company",
+      "source": 3
+    }
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://franka.de"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Company contact page",
+      "url": "https://franka.de/contact"
+    },
+    {
+      "title": "Company profile",
+      "url": "https://franka.de/company"
+    },
+    {
+      "title": "New Munich office",
+      "url": "https://franka.de/news/franka-robotics-expands-with-new-munich-office"
+    },
+    {
+      "title": "The Robot Report, acquisition",
+      "url": "https://www.therobotreport.com/agile-robots-acquires-franka-emika/"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/franka_emika"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/franka_emika"
+    }
+  ],
+  "checked": "2026-12-30",
+  "at": [
+    11.5343,
+    48.0942
+  ],
+  "offset": [
+    0,
+    0
+  ],
+  "depth": "scene",
+  "founded": 2016,
+  "stage": "Acquired",
+  "kit": "arm",
+  "score": 96,
+  "ratings": [
+    5,
+    4,
+    5,
+    5
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "incyton",
+  "name": "incyton",
+  "sector": "life",
+  "kit": "lab",
+  "depth": "light",
+  "hover": "Measures living cells in real time, right in the incubator.",
+  "address": "Am Klopferspitz 19A, 82152 Planegg",
+  "at": [
+    11.4584,
+    48.10734
+  ],
+  "founded": 2018,
+  "score": 66,
+  "ratings": [
+    4,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/incyton-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.incyton.com",
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "checked": "2026-12-31",
+  "collected": true
+}

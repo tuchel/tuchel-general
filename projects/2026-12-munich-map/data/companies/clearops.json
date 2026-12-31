@@ -1,0 +1,34 @@
+{
+  "id": "clearops",
+  "name": "ClearOps",
+  "sector": "software",
+  "kit": "parcel",
+  "depth": "light",
+  "hover": "Predicts which spare parts machine makers and their dealers need.",
+  "address": "Baierbrunner Straße 21, 81379 München",
+  "at": [
+    11.53358,
+    48.09808
+  ],
+  "raised": 9.9,
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=2"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://clearops.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

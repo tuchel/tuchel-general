@@ -1,0 +1,33 @@
+{
+  "id": "useblocks",
+  "name": "useblocks",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Keeps safety-critical software documented for engineers.",
+  "address": "Schopenhauerstraße 71, 80807 München",
+  "at": [
+    11.56955,
+    48.17944
+  ],
+  "score": 44,
+  "ratings": [
+    2,
+    2,
+    2,
+    4
+  ],
+  "sources": [
+    {
+      "title": "UnternehmerTUM Funding for Innovators, portfolio",
+      "url": "https://f4.fund/firms/unternehmertum-funding-for-innovators/portfolio"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.useblocks.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

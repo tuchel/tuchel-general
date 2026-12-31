@@ -1,0 +1,24 @@
+{
+  "id": "arive",
+  "name": "Arive",
+  "sector": "consumer",
+  "kit": "bike",
+  "depth": "light",
+  "hover": "Delivers brand-name goods by bike within cities.",
+  "raised": 34,
+  "score": 32,
+  "ratings": [
+    1,
+    1,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

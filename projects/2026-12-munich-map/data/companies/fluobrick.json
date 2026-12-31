@@ -1,0 +1,24 @@
+{
+  "id": "fluobrick",
+  "name": "FluoBrick",
+  "sector": "life",
+  "kit": "microscope",
+  "depth": "light",
+  "hover": "Builds affordable instruments that see single molecules.",
+  "founded": 2025,
+  "score": 78,
+  "ratings": [
+    4,
+    3,
+    4,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

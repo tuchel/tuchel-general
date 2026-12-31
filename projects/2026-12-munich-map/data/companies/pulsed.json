@@ -1,0 +1,33 @@
+{
+  "id": "pulsed",
+  "name": "Pulsed",
+  "sector": "quantum",
+  "kit": "laser",
+  "depth": "light",
+  "hover": "Builds lasers with extremely short pulses.",
+  "address": "Dieselstraße 5, 85748 Garching",
+  "at": [
+    11.62876,
+    48.25231
+  ],
+  "founded": 2022,
+  "score": 70,
+  "ratings": [
+    4,
+    3,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "Max Planck Institute of Quantum Optics, spin-offs",
+      "url": "https://www.mpq.mpg.de/7005226/spin-off-companies"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

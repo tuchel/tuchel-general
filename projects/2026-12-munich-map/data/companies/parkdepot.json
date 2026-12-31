@@ -1,0 +1,40 @@
+{
+  "id": "parkdepot",
+  "name": "ParkDepot",
+  "sector": "mobility",
+  "kit": "parking",
+  "depth": "light",
+  "hover": "Manages parking lots by camera, without tickets.",
+  "address": "Radlkoferstraße 2, 81373 München",
+  "at": [
+    11.54374,
+    48.12648
+  ],
+  "founded": 2019,
+  "stage": "Seed",
+  "team": "51-250",
+  "teamText": "51 to 100",
+  "score": 46,
+  "ratings": [
+    2,
+    1,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Seedtable, mobility startups in Munich",
+      "url": "https://www.seedtable.com/mobility-transportation-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,44 @@
+{
+  "id": "brainamics",
+  "name": "Brainamics",
+  "sector": "consumer",
+  "kit": "game",
+  "depth": "light",
+  "hover": "Measures players' brain waves to make games better.",
+  "address": "Georgenstraße 38, 80799 München",
+  "at": [
+    11.57739,
+    48.15511
+  ],
+  "score": 72,
+  "ratings": [
+    4,
+    2,
+    4,
+    4
+  ],
+  "sources": [
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    },
+    {
+      "title": "UnternehmerTUM Funding for Innovators, portfolio",
+      "url": "https://f4.fund/firms/unternehmertum-funding-for-innovators/portfolio"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/brainamics"
+    }
+  ],
+  "website": "https://www.brainamics.de",
+  "team": "1-10",
+  "teamText": "2 to 10",
+  "founded": 2022,
+  "checked": "2026-12-31",
+  "collected": true
+}

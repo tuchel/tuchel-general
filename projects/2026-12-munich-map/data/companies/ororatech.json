@@ -1,0 +1,105 @@
+{
+  "id": "ororatech",
+  "name": "OroraTech",
+  "sector": "space",
+  "depth": "scene",
+  "hover": "Runs 20 satellites that spot wildfires from orbit.",
+  "address": "St.-Martin-Straße 112, 81669 München",
+  "at": [
+    11.6025,
+    48.11956
+  ],
+  "sources": [
+    {
+      "title": "Fire Engineering, Greek system",
+      "url": "https://www.fireengineering.com/industry-news/greece-launches-worlds-first-national-wildfire-satellite-system-with-ororatech/"
+    },
+    {
+      "title": "OroraTech, about",
+      "url": "https://ororatech.com/about/"
+    },
+    {
+      "title": "Company website",
+      "url": "https://ororatech.com/imprint"
+    },
+    {
+      "title": "Munich Startup, space news",
+      "url": "https://www.munich-startup.de/en/tag/spacetech/"
+    },
+    {
+      "title": "tech.eu, series B",
+      "url": "https://tech.eu/2025/05/16/ororatech-extends-its-series-b-to-37m-to-scale-satellite-powered-wildfire-forecasting-tech/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "kit": "satellite",
+  "score": 96,
+  "ratings": [
+    5,
+    4,
+    5,
+    5
+  ],
+  "team": "51-250",
+  "teamText": "About 180",
+  "stage": "Series B",
+  "sign": "Spots wildfires from orbit",
+  "telling": "Greece has four of its satellites watching for fires.",
+  "levels": {
+    "dinner": "A forest fire is easiest to stop while it is small. OroraTech flies small satellites that see heat, day and night. When one passes over a new fire, the fire service gets a message within minutes.",
+    "engineer": "The satellites carry thermal infrared cameras that find hot spots of 4 by 4 meters. Its software also predicts where a fire will spread.",
+    "investor": "Extended its Series B to €37 million in May 2025. The Greek national system is a €20 million contract. Offices in Germany, the United States, Greece and Canada."
+  },
+  "facts": [
+    {
+      "value": "4 × 4 m",
+      "label": "is the smallest hot spot it can find",
+      "source": 0
+    },
+    {
+      "value": "€20M",
+      "label": "contract with Greece",
+      "source": 1
+    },
+    {
+      "value": "180",
+      "label": "employees, about, from 40 countries",
+      "source": 1
+    }
+  ],
+  "today": "A national fire system running in Greece.",
+  "next": "Planned to cover Greece without gaps.",
+  "timeline": [
+    {
+      "date": "2026-05",
+      "text": "Four satellites for Greece reach orbit",
+      "source": 0
+    },
+    {
+      "date": "2025",
+      "text": "First group of its own satellites launches with Rocket Lab",
+      "source": 1
+    },
+    {
+      "date": "2021",
+      "text": "FOREST-1, its first thermal camera in space, launches",
+      "source": 1
+    },
+    {
+      "date": "2018",
+      "text": "Founded out of a university project",
+      "source": 1
+    }
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://ororatech.com"
+    }
+  ],
+  "offset": [
+    10,
+    20
+  ],
+  "founded": 2018
+}

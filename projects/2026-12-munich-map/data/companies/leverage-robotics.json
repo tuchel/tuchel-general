@@ -1,0 +1,34 @@
+{
+  "id": "leverage-robotics",
+  "name": "Leverage Robotics",
+  "sector": "robotics",
+  "kit": "arm",
+  "depth": "light",
+  "hover": "Sells robot cells that factories can plug in and start.",
+  "address": "Lichtenbergstraße 8, 85748 Garching",
+  "at": [
+    11.66452,
+    48.26865
+  ],
+  "founded": 2021,
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/leverage-robotics-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.leverage-robotics.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,96 @@
+{
+  "id": "robco",
+  "name": "RobCo",
+  "sector": "robotics",
+  "depth": "scene",
+  "hover": "Makes factory robots from modules that snap together like building blocks.",
+  "address": "Augustenstraße 12, 80333 München",
+  "at": [
+    11.56059,
+    48.14531
+  ],
+  "founded": 2020,
+  "raised": 85,
+  "raisedYear": 2026,
+  "stage": "Series C",
+  "sources": [
+    {
+      "title": "Munich Startup, Series C",
+      "url": "https://www.munich-startup.de/en/news/robco-85-million-euros-in-series-c"
+    },
+    {
+      "title": "The Robot Report, Series C",
+      "url": "https://www.therobotreport.com/robco-raises-100m-scale-industrial-automation/"
+    },
+    {
+      "title": "Business Wire, Series C",
+      "url": "https://www.businesswire.com/news/home/20260129479076/en/RobCo-Raises-100-Million-to-Scale-Its-Autonomous-Industrial-Robotics-Platform/"
+    },
+    {
+      "title": "Company website",
+      "url": "https://www.rob.co/imprint"
+    },
+    {
+      "title": "Munich Startup, robotics news",
+      "url": "https://www.munich-startup.de/en/tag/robotics/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "kit": "arm",
+  "score": 84,
+  "ratings": [
+    4,
+    5,
+    4,
+    4
+  ],
+  "team": "51-250",
+  "teamText": "101 to 250",
+  "sign": "Robots from building blocks",
+  "telling": "You show it a job, and it learns by copying.",
+  "levels": {
+    "dinner": "Small factories often cannot afford a robot built for one job. RobCo sells robots as a kit. Modules go together into the arm that a job needs, and the robot learns by being shown.",
+    "engineer": "Modular hardware and one software stack for perception, motion planning and learning. Robots learn from demonstration instead of line by line programming. Typical jobs are loading machines, stacking pallets, dispensing and welding.",
+    "investor": "$100 million (€85 million) Series C in early 2026, co-led by Lightspeed and Lingotto, with Sequoia. Customers rent the robots. BMW and Rosenberger are among them."
+  },
+  "facts": [
+    {
+      "value": "$100M",
+      "label": "raised in 2026",
+      "source": 0
+    },
+    {
+      "value": "2020",
+      "label": "founded",
+      "source": 0
+    },
+    {
+      "value": "3",
+      "label": "cities: Munich, San Francisco, Austin",
+      "source": 1
+    }
+  ],
+  "today": "Robots at work in factories in Europe and the USA.",
+  "next": "Planned to grow above all in the USA.",
+  "timeline": [
+    {
+      "date": "2026-01",
+      "text": "Raises $100 million",
+      "source": 2
+    },
+    {
+      "date": "2025",
+      "text": "Opens in San Francisco and Austin",
+      "source": 0
+    },
+    {
+      "date": "2020",
+      "text": "Founded by three robotics researchers from the Technical University of Munich",
+      "source": 0
+    }
+  ],
+  "offset": [
+    0,
+    0
+  ]
+}

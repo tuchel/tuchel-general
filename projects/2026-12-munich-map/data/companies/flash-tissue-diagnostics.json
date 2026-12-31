@@ -1,0 +1,26 @@
+{
+  "id": "flash-tissue-diagnostics",
+  "name": "Flash Tissue Diagnostics",
+  "sector": "life",
+  "kit": "microscope",
+  "depth": "light",
+  "hover": "Makes tissue see-through so every cancer cell can be found.",
+  "founded": 2024,
+  "score": 76,
+  "ratings": [
+    5,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/flash-tissue-diagnostics-gmbh"
+    }
+  ],
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "checked": "2026-12-31",
+  "collected": true
+}

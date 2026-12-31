@@ -1,0 +1,23 @@
+{
+  "id": "zura-health",
+  "name": "Zura Health",
+  "sector": "life",
+  "kit": "watch",
+  "depth": "light",
+  "hover": "Measures women's body data with a smart earring.",
+  "score": 60,
+  "ratings": [
+    3,
+    2,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, health news",
+      "url": "https://www.munich-startup.de/en/tag/healthtech/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

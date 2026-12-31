@@ -1,0 +1,45 @@
+{
+  "id": "jenavalve",
+  "name": "JenaValve",
+  "sector": "life",
+  "kit": "heart",
+  "depth": "light",
+  "hover": "Makes heart valves that are placed without open surgery.",
+  "address": "Guerickestraße 25, 80805 München",
+  "at": [
+    11.59572,
+    48.17514
+  ],
+  "raised": 271,
+  "team": "51-250",
+  "teamText": "101 to 250",
+  "score": 74,
+  "ratings": [
+    4,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "StartupBlink, health startups in Munich",
+      "url": "https://www.startupblink.com/top-startups/munich-de/healthtech"
+    },
+    {
+      "title": "Seedtable, health startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/health-tech-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Medtech Dive, deal blocked",
+      "url": "https://www.medtechdive.com/news/Edwards-ends-JenaValve-acquisition-FTC-blocks/809346/"
+    }
+  ],
+  "website": "https://www.jenavalve.de",
+  "history": "Edwards Lifesciences agreed to buy it, but a court blocked the deal in January 2026.",
+  "checked": "2026-12-31",
+  "collected": true
+}

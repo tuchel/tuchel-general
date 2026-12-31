@@ -1,0 +1,34 @@
+{
+  "id": "aquahara",
+  "name": "AQUAHARA",
+  "sector": "climate",
+  "kit": "house",
+  "depth": "light",
+  "hover": "Draws drinking water from air with solar heat.",
+  "address": "Aquahara Technology GmbH, Römerstraße 23, 82205 Gilching",
+  "at": [
+    11.30057,
+    48.10853
+  ],
+  "founded": 2017,
+  "score": 74,
+  "ratings": [
+    4,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/aquahara-technology-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.aquahara.org",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,36 @@
+{
+  "id": "garentii",
+  "name": "Garentii",
+  "sector": "finance",
+  "kit": "house",
+  "depth": "light",
+  "hover": "Replaces the rental deposit with insurance.",
+  "address": "Mühldorfstr. 8, 81671 München",
+  "at": [
+    11.61057,
+    48.12836
+  ],
+  "stage": "Seed",
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Seedtable, finance startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/fintech-startups-munich"
+    }
+  ],
+  "website": "https://www.garentii.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

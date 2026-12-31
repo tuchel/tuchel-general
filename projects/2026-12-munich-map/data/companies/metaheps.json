@@ -1,0 +1,29 @@
+{
+  "id": "metaheps",
+  "name": "MetaHeps",
+  "sector": "life",
+  "kit": "lab",
+  "depth": "light",
+  "hover": "Tests whether a medicine harms a patient's liver, using their blood.",
+  "address": "Am Klopferspitz 19, 82152 Planegg",
+  "at": [
+    11.45981,
+    48.10767
+  ],
+  "founded": 2014,
+  "score": 70,
+  "ratings": [
+    4,
+    2,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

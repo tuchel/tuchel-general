@@ -1,0 +1,29 @@
+{
+  "id": "neosphere-biotechnologies",
+  "name": "NEOsphere Biotechnologies",
+  "sector": "life",
+  "kit": "lab",
+  "depth": "light",
+  "hover": "Measures thousands of proteins to find drugs that make cells remove harmful ones.",
+  "address": "Fraunhoferstraße 1, 82152 Planegg",
+  "at": [
+    11.4474,
+    48.10987
+  ],
+  "score": 62,
+  "ratings": [
+    4,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.neospherebiotechnologies.com"
+    }
+  ],
+  "website": "https://neospherebiotechnologies.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,30 @@
+{
+  "id": "ryte",
+  "name": "Ryte",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Helps websites get found by search engines.",
+  "address": "Herzogspitalstr 24, 80331 München",
+  "at": [
+    11.56643,
+    48.13811
+  ],
+  "stage": "Series A",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "website": "https://www.ryte.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,28 @@
+{
+  "id": "munich-quantum-software-company",
+  "name": "Munich Quantum Software Company",
+  "sector": "quantum",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Writes the software tools for programming quantum computers.",
+  "address": "Münchener Str. 34, 85748 Garching",
+  "at": [
+    11.64809,
+    48.24652
+  ],
+  "score": 64,
+  "ratings": [
+    4,
+    2,
+    2,
+    4
+  ],
+  "sources": [
+    {
+      "title": "Munich Quantum Valley, startups",
+      "url": "https://munich-quantum-valley.de/industry/entrepreneurship"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

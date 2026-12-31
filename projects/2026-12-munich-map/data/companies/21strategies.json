@@ -1,0 +1,35 @@
+{
+  "id": "21strategies",
+  "name": "21strategies",
+  "sector": "finance",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Trains AI to make decisions when much is unknown.",
+  "address": "Lilienthalstraße 27, 85399 Hallbergmoos",
+  "at": [
+    11.73131,
+    48.33207
+  ],
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "score": 66,
+  "ratings": [
+    4,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, finance startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/fintech-startups-munich"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/21strategies"
+    }
+  ],
+  "stage": "Early round",
+  "checked": "2026-12-31",
+  "collected": true
+}

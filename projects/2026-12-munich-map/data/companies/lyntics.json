@@ -1,0 +1,35 @@
+{
+  "id": "lyntics",
+  "name": "Lyntics",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Helps companies understand their own data.",
+  "address": "Lindwurmstraße 23, 80337 München",
+  "at": [
+    11.5631,
+    48.13144
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, data startups in Munich",
+      "url": "https://www.seedtable.com/business-intelligence-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.lyntics.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

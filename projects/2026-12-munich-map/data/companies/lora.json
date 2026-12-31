@@ -1,0 +1,29 @@
+{
+  "id": "lora",
+  "name": "Lora",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Runs a modern dental practice in Schwabing.",
+  "address": "Trautenwolfstr. 8, 80802 München",
+  "at": [
+    11.58649,
+    48.15753
+  ],
+  "stage": "Seed",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

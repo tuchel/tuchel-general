@@ -1,0 +1,40 @@
+{
+  "id": "deepeye",
+  "name": "deepeye",
+  "sector": "life",
+  "kit": "eye",
+  "depth": "light",
+  "hover": "Helps eye doctors plan treatment against blindness in old age.",
+  "address": "Paul-Heyse-Straße 4, 80336 München",
+  "at": [
+    11.5557,
+    48.13852
+  ],
+  "stage": "Seed",
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "score": 60,
+  "ratings": [
+    3,
+    3,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "EU-Startups, medical devices in Munich",
+      "url": "https://www.eu-startups.com/27-top-medical-device-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Seedtable, health startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/health-tech-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.deepeye-medical.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

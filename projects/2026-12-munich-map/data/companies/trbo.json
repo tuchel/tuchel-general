@@ -1,0 +1,33 @@
+{
+  "id": "trbo",
+  "name": "trbo",
+  "sector": "consumer",
+  "kit": "shop",
+  "depth": "light",
+  "hover": "Personalizes online shops for each visitor.",
+  "address": "Leopoldstraße 41, 80802 München",
+  "at": [
+    11.58508,
+    48.1598
+  ],
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of tech companies in Munich",
+      "url": "https://www.github.com/rmellojunior/tech_companies_munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.trbo.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

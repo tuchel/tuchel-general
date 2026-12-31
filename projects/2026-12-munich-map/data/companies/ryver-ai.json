@@ -1,0 +1,30 @@
+{
+  "id": "ryver-ai",
+  "name": "Ryver.ai",
+  "sector": "life",
+  "kit": "scan",
+  "depth": "light",
+  "hover": "Creates artificial medical scans to train medical AI.",
+  "stage": "Pre-seed",
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "score": 66,
+  "ratings": [
+    4,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    },
+    {
+      "title": "Seedtable, health startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/health-tech-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,44 @@
+{
+  "id": "eisbach-bio",
+  "name": "Eisbach Bio",
+  "sector": "life",
+  "kit": "dna",
+  "depth": "light",
+  "hover": "Develops cancer medicines that attack how tumor cells open their DNA.",
+  "address": "Am Klopferspitz 19, 82152 Planegg",
+  "at": [
+    11.45981,
+    48.10767
+  ],
+  "founded": 2019,
+  "score": 78,
+  "ratings": [
+    4,
+    3,
+    4,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "IZB Martinsried, startups",
+      "url": "https://www.izb-online.de/en/hotspot-for-life-sciences/start-ups-at-izb/"
+    },
+    {
+      "title": "EU-Startups, biotechnology in Munich",
+      "url": "https://www.eu-startups.com/52-top-biotechnology-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/eisbach_bio"
+    }
+  ],
+  "website": "https://www.eisbach.bio",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "checked": "2026-12-31",
+  "collected": true
+}

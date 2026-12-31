@@ -1,0 +1,34 @@
+{
+  "id": "xentara",
+  "name": "Xentara",
+  "sector": "software",
+  "kit": "factory",
+  "depth": "light",
+  "hover": "Lets machines in a plant share data in real time.",
+  "address": "Steinerstr. 15, 81369 München",
+  "at": [
+    11.53769,
+    48.10336
+  ],
+  "founded": 2020,
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/embedded-ocean-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://xentara.io",
+  "checked": "2026-12-31",
+  "collected": true
+}

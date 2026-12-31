@@ -1,0 +1,34 @@
+{
+  "id": "massive-photonics",
+  "name": "Massive Photonics",
+  "sector": "life",
+  "kit": "microscope",
+  "depth": "light",
+  "hover": "Makes DNA labels for the sharpest light microscopes.",
+  "address": "Staffelseestraße 8, 81477 München",
+  "at": [
+    11.5077,
+    48.09182
+  ],
+  "founded": 2019,
+  "score": 70,
+  "ratings": [
+    4,
+    3,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.massive-photonics.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,36 @@
+{
+  "id": "encosa",
+  "name": "Encosa",
+  "sector": "climate",
+  "kit": "battery",
+  "depth": "light",
+  "hover": "Installs large batteries that cut the power bills of businesses.",
+  "address": "Hohenzollernstraße 88, 80796 München",
+  "at": [
+    11.57421,
+    48.16057
+  ],
+  "raised": 25,
+  "raisedYear": 2026,
+  "stage": "Seed",
+  "score": 50,
+  "ratings": [
+    2,
+    3,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Munich Startup, climate news",
+      "url": "https://www.munich-startup.de/en/tag/climatetech/"
+    }
+  ],
+  "website": "https://www.encosa.energy",
+  "checked": "2026-12-31",
+  "collected": true
+}

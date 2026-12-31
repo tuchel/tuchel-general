@@ -1,0 +1,30 @@
+{
+  "id": "beo",
+  "name": "BEO",
+  "sector": "climate",
+  "kit": "battery",
+  "depth": "light",
+  "hover": "Runs large batteries at industrial sites and trades their power.",
+  "address": "Herzog-Heinrich-Straße 18, 80336 München",
+  "at": [
+    11.55546,
+    48.13077
+  ],
+  "stage": "Series A",
+  "score": 46,
+  "ratings": [
+    2,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "website": "https://www.beo-muenchen.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

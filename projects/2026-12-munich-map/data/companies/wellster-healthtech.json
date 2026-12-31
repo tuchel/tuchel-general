@@ -1,0 +1,30 @@
+{
+  "id": "wellster-healthtech",
+  "name": "Wellster Healthtech",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Runs online clinics for everyday health problems.",
+  "raised": 57,
+  "team": "51-250",
+  "teamText": "51 to 100",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "StartupBlink, health startups in Munich",
+      "url": "https://www.startupblink.com/top-startups/munich-de/healthtech"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=3"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,41 @@
+{
+  "id": "vemcon",
+  "name": "Vemcon",
+  "sector": "robotics",
+  "kit": "crane",
+  "depth": "light",
+  "hover": "Guides excavators automatically to the exact digging depth.",
+  "address": "Süskindstraße 4, 81929 München",
+  "at": [
+    11.64866,
+    48.14023
+  ],
+  "founded": 2012,
+  "score": 64,
+  "ratings": [
+    3,
+    2,
+    4,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/vemcon"
+    }
+  ],
+  "website": "https://www.vemcon.de",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "stage": "Early round",
+  "checked": "2026-12-31",
+  "collected": true
+}

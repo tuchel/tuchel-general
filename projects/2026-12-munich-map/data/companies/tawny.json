@@ -1,0 +1,33 @@
+{
+  "id": "tawny",
+  "name": "TAWNY",
+  "sector": "software",
+  "kit": "chat",
+  "depth": "light",
+  "hover": "Reads emotions from faces and voices.",
+  "address": "Schellingstraße 45, 80799 München",
+  "at": [
+    11.5742,
+    48.15062
+  ],
+  "score": 52,
+  "ratings": [
+    3,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://tawny.ai",
+  "checked": "2026-12-31",
+  "collected": true
+}

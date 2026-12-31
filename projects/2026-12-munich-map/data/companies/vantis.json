@@ -1,0 +1,41 @@
+{
+  "id": "vantis",
+  "name": "Vantis",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Runs family practices supported by AI software.",
+  "address": "Widenmayerstraße 18, 80538 München",
+  "at": [
+    11.59387,
+    48.14106
+  ],
+  "raised": 10.9,
+  "stage": "Series A",
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Seedtable, health startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/health-tech-startups-munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=3"
+    }
+  ],
+  "website": "https://www.vantis-health.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

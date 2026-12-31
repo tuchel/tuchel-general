@@ -1,0 +1,38 @@
+{
+  "id": "bragi",
+  "name": "Bragi",
+  "sector": "consumer",
+  "kit": "headphones",
+  "depth": "light",
+  "hover": "Writes the software inside wireless headphones.",
+  "address": "Sendlinger Straße 7, 80331 München",
+  "at": [
+    11.57216,
+    48.13578
+  ],
+  "raised": 20,
+  "score": 60,
+  "ratings": [
+    3,
+    2,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    },
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.bragi.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

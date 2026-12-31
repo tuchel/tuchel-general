@@ -1,0 +1,28 @@
+{
+  "id": "mag-and-more",
+  "name": "MAG & More",
+  "sector": "life",
+  "kit": "brain",
+  "depth": "light",
+  "hover": "Stimulates nerves and the brain with magnetic pulses.",
+  "address": "Machtlfinger Str. 13, 81379 München",
+  "at": [
+    11.51497,
+    48.09645
+  ],
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "EU-Startups, medical devices in Munich",
+      "url": "https://www.eu-startups.com/27-top-medical-device-startups-and-companies-in-munich/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

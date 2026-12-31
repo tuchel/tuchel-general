@@ -1,0 +1,35 @@
+{
+  "id": "kertos",
+  "name": "Kertos",
+  "sector": "software",
+  "kit": "shield",
+  "depth": "light",
+  "hover": "Automates data protection for companies.",
+  "address": "Brienner Str. 41, 80333 München",
+  "at": [
+    11.56236,
+    48.1464
+  ],
+  "stage": "Seed",
+  "team": "51-250",
+  "teamText": "51 to 100",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, data startups in Munich",
+      "url": "https://www.seedtable.com/business-intelligence-startups-munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=6"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

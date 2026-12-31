@@ -1,0 +1,34 @@
+{
+  "id": "kymati",
+  "name": "KYMATI",
+  "sector": "robotics",
+  "kit": "sensor",
+  "depth": "light",
+  "hover": "Guides port cranes and vehicles with small radar sensors.",
+  "address": "Am Hochacker 5, 85630 Grasbrunn",
+  "at": [
+    11.76291,
+    48.10081
+  ],
+  "founded": 2018,
+  "score": 66,
+  "ratings": [
+    4,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/kymati-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.kymati.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

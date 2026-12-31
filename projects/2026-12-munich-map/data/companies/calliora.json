@@ -1,0 +1,30 @@
+{
+  "id": "calliora",
+  "name": "Calliora",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Handles hospital billing with AI.",
+  "raised": 5.3,
+  "raisedYear": 2026,
+  "stage": "Pre-seed",
+  "score": 50,
+  "ratings": [
+    2,
+    4,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, health news",
+      "url": "https://www.munich-startup.de/en/tag/healthtech/"
+    },
+    {
+      "title": "Munich Startup, deals in October 2026",
+      "url": "https://www.munich-startup.de/en/news?category=deals"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

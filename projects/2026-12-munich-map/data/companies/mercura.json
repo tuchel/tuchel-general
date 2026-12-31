@@ -1,0 +1,41 @@
+{
+  "id": "mercura",
+  "name": "Mercura",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Turns customer emails into quotes and orders for wholesalers.",
+  "address": "Friedenstr. 6, 81671 München",
+  "at": [
+    11.60373,
+    48.12406
+  ],
+  "founded": 2024,
+  "raised": 1.9,
+  "stage": "Seed",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 46,
+  "ratings": [
+    2,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, company page",
+      "url": "https://www.getclera.com/companies/mercura"
+    },
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,31 @@
+{
+  "id": "heavn",
+  "name": "HEAVN",
+  "sector": "consumer",
+  "kit": "lamp",
+  "depth": "light",
+  "hover": "Makes desk lamps that copy daylight.",
+  "address": "Corneliusstraße 12, 80469 München",
+  "at": [
+    11.57523,
+    48.13203
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 46,
+  "ratings": [
+    2,
+    1,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.heavn-lights.com"
+    }
+  ],
+  "website": "https://www.heavn-lights.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,34 @@
+{
+  "id": "treesense",
+  "name": "Treesense",
+  "sector": "climate",
+  "kit": "tree",
+  "depth": "light",
+  "hover": "Tells cities which trees are thirsty, with sensors on the tree.",
+  "address": "Berg-am-Laim-Straße 64, 81673 München",
+  "at": [
+    11.61839,
+    48.13031
+  ],
+  "founded": 2021,
+  "score": 68,
+  "ratings": [
+    3,
+    3,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/treesense-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://treesense.net",
+  "checked": "2026-12-31",
+  "collected": true
+}

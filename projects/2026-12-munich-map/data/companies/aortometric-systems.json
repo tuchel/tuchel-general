@@ -1,0 +1,23 @@
+{
+  "id": "aortometric-systems",
+  "name": "Aortometric Systems",
+  "sector": "life",
+  "kit": "heart",
+  "depth": "light",
+  "hover": "Measures the aorta in CT scans automatically.",
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/aortometric-systems"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

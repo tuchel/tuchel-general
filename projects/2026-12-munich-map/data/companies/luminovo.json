@@ -1,0 +1,40 @@
+{
+  "id": "luminovo",
+  "name": "Luminovo",
+  "sector": "software",
+  "kit": "chip",
+  "depth": "light",
+  "hover": "Prices electronic circuit boards and finds their parts.",
+  "address": "Schellingstr. 29, 80799 München",
+  "at": [
+    11.57571,
+    48.15019
+  ],
+  "raised": 19.5,
+  "stage": "Seed",
+  "score": 56,
+  "ratings": [
+    3,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=3"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/luminovo"
+    }
+  ],
+  "website": "https://www.luminovo.com",
+  "founded": 2017,
+  "checked": "2026-12-31",
+  "collected": true
+}

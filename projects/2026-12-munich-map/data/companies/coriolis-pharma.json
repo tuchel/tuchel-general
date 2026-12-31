@@ -1,0 +1,34 @@
+{
+  "id": "coriolis-pharma",
+  "name": "Coriolis Pharma",
+  "sector": "life",
+  "kit": "lab",
+  "depth": "light",
+  "hover": "Develops stable recipes for biological medicines.",
+  "address": "Fraunhoferstr. 18b, 82152 Planegg",
+  "at": [
+    11.44992,
+    48.11161
+  ],
+  "founded": 2008,
+  "score": 46,
+  "ratings": [
+    2,
+    2,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.coriolis-pharma.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

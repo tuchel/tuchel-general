@@ -1,0 +1,35 @@
+{
+  "id": "fernride",
+  "name": "Fernride",
+  "sector": "mobility",
+  "depth": "light",
+  "hover": "Lets people drive trucks remotely; now part of Quantum Systems.",
+  "address": "Ingolstädter Straße 172, 80939 München",
+  "at": [
+    11.58716,
+    48.20451
+  ],
+  "founded": 2019,
+  "stage": "Acquired",
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.fernride.com/imprint"
+    },
+    {
+      "title": "Munich Startup, unicorns",
+      "url": "https://www.munich-startup.de/en/news/these-munich-unicorns-shape-the-startup-scene-in-2026"
+    }
+  ],
+  "checked": "2026-12-30",
+  "kit": "truck",
+  "score": 80,
+  "ratings": [
+    4,
+    4,
+    4,
+    4
+  ],
+  "team": "51-250",
+  "teamText": "51 to 100"
+}

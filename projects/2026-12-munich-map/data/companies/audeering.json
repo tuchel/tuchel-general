@@ -1,0 +1,42 @@
+{
+  "id": "audeering",
+  "name": "audEERING",
+  "sector": "software",
+  "kit": "chat",
+  "depth": "light",
+  "hover": "Hears emotion and health in a person's voice.",
+  "address": "Friedrichshafener Straße 1, 82205 Gilching",
+  "at": [
+    11.28217,
+    48.09088
+  ],
+  "founded": 2013,
+  "score": 70,
+  "ratings": [
+    4,
+    2,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/audeering"
+    }
+  ],
+  "website": "https://audeering.com",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "stage": "Acquired",
+  "history": "Agile Robots, also from Munich, bought it in March 2025.",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,38 @@
+{
+  "id": "medability",
+  "name": "Medability",
+  "sector": "life",
+  "kit": "headset",
+  "depth": "light",
+  "hover": "Trains surgeons on simulators.",
+  "address": "Geretsrieder Straße 10A, 81379 München",
+  "at": [
+    11.53424,
+    48.10044
+  ],
+  "founded": 2012,
+  "score": 60,
+  "ratings": [
+    3,
+    2,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "EU-Startups, medical devices in Munich",
+      "url": "https://www.eu-startups.com/27-top-medical-device-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.medability.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,37 @@
+{
+  "id": "pruna-ai",
+  "name": "Pruna AI",
+  "sector": "software",
+  "kit": "chip",
+  "depth": "light",
+  "hover": "Shrinks AI models so they run faster and use less energy.",
+  "address": "Franz-Joseph-Straße 11, 80801 München",
+  "at": [
+    11.58172,
+    48.15747
+  ],
+  "founded": 2023,
+  "raised": 12.0,
+  "stage": "Seed",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 66,
+  "ratings": [
+    4,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, company page",
+      "url": "https://www.getclera.com/companies/pruna-ai"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

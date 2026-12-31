@@ -1,0 +1,36 @@
+{
+  "id": "modelwise",
+  "name": "modelwise",
+  "sector": "software",
+  "kit": "chip",
+  "depth": "light",
+  "hover": "Checks the safety of engineering designs with mathematics.",
+  "address": "Theatinerstr. 14, 80333 München",
+  "at": [
+    11.61024,
+    48.14008
+  ],
+  "founded": 2020,
+  "score": 52,
+  "ratings": [
+    3,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/modelwise-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://modelwise.ai",
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "checked": "2026-12-31",
+  "collected": true
+}

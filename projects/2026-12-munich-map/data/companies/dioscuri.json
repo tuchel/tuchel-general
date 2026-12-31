@@ -1,0 +1,24 @@
+{
+  "id": "dioscuri",
+  "name": "Dioscuri",
+  "sector": "life",
+  "kit": "dna",
+  "depth": "light",
+  "hover": "Develops an antibody that points immune cells at leukemia.",
+  "founded": 2024,
+  "score": 70,
+  "ratings": [
+    4,
+    2,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

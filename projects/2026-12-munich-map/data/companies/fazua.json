@@ -1,0 +1,42 @@
+{
+  "id": "fazua",
+  "name": "FAZUA",
+  "sector": "mobility",
+  "kit": "bike",
+  "depth": "light",
+  "hover": "Makes a light motor that slips into the frame of an e-bike.",
+  "address": "Marie-Curie-Str. 6, 85521 Ottobrunn",
+  "at": [
+    11.65579,
+    48.05452
+  ],
+  "score": 64,
+  "ratings": [
+    3,
+    2,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of tech companies in Munich",
+      "url": "https://www.github.com/rmellojunior/tech_companies_munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/fazua"
+    }
+  ],
+  "website": "https://www.fazua.com",
+  "team": "51-250",
+  "teamText": "51 to 200",
+  "stage": "Acquired",
+  "founded": 2013,
+  "history": "Porsche bought it in June 2022.",
+  "checked": "2026-12-31",
+  "collected": true
+}

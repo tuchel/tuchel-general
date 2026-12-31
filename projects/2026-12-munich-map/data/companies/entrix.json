@@ -1,0 +1,33 @@
+{
+  "id": "entrix",
+  "name": "Entrix",
+  "sector": "climate",
+  "kit": "battery",
+  "depth": "light",
+  "hover": "Trades power for large batteries: charge when it is cheap, sell when it is not.",
+  "address": "Leopoldstraße 20, 80802 München",
+  "at": [
+    11.58367,
+    48.15402
+  ],
+  "raised": 69,
+  "score": 64,
+  "ratings": [
+    3,
+    4,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

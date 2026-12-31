@@ -1,0 +1,24 @@
+{
+  "id": "scannedreality",
+  "name": "ScannedReality",
+  "sector": "software",
+  "kit": "headset",
+  "depth": "light",
+  "hover": "Records people in 3D so you can walk around them.",
+  "founded": 2022,
+  "score": 74,
+  "ratings": [
+    4,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/scannedreality-gmbh"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

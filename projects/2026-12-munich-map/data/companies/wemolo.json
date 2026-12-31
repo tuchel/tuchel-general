@@ -1,0 +1,34 @@
+{
+  "id": "wemolo",
+  "name": "Wemolo",
+  "sector": "mobility",
+  "kit": "parking",
+  "depth": "light",
+  "hover": "Runs parking lots without barriers by reading license plates.",
+  "address": "Sankt-Martin-Straße 72, 81541 München",
+  "at": [
+    11.59706,
+    48.1185
+  ],
+  "raised": 19.0,
+  "score": 46,
+  "ratings": [
+    2,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=3"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.wemolo.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

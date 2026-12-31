@@ -1,0 +1,47 @@
+{
+  "id": "gini",
+  "name": "Gini",
+  "sector": "finance",
+  "kit": "coins",
+  "depth": "light",
+  "hover": "Lets people pay a bill by taking a photo of it.",
+  "address": "Ridlerstr. 57, 80339 München",
+  "at": [
+    11.53155,
+    48.13439
+  ],
+  "founded": 2011,
+  "score": 42,
+  "ratings": [
+    2,
+    1,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    },
+    {
+      "title": "List of tech companies in Munich",
+      "url": "https://www.github.com/rmellojunior/tech_companies_munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Munich Startup, part of Banyan",
+      "url": "https://www.munich-startup.de/en/news/gini-becomes-part-of-banyan-software"
+    }
+  ],
+  "website": "https://gini.net",
+  "checked": "2026-12-31",
+  "collected": true,
+  "history": "Banyan Software bought it in February 2026. It keeps its name, team and product."
+}

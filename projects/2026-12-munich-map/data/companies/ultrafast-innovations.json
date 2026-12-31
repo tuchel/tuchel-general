@@ -1,0 +1,38 @@
+{
+  "id": "ultrafast-innovations",
+  "name": "UltraFast Innovations",
+  "sector": "quantum",
+  "kit": "laser",
+  "depth": "light",
+  "hover": "Makes mirrors for lasers with extremely short pulses.",
+  "address": "Am Coulombwall 1, 85748 Garching",
+  "at": [
+    11.61068,
+    48.25562
+  ],
+  "founded": 2009,
+  "score": 66,
+  "ratings": [
+    4,
+    2,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "Max Planck Institute of Quantum Optics, spin-offs",
+      "url": "https://www.mpq.mpg.de/7005226/spin-off-companies"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.ultrafast-innovations.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

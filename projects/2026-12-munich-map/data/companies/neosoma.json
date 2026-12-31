@@ -1,0 +1,24 @@
+{
+  "id": "neosoma",
+  "name": "Neosoma",
+  "sector": "life",
+  "kit": "watch",
+  "depth": "light",
+  "hover": "Makes an open health tracker that gives you your raw data.",
+  "founded": 2025,
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/neosoma"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

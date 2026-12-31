@@ -1,0 +1,41 @@
+{
+  "id": "ariadne-maps",
+  "name": "Ariadne Maps",
+  "sector": "software",
+  "kit": "sensor",
+  "depth": "light",
+  "hover": "Counts and guides visitors indoors from phone signals.",
+  "address": "Barthstraße 20, 80339 München",
+  "at": [
+    11.52766,
+    48.13832
+  ],
+  "founded": 2019,
+  "raised": 8.6,
+  "stage": "Series A",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 52,
+  "ratings": [
+    3,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Failory, startups in Munich",
+      "url": "https://www.failory.com/startups/munich"
+    },
+    {
+      "title": "Seedtable, AI startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/ai-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

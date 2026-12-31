@@ -1,0 +1,40 @@
+{
+  "id": "attocube",
+  "name": "attocube",
+  "sector": "quantum",
+  "kit": "motor",
+  "depth": "light",
+  "hover": "Makes motors that move things by less than an atom's width.",
+  "address": "Eglfinger Weg 2, 85540 Haar",
+  "at": [
+    11.73192,
+    48.11223
+  ],
+  "founded": 2001,
+  "score": 74,
+  "ratings": [
+    4,
+    3,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    },
+    {
+      "title": "WITTENSTEIN group, attocube",
+      "url": "https://www.wittenstein-group.com/en-uk/company/wittenstein-group/attocube-systems"
+    }
+  ],
+  "website": "https://www.attocube.com",
+  "stage": "Acquired",
+  "history": "Now part of the drive maker WITTENSTEIN.",
+  "checked": "2026-12-31",
+  "collected": true
+}

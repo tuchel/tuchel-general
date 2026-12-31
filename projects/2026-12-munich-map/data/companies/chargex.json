@@ -1,0 +1,41 @@
+{
+  "id": "chargex",
+  "name": "ChargeX",
+  "sector": "mobility",
+  "kit": "charger",
+  "depth": "light",
+  "hover": "Lets one power line charge many cars, like a power strip.",
+  "address": "Landsberger Str. 318a, 80687 München",
+  "at": [
+    11.49832,
+    48.14383
+  ],
+  "founded": 2018,
+  "stage": "Series B",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 50,
+  "ratings": [
+    2,
+    2,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Seedtable, mobility startups in Munich",
+      "url": "https://www.seedtable.com/mobility-transportation-startups-munich"
+    }
+  ],
+  "website": "https://chargex.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

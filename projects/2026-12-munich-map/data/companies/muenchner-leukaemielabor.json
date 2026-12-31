@@ -1,0 +1,33 @@
+{
+  "id": "muenchner-leukaemielabor",
+  "name": "Münchner Leukämielabor",
+  "sector": "life",
+  "kit": "microscope",
+  "depth": "light",
+  "hover": "Diagnoses leukemia with genetics, robots and AI.",
+  "address": "Max-Lebsche-Platz 31, 81377 München",
+  "at": [
+    11.47375,
+    48.10801
+  ],
+  "founded": 2005,
+  "score": 64,
+  "ratings": [
+    3,
+    3,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "EU-Startups, biotechnology in Munich",
+      "url": "https://www.eu-startups.com/52-top-biotechnology-startups-and-companies-in-munich/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

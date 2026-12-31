@@ -1,0 +1,40 @@
+{
+  "id": "maltego",
+  "name": "Maltego",
+  "sector": "software",
+  "kit": "shield",
+  "depth": "light",
+  "hover": "Maps links between people, companies and websites for investigators.",
+  "address": "Paul-Heyse-Straße 29, 80336 München",
+  "at": [
+    11.55607,
+    48.13589
+  ],
+  "raised": 92,
+  "team": "51-250",
+  "teamText": "101 to 250",
+  "score": 56,
+  "ratings": [
+    3,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "StartupBlink, software startups in Munich",
+      "url": "https://www.startupblink.com/top-startups/munich-de/software-data"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=3"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.maltego.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

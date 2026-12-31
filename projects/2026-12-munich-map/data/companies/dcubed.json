@@ -1,0 +1,41 @@
+{
+  "id": "dcubed",
+  "name": "Dcubed",
+  "sector": "space",
+  "depth": "light",
+  "hover": "Makes solar panels and other parts that unfold in space.",
+  "address": "Burgweg 6, 82110 Germering",
+  "at": [
+    11.34801,
+    48.13003
+  ],
+  "raised": 27.2,
+  "raisedYear": 2026,
+  "stage": "Series A",
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://dcubed.space/imprint/"
+    },
+    {
+      "title": "Munich Startup, space news",
+      "url": "https://www.munich-startup.de/en/tag/spacetech/"
+    },
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem"
+    }
+  ],
+  "checked": "2026-12-30",
+  "kit": "satellite",
+  "score": 78,
+  "ratings": [
+    4,
+    4,
+    4,
+    3
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "founded": 2019
+}

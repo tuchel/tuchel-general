@@ -16,6 +16,7 @@ build() {
     drone) app projects/2026-09-drone-guide/web ;;
     daycare-search) app daycare-search ;;
     bernried) app projects/2026-12-bernried-wildlife/web ;;
+    munich) app projects/2026-12-munich-map/web ;;
     spcx)
       # The portal imports the shared chart kit, whose types come from its own devDependencies.
       (cd shared/charts && npm ci --prefer-offline --no-audit --no-fund)
@@ -43,7 +44,7 @@ if [ "${1:-}" = --one ]; then
 fi
 
 # The slowest build comes first, so that the short ones fill in around it.
-sites=(reitweg-25 bernried spcx constellation-zero tax whale drone star-mind storytime gyms daycare-search)
+sites=(reitweg-25 bernried spcx constellation-zero tax whale drone star-mind storytime gyms daycare-search munich)
 if [ "${SKIP_REITWEG:-}" = true ]; then sites=("${sites[@]:1}"); fi
 if [ $# -gt 0 ]; then sites=("$@"); fi
 

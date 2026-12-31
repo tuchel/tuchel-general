@@ -1,0 +1,40 @@
+{
+  "id": "planerio",
+  "name": "Planerio",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Plans the shifts of doctors and nurses.",
+  "address": "Bayerstraße 1, 80335 München",
+  "at": [
+    11.56423,
+    48.13915
+  ],
+  "founded": 2016,
+  "team": "251-1000",
+  "teamText": "251 to 500",
+  "score": 32,
+  "ratings": [
+    1,
+    1,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "StartupBlink, health startups in Munich",
+      "url": "https://www.startupblink.com/top-startups/munich-de/healthtech"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://planerio.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

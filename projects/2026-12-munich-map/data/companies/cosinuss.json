@@ -1,0 +1,50 @@
+{
+  "id": "cosinuss",
+  "name": "cosinuss",
+  "sector": "life",
+  "kit": "headphones",
+  "depth": "light",
+  "hover": "Measures heart rate and body temperature inside the ear.",
+  "address": "Kistlerhofstraße 60, 81379 München",
+  "at": [
+    11.52719,
+    48.09551
+  ],
+  "founded": 2011,
+  "score": 64,
+  "ratings": [
+    3,
+    2,
+    4,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "EU-Startups, medical devices in Munich",
+      "url": "https://www.eu-startups.com/27-top-medical-device-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "List of tech companies in Munich",
+      "url": "https://www.github.com/rmellojunior/tech_companies_munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/cosinuss"
+    }
+  ],
+  "website": "https://www.cosinuss.com",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "stage": "Acquired",
+  "history": "The rescue equipment maker corpuls bought it in June 2025.",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,31 @@
+{
+  "id": "capmo",
+  "name": "Capmo",
+  "sector": "software",
+  "depth": "light",
+  "hover": "Keeps building sites organized with project software.",
+  "address": "Ridlerstraße 39, 80339 München",
+  "at": [
+    11.53394,
+    48.13308
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.capmo.com/"
+    },
+    {
+      "title": "Clera, Munich startups",
+      "url": "https://www.getclera.com/map/city/munich/all"
+    }
+  ],
+  "checked": "2026-12-30",
+  "kit": "crane",
+  "score": 44,
+  "ratings": [
+    2,
+    2,
+    2,
+    4
+  ]
+}

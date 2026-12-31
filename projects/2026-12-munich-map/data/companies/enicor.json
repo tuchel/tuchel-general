@@ -1,0 +1,23 @@
+{
+  "id": "enicor",
+  "name": "enicor",
+  "sector": "life",
+  "kit": "lab",
+  "depth": "light",
+  "hover": "Tests how well a patient's blood clots.",
+  "score": 52,
+  "ratings": [
+    3,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "EU-Startups, medical devices in Munich",
+      "url": "https://www.eu-startups.com/27-top-medical-device-startups-and-companies-in-munich/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

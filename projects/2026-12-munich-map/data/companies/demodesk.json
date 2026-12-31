@@ -1,0 +1,35 @@
+{
+  "id": "demodesk",
+  "name": "Demodesk",
+  "sector": "software",
+  "kit": "chat",
+  "depth": "light",
+  "hover": "Coaches salespeople with AI that listens to their calls.",
+  "founded": 2017,
+  "raised": 6.2,
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 42,
+  "ratings": [
+    2,
+    1,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Y Combinator companies in Munich",
+      "url": "https://www.vcbacked.co/yc/location/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=5"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

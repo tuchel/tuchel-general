@@ -1,0 +1,41 @@
+{
+  "id": "climedo",
+  "name": "Climedo",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Collects data for tests of medical devices and medicines.",
+  "address": "Werinherstraße 2, 81541 München",
+  "at": [
+    11.58068,
+    48.11533
+  ],
+  "founded": 2017,
+  "stage": "Seed",
+  "team": "51-250",
+  "teamText": "51 to 100",
+  "score": 46,
+  "ratings": [
+    2,
+    2,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Seedtable, health startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/health-tech-startups-munich"
+    }
+  ],
+  "website": "https://www.climedo.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

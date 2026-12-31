@@ -1,0 +1,34 @@
+{
+  "id": "vetaion",
+  "name": "Vetaion",
+  "sector": "robotics",
+  "kit": "factory",
+  "depth": "light",
+  "hover": "Builds electrical control cabinets automatically in Garching.",
+  "address": "Robert-Bosch-Straße 11, 85748 Garching",
+  "at": [
+    11.61047,
+    48.25525
+  ],
+  "raised": 5.7,
+  "raisedYear": 2026,
+  "score": 66,
+  "ratings": [
+    3,
+    4,
+    3,
+    4
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, robotics news",
+      "url": "https://www.munich-startup.de/en/tag/robotics/"
+    },
+    {
+      "title": "UnternehmerTUM Funding for Innovators, portfolio",
+      "url": "https://f4.fund/firms/unternehmertum-funding-for-innovators/portfolio"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

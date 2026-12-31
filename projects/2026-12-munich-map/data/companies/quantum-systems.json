@@ -1,0 +1,81 @@
+{
+  "id": "quantum-systems",
+  "name": "Quantum Systems",
+  "sector": "defense",
+  "depth": "scene",
+  "hover": "Makes reconnaissance drones that take off straight up.",
+  "district": "Gilching",
+  "at": [
+    11.2936,
+    48.1077
+  ],
+  "founded": 2015,
+  "raised": 1000,
+  "raisedYear": 2026,
+  "stage": "Series D",
+  "sources": [
+    {
+      "title": "The Robot Report, Series D",
+      "url": "https://www.therobotreport.com/quantum-systems-raises-1-2b-expand-drone-production-deployments/"
+    },
+    {
+      "title": "Wikiwand, Quantum Systems",
+      "url": "https://www.wikiwand.com/en/articles/Quantum-Systems"
+    },
+    {
+      "title": "Munich Startup, unicorns",
+      "url": "https://www.munich-startup.de/en/news/these-munich-unicorns-shape-the-startup-scene-in-2026"
+    }
+  ],
+  "checked": "2026-12-31",
+  "kit": "drone",
+  "score": 86,
+  "ratings": [
+    4,
+    5,
+    5,
+    3
+  ],
+  "sign": "Takes off up, flies forward",
+  "telling": "It began with drones for farmers.",
+  "levels": {
+    "dinner": "These aircraft rise like a helicopter and then fly like a plane, so they need no runway and stay up for longer. Surveyors use them to map fields and building sites. Armies use them to see what is going on.",
+    "engineer": "Rotors point up for takeoff and landing and tilt forward for cruise on a fixed wing. The mapping model Trinity F90+ flies for up to 90 minutes. The aircraft fly on their own along a planned route.",
+    "investor": "$1.2 billion Series D in mid-2026 at a value of more than $8 billion, co-led by Blackstone, Noteus, Airbus and Advent. Most growth comes from defense; it reports over 19,000 missions in Ukraine in 2025."
+  },
+  "facts": [
+    {
+      "value": "$1.2B",
+      "label": "raised in 2026",
+      "source": 0
+    },
+    {
+      "value": "$8B+",
+      "label": "company value",
+      "source": 0
+    },
+    {
+      "value": "90 min",
+      "label": "flight time of a mapping drone",
+      "source": 1
+    }
+  ],
+  "today": "In use by surveyors, authorities and armed forces, made in several countries.",
+  "next": "Planned to expand production.",
+  "timeline": [
+    {
+      "date": "2026-06",
+      "text": "Raises $1.2 billion",
+      "source": 0
+    },
+    {
+      "date": "2015-01",
+      "text": "Founded by Florian Seibel, a former helicopter pilot",
+      "source": 1
+    }
+  ],
+  "offset": [
+    0,
+    0
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "natif-ai",
+  "name": "Natif.ai",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Reads invoices and other documents automatically.",
+  "address": "Planegger Str. 1, 81241 München",
+  "at": [
+    11.45945,
+    48.14635
+  ],
+  "stage": "Acquired",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

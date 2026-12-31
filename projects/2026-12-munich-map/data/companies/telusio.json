@@ -1,0 +1,34 @@
+{
+  "id": "telusio",
+  "name": "Telusio",
+  "sector": "climate",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Calculates the carbon footprint of products automatically.",
+  "address": "Clemensstraße 16, 80803 München",
+  "at": [
+    11.58305,
+    48.16375
+  ],
+  "founded": 2023,
+  "score": 46,
+  "ratings": [
+    2,
+    2,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://telusio.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

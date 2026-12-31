@@ -1,0 +1,28 @@
+{
+  "id": "xolution",
+  "name": "XOLUTION",
+  "sector": "food",
+  "kit": "bottle",
+  "depth": "light",
+  "hover": "Makes drink cans that close again.",
+  "address": "Emmy-Noether Strasse 7, 80992 München",
+  "at": [
+    11.53226,
+    48.17229
+  ],
+  "score": 60,
+  "ratings": [
+    3,
+    2,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

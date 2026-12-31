@@ -1,0 +1,33 @@
+{
+  "id": "beyond-presence",
+  "name": "Beyond Presence",
+  "sector": "software",
+  "kit": "chat",
+  "depth": "light",
+  "hover": "Creates AI avatars that hold a video conversation.",
+  "address": "Haderunstraße 39, 81375 München",
+  "at": [
+    11.47513,
+    48.1204
+  ],
+  "score": 60,
+  "ratings": [
+    3,
+    3,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, AI startups in Munich",
+      "url": "https://www.seedtable.com/ai-startups-munich"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/beyond_presence"
+    }
+  ],
+  "stage": "Seed",
+  "checked": "2026-12-31",
+  "collected": true
+}

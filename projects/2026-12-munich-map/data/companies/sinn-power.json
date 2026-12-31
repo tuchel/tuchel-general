@@ -1,0 +1,34 @@
+{
+  "id": "sinn-power",
+  "name": "SINN Power",
+  "sector": "climate",
+  "kit": "ship",
+  "depth": "light",
+  "hover": "Makes electricity from ocean waves.",
+  "address": "Germeringer Straße 9, 82131 Gauting",
+  "at": [
+    11.37654,
+    48.07338
+  ],
+  "founded": 2014,
+  "score": 74,
+  "ratings": [
+    4,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/sinn-power-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.sinnpower.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,38 @@
+{
+  "id": "ibidi",
+  "name": "ibidi",
+  "sector": "life",
+  "kit": "lab",
+  "depth": "light",
+  "hover": "Makes small dishes for watching living cells under a microscope.",
+  "address": "Lochhamer Schlag 11, 82166 Gräfelfing",
+  "at": [
+    11.45178,
+    48.12295
+  ],
+  "founded": 2001,
+  "score": 60,
+  "ratings": [
+    3,
+    2,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://ibidi.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

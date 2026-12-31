@@ -1,0 +1,30 @@
+{
+  "id": "cubemos",
+  "name": "cubemos",
+  "sector": "climate",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Gives sustainability managers one tool for their reports.",
+  "address": "Neumarkter Straße 59, 81673 München",
+  "at": [
+    11.62391,
+    48.13248
+  ],
+  "stage": "Pre-seed",
+  "score": 38,
+  "ratings": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "website": "https://www.cubemos.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

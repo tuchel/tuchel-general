@@ -1,0 +1,41 @@
+{
+  "id": "air-up",
+  "name": "air up",
+  "sector": "consumer",
+  "kit": "bottle",
+  "depth": "light",
+  "hover": "Flavors plain water with nothing but scent.",
+  "founded": 2019,
+  "raised": 62,
+  "team": "251-1000",
+  "teamText": "251 to 500",
+  "score": 72,
+  "ratings": [
+    3,
+    3,
+    5,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "StartupBlink, energy startups in Munich",
+      "url": "https://www.startupblink.com/top-startups/munich-de/energy-environment"
+    },
+    {
+      "title": "Munich Startup, company entry",
+      "url": "https://www.munich-startup.de/startups/air-up/"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/air_up"
+    }
+  ],
+  "website": "https://www.air-up.com",
+  "stage": "Growth round",
+  "checked": "2026-12-31",
+  "collected": true
+}

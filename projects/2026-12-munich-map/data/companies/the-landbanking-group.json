@@ -1,0 +1,36 @@
+{
+  "id": "the-landbanking-group",
+  "name": "The Landbanking Group",
+  "sector": "climate",
+  "kit": "tree",
+  "depth": "light",
+  "hover": "Lets companies invest in healthy soil, water and wildlife.",
+  "address": "Sophienstraße 5, 80333 München",
+  "at": [
+    11.56616,
+    48.142
+  ],
+  "stage": "Seed",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 64,
+  "ratings": [
+    3,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, finance startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/fintech-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://thelandbankinggroup.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

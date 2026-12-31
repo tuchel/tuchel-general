@@ -1,0 +1,28 @@
+{
+  "id": "munich-quantum-instruments",
+  "name": "Munich Quantum Instruments",
+  "sector": "quantum",
+  "kit": "laser",
+  "depth": "light",
+  "hover": "Makes sensors that detect single particles of light.",
+  "score": 68,
+  "ratings": [
+    4,
+    3,
+    2,
+    4
+  ],
+  "sources": [
+    {
+      "title": "Munich Quantum Valley, startups",
+      "url": "https://munich-quantum-valley.de/industry/entrepreneurship"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/munich_quantum_instruments"
+    }
+  ],
+  "stage": "Seed",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,29 @@
+{
+  "id": "addvance",
+  "name": "ADDVANCE",
+  "sector": "consumer",
+  "kit": "pill",
+  "depth": "light",
+  "hover": "Owns and makes consumer health and nutrition brands.",
+  "address": "Radlkoferstraße 2, 81373 München",
+  "at": [
+    11.54374,
+    48.12648
+  ],
+  "stage": "Seed",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

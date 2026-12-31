@@ -1,0 +1,33 @@
+{
+  "id": "terraplasma",
+  "name": "terraplasma",
+  "sector": "life",
+  "kit": "lamp",
+  "depth": "light",
+  "hover": "Kills germs and smells with cold plasma.",
+  "address": "Parkring 32, 85748 Garching",
+  "at": [
+    11.63283,
+    48.25143
+  ],
+  "founded": 2011,
+  "score": 80,
+  "ratings": [
+    5,
+    3,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/terraplasma-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,38 @@
+{
+  "id": "ververica",
+  "name": "Ververica",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Processes live data streams; founded by the creators of Apache Flink.",
+  "address": "Herzogspitalstrasse 24, 80331 München",
+  "at": [
+    11.56643,
+    48.13811
+  ],
+  "raised": 7.0,
+  "stage": "Acquired",
+  "score": 66,
+  "ratings": [
+    4,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/ververica"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

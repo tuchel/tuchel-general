@@ -1,0 +1,29 @@
+{
+  "id": "keyp",
+  "name": "Keyp",
+  "sector": "software",
+  "kit": "shield",
+  "depth": "light",
+  "hover": "Checks digital identities when businesses take on customers.",
+  "address": "Maximilianstr. 35, 80539 München",
+  "at": [
+    11.58379,
+    48.13914
+  ],
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "website": "https://keyp.io",
+  "checked": "2026-12-31",
+  "collected": true
+}

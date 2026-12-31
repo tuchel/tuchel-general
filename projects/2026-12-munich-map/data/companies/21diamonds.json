@@ -1,0 +1,29 @@
+{
+  "id": "21diamonds",
+  "name": "21Diamonds",
+  "sector": "consumer",
+  "kit": "shop",
+  "depth": "light",
+  "hover": "Sells engagement and wedding rings made to order.",
+  "address": "Brienner Str. 54, 80333 München",
+  "at": [
+    11.55964,
+    48.14769
+  ],
+  "score": 32,
+  "ratings": [
+    1,
+    1,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "website": "https://www.21diamonds.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

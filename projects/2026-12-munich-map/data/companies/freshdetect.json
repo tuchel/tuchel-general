@@ -1,0 +1,29 @@
+{
+  "id": "freshdetect",
+  "name": "FreshDetect",
+  "sector": "food",
+  "kit": "sensor",
+  "depth": "light",
+  "hover": "Tells whether meat is fresh by shining light on it.",
+  "address": "Kirchplatz 1, 82049 Pullach",
+  "at": [
+    11.52364,
+    48.05654
+  ],
+  "founded": 2012,
+  "score": 64,
+  "ratings": [
+    3,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/freshdetect-gmbh"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

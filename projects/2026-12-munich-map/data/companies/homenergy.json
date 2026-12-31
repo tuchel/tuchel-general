@@ -1,0 +1,36 @@
+{
+  "id": "homenergy",
+  "name": "Homenergy",
+  "sector": "climate",
+  "kit": "house",
+  "depth": "light",
+  "hover": "Fits homes with solar, storage and heat pumps that work together.",
+  "address": "Ganghoferstraße 68, 80339 München",
+  "at": [
+    11.538,
+    48.13038
+  ],
+  "founded": 2022,
+  "score": 46,
+  "ratings": [
+    2,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/homenergy-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://homenergy.de",
+  "team": "51-250",
+  "teamText": "51 to 200",
+  "checked": "2026-12-31",
+  "collected": true
+}

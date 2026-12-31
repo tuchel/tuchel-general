@@ -1,0 +1,23 @@
+{
+  "id": "anton-robotics",
+  "name": "Anton Robotics",
+  "sector": "robotics",
+  "kit": "arm",
+  "depth": "light",
+  "hover": "Teaches robots new factory jobs with one shared AI model.",
+  "score": 66,
+  "ratings": [
+    4,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/anton-robotics-2"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

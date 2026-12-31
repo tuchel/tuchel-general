@@ -1,0 +1,33 @@
+{
+  "id": "advancecor",
+  "name": "advanceCOR",
+  "sector": "life",
+  "kit": "heart",
+  "depth": "light",
+  "hover": "Develops medicines for heart disease.",
+  "address": "Fraunhoferstraße 9A, 82152 Planegg",
+  "at": [
+    11.44834,
+    48.1114
+  ],
+  "score": 52,
+  "ratings": [
+    3,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "EU-Startups, biotechnology in Munich",
+      "url": "https://www.eu-startups.com/52-top-biotechnology-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.advancecor.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,38 @@
+{
+  "id": "spanflug",
+  "name": "Spanflug",
+  "sector": "robotics",
+  "kit": "factory",
+  "depth": "light",
+  "hover": "Prices and makes custom metal parts within seconds of an upload.",
+  "address": "Lindwurmstr. 76, 80337 München",
+  "at": [
+    11.55109,
+    48.12591
+  ],
+  "founded": 2018,
+  "score": 50,
+  "ratings": [
+    2,
+    2,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "UnternehmerTUM Funding for Innovators, portfolio",
+      "url": "https://f4.fund/firms/unternehmertum-funding-for-innovators/portfolio"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://spanflug.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

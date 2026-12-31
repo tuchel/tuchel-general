@@ -1,0 +1,39 @@
+{
+  "id": "thinxnet",
+  "name": "ThinxNet",
+  "sector": "mobility",
+  "kit": "car",
+  "depth": "light",
+  "hover": "Connects cars and devices to the cloud.",
+  "address": "Auenstr. 100, 80469 München",
+  "at": [
+    11.56494,
+    48.12213
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, mobility startups in Munich",
+      "url": "https://www.seedtable.com/mobility-transportation-startups-munich"
+    },
+    {
+      "title": "Seedtable, finance startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/fintech-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.thinxnet.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

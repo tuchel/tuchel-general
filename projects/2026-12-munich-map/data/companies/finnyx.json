@@ -1,0 +1,24 @@
+{
+  "id": "finnyx",
+  "name": "Finnyx",
+  "sector": "finance",
+  "kit": "chat",
+  "depth": "light",
+  "hover": "Collects unpaid bills with AI phone calls and messages.",
+  "raised": 0.6,
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=2"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

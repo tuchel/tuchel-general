@@ -1,0 +1,32 @@
+{
+  "id": "mermaid-bio",
+  "name": "Mermaid Bio",
+  "sector": "life",
+  "kit": "dna",
+  "depth": "light",
+  "hover": "Gets antibodies to work inside living cells.",
+  "founded": 2022,
+  "score": 80,
+  "ratings": [
+    5,
+    3,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/mermaid-bio"
+    },
+    {
+      "title": "Signalbase, pre-seed",
+      "url": "https://www.trysignalbase.com/news/funding/mermaid-bio-gmbh-secures-1-million-in-pre-seed-funding-for-innovative-intrabody-discovery-platform"
+    }
+  ],
+  "stage": "Pre-seed",
+  "raised": 1,
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "checked": "2026-12-31",
+  "collected": true
+}

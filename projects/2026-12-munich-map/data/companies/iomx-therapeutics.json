@@ -1,0 +1,40 @@
+{
+  "id": "iomx-therapeutics",
+  "name": "iOmx Therapeutics",
+  "sector": "life",
+  "kit": "pill",
+  "depth": "light",
+  "hover": "Develops new immune medicines against cancer.",
+  "address": "Fraunhoferstraße 22, 82152 Planegg",
+  "at": [
+    11.45056,
+    48.11111
+  ],
+  "stage": "Series B",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 62,
+  "ratings": [
+    4,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "EU-Startups, biotechnology in Munich",
+      "url": "https://www.eu-startups.com/52-top-biotechnology-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Seedtable, health startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/health-tech-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://iomx.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,35 @@
+{
+  "id": "smart-mobile-labs",
+  "name": "Smart Mobile Labs",
+  "sector": "software",
+  "kit": "headset",
+  "depth": "light",
+  "hover": "Streams live video from events with little delay.",
+  "address": "Kistlerhofstraße 70, 81379 München",
+  "at": [
+    11.52512,
+    48.09541
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 38,
+  "ratings": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, hardware startups in Munich",
+      "url": "https://www.seedtable.com/hardware-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.smartmobilelabs.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,29 @@
+{
+  "id": "tensordyne",
+  "name": "Tensordyne",
+  "sector": "software",
+  "kit": "chip",
+  "depth": "light",
+  "hover": "Builds complete computers that run large AI models with less power.",
+  "address": "Brienner Straße 59, 80333 München",
+  "at": [
+    11.55927,
+    48.1471
+  ],
+  "score": 70,
+  "ratings": [
+    4,
+    4,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.tensordyne.ai"
+    }
+  ],
+  "website": "https://www.tensordyne.ai",
+  "checked": "2026-12-31",
+  "collected": true
+}

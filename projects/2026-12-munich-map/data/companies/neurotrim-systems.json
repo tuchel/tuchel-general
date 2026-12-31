@@ -1,0 +1,26 @@
+{
+  "id": "neurotrim-systems",
+  "name": "Neurotrim Systems",
+  "sector": "life",
+  "kit": "gym",
+  "depth": "light",
+  "hover": "Tailors rehab exercises with sensors and AI.",
+  "founded": 2021,
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/neurotrim-systems-gmbh"
+    }
+  ],
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "checked": "2026-12-31",
+  "collected": true
+}

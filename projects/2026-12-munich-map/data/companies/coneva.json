@@ -1,0 +1,34 @@
+{
+  "id": "coneva",
+  "name": "coneva",
+  "sector": "climate",
+  "kit": "battery",
+  "depth": "light",
+  "hover": "Manages power for homes and shops that make their own.",
+  "address": "Paul-Heyse-Straße 2-4, 80336 München",
+  "at": [
+    11.55582,
+    48.13855
+  ],
+  "founded": 2018,
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/coneva-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.coneva.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

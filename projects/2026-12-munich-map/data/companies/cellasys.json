@@ -1,0 +1,33 @@
+{
+  "id": "cellasys",
+  "name": "cellasys",
+  "sector": "life",
+  "kit": "lab",
+  "depth": "light",
+  "hover": "Measures how living cells breathe.",
+  "address": "Ohmstraße 8, 80802 München",
+  "at": [
+    11.58454,
+    48.15384
+  ],
+  "score": 52,
+  "ratings": [
+    3,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "EU-Startups, biotechnology in Munich",
+      "url": "https://www.eu-startups.com/52-top-biotechnology-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://cellasys.tech",
+  "checked": "2026-12-31",
+  "collected": true
+}

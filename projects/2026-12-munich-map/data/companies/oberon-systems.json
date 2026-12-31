@@ -1,0 +1,24 @@
+{
+  "id": "oberon-systems",
+  "name": "Oberon Systems",
+  "sector": "defense",
+  "kit": "office",
+  "depth": "light",
+  "hover": "Develops camouflage that adapts to its surroundings.",
+  "founded": 2023,
+  "score": 66,
+  "ratings": [
+    4,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/oberon-systems"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

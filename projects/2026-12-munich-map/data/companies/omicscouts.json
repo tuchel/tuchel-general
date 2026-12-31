@@ -1,0 +1,28 @@
+{
+  "id": "omicscouts",
+  "name": "Omicscouts",
+  "sector": "life",
+  "kit": "lab",
+  "depth": "light",
+  "hover": "Measures the proteins in cells for drug research.",
+  "address": "Am Klopferspitz 19, 82152 Planegg",
+  "at": [
+    11.45981,
+    48.10767
+  ],
+  "score": 54,
+  "ratings": [
+    3,
+    2,
+    2,
+    4
+  ],
+  "sources": [
+    {
+      "title": "IZB Martinsried, startups",
+      "url": "https://www.izb-online.de/en/hotspot-for-life-sciences/start-ups-at-izb/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

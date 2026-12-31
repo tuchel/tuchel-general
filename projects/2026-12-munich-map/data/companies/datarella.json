@@ -1,0 +1,28 @@
+{
+  "id": "datarella",
+  "name": "Datarella",
+  "sector": "finance",
+  "kit": "coins",
+  "depth": "light",
+  "hover": "Builds blockchain products for industry.",
+  "address": "Oskar-von-Miller-Ring 36, 80333 München",
+  "at": [
+    11.57783,
+    48.14532
+  ],
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of tech companies in Munich",
+      "url": "https://www.github.com/rmellojunior/tech_companies_munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,23 @@
+{
+  "id": "fenka-robotics",
+  "name": "FENKA Robotics",
+  "sector": "robotics",
+  "kit": "rover",
+  "depth": "light",
+  "hover": "Sells and rents cleaning and service robots.",
+  "score": 46,
+  "ratings": [
+    2,
+    1,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

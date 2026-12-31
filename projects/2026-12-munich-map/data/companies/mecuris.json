@@ -1,0 +1,33 @@
+{
+  "id": "mecuris",
+  "name": "Mecuris",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Designs custom prostheses and splints for 3D printing.",
+  "founded": 2016,
+  "raised": 7.5,
+  "score": 68,
+  "ratings": [
+    3,
+    2,
+    5,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "EU-Startups, medical devices in Munich",
+      "url": "https://www.eu-startups.com/27-top-medical-device-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

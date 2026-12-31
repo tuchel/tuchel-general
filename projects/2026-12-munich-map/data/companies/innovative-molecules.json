@@ -1,0 +1,23 @@
+{
+  "id": "innovative-molecules",
+  "name": "Innovative Molecules",
+  "sector": "life",
+  "kit": "pill",
+  "depth": "light",
+  "hover": "Develops a new medicine against herpes.",
+  "score": 62,
+  "ratings": [
+    4,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "EU-Startups, biotechnology in Munich",
+      "url": "https://www.eu-startups.com/52-top-biotechnology-startups-and-companies-in-munich/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

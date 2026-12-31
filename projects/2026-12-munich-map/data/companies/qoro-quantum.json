@@ -1,0 +1,23 @@
+{
+  "id": "qoro-quantum",
+  "name": "Qoro Quantum",
+  "sector": "quantum",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Shares computing jobs among many quantum computers.",
+  "score": 68,
+  "ratings": [
+    4,
+    3,
+    2,
+    4
+  ],
+  "sources": [
+    {
+      "title": "Munich Quantum Valley, startups",
+      "url": "https://munich-quantum-valley.de/industry/entrepreneurship"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

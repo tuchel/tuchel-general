@@ -1,0 +1,34 @@
+{
+  "id": "newsense-engineering",
+  "name": "newsense engineering",
+  "sector": "software",
+  "kit": "people",
+  "depth": "light",
+  "hover": "Keeps big events safe by measuring how crowds move.",
+  "address": "Dingolfinger Straße 15, 81673 München",
+  "at": [
+    11.61567,
+    48.13257
+  ],
+  "founded": 2024,
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/newsense-engineering-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.newsense-engineering.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

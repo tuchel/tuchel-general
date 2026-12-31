@@ -1,0 +1,24 @@
+{
+  "id": "bonescreen",
+  "name": "Bonescreen",
+  "sector": "life",
+  "kit": "scan",
+  "depth": "light",
+  "hover": "Finds weak bones in CT scans made for other reasons.",
+  "founded": 2022,
+  "score": 66,
+  "ratings": [
+    4,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/bonescreen-gmbh"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

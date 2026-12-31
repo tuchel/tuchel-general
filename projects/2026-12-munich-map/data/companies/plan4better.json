@@ -1,0 +1,34 @@
+{
+  "id": "plan4better",
+  "name": "Plan4Better",
+  "sector": "software",
+  "kit": "bus",
+  "depth": "light",
+  "hover": "Shows planners what people can reach on foot, by bike or by bus.",
+  "address": "Agnes-Pockels-Bogen 1, 80992 München",
+  "at": [
+    11.53222,
+    48.17381
+  ],
+  "founded": 2021,
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/plan4better-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://plan4better.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

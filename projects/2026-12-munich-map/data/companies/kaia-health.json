@@ -1,0 +1,49 @@
+{
+  "id": "kaia-health",
+  "name": "Kaia Health",
+  "sector": "life",
+  "kit": "gym",
+  "depth": "light",
+  "hover": "Treats back pain and lung disease with exercises guided by a phone.",
+  "address": "Herzog-Wilhelm-Straße 26, 80331 München",
+  "at": [
+    11.56667,
+    48.13503
+  ],
+  "founded": 2016,
+  "raised": 58,
+  "score": 64,
+  "ratings": [
+    3,
+    2,
+    4,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=3"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/kaia_health"
+    },
+    {
+      "title": "Munich Startup, part of Sword Health",
+      "url": "https://www.munich-startup.de/116572/kaia-health-wird-teil-von-sword-health/"
+    }
+  ],
+  "website": "https://kaiahealth.com",
+  "stage": "Series C",
+  "checked": "2026-12-31",
+  "collected": true,
+  "history": "Sword Health bought it in early 2026. The price is not public."
+}

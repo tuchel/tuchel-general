@@ -1,0 +1,29 @@
+{
+  "id": "shore",
+  "name": "Shore",
+  "sector": "software",
+  "kit": "shop",
+  "depth": "light",
+  "hover": "Gives salons and local shops online booking.",
+  "address": "Lothstr. 19, 80797 München",
+  "at": [
+    11.55611,
+    48.15583
+  ],
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "website": "https://www.shore.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

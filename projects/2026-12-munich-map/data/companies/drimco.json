@@ -1,0 +1,29 @@
+{
+  "id": "drimco",
+  "name": "Drimco",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Reads the requirements in long technical documents with AI.",
+  "address": "Agnes-Pockels-Bogen 1, 80992 München",
+  "at": [
+    11.53222,
+    48.17381
+  ],
+  "stage": "Seed",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,40 @@
+{
+  "id": "anavs",
+  "name": "ANavS",
+  "sector": "mobility",
+  "kit": "sensor",
+  "depth": "light",
+  "hover": "Pinpoints vehicles and robots to the centimeter with satellites.",
+  "address": "Heßstr. 36, 80798 München",
+  "at": [
+    11.56727,
+    48.15157
+  ],
+  "founded": 2011,
+  "score": 70,
+  "ratings": [
+    4,
+    2,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/anavs"
+    }
+  ],
+  "website": "https://anavs.com",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "checked": "2026-12-31",
+  "collected": true
+}

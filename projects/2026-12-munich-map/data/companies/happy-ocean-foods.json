@@ -1,0 +1,30 @@
+{
+  "id": "happy-ocean-foods",
+  "name": "Happy Ocean Foods",
+  "sector": "food",
+  "kit": "fish",
+  "depth": "light",
+  "hover": "Makes plant-based shrimp and tuna.",
+  "address": "Westermühlstraße 30, 80469 München",
+  "at": [
+    11.57164,
+    48.12721
+  ],
+  "stage": "Pre-seed",
+  "score": 46,
+  "ratings": [
+    2,
+    1,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "website": "https://www.happyoceanfoods.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

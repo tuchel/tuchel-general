@@ -1,0 +1,99 @@
+{
+  "id": "reverion",
+  "name": "Reverion",
+  "sector": "climate",
+  "depth": "scene",
+  "hover": "Builds fuel-cell power plants that can also run in reverse and make gas.",
+  "address": "Am Mittelfeld 11, 86922 Eresing",
+  "at": [
+    11.0217,
+    48.0833
+  ],
+  "approximate": true,
+  "founded": 2022,
+  "raised": 153,
+  "raisedYear": 2026,
+  "stage": "Series B",
+  "sources": [
+    {
+      "title": "Munich Startup, Series B",
+      "url": "https://www.munich-startup.de/en/news/over-150-million-euros-for-reverion-megafactory"
+    },
+    {
+      "title": "TechCrunch, Series A",
+      "url": "https://techcrunch.com/2024/09/12/this-startup-is-making-manure-out-of-other-biogas-power-plants-and-now-has-62m-to-play-with"
+    },
+    {
+      "title": "Company website",
+      "url": "https://reverion.com/imprint/"
+    },
+    {
+      "title": "Munich Startup, climate news",
+      "url": "https://www.munich-startup.de/en/tag/climatetech/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "kit": "plant",
+  "score": 94,
+  "ratings": [
+    5,
+    5,
+    4,
+    4
+  ],
+  "sign": "A power plant that reverses",
+  "telling": "It gets about twice the power from biogas that an engine gets.",
+  "levels": {
+    "dinner": "Farms can turn manure into gas and burn it in an engine for power. Reverion puts the gas through fuel cells instead and gets about twice the power. When the sun and wind make too much, the same machine runs backwards and turns power into gas.",
+    "engineer": "Reversible solid oxide fuel cells make power from biogas and keep the CO2 separate. In reverse they use surplus power to make hydrogen. In 2025 the company reported 74.2% electrical efficiency at a customer's site and called it a world record for thermal power plants.",
+    "investor": "Raised about €153 million in a Series B in September 2026, led by Kembara, with Allianz and KfW Capital as new investors. Seven plants of up to 500 kW run commercially. The pipeline of €1.76 billion is potential, not signed, revenue."
+  },
+  "facts": [
+    {
+      "value": "74.2%",
+      "label": "electrical efficiency, by its own report",
+      "source": 0
+    },
+    {
+      "value": "7",
+      "label": "plants in commercial operation",
+      "source": 0
+    },
+    {
+      "value": "200+",
+      "label": "employees",
+      "source": 0
+    }
+  ],
+  "today": "Seven plants of up to 500 kW running at customers.",
+  "next": "Planned to build a factory for 250 MW a year and to supply data centers.",
+  "timeline": [
+    {
+      "date": "2026-09",
+      "text": "Raises about €153 million",
+      "source": 0
+    },
+    {
+      "date": "2025-09",
+      "text": "Reports 74.2% efficiency at a customer site",
+      "source": 0
+    },
+    {
+      "date": "2024-09",
+      "text": "Raises $62 million, led by Energy Impact Partners",
+      "source": 1
+    }
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://reverion.com"
+    }
+  ],
+  "offset": [
+    0,
+    0
+  ],
+  "team": "51-250",
+  "teamText": "More than 200"
+}

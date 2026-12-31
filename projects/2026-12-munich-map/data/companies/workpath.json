@@ -1,0 +1,30 @@
+{
+  "id": "workpath",
+  "name": "Workpath",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Links a company's strategy to the goals of each team.",
+  "address": "Ridlerstraße 39, 80339 München",
+  "at": [
+    11.53394,
+    48.13308
+  ],
+  "stage": "Series A",
+  "score": 38,
+  "ratings": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "website": "https://www.workpath.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

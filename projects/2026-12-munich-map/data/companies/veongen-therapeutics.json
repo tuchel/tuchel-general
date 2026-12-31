@@ -1,0 +1,38 @@
+{
+  "id": "veongen-therapeutics",
+  "name": "VeonGen Therapeutics",
+  "sector": "life",
+  "kit": "eye",
+  "depth": "light",
+  "hover": "Develops gene therapies for blindness; formerly ViGeneron.",
+  "address": "Am Klopferspitz 19, 82152 Planegg",
+  "at": [
+    11.45981,
+    48.10767
+  ],
+  "founded": 2017,
+  "score": 78,
+  "ratings": [
+    4,
+    3,
+    4,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "IZB Martinsried, startups",
+      "url": "https://www.izb-online.de/en/hotspot-for-life-sciences/start-ups-at-izb/"
+    },
+    {
+      "title": "GlobeNewswire, Series A",
+      "url": "https://www.globenewswire.com/news-release/2019/11/28/1953525/0/en/ViGeneron-announces-closing-of-series-A-financing-to-drive-development-of-next-generation-gene-therapy-pipeline.html"
+    }
+  ],
+  "stage": "Series A",
+  "checked": "2026-12-31",
+  "collected": true
+}

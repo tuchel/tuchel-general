@@ -1,0 +1,29 @@
+{
+  "id": "scompler",
+  "name": "Scompler",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Plans content marketing for communication teams.",
+  "address": "Balanstr. 55, 81541 München",
+  "at": [
+    11.59895,
+    48.12283
+  ],
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "website": "https://www.scompler.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

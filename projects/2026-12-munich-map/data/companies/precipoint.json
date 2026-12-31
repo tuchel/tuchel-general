@@ -1,0 +1,33 @@
+{
+  "id": "precipoint",
+  "name": "PreciPoint",
+  "sector": "life",
+  "kit": "microscope",
+  "depth": "light",
+  "hover": "Builds digital microscopes for labs and doctors.",
+  "address": "Parkring 6, 85748 Garching",
+  "at": [
+    11.63524,
+    48.25188
+  ],
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/precipoint-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://precipoint.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

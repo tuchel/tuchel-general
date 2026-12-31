@@ -1,0 +1,35 @@
+{
+  "id": "filu",
+  "name": "filu",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Runs vet practices for check-ups, dental care and surgery.",
+  "address": "Maria-Theresia-Straße 6, 81675 München",
+  "at": [
+    11.59808,
+    48.13849
+  ],
+  "raised": 7.5,
+  "stage": "Seed",
+  "score": 50,
+  "ratings": [
+    2,
+    2,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=2"
+    }
+  ],
+  "website": "https://www.filu.vet",
+  "checked": "2026-12-31",
+  "collected": true
+}

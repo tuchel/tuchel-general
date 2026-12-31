@@ -1,0 +1,37 @@
+{
+  "id": "exomatter",
+  "name": "ExoMatter",
+  "sector": "climate",
+  "kit": "lab",
+  "depth": "light",
+  "hover": "Screens new materials on a computer before anyone makes them.",
+  "address": "Agnes-Pockels-Bogen 1, 80992 München",
+  "at": [
+    11.53222,
+    48.17381
+  ],
+  "stage": "Pre-seed",
+  "score": 62,
+  "ratings": [
+    4,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/exomatter"
+    }
+  ],
+  "website": "https://exomatter.ai",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "founded": 2022,
+  "checked": "2026-12-31",
+  "collected": true
+}

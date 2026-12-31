@@ -1,0 +1,33 @@
+{
+  "id": "icaros",
+  "name": "ICAROS",
+  "sector": "consumer",
+  "kit": "headset",
+  "depth": "light",
+  "hover": "Lets people exercise while flying through virtual worlds.",
+  "address": "Fraunhoferstraße 5, 82152 Planegg",
+  "at": [
+    11.44771,
+    48.11043
+  ],
+  "score": 64,
+  "ratings": [
+    3,
+    2,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of tech companies in Munich",
+      "url": "https://www.github.com/rmellojunior/tech_companies_munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.icaros.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

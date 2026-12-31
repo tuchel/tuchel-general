@@ -1,0 +1,38 @@
+{
+  "id": "innosabi",
+  "name": "innosabi",
+  "sector": "software",
+  "kit": "people",
+  "depth": "light",
+  "hover": "Collects ideas from employees and customers.",
+  "address": "Möhlstraße 2, 81675 München",
+  "at": [
+    11.59962,
+    48.14143
+  ],
+  "founded": 2010,
+  "score": 32,
+  "ratings": [
+    1,
+    1,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "List of tech companies in Munich",
+      "url": "https://www.github.com/rmellojunior/tech_companies_munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://innosabi.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,35 @@
+{
+  "id": "brainlab",
+  "name": "Brainlab",
+  "sector": "life",
+  "kit": "brain",
+  "depth": "light",
+  "hover": "Guides surgeons and radiation beams with software and hardware.",
+  "address": "Olof-Palme-Straße 9, 81829 München",
+  "at": [
+    11.69052,
+    48.13789
+  ],
+  "team": "1000+",
+  "teamText": "Over 1,000",
+  "score": 78,
+  "ratings": [
+    4,
+    4,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.brainlab.com"
+    },
+    {
+      "title": "StartupBlink, health startups in Munich",
+      "url": "https://www.startupblink.com/top-startups/munich-de/healthtech"
+    }
+  ],
+  "website": "https://www.brainlab.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

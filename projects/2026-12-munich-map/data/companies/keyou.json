@@ -1,0 +1,41 @@
+{
+  "id": "keyou",
+  "name": "KEYOU",
+  "sector": "mobility",
+  "kit": "truck",
+  "depth": "light",
+  "hover": "Converts diesel engines to run on hydrogen.",
+  "address": "Gutenbergstraße 3, 85716 Unterschleißheim",
+  "at": [
+    11.56497,
+    48.28722
+  ],
+  "founded": 2015,
+  "score": 74,
+  "ratings": [
+    4,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/keyou-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/keyou"
+    }
+  ],
+  "website": "https://www.keyou.de",
+  "stage": "Series B",
+  "team": "51-250",
+  "teamText": "51 to 200",
+  "checked": "2026-12-31",
+  "collected": true
+}

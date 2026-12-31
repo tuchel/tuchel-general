@@ -1,0 +1,35 @@
+{
+  "id": "allo",
+  "name": "allO",
+  "sector": "software",
+  "kit": "shop",
+  "depth": "light",
+  "hover": "Runs a restaurant's orders, payments and staff plans in one system.",
+  "address": "Rosenheimer Strasse 143B, 81671 München",
+  "at": [
+    11.60458,
+    48.12319
+  ],
+  "raised": 17.9,
+  "stage": "Series A",
+  "score": 50,
+  "ratings": [
+    2,
+    3,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=2"
+    }
+  ],
+  "website": "https://allo.restaurant",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,33 @@
+{
+  "id": "sizekick",
+  "name": "Sizekick",
+  "sector": "consumer",
+  "depth": "light",
+  "hover": "Finds the right clothing size for online shoppers.",
+  "address": "Rosa-Bavarese-Straße 3, 80639 München",
+  "at": [
+    11.50255,
+    48.14672
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://sizekick.io/imprint"
+    },
+    {
+      "title": "Clera, Munich startups",
+      "url": "https://www.getclera.com/map/city/munich/all"
+    }
+  ],
+  "checked": "2026-12-30",
+  "kit": "shirt",
+  "score": 46,
+  "ratings": [
+    2,
+    1,
+    4,
+    3
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50"
+}

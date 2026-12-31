@@ -1,0 +1,103 @@
+{
+  "id": "orbem",
+  "name": "Orbem",
+  "sector": "life",
+  "depth": "scene",
+  "hover": "Uses fast MRI scans to look inside eggs, seeds and food.",
+  "address": "Wilhelmine-Reichard-Straße 7, 80935 München",
+  "at": [
+    11.5479,
+    48.19063
+  ],
+  "founded": 2019,
+  "raised": 55.5,
+  "raisedYear": 2026,
+  "stage": "Series B",
+  "sources": [
+    {
+      "title": "Orbem, Series B",
+      "url": "https://orbem.ai/newsroom/orbem-secures-eu55-5-million-series-b"
+    },
+    {
+      "title": "AgFunder News, American rollout",
+      "url": "https://agfundernews.com/orbem-begins-us-rollout-of-mri-based-in-ovo-sexing-tech"
+    },
+    {
+      "title": "Company website",
+      "url": "https://orbem.ai/"
+    },
+    {
+      "title": "Munich ecosystem overview",
+      "url": "https://www.scalablepod.it/en/ecosystem/munich/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "kit": "scan",
+  "score": 96,
+  "ratings": [
+    5,
+    4,
+    5,
+    5
+  ],
+  "team": "51-250",
+  "teamText": "51 to 100",
+  "sign": "Looks inside eggs",
+  "telling": "It knows if a chick is male or female before it hatches.",
+  "levels": {
+    "dinner": "Egg farms need hens, so hatcheries used to kill male chicks on their first day. Orbem scans each egg with magnetic resonance while it is still being brooded. Eggs with males are taken out early and never hatch.",
+    "engineer": "The scanner takes and reads an MRI picture in under a second, against about 15 minutes for a usual scan. On days 11 and 12, software finds the reproductive organs with 99.5% accuracy by its own figures. One line handles up to 24,000 eggs an hour.",
+    "investor": "Raised a €55.5 million Series B in January 2026, led by Innovation Industries, after a €30 million Series A in 2023. Runs in five European countries and entered the United States in 2026. Fruit and vegetables come next."
+  },
+  "facts": [
+    {
+      "value": "24,000",
+      "label": "eggs an hour at most",
+      "source": 1
+    },
+    {
+      "value": "< 1 second",
+      "label": "for each scan",
+      "source": 1
+    },
+    {
+      "value": "170M",
+      "label": "eggs scanned by January 2026",
+      "source": 0
+    }
+  ],
+  "today": "Hatcheries in five European countries and one in the United States.",
+  "next": "Planned to start a third American site in 2027 and to scan fruit and vegetables.",
+  "timeline": [
+    {
+      "date": "2026-07",
+      "text": "First American hatchery is running",
+      "source": 1
+    },
+    {
+      "date": "2026-01",
+      "text": "Raises €55.5 million",
+      "source": 0
+    },
+    {
+      "date": "2023",
+      "text": "Raises €30 million",
+      "source": 1
+    },
+    {
+      "date": "2019",
+      "text": "Founded in Munich",
+      "source": 1
+    }
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://orbem.ai"
+    }
+  ],
+  "offset": [
+    0,
+    -20
+  ]
+}

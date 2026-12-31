@@ -1,0 +1,42 @@
+{
+  "id": "bliro",
+  "name": "Bliro",
+  "sector": "software",
+  "kit": "chat",
+  "depth": "light",
+  "hover": "Writes up sales meetings and fills in the customer database.",
+  "address": "Schellingstraße 112, 80798 München",
+  "at": [
+    11.56474,
+    48.15367
+  ],
+  "raised": 3.4,
+  "stage": "Seed",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=2"
+    },
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem"
+    }
+  ],
+  "website": "https://www.bliro.io",
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "founded": 2022,
+  "checked": "2026-12-31",
+  "collected": true
+}

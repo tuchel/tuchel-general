@@ -1,0 +1,46 @@
+{
+  "id": "egym",
+  "name": "EGYM",
+  "sector": "life",
+  "kit": "gym",
+  "depth": "light",
+  "hover": "Builds connected strength machines and runs a company fitness plan.",
+  "address": "Einsteinstraße 172, 81677 München",
+  "at": [
+    11.62294,
+    48.13756
+  ],
+  "founded": 2010,
+  "raised": 560,
+  "stage": "Series G",
+  "team": "251-1000",
+  "teamText": "251 to 500",
+  "score": 62,
+  "ratings": [
+    2,
+    3,
+    5,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Failory, startups in Munich",
+      "url": "https://www.failory.com/startups/munich"
+    },
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "StartupBlink, health startups in Munich",
+      "url": "https://www.startupblink.com/top-startups/munich-de/healthtech"
+    }
+  ],
+  "website": "https://egym.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,38 @@
+{
+  "id": "kumovis",
+  "name": "Kumovis",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Builds 3D printers that make implants for patients.",
+  "founded": 2017,
+  "score": 74,
+  "ratings": [
+    4,
+    2,
+    4,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "EU-Startups, medical devices in Munich",
+      "url": "https://www.eu-startups.com/27-top-medical-device-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Seedtable, hardware startups in Munich",
+      "url": "https://www.seedtable.com/hardware-startups-munich"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/kumovis"
+    }
+  ],
+  "stage": "Acquired",
+  "history": "The American printer maker 3D Systems bought it in February 2022.",
+  "checked": "2026-12-31",
+  "collected": true
+}

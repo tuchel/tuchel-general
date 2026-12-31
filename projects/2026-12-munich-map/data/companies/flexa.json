@@ -1,0 +1,33 @@
+{
+  "id": "flexa",
+  "name": "Flexa",
+  "sector": "climate",
+  "kit": "house",
+  "depth": "light",
+  "hover": "Links home batteries, cars and heat pumps into one virtual power plant.",
+  "address": "Leopoldstraße 20, 80802 München",
+  "at": [
+    11.58367,
+    48.15402
+  ],
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=5"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://flexa.energy",
+  "checked": "2026-12-31",
+  "collected": true
+}

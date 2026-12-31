@@ -1,0 +1,39 @@
+{
+  "id": "vectoflow",
+  "name": "Vectoflow",
+  "sector": "mobility",
+  "kit": "plane",
+  "depth": "light",
+  "hover": "3D-prints probes that measure air flow on planes and race cars.",
+  "address": "Friedrichshafener Straße 1, 82205 Gilching",
+  "at": [
+    11.28217,
+    48.09088
+  ],
+  "founded": 2015,
+  "score": 74,
+  "ratings": [
+    4,
+    2,
+    4,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/vectoflow"
+    }
+  ],
+  "website": "https://www.vectoflow.de",
+  "stage": "Series A",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,32 @@
+{
+  "id": "yasp",
+  "name": "yasp",
+  "sector": "software",
+  "kit": "chip",
+  "depth": "light",
+  "hover": "Tunes AI software to the chips that it runs on.",
+  "founded": 2024,
+  "raised": 4.6,
+  "stage": "Seed",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 66,
+  "ratings": [
+    4,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, company page",
+      "url": "https://www.getclera.com/companies/yasp"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

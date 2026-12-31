@@ -1,0 +1,34 @@
+{
+  "id": "li-plus",
+  "name": "Li.plus",
+  "sector": "mobility",
+  "kit": "battery",
+  "depth": "light",
+  "hover": "Tests car batteries fast to see how long they will last.",
+  "address": "Erzgießereistraße 1, 80335 München",
+  "at": [
+    11.55267,
+    48.14924
+  ],
+  "founded": 2016,
+  "score": 66,
+  "ratings": [
+    4,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/li-plus-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.li.plus",
+  "checked": "2026-12-31",
+  "collected": true
+}

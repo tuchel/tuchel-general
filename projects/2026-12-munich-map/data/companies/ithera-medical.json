@@ -1,0 +1,105 @@
+{
+  "id": "ithera-medical",
+  "name": "iThera Medical",
+  "sector": "life",
+  "kit": "scan",
+  "depth": "scene",
+  "hover": "Makes light audible to look inside the body without radiation.",
+  "address": "Zielstattstraße 13, 81379 München",
+  "at": [
+    11.53394,
+    48.10198
+  ],
+  "founded": 2010,
+  "score": 88,
+  "ratings": [
+    5,
+    3,
+    4,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, Series D",
+      "url": "https://www.munich-startup.de/en/87972/ithera-medical-series-d-financing/"
+    },
+    {
+      "title": "European Commission, approval",
+      "url": "https://cordis.europa.eu/article/id/430318-new-medical-imaging-system-receives-ce-certification"
+    },
+    {
+      "title": "European Commission, project",
+      "url": "https://cordis.europa.eu/project/id/190174417"
+    },
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/ithera_medical"
+    }
+  ],
+  "website": "https://www.ithera-medical.com",
+  "stage": "Series D",
+  "checked": "2026-12-31",
+  "sign": "Hears light in the body",
+  "telling": "Laser light goes in, sound comes out, and the sound makes the picture.",
+  "levels": {
+    "dinner": "Tissue that is hit by a short flash of light warms up and makes a tiny sound. iThera Medical listens to that sound and turns it into a picture. It shows blood vessels and inflammation centimeters below the skin, without radiation.",
+    "engineer": "Multispectral optoacoustic tomography sends laser pulses into tissue and records the ultrasound that comes back. Different molecules absorb different colors, so the image shows oxygen, inflammation and scarring. No contrast agent is needed.",
+    "investor": "Series D of €13 million in December 2022, led by Trumpf Venture, with Bayern Kapital and the European Innovation Council Fund. The European grant agency described the method as mostly used in research, not yet in the wider clinical market."
+  },
+  "facts": [
+    {
+      "value": "€13M",
+      "label": "Series D in 2022",
+      "source": 0
+    },
+    {
+      "value": "0",
+      "label": "radiation and no contrast agent",
+      "source": 1
+    },
+    {
+      "value": "2010",
+      "label": "founded out of Helmholtz Munich",
+      "source": 0
+    }
+  ],
+  "today": "A device with a European approval for inflamed bowels, used in clinical research.",
+  "next": "Planned to bring a device for everyday clinical use to Europe and the USA.",
+  "timeline": [
+    {
+      "date": "2022-12",
+      "text": "Raises €13 million",
+      "source": 0
+    },
+    {
+      "date": "2021-06",
+      "text": "European approval for a device that watches bowel inflammation",
+      "source": 1
+    },
+    {
+      "date": "2010",
+      "text": "Founded out of Helmholtz Munich",
+      "source": 0
+    }
+  ],
+  "offset": [
+    201,
+    195
+  ],
+  "raised": 13,
+  "raisedYear": 2022,
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://www.ithera-medical.com"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "cargokite",
+  "name": "CargoKite",
+  "sector": "mobility",
+  "kit": "kite",
+  "depth": "scene",
+  "hover": "Designs small cargo ships without crew, pulled across the sea by a kite.",
+  "address": "Stefan-George-Ring 23, 81929 München",
+  "at": [
+    11.64938,
+    48.1417
+  ],
+  "score": 88,
+  "ratings": [
+    5,
+    3,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, first round",
+      "url": "https://www.munich-startup.de/en/85187/cargokite-pre-seed/"
+    },
+    {
+      "title": "The Next Web, kite boats",
+      "url": "https://thenextweb.com/news/autonomous-kite-boats-cargokite-shipping"
+    },
+    {
+      "title": "Hansa, Lomar",
+      "url": "https://hansa.news/start-up-cargokite-receives-support-from-lomar/"
+    },
+    {
+      "title": "Seedtable, mobility startups in Munich",
+      "url": "https://www.seedtable.com/mobility-transportation-startups-munich"
+    },
+    {
+      "title": "Munich Startup, pre-seed round",
+      "url": "https://www.munich-startup.de/en/tag/cargokite/"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/cargokite"
+    }
+  ],
+  "founded": 2022,
+  "stage": "Pre-seed",
+  "team": "1-10",
+  "teamText": "2 to 10",
+  "checked": "2026-12-31",
+  "sign": "Sails cargo with a kite",
+  "telling": "The kite pulls from up to 300 meters above the sea.",
+  "levels": {
+    "dinner": "Wind is stronger high above the sea. CargoKite flies a big kite there and lets it pull a small cargo ship. The ship rises out of the water on underwater wings, so it glides instead of plowing.",
+    "engineer": "An airborne wind system flies at 100 to 300 meters and pulls a hull on hydrofoils. The design carries 16 containers and needs no crew. The company expects twice the speed of a normal cargo ship. A 9 meter catamaran was tested in the Atlantic in 2023.",
+    "investor": "Pre-seed round in 2022 from SOSV and the Fraunhofer technology fund; the amount is not public. The shipping group Lomar supports the launch. No newer funding round is known."
+  },
+  "facts": [
+    {
+      "value": "16",
+      "label": "containers on one ship",
+      "source": 0
+    },
+    {
+      "value": "300 m",
+      "label": "top height of the kite",
+      "source": 0
+    },
+    {
+      "value": "2x",
+      "label": "expected speed of a normal cargo ship",
+      "source": 1
+    }
+  ],
+  "today": "A small test boat with kite and foils has sailed in the Atlantic.",
+  "next": "Planned to launch the first ships in 2027.",
+  "timeline": [
+    {
+      "date": "2023",
+      "text": "Tests a 9 meter boat in the Atlantic",
+      "source": 1
+    },
+    {
+      "date": "2022-08",
+      "text": "Raises its first round",
+      "source": 0
+    },
+    {
+      "date": "2022",
+      "text": "Founded out of the Technical University of Munich",
+      "source": 1
+    }
+  ],
+  "offset": [
+    0,
+    0
+  ]
+}

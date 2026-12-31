@@ -1,0 +1,32 @@
+{
+  "id": "mkind",
+  "name": "Mkind",
+  "sector": "robotics",
+  "kit": "arm",
+  "depth": "light",
+  "hover": "Builds robot cells that grind, weld and coat metal parts.",
+  "founded": 2025,
+  "raised": 3.1,
+  "stage": "Pre-seed",
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "score": 64,
+  "ratings": [
+    3,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, company page",
+      "url": "https://www.getclera.com/companies/mkind"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

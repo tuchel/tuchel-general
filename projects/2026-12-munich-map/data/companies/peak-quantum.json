@@ -1,0 +1,90 @@
+{
+  "id": "peak-quantum",
+  "name": "Peak Quantum",
+  "sector": "quantum",
+  "kit": "cryostat",
+  "depth": "scene",
+  "hover": "Builds quantum chips with built-in protection against errors.",
+  "address": "Lichtenbergstraße 8, 85748 Garching",
+  "at": [
+    11.66452,
+    48.26865
+  ],
+  "founded": 2024,
+  "score": 86,
+  "ratings": [
+    5,
+    4,
+    3,
+    4
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, first round",
+      "url": "https://www.munich-startup.de/en/news/not-more-qubits-but-better-ones-peak-quantum-secures-e5-million-for-new-approach"
+    },
+    {
+      "title": "The Quantum Insider, first round",
+      "url": "https://thequantuminsider.com/2026/04/15/peak-quantum-funding-superconducting-chips/"
+    },
+    {
+      "title": "Munich Quantum Valley, startups",
+      "url": "https://munich-quantum-valley.de/industry/entrepreneurship"
+    },
+    {
+      "title": "tech.eu, total funding",
+      "url": "https://tech.eu/2026/04/14/peak-quantum-reaches-eur5m-in-total-funding-for-quantum-chips/"
+    },
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem"
+    }
+  ],
+  "stage": "Pre-seed",
+  "raised": 5,
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "checked": "2026-12-31",
+  "sign": "Quantum chips that resist errors",
+  "telling": "It wants better qubits, not more of them.",
+  "levels": {
+    "dinner": "Quantum computers make mistakes all the time, because the smallest disturbance upsets them. Most builders fix the mistakes afterward with many extra parts. Peak Quantum builds the protection into the chip itself.",
+    "engineer": "The chips use superconducting circuits. Protection against errors is a physical property of the qubit, so less error correction is needed later. How it works in detail is not published. The company is to run the European pilot line SUPREME.",
+    "investor": "€2.2 million pre-seed round in April 2026, led by Cloudberry Ventures. With public grants, including money under the EU Chips Act, the total is more than €5 million."
+  },
+  "facts": [
+    {
+      "value": "€5M+",
+      "label": "in total, part of it public",
+      "source": 0
+    },
+    {
+      "value": "€2.2M",
+      "label": "raised in April 2026",
+      "source": 0
+    },
+    {
+      "value": "2024",
+      "label": "founded",
+      "source": 0
+    }
+  ],
+  "today": "Developing its first chips next to the institute it comes from.",
+  "next": "Planned to make chips on a European pilot line and start projects with industry.",
+  "timeline": [
+    {
+      "date": "2026-04",
+      "text": "Raises €2.2 million",
+      "source": 0
+    },
+    {
+      "date": "2024",
+      "text": "Founded out of the Walther Meißner Institute",
+      "source": 0
+    }
+  ],
+  "offset": [
+    114,
+    234
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "teleclinic",
+  "name": "TeleClinic",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Connects patients with doctors by video.",
+  "address": "Brienner Str. 45a-d, 80333 München",
+  "at": [
+    11.56177,
+    48.14658
+  ],
+  "founded": 2015,
+  "raised": 9.5,
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 46,
+  "ratings": [
+    2,
+    2,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "Seedtable, health startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/health-tech-startups-munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.teleclinic.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

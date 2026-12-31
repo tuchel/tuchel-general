@@ -1,0 +1,33 @@
+{
+  "id": "apaleo",
+  "name": "Apaleo",
+  "sector": "software",
+  "kit": "hotel",
+  "depth": "light",
+  "hover": "Runs hotels on software that other apps can plug into.",
+  "address": "Sandstr. 3, 80335 München",
+  "at": [
+    11.55464,
+    48.14677
+  ],
+  "stage": "Series B",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=6"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

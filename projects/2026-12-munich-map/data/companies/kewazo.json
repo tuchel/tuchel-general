@@ -1,0 +1,39 @@
+{
+  "id": "kewazo",
+  "name": "Kewazo",
+  "sector": "robotics",
+  "depth": "light",
+  "hover": "Builds a robot that carries scaffolding up buildings.",
+  "address": "Lichtenbergstraße 8, 85748 Garching",
+  "at": [
+    11.66452,
+    48.26865
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.kewazo.com/"
+    },
+    {
+      "title": "Munich Startup, robotics news",
+      "url": "https://www.munich-startup.de/en/tag/robotics/"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/kewazo"
+    }
+  ],
+  "checked": "2026-12-30",
+  "kit": "crane",
+  "score": 80,
+  "ratings": [
+    4,
+    3,
+    5,
+    4
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "stage": "Growth round",
+  "founded": 2018
+}

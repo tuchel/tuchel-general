@@ -1,0 +1,29 @@
+{
+  "id": "aampere",
+  "name": "Aampere",
+  "sector": "mobility",
+  "kit": "car",
+  "depth": "light",
+  "hover": "Auctions used electric cars to dealers across Europe.",
+  "address": "Stuntzstraße 16, 81677 München",
+  "at": [
+    11.61812,
+    48.14189
+  ],
+  "stage": "Seed",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

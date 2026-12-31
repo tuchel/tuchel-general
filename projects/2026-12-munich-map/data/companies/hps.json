@@ -1,0 +1,33 @@
+{
+  "id": "hps",
+  "name": "HPS",
+  "sector": "space",
+  "kit": "satellite",
+  "depth": "light",
+  "hover": "Makes antennas for spacecraft.",
+  "address": "Hofmannstr. 25-27, 81379 München",
+  "at": [
+    11.52887,
+    48.09881
+  ],
+  "score": 60,
+  "ratings": [
+    3,
+    2,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Euronews, space startups in Bavaria",
+      "url": "https://de.euronews.com/2026/09/28/made-in-bavaria-startups-muenchen-raumfahrt"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.hps-gmbh.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

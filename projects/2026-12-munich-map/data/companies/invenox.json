@@ -1,0 +1,34 @@
+{
+  "id": "invenox",
+  "name": "INVENOX",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Runs digital data rooms for company sales and real estate.",
+  "address": "Schleißheimer Straße 104A, 85748 Garching",
+  "at": [
+    11.61686,
+    48.25049
+  ],
+  "founded": 2014,
+  "score": 32,
+  "ratings": [
+    1,
+    1,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.invenox.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

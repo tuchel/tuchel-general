@@ -1,0 +1,40 @@
+{
+  "id": "peter-park",
+  "name": "Peter Park",
+  "sector": "mobility",
+  "kit": "parking",
+  "depth": "light",
+  "hover": "Runs parking lots with license plate cameras.",
+  "address": "Haager Straße 11, 81671 München",
+  "at": [
+    11.60965,
+    48.12617
+  ],
+  "founded": 2019,
+  "team": "51-250",
+  "teamText": "51 to 100",
+  "score": 32,
+  "ratings": [
+    1,
+    1,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Seedtable, mobility startups in Munich",
+      "url": "https://www.seedtable.com/mobility-transportation-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://peter-park.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

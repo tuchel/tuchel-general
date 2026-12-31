@@ -1,0 +1,35 @@
+{
+  "id": "wegatech",
+  "name": "wegatech",
+  "sector": "climate",
+  "kit": "house",
+  "depth": "light",
+  "hover": "Plans solar panels and heat pumps for homeowners.",
+  "address": "Birketweg 31, 80639 München",
+  "at": [
+    11.5193,
+    48.14548
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, data startups in Munich",
+      "url": "https://www.seedtable.com/business-intelligence-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.wegatech.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,40 @@
+{
+  "id": "moticon",
+  "name": "Moticon",
+  "sector": "life",
+  "kit": "shoe",
+  "depth": "light",
+  "hover": "Puts sensors into shoe insoles to measure how people move.",
+  "address": "Machtlfinger Straße 21, 81379 München",
+  "at": [
+    11.51408,
+    48.09583
+  ],
+  "founded": 2009,
+  "score": 64,
+  "ratings": [
+    3,
+    2,
+    4,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/moticon"
+    }
+  ],
+  "website": "https://www.moticon.de",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "checked": "2026-12-31",
+  "collected": true
+}

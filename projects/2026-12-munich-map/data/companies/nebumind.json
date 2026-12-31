@@ -1,0 +1,44 @@
+{
+  "id": "nebumind",
+  "name": "nebumind",
+  "sector": "robotics",
+  "kit": "factory",
+  "depth": "light",
+  "hover": "Traces the quality of a part through every production step.",
+  "address": "Willy-Messerschmitt-Straße 1, 82024 Taufkirchen",
+  "at": [
+    11.65804,
+    48.04639
+  ],
+  "score": 44,
+  "ratings": [
+    2,
+    2,
+    2,
+    4
+  ],
+  "sources": [
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    },
+    {
+      "title": "UnternehmerTUM Funding for Innovators, portfolio",
+      "url": "https://f4.fund/firms/unternehmertum-funding-for-innovators/portfolio"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem"
+    }
+  ],
+  "website": "https://www.nebumind.com",
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "founded": 2019,
+  "checked": "2026-12-31",
+  "collected": true
+}

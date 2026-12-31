@@ -1,0 +1,36 @@
+{
+  "id": "cellbyte",
+  "name": "Cellbyte",
+  "sector": "life",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Prepares the launch of new medicines with AI that reads the evidence.",
+  "founded": 2024,
+  "raised": 5.1,
+  "stage": "Seed",
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "score": 56,
+  "ratings": [
+    3,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, company page",
+      "url": "https://www.getclera.com/companies/cellbyte"
+    },
+    {
+      "title": "Y Combinator companies in Munich",
+      "url": "https://www.vcbacked.co/yc/location/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

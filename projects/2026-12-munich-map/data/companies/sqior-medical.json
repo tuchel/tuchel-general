@@ -1,0 +1,33 @@
+{
+  "id": "sqior-medical",
+  "name": "sqior medical",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Connects hospital computer systems so that nothing waits.",
+  "address": "Hopfenstraße 8, 80335 München",
+  "at": [
+    11.55475,
+    48.14356
+  ],
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "EU-Startups, medical devices in Munich",
+      "url": "https://www.eu-startups.com/27-top-medical-device-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://sqior.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

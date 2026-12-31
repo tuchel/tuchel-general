@@ -1,0 +1,24 @@
+{
+  "id": "delta-charge",
+  "name": "Delta Charge",
+  "sector": "mobility",
+  "kit": "truck",
+  "depth": "light",
+  "hover": "Builds a charging network for electric trucks.",
+  "raised": 3.7,
+  "score": 50,
+  "ratings": [
+    2,
+    3,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, climate news",
+      "url": "https://www.munich-startup.de/en/tag/climatetech/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,106 @@
+{
+  "id": "marvel-fusion",
+  "name": "Marvel Fusion",
+  "sector": "fusion",
+  "depth": "scene",
+  "hover": "Wants to start fusion by firing powerful lasers at tiny targets.",
+  "address": "Theresienhöhe 12, 80339 München",
+  "at": [
+    11.54514,
+    48.13396
+  ],
+  "founded": 2019,
+  "sources": [
+    {
+      "title": "Marvel Fusion, Series B",
+      "url": "https://marvelfusion.com/series-b/"
+    },
+    {
+      "title": "World Nuclear News, Colorado facility",
+      "url": "https://wnn.world-nuclear.org/articles/marvel-fusion-and-csu-partner-on-us-laser-facility"
+    },
+    {
+      "title": "Marvel Fusion, newsroom",
+      "url": "https://www.marvelfusion.com/newsroom"
+    },
+    {
+      "title": "Company website",
+      "url": "https://marvelfusion.com/imprint/"
+    },
+    {
+      "title": "Munich ecosystem overview",
+      "url": "https://www.scalablepod.it/en/ecosystem/munich/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "kit": "laser",
+  "score": 92,
+  "ratings": [
+    5,
+    4,
+    4,
+    5
+  ],
+  "team": "51-250",
+  "teamText": "51 to 200",
+  "stage": "Series B",
+  "raised": 170,
+  "sign": "Lights fusion with lasers",
+  "telling": "Its lasers in Colorado are meant to fire ten times a second.",
+  "levels": {
+    "dinner": "The sun makes energy by pressing atoms together. Marvel Fusion wants to do it with light: a tiny pellet of fuel sits in a chamber, and strong lasers hit it at the same instant.",
+    "engineer": "Very short laser pulses hit small fuel targets to start fusion. A $150 million facility with Colorado State University gets at least three lasers with several petawatts of peak power each, built for ten flashes a second.",
+    "investor": "The Series B reached €113 million in March 2025 with EQT Ventures, Siemens Energy Ventures and the EIC Fund. In total €385 million, of which €215 million comes from public projects. In 2026 it started Caelora to sell its lasers."
+  },
+  "facts": [
+    {
+      "value": "€385M",
+      "label": "in total, of which €215M is public",
+      "source": 0
+    },
+    {
+      "value": "10 a second",
+      "label": "laser flashes planned in Colorado",
+      "source": 1
+    },
+    {
+      "value": "$150M",
+      "label": "laser facility in Colorado",
+      "source": 1
+    }
+  ],
+  "today": "Experiments at a chamber in Garching. No power plant exists yet.",
+  "next": "Planned to finish the laser facility in Colorado. A letter of intent with Siemens Energy covers laser fusion there.",
+  "timeline": [
+    {
+      "date": "2026-09",
+      "text": "Starts Caelora to sell high-energy lasers",
+      "source": 2
+    },
+    {
+      "date": "2026-07",
+      "text": "Germany launches a laser fusion hub with Marvel Fusion as a leader",
+      "source": 2
+    },
+    {
+      "date": "2025-07",
+      "text": "Opens the LION 2 chamber in Garching",
+      "source": 2
+    },
+    {
+      "date": "2025-03",
+      "text": "Extends its Series B to €113 million",
+      "source": 0
+    }
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://marvelfusion.com"
+    }
+  ],
+  "offset": [
+    0,
+    0
+  ]
+}

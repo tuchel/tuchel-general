@@ -1,0 +1,36 @@
+{
+  "id": "molabo",
+  "name": "Molabo",
+  "sector": "mobility",
+  "kit": "motor",
+  "depth": "light",
+  "hover": "Builds strong 48 volt electric drives that are safe to touch.",
+  "address": "Alte Landstraße 23, 85521 Ottobrunn",
+  "at": [
+    11.65283,
+    48.07488
+  ],
+  "founded": 2016,
+  "score": 70,
+  "ratings": [
+    4,
+    3,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/molabo-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://molabo.com",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "checked": "2026-12-31",
+  "collected": true
+}

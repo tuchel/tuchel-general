@@ -1,0 +1,28 @@
+{
+  "id": "scg-cell-therapy",
+  "name": "SCG Cell Therapy",
+  "sector": "life",
+  "kit": "dna",
+  "depth": "light",
+  "hover": "Trains immune cells to fight infections and cancer.",
+  "address": "Am Klopferspitz 19, 82152 Planegg",
+  "at": [
+    11.45981,
+    48.10767
+  ],
+  "score": 68,
+  "ratings": [
+    4,
+    2,
+    3,
+    4
+  ],
+  "sources": [
+    {
+      "title": "IZB Martinsried, startups",
+      "url": "https://www.izb-online.de/en/hotspot-for-life-sciences/start-ups-at-izb/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

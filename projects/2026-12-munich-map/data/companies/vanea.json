@@ -1,0 +1,23 @@
+{
+  "id": "vanea",
+  "name": "Vanea",
+  "sector": "space",
+  "kit": "satellite",
+  "depth": "light",
+  "hover": "Develops the control of drone swarms with help from satellites.",
+  "score": 74,
+  "ratings": [
+    4,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, defense news",
+      "url": "https://www.munich-startup.de/en/tag/defencetech/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

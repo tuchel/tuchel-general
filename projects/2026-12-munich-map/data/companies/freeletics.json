@@ -1,0 +1,46 @@
+{
+  "id": "freeletics",
+  "name": "Freeletics",
+  "sector": "consumer",
+  "kit": "gym",
+  "depth": "light",
+  "hover": "Coaches people through workouts with an AI trainer.",
+  "address": "Lothstraße 5, 80335 München",
+  "at": [
+    11.54844,
+    48.1508
+  ],
+  "founded": 2013,
+  "raised": 64,
+  "stage": "Series B",
+  "team": "51-250",
+  "teamText": "101 to 250",
+  "score": 58,
+  "ratings": [
+    2,
+    2,
+    5,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "StartupBlink, software startups in Munich",
+      "url": "https://www.startupblink.com/top-startups/munich-de/software-data"
+    },
+    {
+      "title": "List of tech companies in Munich",
+      "url": "https://www.github.com/rmellojunior/tech_companies_munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.freeletics.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

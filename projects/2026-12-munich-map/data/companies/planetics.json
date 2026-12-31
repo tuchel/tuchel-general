@@ -1,0 +1,33 @@
+{
+  "id": "planetics",
+  "name": "Planetics",
+  "sector": "consumer",
+  "kit": "shirt",
+  "depth": "light",
+  "hover": "Makes sustainable sportswear.",
+  "address": "Georgenstraße 57, 80799 München",
+  "at": [
+    11.57213,
+    48.1559
+  ],
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, manufacturing startups in Munich",
+      "url": "https://www.seedtable.com/manufacturing-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.planetics.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

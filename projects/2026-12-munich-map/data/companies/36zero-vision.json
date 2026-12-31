@@ -1,0 +1,32 @@
+{
+  "id": "36zero-vision",
+  "name": "36ZERO Vision",
+  "sector": "software",
+  "kit": "factory",
+  "depth": "light",
+  "hover": "Finds faulty products with cameras and AI.",
+  "address": "Rosenheimer Str. 116, 81669 München",
+  "at": [
+    11.60054,
+    48.12379
+  ],
+  "score": 54,
+  "ratings": [
+    3,
+    2,
+    2,
+    4
+  ],
+  "sources": [
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    },
+    {
+      "title": "UnternehmerTUM Funding for Innovators, portfolio",
+      "url": "https://f4.fund/firms/unternehmertum-funding-for-innovators/portfolio"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

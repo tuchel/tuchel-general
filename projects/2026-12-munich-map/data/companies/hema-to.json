@@ -1,0 +1,42 @@
+{
+  "id": "hema-to",
+  "name": "hema.to",
+  "sector": "life",
+  "kit": "scan",
+  "depth": "light",
+  "hover": "Helps labs find blood cancer in cell data.",
+  "address": "Metzstraße 14B, 81667 München",
+  "at": [
+    11.59839,
+    48.12907
+  ],
+  "raised": 7.1,
+  "score": 60,
+  "ratings": [
+    3,
+    3,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, AI startups in Munich",
+      "url": "https://www.seedtable.com/ai-startups-munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    },
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://hema.to",
+  "checked": "2026-12-31",
+  "collected": true
+}

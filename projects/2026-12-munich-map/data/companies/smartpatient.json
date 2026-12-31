@@ -1,0 +1,38 @@
+{
+  "id": "smartpatient",
+  "name": "smartpatient",
+  "sector": "life",
+  "kit": "pill",
+  "depth": "light",
+  "hover": "Reminds people to take their medicine with the MyTherapy app.",
+  "address": "Landwehrstr. 60-62, 80336 München",
+  "at": [
+    11.55524,
+    48.13638
+  ],
+  "founded": 2012,
+  "score": 36,
+  "ratings": [
+    1,
+    1,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "EU-Startups, medical devices in Munich",
+      "url": "https://www.eu-startups.com/27-top-medical-device-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://smartpatient.eu",
+  "checked": "2026-12-31",
+  "collected": true
+}

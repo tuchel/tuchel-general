@@ -1,0 +1,33 @@
+{
+  "id": "ysura",
+  "name": "ysura",
+  "sector": "life",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Supports pharma sales teams with software.",
+  "address": "Metzstraße 14B, 81667 München",
+  "at": [
+    11.59839,
+    48.12907
+  ],
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of tech companies in Munich",
+      "url": "https://www.github.com/rmellojunior/tech_companies_munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.ysura.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

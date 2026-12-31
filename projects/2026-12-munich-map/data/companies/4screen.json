@@ -1,0 +1,46 @@
+{
+  "id": "4screen",
+  "name": "4screen",
+  "sector": "mobility",
+  "kit": "car",
+  "depth": "light",
+  "hover": "Shows drivers nearby offers on the car's own screen.",
+  "address": "Sailerstraße 17, 80809 München",
+  "at": [
+    11.56353,
+    48.17427
+  ],
+  "founded": 2020,
+  "raised": 42,
+  "stage": "Series B",
+  "team": "51-250",
+  "teamText": "101 to 250",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Failory, startups in Munich",
+      "url": "https://www.failory.com/startups/munich"
+    },
+    {
+      "title": "Seedtable, mobility startups in Munich",
+      "url": "https://www.seedtable.com/mobility-transportation-startups-munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.4screen.tech",
+  "checked": "2026-12-31",
+  "collected": true
+}

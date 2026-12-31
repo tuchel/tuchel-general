@@ -1,0 +1,23 @@
+{
+  "id": "lemonflow",
+  "name": "Lemonflow",
+  "sector": "mobility",
+  "kit": "charger",
+  "depth": "light",
+  "hover": "Answers drivers who have trouble charging their electric car.",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=5"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

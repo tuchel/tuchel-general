@@ -1,0 +1,39 @@
+{
+  "id": "smart-reporting",
+  "name": "Smart Reporting",
+  "sector": "life",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Helps doctors write structured medical reports.",
+  "address": "Brienner Str. 11, 80333 München",
+  "at": [
+    11.57477,
+    48.14289
+  ],
+  "founded": 2014,
+  "team": "51-250",
+  "teamText": "101 to 250",
+  "score": 46,
+  "ratings": [
+    2,
+    2,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    },
+    {
+      "title": "Seedtable, health startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/health-tech-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

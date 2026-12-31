@@ -1,0 +1,33 @@
+{
+  "id": "glanos",
+  "name": "Glanos",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Removes personal details from documents with AI.",
+  "address": "Lindwurmstr. 217, 80337 München",
+  "at": [
+    11.54206,
+    48.12182
+  ],
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.glanos.de"
+    },
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    }
+  ],
+  "website": "https://www.glanos.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

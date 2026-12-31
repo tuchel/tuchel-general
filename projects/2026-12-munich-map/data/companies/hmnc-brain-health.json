@@ -1,0 +1,35 @@
+{
+  "id": "hmnc-brain-health",
+  "name": "HMNC Brain Health",
+  "sector": "life",
+  "kit": "brain",
+  "depth": "light",
+  "hover": "Matches depression treatment to a patient's genes.",
+  "address": "Wilhelm-Wagenfeld-Straße 20, 80807 München",
+  "at": [
+    11.59223,
+    48.1835
+  ],
+  "founded": 2010,
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 52,
+  "ratings": [
+    3,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, manufacturing startups in Munich",
+      "url": "https://www.seedtable.com/manufacturing-startups-munich"
+    },
+    {
+      "title": "Seedtable, health startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/health-tech-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

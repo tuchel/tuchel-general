@@ -1,0 +1,35 @@
+{
+  "id": "itm",
+  "name": "ITM",
+  "sector": "life",
+  "kit": "atoms",
+  "depth": "light",
+  "hover": "Makes radioactive medicines that hit tumors precisely.",
+  "address": "Lichtenbergstraße 1, 85748 Garching",
+  "at": [
+    11.6758,
+    48.2658
+  ],
+  "stage": "Series D",
+  "team": "251-1000",
+  "teamText": "501 to 1,000",
+  "score": 78,
+  "ratings": [
+    4,
+    4,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, health startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/health-tech-startups-munich"
+    },
+    {
+      "title": "Legal entity register, address",
+      "url": "https://lei.bloomberg.com/leis/view/5299007HK6T6M7R67159"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

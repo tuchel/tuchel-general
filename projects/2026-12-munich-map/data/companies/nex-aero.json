@@ -1,0 +1,28 @@
+{
+  "id": "nex-aero",
+  "name": "NEX Aero",
+  "sector": "space",
+  "kit": "vtol",
+  "depth": "light",
+  "hover": "Develops hybrid-electric drones that lift heavy cargo.",
+  "address": "Baierbrunner Str. 30, 81379 München",
+  "at": [
+    11.5309,
+    48.09549
+  ],
+  "score": 74,
+  "ratings": [
+    4,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,24 @@
+{
+  "id": "medikura",
+  "name": "Medikura",
+  "sector": "life",
+  "kit": "pill",
+  "depth": "light",
+  "hover": "Lets patients report side effects of medicines online.",
+  "founded": 2018,
+  "score": 46,
+  "ratings": [
+    2,
+    2,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

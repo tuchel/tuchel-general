@@ -1,0 +1,34 @@
+{
+  "id": "neolexon",
+  "name": "neolexon",
+  "sector": "life",
+  "kit": "chat",
+  "depth": "light",
+  "hover": "Helps people speak again after a stroke, with an app.",
+  "address": "Sendlinger Straße 2, 80331 München",
+  "at": [
+    11.57287,
+    48.13645
+  ],
+  "founded": 2017,
+  "score": 54,
+  "ratings": [
+    2,
+    2,
+    4,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.neolexon.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

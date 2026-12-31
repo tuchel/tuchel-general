@@ -1,0 +1,32 @@
+{
+  "id": "zeit-ai",
+  "name": "Zeit AI",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Works as an automatic data engineer for mid-sized companies.",
+  "founded": 2024,
+  "raised": 4.6,
+  "stage": "Seed",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 56,
+  "ratings": [
+    3,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, company page",
+      "url": "https://www.getclera.com/companies/zeit-ai"
+    },
+    {
+      "title": "Y Combinator companies in Munich",
+      "url": "https://www.vcbacked.co/yc/location/munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

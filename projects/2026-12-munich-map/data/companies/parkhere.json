@@ -1,0 +1,38 @@
+{
+  "id": "parkhere",
+  "name": "ParkHere",
+  "sector": "mobility",
+  "kit": "parking",
+  "depth": "light",
+  "hover": "Runs parking with sensors that draw power from the cars driving over them.",
+  "address": "Gollierstraße 70, 80339 München",
+  "at": [
+    11.53353,
+    48.13676
+  ],
+  "founded": 2015,
+  "score": 60,
+  "ratings": [
+    3,
+    2,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "List of tech companies in Munich",
+      "url": "https://www.github.com/rmellojunior/tech_companies_munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://park-here.eu",
+  "checked": "2026-12-31",
+  "collected": true
+}

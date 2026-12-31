@@ -1,0 +1,24 @@
+{
+  "id": "hefex-labs",
+  "name": "hefex labs",
+  "sector": "software",
+  "kit": "chip",
+  "depth": "light",
+  "hover": "Turns an idea into a prototype circuit board with AI.",
+  "founded": 2025,
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/hefex-labs"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

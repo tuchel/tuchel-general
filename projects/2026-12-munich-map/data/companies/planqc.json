@@ -1,0 +1,111 @@
+{
+  "id": "planqc",
+  "name": "planqc",
+  "sector": "quantum",
+  "kit": "atoms",
+  "depth": "scene",
+  "hover": "Builds quantum computers from single atoms held in place by light.",
+  "address": "Münchener Straße 34, 85748 Garching",
+  "at": [
+    11.64809,
+    48.24652
+  ],
+  "founded": 2022,
+  "raised": 50,
+  "stage": "Series B",
+  "team": "51-250",
+  "teamText": "51 to 200",
+  "score": 92,
+  "ratings": [
+    5,
+    4,
+    4,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Tech.eu, Series B",
+      "url": "https://tech.eu/2026/12/03/planqc-raises-series-b-led-by-scaleup-europe-fund-to-scale-neutral-atom-quantum-computers/"
+    },
+    {
+      "title": "Wikipedia, planqc",
+      "url": "https://en.wikipedia.org/wiki/Planqc"
+    },
+    {
+      "title": "Clera, company page",
+      "url": "https://www.getclera.com/companies/planqc"
+    },
+    {
+      "title": "Failory, startups in Munich",
+      "url": "https://www.failory.com/startups/munich"
+    },
+    {
+      "title": "Max Planck Institute of Quantum Optics, spin-offs",
+      "url": "https://www.mpq.mpg.de/7005226/spin-off-companies"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://planqc.eu",
+  "checked": "2026-12-31",
+  "sign": "Computes with single atoms",
+  "telling": "It has lined up more than 10,000 atoms, each held by light.",
+  "levels": {
+    "dinner": "Every atom of one kind is exactly alike, so atoms make good building blocks for a computer. planqc cools them until they almost stand still and holds each one in a tiny hollow made of laser light. Flashes of light do the calculating.",
+    "engineer": "Neutral atoms sit in an optical lattice, a grid formed by crossing laser beams. Laser pulses set their state and link neighbors into gates. The machine itself stands at room temperature. The team has built an array of more than 10,000 atoms.",
+    "investor": "A first part of the Series B closed in December 2026, co-led by the Scaleup Europe Fund and Artal Group; the amount is not public. Before that, €50 million in 2024. Contracts of about €29 million with the German Aerospace Center and €21 million at the Leibniz Supercomputing Centre."
+  },
+  "facts": [
+    {
+      "value": "10,000+",
+      "label": "atoms in one array",
+      "source": 0
+    },
+    {
+      "value": "1,000",
+      "label": "qubits are the goal for the Leibniz computer",
+      "source": 0
+    },
+    {
+      "value": "€50M",
+      "label": "raised in 2024",
+      "source": 1
+    }
+  ],
+  "today": "First parts delivered to the Leibniz Supercomputing Centre in Garching.",
+  "next": "Planned to switch on two computers for German research centers in 2027.",
+  "timeline": [
+    {
+      "date": "2026-12",
+      "text": "Closes the first part of its Series B",
+      "source": 0
+    },
+    {
+      "date": "2024",
+      "text": "Raises €50 million and wins the Leibniz contract",
+      "source": 1
+    },
+    {
+      "date": "2023",
+      "text": "Wins a contract of about €29 million from the German Aerospace Center",
+      "source": 1
+    },
+    {
+      "date": "2022",
+      "text": "Founded out of the Max Planck Institute of Quantum Optics",
+      "source": 1
+    }
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://planqc.eu"
+    }
+  ],
+  "offset": [
+    120,
+    170
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "censhare",
+  "name": "censhare",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Manages the texts, pictures and product data of large brands.",
+  "address": "Landsbergerstraße 346, 80687 München",
+  "at": [
+    11.49403,
+    48.14423
+  ],
+  "founded": 2001,
+  "raised": 25,
+  "stage": "Debt financing",
+  "score": 38,
+  "ratings": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Failory, startups in Munich",
+      "url": "https://www.failory.com/startups/munich"
+    }
+  ],
+  "website": "https://www.censhare.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

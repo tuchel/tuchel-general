@@ -1,0 +1,39 @@
+{
+  "id": "insempra",
+  "name": "Insempra",
+  "sector": "life",
+  "kit": "plant",
+  "depth": "light",
+  "hover": "Lets microbes brew ingredients for cosmetics and textiles.",
+  "address": "Am Klopferspitz 19, 82152 Planegg",
+  "at": [
+    11.45981,
+    48.10767
+  ],
+  "score": 72,
+  "ratings": [
+    4,
+    3,
+    3,
+    4
+  ],
+  "sources": [
+    {
+      "title": "IZB Martinsried, startups",
+      "url": "https://www.izb-online.de/en/hotspot-for-life-sciences/start-ups-at-izb/"
+    },
+    {
+      "title": "Seedtable, manufacturing startups in Munich",
+      "url": "https://www.seedtable.com/manufacturing-startups-munich"
+    },
+    {
+      "title": "Munich Startup, Series A",
+      "url": "https://www.munich-startup.de/en/news/series-a-funding-insempra-secures-e18-6-million"
+    }
+  ],
+  "website": "https://insempra.bio",
+  "stage": "Series A",
+  "raised": 18.6,
+  "checked": "2026-12-31",
+  "collected": true
+}

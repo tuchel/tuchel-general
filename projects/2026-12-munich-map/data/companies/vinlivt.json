@@ -1,0 +1,41 @@
+{
+  "id": "vinlivt",
+  "name": "Vinlivt",
+  "sector": "finance",
+  "kit": "coins",
+  "depth": "light",
+  "hover": "Gives financial advisers a system for client data and advice.",
+  "address": "Barlowstr. 10, 81927 München",
+  "at": [
+    11.64698,
+    48.15795
+  ],
+  "raised": 5.2,
+  "stage": "Pre-seed",
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "score": 38,
+  "ratings": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Seedtable, finance startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/fintech-startups-munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=2"
+    }
+  ],
+  "website": "https://vinlivt.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,41 @@
+{
+  "id": "alasco",
+  "name": "Alasco",
+  "sector": "software",
+  "kit": "crane",
+  "depth": "light",
+  "hover": "Keeps the budgets of building projects under control.",
+  "address": "Leopoldstr. 21, 80802 München",
+  "at": [
+    11.58415,
+    48.15753
+  ],
+  "raised": 45,
+  "stage": "Series B",
+  "team": "51-250",
+  "teamText": "101 to 250",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "StartupBlink, hardware startups in Munich",
+      "url": "https://www.startupblink.com/top-startups/munich-de/hardware-iot"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=3"
+    }
+  ],
+  "website": "https://www.alasco.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

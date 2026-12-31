@@ -1,0 +1,35 @@
+{
+  "id": "temedica",
+  "name": "Temedica",
+  "sector": "life",
+  "kit": "pill",
+  "depth": "light",
+  "hover": "Learns from patient data how treatments work in daily life.",
+  "address": "Paul-Heyse-Str. 27, 80446 München",
+  "at": [
+    11.5599,
+    48.1362
+  ],
+  "team": "51-250",
+  "teamText": "51 to 100",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, health startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/health-tech-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.temedica.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

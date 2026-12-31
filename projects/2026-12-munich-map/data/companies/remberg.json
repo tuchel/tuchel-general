@@ -1,0 +1,46 @@
+{
+  "id": "remberg",
+  "name": "remberg",
+  "sector": "software",
+  "kit": "factory",
+  "depth": "light",
+  "hover": "Tells maintenance teams what to repair before machines stop.",
+  "address": "Schillerstr. 23A, 80336 München",
+  "at": [
+    11.56114,
+    48.13661
+  ],
+  "founded": 2018,
+  "raised": 28,
+  "stage": "Series A",
+  "team": "51-250",
+  "teamText": "51 to 100",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Failory, startups in Munich",
+      "url": "https://www.failory.com/startups/munich"
+    },
+    {
+      "title": "StartupBlink, hardware startups in Munich",
+      "url": "https://www.startupblink.com/top-startups/munich-de/hardware-iot"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=3"
+    }
+  ],
+  "website": "https://remberg.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

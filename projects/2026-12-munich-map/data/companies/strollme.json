@@ -1,0 +1,26 @@
+{
+  "id": "strollme",
+  "name": "strollme",
+  "sector": "consumer",
+  "kit": "bike",
+  "depth": "light",
+  "hover": "Rents out strollers that grow with the family.",
+  "stage": "Seed",
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "score": 36,
+  "ratings": [
+    1,
+    1,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, mobility startups in Munich",
+      "url": "https://www.seedtable.com/mobility-transportation-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

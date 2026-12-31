@@ -1,0 +1,41 @@
+{
+  "id": "retorio",
+  "name": "Retorio",
+  "sector": "software",
+  "kit": "chat",
+  "depth": "light",
+  "hover": "Lets staff practice difficult conversations with an AI coach.",
+  "address": "Landwehrstr. 63, 80336 München",
+  "at": [
+    11.55681,
+    48.13625
+  ],
+  "founded": 2018,
+  "stage": "Series A",
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "score": 46,
+  "ratings": [
+    2,
+    2,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Seedtable, AI startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/ai-startups-munich"
+    }
+  ],
+  "website": "https://retorio.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,41 @@
+{
+  "id": "ottonova",
+  "name": "ottonova",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Sells private health insurance that runs through an app.",
+  "address": "Ottostraße 4, 80333 München",
+  "at": [
+    11.56783,
+    48.14134
+  ],
+  "raised": 161,
+  "stage": "Series D or later",
+  "team": "51-250",
+  "teamText": "101 to 250",
+  "score": 46,
+  "ratings": [
+    2,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "StartupBlink, health startups in Munich",
+      "url": "https://www.startupblink.com/top-startups/munich-de/healthtech"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=3"
+    }
+  ],
+  "website": "https://ottonova.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

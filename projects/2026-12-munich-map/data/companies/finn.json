@@ -1,0 +1,37 @@
+{
+  "id": "finn",
+  "name": "FINN",
+  "sector": "mobility",
+  "depth": "light",
+  "hover": "Rents cars by monthly subscription.",
+  "address": "Prinzregentenplatz 9, 81675 München",
+  "at": [
+    11.60566,
+    48.14025
+  ],
+  "founded": 2019,
+  "raised": 140,
+  "raisedYear": 2026,
+  "stage": "Series D",
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.finn.com/de-DE/impressum"
+    },
+    {
+      "title": "Munich Startup, unicorns",
+      "url": "https://www.munich-startup.de/en/news/these-munich-unicorns-shape-the-startup-scene-in-2026"
+    }
+  ],
+  "checked": "2026-12-30",
+  "kit": "car",
+  "score": 44,
+  "ratings": [
+    1,
+    4,
+    3,
+    3
+  ],
+  "team": "251-1000",
+  "teamText": "501 to 1,000"
+}

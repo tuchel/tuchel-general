@@ -1,0 +1,29 @@
+{
+  "id": "sherpa",
+  "name": "Sherpa",
+  "sector": "software",
+  "kit": "people",
+  "depth": "light",
+  "hover": "Manages a company's outside workers from request to payment.",
+  "address": "Leopoldstraße 31, 80802 München",
+  "at": [
+    11.58463,
+    48.15865
+  ],
+  "stage": "Seed",
+  "score": 38,
+  "ratings": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

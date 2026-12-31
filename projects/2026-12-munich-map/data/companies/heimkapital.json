@@ -1,0 +1,35 @@
+{
+  "id": "heimkapital",
+  "name": "Heimkapital",
+  "sector": "finance",
+  "kit": "house",
+  "depth": "light",
+  "hover": "Pays homeowners cash for a share of their house.",
+  "address": "Arnulfstr. 61, 80636 München",
+  "at": [
+    11.53724,
+    48.1452
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 32,
+  "ratings": [
+    1,
+    1,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, finance startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/fintech-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.heimkapital.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

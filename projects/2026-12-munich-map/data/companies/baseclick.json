@@ -1,0 +1,34 @@
+{
+  "id": "baseclick",
+  "name": "baseclick",
+  "sector": "life",
+  "kit": "dna",
+  "depth": "light",
+  "hover": "Joins DNA with click chemistry, a method that won a Nobel Prize.",
+  "address": "Floriansbogen 2, 82061 Neuried",
+  "at": [
+    11.46826,
+    48.09162
+  ],
+  "founded": 2008,
+  "score": 70,
+  "ratings": [
+    4,
+    2,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.baseclick.eu",
+  "checked": "2026-12-31",
+  "collected": true
+}

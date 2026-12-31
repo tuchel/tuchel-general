@@ -1,0 +1,41 @@
+{
+  "id": "myriameat",
+  "name": "MyriaMeat",
+  "sector": "food",
+  "kit": "lab",
+  "depth": "light",
+  "hover": "Grows real meat from cells instead of animals.",
+  "address": "Nußbaumstraße 10, 80336 München",
+  "at": [
+    11.56397,
+    48.13363
+  ],
+  "raised": 38,
+  "score": 78,
+  "ratings": [
+    4,
+    3,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/myriameat"
+    }
+  ],
+  "website": "https://www.myriameat.com",
+  "team": "1-10",
+  "teamText": "2 to 10",
+  "founded": 2022,
+  "checked": "2026-12-31",
+  "collected": true
+}

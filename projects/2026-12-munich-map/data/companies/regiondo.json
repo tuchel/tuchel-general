@@ -1,0 +1,33 @@
+{
+  "id": "regiondo",
+  "name": "Regiondo",
+  "sector": "consumer",
+  "kit": "hotel",
+  "depth": "light",
+  "hover": "Sells tickets for tours and activities.",
+  "address": "Neumarkter Straße 63, 81673 München",
+  "at": [
+    11.62443,
+    48.1324
+  ],
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of tech companies in Munich",
+      "url": "https://www.github.com/rmellojunior/tech_companies_munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://pro.regiondo.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

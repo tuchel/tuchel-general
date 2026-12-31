@@ -1,0 +1,34 @@
+{
+  "id": "lanes-and-planes",
+  "name": "Lanes & Planes",
+  "sector": "mobility",
+  "kit": "plane",
+  "depth": "light",
+  "hover": "Handles business trips from booking to expenses.",
+  "address": "Friedenheimer Brücke 16, 80639 München",
+  "at": [
+    11.52045,
+    48.1457
+  ],
+  "stage": "Series B",
+  "score": 32,
+  "ratings": [
+    1,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Company website",
+      "url": "https://www.lanes-planes.com"
+    }
+  ],
+  "website": "https://www.lanes-planes.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

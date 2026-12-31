@@ -1,0 +1,40 @@
+{
+  "id": "cello",
+  "name": "Cello",
+  "sector": "software",
+  "kit": "chat",
+  "depth": "light",
+  "hover": "Rewards software users for recommending a product to others.",
+  "address": "Sumpfmeisenweg 3A, 81249 München",
+  "at": [
+    11.39859,
+    48.17909
+  ],
+  "founded": 2022,
+  "raised": 7.6,
+  "stage": "Seed",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Failory, startups in Munich",
+      "url": "https://www.failory.com/startups/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=2"
+    }
+  ],
+  "website": "https://cello.so",
+  "checked": "2026-12-31",
+  "collected": true
+}

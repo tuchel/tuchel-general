@@ -1,0 +1,40 @@
+{
+  "id": "ethris",
+  "name": "ethris",
+  "sector": "life",
+  "kit": "lungs",
+  "depth": "light",
+  "hover": "Develops mRNA medicines that patients breathe in.",
+  "address": "Semmelweisstr. 3, 82152 Planegg",
+  "at": [
+    11.43229,
+    48.11089
+  ],
+  "founded": 2009,
+  "stage": "Series A",
+  "team": "51-250",
+  "teamText": "101 to 250",
+  "score": 70,
+  "ratings": [
+    4,
+    2,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Seedtable, health startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/health-tech-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

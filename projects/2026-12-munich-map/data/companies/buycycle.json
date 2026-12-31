@@ -1,0 +1,31 @@
+{
+  "id": "buycycle",
+  "name": "buycycle",
+  "sector": "mobility",
+  "kit": "bike",
+  "depth": "light",
+  "hover": "Sells used racing and mountain bikes across borders.",
+  "address": "Atelierstraße 12, 81671 München",
+  "at": [
+    11.60598,
+    48.12505
+  ],
+  "stage": "Series A",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 50,
+  "ratings": [
+    2,
+    2,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, mobility startups in Munich",
+      "url": "https://www.seedtable.com/mobility-transportation-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

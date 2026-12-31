@@ -1,0 +1,24 @@
+{
+  "id": "neurevo",
+  "name": "Neurevo",
+  "sector": "life",
+  "kit": "pill",
+  "depth": "light",
+  "hover": "Develops treatments for diseases that destroy nerve cells.",
+  "founded": 2021,
+  "score": 70,
+  "ratings": [
+    4,
+    2,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

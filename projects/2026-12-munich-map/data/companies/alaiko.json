@@ -1,0 +1,42 @@
+{
+  "id": "alaiko",
+  "name": "Alaiko",
+  "sector": "mobility",
+  "kit": "parcel",
+  "depth": "light",
+  "hover": "Runs storage, shipping and returns for online shops.",
+  "address": "Sandstraße 33, 80335 München",
+  "at": [
+    11.55646,
+    48.14958
+  ],
+  "raised": 28,
+  "stage": "Series A",
+  "score": 38,
+  "ratings": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    },
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem"
+    }
+  ],
+  "website": "https://www.alaiko.com",
+  "team": "51-250",
+  "teamText": "51 to 200",
+  "founded": 2020,
+  "checked": "2026-12-31",
+  "collected": true
+}

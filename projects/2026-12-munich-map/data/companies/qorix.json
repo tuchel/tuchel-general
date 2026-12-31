@@ -1,0 +1,29 @@
+{
+  "id": "qorix",
+  "name": "Qorix",
+  "sector": "mobility",
+  "kit": "car",
+  "depth": "light",
+  "hover": "Makes the software layer between a car's computers and its apps.",
+  "address": "Frankfurter Ring 105B, 80807 München",
+  "at": [
+    11.58554,
+    48.18826
+  ],
+  "score": 52,
+  "ratings": [
+    3,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.qorix.ai"
+    }
+  ],
+  "website": "https://www.qorix.ai",
+  "checked": "2026-12-31",
+  "collected": true
+}

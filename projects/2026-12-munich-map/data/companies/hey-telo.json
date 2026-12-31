@@ -1,0 +1,33 @@
+{
+  "id": "hey-telo",
+  "name": "Hey Telo",
+  "sector": "software",
+  "kit": "chat",
+  "depth": "light",
+  "hover": "Answers the phone for plumbers, electricians and other trades.",
+  "address": "Agnes-Pockels-Bogen 1, 80992 München",
+  "at": [
+    11.53222,
+    48.17381
+  ],
+  "score": 38,
+  "ratings": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=6"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.heytelo.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

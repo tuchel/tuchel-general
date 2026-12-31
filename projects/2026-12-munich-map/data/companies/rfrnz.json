@@ -1,0 +1,24 @@
+{
+  "id": "rfrnz",
+  "name": "rfrnz",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Reads contracts and laws with AI.",
+  "founded": 2017,
+  "score": 46,
+  "ratings": [
+    2,
+    2,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,41 @@
+{
+  "id": "the-mobility-house",
+  "name": "The Mobility House",
+  "sector": "mobility",
+  "kit": "charger",
+  "depth": "light",
+  "hover": "Uses parked electric cars as batteries for the power grid.",
+  "address": "St.-Martin-Str. 57, 81669 München",
+  "at": [
+    11.60272,
+    48.12041
+  ],
+  "raised": 48,
+  "stage": "Series C",
+  "team": "251-1000",
+  "teamText": "251 to 500",
+  "score": 74,
+  "ratings": [
+    4,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "StartupBlink, energy startups in Munich",
+      "url": "https://www.startupblink.com/top-startups/munich-de/energy-environment"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    }
+  ],
+  "website": "https://www.mobilityhouse.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

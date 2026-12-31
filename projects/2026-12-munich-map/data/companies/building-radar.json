@@ -1,0 +1,41 @@
+{
+  "id": "building-radar",
+  "name": "Building Radar",
+  "sector": "software",
+  "kit": "crane",
+  "depth": "light",
+  "hover": "Spots new construction projects early for sales teams.",
+  "address": "Erika-Mann-Straße 63, 80636 München",
+  "at": [
+    11.53655,
+    48.14349
+  ],
+  "raised": 12.5,
+  "stage": "Series A",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Seedtable, AI startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/ai-startups-munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    }
+  ],
+  "website": "https://buildingradar.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

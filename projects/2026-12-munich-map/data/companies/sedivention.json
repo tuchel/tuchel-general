@@ -1,0 +1,39 @@
+{
+  "id": "sedivention",
+  "name": "Sedivention",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Develops a treatment for severe overweight that needs no major surgery.",
+  "address": "Leopoldstrasse 23, 80802 München",
+  "at": [
+    11.58429,
+    48.15774
+  ],
+  "founded": 2021,
+  "raised": 0.8,
+  "stage": "Seed",
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Failory, startups in Munich",
+      "url": "https://www.failory.com/startups/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=2"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

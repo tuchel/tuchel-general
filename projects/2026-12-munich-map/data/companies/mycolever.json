@@ -1,0 +1,23 @@
+{
+  "id": "mycolever",
+  "name": "Mycolever",
+  "sector": "life",
+  "kit": "plant",
+  "depth": "light",
+  "hover": "Makes cosmetic ingredients from fungi.",
+  "score": 58,
+  "ratings": [
+    3,
+    2,
+    3,
+    4
+  ],
+  "sources": [
+    {
+      "title": "UnternehmerTUM Funding for Innovators, portfolio",
+      "url": "https://f4.fund/firms/unternehmertum-funding-for-innovators/portfolio"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

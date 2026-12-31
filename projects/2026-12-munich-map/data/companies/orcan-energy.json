@@ -1,0 +1,33 @@
+{
+  "id": "orcan-energy",
+  "name": "Orcan Energy",
+  "sector": "climate",
+  "depth": "light",
+  "hover": "Turns industrial waste heat into electricity.",
+  "address": "Isarwinkel 14, 81379 München",
+  "at": [
+    11.54496,
+    48.12365
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.orcan-energy.com/en/"
+    },
+    {
+      "title": "Clera, Munich startups",
+      "url": "https://www.getclera.com/map/city/munich/all"
+    }
+  ],
+  "checked": "2026-12-30",
+  "kit": "plant",
+  "score": 60,
+  "ratings": [
+    3,
+    2,
+    3,
+    5
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "deepc",
+  "name": "deepc",
+  "sector": "life",
+  "kit": "scan",
+  "depth": "light",
+  "hover": "Brings many AI tools for X-rays and scans to hospitals on one platform.",
+  "address": "Blumenstraße 28, 80331 München",
+  "at": [
+    11.57203,
+    48.13298
+  ],
+  "founded": 2020,
+  "stage": "Series A",
+  "team": "51-250",
+  "teamText": "51 to 200",
+  "score": 60,
+  "ratings": [
+    3,
+    3,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    },
+    {
+      "title": "Seedtable, health startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/health-tech-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://deepc.ai",
+  "checked": "2026-12-31",
+  "collected": true
+}

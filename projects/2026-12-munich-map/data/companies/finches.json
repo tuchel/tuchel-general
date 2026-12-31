@@ -1,0 +1,29 @@
+{
+  "id": "finches",
+  "name": "Finches",
+  "sector": "food",
+  "kit": "field",
+  "depth": "light",
+  "hover": "Warns food buyers about harvests and prices.",
+  "score": 44,
+  "ratings": [
+    2,
+    2,
+    2,
+    4
+  ],
+  "sources": [
+    {
+      "title": "UnternehmerTUM Funding for Innovators, portfolio",
+      "url": "https://f4.fund/firms/unternehmertum-funding-for-innovators/portfolio"
+    },
+    {
+      "title": "Munich Startup, deals in October 2026",
+      "url": "https://www.munich-startup.de/en/news?category=deals"
+    }
+  ],
+  "stage": "Pre-seed",
+  "raised": 2,
+  "checked": "2026-12-31",
+  "collected": true
+}

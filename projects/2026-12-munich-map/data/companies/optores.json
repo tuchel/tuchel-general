@@ -1,0 +1,34 @@
+{
+  "id": "optores",
+  "name": "Optores",
+  "sector": "life",
+  "kit": "laser",
+  "depth": "light",
+  "hover": "Builds very fast 3D cameras for the inside of the eye and body.",
+  "address": "Gollierstraße 70, 80339 München",
+  "at": [
+    11.53421,
+    48.13672
+  ],
+  "founded": 2013,
+  "score": 74,
+  "ratings": [
+    4,
+    3,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.optores.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

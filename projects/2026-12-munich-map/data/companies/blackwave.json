@@ -1,0 +1,36 @@
+{
+  "id": "blackwave",
+  "name": "Blackwave",
+  "sector": "space",
+  "kit": "motor",
+  "depth": "light",
+  "hover": "Molds complex carbon fiber parts for aircraft and cars.",
+  "address": "Lise-Meitner-Str. 7, 82024 Taufkirchen",
+  "at": [
+    11.65426,
+    48.05324
+  ],
+  "founded": 2016,
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/blackwave-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://blackwave.de",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "checked": "2026-12-31",
+  "collected": true
+}

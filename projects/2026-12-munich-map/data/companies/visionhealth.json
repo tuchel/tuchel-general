@@ -1,0 +1,41 @@
+{
+  "id": "visionhealth",
+  "name": "VisionHealth",
+  "sector": "life",
+  "kit": "lungs",
+  "depth": "light",
+  "hover": "Teaches people to use their inhaler correctly.",
+  "address": "Lichtenbergstraße 8, 85748 Garching",
+  "at": [
+    11.66452,
+    48.26865
+  ],
+  "stage": "Seed",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 46,
+  "ratings": [
+    2,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, health startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/health-tech-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem"
+    }
+  ],
+  "website": "https://www.visionhealth.gmbh",
+  "founded": 2017,
+  "checked": "2026-12-31",
+  "collected": true
+}

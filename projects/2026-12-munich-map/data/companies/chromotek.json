@@ -1,0 +1,34 @@
+{
+  "id": "chromotek",
+  "name": "ChromoTek",
+  "sector": "life",
+  "kit": "dna",
+  "depth": "light",
+  "hover": "Makes research tools from tiny alpaca antibodies.",
+  "address": "Am Klopferspitz 19, 82152 Planegg",
+  "at": [
+    11.45981,
+    48.10767
+  ],
+  "founded": 2008,
+  "score": 60,
+  "ratings": [
+    3,
+    2,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.chromotek.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,115 @@
+{
+  "id": "isar-aerospace",
+  "name": "Isar Aerospace",
+  "sector": "space",
+  "kit": "rocket",
+  "depth": "scene",
+  "hover": "Builds rockets that carry small and medium satellites into orbit.",
+  "address": "Caroline-Herschel-Straße 2, 85521 Ottobrunn",
+  "at": [
+    11.6604,
+    48.05272
+  ],
+  "founded": 2018,
+  "raised": 644,
+  "stage": "Series D",
+  "team": "251-1000",
+  "teamText": "About 600",
+  "score": 96,
+  "ratings": [
+    5,
+    5,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "European Space Agency, first orbit",
+      "url": "https://www.esa.int/Enabling_Support/Space_Transportation/Boost/Isar_Aerospace_achieves_first_launch_to_orbit_from_continental_Europe"
+    },
+    {
+      "title": "New Space Economy, launch program",
+      "url": "https://newspaceeconomy.ca/2026/12/10/isar-aerospace-s-spectrum-rocket-reaches-orbit-and-expands-its-launch-program/"
+    },
+    {
+      "title": "Munich Startup, series production",
+      "url": "https://www.munich-startup.de/news/radi-und-rakete-isar-aerospace-startet-serienproduktion"
+    },
+    {
+      "title": "Clera, company page",
+      "url": "https://www.getclera.com/companies/isar-aerospace"
+    },
+    {
+      "title": "Munich Startup, space news",
+      "url": "https://www.munich-startup.de/en/tag/spacetech/"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all"
+    }
+  ],
+  "checked": "2026-12-31",
+  "sign": "Reached orbit in 2026",
+  "telling": "Its second rocket reached orbit, the first ever to do so from continental Europe.",
+  "levels": {
+    "dinner": "Satellites need a ride, and Europe has few rockets of its own. Isar Aerospace builds one called Spectrum. On its second flight, in September 2026, it reached orbit from a Norwegian island. No rocket had done that from continental Europe before.",
+    "engineer": "Spectrum has two stages, is 28 meters tall and 2 meters wide. Nine Aquila engines lift the first stage and a tenth one, built for vacuum, drives the second. The goal is 1,000 kg to low orbit and 700 kg to a sun-synchronous one.",
+    "investor": "A €270 million Series D was announced in June 2026, with Island Green Capital and Molten Ventures as new investors. An ESA contract adds about €200 million in commitments. Customers include Planet, Astroscale and SEOPS."
+  },
+  "facts": [
+    {
+      "value": "28 m",
+      "label": "height of the Spectrum rocket",
+      "source": 0
+    },
+    {
+      "value": "1,000 kg",
+      "label": "to low orbit is the target",
+      "source": 0
+    },
+    {
+      "value": "40 a year",
+      "label": "rockets, once the new factory runs at full speed",
+      "source": 2
+    }
+  ],
+  "today": "One rocket in orbit, five more in production.",
+  "next": "Planned to fly a Planet satellite next, and in 2027 or 2028 a craft that services satellites.",
+  "timeline": [
+    {
+      "date": "2026-12",
+      "text": "Starts series production in Vaterstetten",
+      "source": 2
+    },
+    {
+      "date": "2026-09",
+      "text": "Second Spectrum reaches orbit with six small satellites",
+      "source": 0
+    },
+    {
+      "date": "2026-06",
+      "text": "Raises €270 million",
+      "source": 1
+    },
+    {
+      "date": "2025",
+      "text": "First flight ends after 30 seconds",
+      "source": 0
+    },
+    {
+      "date": "2018",
+      "text": "Founded by Daniel Metzler, Josef Fleischmann and Markus Brandl",
+      "source": 1
+    }
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://isaraerospace.com"
+    }
+  ],
+  "offset": [
+    0,
+    0
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "invertix",
+  "name": "Invertix",
+  "sector": "climate",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Builds AI for energy companies.",
+  "raised": 1.6,
+  "score": 52,
+  "ratings": [
+    3,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

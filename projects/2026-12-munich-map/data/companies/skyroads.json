@@ -1,0 +1,29 @@
+{
+  "id": "skyroads",
+  "name": "Skyroads",
+  "sector": "space",
+  "kit": "vtol",
+  "depth": "light",
+  "hover": "Builds traffic control for drones and air taxis.",
+  "stage": "Seed",
+  "score": 66,
+  "ratings": [
+    4,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, space startups in Munich",
+      "url": "https://seedtable.com/best-space-tech-startups-in-munich"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/skyroads"
+    }
+  ],
+  "founded": 2019,
+  "checked": "2026-12-31",
+  "collected": true
+}

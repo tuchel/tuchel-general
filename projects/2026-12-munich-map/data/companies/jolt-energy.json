@@ -1,0 +1,41 @@
+{
+  "id": "jolt-energy",
+  "name": "Jolt Energy",
+  "sector": "mobility",
+  "kit": "charger",
+  "depth": "light",
+  "hover": "Puts very fast car chargers with built-in batteries at gas stations and shops.",
+  "address": "Baierbrunner Str. 15, 81379 München",
+  "at": [
+    11.53366,
+    48.09884
+  ],
+  "stage": "Series C",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Seedtable, mobility startups in Munich",
+      "url": "https://www.seedtable.com/mobility-transportation-startups-munich"
+    },
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem"
+    }
+  ],
+  "website": "https://www.jolt.energy",
+  "founded": 2018,
+  "checked": "2026-12-31",
+  "collected": true
+}

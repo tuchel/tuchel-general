@@ -1,0 +1,35 @@
+{
+  "id": "fulfin",
+  "name": "Fulfin",
+  "sector": "finance",
+  "kit": "coins",
+  "depth": "light",
+  "hover": "Lends money to online shops so that they can grow.",
+  "address": "Machtlfinger Straße 9, 81379 München",
+  "at": [
+    11.51458,
+    48.09669
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, finance startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/fintech-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.fulfin.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

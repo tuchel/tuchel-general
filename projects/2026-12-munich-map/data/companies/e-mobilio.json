@@ -1,0 +1,36 @@
+{
+  "id": "e-mobilio",
+  "name": "e-mobilio",
+  "sector": "mobility",
+  "kit": "charger",
+  "depth": "light",
+  "hover": "Advises people and fleets on switching to electric cars.",
+  "address": "Gisela-Stein-Str. 21, 81671 München",
+  "at": [
+    11.60665,
+    48.12241
+  ],
+  "stage": "Series A",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Seedtable, mobility startups in Munich",
+      "url": "https://www.seedtable.com/mobility-transportation-startups-munich"
+    }
+  ],
+  "website": "https://e-mobilio.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

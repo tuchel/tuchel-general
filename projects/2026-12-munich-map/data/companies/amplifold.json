@@ -1,0 +1,39 @@
+{
+  "id": "amplifold",
+  "name": "Amplifold",
+  "sector": "life",
+  "kit": "dna",
+  "depth": "light",
+  "hover": "Makes quick tests more sensitive with folded DNA.",
+  "address": "Am Klopferspitz 19, 82152 Planegg",
+  "at": [
+    11.45981,
+    48.10767
+  ],
+  "founded": 2025,
+  "score": 84,
+  "ratings": [
+    5,
+    2,
+    4,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "IZB Martinsried, startups",
+      "url": "https://www.izb-online.de/en/hotspot-for-life-sciences/start-ups-at-izb/"
+    },
+    {
+      "title": "Munich Startup, seed round",
+      "url": "https://www.munich-startup.de/en/news/amplifold-raises-5-million-euros"
+    }
+  ],
+  "stage": "Seed",
+  "raised": 5,
+  "checked": "2026-12-31",
+  "collected": true
+}

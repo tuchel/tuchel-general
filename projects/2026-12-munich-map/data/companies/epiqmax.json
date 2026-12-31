@@ -1,0 +1,39 @@
+{
+  "id": "epiqmax",
+  "name": "EpiQMAx",
+  "sector": "life",
+  "kit": "dna",
+  "depth": "light",
+  "hover": "Measures the switches that turn genes on and off.",
+  "address": "Am Klopferspitz 19, 82152 Planegg",
+  "at": [
+    11.45981,
+    48.10767
+  ],
+  "founded": 2018,
+  "score": 66,
+  "ratings": [
+    4,
+    2,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Munich Startup, bought by Moleqlar",
+      "url": "https://www.munich-startup.de/en/news/epiqmax-acquired-by-moleqlar"
+    }
+  ],
+  "website": "https://www.epiqmax.com",
+  "checked": "2026-12-31",
+  "collected": true,
+  "history": "Filed for insolvency in 2023. Moleqlar of Berlin bought it the same year and runs it as Moleqlar Analytics."
+}

@@ -1,0 +1,30 @@
+{
+  "id": "etherisc",
+  "name": "Etherisc",
+  "sector": "finance",
+  "kit": "field",
+  "depth": "light",
+  "hover": "Pays crop insurance automatically when the weather data says drought.",
+  "address": "Ruth-Drexel-Str. 154, 81927 München",
+  "at": [
+    11.63627,
+    48.16247
+  ],
+  "stage": "Seed",
+  "score": 60,
+  "ratings": [
+    3,
+    2,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "website": "https://etherisc.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

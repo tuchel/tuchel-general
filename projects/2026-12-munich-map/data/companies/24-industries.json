@@ -1,0 +1,23 @@
+{
+  "id": "24-industries",
+  "name": "24 Industries",
+  "sector": "defense",
+  "kit": "drone",
+  "depth": "light",
+  "hover": "Makes drone systems and holds a large Bundeswehr contract.",
+  "score": 74,
+  "ratings": [
+    4,
+    4,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, defense news",
+      "url": "https://www.munich-startup.de/en/tag/defencetech/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

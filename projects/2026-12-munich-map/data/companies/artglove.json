@@ -1,0 +1,24 @@
+{
+  "id": "artglove",
+  "name": "ArtGlove",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Makes a glove that massages hands with arthritis.",
+  "founded": 2020,
+  "score": 60,
+  "ratings": [
+    3,
+    2,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/art-glove"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

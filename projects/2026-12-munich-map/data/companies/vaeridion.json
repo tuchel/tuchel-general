@@ -1,0 +1,36 @@
+{
+  "id": "vaeridion",
+  "name": "Vaeridion",
+  "sector": "space",
+  "depth": "light",
+  "hover": "Develops an electric airplane for short regional flights.",
+  "address": "Prinzregentenstraße 54, 80538 München",
+  "at": [
+    11.5935,
+    48.14175
+  ],
+  "raised": 30,
+  "raisedYear": 2026,
+  "stage": "Series A",
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://vaeridion.com/"
+    },
+    {
+      "title": "Munich Startup, funding news",
+      "url": "https://www.munich-startup.de/en/tag/funding/"
+    }
+  ],
+  "checked": "2026-12-30",
+  "kit": "plane",
+  "score": 82,
+  "ratings": [
+    4,
+    4,
+    5,
+    3
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "flix",
+  "name": "Flix",
+  "sector": "mobility",
+  "kit": "bus",
+  "depth": "light",
+  "hover": "Runs green long-distance buses and trains across Europe.",
+  "address": "Friedenheimer Brücke 16, 80639 München",
+  "at": [
+    11.52045,
+    48.1457
+  ],
+  "score": 52,
+  "ratings": [
+    1,
+    4,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.flix.com"
+    },
+    {
+      "title": "List of tech companies in Munich",
+      "url": "https://www.github.com/rmellojunior/tech_companies_munich"
+    }
+  ],
+  "website": "https://www.flix.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

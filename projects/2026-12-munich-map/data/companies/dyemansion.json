@@ -1,0 +1,35 @@
+{
+  "id": "dyemansion",
+  "name": "DyeMansion",
+  "sector": "robotics",
+  "kit": "factory",
+  "depth": "light",
+  "hover": "Colors and smooths 3D-printed plastic parts for industry.",
+  "address": "Robert-Koch-Straße 1, 82152 Planegg",
+  "at": [
+    11.43496,
+    48.10932
+  ],
+  "founded": 2013,
+  "stage": "Series B",
+  "score": 64,
+  "ratings": [
+    3,
+    2,
+    4,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    }
+  ],
+  "website": "https://dyemansion.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

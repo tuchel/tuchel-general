@@ -1,0 +1,42 @@
+{
+  "id": "turn2x",
+  "name": "Turn2x",
+  "sector": "climate",
+  "kit": "plant",
+  "depth": "light",
+  "hover": "Turns hydrogen and CO2 into methane that fits existing gas pipes.",
+  "address": "Am Kartoffelgarten 14, 81671 München",
+  "at": [
+    11.60756,
+    48.12349
+  ],
+  "raised": 20,
+  "raisedYear": 2026,
+  "stage": "Series A",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 74,
+  "ratings": [
+    4,
+    4,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, climate news",
+      "url": "https://www.munich-startup.de/en/tag/climatetech/"
+    },
+    {
+      "title": "StartupBlink, energy startups in Munich",
+      "url": "https://www.startupblink.com/top-startups/munich-de/energy-environment"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://turn2x.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

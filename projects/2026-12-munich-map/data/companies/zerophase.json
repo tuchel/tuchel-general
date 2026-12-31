@@ -1,0 +1,23 @@
+{
+  "id": "zerophase",
+  "name": "ZeroPhase",
+  "sector": "defense",
+  "kit": "sensor",
+  "depth": "light",
+  "hover": "Makes radio links that keep working on the battlefield.",
+  "score": 56,
+  "ratings": [
+    3,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, manufacturing startups in Munich",
+      "url": "https://www.seedtable.com/manufacturing-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

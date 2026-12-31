@@ -1,0 +1,38 @@
+{
+  "id": "thermosome",
+  "name": "Thermosome",
+  "sector": "life",
+  "kit": "pill",
+  "depth": "light",
+  "hover": "Releases cancer medicine only where the body is gently heated.",
+  "address": "Am Klopferspitz 19, 82152 Planegg",
+  "at": [
+    11.45981,
+    48.10767
+  ],
+  "score": 74,
+  "ratings": [
+    4,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "EU-Startups, biotechnology in Munich",
+      "url": "https://www.eu-startups.com/52-top-biotechnology-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/thermosome"
+    }
+  ],
+  "website": "https://www.thermosome.com",
+  "stage": "Seed",
+  "checked": "2026-12-31",
+  "collected": true
+}

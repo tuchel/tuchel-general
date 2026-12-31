@@ -1,0 +1,98 @@
+{
+  "id": "ceregate",
+  "name": "CereGate",
+  "sector": "life",
+  "kit": "brain",
+  "depth": "scene",
+  "hover": "Sends information straight to the brain through existing implants.",
+  "address": "Rosenheimer Straße 143, 81671 München",
+  "at": [
+    11.60462,
+    48.12319
+  ],
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "score": 88,
+  "ratings": [
+    5,
+    3,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, Series C",
+      "url": "https://www.munich-startup.de/en/news/munich-neurotech-startup-ceregate-closes-oversubscribed-series-c-round"
+    },
+    {
+      "title": "Veeva, clinical trial",
+      "url": "https://ctv.veeva.com/study/use-of-ceregate-therapy-for-freezing-of-gait-in-pd"
+    },
+    {
+      "title": "High-Tech Gründerfonds, Series A",
+      "url": "https://www.htgf.de/en/htgf-financing-series-a-cere-gate/"
+    },
+    {
+      "title": "EU-Startups, medical devices in Munich",
+      "url": "https://www.eu-startups.com/27-top-medical-device-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Seedtable, health startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/health-tech-startups-munich"
+    },
+    {
+      "title": "Seedtable, hardware startups in Munich",
+      "url": "https://www.seedtable.com/hardware-startups-munich"
+    }
+  ],
+  "stage": "Series C",
+  "checked": "2026-12-31",
+  "sign": "Helps the brain take steps",
+  "telling": "It adds software to brain implants that patients already have.",
+  "levels": {
+    "dinner": "Some people with Parkinson's suddenly cannot move their feet, as if they were glued to the floor. Many already have an implant in the brain that eases other symptoms. CereGate adds software to it that sends a signal at the right moment, so that walking works again.",
+    "engineer": "The software runs on deep brain stimulation systems from Boston Scientific. It writes information into the brain instead of only reading signals. The first use is freezing of gait in Parkinson's. A US study plans 41 patients who use it on demand for about 60 days.",
+    "investor": "A Series C closed in October 2026, led by a US medical technology company that is not named. The amount is not public. Impact Ventures of Budapest joined."
+  },
+  "facts": [
+    {
+      "value": "41",
+      "label": "patients planned in the US study",
+      "source": 1
+    },
+    {
+      "value": "60 days",
+      "label": "of use for each patient",
+      "source": 1
+    },
+    {
+      "value": "2019",
+      "label": "founded",
+      "source": 2
+    }
+  ],
+  "today": "In clinical trials. Not yet available to patients outside them.",
+  "next": "Planned to finish the trials and to test stimulation of the spinal cord.",
+  "timeline": [
+    {
+      "date": "2026-10",
+      "text": "Closes its Series C",
+      "source": 0
+    },
+    {
+      "date": "2020-09",
+      "text": "Closes its Series A",
+      "source": 2
+    },
+    {
+      "date": "2019",
+      "text": "Founded by Bálint Várkuti",
+      "source": 2
+    }
+  ],
+  "offset": [
+    0,
+    0
+  ],
+  "founded": 2019
+}

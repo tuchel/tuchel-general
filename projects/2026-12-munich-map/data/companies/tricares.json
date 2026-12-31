@@ -1,0 +1,35 @@
+{
+  "id": "tricares",
+  "name": "TRiCares",
+  "sector": "life",
+  "kit": "heart",
+  "depth": "light",
+  "hover": "Replaces the heart's tricuspid valve through a thin tube.",
+  "address": "Heisenbergbogen 2, 85609 Aschheim",
+  "at": [
+    11.68493,
+    48.15135
+  ],
+  "score": 74,
+  "ratings": [
+    4,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.tricares.com"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/tricares"
+    }
+  ],
+  "website": "https://www.tricares.com",
+  "stage": "Series D",
+  "founded": 2013,
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,34 @@
+{
+  "id": "extend3d",
+  "name": "EXTEND3D",
+  "sector": "robotics",
+  "kit": "laser",
+  "depth": "light",
+  "hover": "Projects work instructions with lasers right onto the workpiece.",
+  "address": "Trausnitzstr. 8, 81671 München",
+  "at": [
+    11.61257,
+    48.12929
+  ],
+  "founded": 2010,
+  "score": 60,
+  "ratings": [
+    3,
+    2,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.extend3d.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

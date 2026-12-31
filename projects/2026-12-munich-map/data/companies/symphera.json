@@ -1,0 +1,28 @@
+{
+  "id": "symphera",
+  "name": "Symphera",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Combines several keyhole surgery tools in one instrument.",
+  "raised": 2.5,
+  "score": 58,
+  "ratings": [
+    3,
+    2,
+    3,
+    4
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=5"
+    },
+    {
+      "title": "UnternehmerTUM Funding for Innovators, portfolio",
+      "url": "https://f4.fund/firms/unternehmertum-funding-for-innovators/portfolio"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

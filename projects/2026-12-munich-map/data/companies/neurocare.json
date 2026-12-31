@@ -1,0 +1,32 @@
+{
+  "id": "neurocare",
+  "name": "neurocare",
+  "sector": "life",
+  "kit": "brain",
+  "depth": "light",
+  "hover": "Treats depression and sleep problems with magnetic pulses and training.",
+  "founded": 2015,
+  "raised": 32,
+  "stage": "Private equity",
+  "team": "51-250",
+  "teamText": "101 to 250",
+  "score": 52,
+  "ratings": [
+    3,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Failory, startups in Munich",
+      "url": "https://www.failory.com/startups/munich"
+    },
+    {
+      "title": "Seedtable, health startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/health-tech-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

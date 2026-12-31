@@ -1,0 +1,41 @@
+{
+  "id": "silicon-line",
+  "name": "Silicon Line",
+  "sector": "software",
+  "kit": "chip",
+  "depth": "light",
+  "hover": "Designs chips that send data through hair-thin optical cables.",
+  "address": "Landsberger Strasse 314, 80687 München",
+  "at": [
+    11.49883,
+    48.14385
+  ],
+  "founded": 2005,
+  "stage": "Series B",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 62,
+  "ratings": [
+    4,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Seedtable, hardware startups in Munich",
+      "url": "https://www.seedtable.com/hardware-startups-munich"
+    },
+    {
+      "title": "Seedtable, manufacturing startups in Munich",
+      "url": "https://www.seedtable.com/manufacturing-startups-munich"
+    }
+  ],
+  "website": "https://www.silicon-line.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

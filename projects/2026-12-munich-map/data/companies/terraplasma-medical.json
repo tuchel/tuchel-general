@@ -1,0 +1,34 @@
+{
+  "id": "terraplasma-medical",
+  "name": "terraplasma medical",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Heals chronic wounds with a handheld cold plasma device.",
+  "address": "Parkring 32, 85748 Garching",
+  "at": [
+    11.63283,
+    48.25143
+  ],
+  "founded": 2016,
+  "score": 80,
+  "ratings": [
+    5,
+    2,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/terraplasma-medical-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.terraplasma-medical.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

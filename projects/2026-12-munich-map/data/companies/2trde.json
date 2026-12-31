@@ -1,0 +1,40 @@
+{
+  "id": "2trde",
+  "name": "2trde",
+  "sector": "mobility",
+  "kit": "car",
+  "depth": "light",
+  "hover": "Trades used cars between dealers online.",
+  "address": "Erika-Mann-Str. 63, 80636 München",
+  "at": [
+    11.53655,
+    48.14357
+  ],
+  "stage": "Seed",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=6"
+    },
+    {
+      "title": "Seedtable, mobility startups in Munich",
+      "url": "https://www.seedtable.com/mobility-transportation-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://2trde.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

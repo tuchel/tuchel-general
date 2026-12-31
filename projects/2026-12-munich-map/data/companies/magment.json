@@ -1,0 +1,33 @@
+{
+  "id": "magment",
+  "name": "Magment",
+  "sector": "climate",
+  "kit": "charger",
+  "depth": "light",
+  "hover": "Makes transformers for data centers with magnetic concrete.",
+  "address": "Raiffeisenallee 12B, 82041 Oberhaching",
+  "at": [
+    11.58691,
+    48.0332
+  ],
+  "score": 80,
+  "ratings": [
+    5,
+    3,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/magment-energy"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://magment.co",
+  "checked": "2026-12-31",
+  "collected": true
+}

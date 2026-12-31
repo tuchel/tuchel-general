@@ -1,0 +1,36 @@
+{
+  "id": "angsa-robotics",
+  "name": "Angsa Robotics",
+  "sector": "robotics",
+  "depth": "light",
+  "hover": "Builds robots that pick litter out of parks.",
+  "address": "Innere Wiener Straße 42, 81667 München",
+  "at": [
+    11.59561,
+    48.13397
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://angsa-robotics.com/en/imprint/"
+    },
+    {
+      "title": "Munich Startup, TUM incubator",
+      "url": "https://www.munich-startup.de/en/news/robotics-made-in-munich-tum-incubator-secures-e3-5-million"
+    },
+    {
+      "title": "Munich Startup, funding",
+      "url": "https://www.munich-startup.de/en/news/angsa-robotics-secures-e2-5-million"
+    }
+  ],
+  "checked": "2026-12-30",
+  "kit": "rover",
+  "score": 66,
+  "ratings": [
+    3,
+    2,
+    5,
+    4
+  ],
+  "raised": 2.5
+}

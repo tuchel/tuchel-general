@@ -1,0 +1,41 @@
+{
+  "id": "ottobahn",
+  "name": "OTTOBAHN",
+  "sector": "mobility",
+  "kit": "gondola",
+  "depth": "light",
+  "hover": "Plans driverless cabins that hang from a track above the traffic.",
+  "address": "Tölzer Straße 30, 81379 München",
+  "at": [
+    11.53764,
+    48.09748
+  ],
+  "raised": 1.7,
+  "score": 84,
+  "ratings": [
+    5,
+    2,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=5"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/ottobahn"
+    }
+  ],
+  "website": "https://www.ottobahn.de",
+  "team": "1-10",
+  "teamText": "2 to 10",
+  "founded": 2019,
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,37 @@
+{
+  "id": "navvis",
+  "name": "NavVis",
+  "sector": "software",
+  "depth": "light",
+  "hover": "Scans buildings and factories into detailed digital copies.",
+  "address": "Blutenburgstraße 18, 80636 München",
+  "at": [
+    11.55036,
+    48.14797
+  ],
+  "founded": 2013,
+  "raised": 74,
+  "raisedYear": 2026,
+  "stage": "Series D",
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.navvis.com/imprint"
+    },
+    {
+      "title": "Munich ecosystem overview",
+      "url": "https://www.scalablepod.it/en/ecosystem/munich/"
+    }
+  ],
+  "checked": "2026-12-30",
+  "kit": "headset",
+  "score": 78,
+  "ratings": [
+    4,
+    4,
+    3,
+    5
+  ],
+  "team": "251-1000",
+  "teamText": "251 to 500"
+}

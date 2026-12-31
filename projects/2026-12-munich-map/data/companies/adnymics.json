@@ -1,0 +1,33 @@
+{
+  "id": "adnymics",
+  "name": "adnymics",
+  "sector": "consumer",
+  "kit": "parcel",
+  "depth": "light",
+  "hover": "Puts personal flyers into online orders.",
+  "address": "Denisstraße 1b, 80335 München",
+  "at": [
+    11.5561,
+    48.14467
+  ],
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of tech companies in Munich",
+      "url": "https://www.github.com/rmellojunior/tech_companies_munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://parceldealz.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

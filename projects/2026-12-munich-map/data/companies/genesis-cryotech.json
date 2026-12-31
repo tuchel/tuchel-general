@@ -1,0 +1,23 @@
+{
+  "id": "genesis-cryotech",
+  "name": "Genesis Cryotech",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Stops nosebleeds with cold and gentle pressure.",
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/genesis-cryotech-gmbh"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

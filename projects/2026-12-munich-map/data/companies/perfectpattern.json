@@ -1,0 +1,34 @@
+{
+  "id": "perfectpattern",
+  "name": "PerfectPattern",
+  "sector": "software",
+  "kit": "factory",
+  "depth": "light",
+  "hover": "Plans printing jobs so that little paper is wasted.",
+  "address": "Boschetsrieder Straße 71, 81379 München",
+  "at": [
+    11.52977,
+    48.09987
+  ],
+  "founded": 2012,
+  "score": 46,
+  "ratings": [
+    2,
+    2,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://perfectpattern.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,41 @@
+{
+  "id": "stabl-energy",
+  "name": "STABL Energy",
+  "sector": "climate",
+  "kit": "battery",
+  "depth": "light",
+  "hover": "Builds large power storage from old electric car batteries.",
+  "address": "Baierbrunner Straße 30, 81379 München",
+  "at": [
+    11.5309,
+    48.09549
+  ],
+  "stage": "Series B",
+  "score": 76,
+  "ratings": [
+    4,
+    3,
+    4,
+    4
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "UnternehmerTUM Funding for Innovators, portfolio",
+      "url": "https://f4.fund/firms/unternehmertum-funding-for-innovators/portfolio"
+    },
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem"
+    }
+  ],
+  "website": "https://stabl.com",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "founded": 2019,
+  "checked": "2026-12-31",
+  "collected": true
+}

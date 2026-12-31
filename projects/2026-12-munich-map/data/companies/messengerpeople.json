@@ -1,0 +1,30 @@
+{
+  "id": "messengerpeople",
+  "name": "MessengerPeople",
+  "sector": "software",
+  "kit": "chat",
+  "depth": "light",
+  "hover": "Lets companies answer customers in messaging apps.",
+  "address": "St.-Martin-Straße 63, 81669 München",
+  "at": [
+    11.60337,
+    48.12065
+  ],
+  "stage": "Series A",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "website": "https://www.messengerpeople.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

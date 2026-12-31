@@ -1,0 +1,37 @@
+{
+  "id": "se3-labs",
+  "name": "SE3 Labs",
+  "sector": "robotics",
+  "depth": "light",
+  "hover": "Helps drones and robots find their way without GPS.",
+  "address": "Ungererstraße 175, 80805 München",
+  "at": [
+    11.60221,
+    48.17856
+  ],
+  "founded": 2023,
+  "raised": 27,
+  "raisedYear": 2026,
+  "stage": "Series A",
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.se3.ai/imprint"
+    },
+    {
+      "title": "Munich Startup, AI news",
+      "url": "https://www.munich-startup.de/en/tag/ai/"
+    }
+  ],
+  "checked": "2026-12-30",
+  "kit": "drone",
+  "score": 74,
+  "ratings": [
+    4,
+    4,
+    3,
+    3
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50"
+}

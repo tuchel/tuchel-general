@@ -1,0 +1,26 @@
+{
+  "id": "agrilution",
+  "name": "Agrilution",
+  "sector": "food",
+  "kit": "field",
+  "depth": "light",
+  "hover": "Developed a kitchen cabinet that grows salad.",
+  "stage": "Seed",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 54,
+  "ratings": [
+    2,
+    2,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, hardware startups in Munich",
+      "url": "https://www.seedtable.com/hardware-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

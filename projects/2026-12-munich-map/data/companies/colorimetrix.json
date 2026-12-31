@@ -1,0 +1,33 @@
+{
+  "id": "colorimetrix",
+  "name": "Colorimetrix",
+  "sector": "life",
+  "kit": "lab",
+  "depth": "light",
+  "hover": "Reads color-changing tests with a phone camera.",
+  "address": "Oskar-von-Miller-Ring 20, 80333 München",
+  "at": [
+    11.57614,
+    48.14523
+  ],
+  "score": 42,
+  "ratings": [
+    2,
+    1,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "EU-Startups, medical devices in Munich",
+      "url": "https://www.eu-startups.com/27-top-medical-device-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem"
+    }
+  ],
+  "founded": 2017,
+  "checked": "2026-12-31",
+  "collected": true
+}

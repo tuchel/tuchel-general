@@ -1,0 +1,40 @@
+{
+  "id": "paymill",
+  "name": "PAYMILL",
+  "sector": "finance",
+  "kit": "coins",
+  "depth": "light",
+  "hover": "Processes card payments for online shops.",
+  "address": "St.-Cajetan-Str. 43, 81669 München",
+  "at": [
+    11.6027,
+    48.1206
+  ],
+  "raised": 16.6,
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, finance startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/fintech-startups-munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.paymill.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

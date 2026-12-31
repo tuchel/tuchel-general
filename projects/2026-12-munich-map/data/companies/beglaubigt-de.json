@@ -1,0 +1,33 @@
+{
+  "id": "beglaubigt-de",
+  "name": "beglaubigt.de",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Handles notary visits and company foundings online.",
+  "address": "Franz-Joseph-Str. 11, 80801 München",
+  "at": [
+    11.58172,
+    48.15747
+  ],
+  "score": 32,
+  "ratings": [
+    1,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.beglaubigt.de"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=6"
+    }
+  ],
+  "website": "https://beglaubigt.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,46 @@
+{
+  "id": "futurail",
+  "name": "Futurail",
+  "sector": "mobility",
+  "kit": "train",
+  "depth": "light",
+  "hover": "Teaches trains to drive themselves.",
+  "address": "Friedenstraße 6, 81671 München",
+  "at": [
+    11.60342,
+    48.12398
+  ],
+  "founded": 2023,
+  "raised": 7.5,
+  "stage": "Seed",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 82,
+  "ratings": [
+    4,
+    4,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Failory, startups in Munich",
+      "url": "https://www.failory.com/startups/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Munich Startup, seed round",
+      "url": "https://www.munich-startup.de/news/futurail-secures-e7-5-million"
+    }
+  ],
+  "website": "https://www.futurail.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

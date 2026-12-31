@@ -1,0 +1,29 @@
+{
+  "id": "viscopic",
+  "name": "VISCOPIC",
+  "sector": "software",
+  "kit": "headset",
+  "depth": "light",
+  "hover": "Shows assembly steps in augmented reality.",
+  "address": "Steinerstraße 15, 81369 München",
+  "at": [
+    11.53718,
+    48.10344
+  ],
+  "founded": 2016,
+  "score": 56,
+  "ratings": [
+    3,
+    1,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

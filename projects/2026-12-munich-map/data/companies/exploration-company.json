@@ -1,0 +1,99 @@
+{
+  "id": "exploration-company",
+  "name": "The Exploration Company",
+  "sector": "space",
+  "depth": "scene",
+  "hover": "Builds reusable space capsules that carry cargo to orbit and back.",
+  "address": "Galileostraße 502, 82131 Gauting",
+  "at": [
+    11.29779,
+    48.08155
+  ],
+  "approximate": true,
+  "founded": 2021,
+  "raised": 626,
+  "raisedYear": 2026,
+  "stage": "Series C",
+  "sources": [
+    {
+      "title": "Munich Startup, Series C",
+      "url": "https://www.munich-startup.de/en/news/450-million-dollars-the-exploration-company-sets-its-sights-on-the-iss"
+    },
+    {
+      "title": "Wikipedia, The Exploration Company",
+      "url": "https://en.wikipedia.org/wiki/The_Exploration_Company"
+    },
+    {
+      "title": "Company website",
+      "url": "https://www.exploration.space/imprint"
+    },
+    {
+      "title": "Munich ecosystem overview",
+      "url": "https://www.scalablepod.it/en/ecosystem/munich/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "kit": "rocket",
+  "score": 96,
+  "ratings": [
+    5,
+    5,
+    5,
+    3
+  ],
+  "team": "251-1000",
+  "teamText": "More than 550",
+  "sign": "Brings cargo back from space",
+  "telling": "Its capsule is built to land in the sea and fly again up to five times.",
+  "levels": {
+    "dinner": "Going to space is one half of the trip. The Exploration Company builds Nyx, a capsule that takes supplies to a space station and brings experiments home. It falls through the atmosphere, opens its parachutes and lands in the sea.",
+    "engineer": "Nyx is designed to carry up to 4,000 kg to low orbit and stay for six months, with 2,500 kg of it under pressure. The capsule is meant to fly five times. A 1,600 kg demonstrator survived reentry in 2025 but was lost before splashdown.",
+    "investor": "Announced a Series C of €387 million in September 2026, led by Bessemer, Atomico and the Scaleup Europe Fund. About $680 million raised in total. It reports more than $2 billion in contracts and commitments."
+  },
+  "facts": [
+    {
+      "value": "4,000 kg",
+      "label": "of cargo to low orbit, by design",
+      "source": 1
+    },
+    {
+      "value": "5 flights",
+      "label": "planned for each capsule",
+      "source": 1
+    },
+    {
+      "value": "550+",
+      "label": "employees in September 2026",
+      "source": 0
+    }
+  ],
+  "today": "A demonstrator has flown in orbit and survived reentry.",
+  "next": "Planned to fly the full-size capsule to the International Space Station by 2028 or 2029.",
+  "timeline": [
+    {
+      "date": "2026-09",
+      "text": "Announces a Series C of €387 million",
+      "source": 0
+    },
+    {
+      "date": "2025-06",
+      "text": "Mission Possible survives reentry, then contact is lost",
+      "source": 1
+    },
+    {
+      "date": "2021-07",
+      "text": "Founded by Hélène Huby and four partners",
+      "source": 1
+    }
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://www.exploration.space"
+    }
+  ],
+  "offset": [
+    0,
+    0
+  ]
+}

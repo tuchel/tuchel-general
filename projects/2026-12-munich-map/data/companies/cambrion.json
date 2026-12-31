@@ -1,0 +1,26 @@
+{
+  "id": "cambrion",
+  "name": "Cambrion",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Reads and sorts messy business documents with AI.",
+  "founded": 2024,
+  "score": 38,
+  "ratings": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/cambrion"
+    }
+  ],
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "checked": "2026-12-31",
+  "collected": true
+}

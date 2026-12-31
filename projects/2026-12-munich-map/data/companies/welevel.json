@@ -1,0 +1,35 @@
+{
+  "id": "welevel",
+  "name": "welevel",
+  "sector": "consumer",
+  "kit": "game",
+  "depth": "light",
+  "hover": "Develops SolidRiver, a survival game in which players build cities.",
+  "address": "Leopoldstraße 62, 80802 München",
+  "at": [
+    11.58589,
+    48.15954
+  ],
+  "raised": 7.8,
+  "stage": "Seed",
+  "score": 60,
+  "ratings": [
+    3,
+    2,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=2"
+    }
+  ],
+  "website": "https://welevel.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

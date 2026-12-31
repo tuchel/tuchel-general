@@ -1,0 +1,35 @@
+{
+  "id": "interloom",
+  "name": "Interloom",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Captures how experts solve problems so AI agents can repeat it.",
+  "address": "Osterwaldstraße 10, 80805 München",
+  "at": [
+    11.59847,
+    48.16329
+  ],
+  "stage": "Seed",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 56,
+  "ratings": [
+    3,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Seedtable, AI startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/ai-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

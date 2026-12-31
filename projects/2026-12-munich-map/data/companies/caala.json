@@ -1,0 +1,24 @@
+{
+  "id": "caala",
+  "name": "CAALA",
+  "sector": "climate",
+  "kit": "house",
+  "depth": "light",
+  "hover": "Calculates the climate footprint of a building while it is being designed.",
+  "founded": 2016,
+  "score": 42,
+  "ratings": [
+    2,
+    1,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

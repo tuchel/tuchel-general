@@ -1,0 +1,39 @@
+{
+  "id": "aatec-medical",
+  "name": "AATec Medical",
+  "sector": "life",
+  "kit": "lungs",
+  "depth": "light",
+  "hover": "Develops an inhaled protein against lung inflammation.",
+  "address": "Am Klopferspitz 19, 82152 Planegg",
+  "at": [
+    11.45981,
+    48.10767
+  ],
+  "stage": "Seed",
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "score": 68,
+  "ratings": [
+    4,
+    2,
+    3,
+    4
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Seedtable, health startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/health-tech-startups-munich"
+    },
+    {
+      "title": "IZB Martinsried, startups",
+      "url": "https://www.izb-online.de/en/hotspot-for-life-sciences/start-ups-at-izb/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

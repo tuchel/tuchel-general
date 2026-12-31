@@ -1,0 +1,24 @@
+{
+  "id": "aicendence",
+  "name": "Aicendence",
+  "sector": "life",
+  "kit": "microscope",
+  "depth": "light",
+  "hover": "Examines cells for cancer with AI.",
+  "founded": 2025,
+  "score": 64,
+  "ratings": [
+    3,
+    3,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

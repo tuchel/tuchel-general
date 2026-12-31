@@ -1,0 +1,36 @@
+{
+  "id": "siqens",
+  "name": "SIQENS",
+  "sector": "climate",
+  "kit": "battery",
+  "depth": "light",
+  "hover": "Makes fuel cells that run on methanol; now part of SFC Energy.",
+  "address": "Landsberger Straße 318, 80687 München",
+  "at": [
+    11.49832,
+    48.14383
+  ],
+  "score": 62,
+  "ratings": [
+    4,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.siqens.de"
+    },
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem"
+    }
+  ],
+  "website": "https://www.siqens.de",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "founded": 2012,
+  "checked": "2026-12-31",
+  "collected": true
+}

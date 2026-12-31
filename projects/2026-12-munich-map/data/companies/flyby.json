@@ -1,0 +1,24 @@
+{
+  "id": "flyby",
+  "name": "FlyBy",
+  "sector": "mobility",
+  "kit": "bike",
+  "depth": "light",
+  "hover": "Turns delivery boxes on motorcycles into moving screens.",
+  "founded": 2021,
+  "score": 50,
+  "ratings": [
+    2,
+    2,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/flyby"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}
