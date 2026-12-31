@@ -20,6 +20,10 @@
     {
       "title": "Munich ecosystem overview",
       "url": "https://www.scalablepod.it/en/ecosystem/munich/"
+    },
+    {
+      "title": "MTR Legal, insolvency",
+      "url": "https://www.mtrlegal.com/magazin/en/amsilk-files-for-insolvency-proceedings/"
     }
   ],
   "checked": "2026-12-30",
@@ -31,6 +35,7 @@
     4,
     4
   ],
-  "team": "11-50",
-  "teamText": "11 to 50"
+  "team": "51-250",
+  "teamText": "67",
+  "history": "Filed for insolvency in late 2026 after a funding round failed. Work continues while the administrator looks for an investor."
 }

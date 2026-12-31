@@ -36,10 +36,15 @@
     {
       "title": "Annual accounts 2025, address",
       "url": "https://www.lobbyregister.bundestag.de/media/a8/fd/836318/1006107_-_Jahresabschluss_2025_-_deutsch.pdf"
+    },
+    {
+      "title": "Mining SEE, seed round",
+      "url": "https://www.miningsee.eu/german-deep-tech-startup-hades-mining-secures-e15-million-to-transform-europes-critical-minerals-and-geothermal-energy-sector/"
     }
   ],
-  "stage": "Pre-seed",
-  "raised": 5.5,
+  "stage": "Seed",
+  "raised": 15,
   "checked": "2026-12-31",
-  "collected": true
+  "collected": true,
+  "raisedYear": 2026
 }

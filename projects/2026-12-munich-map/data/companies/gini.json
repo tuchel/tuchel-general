@@ -34,9 +34,14 @@
     {
       "title": "Overture Maps, address",
       "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Munich Startup, part of Banyan",
+      "url": "https://www.munich-startup.de/en/news/gini-becomes-part-of-banyan-software"
     }
   ],
   "website": "https://gini.net",
   "checked": "2026-12-31",
-  "collected": true
+  "collected": true,
+  "history": "Banyan Software bought it in February 2026. It keeps its name, team and product."
 }

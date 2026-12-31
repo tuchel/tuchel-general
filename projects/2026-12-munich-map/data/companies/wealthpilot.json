@@ -32,9 +32,14 @@
     {
       "title": "Seedtable, finance startups in Munich",
       "url": "https://seedtable-eu.onrender.com/fintech-startups-munich"
+    },
+    {
+      "title": "Munich Startup, part of Finaplus",
+      "url": "https://www.munich-startup.de/en/news/wealthpilot-merges-with-finaplus"
     }
   ],
   "website": "https://www.wealthpilot.de",
   "checked": "2026-12-31",
-  "collected": true
+  "collected": true,
+  "history": "Became part of the Finaplus group from Mainz in December 2025."
 }
