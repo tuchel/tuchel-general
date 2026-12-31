@@ -1,0 +1,33 @@
+{
+  "id": "innoactive",
+  "name": "Innoactive",
+  "sector": "software",
+  "kit": "headset",
+  "depth": "light",
+  "hover": "Brings 3D training and planning to headsets in large companies.",
+  "address": "Rupert-Mayer-Str. 44, 81379 München",
+  "at": [
+    11.53703,
+    48.09658
+  ],
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "List of tech companies in Munich",
+      "url": "https://www.github.com/rmellojunior/tech_companies_munich"
+    }
+  ],
+  "website": "https://www.innoactive.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

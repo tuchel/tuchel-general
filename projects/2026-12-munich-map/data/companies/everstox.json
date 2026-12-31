@@ -1,0 +1,34 @@
+{
+  "id": "everstox",
+  "name": "everstox",
+  "sector": "mobility",
+  "kit": "parcel",
+  "depth": "light",
+  "hover": "Stores and ships goods for online shops through a network of warehouses.",
+  "address": "Ganghoferstraße 68, 80339 München",
+  "at": [
+    11.538,
+    48.13038
+  ],
+  "raised": 26,
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=3"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://everstox.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

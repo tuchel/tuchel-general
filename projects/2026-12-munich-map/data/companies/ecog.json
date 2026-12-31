@@ -1,0 +1,36 @@
+{
+  "id": "ecog",
+  "name": "eCOG",
+  "sector": "mobility",
+  "kit": "charger",
+  "depth": "light",
+  "hover": "Runs the software inside car charging stations.",
+  "address": "Bognerhofweg 6, 81825 München",
+  "at": [
+    11.67022,
+    48.12304
+  ],
+  "stage": "Series A",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, mobility startups in Munich",
+      "url": "https://www.seedtable.com/mobility-transportation-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.ecog.io",
+  "checked": "2026-12-31",
+  "collected": true
+}

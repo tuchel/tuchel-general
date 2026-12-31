@@ -1,0 +1,33 @@
+{
+  "id": "adjucor",
+  "name": "AdjuCor",
+  "sector": "life",
+  "kit": "heart",
+  "depth": "light",
+  "hover": "Supports weak hearts with a soft pump that never touches the blood.",
+  "address": "Lichtenbergstr. 8, 85748 Garching",
+  "at": [
+    11.66441,
+    48.26833
+  ],
+  "score": 88,
+  "ratings": [
+    5,
+    3,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "EU-Startups, medical devices in Munich",
+      "url": "https://www.eu-startups.com/27-top-medical-device-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.adjucor.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

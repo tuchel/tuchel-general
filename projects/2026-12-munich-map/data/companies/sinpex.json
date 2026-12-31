@@ -1,0 +1,33 @@
+{
+  "id": "sinpex",
+  "name": "Sinpex",
+  "sector": "finance",
+  "kit": "shield",
+  "depth": "light",
+  "hover": "Checks who really owns a company before a bank takes it on.",
+  "address": "Holzstraße 28, 80469 München",
+  "at": [
+    11.56786,
+    48.12901
+  ],
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.sinpex.ai/"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=6"
+    }
+  ],
+  "website": "https://www.sinpex.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

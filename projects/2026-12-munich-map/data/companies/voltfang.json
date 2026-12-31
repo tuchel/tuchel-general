@@ -1,0 +1,29 @@
+{
+  "id": "voltfang",
+  "name": "Voltfang",
+  "sector": "climate",
+  "kit": "battery",
+  "depth": "light",
+  "hover": "Turns used electric car batteries into power storage for businesses.",
+  "address": "Leopoldstr. 21, 80802 München",
+  "at": [
+    11.58415,
+    48.15753
+  ],
+  "stage": "Series B",
+  "score": 64,
+  "ratings": [
+    3,
+    4,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

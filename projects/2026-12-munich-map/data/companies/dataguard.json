@@ -1,0 +1,40 @@
+{
+  "id": "dataguard",
+  "name": "DataGuard",
+  "sector": "software",
+  "kit": "shield",
+  "depth": "light",
+  "hover": "Guides companies through data protection and security rules.",
+  "address": "Dachauer Straße 65, 80335 München",
+  "at": [
+    11.55809,
+    48.14942
+  ],
+  "founded": 2018,
+  "raised": 75,
+  "stage": "Series B",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Failory, startups in Munich",
+      "url": "https://www.failory.com/startups/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.dataguard.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

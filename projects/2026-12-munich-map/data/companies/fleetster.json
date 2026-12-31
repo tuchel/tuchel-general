@@ -1,0 +1,33 @@
+{
+  "id": "fleetster",
+  "name": "fleetster",
+  "sector": "mobility",
+  "kit": "car",
+  "depth": "light",
+  "hover": "Lets company staff share a pool of cars.",
+  "address": "Zielstattstraße 13, 81379 München",
+  "at": [
+    11.53405,
+    48.10191
+  ],
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of tech companies in Munich",
+      "url": "https://www.github.com/rmellojunior/tech_companies_munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.fleetster.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

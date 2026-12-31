@@ -1,0 +1,29 @@
+{
+  "id": "custom-surgical",
+  "name": "Custom Surgical",
+  "sector": "life",
+  "kit": "microscope",
+  "depth": "light",
+  "hover": "Turns a phone into a camera for surgical microscopes.",
+  "address": "Agnes-Pockels-Bogen 1, 80992 München",
+  "at": [
+    11.53222,
+    48.17381
+  ],
+  "score": 42,
+  "ratings": [
+    2,
+    1,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.customsurgical.co"
+    }
+  ],
+  "website": "https://Customsurgical.co",
+  "checked": "2026-12-31",
+  "collected": true
+}

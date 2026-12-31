@@ -1,0 +1,24 @@
+{
+  "id": "2na-fish",
+  "name": "2NA Fish",
+  "sector": "life",
+  "kit": "microscope",
+  "depth": "light",
+  "hover": "Maps RNA in tumors to choose the right therapy.",
+  "founded": 2024,
+  "score": 70,
+  "ratings": [
+    4,
+    2,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,32 @@
+{
+  "id": "manex-ai",
+  "name": "Manex AI",
+  "sector": "software",
+  "kit": "factory",
+  "depth": "light",
+  "hover": "Finds the causes of defects on factory lines with AI.",
+  "founded": 2023,
+  "raised": 8.6,
+  "stage": "Seed",
+  "team": "51-250",
+  "teamText": "51 to 200",
+  "score": 56,
+  "ratings": [
+    3,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, company page",
+      "url": "https://www.getclera.com/companies/manex-ai"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

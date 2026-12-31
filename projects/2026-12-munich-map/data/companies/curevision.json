@@ -1,0 +1,39 @@
+{
+  "id": "curevision",
+  "name": "cureVision",
+  "sector": "life",
+  "kit": "scan",
+  "depth": "light",
+  "hover": "Measures chronic wounds in 3D with a camera and AI.",
+  "address": "Agnes-Pockels-Bogen 1, 80992 München",
+  "at": [
+    11.53225,
+    48.17442
+  ],
+  "founded": 2021,
+  "raised": 2.7,
+  "score": 56,
+  "ratings": [
+    3,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Failory, startups in Munich",
+      "url": "https://www.failory.com/startups/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=2"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.curevision.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,35 @@
+{
+  "id": "cliniserve",
+  "name": "Cliniserve",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Plans nursing work in hospitals with a phone app.",
+  "address": "Werinherstraße 2, 81541 München",
+  "at": [
+    11.58068,
+    48.11533
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.cliniserve.de"
+    },
+    {
+      "title": "Seedtable, health startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/health-tech-startups-munich"
+    }
+  ],
+  "website": "https://www.cliniserve.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

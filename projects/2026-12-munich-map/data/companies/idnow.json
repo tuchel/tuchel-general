@@ -1,0 +1,42 @@
+{
+  "id": "idnow",
+  "name": "IDnow",
+  "sector": "software",
+  "kit": "shield",
+  "depth": "light",
+  "hover": "Checks a person's identity online, by video or by software.",
+  "address": "Auenstr. 100, 80469 München",
+  "at": [
+    11.56475,
+    48.12221
+  ],
+  "founded": 2014,
+  "raised": 110,
+  "stage": "Series C",
+  "team": "251-1000",
+  "teamText": "251 to 500",
+  "score": 50,
+  "ratings": [
+    2,
+    3,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "StartupBlink, software startups in Munich",
+      "url": "https://www.startupblink.com/top-startups/munich-de/software-data"
+    }
+  ],
+  "website": "https://www.idnow.io",
+  "checked": "2026-12-31",
+  "collected": true
+}

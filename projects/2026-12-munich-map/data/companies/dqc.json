@@ -1,0 +1,23 @@
+{
+  "id": "dqc",
+  "name": "DQC",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Checks whether survey answers come from real people.",
+  "score": 36,
+  "ratings": [
+    2,
+    1,
+    1,
+    4
+  ],
+  "sources": [
+    {
+      "title": "UnternehmerTUM Funding for Innovators, portfolio",
+      "url": "https://f4.fund/firms/unternehmertum-funding-for-innovators/portfolio"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

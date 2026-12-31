@@ -1,0 +1,41 @@
+{
+  "id": "arx-robotics",
+  "name": "ARX Robotics",
+  "sector": "defense",
+  "kit": "rover",
+  "depth": "light",
+  "hover": "Builds uncrewed ground vehicles that carry loads for armies.",
+  "district": "Oberding, by the airport",
+  "at": [
+    11.85,
+    48.32
+  ],
+  "founded": 2022,
+  "raised": 51,
+  "stage": "Series A",
+  "team": "251-1000",
+  "teamText": "201 to 500",
+  "score": 78,
+  "ratings": [
+    4,
+    4,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, company page",
+      "url": "https://www.getclera.com/companies/arx-robotics"
+    },
+    {
+      "title": "Munich Startup, defense news",
+      "url": "https://www.munich-startup.de/en/tag/defencetech/"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

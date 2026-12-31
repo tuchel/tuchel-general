@@ -1,0 +1,32 @@
+{
+  "id": "virtonomy",
+  "name": "Virtonomy",
+  "sector": "life",
+  "kit": "heart",
+  "depth": "light",
+  "hover": "Tests medical implants on virtual patients.",
+  "address": "Paul-Heyse-Straße 6, 80336 München",
+  "at": [
+    11.5557,
+    48.13836
+  ],
+  "score": 72,
+  "ratings": [
+    4,
+    3,
+    3,
+    4
+  ],
+  "sources": [
+    {
+      "title": "EU-Startups, biotechnology in Munich",
+      "url": "https://www.eu-startups.com/52-top-biotechnology-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "UnternehmerTUM Funding for Innovators, portfolio",
+      "url": "https://f4.fund/firms/unternehmertum-funding-for-innovators/portfolio"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

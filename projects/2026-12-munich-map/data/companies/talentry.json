@@ -1,0 +1,35 @@
+{
+  "id": "talentry",
+  "name": "Talentry",
+  "sector": "software",
+  "kit": "people",
+  "depth": "light",
+  "hover": "Finds new staff through the contacts of current employees.",
+  "address": "Lindwurmstraße 101, 80337 München",
+  "at": [
+    11.55655,
+    48.12836
+  ],
+  "founded": 2012,
+  "stage": "Series A",
+  "score": 32,
+  "ratings": [
+    1,
+    1,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    }
+  ],
+  "website": "https://www.talentry.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

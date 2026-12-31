@@ -91,5 +91,15 @@
   "founded": 2023,
   "raised": 411,
   "raisedYear": 2026,
-  "stage": "Series A"
+  "stage": "Series A",
+  "kit": "fusion",
+  "score": 100,
+  "ratings": [
+    5,
+    5,
+    5,
+    5
+  ],
+  "team": "51-250",
+  "teamText": "101 to 250"
 }

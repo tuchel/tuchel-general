@@ -1,0 +1,35 @@
+{
+  "id": "vida",
+  "name": "VIDA",
+  "sector": "climate",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Plans power grids in remote areas from satellite pictures.",
+  "address": "Franz-Joseph-Strasse 10, 80801 München",
+  "at": [
+    11.58244,
+    48.15786
+  ],
+  "founded": 2018,
+  "raised": 4.3,
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Failory, startups in Munich",
+      "url": "https://www.failory.com/startups/munich"
+    }
+  ],
+  "website": "https://www.vida.ag",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,29 @@
+{
+  "id": "42watt",
+  "name": "42watt",
+  "sector": "climate",
+  "kit": "house",
+  "depth": "light",
+  "hover": "Plans and installs heat pumps, solar panels and car chargers.",
+  "address": "Infanteriestraße 11, 80797 München",
+  "at": [
+    11.55447,
+    48.15885
+  ],
+  "score": 32,
+  "ratings": [
+    1,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.42watt.de"
+    }
+  ],
+  "website": "https://www.42watt.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

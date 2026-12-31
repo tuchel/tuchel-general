@@ -1,0 +1,30 @@
+{
+  "id": "seatti",
+  "name": "Seatti",
+  "sector": "software",
+  "kit": "office",
+  "depth": "light",
+  "hover": "Plans who comes to the office and where they sit.",
+  "address": "Enzianweg 30, 82335 Berg",
+  "approximate": true,
+  "at": [
+    11.35687,
+    47.95278
+  ],
+  "raised": 2.7,
+  "score": 38,
+  "ratings": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=2"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

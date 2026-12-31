@@ -1,0 +1,29 @@
+{
+  "id": "vidlab7",
+  "name": "VidLab7",
+  "sector": "software",
+  "kit": "chat",
+  "depth": "light",
+  "hover": "Makes AI videos and voices for sales teams.",
+  "address": "Rosental 7, 80331 München",
+  "at": [
+    11.57481,
+    48.13551
+  ],
+  "stage": "Seed",
+  "score": 38,
+  "ratings": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

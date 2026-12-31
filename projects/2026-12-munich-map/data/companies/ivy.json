@@ -1,0 +1,33 @@
+{
+  "id": "ivy",
+  "name": "Ivy",
+  "sector": "finance",
+  "kit": "coins",
+  "depth": "light",
+  "hover": "Connects online shops to instant bank payments around the world.",
+  "founded": 2021,
+  "raised": 28,
+  "score": 56,
+  "ratings": [
+    3,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, company page",
+      "url": "https://www.getclera.com/companies/ivy"
+    },
+    {
+      "title": "Failory, startups in Munich",
+      "url": "https://www.failory.com/startups/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,35 @@
+{
+  "id": "peak-quantum",
+  "name": "Peak Quantum",
+  "sector": "quantum",
+  "kit": "cryostat",
+  "depth": "light",
+  "hover": "Builds quantum chips with built-in protection against errors.",
+  "address": "Lichtenbergstraße 8, 85748 Garching",
+  "at": [
+    11.66452,
+    48.26865
+  ],
+  "founded": 2024,
+  "score": 86,
+  "ratings": [
+    5,
+    4,
+    3,
+    4
+  ],
+  "sources": [
+    {
+      "title": "Munich Quantum Valley, startups",
+      "url": "https://munich-quantum-valley.de/industry/entrepreneurship"
+    },
+    {
+      "title": "tech.eu, total funding",
+      "url": "https://tech.eu/2026/04/14/peak-quantum-reaches-eur5m-in-total-funding-for-quantum-chips/"
+    }
+  ],
+  "stage": "Pre-seed",
+  "raised": 5,
+  "checked": "2026-12-31",
+  "collected": true
+}

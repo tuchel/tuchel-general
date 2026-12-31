@@ -1,0 +1,29 @@
+{
+  "id": "deskbird",
+  "name": "deskbird",
+  "sector": "software",
+  "kit": "office",
+  "depth": "light",
+  "hover": "Books desks, rooms and parking spots in offices.",
+  "address": "Friedrichstraße 22, 80801 München",
+  "at": [
+    11.58048,
+    48.15928
+  ],
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.deskbird.com"
+    }
+  ],
+  "website": "https://www.deskbird.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

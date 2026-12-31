@@ -1,0 +1,29 @@
+{
+  "id": "gauss-fusion",
+  "name": "Gauss Fusion",
+  "sector": "fusion",
+  "kit": "fusion",
+  "depth": "light",
+  "hover": "Plans a fusion power plant built from twisted magnets, a stellarator.",
+  "address": "Parkring 29, 85748 Garching",
+  "at": [
+    11.63675,
+    48.25073
+  ],
+  "score": 80,
+  "ratings": [
+    5,
+    3,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.gauss-fusion.com"
+    }
+  ],
+  "website": "https://www.gauss-fusion.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

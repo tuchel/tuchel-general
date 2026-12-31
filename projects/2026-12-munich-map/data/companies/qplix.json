@@ -1,0 +1,34 @@
+{
+  "id": "qplix",
+  "name": "QPLIX",
+  "sector": "finance",
+  "kit": "coins",
+  "depth": "light",
+  "hover": "Manages the wealth of family offices and private banks.",
+  "address": "Nußbaumstr. 12, 80336 München",
+  "at": [
+    11.56354,
+    48.13337
+  ],
+  "raised": 26,
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.qplix.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,34 @@
+{
+  "id": "atolls",
+  "name": "Atolls",
+  "sector": "consumer",
+  "kit": "shop",
+  "depth": "light",
+  "hover": "Runs coupon and cashback websites in many countries.",
+  "address": "Radlkoferstraße 2, 81373 München",
+  "at": [
+    11.54374,
+    48.12648
+  ],
+  "raised": 69,
+  "stage": "Series B",
+  "score": 32,
+  "ratings": [
+    1,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,24 @@
+{
+  "id": "cognibit",
+  "name": "cogniBIT",
+  "sector": "mobility",
+  "kit": "car",
+  "depth": "light",
+  "hover": "Simulates how people behave in traffic to test self-driving cars.",
+  "founded": 2020,
+  "score": 66,
+  "ratings": [
+    4,
+    2,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

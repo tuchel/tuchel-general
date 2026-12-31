@@ -1,0 +1,35 @@
+{
+  "id": "sanvivo",
+  "name": "Sanvivo",
+  "sector": "life",
+  "kit": "shop",
+  "depth": "light",
+  "hover": "Lets local pharmacies sell medicine online.",
+  "raised": 0.5,
+  "stage": "Pre-seed",
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Y Combinator companies in Munich",
+      "url": "https://www.vcbacked.co/yc/location/munich"
+    },
+    {
+      "title": "Seedtable, health startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/health-tech-startups-munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=2"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

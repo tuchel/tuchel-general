@@ -19,5 +19,15 @@
       "url": "https://www.getclera.com/map/city/munich/all"
     }
   ],
-  "checked": "2026-12-30"
+  "checked": "2026-12-30",
+  "kit": "plant",
+  "score": 60,
+  "ratings": [
+    3,
+    2,
+    3,
+    5
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50"
 }

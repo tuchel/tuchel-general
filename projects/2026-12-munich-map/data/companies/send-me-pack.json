@@ -1,0 +1,30 @@
+{
+  "id": "send-me-pack",
+  "name": "Send Me Pack",
+  "sector": "consumer",
+  "kit": "parcel",
+  "depth": "light",
+  "hover": "Collects used shipping boxes so companies can use them again.",
+  "address": "Maximiliansplatz 12a, 80333 München",
+  "at": [
+    11.57386,
+    48.14245
+  ],
+  "stage": "Pre-seed",
+  "score": 42,
+  "ratings": [
+    2,
+    1,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "website": "https://www.sendmepack.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

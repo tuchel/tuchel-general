@@ -1,0 +1,35 @@
+{
+  "id": "comstruct",
+  "name": "comstruct",
+  "sector": "software",
+  "kit": "crane",
+  "depth": "light",
+  "hover": "Handles the ordering of building materials for construction firms.",
+  "address": "Agnes-Pockels-Bogen 1, 80992 München",
+  "at": [
+    11.53222,
+    48.17381
+  ],
+  "raised": 13.2,
+  "stage": "Series A",
+  "score": 46,
+  "ratings": [
+    2,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=2"
+    }
+  ],
+  "website": "https://comstruct.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

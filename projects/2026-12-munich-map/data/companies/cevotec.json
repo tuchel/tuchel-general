@@ -1,0 +1,34 @@
+{
+  "id": "cevotec",
+  "name": "Cevotec",
+  "sector": "robotics",
+  "kit": "arm",
+  "depth": "light",
+  "hover": "Places carbon fiber patches with robots to build light, strong parts.",
+  "address": "Biberger Str. 93, 82008 Unterhaching",
+  "at": [
+    11.621,
+    48.07363
+  ],
+  "founded": 2015,
+  "score": 74,
+  "ratings": [
+    4,
+    2,
+    4,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://cevotec.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

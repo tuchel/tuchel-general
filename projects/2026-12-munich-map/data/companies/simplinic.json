@@ -1,0 +1,29 @@
+{
+  "id": "simplinic",
+  "name": "simplinic",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Steers cleaning, supplies and logistics in hospitals.",
+  "address": "Schellingstraße 125, 80798 München",
+  "at": [
+    11.56412,
+    48.15349
+  ],
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.simplinic.com"
+    }
+  ],
+  "website": "https://simplinic.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

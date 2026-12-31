@@ -1,0 +1,38 @@
+{
+  "id": "fos4x",
+  "name": "fos4X",
+  "sector": "climate",
+  "kit": "turbine",
+  "depth": "light",
+  "hover": "Measures wind turbine blades with light in glass fiber.",
+  "address": "Thalkirchner Str. 210, 81371 München",
+  "at": [
+    11.54799,
+    48.11153
+  ],
+  "founded": 2010,
+  "score": 64,
+  "ratings": [
+    3,
+    2,
+    4,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Seedtable, hardware startups in Munich",
+      "url": "https://www.seedtable.com/hardware-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://fos4x.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

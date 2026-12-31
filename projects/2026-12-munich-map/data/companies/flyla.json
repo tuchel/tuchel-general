@@ -1,0 +1,34 @@
+{
+  "id": "flyla",
+  "name": "FLYLA",
+  "sector": "consumer",
+  "kit": "plane",
+  "depth": "light",
+  "hover": "Sells spare airline seats to students.",
+  "address": "Küchelbäckerstr. 3, 80331 München",
+  "at": [
+    11.57926,
+    48.13542
+  ],
+  "founded": 2018,
+  "score": 40,
+  "ratings": [
+    1,
+    1,
+    4,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.flyla.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

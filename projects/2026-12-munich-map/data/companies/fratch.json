@@ -1,0 +1,34 @@
+{
+  "id": "fratch",
+  "name": "FRATCH",
+  "sector": "software",
+  "kit": "people",
+  "depth": "light",
+  "hover": "Finds freelancers and interim managers with AI.",
+  "address": "Schönfeldstraße 17, 80539 München",
+  "at": [
+    11.58304,
+    48.14565
+  ],
+  "stage": "Pre-seed",
+  "score": 38,
+  "ratings": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=6"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://fratch.io",
+  "checked": "2026-12-31",
+  "collected": true
+}

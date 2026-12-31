@@ -1,0 +1,30 @@
+{
+  "id": "fides",
+  "name": "Fides",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Organizes board meetings and legal records.",
+  "address": "Luisenstraße 51, 80333 München",
+  "at": [
+    11.56621,
+    48.14984
+  ],
+  "stage": "Seed",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "website": "https://www.fides.technology",
+  "checked": "2026-12-31",
+  "collected": true
+}

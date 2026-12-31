@@ -1,0 +1,29 @@
+{
+  "id": "cedardb",
+  "name": "CedarDB",
+  "sector": "software",
+  "kit": "chip",
+  "depth": "light",
+  "hover": "Builds a very fast database that handles daily business and analysis at once.",
+  "address": "Seidlstr. 8, 80335 München",
+  "at": [
+    11.55713,
+    48.1432
+  ],
+  "raised": 4.7,
+  "score": 76,
+  "ratings": [
+    5,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=5"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

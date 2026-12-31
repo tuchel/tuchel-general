@@ -1,0 +1,33 @@
+{
+  "id": "pulmotree",
+  "name": "Pulmotree",
+  "sector": "life",
+  "kit": "lungs",
+  "depth": "light",
+  "hover": "Develops inhalers that carry medicine deep into the lungs.",
+  "address": "Steinheilstraße. 3A, 80333 München",
+  "at": [
+    11.56567,
+    48.14924
+  ],
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "EU-Startups, medical devices in Munich",
+      "url": "https://www.eu-startups.com/27-top-medical-device-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://pulmotree.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

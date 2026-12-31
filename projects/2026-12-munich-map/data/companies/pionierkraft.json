@@ -1,0 +1,35 @@
+{
+  "id": "pionierkraft",
+  "name": "Pionierkraft",
+  "sector": "climate",
+  "kit": "house",
+  "depth": "light",
+  "hover": "Lets neighbors share the solar power from one roof.",
+  "address": "Osterwaldstraße 10, 80805 München",
+  "at": [
+    11.59847,
+    48.16337
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 46,
+  "ratings": [
+    2,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "StartupBlink, energy startups in Munich",
+      "url": "https://www.startupblink.com/top-startups/munich-de/energy-environment"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://pionierkraft.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

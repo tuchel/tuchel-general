@@ -1,0 +1,29 @@
+{
+  "id": "libify",
+  "name": "Libify",
+  "sector": "life",
+  "kit": "watch",
+  "depth": "light",
+  "hover": "Makes emergency buttons and trackers for older people.",
+  "address": "Elsenheimerstraße 7, 80687 München",
+  "at": [
+    11.51918,
+    48.1401
+  ],
+  "score": 42,
+  "ratings": [
+    2,
+    1,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "website": "https://libify.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

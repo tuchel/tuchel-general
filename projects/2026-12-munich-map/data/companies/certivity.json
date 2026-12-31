@@ -1,0 +1,33 @@
+{
+  "id": "certivity",
+  "name": "Certivity",
+  "sector": "mobility",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Reads car regulations and turns them into checks for engineers.",
+  "address": "St.-Martin-Straße 59, 81669 München",
+  "at": [
+    11.6032,
+    48.12046
+  ],
+  "raised": 15.5,
+  "score": 46,
+  "ratings": [
+    2,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=2"
+    },
+    {
+      "title": "Seedtable, mobility startups in Munich",
+      "url": "https://www.seedtable.com/mobility-transportation-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

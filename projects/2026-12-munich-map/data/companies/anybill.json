@@ -1,0 +1,29 @@
+{
+  "id": "anybill",
+  "name": "anybill",
+  "sector": "finance",
+  "kit": "coins",
+  "depth": "light",
+  "hover": "Replaces paper receipts with digital ones.",
+  "address": "Türkenstraße 95, 80799 München",
+  "at": [
+    11.5779,
+    48.15353
+  ],
+  "raised": 4.4,
+  "score": 42,
+  "ratings": [
+    2,
+    1,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=3"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

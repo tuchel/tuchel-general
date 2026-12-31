@@ -1,0 +1,36 @@
+{
+  "id": "cleverciti",
+  "name": "Cleverciti",
+  "sector": "mobility",
+  "kit": "parking",
+  "depth": "light",
+  "hover": "Counts free parking spaces with sensors on lamp posts and roofs.",
+  "address": "Hofmannstrasse 54, 81379 München",
+  "at": [
+    11.5274,
+    48.09577
+  ],
+  "stage": "Series A",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Seedtable, hardware startups in Munich",
+      "url": "https://www.seedtable.com/hardware-startups-munich"
+    }
+  ],
+  "website": "https://www.cleverciti.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

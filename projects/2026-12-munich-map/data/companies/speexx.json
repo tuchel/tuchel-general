@@ -1,0 +1,28 @@
+{
+  "id": "speexx",
+  "name": "Speexx",
+  "sector": "software",
+  "kit": "book",
+  "depth": "light",
+  "hover": "Teaches languages online to company staff.",
+  "address": "Tumblingerstraße 32, 80337 München",
+  "at": [
+    11.55719,
+    48.1257
+  ],
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

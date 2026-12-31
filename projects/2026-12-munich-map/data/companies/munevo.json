@@ -1,0 +1,41 @@
+{
+  "id": "munevo",
+  "name": "Munevo",
+  "sector": "life",
+  "kit": "glasses",
+  "depth": "light",
+  "hover": "Steers electric wheelchairs with head movements through smart glasses.",
+  "address": "Agnes-Pockels-Bogen 1, 80992 München",
+  "at": [
+    11.53222,
+    48.17381
+  ],
+  "raised": 4.6,
+  "stage": "Seed",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 78,
+  "ratings": [
+    4,
+    3,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Seedtable, hardware startups in Munich",
+      "url": "https://www.seedtable.com/hardware-startups-munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=3"
+    }
+  ],
+  "website": "https://www.munevo.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

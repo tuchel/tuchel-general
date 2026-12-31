@@ -1,0 +1,40 @@
+{
+  "id": "software-defined-automation",
+  "name": "Software Defined Automation",
+  "sector": "software",
+  "kit": "factory",
+  "depth": "light",
+  "hover": "Manages the code inside factory control computers from the cloud.",
+  "address": "Lichtenbergstraße 8, 85748 Garching",
+  "at": [
+    11.66452,
+    48.26865
+  ],
+  "raised": 9.2,
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 52,
+  "ratings": [
+    3,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, mobility startups in Munich",
+      "url": "https://www.seedtable.com/mobility-transportation-startups-munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.softwaredefinedautomation.io",
+  "checked": "2026-12-31",
+  "collected": true
+}

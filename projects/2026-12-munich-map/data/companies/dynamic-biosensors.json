@@ -1,0 +1,38 @@
+{
+  "id": "dynamic-biosensors",
+  "name": "Dynamic Biosensors",
+  "sector": "life",
+  "kit": "dna",
+  "depth": "light",
+  "hover": "Measures how molecules stick together, using moving DNA strands.",
+  "address": "Lochhamer Straße 15, 82152 Planegg",
+  "at": [
+    11.45184,
+    48.11086
+  ],
+  "founded": 2012,
+  "score": 70,
+  "ratings": [
+    4,
+    2,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "EU-Startups, biotechnology in Munich",
+      "url": "https://www.eu-startups.com/52-top-biotechnology-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.dynamicbiosensors.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

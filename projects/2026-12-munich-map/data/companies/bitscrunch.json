@@ -1,0 +1,30 @@
+{
+  "id": "bitscrunch",
+  "name": "bitsCrunch",
+  "sector": "finance",
+  "kit": "coins",
+  "depth": "light",
+  "hover": "Analyzes blockchain transactions and flags fraud.",
+  "founded": 2021,
+  "raised": 9.8,
+  "stage": "Series A",
+  "score": 52,
+  "ratings": [
+    3,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Failory, startups in Munich",
+      "url": "https://www.failory.com/startups/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=5"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

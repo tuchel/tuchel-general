@@ -1,0 +1,34 @@
+{
+  "id": "path-medical",
+  "name": "PATH medical",
+  "sector": "life",
+  "kit": "headphones",
+  "depth": "light",
+  "hover": "Makes hearing tests, also for newborn babies.",
+  "address": "Landsberger Straße 65, 82110 Germering",
+  "at": [
+    11.35899,
+    48.12832
+  ],
+  "founded": 2007,
+  "score": 50,
+  "ratings": [
+    2,
+    2,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.pathme.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

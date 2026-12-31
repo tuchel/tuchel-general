@@ -1,0 +1,34 @@
+{
+  "id": "jacobian",
+  "name": "Jacobian",
+  "sector": "life",
+  "kit": "scan",
+  "depth": "light",
+  "hover": "Writes radiology reports from a doctor's speech and findings.",
+  "address": "Erika-Mann-Str. 69, 80636 München",
+  "at": [
+    11.53575,
+    48.1435
+  ],
+  "raised": 60,
+  "stage": "Series B",
+  "score": 56,
+  "ratings": [
+    3,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

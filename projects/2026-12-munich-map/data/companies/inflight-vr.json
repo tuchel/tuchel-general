@@ -1,0 +1,23 @@
+{
+  "id": "inflight-vr",
+  "name": "Inflight VR",
+  "sector": "space",
+  "kit": "headset",
+  "depth": "light",
+  "hover": "Shows virtual reality to airline passengers.",
+  "score": 46,
+  "ratings": [
+    2,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of tech companies in Munich",
+      "url": "https://www.github.com/rmellojunior/tech_companies_munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

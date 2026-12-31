@@ -1,0 +1,38 @@
+{
+  "id": "cobrainer",
+  "name": "Cobrainer",
+  "sector": "software",
+  "kit": "people",
+  "depth": "light",
+  "hover": "Maps the skills inside a company.",
+  "address": "Lothstr. 5, 80335 München",
+  "at": [
+    11.54831,
+    48.15068
+  ],
+  "founded": 2013,
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    },
+    {
+      "title": "List of tech companies in Munich",
+      "url": "https://www.github.com/rmellojunior/tech_companies_munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://cobrainer.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

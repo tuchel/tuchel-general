@@ -1,0 +1,28 @@
+{
+  "id": "qkera",
+  "name": "Qkera",
+  "sector": "climate",
+  "kit": "battery",
+  "depth": "light",
+  "hover": "Makes thin ceramic layers for safer, stronger batteries.",
+  "address": "Lichtenbergstraße 4, 85748 Garching",
+  "at": [
+    11.6697,
+    48.26881
+  ],
+  "score": 78,
+  "ratings": [
+    5,
+    3,
+    2,
+    4
+  ],
+  "sources": [
+    {
+      "title": "UnternehmerTUM Funding for Innovators, portfolio",
+      "url": "https://f4.fund/firms/unternehmertum-funding-for-innovators/portfolio"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

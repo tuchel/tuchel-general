@@ -1,0 +1,38 @@
+{
+  "id": "ortivity",
+  "name": "Ortivity",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Links orthopedic practices and surgery centers.",
+  "address": "Zielstattstraße 36, 81379 München",
+  "at": [
+    11.52763,
+    48.10336
+  ],
+  "founded": 2022,
+  "raised": 184,
+  "stage": "Private equity",
+  "team": "1000+",
+  "teamText": "Over 1,000",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Failory, startups in Munich",
+      "url": "https://www.failory.com/startups/munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.ortivity.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

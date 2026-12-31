@@ -1,0 +1,32 @@
+{
+  "id": "xl-protein",
+  "name": "XL-protein",
+  "sector": "life",
+  "kit": "dna",
+  "depth": "light",
+  "hover": "Makes protein medicines last longer in the body.",
+  "address": "Am Klopferspitz 19, 82152 Planegg",
+  "at": [
+    11.45981,
+    48.10767
+  ],
+  "score": 66,
+  "ratings": [
+    4,
+    2,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "IZB Martinsried, startups",
+      "url": "https://www.izb-online.de/en/hotspot-for-life-sciences/start-ups-at-izb/"
+    },
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

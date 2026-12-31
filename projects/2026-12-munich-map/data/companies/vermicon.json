@@ -1,0 +1,33 @@
+{
+  "id": "vermicon",
+  "name": "vermicon",
+  "sector": "life",
+  "kit": "microscope",
+  "depth": "light",
+  "hover": "Identifies bacteria with glowing gene probes.",
+  "address": "Zeppelinstraße 3, 85399 Hallbergmoos",
+  "at": [
+    11.73694,
+    48.33032
+  ],
+  "score": 52,
+  "ratings": [
+    3,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "EU-Startups, biotechnology in Munich",
+      "url": "https://www.eu-startups.com/52-top-biotechnology-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.vermicon.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

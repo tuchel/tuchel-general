@@ -1,0 +1,28 @@
+{
+  "id": "summ-ai",
+  "name": "SUMM AI",
+  "sector": "software",
+  "kit": "chat",
+  "depth": "light",
+  "hover": "Translates complicated German into easy language.",
+  "address": "Gotzinger Straße 8, 81371 München",
+  "at": [
+    11.55006,
+    48.12129
+  ],
+  "score": 64,
+  "ratings": [
+    3,
+    2,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

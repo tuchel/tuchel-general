@@ -1,0 +1,25 @@
+{
+  "id": "hellsicht",
+  "name": "hellsicht",
+  "sector": "defense",
+  "kit": "sensor",
+  "depth": "light",
+  "hover": "Develops AI for defense and security.",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 56,
+  "ratings": [
+    3,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, AI startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/ai-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

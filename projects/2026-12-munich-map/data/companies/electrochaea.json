@@ -1,0 +1,30 @@
+{
+  "id": "electrochaea",
+  "name": "Electrochaea",
+  "sector": "climate",
+  "kit": "plant",
+  "depth": "light",
+  "hover": "Uses ancient microbes to turn power and CO2 into natural gas.",
+  "address": "Semmelweisstrasse 3, 82152 Planegg",
+  "at": [
+    11.43229,
+    48.11089
+  ],
+  "stage": "Seed",
+  "score": 88,
+  "ratings": [
+    5,
+    3,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "website": "https://www.electrochaea.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

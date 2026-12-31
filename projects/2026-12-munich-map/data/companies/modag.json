@@ -1,0 +1,33 @@
+{
+  "id": "modag",
+  "name": "Modag",
+  "sector": "life",
+  "kit": "pill",
+  "depth": "light",
+  "hover": "Develops medicines against the protein clumps in Parkinson's disease.",
+  "address": "Am Klopferspitz 19, 82152 Planegg",
+  "at": [
+    11.45981,
+    48.10767
+  ],
+  "founded": 2013,
+  "score": 70,
+  "ratings": [
+    4,
+    2,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "IZB Martinsried, startups",
+      "url": "https://www.izb-online.de/en/hotspot-for-life-sciences/start-ups-at-izb/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

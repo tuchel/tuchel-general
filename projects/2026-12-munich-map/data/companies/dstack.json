@@ -1,0 +1,23 @@
+{
+  "id": "dstack",
+  "name": "dstack",
+  "sector": "software",
+  "kit": "chip",
+  "depth": "light",
+  "hover": "Runs AI jobs on any cloud with open-source software.",
+  "score": 52,
+  "ratings": [
+    3,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,35 @@
+{
+  "id": "envoria",
+  "name": "Envoria",
+  "sector": "climate",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Prepares sustainability reports for companies.",
+  "address": "Ridlerstraße 57, 80339 München",
+  "at": [
+    11.53155,
+    48.13439
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, data startups in Munich",
+      "url": "https://www.seedtable.com/business-intelligence-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://envoria.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

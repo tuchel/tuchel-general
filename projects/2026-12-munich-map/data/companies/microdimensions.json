@@ -1,0 +1,34 @@
+{
+  "id": "microdimensions",
+  "name": "microDimensions",
+  "sector": "life",
+  "kit": "microscope",
+  "depth": "light",
+  "hover": "Turns tissue slides into 3D pictures.",
+  "address": "Rupert-Mayer-Straße 44, 81379 München",
+  "at": [
+    11.53699,
+    48.09648
+  ],
+  "founded": 2011,
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.micro-dimensions.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

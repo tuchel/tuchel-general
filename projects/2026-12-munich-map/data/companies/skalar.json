@@ -1,0 +1,33 @@
+{
+  "id": "skalar",
+  "name": "Skalar",
+  "sector": "finance",
+  "kit": "coins",
+  "depth": "light",
+  "hover": "Runs an accounting firm on its own automation software.",
+  "address": "Seidlstr. 5, 80335 München",
+  "at": [
+    11.5564,
+    48.14323
+  ],
+  "stage": "Seed",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=5"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

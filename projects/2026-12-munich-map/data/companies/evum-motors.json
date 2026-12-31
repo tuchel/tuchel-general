@@ -1,0 +1,36 @@
+{
+  "id": "evum-motors",
+  "name": "Evum Motors",
+  "sector": "mobility",
+  "kit": "truck",
+  "depth": "light",
+  "hover": "Builds an electric utility truck first designed for Africa.",
+  "address": "Joseph-Dollinger-Bogen 26, 80807 München",
+  "at": [
+    11.60526,
+    48.18504
+  ],
+  "founded": 2017,
+  "stage": "Series B",
+  "team": "51-250",
+  "teamText": "101 to 250",
+  "score": 68,
+  "ratings": [
+    3,
+    2,
+    5,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Seedtable, mobility startups in Munich",
+      "url": "https://www.seedtable.com/mobility-transportation-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

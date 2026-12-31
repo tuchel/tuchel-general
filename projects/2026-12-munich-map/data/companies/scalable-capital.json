@@ -1,0 +1,37 @@
+{
+  "id": "scalable-capital",
+  "name": "Scalable Capital",
+  "sector": "finance",
+  "kit": "coins",
+  "depth": "light",
+  "hover": "Lets people invest in stocks and funds from their phone, with a bank license.",
+  "address": "Seitzstraße 8e, 80538 München",
+  "at": [
+    11.58498,
+    48.14069
+  ],
+  "founded": 2014,
+  "stage": "Series E",
+  "team": "251-1000",
+  "teamText": "501 to 1,000",
+  "score": 62,
+  "ratings": [
+    2,
+    5,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Failory, startups in Munich",
+      "url": "https://www.failory.com/startups/munich"
+    }
+  ],
+  "website": "https://www.scalable.capital",
+  "checked": "2026-12-31",
+  "collected": true
+}

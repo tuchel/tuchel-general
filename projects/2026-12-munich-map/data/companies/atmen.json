@@ -1,0 +1,44 @@
+{
+  "id": "atmen",
+  "name": "Atmen",
+  "sector": "climate",
+  "kit": "plant",
+  "depth": "light",
+  "hover": "Proves that hydrogen and green fuels really are green.",
+  "address": "Oskar-von-Miller-Ring 20, 80333 München",
+  "at": [
+    11.57587,
+    48.14511
+  ],
+  "raised": 6.5,
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 48,
+  "ratings": [
+    2,
+    3,
+    2,
+    4
+  ],
+  "sources": [
+    {
+      "title": "StartupBlink, energy startups in Munich",
+      "url": "https://www.startupblink.com/top-startups/munich-de/energy-environment"
+    },
+    {
+      "title": "UnternehmerTUM Funding for Innovators, portfolio",
+      "url": "https://f4.fund/firms/unternehmertum-funding-for-innovators/portfolio"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=5"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.atmen.co",
+  "checked": "2026-12-31",
+  "collected": true
+}

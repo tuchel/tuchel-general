@@ -1,0 +1,33 @@
+{
+  "id": "laralab",
+  "name": "LARALAB",
+  "sector": "life",
+  "kit": "heart",
+  "depth": "light",
+  "hover": "Plans heart valve procedures on a 3D model of the patient's heart.",
+  "address": "Herzog-Heinrich-Straße 13, 80336 München",
+  "at": [
+    11.55622,
+    48.1331
+  ],
+  "score": 74,
+  "ratings": [
+    4,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.laralab.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,40 @@
+{
+  "id": "imevax",
+  "name": "ImevaX",
+  "sector": "life",
+  "kit": "pill",
+  "depth": "light",
+  "hover": "Works on vaccines against a stomach bacterium.",
+  "address": "Grillparzerstraße 18, 81675 München",
+  "at": [
+    11.61114,
+    48.13493
+  ],
+  "founded": 2014,
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 52,
+  "ratings": [
+    3,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, health startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/health-tech-startups-munich"
+    },
+    {
+      "title": "EU-Startups, biotechnology in Munich",
+      "url": "https://www.eu-startups.com/52-top-biotechnology-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.imevax.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

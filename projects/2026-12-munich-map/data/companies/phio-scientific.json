@@ -1,0 +1,24 @@
+{
+  "id": "phio-scientific",
+  "name": "Phio Scientific",
+  "sector": "life",
+  "kit": "microscope",
+  "depth": "light",
+  "hover": "Films living cells inside the incubator.",
+  "founded": 2020,
+  "score": 60,
+  "ratings": [
+    3,
+    2,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

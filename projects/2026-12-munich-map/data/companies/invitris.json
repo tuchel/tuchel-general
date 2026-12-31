@@ -1,0 +1,40 @@
+{
+  "id": "invitris",
+  "name": "Invitris",
+  "sector": "life",
+  "kit": "dna",
+  "depth": "light",
+  "hover": "Makes proteins and bacteria-killing viruses without living cells.",
+  "address": "Am Klopferspitz 19, 82152 Planegg",
+  "at": [
+    11.45981,
+    48.10767
+  ],
+  "raised": 0.3,
+  "stage": "Pre-seed",
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "score": 70,
+  "ratings": [
+    4,
+    2,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Y Combinator companies in Munich",
+      "url": "https://www.vcbacked.co/yc/location/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=2"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

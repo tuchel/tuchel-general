@@ -1,0 +1,39 @@
+{
+  "id": "arculus",
+  "name": "arculus",
+  "sector": "robotics",
+  "kit": "rover",
+  "depth": "light",
+  "hover": "Replaces the assembly line with robots that carry parts between stations.",
+  "address": "Balanstraße 73, 81541 München",
+  "at": [
+    11.60353,
+    48.11828
+  ],
+  "team": "51-250",
+  "teamText": "101 to 250",
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, AI startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/ai-startups-munich"
+    },
+    {
+      "title": "Seedtable, deep technology startups in Munich",
+      "url": "https://www.seedtable.com/deep-tech-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.arculus.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

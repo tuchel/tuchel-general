@@ -18,7 +18,23 @@
     {
       "title": "Munich ecosystem overview",
       "url": "https://www.scalablepod.it/en/ecosystem/munich/"
+    },
+    {
+      "title": "The Next Web, pre-seed round",
+      "url": "https://thenextweb.com/news/telura-exits-stealth-with-e4m"
     }
   ],
-  "checked": "2026-12-30"
+  "checked": "2026-12-30",
+  "kit": "drill",
+  "score": 88,
+  "ratings": [
+    5,
+    3,
+    5,
+    3
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "stage": "Pre-seed",
+  "raised": 4
 }

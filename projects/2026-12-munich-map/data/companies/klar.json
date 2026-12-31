@@ -1,0 +1,34 @@
+{
+  "id": "klar",
+  "name": "Klar",
+  "sector": "software",
+  "kit": "shop",
+  "depth": "light",
+  "hover": "Shows online shops which products and ads make money.",
+  "address": "Waltherstraße 23, 80337 München",
+  "at": [
+    11.56005,
+    48.12877
+  ],
+  "raised": 2.0,
+  "score": 38,
+  "ratings": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=5"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.getklar.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

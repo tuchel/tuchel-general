@@ -1,0 +1,33 @@
+{
+  "id": "robominds",
+  "name": "robominds",
+  "sector": "robotics",
+  "kit": "arm",
+  "depth": "light",
+  "hover": "Gives robot arms the ability to pick up things they have never seen.",
+  "address": "Moosacher Straße 42, 80809 München",
+  "at": [
+    11.55379,
+    48.18716
+  ],
+  "score": 70,
+  "ratings": [
+    4,
+    3,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.robominds.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

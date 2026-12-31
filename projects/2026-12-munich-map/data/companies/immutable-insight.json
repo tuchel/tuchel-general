@@ -1,0 +1,25 @@
+{
+  "id": "immutable-insight",
+  "name": "Immutable Insight",
+  "sector": "finance",
+  "kit": "coins",
+  "depth": "light",
+  "hover": "Analyzes payments on blockchains.",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, finance startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/fintech-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

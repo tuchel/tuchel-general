@@ -1,0 +1,29 @@
+{
+  "id": "polarstern",
+  "name": "Polarstern",
+  "sector": "climate",
+  "kit": "turbine",
+  "depth": "light",
+  "hover": "Supplies green power and gas to homes.",
+  "address": "Lindwurmstraße 88, 80337 München",
+  "at": [
+    11.54883,
+    48.12492
+  ],
+  "founded": 2011,
+  "score": 46,
+  "ratings": [
+    2,
+    1,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

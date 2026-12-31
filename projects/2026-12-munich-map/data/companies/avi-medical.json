@@ -1,0 +1,45 @@
+{
+  "id": "avi-medical",
+  "name": "Avi Medical",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Runs doctors' practices with its own app for bookings and records.",
+  "address": "Luisenstr. 1, 80333 München",
+  "at": [
+    11.5609,
+    48.14167
+  ],
+  "founded": 2020,
+  "raised": 88,
+  "stage": "Series B",
+  "team": "251-1000",
+  "teamText": "251 to 500",
+  "score": 50,
+  "ratings": [
+    2,
+    3,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, company page",
+      "url": "https://www.getclera.com/companies/avi-medical"
+    },
+    {
+      "title": "Failory, startups in Munich",
+      "url": "https://www.failory.com/startups/munich"
+    },
+    {
+      "title": "StartupBlink, health startups in Munich",
+      "url": "https://www.startupblink.com/top-startups/munich-de/healthtech"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

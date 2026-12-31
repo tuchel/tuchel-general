@@ -1,0 +1,29 @@
+{
+  "id": "preomics",
+  "name": "PreOmics",
+  "sector": "life",
+  "kit": "lab",
+  "depth": "light",
+  "hover": "Makes kits that prepare samples for protein analysis.",
+  "address": "Am Klopferspitz 19, 82152 Planegg",
+  "at": [
+    11.45981,
+    48.10767
+  ],
+  "score": 54,
+  "ratings": [
+    3,
+    2,
+    2,
+    4
+  ],
+  "sources": [
+    {
+      "title": "IZB Martinsried, startups",
+      "url": "https://www.izb-online.de/en/hotspot-for-life-sciences/start-ups-at-izb/"
+    }
+  ],
+  "website": "https://www.preomics.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

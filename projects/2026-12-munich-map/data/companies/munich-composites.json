@@ -1,0 +1,34 @@
+{
+  "id": "munich-composites",
+  "name": "Munich Composites",
+  "sector": "mobility",
+  "kit": "bike",
+  "depth": "light",
+  "hover": "Makes light hollow parts from braided carbon fiber.",
+  "address": "Innstr. 8, 85640 Putzbrunn",
+  "at": [
+    11.69167,
+    48.08006
+  ],
+  "founded": 2011,
+  "score": 60,
+  "ratings": [
+    3,
+    2,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.munich-composites.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

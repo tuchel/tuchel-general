@@ -1,0 +1,33 @@
+{
+  "id": "snke-os",
+  "name": "Snke OS",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Builds the software base for connected operating rooms.",
+  "address": "Weihenstephaner Str. 28, 81673 München",
+  "at": [
+    11.62375,
+    48.13072
+  ],
+  "score": 56,
+  "ratings": [
+    3,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.snke.com/"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=6"
+    }
+  ],
+  "website": "https://www.snkeos.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

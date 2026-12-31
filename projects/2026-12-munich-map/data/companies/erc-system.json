@@ -1,0 +1,40 @@
+{
+  "id": "erc-system",
+  "name": "ERC System",
+  "sector": "space",
+  "kit": "vtol",
+  "depth": "light",
+  "hover": "Builds hybrid-electric aircraft that take off vertically to carry patients.",
+  "address": "Einsteinstraße 32, 85521 Ottobrunn",
+  "at": [
+    11.66222,
+    48.05114
+  ],
+  "founded": 2020,
+  "stage": "Series A",
+  "team": "51-250",
+  "teamText": "51 to 200",
+  "score": 88,
+  "ratings": [
+    5,
+    3,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, company page",
+      "url": "https://www.getclera.com/companies/erc-system"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=6"
+    },
+    {
+      "title": "German lobby register, address",
+      "url": "https://www.lobbyregister.bundestag.de/suche/R008113"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

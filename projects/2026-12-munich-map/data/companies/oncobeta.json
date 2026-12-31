@@ -1,0 +1,29 @@
+{
+  "id": "oncobeta",
+  "name": "OncoBeta",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Treats skin cancer with a radioactive paste instead of surgery.",
+  "address": "Am Klopferspitz 19, 82152 Planegg",
+  "at": [
+    11.45981,
+    48.10767
+  ],
+  "score": 68,
+  "ratings": [
+    4,
+    2,
+    3,
+    4
+  ],
+  "sources": [
+    {
+      "title": "IZB Martinsried, startups",
+      "url": "https://www.izb-online.de/en/hotspot-for-life-sciences/start-ups-at-izb/"
+    }
+  ],
+  "website": "https://www.oncobeta.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

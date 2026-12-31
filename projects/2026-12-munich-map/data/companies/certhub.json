@@ -1,0 +1,38 @@
+{
+  "id": "certhub",
+  "name": "CertHub",
+  "sector": "life",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Automates the safety paperwork that medical devices need before sale.",
+  "address": "Lazarettstraße 4, 80636 München",
+  "at": [
+    11.54519,
+    48.15087
+  ],
+  "founded": 2023,
+  "raised": 6.2,
+  "score": 48,
+  "ratings": [
+    2,
+    3,
+    2,
+    4
+  ],
+  "sources": [
+    {
+      "title": "Clera, company page",
+      "url": "https://www.getclera.com/companies/certhub"
+    },
+    {
+      "title": "UnternehmerTUM Funding for Innovators, portfolio",
+      "url": "https://f4.fund/firms/unternehmertum-funding-for-innovators/portfolio"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

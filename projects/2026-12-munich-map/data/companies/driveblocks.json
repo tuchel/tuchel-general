@@ -1,0 +1,35 @@
+{
+  "id": "driveblocks",
+  "name": "driveblocks",
+  "sector": "mobility",
+  "kit": "truck",
+  "depth": "light",
+  "hover": "Writes the software that drives trucks and heavy vehicles by themselves.",
+  "address": "Berg-am-Laim Str. 111, 81673 München",
+  "at": [
+    11.62508,
+    48.12964
+  ],
+  "raised": 6.4,
+  "stage": "Seed",
+  "score": 78,
+  "ratings": [
+    4,
+    4,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=5"
+    }
+  ],
+  "website": "https://driveblocks.ai",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,44 @@
+{
+  "id": "ebenbuild",
+  "name": "Ebenbuild",
+  "sector": "life",
+  "kit": "lungs",
+  "depth": "light",
+  "hover": "Builds digital twins of a patient's lungs to improve ventilation.",
+  "address": "Holzstraße 28, 80469 München",
+  "at": [
+    11.56786,
+    48.12901
+  ],
+  "founded": 2019,
+  "raised": 2.6,
+  "score": 88,
+  "ratings": [
+    5,
+    3,
+    4,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=5"
+    },
+    {
+      "title": "Munich Startup, seed round",
+      "url": "https://www.munich-startup.de/en/81244/ebenbuild-secures-25-million-euro-seed-financing/"
+    }
+  ],
+  "website": "https://www.ebenbuild.com",
+  "stage": "Seed",
+  "checked": "2026-12-31",
+  "collected": true
+}

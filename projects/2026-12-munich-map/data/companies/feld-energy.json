@@ -1,0 +1,42 @@
+{
+  "id": "feld-energy",
+  "name": "feld.energy",
+  "sector": "climate",
+  "kit": "field",
+  "depth": "light",
+  "hover": "Builds solar panels over farmland that stays in use for crops and animals.",
+  "address": "Karl-Theodor-Straße 14, 82343 Pöcking",
+  "at": [
+    11.31245,
+    47.95875
+  ],
+  "founded": 2023,
+  "raised": 12.6,
+  "stage": "Pre-seed",
+  "team": "51-250",
+  "teamText": "51 to 100",
+  "score": 64,
+  "ratings": [
+    3,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, company page",
+      "url": "https://www.getclera.com/companies/feld-energy"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.feld.energy",
+  "checked": "2026-12-31",
+  "collected": true
+}

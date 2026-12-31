@@ -1,0 +1,34 @@
+{
+  "id": "ithera-medical",
+  "name": "iThera Medical",
+  "sector": "life",
+  "kit": "scan",
+  "depth": "light",
+  "hover": "Makes light audible to look inside the body without radiation.",
+  "address": "Zielstattstraße 13, 81379 München",
+  "at": [
+    11.53394,
+    48.10198
+  ],
+  "founded": 2010,
+  "score": 88,
+  "ratings": [
+    5,
+    3,
+    4,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.ithera-medical.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

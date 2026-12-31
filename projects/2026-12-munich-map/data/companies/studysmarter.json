@@ -1,0 +1,40 @@
+{
+  "id": "studysmarter",
+  "name": "StudySmarter",
+  "sector": "consumer",
+  "kit": "book",
+  "depth": "light",
+  "hover": "Helps students learn with flashcards and AI.",
+  "founded": 2017,
+  "raised": 31,
+  "team": "51-250",
+  "teamText": "101 to 250",
+  "score": 54,
+  "ratings": [
+    2,
+    2,
+    4,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "StartupBlink, software startups in Munich",
+      "url": "https://www.startupblink.com/top-startups/munich-de/software-data"
+    },
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.studysmarter.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

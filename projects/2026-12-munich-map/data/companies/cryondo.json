@@ -1,0 +1,33 @@
+{
+  "id": "cryondo",
+  "name": "Cryondo",
+  "sector": "life",
+  "kit": "cryostat",
+  "depth": "light",
+  "hover": "Stores and ships frozen biological samples.",
+  "address": "Am Klopferspitz 19, 82152 Planegg",
+  "at": [
+    11.45981,
+    48.10767
+  ],
+  "score": 40,
+  "ratings": [
+    2,
+    1,
+    2,
+    4
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.cryondo.de"
+    },
+    {
+      "title": "IZB Martinsried, startups",
+      "url": "https://www.izb-online.de/en/hotspot-for-life-sciences/start-ups-at-izb/"
+    }
+  ],
+  "website": "https://www.cryondo.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

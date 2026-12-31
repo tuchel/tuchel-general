@@ -1,0 +1,29 @@
+{
+  "id": "qutools",
+  "name": "qutools",
+  "sector": "quantum",
+  "kit": "laser",
+  "depth": "light",
+  "hover": "Makes kits that show quantum physics on a tabletop.",
+  "address": "Kistlerhofstraße 70, 81379 München",
+  "at": [
+    11.52512,
+    48.09541
+  ],
+  "founded": 2004,
+  "score": 78,
+  "ratings": [
+    4,
+    3,
+    4,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

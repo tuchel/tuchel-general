@@ -1,0 +1,24 @@
+{
+  "id": "roding-automobile",
+  "name": "Roding Automobile",
+  "sector": "mobility",
+  "kit": "car",
+  "depth": "light",
+  "hover": "Builds light sports cars and electric vehicles in small numbers.",
+  "founded": 2008,
+  "score": 68,
+  "ratings": [
+    3,
+    2,
+    5,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

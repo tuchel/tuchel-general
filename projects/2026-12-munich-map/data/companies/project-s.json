@@ -1,0 +1,23 @@
+{
+  "id": "project-s",
+  "name": "Project-S",
+  "sector": "space",
+  "kit": "sensor",
+  "depth": "light",
+  "hover": "Plans radar in orbit that finds pieces of space debris.",
+  "score": 70,
+  "ratings": [
+    4,
+    3,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, space news",
+      "url": "https://www.munich-startup.de/en/tag/spacetech/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,30 @@
+{
+  "id": "motionscloud",
+  "name": "MotionsCloud",
+  "sector": "finance",
+  "kit": "car",
+  "depth": "light",
+  "hover": "Assesses damage to cars and homes from photos for insurers.",
+  "raised": 1.8,
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, finance startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/fintech-startups-munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=5"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,33 @@
+{
+  "id": "givve",
+  "name": "givve",
+  "sector": "finance",
+  "kit": "coins",
+  "depth": "light",
+  "hover": "Gives employees a payment card for tax-free extras.",
+  "address": "Ainmillerstraße 11, 80801 München",
+  "at": [
+    11.58226,
+    48.15846
+  ],
+  "score": 32,
+  "ratings": [
+    1,
+    1,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of tech companies in Munich",
+      "url": "https://www.github.com/rmellojunior/tech_companies_munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.givve.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,23 @@
+{
+  "id": "qmunicate",
+  "name": "QMunicate",
+  "sector": "quantum",
+  "kit": "laser",
+  "depth": "light",
+  "hover": "Links quantum computers into networks.",
+  "score": 82,
+  "ratings": [
+    5,
+    3,
+    3,
+    4
+  ],
+  "sources": [
+    {
+      "title": "Munich Quantum Valley, startups",
+      "url": "https://munich-quantum-valley.de/industry/entrepreneurship"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

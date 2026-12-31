@@ -1,0 +1,39 @@
+{
+  "id": "isarna-therapeutics",
+  "name": "Isarna Therapeutics",
+  "sector": "life",
+  "kit": "eye",
+  "depth": "light",
+  "hover": "Develops medicines for diseases of the retina.",
+  "address": "Leopoldstraße 256, 80807 München",
+  "at": [
+    11.58601,
+    48.18409
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 62,
+  "ratings": [
+    4,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "EU-Startups, biotechnology in Munich",
+      "url": "https://www.eu-startups.com/52-top-biotechnology-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Seedtable, health startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/health-tech-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.isarna-therapeutics.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

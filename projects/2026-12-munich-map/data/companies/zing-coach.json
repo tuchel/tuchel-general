@@ -1,0 +1,26 @@
+{
+  "id": "zing-coach",
+  "name": "Zing Coach",
+  "sector": "life",
+  "kit": "gym",
+  "depth": "light",
+  "hover": "Plans workouts with AI.",
+  "stage": "Series A",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 32,
+  "ratings": [
+    1,
+    1,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, AI startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/ai-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

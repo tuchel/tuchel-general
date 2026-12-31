@@ -1,0 +1,34 @@
+{
+  "id": "aqarios",
+  "name": "Aqarios",
+  "sector": "quantum",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Writes software that solves planning problems on quantum computers.",
+  "address": "Prinzregentenstraße 120, 81677 München",
+  "at": [
+    11.61509,
+    48.13783
+  ],
+  "founded": 2021,
+  "score": 70,
+  "ratings": [
+    4,
+    3,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://aqarios.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

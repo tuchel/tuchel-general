@@ -1,0 +1,46 @@
+{
+  "id": "voltstorage",
+  "name": "VoltStorage",
+  "sector": "climate",
+  "kit": "battery",
+  "depth": "light",
+  "hover": "Develops batteries that store energy in liquid tanks.",
+  "address": "Detmoldstr. 26-28, 80935 München",
+  "at": [
+    11.55998,
+    48.19421
+  ],
+  "founded": 2016,
+  "raised": 63,
+  "stage": "Debt financing",
+  "team": "51-250",
+  "teamText": "51 to 100",
+  "score": 66,
+  "ratings": [
+    4,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Failory, startups in Munich",
+      "url": "https://www.failory.com/startups/munich"
+    },
+    {
+      "title": "Seedtable, hardware startups in Munich",
+      "url": "https://www.seedtable.com/hardware-startups-munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://voltstorage.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

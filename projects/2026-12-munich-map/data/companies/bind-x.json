@@ -1,0 +1,36 @@
+{
+  "id": "bind-x",
+  "name": "Bind-X",
+  "sector": "climate",
+  "kit": "field",
+  "depth": "light",
+  "hover": "Binds dust on roads and mines with bacteria that form stone.",
+  "address": "Am Klopferspitz 19, 82152 Planegg",
+  "at": [
+    11.45981,
+    48.10767
+  ],
+  "stage": "Series B",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 80,
+  "ratings": [
+    4,
+    3,
+    5,
+    4
+  ],
+  "sources": [
+    {
+      "title": "IZB Martinsried, startups",
+      "url": "https://www.izb-online.de/en/hotspot-for-life-sciences/start-ups-at-izb/"
+    },
+    {
+      "title": "Seedtable, deep technology startups in Munich",
+      "url": "https://www.seedtable.com/deep-tech-startups-munich"
+    }
+  ],
+  "website": "https://www.bind-x.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

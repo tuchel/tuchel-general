@@ -1,0 +1,34 @@
+{
+  "id": "recup",
+  "name": "RECUP",
+  "sector": "food",
+  "kit": "bowl",
+  "depth": "light",
+  "hover": "Lends out coffee cups and food bowls that people return for a deposit.",
+  "address": "Hofmannstraße 52, 81379 München",
+  "at": [
+    11.52751,
+    48.09609
+  ],
+  "raised": 12.1,
+  "score": 58,
+  "ratings": [
+    2,
+    3,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=3"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://recup.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

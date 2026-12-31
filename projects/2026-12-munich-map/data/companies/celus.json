@@ -1,0 +1,41 @@
+{
+  "id": "celus",
+  "name": "CELUS",
+  "sector": "software",
+  "kit": "chip",
+  "depth": "light",
+  "hover": "Designs electronic circuits with AI, from first sketch to parts list.",
+  "address": "Ridlerstr. 57, 80339 München",
+  "at": [
+    11.53155,
+    48.13439
+  ],
+  "raised": 22,
+  "stage": "Series A",
+  "team": "51-250",
+  "teamText": "51 to 100",
+  "score": 66,
+  "ratings": [
+    4,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Seedtable, AI startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/ai-startups-munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=3"
+    }
+  ],
+  "website": "https://www.celus.io",
+  "checked": "2026-12-31",
+  "collected": true
+}

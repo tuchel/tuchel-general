@@ -1,0 +1,36 @@
+{
+  "id": "xempus",
+  "name": "Xempus",
+  "sector": "finance",
+  "kit": "coins",
+  "depth": "light",
+  "hover": "Sells and manages company pensions.",
+  "address": "Arnulfstr. 126, 80636 München",
+  "at": [
+    11.53761,
+    48.1464
+  ],
+  "stage": "Series A",
+  "team": "51-250",
+  "teamText": "101 to 250",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, finance startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/fintech-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.xempus.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

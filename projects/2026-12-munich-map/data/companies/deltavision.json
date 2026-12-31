@@ -1,0 +1,39 @@
+{
+  "id": "deltavision",
+  "name": "deltaVision",
+  "sector": "space",
+  "kit": "rocket",
+  "depth": "light",
+  "hover": "Makes valves and parts that move fuel inside spacecraft.",
+  "address": "Hofmannstraße 50, 81379 München",
+  "at": [
+    11.52714,
+    48.09712
+  ],
+  "raised": 1.3,
+  "stage": "Seed",
+  "score": 66,
+  "ratings": [
+    4,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, space startups in Munich",
+      "url": "https://seedtable.com/best-space-tech-startups-in-munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=2"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://deltavision.space",
+  "checked": "2026-12-31",
+  "collected": true
+}

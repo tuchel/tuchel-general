@@ -1,0 +1,33 @@
+{
+  "id": "knowron",
+  "name": "KNOWRON",
+  "sector": "software",
+  "kit": "factory",
+  "depth": "light",
+  "hover": "Gives factory technicians spoken answers from machine manuals.",
+  "address": "Agnes-Pockels-Bogen 1, 80992 München",
+  "at": [
+    11.53222,
+    48.17381
+  ],
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    }
+  ],
+  "website": "https://www.knowron.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,36 @@
+{
+  "id": "yoummday",
+  "name": "Yoummday",
+  "sector": "software",
+  "kit": "people",
+  "depth": "light",
+  "hover": "Connects companies with call center staff who work from home.",
+  "address": "Infanteriestraße 11a, 80797 München",
+  "at": [
+    11.5547,
+    48.15902
+  ],
+  "raised": 31,
+  "team": "51-250",
+  "teamText": "101 to 250",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "StartupBlink, software startups in Munich",
+      "url": "https://www.startupblink.com/top-startups/munich-de/software-data"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://join.yoummday.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

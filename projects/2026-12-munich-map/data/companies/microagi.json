@@ -1,0 +1,30 @@
+{
+  "id": "microagi",
+  "name": "microagi",
+  "sector": "robotics",
+  "kit": "arm",
+  "depth": "light",
+  "hover": "Trains industrial robots with an AI platform and data from real work.",
+  "score": 74,
+  "ratings": [
+    4,
+    4,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, robotics news",
+      "url": "https://www.munich-startup.de/en/tag/robotics/"
+    },
+    {
+      "title": "Munich Startup, seed round",
+      "url": "https://www.munich-startup.de/en/news/microagi-no-robots-of-its-own-but-55-million-dollars"
+    }
+  ],
+  "founded": 2025,
+  "stage": "Seed",
+  "raised": 51,
+  "checked": "2026-12-31",
+  "collected": true
+}

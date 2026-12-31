@@ -1,0 +1,29 @@
+{
+  "id": "klarx",
+  "name": "klarx",
+  "sector": "mobility",
+  "kit": "crane",
+  "depth": "light",
+  "hover": "Rents out construction machines online.",
+  "address": "Koppstr. 16, 81379 München",
+  "at": [
+    11.53353,
+    48.09426
+  ],
+  "score": 42,
+  "ratings": [
+    2,
+    1,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "website": "https://www.klarx.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,33 @@
+{
+  "id": "rnhale",
+  "name": "RNhale",
+  "sector": "life",
+  "kit": "lungs",
+  "depth": "light",
+  "hover": "Turns RNA medicine into a dry powder that patients breathe in.",
+  "address": "Am Klopferspitz 19, 82152 Planegg",
+  "at": [
+    11.45981,
+    48.10767
+  ],
+  "founded": 2023,
+  "score": 78,
+  "ratings": [
+    4,
+    3,
+    4,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, health news",
+      "url": "https://www.munich-startup.de/en/tag/healthtech/"
+    },
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,33 @@
+{
+  "id": "veact",
+  "name": "VEACT",
+  "sector": "mobility",
+  "kit": "car",
+  "depth": "light",
+  "hover": "Tells car dealers when a customer needs service or a new car.",
+  "address": "St.-Martin-Strasse 106, 81669 München",
+  "at": [
+    11.60182,
+    48.11961
+  ],
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "List of tech companies in Munich",
+      "url": "https://www.github.com/rmellojunior/tech_companies_munich"
+    }
+  ],
+  "website": "https://www.veact.net",
+  "checked": "2026-12-31",
+  "collected": true
+}

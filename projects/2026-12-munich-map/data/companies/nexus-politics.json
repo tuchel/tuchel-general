@@ -1,0 +1,23 @@
+{
+  "id": "nexus-politics",
+  "name": "Nexus Politics",
+  "sector": "software",
+  "kit": "chat",
+  "depth": "light",
+  "hover": "Shows citizens what politicians do and lets them take part.",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=6"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

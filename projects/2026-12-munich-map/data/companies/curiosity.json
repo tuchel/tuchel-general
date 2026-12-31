@@ -1,0 +1,33 @@
+{
+  "id": "curiosity",
+  "name": "Curiosity",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Searches all of a person's files and apps at once.",
+  "address": "Kaufingerstraße 1-5, 80331 München",
+  "at": [
+    11.57406,
+    48.13712
+  ],
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://curiosity.ai",
+  "checked": "2026-12-31",
+  "collected": true
+}

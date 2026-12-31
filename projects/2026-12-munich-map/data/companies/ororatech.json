@@ -17,7 +17,22 @@
     {
       "title": "Munich Startup, space news",
       "url": "https://www.munich-startup.de/en/tag/spacetech/"
+    },
+    {
+      "title": "tech.eu, series B",
+      "url": "https://tech.eu/2025/05/16/ororatech-extends-its-series-b-to-37m-to-scale-satellite-powered-wildfire-forecasting-tech/"
     }
   ],
-  "checked": "2026-12-30"
+  "checked": "2026-12-30",
+  "kit": "satellite",
+  "score": 96,
+  "ratings": [
+    5,
+    4,
+    5,
+    5
+  ],
+  "team": "51-250",
+  "teamText": "101 to 250",
+  "stage": "Series B"
 }

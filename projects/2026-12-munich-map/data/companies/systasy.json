@@ -1,0 +1,33 @@
+{
+  "id": "systasy",
+  "name": "Systasy",
+  "sector": "life",
+  "kit": "dna",
+  "depth": "light",
+  "hover": "Tracks signals inside cells to test medicines.",
+  "address": "Fraunhoferstraße 8, 82152 Planegg",
+  "at": [
+    11.44902,
+    48.10984
+  ],
+  "score": 52,
+  "ratings": [
+    3,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "EU-Startups, biotechnology in Munich",
+      "url": "https://www.eu-startups.com/52-top-biotechnology-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.systasy.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

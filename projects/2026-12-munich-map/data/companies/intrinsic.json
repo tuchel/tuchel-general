@@ -1,0 +1,23 @@
+{
+  "id": "intrinsic",
+  "name": "Intrinsic",
+  "sector": "robotics",
+  "kit": "arm",
+  "depth": "light",
+  "hover": "Makes industrial robots easier to program; part of Google's parent company.",
+  "score": 74,
+  "ratings": [
+    4,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

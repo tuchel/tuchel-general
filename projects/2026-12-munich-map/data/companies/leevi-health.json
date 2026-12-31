@@ -1,0 +1,23 @@
+{
+  "id": "leevi-health",
+  "name": "Leevi Health",
+  "sector": "life",
+  "kit": "watch",
+  "depth": "light",
+  "hover": "Watches a baby's breathing and sleep with a soft wristband.",
+  "score": 46,
+  "ratings": [
+    2,
+    1,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

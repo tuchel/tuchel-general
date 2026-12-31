@@ -1,0 +1,34 @@
+{
+  "id": "reev",
+  "name": "Reev",
+  "sector": "mobility",
+  "kit": "charger",
+  "depth": "light",
+  "hover": "Manages electric car charging at offices and apartment buildings.",
+  "address": "Sandstraße 3, 80335 München",
+  "at": [
+    11.5544,
+    48.14677
+  ],
+  "raised": 10.8,
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=3"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.reev.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

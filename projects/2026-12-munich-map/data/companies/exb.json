@@ -1,0 +1,39 @@
+{
+  "id": "exb",
+  "name": "ExB",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Reads complex documents with its own language AI.",
+  "address": "St.-Martin-Straße 63, 81669 München",
+  "at": [
+    11.60337,
+    48.12065
+  ],
+  "founded": 2008,
+  "raised": 8.7,
+  "score": 52,
+  "ratings": [
+    3,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Failory, startups in Munich",
+      "url": "https://www.failory.com/startups/munich"
+    },
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    }
+  ],
+  "website": "https://exb.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

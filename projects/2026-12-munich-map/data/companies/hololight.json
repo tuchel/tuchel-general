@@ -1,0 +1,30 @@
+{
+  "id": "hololight",
+  "name": "Hololight",
+  "sector": "software",
+  "kit": "headset",
+  "depth": "light",
+  "hover": "Streams huge 3D models from the cloud to headsets for engineers.",
+  "address": "Carl-Zeiss-Ring 19, 85737 Ismaning",
+  "at": [
+    11.67992,
+    48.23644
+  ],
+  "stage": "Series B",
+  "score": 70,
+  "ratings": [
+    4,
+    3,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "website": "https://hololight.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

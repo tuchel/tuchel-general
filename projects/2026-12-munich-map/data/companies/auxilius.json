@@ -1,0 +1,29 @@
+{
+  "id": "auxilius",
+  "name": "Auxilius",
+  "sector": "software",
+  "kit": "shield",
+  "depth": "light",
+  "hover": "Automates risk and compliance checks with AI.",
+  "address": "Beta-Str. 10a, 85774 Unterföhring",
+  "at": [
+    11.65424,
+    48.18864
+  ],
+  "stage": "Pre-seed",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

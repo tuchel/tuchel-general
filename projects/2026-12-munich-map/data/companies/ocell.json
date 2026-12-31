@@ -1,0 +1,39 @@
+{
+  "id": "ocell",
+  "name": "OCELL",
+  "sector": "climate",
+  "kit": "tree",
+  "depth": "light",
+  "hover": "Builds digital twins of forests from pictures taken from the air.",
+  "address": "St.-Martin-Str. 61, 81669 München",
+  "at": [
+    11.60325,
+    48.12059
+  ],
+  "raised": 8.8,
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 66,
+  "ratings": [
+    3,
+    3,
+    4,
+    4
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, data startups in Munich",
+      "url": "https://www.seedtable.com/business-intelligence-startups-munich"
+    },
+    {
+      "title": "UnternehmerTUM Funding for Innovators, portfolio",
+      "url": "https://f4.fund/firms/unternehmertum-funding-for-innovators/portfolio"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=3"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

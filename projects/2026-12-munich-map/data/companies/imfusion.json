@@ -1,0 +1,33 @@
+{
+  "id": "imfusion",
+  "name": "ImFusion",
+  "sector": "life",
+  "kit": "scan",
+  "depth": "light",
+  "hover": "Fuses different medical scans into one live picture.",
+  "address": "Agnes-Pockels-Bogen 1, 80992 München",
+  "at": [
+    11.53222,
+    48.17381
+  ],
+  "score": 66,
+  "ratings": [
+    4,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.imfusion.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,28 @@
+{
+  "id": "talos",
+  "name": "Talos",
+  "sector": "space",
+  "kit": "satellite",
+  "depth": "light",
+  "hover": "Tracks wildlife and goods worldwide with tiny tags and small satellites.",
+  "score": 92,
+  "ratings": [
+    5,
+    4,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, space news",
+      "url": "https://www.munich-startup.de/en/tag/spacetech/"
+    },
+    {
+      "title": "Munich Startup, company entry",
+      "url": "https://www.munich-startup.de/startups-and-ecosystem/talos"
+    }
+  ],
+  "founded": 2022,
+  "checked": "2026-12-31",
+  "collected": true
+}

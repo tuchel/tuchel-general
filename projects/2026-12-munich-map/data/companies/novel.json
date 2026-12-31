@@ -1,0 +1,33 @@
+{
+  "id": "novel",
+  "name": "novel",
+  "sector": "life",
+  "kit": "shoe",
+  "depth": "light",
+  "hover": "Measures pressure under feet and hands.",
+  "address": "Ismaninger Straße 51, 81675 München",
+  "at": [
+    11.60058,
+    48.14178
+  ],
+  "score": 60,
+  "ratings": [
+    3,
+    2,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "EU-Startups, medical devices in Munich",
+      "url": "https://www.eu-startups.com/27-top-medical-device-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://novel.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

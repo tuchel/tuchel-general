@@ -1,0 +1,29 @@
+{
+  "id": "proteros",
+  "name": "Proteros",
+  "sector": "life",
+  "kit": "lab",
+  "depth": "light",
+  "hover": "Maps the 3D structure of proteins to help find new medicines.",
+  "address": "Bunsenstr. 7a, 82152 Planegg",
+  "at": [
+    11.44619,
+    48.10244
+  ],
+  "score": 66,
+  "ratings": [
+    4,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "website": "https://www.proteros.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

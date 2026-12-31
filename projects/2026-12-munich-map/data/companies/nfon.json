@@ -1,0 +1,34 @@
+{
+  "id": "nfon",
+  "name": "NFON",
+  "sector": "software",
+  "kit": "chat",
+  "depth": "light",
+  "hover": "Runs telephone systems for businesses in the cloud.",
+  "address": "Machtlfinger Str. 7, 81379 München",
+  "at": [
+    11.54627,
+    48.1582
+  ],
+  "raised": 38,
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.nfon.net",
+  "checked": "2026-12-31",
+  "collected": true
+}

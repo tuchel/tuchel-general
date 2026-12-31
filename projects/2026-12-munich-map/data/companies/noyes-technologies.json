@@ -1,0 +1,33 @@
+{
+  "id": "noyes-technologies",
+  "name": "Noyes Technologies",
+  "sector": "robotics",
+  "kit": "warehouse",
+  "depth": "light",
+  "hover": "Builds tiny robot warehouses inside cities.",
+  "address": "Leopoldstraße 37A, 80802 München",
+  "at": [
+    11.58437,
+    48.15926
+  ],
+  "score": 64,
+  "ratings": [
+    3,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, deep technology startups in Munich",
+      "url": "https://www.seedtable.com/deep-tech-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://noyes-tech.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,36 @@
+{
+  "id": "smartlane",
+  "name": "Smartlane",
+  "sector": "mobility",
+  "kit": "truck",
+  "depth": "light",
+  "hover": "Plans routes for freight trucks with AI.",
+  "address": "Gotzinger Straße 8, 81371 München",
+  "at": [
+    11.55006,
+    48.12129
+  ],
+  "stage": "Series A",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Seedtable, mobility startups in Munich",
+      "url": "https://www.seedtable.com/mobility-transportation-startups-munich"
+    }
+  ],
+  "website": "https://www.smartlane.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

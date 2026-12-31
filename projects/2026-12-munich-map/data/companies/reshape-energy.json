@@ -1,0 +1,23 @@
+{
+  "id": "reshape-energy",
+  "name": "Reshape Energy",
+  "sector": "climate",
+  "kit": "factory",
+  "depth": "light",
+  "hover": "Cuts the power bill of factories by shifting when machines run.",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, manufacturing startups in Munich",
+      "url": "https://www.seedtable.com/manufacturing-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

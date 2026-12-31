@@ -1,0 +1,33 @@
+{
+  "id": "qlibri",
+  "name": "Qlibri",
+  "sector": "quantum",
+  "kit": "microscope",
+  "depth": "light",
+  "hover": "Builds microscopes that trap light between mirrors to see the faintest things.",
+  "address": "Karlsplatz 3, 80335 München",
+  "at": [
+    11.56682,
+    48.14
+  ],
+  "founded": 2022,
+  "score": 84,
+  "ratings": [
+    5,
+    3,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "Munich Quantum Valley, startups",
+      "url": "https://munich-quantum-valley.de/industry/entrepreneurship"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

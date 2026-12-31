@@ -1,0 +1,33 @@
+{
+  "id": "bilendo",
+  "name": "Bilendo",
+  "sector": "finance",
+  "kit": "coins",
+  "depth": "light",
+  "hover": "Reminds business customers to pay their bills.",
+  "address": "Fürstenfelder Str. 9, 80331 München",
+  "at": [
+    11.57308,
+    48.13722
+  ],
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "List of tech companies in Munich",
+      "url": "https://www.github.com/rmellojunior/tech_companies_munich"
+    }
+  ],
+  "website": "https://www.bilendo.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

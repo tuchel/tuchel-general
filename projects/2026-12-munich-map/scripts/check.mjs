@@ -9,10 +9,11 @@ const dir = path.join(root, 'data/companies')
 const city = JSON.parse(fs.readFileSync(path.join(root, 'web/public/city/region.json'), 'utf8'))
 const areas = JSON.parse(fs.readFileSync(path.join(root, 'data/areas.json'), 'utf8'))
 const SECTORS = ['robotics', 'space', 'mobility', 'fusion', 'quantum', 'climate', 'life', 'food', 'software', 'finance', 'consumer', 'defense']
-const TEAMS = ['1-10', '11-50', '51-200', '201-1000', '1000+']
+const TEAMS = ['1-10', '11-50', '51-250', '251-1000', '1000+']
 const REVENUES = ['under 1', '1-10', '10-50', '50+'] // millions of euros
 const REACH = 65_000 // meters from Marienplatz that still count as greater Munich
 const PLOT = 104 // half the width of a scene's plot in meters, as in web/src/scenes.ts
+const KITS = [...fs.readFileSync(path.join(root, 'web/src/kits.ts'), 'utf8').matchAll(/^  (\w+): \['/gm)].map((m) => m[1])
 const STALE_DAYS = 180
 const errors = []
 const warnings = []
@@ -32,9 +33,13 @@ for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
   need(c.hover?.length <= 110, 'the hover sentence is longer than 110 characters')
   need(SECTORS.includes(c.sector), `unknown sector ${c.sector}`)
   need(['scene', 'light'].includes(c.depth), `unknown depth ${c.depth}`)
-  need(c.address || c.district, 'needs an address or a district')
-  need(c.sector !== 'defense' || (c.district && !c.address), 'defense companies are placed by district only')
-  need(Array.isArray(c.at) && Math.hypot(...meters(c.at)) < REACH, 'is outside greater Munich')
+  need(!c.at || c.address || c.district, 'a place on the map needs an address or a district')
+  need(!(c.address && !c.at), 'an address needs coordinates')
+  need(c.sector !== 'defense' || !c.address, 'defense companies are placed by district only')
+  need(!c.at || Math.hypot(...meters(c.at)) < REACH, 'is outside greater Munich')
+  need(KITS.includes(c.kit), `unknown kit ${c.kit}`)
+  need(c.ratings?.length === 4 && c.ratings.every((r) => r >= 0 && r <= 5), 'needs four ratings from 0 to 5')
+  need(c.score === c.ratings?.[0] * 10 + c.ratings?.[1] * 4 + c.ratings?.[2] * 4 + c.ratings?.[3] * 2, 'the score does not match the ratings')
   need(c.founded === undefined || (c.founded > 1950 && c.founded <= new Date().getFullYear()), 'odd founding year')
   need(c.team === undefined || TEAMS.includes(c.team), `unknown team size ${c.team}`)
   need(c.revenue === undefined || REVENUES.includes(c.revenue), `unknown revenue band ${c.revenue}`)
@@ -74,8 +79,9 @@ if (process.argv.includes('--write')) {
   fs.mkdirSync(profiles, { recursive: true })
   for (const f of fs.readdirSync(profiles)) if (!all.some((c) => `${c.id}.json` === f)) fs.rmSync(path.join(profiles, f))
   const centers = areas.map(([name, lon, lat]) => ({ name, at: meters([lon, lat]).map(Math.round) }))
-  const index = all.map(({ levels, facts, timeline, links, today, next, telling, at, offset, ...c }) => {
+  const index = all.map(({ levels, facts, timeline, links, today, next, telling, at, offset, collected, ...c }) => {
     if (levels) fs.writeFileSync(path.join(out, 'profiles', `${c.id}.json`), JSON.stringify({ levels, facts, timeline, links, today, next, telling }))
+    if (!at) return { ...c, area: 'Address not confirmed' }
     const xy = meters(at).map(Math.round)
     const area = centers.reduce((a, b) => (dist(b.at, xy) < dist(a.at, xy) ? b : a)).name
     return { ...c, xy, area, ...(offset && { plot: plot({ at, offset }).map(Math.round) }), ...(telling && { telling }) }

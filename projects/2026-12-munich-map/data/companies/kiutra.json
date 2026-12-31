@@ -79,5 +79,15 @@
   "founded": 2018,
   "raised": 30,
   "raisedYear": 2025,
-  "stage": "Venture round"
+  "stage": "Venture round",
+  "kit": "cryostat",
+  "score": 92,
+  "ratings": [
+    5,
+    4,
+    4,
+    5
+  ],
+  "team": "51-250",
+  "teamText": "101 to 250"
 }

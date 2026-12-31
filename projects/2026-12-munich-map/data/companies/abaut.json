@@ -1,0 +1,38 @@
+{
+  "id": "abaut",
+  "name": "abaut",
+  "sector": "software",
+  "kit": "crane",
+  "depth": "light",
+  "hover": "Tracks machines on building sites and in mines with sensors.",
+  "address": "Agnes-Pockels-Bogen 1, 80992 München",
+  "at": [
+    11.53222,
+    48.17381
+  ],
+  "raised": 2.9,
+  "score": 58,
+  "ratings": [
+    3,
+    2,
+    3,
+    4
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=5"
+    },
+    {
+      "title": "UnternehmerTUM Funding for Innovators, portfolio",
+      "url": "https://f4.fund/firms/unternehmertum-funding-for-innovators/portfolio"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.abaut.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

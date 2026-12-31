@@ -1,0 +1,38 @@
+{
+  "id": "menlo-systems",
+  "name": "Menlo Systems",
+  "sector": "quantum",
+  "kit": "laser",
+  "depth": "light",
+  "hover": "Makes laser rulers for light, based on Nobel Prize research.",
+  "address": "Bunsenstraße 5, 82152 Planegg",
+  "at": [
+    11.44626,
+    48.10288
+  ],
+  "founded": 2001,
+  "score": 96,
+  "ratings": [
+    5,
+    4,
+    5,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "Max Planck Institute of Quantum Optics, spin-offs",
+      "url": "https://www.mpq.mpg.de/7005226/spin-off-companies"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.menlosystems.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

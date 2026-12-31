@@ -1,0 +1,28 @@
+{
+  "id": "combyne",
+  "name": "Combyne",
+  "sector": "consumer",
+  "kit": "shirt",
+  "depth": "light",
+  "hover": "Lets people create and share outfits.",
+  "address": "Lyonel-Feininger-Straße 28, 80801 München",
+  "at": [
+    11.59412,
+    48.18059
+  ],
+  "score": 36,
+  "ratings": [
+    1,
+    1,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of tech companies in Munich",
+      "url": "https://www.github.com/rmellojunior/tech_companies_munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

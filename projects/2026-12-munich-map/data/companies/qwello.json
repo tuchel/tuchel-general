@@ -1,0 +1,24 @@
+{
+  "id": "qwello",
+  "name": "Qwello",
+  "sector": "mobility",
+  "kit": "charger",
+  "depth": "light",
+  "hover": "Builds slim public charging posts for electric cars.",
+  "raised": 51,
+  "score": 46,
+  "ratings": [
+    2,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=3"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

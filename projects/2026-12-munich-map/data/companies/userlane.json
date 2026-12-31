@@ -1,0 +1,38 @@
+{
+  "id": "userlane",
+  "name": "Userlane",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Guides people step by step through any business software.",
+  "address": "Sankt-Martin-Straße 102, 81669 München",
+  "at": [
+    11.60091,
+    48.11936
+  ],
+  "raised": 15.0,
+  "score": 38,
+  "ratings": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    },
+    {
+      "title": "List of tech companies in Munich",
+      "url": "https://www.github.com/rmellojunior/tech_companies_munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.userlane.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

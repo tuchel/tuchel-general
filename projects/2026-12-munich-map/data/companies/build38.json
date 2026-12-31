@@ -1,0 +1,40 @@
+{
+  "id": "build38",
+  "name": "Build38",
+  "sector": "software",
+  "kit": "shield",
+  "depth": "light",
+  "hover": "Protects banking and payment apps from attackers.",
+  "address": "Leopoldstr. 31, 80802 München",
+  "at": [
+    11.58463,
+    48.15865
+  ],
+  "stage": "Pre-seed",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 52,
+  "ratings": [
+    3,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, AI startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/ai-startups-munich"
+    },
+    {
+      "title": "Seedtable, AI startups in Munich",
+      "url": "https://www.seedtable.com/ai-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.build38.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

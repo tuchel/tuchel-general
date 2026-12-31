@@ -1,0 +1,23 @@
+{
+  "id": "omicera",
+  "name": "OmicEra",
+  "sector": "life",
+  "kit": "lab",
+  "depth": "light",
+  "hover": "Reads thousands of proteins from one drop of blood.",
+  "score": 66,
+  "ratings": [
+    4,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

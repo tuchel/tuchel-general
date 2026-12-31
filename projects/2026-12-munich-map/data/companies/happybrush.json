@@ -1,0 +1,34 @@
+{
+  "id": "happybrush",
+  "name": "Happybrush",
+  "sector": "consumer",
+  "kit": "brush",
+  "depth": "light",
+  "hover": "Sells electric toothbrushes and toothpaste.",
+  "address": "Lindwurmstraße 76, 80337 München",
+  "at": [
+    11.55101,
+    48.12607
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 36,
+  "ratings": [
+    1,
+    1,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "StartupBlink, hardware startups in Munich",
+      "url": "https://www.startupblink.com/top-startups/munich-de/hardware-iot"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

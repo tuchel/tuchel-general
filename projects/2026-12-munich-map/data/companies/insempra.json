@@ -1,0 +1,33 @@
+{
+  "id": "insempra",
+  "name": "Insempra",
+  "sector": "life",
+  "kit": "plant",
+  "depth": "light",
+  "hover": "Lets microbes brew ingredients for cosmetics and textiles.",
+  "address": "Am Klopferspitz 19, 82152 Planegg",
+  "at": [
+    11.45981,
+    48.10767
+  ],
+  "score": 72,
+  "ratings": [
+    4,
+    3,
+    3,
+    4
+  ],
+  "sources": [
+    {
+      "title": "IZB Martinsried, startups",
+      "url": "https://www.izb-online.de/en/hotspot-for-life-sciences/start-ups-at-izb/"
+    },
+    {
+      "title": "Seedtable, manufacturing startups in Munich",
+      "url": "https://www.seedtable.com/manufacturing-startups-munich"
+    }
+  ],
+  "website": "https://insempra.bio",
+  "checked": "2026-12-31",
+  "collected": true
+}

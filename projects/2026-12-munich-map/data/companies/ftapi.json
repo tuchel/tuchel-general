@@ -1,0 +1,40 @@
+{
+  "id": "ftapi",
+  "name": "FTAPI",
+  "sector": "software",
+  "kit": "shield",
+  "depth": "light",
+  "hover": "Sends confidential files safely between companies and public offices.",
+  "address": "Steinerstraße 15, 81369 München",
+  "at": [
+    11.53718,
+    48.10344
+  ],
+  "raised": 78,
+  "team": "51-250",
+  "teamText": "101 to 250",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, data startups in Munich",
+      "url": "https://www.seedtable.com/business-intelligence-startups-munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.ftapi.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

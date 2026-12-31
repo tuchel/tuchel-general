@@ -1,0 +1,36 @@
+{
+  "id": "nimmsta",
+  "name": "Nimmsta",
+  "sector": "robotics",
+  "kit": "watch",
+  "depth": "light",
+  "hover": "Makes a scanner with a screen that sits on the back of the hand.",
+  "address": "Moosacher Straße 73, 80809 München",
+  "at": [
+    11.55356,
+    48.18531
+  ],
+  "stage": "Seed",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Seedtable, hardware startups in Munich",
+      "url": "https://www.seedtable.com/hardware-startups-munich"
+    }
+  ],
+  "website": "https://nimmsta.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

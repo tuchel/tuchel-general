@@ -1,0 +1,41 @@
+{
+  "id": "voiceline",
+  "name": "VoiceLine",
+  "sector": "software",
+  "kit": "chat",
+  "depth": "light",
+  "hover": "Turns a salesperson's spoken notes into finished customer reports.",
+  "address": "Müllerstraße 43, 80469 München",
+  "at": [
+    11.56837,
+    48.13121
+  ],
+  "raised": 13.2,
+  "stage": "Seed",
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "score": 46,
+  "ratings": [
+    2,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=2"
+    },
+    {
+      "title": "Seedtable, AI startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/ai-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.getvoiceline.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

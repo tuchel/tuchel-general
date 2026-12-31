@@ -1,0 +1,33 @@
+{
+  "id": "mk2-biotechnologies",
+  "name": "MK2 Biotechnologies",
+  "sector": "life",
+  "kit": "dna",
+  "depth": "light",
+  "hover": "Lets bacteria produce peptides in a cleaner way.",
+  "address": "Am Klopferspitz 19, 82152 Planegg",
+  "at": [
+    11.45981,
+    48.10767
+  ],
+  "score": 52,
+  "ratings": [
+    3,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "EU-Startups, biotechnology in Munich",
+      "url": "https://www.eu-startups.com/52-top-biotechnology-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.mk2.bio",
+  "checked": "2026-12-31",
+  "collected": true
+}

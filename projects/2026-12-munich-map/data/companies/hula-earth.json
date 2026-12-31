@@ -1,0 +1,29 @@
+{
+  "id": "hula-earth",
+  "name": "Hula Earth",
+  "sector": "climate",
+  "kit": "tree",
+  "depth": "light",
+  "hover": "Listens to nature with sensors to measure biodiversity.",
+  "address": "Tal 36, 80331 München",
+  "at": [
+    11.58037,
+    48.13548
+  ],
+  "founded": 2023,
+  "score": 68,
+  "ratings": [
+    3,
+    3,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, AI startups in Munich",
+      "url": "https://www.seedtable.com/ai-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

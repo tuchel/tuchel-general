@@ -1,0 +1,29 @@
+{
+  "id": "eomap",
+  "name": "EOMAP",
+  "sector": "space",
+  "kit": "satellite",
+  "depth": "light",
+  "hover": "Maps the sea floor and water quality from space.",
+  "address": "Schlosshof 4a, 82229 Seefeld",
+  "at": [
+    11.20407,
+    48.03117
+  ],
+  "founded": 2006,
+  "score": 60,
+  "ratings": [
+    3,
+    2,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,35 @@
+{
+  "id": "kitekraft",
+  "name": "KiteKraft",
+  "sector": "climate",
+  "kit": "kite",
+  "depth": "light",
+  "hover": "Builds flying wind turbines that circle in the sky on a tether.",
+  "address": "Adolf-Hackenberg-Str. 26, 81737 München",
+  "at": [
+    11.61908,
+    48.10273
+  ],
+  "raised": 1.4,
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "score": 84,
+  "ratings": [
+    5,
+    2,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Y Combinator companies in Munich",
+      "url": "https://www.vcbacked.co/yc/location/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=3"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

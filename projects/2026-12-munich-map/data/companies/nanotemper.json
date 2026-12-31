@@ -1,0 +1,38 @@
+{
+  "id": "nanotemper",
+  "name": "NanoTemper",
+  "sector": "life",
+  "kit": "lab",
+  "depth": "light",
+  "hover": "Makes instruments that show how strongly molecules bind.",
+  "address": "Flößergasse 4, 81369 München",
+  "at": [
+    11.53713,
+    48.10596
+  ],
+  "founded": 2008,
+  "score": 64,
+  "ratings": [
+    3,
+    2,
+    4,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "EU-Startups, biotechnology in Munich",
+      "url": "https://www.eu-startups.com/52-top-biotechnology-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://nanotempertech.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

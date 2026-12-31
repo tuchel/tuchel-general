@@ -1,0 +1,32 @@
+{
+  "id": "all3dp",
+  "name": "All3DP",
+  "sector": "robotics",
+  "kit": "factory",
+  "depth": "light",
+  "hover": "Runs a marketplace and a magazine for 3D printing.",
+  "founded": 2014,
+  "raised": 6.2,
+  "team": "51-250",
+  "teamText": "51 to 100",
+  "score": 32,
+  "ratings": [
+    1,
+    1,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "StartupBlink, hardware startups in Munich",
+      "url": "https://www.startupblink.com/top-startups/munich-de/hardware-iot"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.all3dp.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

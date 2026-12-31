@@ -1,0 +1,34 @@
+{
+  "id": "crossvertise",
+  "name": "crossvertise",
+  "sector": "software",
+  "kit": "chat",
+  "depth": "light",
+  "hover": "Lets small companies book ads on posters, radio and TV online.",
+  "address": "Königinstraße 59, 80539 München",
+  "at": [
+    11.58506,
+    48.15165
+  ],
+  "founded": 2011,
+  "score": 32,
+  "ratings": [
+    1,
+    1,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.crossvertise.com"
+    },
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    }
+  ],
+  "website": "https://www.crossvertise.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

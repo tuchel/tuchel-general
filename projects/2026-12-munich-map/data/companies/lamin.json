@@ -1,0 +1,30 @@
+{
+  "id": "lamin",
+  "name": "Lamin",
+  "sector": "life",
+  "kit": "dna",
+  "depth": "light",
+  "hover": "Organizes biology research data with open-source software.",
+  "address": "Ruth-Drexel-Str. 128, 81927 München",
+  "approximate": true,
+  "at": [
+    11.63583,
+    48.16277
+  ],
+  "stage": "Seed",
+  "score": 52,
+  "ratings": [
+    3,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,46 @@
+{
+  "id": "tado",
+  "name": "tado",
+  "sector": "climate",
+  "kit": "thermostat",
+  "depth": "light",
+  "hover": "Heats homes only when someone is there.",
+  "address": "Sapporobogen 6-8, 80637 München",
+  "at": [
+    11.53706,
+    48.16832
+  ],
+  "founded": 2011,
+  "raised": 230,
+  "stage": "Corporate round",
+  "team": "251-1000",
+  "teamText": "251 to 500",
+  "score": 58,
+  "ratings": [
+    2,
+    2,
+    5,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Failory, startups in Munich",
+      "url": "https://www.failory.com/startups/munich"
+    },
+    {
+      "title": "StartupBlink, hardware startups in Munich",
+      "url": "https://www.startupblink.com/top-startups/munich-de/hardware-iot"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.tado.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

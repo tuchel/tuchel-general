@@ -17,7 +17,23 @@
     {
       "title": "Munich ecosystem overview",
       "url": "https://www.scalablepod.it/en/ecosystem/munich/"
+    },
+    {
+      "title": "Munich Startup, seed round",
+      "url": "https://www.munich-startup.de/en/news/successful-seed-round-of-11-million-euros-for-tozero"
     }
   ],
-  "checked": "2026-12-30"
+  "checked": "2026-12-30",
+  "kit": "battery",
+  "score": 78,
+  "ratings": [
+    4,
+    3,
+    4,
+    5
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "stage": "Seed",
+  "raised": 14.5
 }

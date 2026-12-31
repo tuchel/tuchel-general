@@ -23,5 +23,15 @@
       "url": "https://www.scalablepod.it/en/ecosystem/munich/"
     }
   ],
-  "checked": "2026-12-30"
+  "checked": "2026-12-30",
+  "kit": "battery",
+  "score": 60,
+  "ratings": [
+    3,
+    3,
+    2,
+    5
+  ],
+  "team": "51-250",
+  "teamText": "51 to 100"
 }

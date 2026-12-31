@@ -1,0 +1,41 @@
+{
+  "id": "tacto",
+  "name": "Tacto",
+  "sector": "software",
+  "kit": "factory",
+  "depth": "light",
+  "hover": "Helps mid-sized manufacturers buy parts at better prices.",
+  "address": "Sandstraße 33, 80335 München",
+  "at": [
+    11.55646,
+    48.14958
+  ],
+  "raised": 55,
+  "stage": "Series A",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 46,
+  "ratings": [
+    2,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Seedtable, AI startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/ai-startups-munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    }
+  ],
+  "website": "https://www.tacto.ai",
+  "checked": "2026-12-31",
+  "collected": true
+}

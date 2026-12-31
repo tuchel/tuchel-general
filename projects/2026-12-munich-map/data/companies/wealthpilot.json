@@ -1,0 +1,40 @@
+{
+  "id": "wealthpilot",
+  "name": "wealthpilot",
+  "sector": "finance",
+  "kit": "coins",
+  "depth": "light",
+  "hover": "Gives financial advisers a full view of a client's wealth.",
+  "address": "Dachauer Straße 15b, 80335 München",
+  "at": [
+    11.55977,
+    48.14349
+  ],
+  "founded": 2017,
+  "team": "51-250",
+  "teamText": "51 to 100",
+  "score": 42,
+  "ratings": [
+    2,
+    1,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "Seedtable, finance startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/fintech-startups-munich"
+    }
+  ],
+  "website": "https://www.wealthpilot.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

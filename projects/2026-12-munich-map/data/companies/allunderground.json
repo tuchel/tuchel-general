@@ -1,0 +1,23 @@
+{
+  "id": "allunderground",
+  "name": "allunderground",
+  "sector": "robotics",
+  "kit": "drill",
+  "depth": "light",
+  "hover": "Digs tunnels for pipes with automated machines.",
+  "score": 76,
+  "ratings": [
+    4,
+    3,
+    4,
+    4
+  ],
+  "sources": [
+    {
+      "title": "UnternehmerTUM Funding for Innovators, portfolio",
+      "url": "https://f4.fund/firms/unternehmertum-funding-for-innovators/portfolio"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

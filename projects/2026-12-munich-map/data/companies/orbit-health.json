@@ -1,0 +1,40 @@
+{
+  "id": "orbit-health",
+  "name": "Orbit Health",
+  "sector": "life",
+  "kit": "watch",
+  "depth": "light",
+  "hover": "Tracks Parkinson's symptoms with a smartwatch.",
+  "address": "Innere Wiener Straße 17, 81667 München",
+  "at": [
+    11.59503,
+    48.13409
+  ],
+  "raised": 0.9,
+  "stage": "Seed",
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "score": 64,
+  "ratings": [
+    3,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Seedtable, AI startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/ai-startups-munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=2"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

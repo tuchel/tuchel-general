@@ -1,0 +1,24 @@
+{
+  "id": "ory",
+  "name": "Ory",
+  "sector": "software",
+  "kit": "shield",
+  "depth": "light",
+  "hover": "Builds open-source software for logins and permissions.",
+  "raised": 4.4,
+  "score": 56,
+  "ratings": [
+    3,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

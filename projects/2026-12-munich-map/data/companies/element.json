@@ -1,0 +1,23 @@
+{
+  "id": "element",
+  "name": "Element",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Rewrites decades-old mainframe programs as modern code.",
+  "score": 52,
+  "ratings": [
+    3,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=5"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

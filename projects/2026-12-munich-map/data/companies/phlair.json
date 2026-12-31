@@ -1,0 +1,39 @@
+{
+  "id": "phlair",
+  "name": "Phlair",
+  "sector": "climate",
+  "kit": "plant",
+  "depth": "light",
+  "hover": "Pulls CO2 out of the air with electricity.",
+  "address": "Am Lenzenfleck 17, 85737 Ismaning",
+  "at": [
+    11.68553,
+    48.23852
+  ],
+  "score": 90,
+  "ratings": [
+    5,
+    4,
+    4,
+    4
+  ],
+  "sources": [
+    {
+      "title": "UnternehmerTUM Funding for Innovators, portfolio",
+      "url": "https://f4.fund/firms/unternehmertum-funding-for-innovators/portfolio"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Munich Startup, seed round",
+      "url": "https://www.munich-startup.de/en/news/phlair-raises-e14-5-million"
+    }
+  ],
+  "website": "https://www.phlair.com",
+  "stage": "Seed",
+  "raised": 14.5,
+  "checked": "2026-12-31",
+  "collected": true
+}

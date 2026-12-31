@@ -20,5 +20,15 @@
       "url": "https://www.failory.com/startups/munich"
     }
   ],
-  "checked": "2026-12-30"
+  "checked": "2026-12-30",
+  "kit": "desk",
+  "score": 56,
+  "ratings": [
+    3,
+    3,
+    1,
+    5
+  ],
+  "team": "51-250",
+  "teamText": "101 to 250"
 }

@@ -1,0 +1,30 @@
+{
+  "id": "wirelane",
+  "name": "Wirelane",
+  "sector": "mobility",
+  "kit": "charger",
+  "depth": "light",
+  "hover": "Installs and manages charging points for electric cars.",
+  "address": "Von-der-Tann-Str. 12, 80539 München",
+  "at": [
+    11.5824,
+    48.14517
+  ],
+  "stage": "Series A",
+  "score": 38,
+  "ratings": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "website": "https://www.wirelane.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

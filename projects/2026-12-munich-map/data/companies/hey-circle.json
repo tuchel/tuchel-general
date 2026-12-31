@@ -1,0 +1,30 @@
+{
+  "id": "hey-circle",
+  "name": "Hey circle",
+  "sector": "consumer",
+  "kit": "parcel",
+  "depth": "light",
+  "hover": "Makes shipping boxes that online shops use again and again.",
+  "address": "Augustenstraße 39, 80333 München",
+  "at": [
+    11.56213,
+    48.14827
+  ],
+  "stage": "Seed",
+  "score": 50,
+  "ratings": [
+    2,
+    2,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "website": "https://www.heycircle.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

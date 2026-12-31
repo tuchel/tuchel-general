@@ -1,0 +1,28 @@
+{
+  "id": "energyminer",
+  "name": "Energyminer",
+  "sector": "climate",
+  "kit": "fish",
+  "depth": "light",
+  "hover": "Makes the Energyfish, a floating turbine that takes power from rivers.",
+  "address": "Industriestraße 40, 82194 Gröbenzell",
+  "at": [
+    11.3888,
+    48.18507
+  ],
+  "score": 78,
+  "ratings": [
+    4,
+    3,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://energyminer.eu/impressum/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

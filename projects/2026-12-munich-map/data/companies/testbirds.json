@@ -1,0 +1,42 @@
+{
+  "id": "testbirds",
+  "name": "Testbirds",
+  "sector": "software",
+  "kit": "people",
+  "depth": "light",
+  "hover": "Lets thousands of people test apps and websites.",
+  "address": "Radlkoferstraße 2, 81373 München",
+  "at": [
+    11.54374,
+    48.12648
+  ],
+  "founded": 2012,
+  "score": 36,
+  "ratings": [
+    1,
+    1,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "List of tech companies in Munich",
+      "url": "https://www.github.com/rmellojunior/tech_companies_munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.testbirds.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

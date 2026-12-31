@@ -1,0 +1,41 @@
+{
+  "id": "isar-aerospace",
+  "name": "Isar Aerospace",
+  "sector": "space",
+  "kit": "rocket",
+  "depth": "light",
+  "hover": "Builds rockets that carry small and medium satellites into orbit.",
+  "address": "Caroline-Herschel-Straße 2, 85521 Ottobrunn",
+  "at": [
+    11.6604,
+    48.05272
+  ],
+  "founded": 2018,
+  "raised": 644,
+  "stage": "Series D",
+  "team": "251-1000",
+  "teamText": "201 to 500",
+  "score": 96,
+  "ratings": [
+    5,
+    5,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, company page",
+      "url": "https://www.getclera.com/companies/isar-aerospace"
+    },
+    {
+      "title": "Munich Startup, space news",
+      "url": "https://www.munich-startup.de/en/tag/spacetech/"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

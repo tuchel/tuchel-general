@@ -1,0 +1,35 @@
+{
+  "id": "alfadocs",
+  "name": "AlfaDocs",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Runs the office software of dentists and doctors.",
+  "address": "Dachauer Straße 17, 80335 München",
+  "at": [
+    11.55972,
+    48.14368
+  ],
+  "team": "51-250",
+  "teamText": "51 to 100",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "StartupBlink, health startups in Munich",
+      "url": "https://www.startupblink.com/top-startups/munich-de/healthtech"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.alfadocs.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

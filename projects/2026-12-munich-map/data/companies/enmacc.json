@@ -23,5 +23,15 @@
       "url": "https://www.munich-startup.de/en/news/?category=deals"
     }
   ],
-  "checked": "2026-12-30"
+  "checked": "2026-12-30",
+  "kit": "battery",
+  "score": 40,
+  "ratings": [
+    2,
+    3,
+    1,
+    2
+  ],
+  "team": "51-250",
+  "teamText": "101 to 250"
 }

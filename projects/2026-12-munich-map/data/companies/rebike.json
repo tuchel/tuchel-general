@@ -1,0 +1,37 @@
+{
+  "id": "rebike",
+  "name": "Rebike",
+  "sector": "mobility",
+  "kit": "bike",
+  "depth": "light",
+  "hover": "Refurbishes e-bikes and sells or rents them again.",
+  "address": "Aidenbachstraße 54, 81379 München",
+  "at": [
+    11.52314,
+    48.09676
+  ],
+  "raised": 11.5,
+  "stage": "Series B",
+  "team": "51-250",
+  "teamText": "51 to 100",
+  "score": 54,
+  "ratings": [
+    2,
+    2,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Seedtable, mobility startups in Munich",
+      "url": "https://www.seedtable.com/mobility-transportation-startups-munich"
+    }
+  ],
+  "website": "https://rebike.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

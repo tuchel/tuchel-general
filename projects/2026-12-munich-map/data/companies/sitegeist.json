@@ -69,5 +69,13 @@
   "depth": "scene",
   "raised": 4,
   "raisedYear": 2026,
-  "stage": "Pre-seed"
+  "stage": "Pre-seed",
+  "kit": "crane",
+  "score": 80,
+  "ratings": [
+    4,
+    3,
+    5,
+    4
+  ]
 }

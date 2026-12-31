@@ -1,0 +1,39 @@
+{
+  "id": "tacterion",
+  "name": "tacterion",
+  "sector": "robotics",
+  "kit": "sensor",
+  "depth": "light",
+  "hover": "Makes a flexible skin that lets robots and devices feel touch.",
+  "address": "Walter-Gropius-Straße 17, 80807 München",
+  "at": [
+    11.59549,
+    48.17951
+  ],
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "score": 74,
+  "ratings": [
+    4,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Seedtable, deep technology startups in Munich",
+      "url": "https://www.seedtable.com/deep-tech-startups-munich"
+    },
+    {
+      "title": "List of tech companies in Munich",
+      "url": "https://www.github.com/rmellojunior/tech_companies_munich"
+    }
+  ],
+  "website": "https://www.tacterion.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

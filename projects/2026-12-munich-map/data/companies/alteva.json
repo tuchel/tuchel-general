@@ -1,0 +1,23 @@
+{
+  "id": "alteva",
+  "name": "Alteva",
+  "sector": "climate",
+  "kit": "battery",
+  "depth": "light",
+  "hover": "Develops very light batteries for electric planes and boats.",
+  "score": 72,
+  "ratings": [
+    4,
+    3,
+    3,
+    4
+  ],
+  "sources": [
+    {
+      "title": "UnternehmerTUM Funding for Innovators, portfolio",
+      "url": "https://f4.fund/firms/unternehmertum-funding-for-innovators/portfolio"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

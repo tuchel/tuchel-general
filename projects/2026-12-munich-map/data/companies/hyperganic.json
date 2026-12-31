@@ -1,0 +1,33 @@
+{
+  "id": "hyperganic",
+  "name": "Hyperganic",
+  "sector": "robotics",
+  "kit": "rocket",
+  "depth": "light",
+  "hover": "Lets algorithms design parts, such as rocket engines, for 3D printing.",
+  "address": "Georgenstraße 38, 80799 München",
+  "at": [
+    11.57739,
+    48.15511
+  ],
+  "score": 84,
+  "ratings": [
+    5,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://hyperganic.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

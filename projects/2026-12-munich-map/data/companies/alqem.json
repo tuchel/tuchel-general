@@ -1,0 +1,26 @@
+{
+  "id": "alqem",
+  "name": "Alqem",
+  "sector": "climate",
+  "kit": "lab",
+  "depth": "light",
+  "hover": "Searches with AI for materials that need no scarce raw materials.",
+  "raised": 8.0,
+  "raisedYear": 2026,
+  "stage": "Pre-seed",
+  "score": 74,
+  "ratings": [
+    4,
+    4,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, deep technology news",
+      "url": "https://www.munich-startup.de/en/tag/deeptech/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,45 @@
+{
+  "id": "floy",
+  "name": "Floy",
+  "sector": "life",
+  "kit": "scan",
+  "depth": "light",
+  "hover": "Finds hints of disease in medical scans that were taken for another reason.",
+  "address": "Ludwigstraße 9, 80539 München",
+  "at": [
+    11.57828,
+    48.14494
+  ],
+  "founded": 2021,
+  "raised": 12.4,
+  "stage": "Seed",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 70,
+  "ratings": [
+    4,
+    3,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Failory, startups in Munich",
+      "url": "https://www.failory.com/startups/munich"
+    },
+    {
+      "title": "Seedtable, health startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/health-tech-startups-munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=2"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

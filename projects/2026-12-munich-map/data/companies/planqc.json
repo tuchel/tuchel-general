@@ -1,0 +1,46 @@
+{
+  "id": "planqc",
+  "name": "planqc",
+  "sector": "quantum",
+  "kit": "atoms",
+  "depth": "light",
+  "hover": "Builds quantum computers from single atoms held in place by light.",
+  "address": "Münchener Straße 34, 85748 Garching",
+  "at": [
+    11.64809,
+    48.24652
+  ],
+  "founded": 2022,
+  "raised": 50,
+  "stage": "Series A",
+  "team": "51-250",
+  "teamText": "51 to 200",
+  "score": 92,
+  "ratings": [
+    5,
+    4,
+    4,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Clera, company page",
+      "url": "https://www.getclera.com/companies/planqc"
+    },
+    {
+      "title": "Failory, startups in Munich",
+      "url": "https://www.failory.com/startups/munich"
+    },
+    {
+      "title": "Max Planck Institute of Quantum Optics, spin-offs",
+      "url": "https://www.mpq.mpg.de/7005226/spin-off-companies"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://planqc.eu",
+  "checked": "2026-12-31",
+  "collected": true
+}

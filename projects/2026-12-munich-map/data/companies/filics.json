@@ -74,5 +74,15 @@
   "depth": "scene",
   "raised": 13.5,
   "raisedYear": 2025,
-  "stage": "Venture round"
+  "stage": "Venture round",
+  "kit": "rover",
+  "score": 80,
+  "ratings": [
+    4,
+    3,
+    5,
+    4
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50"
 }

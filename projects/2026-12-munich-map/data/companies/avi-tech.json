@@ -1,0 +1,29 @@
+{
+  "id": "avi-tech",
+  "name": "avi tech",
+  "sector": "life",
+  "kit": "watch",
+  "depth": "light",
+  "hover": "Monitors heart patients digitally; formerly iATROS.",
+  "address": "Pettenkoferstraße 24, 80336 München",
+  "at": [
+    11.5572,
+    48.13491
+  ],
+  "stage": "Seed",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

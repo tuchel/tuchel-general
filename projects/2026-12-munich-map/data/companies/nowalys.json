@@ -1,0 +1,23 @@
+{
+  "id": "nowalys",
+  "name": "Nowalys",
+  "sector": "defense",
+  "kit": "sensor",
+  "depth": "light",
+  "hover": "Detects drones with radar that can be moved from place to place.",
+  "score": 74,
+  "ratings": [
+    4,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, defense news",
+      "url": "https://www.munich-startup.de/en/tag/defencetech/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

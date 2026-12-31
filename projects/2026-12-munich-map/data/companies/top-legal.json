@@ -1,0 +1,33 @@
+{
+  "id": "top-legal",
+  "name": "top.legal",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Creates and signs contracts online.",
+  "address": "Klenzestr 99, 80469 München",
+  "at": [
+    11.57012,
+    48.12606
+  ],
+  "score": 38,
+  "ratings": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.top.legal",
+  "checked": "2026-12-31",
+  "collected": true
+}

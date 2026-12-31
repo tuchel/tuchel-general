@@ -1,0 +1,42 @@
+{
+  "id": "smartbax",
+  "name": "smartbax",
+  "sector": "life",
+  "kit": "pill",
+  "depth": "light",
+  "hover": "Develops new antibiotics against resistant bacteria.",
+  "address": "Ingolstädter Landstraße 1, 81539 München",
+  "approximate": true,
+  "at": [
+    11.57677,
+    48.11172
+  ],
+  "raised": 8.6,
+  "stage": "Seed",
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "score": 74,
+  "ratings": [
+    4,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Seedtable, health startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/health-tech-startups-munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    }
+  ],
+  "website": "https://www.smartbax.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

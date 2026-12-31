@@ -1,0 +1,34 @@
+{
+  "id": "nextnano",
+  "name": "nextnano",
+  "sector": "quantum",
+  "kit": "chip",
+  "depth": "light",
+  "hover": "Simulates tiny quantum structures inside chips.",
+  "address": "Südmährenstr. 21, 85586 Poing",
+  "at": [
+    11.79864,
+    48.17473
+  ],
+  "founded": 2012,
+  "score": 66,
+  "ratings": [
+    4,
+    2,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.nextnano.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

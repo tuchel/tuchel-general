@@ -1,0 +1,34 @@
+{
+  "id": "jobninja",
+  "name": "JobNinja",
+  "sector": "software",
+  "kit": "people",
+  "depth": "light",
+  "hover": "Runs a German job board.",
+  "address": "Leonrodstr. 68, 80636 München",
+  "at": [
+    11.54631,
+    48.15821
+  ],
+  "founded": 2016,
+  "score": 32,
+  "ratings": [
+    1,
+    1,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.jobninja.com"
+    },
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    }
+  ],
+  "website": "https://jobninja.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

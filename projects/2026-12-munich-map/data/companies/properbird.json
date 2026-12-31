@@ -1,0 +1,34 @@
+{
+  "id": "properbird",
+  "name": "ProperBird",
+  "sector": "software",
+  "kit": "house",
+  "depth": "light",
+  "hover": "Tracks homes for sale and rent across property websites every day.",
+  "address": "Amalienstr. 45, 80799 München",
+  "at": [
+    11.57729,
+    48.14899
+  ],
+  "founded": 2021,
+  "score": 32,
+  "ratings": [
+    1,
+    1,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.properbird.com"
+    },
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    }
+  ],
+  "website": "https://www.properbird.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

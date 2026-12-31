@@ -1,4 +1,5 @@
-import { FACETS, money, notes, SECTORS, UNKNOWN, type Company, type Profile, type Store } from './data'
+import { kitAbout, kitName } from './kits'
+import { FACETS, money, notes, NOVELTY, SECTORS, UNKNOWN, type Company, type Profile, type Store } from './data'
 
 type Props = Record<string, unknown>
 type Child = Node | string | null | false | undefined
@@ -25,7 +26,7 @@ const color = (c: Company) => SECTORS[c.sector][1]
 const month = (d: string) =>
   d.length === 4 ? d : new Date(`${d}-15`).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
 const day = (d: string) => new Date(`${d}T12:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
-const where = (c: Company) => (c.district ? `${c.district}, placed by district` : `${c.address}${c.approximate ? ', position approximate' : ''}`)
+const where = (c: Company) => (c.nowhere ? 'Address not confirmed yet, so it is not on the map.' : c.district ? `${c.district}, placed by district` : `${c.address}${c.approximate ? ', position approximate' : ''}`)
 
 export type Light = 'now' | 'day' | 'night'
 export type Actions = {
@@ -48,7 +49,7 @@ export class Ui {
   private status = h('button', { class: 'status', onclick: () => this.store.clear() })
   private results = h('ul', { class: 'results', hidden: true, id: 'results', role: 'listbox', 'aria-label': 'Search results' })
   private input = h('input', {
-    type: 'search', placeholder: 'Search companies, places, products', 'aria-label': 'Search', autocomplete: 'off',
+    type: 'search', placeholder: innerWidth < 760 ? 'Search companies' : 'Search companies, places, products', 'aria-label': 'Search', autocomplete: 'off',
     role: 'combobox', 'aria-controls': 'results', 'aria-expanded': 'false',
   }) as HTMLInputElement
   private lightButton = h('button', { onclick: () => this.nextLight() })
@@ -60,10 +61,11 @@ export class Ui {
   private filterBody = h('div')
   private light: Light = 'now'
   private level: Level = (localStorage.getItem('munich-building:level') as Level) ?? 'dinner'
-  private sort: { key: string; up: boolean } = { key: 'name', up: true }
+  private sort: { key: string; up: boolean } = { key: 'score', up: false }
   private cursor = -1
   private opener: Element | null = null
   current: Company | null = null
+  private grip = h('button', { class: 'grip', 'aria-label': 'Make the profile taller or shorter', onclick: () => this.stretch(!this.panel.classList.contains('tall')) })
 
   constructor(root: HTMLElement, private store: Store, private act: Actions) {
     root.append(
@@ -84,6 +86,7 @@ export class Ui {
     this.nextLight(true)
     this.wireSearch()
     this.buildFilters()
+    this.dragSheet(this.panel, () => this.act.open(null))
     addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return
       if (!this.results.hidden) this.closeResults()
@@ -166,6 +169,7 @@ export class Ui {
       h('fieldset', {}, h('legend', {}, 'My map'),
         h('button', { class: 'chip', 'data-key': 'mine', 'aria-pressed': String(store.mine), onclick: () => ((store.mine = !store.mine), store.apply()) }, 'Marked by me', h('small', {}, String(Object.keys(notes.all).length)))),
       missing.length ? h('p', { class: 'missing' }, `Not collected yet: ${missing.join(', ')}.`) : null,
+      h('button', { class: 'done', 'data-key': 'done', onclick: () => this.showFilters(false) }, `Show ${store.matches.size} ${store.matches.size === 1 ? 'company' : 'companies'}`),
     )
     this.filters.scrollTop = scroll
     if (focus) this.filters.querySelector<HTMLElement>(`[data-key="${CSS.escape(focus)}"]`)?.focus()
@@ -185,10 +189,12 @@ export class Ui {
       ['name', 'Company', (c) => c.name.toLowerCase(), (c) => c.name],
       ['sector', 'Sector', (c) => SECTORS[c.sector][0], (c) => SECTORS[c.sector][0]],
       ['area', 'Area', (c) => c.area, (c) => c.area],
+      ['team', 'People', (c) => (c.team ? parseInt(c.team) : undefined), (c) => c.teamText ?? ''],
       ['founded', 'Founded', (c) => c.founded, (c) => String(c.founded ?? '')],
       ['raised', 'Raised', (c) => c.raised, (c) => (c.raised === undefined ? '' : money(c.raised))],
       ['stage', 'Stage', (c) => c.stage, (c) => c.stage ?? ''],
     ]
+    cols.push(['score', 'Our rating', (c) => c.score, (c) => String(c.score)])
     const by = cols.find(([k]) => k === this.sort.key)![2]
     const rows = [...this.store.matches].sort((a, b) => {
       const [x, y] = [by(a), by(b)]
@@ -201,7 +207,7 @@ export class Ui {
         ? h('table', {},
             h('thead', {}, h('tr', {}, ...cols.map(([k, label]) =>
               h('th', { scope: 'col', 'aria-sort': this.sort.key === k ? (this.sort.up ? 'ascending' : 'descending') : 'none' },
-                h('button', { onclick: () => { this.sort = { key: k, up: this.sort.key === k ? !this.sort.up : k !== 'raised' }; this.drawList() } }, label, this.sort.key === k ? (this.sort.up ? ' ↑' : ' ↓') : '')),
+                h('button', { onclick: () => { this.sort = { key: k, up: this.sort.key === k ? !this.sort.up : k !== 'raised' && k !== 'team' && k !== 'score' }; this.drawList() } }, label, this.sort.key === k ? (this.sort.up ? ' ↑' : ' ↓') : '')),
             ))),
             h('tbody', {}, ...rows.map((c) =>
               h('tr', { color: color(c), onclick: () => this.act.open(c) }, ...cols.map(([k, , , show]) =>
@@ -273,6 +279,47 @@ export class Ui {
     this.card.style.top = `${y + t + 30 > innerHeight ? y - t - 18 : y + 18}px`
   }
 
+  // On phones the profile is a sheet: drag its top edge up for more, down to close it.
+
+  private stretch(tall: boolean) {
+    this.panel.classList.toggle('tall', tall)
+    if (!tall) this.panel.scrollTop = 0
+  }
+
+  private dragSheet(sheet: HTMLElement, close: () => void) {
+    let start: { y: number; at: number } | null = null
+    let dy = 0
+    const finish = () => {
+      if (!start) return
+      const quick = Math.abs(dy) / Math.max(1, performance.now() - start.at) > 0.5
+      start = null
+      sheet.style.transform = ''
+      sheet.classList.remove('dragging')
+      if (Math.abs(dy) < 12) return
+      const tall = sheet.classList.contains('tall')
+      if (dy < -40 || (quick && dy < 0)) this.stretch(true)
+      else if (dy > 90 || (quick && dy > 0)) tall && dy < innerHeight * 0.5 ? this.stretch(false) : close()
+    }
+    sheet.addEventListener('touchstart', (e) => {
+      // Inside a tall sheet a finger scrolls the text, unless it starts at the very top.
+      const top = (e.target as HTMLElement).closest('.grip, .kind, h2')
+      if (innerWidth >= 760 || e.touches.length > 1 || !(top || (sheet.scrollTop <= 0 && !sheet.classList.contains('tall')))) return
+      if ((e.target as HTMLElement).closest('.close, textarea, .tabs, .near')) return
+      start = { y: e.touches[0].clientY, at: performance.now() }
+      dy = 0
+    }, { passive: true })
+    sheet.addEventListener('touchmove', (e) => {
+      if (!start) return
+      dy = e.touches[0].clientY - start.y
+      if (Math.abs(dy) < 6) return
+      if (e.cancelable) e.preventDefault()
+      sheet.classList.add('dragging')
+      sheet.style.transform = `translateY(${dy < 0 ? Math.max(-60, dy * 0.5) : dy}px)`
+    }, { passive: false })
+    sheet.addEventListener('touchend', finish)
+    sheet.addEventListener('touchcancel', finish)
+  }
+
   // Profile
 
   async open(c: Company | null) {
@@ -280,6 +327,7 @@ export class Ui {
     this.current = c
     this.card.hidden = true
     this.panel.hidden = !c
+    this.stretch(false)
     if (innerWidth < 760 && c) {
       this.showFilters(false)
       this.showList(false)
@@ -317,11 +365,14 @@ export class Ui {
       setLevel(this.level in LEVELS ? this.level : 'dinner')
     }
     const known: [string, string][] = []
-    if (!p && c.depth === 'light') {
-      if (c.founded) known.push([String(c.founded), 'founded'])
-      if (c.raised) known.push([money(c.raised), `raised${c.raisedYear ? ` in ${c.raisedYear}` : ''}`])
-      if (c.stage) known.push([c.stage, 'latest stage'])
+    const gaps: string[] = []
+    if (c.depth === 'light') {
+      c.founded ? known.push([String(c.founded), 'founded']) : gaps.push('founding year')
+      c.teamText ? known.push([c.teamText, 'people, directory figure']) : gaps.push('team size')
+      c.raised ? known.push([money(c.raised), c.raisedYear ? `raised in ${c.raisedYear}` : 'raised, latest known figure']) : gaps.push('funding')
+      c.stage ? known.push([c.stage, 'latest stage']) : gaps.push('stage')
     }
+    const alike = this.store.similar(c)
     const near = this.store.neighbors(c)
     const note = notes.all[c.id] ?? {}
     const mark = (key: 'follow' | 'visited', label: string) => {
@@ -338,20 +389,26 @@ export class Ui {
     memo.value = note.text ?? ''
 
     fill(this.panel,
+      this.grip,
       h('button', { class: 'close', 'aria-label': 'Close profile', onclick: () => this.act.open(null) }, '×'),
-      h('p', { class: 'kind' }, `${SECTORS[c.sector][0]}, ${c.district ?? c.area}`),
+      h('p', { class: 'kind' }, `${SECTORS[c.sector][0]}, ${c.nowhere ? 'address not confirmed' : (c.district ?? c.area)}`),
       h('h2', {}, c.name),
       h('p', { class: 'lead' }, c.hover),
       p && h('dl', { class: 'facts' }, ...p.facts.map((f) => h('div', {}, h('dt', {}, f.value), h('dd', {}, f.label, ' ', cite(f.source))))),
       known.length ? h('dl', { class: 'facts' }, ...known.map(([v, l]) => h('div', {}, h('dt', {}, v), h('dd', {}, l)))) : null,
+      gaps.length ? h('p', { class: 'fine gaps' }, `Not published or not found yet: ${gaps.join(', ')}.`) : null,
+      c.website && h('p', { class: 'links' }, link(c.website, 'Visit the website')),
+      h('div', {}, h('h3', {}, 'How new is the technology?'), h('div', { class: 'novelty', role: 'img', 'aria-label': `${c.ratings[0]} out of 5` }, ...[1, 2, 3, 4, 5].map((n) => h('i', { class: n <= c.ratings[0] ? 'on' : undefined }))), h('p', {}, `${NOVELTY[c.ratings[0]]}. `, h('small', {}, 'Our own rating.'))),
+      c.depth === 'light' && h('div', {}, h('h3', {}, `The idea behind it: ${kitName(c.kit)!.toLowerCase()}`), h('p', {}, kitAbout(c.kit))),
       c.depth === 'scene' && h('div', { class: 'levels' }, p ? h('h3', {}, 'Explain it at my level') : 'Loading the full profile', p && tabs, p && text),
       p && h('div', { class: 'real' }, h('div', {}, h('h3', {}, 'Real today'), h('p', {}, p.today)), h('div', {}, h('h3', {}, 'Planned'), h('p', {}, p.next))),
       p && h('div', {}, h('h3', {}, 'Milestones'), h('ol', { class: 'timeline' }, ...p.timeline.map((t) => h('li', { class: t.planned ? 'planned' : undefined }, h('time', {}, month(t.date)), h('span', {}, t.text, ' ', cite(t.source)))))),
-      near.length ? h('div', {}, h('h3', {}, c.district ? 'Also on the map' : 'In the neighborhood'), h('div', { class: 'near' }, ...near.map(([d, o]) =>
+      alike.length ? h('div', {}, h('h3', {}, 'Same kind of technology'), h('div', { class: 'near' }, ...alike.map((o) => h('button', { color: color(o), onclick: () => this.act.open(o) }, o.name)))) : null,
+      near.length && !c.nowhere ? h('div', {}, h('h3', {}, c.district ? 'Also on the map' : 'In the neighborhood'), h('div', { class: 'near' }, ...near.map(([d, o]) =>
         h('button', { color: color(o), onclick: () => this.act.open(o) }, o.name, c.district ? null : h('small', {}, d < 40 ? 'same address' : d < 950 ? `${Math.round(d / 50) * 50} m` : `${(d / 1000).toFixed(1)} km`))))) : null,
       h('div', {}, h('h3', {}, 'Your own map'), h('div', { class: 'mine' }, mark('follow', 'Follow'), mark('visited', 'Visited')), memo, h('p', { class: 'fine' }, 'Saved in this browser only.')),
       p?.links.length ? h('p', { class: 'links' }, ...p.links.map((l) => link(l.url, l.label))) : null,
-      h('footer', {}, h('p', {}, where(c)), h('ol', {}, ...c.sources.map((s) => h('li', {}, link(s.url, s.title)))), h('p', {}, `Last checked ${day(c.checked)}.${c.depth === 'scene' ? ' The scene illustrates what the company makes, not its actual site.' : ''}`)),
+      h('footer', {}, h('p', {}, where(c)), h('ol', {}, ...c.sources.map((s) => h('li', {}, link(s.url, s.title)))), h('p', {}, `Last checked ${day(c.checked)}.${c.depth === 'scene' ? ' The scene illustrates what the company makes, not its actual site.' : ' The small model shows the kind of technology, not the company\'s own product.'}`)),
     )
   }
 

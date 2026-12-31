@@ -1,0 +1,40 @@
+{
+  "id": "tanso",
+  "name": "Tanso",
+  "sector": "climate",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Tracks the carbon footprint of industrial manufacturers.",
+  "address": "Leopoldstraße 55, 80802 München",
+  "at": [
+    11.58532,
+    48.16128
+  ],
+  "founded": 2021,
+  "raised": 21,
+  "stage": "Series A",
+  "score": 46,
+  "ratings": [
+    2,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Failory, startups in Munich",
+      "url": "https://www.failory.com/startups/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all"
+    }
+  ],
+  "website": "https://www.tanso.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,34 @@
+{
+  "id": "mynaric",
+  "name": "Mynaric",
+  "sector": "space",
+  "kit": "laser",
+  "depth": "light",
+  "hover": "Makes laser links that send data between satellites and aircraft.",
+  "address": "Friedrichshafener Str. 1, 82205 Gilching",
+  "at": [
+    11.2822,
+    48.09074
+  ],
+  "raised": 314,
+  "score": 74,
+  "ratings": [
+    4,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=3"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://mynaric.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

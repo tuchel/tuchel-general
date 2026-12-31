@@ -1,0 +1,35 @@
+{
+  "id": "betterfront",
+  "name": "Betterfront",
+  "sector": "finance",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Runs the back office of investment funds.",
+  "address": "Kaufingerstraße 1-5, 80331 München",
+  "at": [
+    11.57406,
+    48.13712
+  ],
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, finance startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/fintech-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.betterfront.io",
+  "checked": "2026-12-31",
+  "collected": true
+}

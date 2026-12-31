@@ -1,0 +1,39 @@
+{
+  "id": "holoride",
+  "name": "Holoride",
+  "sector": "mobility",
+  "kit": "headset",
+  "depth": "light",
+  "hover": "Matches virtual reality to the movement of the car you ride in.",
+  "address": "Mühldorfstr. 8, 81671 München",
+  "at": [
+    11.61057,
+    48.12836
+  ],
+  "stage": "Series A",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 70,
+  "ratings": [
+    4,
+    2,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Seedtable, AI startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/ai-startups-munich"
+    },
+    {
+      "title": "Seedtable, mobility startups in Munich",
+      "url": "https://www.seedtable.com/mobility-transportation-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

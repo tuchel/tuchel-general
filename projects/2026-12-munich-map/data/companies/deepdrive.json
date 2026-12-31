@@ -18,7 +18,22 @@
     {
       "title": "Munich ecosystem overview",
       "url": "https://www.scalablepod.it/en/ecosystem/munich/"
+    },
+    {
+      "title": "Munich Startup, series B",
+      "url": "https://www.munich-startup.de/en/104794/deepdrive-series-b/"
     }
   ],
-  "checked": "2026-12-30"
+  "checked": "2026-12-30",
+  "kit": "motor",
+  "score": 86,
+  "ratings": [
+    5,
+    4,
+    3,
+    4
+  ],
+  "team": "51-250",
+  "teamText": "51 to 100",
+  "stage": "Series B"
 }

@@ -1,0 +1,35 @@
+{
+  "id": "myra-security",
+  "name": "Myra Security",
+  "sector": "software",
+  "kit": "shield",
+  "depth": "light",
+  "hover": "Protects websites of banks and public offices from attacks.",
+  "address": "Landsberger Str. 187, 80687 München",
+  "at": [
+    11.522,
+    48.14089
+  ],
+  "team": "51-250",
+  "teamText": "101 to 250",
+  "score": 52,
+  "ratings": [
+    3,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, data startups in Munich",
+      "url": "https://www.seedtable.com/business-intelligence-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.myrasecurity.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

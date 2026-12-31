@@ -1,0 +1,45 @@
+{
+  "id": "delicious-data",
+  "name": "Delicious Data",
+  "sector": "food",
+  "kit": "bowl",
+  "depth": "light",
+  "hover": "Predicts how many meals a canteen needs, so less food is thrown away.",
+  "address": "Sonnenstraße 3-2, 80331 München",
+  "at": [
+    11.56581,
+    48.13842
+  ],
+  "founded": 2017,
+  "raised": 2.5,
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "score": 60,
+  "ratings": [
+    3,
+    2,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Seedtable, AI startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/ai-startups-munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=3"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.delicious-data.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

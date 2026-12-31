@@ -1,0 +1,41 @@
+{
+  "id": "conxai",
+  "name": "CONXAI",
+  "sector": "software",
+  "kit": "crane",
+  "depth": "light",
+  "hover": "Builds AI helpers for architects and construction companies.",
+  "address": "Watzmannstraße 43, 81541 München",
+  "approximate": true,
+  "at": [
+    11.58565,
+    48.11704
+  ],
+  "raised": 8.1,
+  "stage": "Seed",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 56,
+  "ratings": [
+    3,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Seedtable, AI startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/ai-startups-munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=2"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

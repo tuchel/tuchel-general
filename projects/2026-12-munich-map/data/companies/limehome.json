@@ -1,0 +1,29 @@
+{
+  "id": "limehome",
+  "name": "Limehome",
+  "sector": "consumer",
+  "kit": "hotel",
+  "depth": "light",
+  "hover": "Rents designed apartments for short stays across Europe.",
+  "address": "Rosenheimer Straße 143A, 81671 München",
+  "at": [
+    11.60458,
+    48.12319
+  ],
+  "score": 36,
+  "ratings": [
+    1,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.limehome.com"
+    }
+  ],
+  "website": "https://www.limehome.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

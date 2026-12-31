@@ -1,0 +1,24 @@
+{
+  "id": "cankado",
+  "name": "Cankado",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Supports cancer patients with a digital diary on prescription.",
+  "founded": 2015,
+  "score": 42,
+  "ratings": [
+    2,
+    1,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

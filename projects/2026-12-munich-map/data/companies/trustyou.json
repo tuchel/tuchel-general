@@ -1,0 +1,29 @@
+{
+  "id": "trustyou",
+  "name": "TrustYou",
+  "sector": "software",
+  "kit": "chat",
+  "depth": "light",
+  "hover": "Collects and analyzes hotel reviews.",
+  "address": "Agnes-Pockels-Bogen 1, 80992 München",
+  "at": [
+    11.53245,
+    48.17426
+  ],
+  "raised": 4.6,
+  "score": 38,
+  "ratings": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

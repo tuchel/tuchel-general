@@ -1,0 +1,34 @@
+{
+  "id": "auterion",
+  "name": "Auterion",
+  "sector": "defense",
+  "kit": "drone",
+  "depth": "light",
+  "hover": "Writes the operating system that many drones fly on.",
+  "district": "Aubing",
+  "at": [
+    11.413,
+    48.1565
+  ],
+  "score": 82,
+  "ratings": [
+    4,
+    5,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, defense news",
+      "url": "https://www.munich-startup.de/en/tag/defencetech/"
+    },
+    {
+      "title": "Auterion, series B",
+      "url": "https://auterion.com/auterion-raises-130-million-series-b-as-their-ai-enabled-software-powering-low-cost-commercial-hardware-at-scale-transforms-warfare/"
+    }
+  ],
+  "stage": "Series B",
+  "raised": 120,
+  "checked": "2026-12-31",
+  "collected": true
+}

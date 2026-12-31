@@ -1,0 +1,29 @@
+{
+  "id": "secfix",
+  "name": "Secfix",
+  "sector": "software",
+  "kit": "shield",
+  "depth": "light",
+  "hover": "Automates the security certificates that software companies need.",
+  "address": "Erika-Mann-Straße 25, 80636 München",
+  "at": [
+    11.54284,
+    48.14283
+  ],
+  "raised": 14.5,
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,24 @@
+{
+  "id": "deoxy",
+  "name": "DEOXY",
+  "sector": "life",
+  "kit": "dna",
+  "depth": "light",
+  "hover": "Reads the genes of single cells.",
+  "founded": 2021,
+  "score": 66,
+  "ratings": [
+    4,
+    2,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,35 @@
+{
+  "id": "predium",
+  "name": "Predium",
+  "sector": "software",
+  "kit": "house",
+  "depth": "light",
+  "hover": "Shows property owners which buildings to renovate first.",
+  "address": "Lerchenfeldstraße 30, 80538 München",
+  "at": [
+    11.59506,
+    48.14813
+  ],
+  "raised": 13.6,
+  "stage": "Series A",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    }
+  ],
+  "website": "https://predium.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

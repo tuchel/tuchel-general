@@ -1,0 +1,35 @@
+{
+  "id": "workerbase",
+  "name": "Workerbase",
+  "sector": "software",
+  "kit": "watch",
+  "depth": "light",
+  "hover": "Sends factory workers their tasks on a smartwatch.",
+  "address": "Gotzinger Str. 48, 81371 München",
+  "at": [
+    11.55025,
+    48.11902
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 38,
+  "ratings": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, hardware startups in Munich",
+      "url": "https://www.seedtable.com/hardware-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://workerbase.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

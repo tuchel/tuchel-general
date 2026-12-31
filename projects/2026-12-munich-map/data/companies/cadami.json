@@ -1,0 +1,34 @@
+{
+  "id": "cadami",
+  "name": "Cadami",
+  "sector": "life",
+  "kit": "chip",
+  "depth": "light",
+  "hover": "Speeds up the handling of large data sets, for example in genetics.",
+  "address": "Metzstraße 14B, 81667 München",
+  "at": [
+    11.5982,
+    48.12911
+  ],
+  "founded": 2015,
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://cadami.net",
+  "checked": "2026-12-31",
+  "collected": true
+}

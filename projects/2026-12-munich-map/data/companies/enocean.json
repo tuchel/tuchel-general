@@ -1,0 +1,30 @@
+{
+  "id": "enocean",
+  "name": "EnOcean",
+  "sector": "software",
+  "kit": "sensor",
+  "depth": "light",
+  "hover": "Makes switches and sensors that need no battery: a press or light powers them.",
+  "address": "St.-Martin-Straße 76, 81541 München",
+  "at": [
+    11.59815,
+    48.11598
+  ],
+  "stage": "Series D or later",
+  "score": 70,
+  "ratings": [
+    4,
+    2,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "website": "https://www.enocean.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

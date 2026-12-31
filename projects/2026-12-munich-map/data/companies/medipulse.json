@@ -1,0 +1,36 @@
+{
+  "id": "medipulse",
+  "name": "Medipulse",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Takes over the office work of medical practices with AI.",
+  "address": "Sendlinger Str. 2, 80331 München",
+  "at": [
+    11.57286,
+    48.13642
+  ],
+  "raised": 2.6,
+  "raisedYear": 2026,
+  "stage": "Pre-seed",
+  "score": 46,
+  "ratings": [
+    2,
+    3,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, health news",
+      "url": "https://www.munich-startup.de/en/tag/healthtech/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.medipulse.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

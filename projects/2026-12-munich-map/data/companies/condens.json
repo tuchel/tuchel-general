@@ -1,0 +1,34 @@
+{
+  "id": "condens",
+  "name": "Condens",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Organizes interviews and research about users.",
+  "address": "Heßstr. 38, 80798 München",
+  "at": [
+    11.567,
+    48.15164
+  ],
+  "founded": 2019,
+  "score": 32,
+  "ratings": [
+    1,
+    1,
+    2,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://condens.io",
+  "checked": "2026-12-31",
+  "collected": true
+}

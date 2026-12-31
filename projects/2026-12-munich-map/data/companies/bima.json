@@ -1,0 +1,23 @@
+{
+  "id": "bima",
+  "name": "BiMA",
+  "sector": "consumer",
+  "kit": "book",
+  "depth": "light",
+  "hover": "Makes calm audio and play content for children.",
+  "score": 32,
+  "ratings": [
+    1,
+    1,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, manufacturing startups in Munich",
+      "url": "https://www.seedtable.com/manufacturing-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

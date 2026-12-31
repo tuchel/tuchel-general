@@ -1,0 +1,29 @@
+{
+  "id": "timebro",
+  "name": "timeBro",
+  "sector": "software",
+  "kit": "watch",
+  "depth": "light",
+  "hover": "Records working time on projects automatically.",
+  "address": "Zeppelinstraße 73, 81669 München",
+  "at": [
+    11.58639,
+    48.13016
+  ],
+  "stage": "Pre-seed",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

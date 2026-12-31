@@ -1,0 +1,40 @@
+{
+  "id": "pina-earth",
+  "name": "Pina Earth",
+  "sector": "climate",
+  "kit": "tree",
+  "depth": "light",
+  "hover": "Pays forest owners for climate-ready forests through carbon certificates.",
+  "address": "Schwanthalerstr. 32, 80336 München",
+  "at": [
+    11.55974,
+    48.13757
+  ],
+  "raised": 2.1,
+  "stage": "Seed",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 64,
+  "ratings": [
+    3,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Y Combinator companies in Munich",
+      "url": "https://www.vcbacked.co/yc/location/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=2"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

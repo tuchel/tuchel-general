@@ -1,0 +1,29 @@
+{
+  "id": "banksapi",
+  "name": "BANKSapi",
+  "sector": "finance",
+  "kit": "coins",
+  "depth": "light",
+  "hover": "Connects apps to the accounts of 3,000 banks.",
+  "address": "Pettenkoferstraße 35, 80336 München",
+  "at": [
+    11.554,
+    48.1349
+  ],
+  "score": 38,
+  "ratings": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.banksapi.de"
+    }
+  ],
+  "website": "https://banksapi.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

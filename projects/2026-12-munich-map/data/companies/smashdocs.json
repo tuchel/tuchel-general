@@ -1,0 +1,29 @@
+{
+  "id": "smashdocs",
+  "name": "SMASHDOCS",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Lets teams write long documents together in the browser.",
+  "address": "Würmtalstraße 20 a, 81375 München",
+  "at": [
+    11.49537,
+    48.11246
+  ],
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "website": "https://www.smashdocs.net",
+  "checked": "2026-12-31",
+  "collected": true
+}

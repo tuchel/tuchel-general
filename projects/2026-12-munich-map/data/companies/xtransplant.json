@@ -1,0 +1,29 @@
+{
+  "id": "xtransplant",
+  "name": "XTransplant",
+  "sector": "life",
+  "kit": "heart",
+  "depth": "light",
+  "hover": "Works on transplanting pig hearts into people.",
+  "address": "Wangener Str. 10, 82319 Starnberg",
+  "at": [
+    11.37072,
+    48.02868
+  ],
+  "founded": 2020,
+  "score": 92,
+  "ratings": [
+    5,
+    3,
+    5,
+    5
+  ],
+  "sources": [
+    {
+      "title": "LMU Munich, spin-offs",
+      "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

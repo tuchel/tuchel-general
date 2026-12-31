@@ -1,0 +1,23 @@
+{
+  "id": "bleenco",
+  "name": "Bleenco",
+  "sector": "software",
+  "kit": "factory",
+  "depth": "light",
+  "hover": "Watches factory safety and quality with cameras.",
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

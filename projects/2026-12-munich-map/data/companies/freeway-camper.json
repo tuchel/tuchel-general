@@ -1,0 +1,35 @@
+{
+  "id": "freeway-camper",
+  "name": "freeway camper",
+  "sector": "mobility",
+  "kit": "van",
+  "depth": "light",
+  "hover": "Rents out camper vans for road trips.",
+  "address": "Verdistr. 126, 81247 München",
+  "at": [
+    11.46189,
+    48.16504
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 36,
+  "ratings": [
+    1,
+    1,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, mobility startups in Munich",
+      "url": "https://www.seedtable.com/mobility-transportation-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.freeway-camper.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

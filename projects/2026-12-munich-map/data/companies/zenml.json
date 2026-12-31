@@ -1,0 +1,34 @@
+{
+  "id": "zenml",
+  "name": "ZenML",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Offers open-source tools to build and run machine learning.",
+  "address": "Schellingstr. 36, 80799 München",
+  "at": [
+    11.57513,
+    48.15066
+  ],
+  "raised": 5.9,
+  "stage": "Seed",
+  "score": 52,
+  "ratings": [
+    3,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=5"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

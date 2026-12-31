@@ -1,0 +1,29 @@
+{
+  "id": "tradelink",
+  "name": "TradeLink",
+  "sector": "mobility",
+  "kit": "truck",
+  "depth": "light",
+  "hover": "Plans when trucks load and unload at warehouses.",
+  "address": "Leopoldstraße 8, 80802 München",
+  "at": [
+    11.58345,
+    48.15312
+  ],
+  "stage": "Series A",
+  "score": 38,
+  "ratings": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

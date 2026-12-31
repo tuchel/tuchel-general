@@ -1,0 +1,41 @@
+{
+  "id": "workerhero",
+  "name": "WorkerHero",
+  "sector": "software",
+  "kit": "people",
+  "depth": "light",
+  "hover": "Finds skilled and manual workers for companies.",
+  "address": "Kapuzinerstraße 9, 80337 München",
+  "at": [
+    11.5574,
+    48.12779
+  ],
+  "raised": 4.6,
+  "stage": "Series A",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 38,
+  "ratings": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Seedtable, AI startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/ai-startups-munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=2"
+    }
+  ],
+  "website": "https://www.workerhero.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

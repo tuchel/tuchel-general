@@ -1,0 +1,29 @@
+{
+  "id": "carsync",
+  "name": "CARSYNC",
+  "sector": "mobility",
+  "kit": "car",
+  "depth": "light",
+  "hover": "Manages company cars and driver logs.",
+  "address": "Joseph-Dollinger-Bogen 28, 80807 München",
+  "at": [
+    11.60598,
+    48.18518
+  ],
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "website": "https://www.carsync.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -10,7 +10,14 @@ export type Company = {
   district?: string
   approximate?: boolean
   area: string
+  /** Meters east and north of Marienplatz. Means nothing when `nowhere` is set. */
   xy: [number, number]
+  nowhere?: boolean // no confirmed address, so it is in the list and search but not on the map
+  kit: string // which model of the shared kit it shows
+  score: number
+  ratings: [tech: number, momentum: number, picture: number, roots: number]
+  website?: string
+  teamText?: string
   plot?: [number, number]
   founded?: number
   team?: string
@@ -50,7 +57,10 @@ export const SECTORS = {
 } as const
 export type Sector = keyof typeof SECTORS
 
-export const money = (m: number) => (m >= 1000 ? `€${+(m / 1000).toFixed(1)} billion` : `€${m} million`)
+export const money = (m: number) => (m >= 1000 ? `€${+(m / 1000).toFixed(1)} billion` : `€${+m.toFixed(1)} million`)
+
+/** Our own rating of how new a company's technology is. The scale is written down in README.md. */
+export const NOVELTY = ['Not rated', 'Standard technology, well used', 'A new mix of known technology', 'Strong technology of its own', 'A new approach or rare science', 'Could be a world first']
 
 export type Facet = { key: string; label: string; options: [string, string][]; get: (c: Company) => string | undefined }
 
@@ -61,11 +71,18 @@ const STAGES: [RegExp, string][] = [
   [/pre-seed|seed/i, 'seed'],
   [/series a/i, 'a'],
   [/series b/i, 'b'],
-  [/series/i, 'c'],
+  [/series|growth/i, 'c'],
+  [/./, 'other'],
 ]
 
 export const FACETS: Facet[] = [
   { key: 'sector', label: 'Sector', options: Object.entries(SECTORS).map(([k, [label]]) => [k, label]), get: (c) => c.sector },
+  {
+    key: 'novelty',
+    label: 'How new the technology is, our rating',
+    options: [5, 4, 3, 2, 1].map((n) => [String(n), NOVELTY[n]]),
+    get: (c) => String(c.ratings[0]),
+  },
   {
     key: 'raised',
     label: 'Money raised, latest known figure',
@@ -75,13 +92,13 @@ export const FACETS: Facet[] = [
   {
     key: 'stage',
     label: 'Stage',
-    options: [['seed', 'Pre-seed or seed'], ['a', 'Series A'], ['b', 'Series B'], ['c', 'Series C or later'], ['acquired', 'Acquired']],
+    options: [['seed', 'Pre-seed or seed'], ['a', 'Series A'], ['b', 'Series B'], ['c', 'Series C or later'], ['acquired', 'Acquired'], ['other', 'Loans and other funding']],
     get: (c) => STAGES.find(([re]) => re.test(c.stage ?? ''))?.[1],
   },
   {
     key: 'team',
     label: 'Team size',
-    options: [['1-10', '1 to 10'], ['11-50', '11 to 50'], ['51-200', '51 to 200'], ['201-1000', '201 to 1,000'], ['1000+', 'Over 1,000']],
+    options: [['1-10', '1 to 10'], ['11-50', '11 to 50'], ['51-250', '51 to 250'], ['251-1000', '251 to 1,000'], ['1000+', 'Over 1,000']],
     get: (c) => c.team,
   },
   {
@@ -115,6 +132,7 @@ export class Store {
     const data = (await (await fetch(`${import.meta.env.BASE_URL}data/index.json`)).json()) as { areas: Area[]; companies: Company[] }
     this.areas = data.areas
     this.companies = data.companies
+    for (const c of this.companies) if (!c.xy) Object.assign(c, { nowhere: true, xy: [0, 0] })
     if (import.meta.env.DEV) this.stress(Number(new URLSearchParams(location.search).get('stress')))
     this.companies.sort((a, b) => weight(b) - weight(a) || a.name.localeCompare(b.name))
     for (const c of this.companies) this.byId.set(c.id, c)
@@ -131,7 +149,7 @@ export class Store {
       const a = mix(37.7) * Math.PI * 2
       this.companies.push({
         id: `test-${i}`, name: `Test ${i}`, sector: keys[i % keys.length], depth: 'light', hover: 'Invented entry for testing the map at full size.',
-        address: 'Teststraße 1', area: base.name, xy: [Math.round(base.at[0] + r * Math.cos(a)), Math.round(base.at[1] + r * Math.sin(a))],
+        address: 'Teststraße 1', kit: this.companies[i % this.companies.length].kit, score: 0, ratings: [1, 1, 1, 1], area: base.name, xy: [Math.round(base.at[0] + r * Math.cos(a)), Math.round(base.at[1] + r * Math.sin(a))],
         ...(i % 3 ? { founded: 2006 + (i % 21) } : {}), ...(i % 2 ? { raised: (i * 37) % 160 } : {}), sources: [], checked: '2026-12-30',
       })
     }
@@ -198,17 +216,22 @@ export class Store {
 
   neighbors(c: Company) {
     return this.companies
-      .filter((o) => o !== c && !o.district)
+      .filter((o) => o !== c && !o.district && !o.nowhere)
       .map((o) => [Math.hypot(o.xy[0] - c.xy[0], o.xy[1] - c.xy[1]), o] as const)
       .sort((a, b) => a[0] - b[0])
       .slice(0, 4)
+  }
+
+  /** Others with the same kind of technology, highest score first. */
+  similar(c: Company) {
+    return this.companies.filter((o) => o !== c && o.kit === c.kit).slice(0, 5)
   }
 }
 
 const fold = (s: string) => s.toLowerCase().replaceAll('ß', 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim()
 
 /** Which companies earn a sign first when there is not room for all of them. */
-export const weight = (c: Company) => (c.depth === 'scene' ? 1000 : 0) + Math.log10(1 + (c.raised ?? 0)) * 100
+export const weight = (c: Company) => c.score + (c.depth === 'scene' ? 15 : 0)
 
 type Note = { follow?: boolean; visited?: boolean; text?: string }
 const KEY = 'munich-building:notes'

@@ -1,0 +1,34 @@
+{
+  "id": "isar-getriebetechnik",
+  "name": "Isar Getriebetechnik",
+  "sector": "robotics",
+  "kit": "factory",
+  "depth": "light",
+  "hover": "Makes gearboxes that spin at extremely high speed.",
+  "address": "Münchener Str. 101, 85737 Ismaning",
+  "at": [
+    11.65661,
+    48.20813
+  ],
+  "founded": 2008,
+  "score": 60,
+  "ratings": [
+    3,
+    2,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://www.isargetriebe.de"
+    },
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    }
+  ],
+  "website": "https://www.isargetriebe.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,41 @@
+{
+  "id": "kranus-health",
+  "name": "Kranus Health",
+  "sector": "life",
+  "kit": "pill",
+  "depth": "light",
+  "hover": "Treats bladder and men's health problems with apps on prescription.",
+  "address": "Rosental 7, 80331 München",
+  "at": [
+    11.57481,
+    48.13551
+  ],
+  "raised": 19.6,
+  "stage": "Series A",
+  "team": "51-250",
+  "teamText": "51 to 100",
+  "score": 46,
+  "ratings": [
+    2,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "StartupBlink, health startups in Munich",
+      "url": "https://www.startupblink.com/top-startups/munich-de/healthtech"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    }
+  ],
+  "website": "https://www.kranushealth.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

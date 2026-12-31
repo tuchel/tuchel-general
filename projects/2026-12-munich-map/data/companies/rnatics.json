@@ -1,0 +1,33 @@
+{
+  "id": "rnatics",
+  "name": "RNATICS",
+  "sector": "life",
+  "kit": "lungs",
+  "depth": "light",
+  "hover": "Develops an inhaled RNA medicine for inflamed and scarred lungs.",
+  "address": "Am Klopferspitz 19A, 82152 Planegg",
+  "at": [
+    11.4584,
+    48.10734
+  ],
+  "score": 66,
+  "ratings": [
+    4,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, health news",
+      "url": "https://www.munich-startup.de/en/tag/healthtech/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://rnatics.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,34 @@
+{
+  "id": "cargokite",
+  "name": "CargoKite",
+  "sector": "mobility",
+  "kit": "kite",
+  "depth": "light",
+  "hover": "Designs small cargo ships without crew, pulled across the sea by a kite.",
+  "address": "Stefan-George-Ring 23, 81929 München",
+  "at": [
+    11.64938,
+    48.1417
+  ],
+  "score": 88,
+  "ratings": [
+    5,
+    3,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, mobility startups in Munich",
+      "url": "https://www.seedtable.com/mobility-transportation-startups-munich"
+    },
+    {
+      "title": "Munich Startup, pre-seed round",
+      "url": "https://www.munich-startup.de/en/tag/cargokite/"
+    }
+  ],
+  "founded": 2022,
+  "stage": "Pre-seed",
+  "checked": "2026-12-31",
+  "collected": true
+}

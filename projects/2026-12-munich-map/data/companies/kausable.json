@@ -1,0 +1,23 @@
+{
+  "id": "kausable",
+  "name": "kausable",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Builds AI that understands cause and effect.",
+  "score": 68,
+  "ratings": [
+    4,
+    3,
+    2,
+    4
+  ],
+  "sources": [
+    {
+      "title": "UnternehmerTUM Funding for Innovators, portfolio",
+      "url": "https://f4.fund/firms/unternehmertum-funding-for-innovators/portfolio"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

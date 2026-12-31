@@ -1,0 +1,35 @@
+{
+  "id": "wellabe",
+  "name": "Wellabe",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Offers health checks at the workplace.",
+  "address": "Agnes-Pockels-Bogen 1, 80992 München",
+  "at": [
+    11.53222,
+    48.17381
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, health startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/health-tech-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.wellabe.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

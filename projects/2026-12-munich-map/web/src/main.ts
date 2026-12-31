@@ -45,7 +45,7 @@ async function start() {
       light = l
       shade()
     },
-    zoom: (f) => map?.zoom(f),
+    zoom: (f) => map?.zoomTo(f),
     home: () => map?.fly(HOME.x, HOME.y, HOME.h),
     layout: (inset) => map && (map.inset = inset),
   })

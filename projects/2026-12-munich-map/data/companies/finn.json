@@ -23,5 +23,15 @@
       "url": "https://www.munich-startup.de/en/news/these-munich-unicorns-shape-the-startup-scene-in-2026"
     }
   ],
-  "checked": "2026-12-30"
+  "checked": "2026-12-30",
+  "kit": "car",
+  "score": 44,
+  "ratings": [
+    1,
+    4,
+    3,
+    3
+  ],
+  "team": "251-1000",
+  "teamText": "501 to 1,000"
 }

@@ -1,0 +1,23 @@
+{
+  "id": "quint",
+  "name": "Quint",
+  "sector": "quantum",
+  "kit": "cryostat",
+  "depth": "light",
+  "hover": "Builds superconducting quantum processors that correct their own errors.",
+  "score": 82,
+  "ratings": [
+    5,
+    3,
+    3,
+    4
+  ],
+  "sources": [
+    {
+      "title": "Munich Quantum Valley, startups",
+      "url": "https://munich-quantum-valley.de/industry/entrepreneurship"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

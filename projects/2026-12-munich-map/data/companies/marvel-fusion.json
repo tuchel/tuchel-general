@@ -18,7 +18,23 @@
     {
       "title": "Munich ecosystem overview",
       "url": "https://www.scalablepod.it/en/ecosystem/munich/"
+    },
+    {
+      "title": "Marvel Fusion, series B",
+      "url": "https://marvelfusion.com/series-b/"
     }
   ],
-  "checked": "2026-12-30"
+  "checked": "2026-12-30",
+  "kit": "laser",
+  "score": 92,
+  "ratings": [
+    5,
+    4,
+    4,
+    5
+  ],
+  "team": "51-250",
+  "teamText": "51 to 200",
+  "stage": "Series B",
+  "raised": 170
 }

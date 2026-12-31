@@ -98,5 +98,15 @@
   "founded": 2018,
   "raised": 1800,
   "raisedYear": 2026,
-  "stage": "Series F"
+  "stage": "Series F",
+  "kit": "arm",
+  "score": 100,
+  "ratings": [
+    5,
+    5,
+    5,
+    5
+  ],
+  "team": "1000+",
+  "teamText": "Over 1,000"
 }

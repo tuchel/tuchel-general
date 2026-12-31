@@ -1,0 +1,24 @@
+{
+  "id": "forto",
+  "name": "Forto",
+  "sector": "mobility",
+  "kit": "ship",
+  "depth": "light",
+  "hover": "Ships freight worldwide and tracks it online.",
+  "founded": 2016,
+  "score": 50,
+  "ratings": [
+    2,
+    2,
+    3,
+    5
+  ],
+  "sources": [
+    {
+      "title": "Technical University of Munich, startup wall",
+      "url": "https://www.tum.de/en/innovation/entrepreneurship/for-alumni-corporates/tum-start-up-wall"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

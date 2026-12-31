@@ -1,0 +1,24 @@
+{
+  "id": "onvy",
+  "name": "ONVY",
+  "sector": "life",
+  "kit": "watch",
+  "depth": "light",
+  "hover": "Turns data from watches and rings into health advice.",
+  "founded": 2020,
+  "score": 38,
+  "ratings": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, AI startups in Munich",
+      "url": "https://www.seedtable.com/ai-startups-munich"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

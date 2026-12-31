@@ -1,0 +1,30 @@
+{
+  "id": "greenforce",
+  "name": "Greenforce",
+  "sector": "food",
+  "kit": "bowl",
+  "depth": "light",
+  "hover": "Makes plant-based meat, egg and cheese, often as powder.",
+  "address": "Streitfeldstraße 25c, 81673 München",
+  "at": [
+    11.62071,
+    48.13174
+  ],
+  "stage": "Seed",
+  "score": 46,
+  "ratings": [
+    2,
+    1,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    }
+  ],
+  "website": "https://www.greenforce.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

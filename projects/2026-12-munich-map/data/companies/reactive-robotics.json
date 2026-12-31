@@ -1,0 +1,44 @@
+{
+  "id": "reactive-robotics",
+  "name": "Reactive Robotics",
+  "sector": "robotics",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Builds robots that get intensive care patients moving while still in bed.",
+  "address": "Landsberger Straße 234, 80687 München",
+  "at": [
+    11.51097,
+    48.14254
+  ],
+  "raised": 15.1,
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 78,
+  "ratings": [
+    4,
+    3,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, deep technology startups in Munich",
+      "url": "https://www.seedtable.com/deep-tech-startups-munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    },
+    {
+      "title": "EU-Startups, medical devices in Munich",
+      "url": "https://www.eu-startups.com/27-top-medical-device-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.reactive-robotics.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

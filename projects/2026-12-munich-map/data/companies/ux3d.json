@@ -1,0 +1,40 @@
+{
+  "id": "ux3d",
+  "name": "UX3D",
+  "sector": "software",
+  "kit": "headset",
+  "depth": "light",
+  "hover": "Develops software for real-time 3D graphics.",
+  "address": "Konrad-Zuse-Platz 8, 81829 München",
+  "at": [
+    11.68933,
+    48.13755
+  ],
+  "stage": "Seed",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "score": 52,
+  "ratings": [
+    3,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "List of machine learning startups in Munich",
+      "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    },
+    {
+      "title": "Seedtable, AI startups in Munich",
+      "url": "https://seedtable-eu.onrender.com/ai-startups-munich"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://ux3d.io",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,35 @@
+{
+  "id": "penzilla",
+  "name": "Penzilla",
+  "sector": "finance",
+  "kit": "coins",
+  "depth": "light",
+  "hover": "Manages company pensions for employers.",
+  "address": "Sandstraße 33, 80335 München",
+  "at": [
+    11.55646,
+    48.14958
+  ],
+  "raised": 2.9,
+  "stage": "Seed",
+  "score": 28,
+  "ratings": [
+    1,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Seedtable, Munich startup map",
+      "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Clera, Munich startup map",
+      "url": "https://www.getclera.com/map/city/munich/all?page=5"
+    }
+  ],
+  "website": "https://penzilla.de",
+  "checked": "2026-12-31",
+  "collected": true
+}
