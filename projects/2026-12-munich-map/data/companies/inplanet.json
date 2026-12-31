@@ -17,6 +17,10 @@
     {
       "title": "Munich Startup, climate news",
       "url": "https://www.munich-startup.de/en/tag/climatetech/"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/inplanet"
     }
   ],
   "checked": "2026-12-30",
@@ -27,5 +31,8 @@
     2,
     4,
     4
-  ]
+  ],
+  "team": "51-250",
+  "teamText": "51 to 200",
+  "founded": 2022
 }

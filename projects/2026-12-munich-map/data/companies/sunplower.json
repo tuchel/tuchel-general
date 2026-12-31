@@ -1,0 +1,26 @@
+{
+  "id": "sunplower",
+  "name": "Sunplower",
+  "sector": "climate",
+  "kit": "turbine",
+  "depth": "light",
+  "hover": "Builds a propeller that harvests sun and wind and also gives thrust.",
+  "founded": 2020,
+  "score": 74,
+  "ratings": [
+    4,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/sunplower-propeller-gmbh"
+    }
+  ],
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "checked": "2026-12-31",
+  "collected": true
+}

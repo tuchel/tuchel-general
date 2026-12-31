@@ -20,6 +20,10 @@
     {
       "title": "Munich Startup, space news",
       "url": "https://www.munich-startup.de/en/tag/spacetech/"
+    },
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem"
     }
   ],
   "checked": "2026-12-30",
@@ -30,5 +34,8 @@
     4,
     4,
     3
-  ]
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "founded": 2019
 }

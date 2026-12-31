@@ -1,0 +1,24 @@
+{
+  "id": "lymb-io",
+  "name": "LYMB.iO",
+  "sector": "consumer",
+  "kit": "game",
+  "depth": "light",
+  "hover": "Turns a wall or squash court into a video game you play with a ball.",
+  "founded": 2016,
+  "score": 64,
+  "ratings": [
+    3,
+    2,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/lymb-io-gmbh"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

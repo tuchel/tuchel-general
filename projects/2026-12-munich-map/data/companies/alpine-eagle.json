@@ -18,6 +18,10 @@
     {
       "title": "Clera, Munich startups",
       "url": "https://www.getclera.com/map/city/munich/all"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/alpine_eagle"
     }
   ],
   "checked": "2026-12-30",
@@ -28,5 +32,6 @@
     3,
     3,
     3
-  ]
+  ],
+  "stage": "Seed"
 }

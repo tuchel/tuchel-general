@@ -1,0 +1,24 @@
+{
+  "id": "pylehound",
+  "name": "Pylehound",
+  "sector": "software",
+  "kit": "book",
+  "depth": "light",
+  "hover": "Finds the exact quote lawyers need in piles of files.",
+  "founded": 2025,
+  "score": 38,
+  "ratings": [
+    2,
+    1,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/pylehound"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

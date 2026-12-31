@@ -25,9 +25,15 @@
     {
       "title": "Overture Maps, address",
       "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Munich Startup, buyer found",
+      "url": "https://www.munich-startup.de/en/news/after-insolvency-noyes-technologies-finds-buyer"
     }
   ],
   "website": "https://noyes-tech.com",
+  "stage": "Acquired",
+  "history": "Filed for insolvency in 2023. The Austrian Knapp group bought it in February 2024 and kept all 19 people in Munich.",
   "checked": "2026-12-31",
   "collected": true
 }

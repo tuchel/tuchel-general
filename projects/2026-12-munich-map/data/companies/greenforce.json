@@ -22,9 +22,16 @@
     {
       "title": "Seedtable, Munich startup map",
       "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem"
     }
   ],
   "website": "https://www.greenforce.com",
+  "team": "51-250",
+  "teamText": "51 to 200",
+  "founded": 2020,
   "checked": "2026-12-31",
   "collected": true
 }

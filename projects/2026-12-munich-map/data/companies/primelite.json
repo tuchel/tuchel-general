@@ -1,0 +1,34 @@
+{
+  "id": "primelite",
+  "name": "primelite",
+  "sector": "quantum",
+  "kit": "chip",
+  "depth": "light",
+  "hover": "Makes LED light sources that print the patterns on chips.",
+  "address": "Tegernseer Platz 7, 81541 München",
+  "at": [
+    11.58,
+    48.11546
+  ],
+  "founded": 2016,
+  "score": 66,
+  "ratings": [
+    4,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/primelite-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://primleite.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

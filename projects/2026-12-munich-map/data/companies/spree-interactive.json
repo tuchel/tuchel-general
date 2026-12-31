@@ -1,0 +1,34 @@
+{
+  "id": "spree-interactive",
+  "name": "SPREE Interactive",
+  "sector": "consumer",
+  "kit": "headset",
+  "depth": "light",
+  "hover": "Builds virtual reality arenas where families play together.",
+  "address": "Theresienhöhe 5, 80339 München",
+  "at": [
+    11.54816,
+    48.13672
+  ],
+  "founded": 2017,
+  "score": 64,
+  "ratings": [
+    3,
+    2,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/spree-interactive-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://jointhespree.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

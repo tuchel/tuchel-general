@@ -21,8 +21,13 @@
     {
       "title": "Seedtable, AI startups in Munich",
       "url": "https://www.seedtable.com/ai-startups-munich"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/beyond_presence"
     }
   ],
+  "stage": "Seed",
   "checked": "2026-12-31",
   "collected": true
 }

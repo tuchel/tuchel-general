@@ -18,6 +18,10 @@
     {
       "title": "Failory, Munich startups",
       "url": "https://www.failory.com/startups/munich"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/kinexon"
     }
   ],
   "checked": "2026-12-30",
@@ -30,5 +34,6 @@
     4
   ],
   "team": "251-1000",
-  "teamText": "251 to 500"
+  "teamText": "251 to 500",
+  "stage": "Series A"
 }

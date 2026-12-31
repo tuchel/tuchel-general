@@ -25,10 +25,16 @@
     {
       "title": "Munich Startup, pre-seed round",
       "url": "https://www.munich-startup.de/en/tag/cargokite/"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/cargokite"
     }
   ],
   "founded": 2022,
   "stage": "Pre-seed",
+  "team": "1-10",
+  "teamText": "2 to 10",
   "checked": "2026-12-31",
   "collected": true
 }

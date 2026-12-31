@@ -22,8 +22,13 @@
     {
       "title": "Clera, Munich startup map",
       "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/codasip"
     }
   ],
+  "stage": "Series A",
   "checked": "2026-12-31",
   "collected": true
 }

@@ -1,0 +1,25 @@
+{
+  "id": "air2growth",
+  "name": "Air2Growth",
+  "sector": "climate",
+  "kit": "plant",
+  "depth": "light",
+  "hover": "Feeds CO2 from factories to microalgae and makes fertilizer.",
+  "score": 74,
+  "ratings": [
+    4,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/air2growth"
+    }
+  ],
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "checked": "2026-12-31",
+  "collected": true
+}

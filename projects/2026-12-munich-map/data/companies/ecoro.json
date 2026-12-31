@@ -1,0 +1,34 @@
+{
+  "id": "ecoro",
+  "name": "ecoro",
+  "sector": "mobility",
+  "kit": "rover",
+  "depth": "light",
+  "hover": "Runs driverless shuttles that move goods between factory halls.",
+  "address": "Wagmüllerstraße 16, 80538 München",
+  "at": [
+    11.58886,
+    48.14186
+  ],
+  "founded": 2022,
+  "score": 64,
+  "ratings": [
+    3,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/ecoro-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.ecoro-road.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

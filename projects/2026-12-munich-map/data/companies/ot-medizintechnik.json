@@ -1,0 +1,34 @@
+{
+  "id": "ot-medizintechnik",
+  "name": "OT Medizintechnik",
+  "sector": "life",
+  "kit": "clinic",
+  "depth": "light",
+  "hover": "Makes bone implants that fit through small cuts.",
+  "address": "Aldringenstraße 7, 80639 München",
+  "at": [
+    11.53036,
+    48.15528
+  ],
+  "founded": 2015,
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/ot-medizintechnik-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.otmedtec.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

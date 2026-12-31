@@ -22,9 +22,16 @@
     {
       "title": "Seedtable, Munich startup map",
       "url": "https://seedtable.com/startup-map/munich"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/electrochaea"
     }
   ],
   "website": "https://www.electrochaea.com",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "founded": 2010,
   "checked": "2026-12-31",
   "collected": true
 }

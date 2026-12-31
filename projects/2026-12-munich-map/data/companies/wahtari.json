@@ -1,0 +1,34 @@
+{
+  "id": "wahtari",
+  "name": "wahtari",
+  "sector": "software",
+  "kit": "sensor",
+  "depth": "light",
+  "hover": "Builds cameras that think for themselves on the factory floor.",
+  "address": "Münchener Straße 14, 85540 Haar",
+  "at": [
+    11.72318,
+    48.10828
+  ],
+  "founded": 2019,
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/wahtari-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://wahtari.io",
+  "checked": "2026-12-31",
+  "collected": true
+}

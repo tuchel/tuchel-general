@@ -1,0 +1,34 @@
+{
+  "id": "ariadne",
+  "name": "Ariadne",
+  "sector": "software",
+  "kit": "sensor",
+  "depth": "light",
+  "hover": "Shows how visitors move through airports and shops.",
+  "address": "Brecherspitzstraße 8, 81541 München",
+  "at": [
+    11.58944,
+    48.11572
+  ],
+  "founded": 2019,
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/ariadne-maps-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.ariadne.inc",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -34,9 +34,17 @@
     {
       "title": "Overture Maps, address",
       "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/cosinuss"
     }
   ],
   "website": "https://www.cosinuss.com",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "stage": "Acquired",
+  "history": "The rescue equipment maker corpuls bought it in June 2025.",
   "checked": "2026-12-31",
   "collected": true
 }

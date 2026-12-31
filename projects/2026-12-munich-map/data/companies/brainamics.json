@@ -29,9 +29,16 @@
     {
       "title": "Overture Maps, address",
       "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/brainamics"
     }
   ],
   "website": "https://www.brainamics.de",
+  "team": "1-10",
+  "teamText": "2 to 10",
+  "founded": 2022,
   "checked": "2026-12-31",
   "collected": true
 }

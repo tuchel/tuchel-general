@@ -1,0 +1,26 @@
+{
+  "id": "devanthro",
+  "name": "Devanthro",
+  "sector": "robotics",
+  "kit": "arm",
+  "depth": "light",
+  "hover": "Builds humanoid robots that help older people live at home.",
+  "founded": 2023,
+  "score": 92,
+  "ratings": [
+    5,
+    4,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/devanthro"
+    }
+  ],
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "checked": "2026-12-31",
+  "collected": true
+}

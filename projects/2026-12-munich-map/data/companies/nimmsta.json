@@ -28,9 +28,14 @@
     {
       "title": "Seedtable, hardware startups in Munich",
       "url": "https://www.seedtable.com/hardware-startups-munich"
+    },
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem"
     }
   ],
   "website": "https://nimmsta.com",
+  "founded": 2019,
   "checked": "2026-12-31",
   "collected": true
 }

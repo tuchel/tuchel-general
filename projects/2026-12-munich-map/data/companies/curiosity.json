@@ -25,9 +25,16 @@
     {
       "title": "Overture Maps, address",
       "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem"
     }
   ],
   "website": "https://curiosity.ai",
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "founded": 2018,
   "checked": "2026-12-31",
   "collected": true
 }

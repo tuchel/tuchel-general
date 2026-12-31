@@ -121,6 +121,7 @@ fieldset legend { font-weight: 800; margin-bottom: 6px; padding: 0; }
 .facts dt { font-size: 25px; font-weight: 800; line-height: 1.1; }
 .facts dd { font-size: 15px; line-height: 1.3; color: var(--soft); margin-top: 2px; }
 .gaps { margin-top: 10px; }
+.past { margin-top: 10px; font-size: 15px; }
 .novelty { display: flex; gap: 5px; margin-bottom: 7px; }
 .novelty i { width: 34px; height: 12px; background: var(--wash); }
 .novelty i.on { background: var(--c); }

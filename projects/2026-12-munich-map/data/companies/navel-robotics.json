@@ -1,0 +1,36 @@
+{
+  "id": "navel-robotics",
+  "name": "navel robotics",
+  "sector": "robotics",
+  "kit": "people",
+  "depth": "light",
+  "hover": "Builds a small social robot that chats with people.",
+  "address": "Agnes-Pockels-Bogen 1, 80992 München",
+  "at": [
+    11.53222,
+    48.17381
+  ],
+  "founded": 2017,
+  "score": 78,
+  "ratings": [
+    4,
+    3,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/navel-robotics-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.navelrobotics.com",
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "checked": "2026-12-31",
+  "collected": true
+}

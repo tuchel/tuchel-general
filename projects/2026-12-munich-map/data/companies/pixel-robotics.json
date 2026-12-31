@@ -1,0 +1,36 @@
+{
+  "id": "pixel-robotics",
+  "name": "Pixel Robotics",
+  "sector": "robotics",
+  "kit": "rover",
+  "depth": "light",
+  "hover": "Builds warehouse robots that find their way by camera.",
+  "address": "Wilhelmine-Reichard-Straße 7, 80935 München",
+  "at": [
+    11.5479,
+    48.19063
+  ],
+  "founded": 2020,
+  "score": 74,
+  "ratings": [
+    4,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/pixel-robotics-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.pixel-robotics.eu",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "checked": "2026-12-31",
+  "collected": true
+}

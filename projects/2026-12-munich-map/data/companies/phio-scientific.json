@@ -17,8 +17,14 @@
     {
       "title": "LMU Munich, spin-offs",
       "url": "https://www.lmu.de/de/forschung/entrepreneurship-und-transfer/gruendungsberatung/spin-offs-aus-der-lmu/"
+    },
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem"
     }
   ],
+  "team": "11-50",
+  "teamText": "11 to 50",
   "checked": "2026-12-31",
   "collected": true
 }

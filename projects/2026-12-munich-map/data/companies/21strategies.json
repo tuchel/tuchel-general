@@ -23,8 +23,13 @@
     {
       "title": "Seedtable, finance startups in Munich",
       "url": "https://seedtable-eu.onrender.com/fintech-startups-munich"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/21strategies"
     }
   ],
+  "stage": "Early round",
   "checked": "2026-12-31",
   "collected": true
 }

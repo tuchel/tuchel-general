@@ -33,8 +33,13 @@
     {
       "title": "Clera, Munich startup map",
       "url": "https://www.getclera.com/map/city/munich/all?page=3"
+    },
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem"
     }
   ],
+  "founded": 2021,
   "checked": "2026-12-31",
   "collected": true
 }

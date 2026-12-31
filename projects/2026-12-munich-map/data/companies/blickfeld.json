@@ -33,8 +33,18 @@
     {
       "title": "List of machine learning startups in Munich",
       "url": "https://github.com/alxschwrz/awesome-machine-learning-startups-munich"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/blickfeld"
+    },
+    {
+      "title": "Munich Startup, part of Senstar",
+      "url": "https://www.munich-startup.de/en/news/blickfeld-becomes-part-of-senstar"
     }
   ],
+  "stage": "Acquired",
+  "history": "Went through insolvency in 2024 and came out of it. Senstar of Canada announced the purchase in December 2025.",
   "checked": "2026-12-31",
   "collected": true
 }

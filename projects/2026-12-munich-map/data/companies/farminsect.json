@@ -1,0 +1,24 @@
+{
+  "id": "farminsect",
+  "name": "FarmInsect",
+  "sector": "food",
+  "kit": "field",
+  "depth": "light",
+  "hover": "Lets farmers raise insect larvae as animal feed.",
+  "founded": 2019,
+  "score": 68,
+  "ratings": [
+    3,
+    3,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/farminsect-gmbh"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

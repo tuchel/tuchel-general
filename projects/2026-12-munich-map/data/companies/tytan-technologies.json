@@ -26,8 +26,15 @@
     {
       "title": "Munich Startup, defense news",
       "url": "https://www.munich-startup.de/en/tag/defencetech/"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/tytan_technologies"
     }
   ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "founded": 2023,
   "checked": "2026-12-31",
   "collected": true
 }

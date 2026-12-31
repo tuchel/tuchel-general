@@ -1,0 +1,24 @@
+{
+  "id": "redrink",
+  "name": "redrink",
+  "sector": "food",
+  "kit": "bottle",
+  "depth": "light",
+  "hover": "Mixes 60 drinks from tap water without bottles.",
+  "founded": 2023,
+  "score": 46,
+  "ratings": [
+    2,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/redrink-gmbh"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

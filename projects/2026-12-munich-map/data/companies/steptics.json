@@ -1,0 +1,26 @@
+{
+  "id": "steptics",
+  "name": "steptics",
+  "sector": "life",
+  "kit": "shoe",
+  "depth": "light",
+  "hover": "Makes carbon fiber prostheses by machine, not by hand.",
+  "founded": 2022,
+  "score": 64,
+  "ratings": [
+    3,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/steptics"
+    }
+  ],
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -28,9 +28,14 @@
     {
       "title": "Seedtable, mobility startups in Munich",
       "url": "https://www.seedtable.com/mobility-transportation-startups-munich"
+    },
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem"
     }
   ],
   "website": "https://www.jolt.energy",
+  "founded": 2018,
   "checked": "2026-12-31",
   "collected": true
 }

@@ -1,0 +1,29 @@
+{
+  "id": "spyra",
+  "name": "Spyra",
+  "sector": "consumer",
+  "kit": "game",
+  "depth": "light",
+  "hover": "Makes electronic water guns that shoot single bursts.",
+  "founded": 2018,
+  "score": 54,
+  "ratings": [
+    2,
+    2,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/spyra-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.spyra.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

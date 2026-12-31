@@ -28,9 +28,14 @@
     {
       "title": "Munich Startup, company entry",
       "url": "https://www.munich-startup.de/startups/air-up/"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/air_up"
     }
   ],
   "website": "https://www.air-up.com",
+  "stage": "Growth round",
   "checked": "2026-12-31",
   "collected": true
 }

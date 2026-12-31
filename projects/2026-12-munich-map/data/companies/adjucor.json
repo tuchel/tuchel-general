@@ -25,9 +25,14 @@
     {
       "title": "Overture Maps, address",
       "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/adjucor"
     }
   ],
   "website": "https://www.adjucor.com",
+  "stage": "Series B",
   "checked": "2026-12-31",
   "collected": true
 }

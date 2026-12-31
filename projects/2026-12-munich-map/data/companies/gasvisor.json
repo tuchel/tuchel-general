@@ -1,0 +1,24 @@
+{
+  "id": "gasvisor",
+  "name": "Gasvisor",
+  "sector": "software",
+  "kit": "sensor",
+  "depth": "light",
+  "hover": "Reorders gas cylinders before they run empty.",
+  "founded": 2023,
+  "score": 46,
+  "ratings": [
+    2,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/gastimate-technologies-gmbh"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

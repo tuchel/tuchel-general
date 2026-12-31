@@ -1,0 +1,33 @@
+{
+  "id": "octoscreen",
+  "name": "OctoScreen",
+  "sector": "software",
+  "kit": "shop",
+  "depth": "light",
+  "hover": "Rates business locations from 35,000 data sources.",
+  "address": "Kazmairstraße 60, 80339 München",
+  "at": [
+    11.53498,
+    48.13505
+  ],
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/octoscreen"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.octoscreen.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -1,0 +1,34 @@
+{
+  "id": "visevi-robotics",
+  "name": "visevi robotics",
+  "sector": "robotics",
+  "kit": "arm",
+  "depth": "light",
+  "hover": "Gives robot arms a sense of position from cameras alone.",
+  "address": "Hohenlindener Straße 1, 81677 München",
+  "at": [
+    11.62517,
+    48.13687
+  ],
+  "founded": 2019,
+  "score": 66,
+  "ratings": [
+    4,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/visevi-robotics-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.visevi.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

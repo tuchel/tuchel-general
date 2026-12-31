@@ -30,9 +30,15 @@
     {
       "title": "Overture Maps, address",
       "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/menlo_systems"
     }
   ],
   "website": "https://www.menlosystems.com",
+  "team": "51-250",
+  "teamText": "51 to 200",
   "checked": "2026-12-31",
   "collected": true
 }

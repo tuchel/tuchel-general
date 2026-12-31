@@ -1,0 +1,26 @@
+{
+  "id": "modiblast-pharma",
+  "name": "ModiBlast Pharma",
+  "sector": "life",
+  "kit": "pill",
+  "depth": "light",
+  "hover": "Turns leukemia cells into cells that fight the leukemia.",
+  "founded": 2020,
+  "score": 76,
+  "ratings": [
+    5,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/modiblast-pharma"
+    }
+  ],
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -28,9 +28,14 @@
     {
       "title": "Overture Maps, address",
       "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem"
     }
   ],
   "website": "https://www.visionhealth.gmbh",
+  "founded": 2017,
   "checked": "2026-12-31",
   "collected": true
 }

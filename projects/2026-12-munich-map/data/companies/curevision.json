@@ -31,9 +31,15 @@
     {
       "title": "Overture Maps, address",
       "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem"
     }
   ],
   "website": "https://www.curevision.de",
+  "team": "11-50",
+  "teamText": "11 to 50",
   "checked": "2026-12-31",
   "collected": true
 }

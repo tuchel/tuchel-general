@@ -1,0 +1,26 @@
+{
+  "id": "unitelabs",
+  "name": "UniteLabs",
+  "sector": "life",
+  "kit": "lab",
+  "depth": "light",
+  "hover": "Connects lab machines so AI can run experiments.",
+  "founded": 2022,
+  "score": 60,
+  "ratings": [
+    3,
+    3,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/unitelabs"
+    }
+  ],
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "checked": "2026-12-31",
+  "collected": true
+}

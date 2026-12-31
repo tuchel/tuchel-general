@@ -1,0 +1,24 @@
+{
+  "id": "gna-biosolutions",
+  "name": "GNA Biosolutions",
+  "sector": "life",
+  "kit": "dna",
+  "depth": "light",
+  "hover": "Speeds up genetic tests for germs.",
+  "founded": 2010,
+  "score": 66,
+  "ratings": [
+    4,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/gna-biosolutions-gmbh"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

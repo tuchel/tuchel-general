@@ -1,0 +1,34 @@
+{
+  "id": "landpack",
+  "name": "Landpack",
+  "sector": "consumer",
+  "kit": "bottle",
+  "depth": "light",
+  "hover": "Keeps food parcels cold with straw instead of foam.",
+  "address": "Steinlacher Weg 1, 82239 Alling",
+  "at": [
+    11.29734,
+    48.13444
+  ],
+  "founded": 2014,
+  "score": 54,
+  "ratings": [
+    2,
+    2,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/landpack-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://landpack.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -21,8 +21,13 @@
     {
       "title": "EU-Startups, medical devices in Munich",
       "url": "https://www.eu-startups.com/27-top-medical-device-startups-and-companies-in-munich/"
+    },
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem"
     }
   ],
+  "founded": 2017,
   "checked": "2026-12-31",
   "collected": true
 }

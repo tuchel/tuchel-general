@@ -24,6 +24,7 @@ export type Company = {
   raised?: number // millions of euros
   raisedYear?: number
   stage?: string
+  history?: string // insolvency or change of owner, one or two sentences
   hiring?: boolean
   revenue?: string // millions of euros
   sources: { title: string; url: string }[]
@@ -68,10 +69,10 @@ const band = (v: number | undefined, edges: [number, string][]) => (v === undefi
 
 const STAGES: [RegExp, string][] = [
   [/acquired/i, 'acquired'],
-  [/pre-seed|seed/i, 'seed'],
+  [/pre-seed|seed|early/i, 'seed'],
   [/series a/i, 'a'],
   [/series b/i, 'b'],
-  [/series|growth/i, 'c'],
+  [/series|growth|stock/i, 'c'],
   [/./, 'other'],
 ]
 
@@ -92,7 +93,7 @@ export const FACETS: Facet[] = [
   {
     key: 'stage',
     label: 'Stage',
-    options: [['seed', 'Pre-seed or seed'], ['a', 'Series A'], ['b', 'Series B'], ['c', 'Series C or later'], ['acquired', 'Acquired'], ['other', 'Loans and other funding']],
+    options: [['seed', 'Early or seed'], ['a', 'Series A'], ['b', 'Series B'], ['c', 'Series C, growth or listed'], ['acquired', 'Acquired'], ['other', 'Loans and other funding']],
     get: (c) => STAGES.find(([re]) => re.test(c.stage ?? ''))?.[1],
   },
   {

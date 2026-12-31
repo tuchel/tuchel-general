@@ -1,0 +1,34 @@
+{
+  "id": "wxfusion",
+  "name": "WxFUSION",
+  "sector": "space",
+  "kit": "plane",
+  "depth": "light",
+  "hover": "Warns pilots and airports about storms in real time.",
+  "address": "Dornierstraße 4, 82205 Gilching",
+  "at": [
+    11.31191,
+    48.09334
+  ],
+  "founded": 2012,
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/wxfusion-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.wxfusion.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

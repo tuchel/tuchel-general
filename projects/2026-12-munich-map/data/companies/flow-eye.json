@@ -1,0 +1,24 @@
+{
+  "id": "flow-eye",
+  "name": "flow.eye",
+  "sector": "robotics",
+  "kit": "factory",
+  "depth": "light",
+  "hover": "Spots jams on conveyor belts with cameras.",
+  "founded": 2023,
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/flow-eye"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

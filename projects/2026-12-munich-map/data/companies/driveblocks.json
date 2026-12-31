@@ -27,9 +27,16 @@
     {
       "title": "Clera, Munich startup map",
       "url": "https://www.getclera.com/map/city/munich/all?page=5"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/driveblocks"
     }
   ],
   "website": "https://driveblocks.ai",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "founded": 2021,
   "checked": "2026-12-31",
   "collected": true
 }

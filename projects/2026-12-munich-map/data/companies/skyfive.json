@@ -1,0 +1,26 @@
+{
+  "id": "skyfive",
+  "name": "SkyFive",
+  "sector": "space",
+  "kit": "plane",
+  "depth": "light",
+  "hover": "Brings mobile broadband to planes from antennas on the ground.",
+  "founded": 2019,
+  "score": 74,
+  "ratings": [
+    4,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/skyfive-ag"
+    }
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "checked": "2026-12-31",
+  "collected": true
+}

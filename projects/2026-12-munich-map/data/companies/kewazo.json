@@ -17,6 +17,10 @@
     {
       "title": "Munich Startup, robotics news",
       "url": "https://www.munich-startup.de/en/tag/robotics/"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/kewazo"
     }
   ],
   "checked": "2026-12-30",
@@ -29,5 +33,7 @@
     4
   ],
   "team": "11-50",
-  "teamText": "11 to 50"
+  "teamText": "11 to 50",
+  "stage": "Growth round",
+  "founded": 2018
 }

@@ -1,0 +1,36 @@
+{
+  "id": "omegalambdatec",
+  "name": "OmegaLambdaTec",
+  "sector": "software",
+  "kit": "desk",
+  "depth": "light",
+  "hover": "Forecasts traffic, energy and demand from large data sets.",
+  "address": "Parkring 6, 85748 Garching",
+  "at": [
+    11.63524,
+    48.25188
+  ],
+  "founded": 2015,
+  "score": 52,
+  "ratings": [
+    3,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/omegalambdatec-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://omegalambdatec.com",
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "checked": "2026-12-31",
+  "collected": true
+}

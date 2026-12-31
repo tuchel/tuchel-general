@@ -27,9 +27,14 @@
     {
       "title": "Clera, Munich startup map",
       "url": "https://www.getclera.com/map/city/munich/all?page=3"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/luminovo"
     }
   ],
   "website": "https://www.luminovo.com",
+  "founded": 2017,
   "checked": "2026-12-31",
   "collected": true
 }

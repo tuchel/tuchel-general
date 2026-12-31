@@ -396,6 +396,7 @@ export class Ui {
       h('p', { class: 'lead' }, c.hover),
       p && h('dl', { class: 'facts' }, ...p.facts.map((f) => h('div', {}, h('dt', {}, f.value), h('dd', {}, f.label, ' ', cite(f.source))))),
       known.length ? h('dl', { class: 'facts' }, ...known.map(([v, l]) => h('div', {}, h('dt', {}, v), h('dd', {}, l)))) : null,
+      c.history && h('p', { class: 'past' }, h('b', {}, 'What happened: '), c.history),
       gaps.length ? h('p', { class: 'fine gaps' }, `Not published or not found yet: ${gaps.join(', ')}.`) : null,
       c.website && h('p', { class: 'links' }, link(c.website, 'Visit the website')),
       h('div', {}, h('h3', {}, 'How new is the technology?'), h('div', { class: 'novelty', role: 'img', 'aria-label': `${c.ratings[0]} out of 5` }, ...[1, 2, 3, 4, 5].map((n) => h('i', { class: n <= c.ratings[0] ? 'on' : undefined }))), h('p', {}, `${NOVELTY[c.ratings[0]]}. `, h('small', {}, 'Our own rating.'))),

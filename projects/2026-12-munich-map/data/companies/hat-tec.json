@@ -1,0 +1,31 @@
+{
+  "id": "hat-tec",
+  "name": "HAT.tec",
+  "sector": "defense",
+  "kit": "office",
+  "depth": "light",
+  "hover": "Writes mission planning software for drone operators.",
+  "founded": 2018,
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/hat-tec-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.hattec.de",
+  "team": "51-250",
+  "teamText": "About 70",
+  "checked": "2026-12-31",
+  "collected": true
+}

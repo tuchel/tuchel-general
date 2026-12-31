@@ -21,8 +21,14 @@
     {
       "title": "UnternehmerTUM Funding for Innovators, portfolio",
       "url": "https://f4.fund/firms/unternehmertum-funding-for-innovators/portfolio"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/qkera"
     }
   ],
+  "stage": "Seed",
+  "founded": 2024,
   "checked": "2026-12-31",
   "collected": true
 }

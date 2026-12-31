@@ -1,0 +1,34 @@
+{
+  "id": "4tiitoo",
+  "name": "4tiitoo",
+  "sector": "software",
+  "kit": "eye",
+  "depth": "light",
+  "hover": "Lets office workers steer the computer with their eyes.",
+  "address": "Rosenheimer Straße 139, 81671 München",
+  "at": [
+    11.60189,
+    48.12431
+  ],
+  "founded": 2014,
+  "score": 60,
+  "ratings": [
+    3,
+    2,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/4tiitoo-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.4tiitoo.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

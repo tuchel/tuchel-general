@@ -31,9 +31,14 @@
     {
       "title": "Overture Maps, address",
       "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/kaia_health"
     }
   ],
   "website": "https://kaiahealth.com",
+  "stage": "Series C",
   "checked": "2026-12-31",
   "collected": true
 }

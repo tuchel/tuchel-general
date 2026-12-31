@@ -1,0 +1,36 @@
+{
+  "id": "sewts",
+  "name": "sewts",
+  "sector": "robotics",
+  "kit": "shirt",
+  "depth": "light",
+  "hover": "Teaches robots to handle towels and other floppy fabric.",
+  "address": "Flößergasse 2, 81369 München",
+  "at": [
+    11.53716,
+    48.10646
+  ],
+  "founded": 2019,
+  "score": 88,
+  "ratings": [
+    5,
+    3,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/sewts-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.sewts.de",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "checked": "2026-12-31",
+  "collected": true
+}

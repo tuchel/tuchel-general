@@ -1,0 +1,34 @@
+{
+  "id": "respio",
+  "name": "Respio",
+  "sector": "life",
+  "kit": "lungs",
+  "depth": "light",
+  "hover": "Steers breathing training with thin and rich air.",
+  "address": "Konrad-Zuse-Platz 11, 81829 München",
+  "at": [
+    11.68853,
+    48.13813
+  ],
+  "founded": 2024,
+  "score": 46,
+  "ratings": [
+    2,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/respio"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://www.respio.de",
+  "checked": "2026-12-31",
+  "collected": true
+}

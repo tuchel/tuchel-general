@@ -25,9 +25,20 @@
     {
       "title": "Overture Maps, address",
       "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem"
+    },
+    {
+      "title": "Unternehmeredition, sale",
+      "url": "https://www.unternehmeredition.de/?p=74147"
     }
   ],
   "website": "https://inveox.com",
+  "stage": "Acquired",
+  "founded": 2017,
+  "history": "Filed for insolvency in 2024. A new investor bought it that November and carries on with a smaller team.",
   "checked": "2026-12-31",
   "collected": true
 }

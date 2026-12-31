@@ -26,9 +26,17 @@
     {
       "title": "Overture Maps, address",
       "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/audeering"
     }
   ],
   "website": "https://audeering.com",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "stage": "Acquired",
+  "history": "Agile Robots, also from Munich, bought it in March 2025.",
   "checked": "2026-12-31",
   "collected": true
 }

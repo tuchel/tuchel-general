@@ -26,10 +26,16 @@
     {
       "title": "tech.eu, total funding",
       "url": "https://tech.eu/2026/04/14/peak-quantum-reaches-eur5m-in-total-funding-for-quantum-chips/"
+    },
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem"
     }
   ],
   "stage": "Pre-seed",
   "raised": 5,
+  "team": "1-10",
+  "teamText": "1 to 10",
   "checked": "2026-12-31",
   "collected": true
 }

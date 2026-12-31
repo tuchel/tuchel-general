@@ -1,0 +1,24 @@
+{
+  "id": "additive-elements",
+  "name": "additive elements",
+  "sector": "software",
+  "kit": "factory",
+  "depth": "light",
+  "hover": "Develops the materials that 3D printers print with.",
+  "founded": 2015,
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/additive-elements-gmbh"
+    }
+  ],
+  "checked": "2026-12-31",
+  "collected": true
+}

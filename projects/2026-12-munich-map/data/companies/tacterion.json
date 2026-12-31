@@ -31,9 +31,15 @@
     {
       "title": "List of tech companies in Munich",
       "url": "https://www.github.com/rmellojunior/tech_companies_munich"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/tacterion"
     }
   ],
   "website": "https://www.tacterion.com",
+  "stage": "Series A",
+  "founded": 2015,
   "checked": "2026-12-31",
   "collected": true
 }

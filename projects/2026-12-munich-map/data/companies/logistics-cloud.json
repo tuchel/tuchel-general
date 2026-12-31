@@ -1,0 +1,26 @@
+{
+  "id": "logistics-cloud",
+  "name": "Logistics Cloud",
+  "sector": "software",
+  "kit": "parcel",
+  "depth": "light",
+  "hover": "Links shippers, carriers and warehouses through shared interfaces.",
+  "founded": 2018,
+  "score": 42,
+  "ratings": [
+    2,
+    2,
+    2,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/logistics-cloud"
+    }
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -20,10 +20,17 @@
     {
       "title": "Munich Startup, company entry",
       "url": "https://www.munich-startup.de/en/startups/omegga-gmbh/"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/omegga"
     }
   ],
   "founded": 2022,
   "website": "https://omegga.com",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "stage": "Seed",
   "checked": "2026-12-31",
   "collected": true
 }

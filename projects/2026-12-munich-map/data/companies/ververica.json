@@ -11,7 +11,7 @@
     48.13811
   ],
   "raised": 7.0,
-  "stage": "Series A",
+  "stage": "Acquired",
   "score": 66,
   "ratings": [
     4,
@@ -27,6 +27,10 @@
     {
       "title": "Clera, Munich startup map",
       "url": "https://www.getclera.com/map/city/munich/all?page=4"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/ververica"
     }
   ],
   "checked": "2026-12-31",

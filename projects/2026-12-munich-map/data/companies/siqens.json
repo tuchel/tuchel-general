@@ -21,9 +21,16 @@
     {
       "title": "Company website",
       "url": "https://www.siqens.de"
+    },
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem"
     }
   ],
   "website": "https://www.siqens.de",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "founded": 2012,
   "checked": "2026-12-31",
   "collected": true
 }

@@ -17,6 +17,10 @@
     {
       "title": "Munich ecosystem overview",
       "url": "https://www.scalablepod.it/en/ecosystem/munich/"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/konux"
     }
   ],
   "checked": "2026-12-30",
@@ -29,5 +33,7 @@
     4
   ],
   "team": "51-250",
-  "teamText": "101 to 250"
+  "teamText": "101 to 250",
+  "stage": "Series C",
+  "founded": 2014
 }

@@ -1,0 +1,36 @@
+{
+  "id": "pulsetrain",
+  "name": "Pulsetrain",
+  "sector": "mobility",
+  "kit": "battery",
+  "depth": "light",
+  "hover": "Makes electric car batteries last longer with smarter control.",
+  "address": "Taunusstraße 31, 80807 München",
+  "at": [
+    11.57912,
+    48.18914
+  ],
+  "founded": 2024,
+  "score": 78,
+  "ratings": [
+    4,
+    4,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/pulsetrain-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://pulsetrain.com",
+  "team": "51-250",
+  "teamText": "51 to 200",
+  "checked": "2026-12-31",
+  "collected": true
+}

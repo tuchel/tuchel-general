@@ -1,0 +1,25 @@
+{
+  "id": "tactilia",
+  "name": "Tactilia",
+  "sector": "robotics",
+  "kit": "arm",
+  "depth": "light",
+  "hover": "Builds a robot hand that comes close to human dexterity.",
+  "score": 74,
+  "ratings": [
+    4,
+    3,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/tactilia"
+    }
+  ],
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "checked": "2026-12-31",
+  "collected": true
+}

@@ -31,9 +31,14 @@
     {
       "title": "Overture Maps, address",
       "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/deltavision"
     }
   ],
   "website": "https://deltavision.space",
+  "founded": 2022,
   "checked": "2026-12-31",
   "collected": true
 }

@@ -7,7 +7,7 @@
   "hover": "Sells used cars online and delivers them.",
   "founded": 2015,
   "raised": 22,
-  "stage": "Series B",
+  "stage": "Acquired",
   "team": "11-50",
   "teamText": "11 to 50",
   "score": 28,
@@ -29,9 +29,14 @@
     {
       "title": "Overture Maps, address",
       "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Munich Startup, purchase",
+      "url": "https://www.munich-startup.de/en/130781/instamotion-acquired-by-czech-used-car-platform/"
     }
   ],
   "website": "https://www.instamotion.com",
+  "history": "Filed for insolvency in 2024. The Czech car dealer Carvago bought it in July 2024 and kept the name.",
   "checked": "2026-12-31",
   "collected": true
 }

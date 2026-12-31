@@ -21,9 +21,15 @@
     {
       "title": "Company website",
       "url": "https://www.tricares.com"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/tricares"
     }
   ],
   "website": "https://www.tricares.com",
+  "stage": "Series D",
+  "founded": 2013,
   "checked": "2026-12-31",
   "collected": true
 }

@@ -18,6 +18,10 @@
     {
       "title": "Munich ecosystem overview",
       "url": "https://www.scalablepod.it/en/ecosystem/munich/"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/magazino"
     }
   ],
   "checked": "2026-12-30",
@@ -28,5 +32,6 @@
     2,
     3,
     5
-  ]
+  ],
+  "history": "Now part of the forklift maker Jungheinrich."
 }

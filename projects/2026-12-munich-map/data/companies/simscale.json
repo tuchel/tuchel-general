@@ -18,6 +18,10 @@
     {
       "title": "Failory, Munich startups",
       "url": "https://www.failory.com/startups/munich"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/simscale"
     }
   ],
   "checked": "2026-12-30",
@@ -30,5 +34,6 @@
     5
   ],
   "team": "51-250",
-  "teamText": "101 to 250"
+  "teamText": "101 to 250",
+  "stage": "Growth round"
 }

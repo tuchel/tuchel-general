@@ -1,0 +1,34 @@
+{
+  "id": "rapitag",
+  "name": "Rapitag",
+  "sector": "software",
+  "kit": "shop",
+  "depth": "light",
+  "hover": "Unlocks the security tag once you pay by phone.",
+  "address": "Brecherspitzstraße 8, 81541 München",
+  "at": [
+    11.58944,
+    48.11572
+  ],
+  "founded": 2017,
+  "score": 50,
+  "ratings": [
+    2,
+    2,
+    4,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/rapitag-gmbh"
+    },
+    {
+      "title": "Overture Maps, address",
+      "url": "https://overturemaps.org"
+    }
+  ],
+  "website": "https://rapitag.com",
+  "checked": "2026-12-31",
+  "collected": true
+}

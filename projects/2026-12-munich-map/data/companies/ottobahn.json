@@ -26,9 +26,16 @@
     {
       "title": "Overture Maps, address",
       "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/ottobahn"
     }
   ],
   "website": "https://www.ottobahn.de",
+  "team": "1-10",
+  "teamText": "2 to 10",
+  "founded": 2019,
   "checked": "2026-12-31",
   "collected": true
 }

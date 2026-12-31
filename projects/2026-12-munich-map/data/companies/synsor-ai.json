@@ -1,0 +1,26 @@
+{
+  "id": "synsor-ai",
+  "name": "synsor.ai",
+  "sector": "robotics",
+  "kit": "sensor",
+  "depth": "light",
+  "hover": "Sees faults on the production line with one camera kit.",
+  "founded": 2021,
+  "score": 56,
+  "ratings": [
+    3,
+    2,
+    3,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/synsor-ai"
+    }
+  ],
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "checked": "2026-12-31",
+  "collected": true
+}

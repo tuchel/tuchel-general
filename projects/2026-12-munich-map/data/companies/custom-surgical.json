@@ -21,9 +21,16 @@
     {
       "title": "Company website",
       "url": "https://www.customsurgical.co"
+    },
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem"
     }
   ],
   "website": "https://Customsurgical.co",
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "founded": 2019,
   "checked": "2026-12-31",
   "collected": true
 }

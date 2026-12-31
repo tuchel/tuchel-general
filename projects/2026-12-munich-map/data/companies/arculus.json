@@ -31,9 +31,16 @@
     {
       "title": "Overture Maps, address",
       "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/arculus"
     }
   ],
   "website": "https://www.arculus.de",
+  "stage": "Acquired",
+  "founded": 2016,
+  "history": "The forklift maker Jungheinrich bought it in November 2021.",
   "checked": "2026-12-31",
   "collected": true
 }

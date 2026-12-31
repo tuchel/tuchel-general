@@ -30,9 +30,17 @@
     {
       "title": "Overture Maps, address",
       "url": "https://overturemaps.org"
+    },
+    {
+      "title": "Dealroom, company page",
+      "url": "https://app.dealroom.co/companies/abaut"
     }
   ],
   "website": "https://www.abaut.de",
+  "team": "11-50",
+  "teamText": "11 to 50",
+  "stage": "Seed",
+  "founded": 2017,
   "checked": "2026-12-31",
   "collected": true
 }
