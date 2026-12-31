@@ -351,6 +351,7 @@ export class Ui {
   }
 
   private drawProfile(c: Company, p: Profile | null) {
+    const links = (p?.links ?? []).filter((l) => l.url !== c.website)
     const cite = (i: number) => h('a', { class: 'cite', href: c.sources[i].url, target: '_blank', rel: 'noopener', 'aria-label': `Source: ${c.sources[i].title}` }, String(i + 1))
     const text = h('p', { class: 'level' })
     const tabs = h('div', { class: 'tabs', role: 'group', 'aria-label': 'Explain it at my level' })
@@ -408,7 +409,7 @@ export class Ui {
       near.length && !c.nowhere ? h('div', {}, h('h3', {}, c.district ? 'Also on the map' : 'In the neighborhood'), h('div', { class: 'near' }, ...near.map(([d, o]) =>
         h('button', { color: color(o), onclick: () => this.act.open(o) }, o.name, c.district ? null : h('small', {}, d < 40 ? 'same address' : d < 950 ? `${Math.round(d / 50) * 50} m` : `${(d / 1000).toFixed(1)} km`))))) : null,
       h('div', {}, h('h3', {}, 'Your own map'), h('div', { class: 'mine' }, mark('follow', 'Follow'), mark('visited', 'Visited')), memo, h('p', { class: 'fine' }, 'Saved in this browser only.')),
-      p?.links.length ? h('p', { class: 'links' }, ...p.links.map((l) => link(l.url, l.label))) : null,
+      links.length ? h('p', { class: 'links' }, ...links.map((l) => link(l.url, l.label))) : null,
       h('footer', {}, h('p', {}, where(c)), h('ol', {}, ...c.sources.map((s) => h('li', {}, link(s.url, s.title)))), h('p', {}, `Last checked ${day(c.checked)}.${c.depth === 'scene' ? ' The scene illustrates what the company makes, not its actual site.' : ' The small model shows the kind of technology, not the company\'s own product.'}`)),
     )
   }

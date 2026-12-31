@@ -35,7 +35,7 @@ export type Profile = {
   levels: { dinner: string; engineer: string; investor: string }
   facts: { value: string; label: string; source: number }[]
   timeline: { date: string; text: string; source: number; planned?: boolean }[]
-  links: { label: string; url: string }[]
+  links?: { label: string; url: string }[]
   today: string
   next: string
 }
