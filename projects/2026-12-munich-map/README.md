@@ -1,6 +1,6 @@
 # Munich startup map
 
-"Munich, building" is a 3D map of 696 startups in greater Munich. Every company has a short profile and an animated exhibit: 24 have a scene of their own, the others share 60 exhibits. 530 stand at their address or district. The other 166 are in the list with "Address not confirmed yet".
+"Munich, building" is a 3D map of 696 startups in greater Munich. Every company has a short profile and an animated exhibit: 30 have a scene of their own, the others share 60 exhibits. 530 stand at their address or district. The other 166 are in the list with "Address not confirmed yet".
 
 It publishes to https://tuchel.github.io/tuchel-general/munich/ when a change reaches `main`.
 

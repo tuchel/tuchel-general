@@ -621,6 +621,12 @@ export class CityMap {
         // The open profile already says it, and a phone has no room for signs above it.
         const full = this.view.h < SIGNS && c !== this.selected && !(small && this.selected)
         if (!(full && show(true))) show(false)
+        // Other signs keep clear of the scene that the open profile is about.
+        if (staged && c === this.selected) {
+          const m = innerHeight / this.view.h
+          const mid = px(s.group.position.x, -s.group.position.z, 40)
+          if (mid) taken.push([mid[0] - 100 * m, mid[1] - 60 * m, mid[0] + 100 * m, mid[1] + 70 * m])
+        }
       }
     }
     for (const [k, l] of this.labels)

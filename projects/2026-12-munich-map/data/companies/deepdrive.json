@@ -2,7 +2,7 @@
   "id": "deepdrive",
   "name": "DeepDrive",
   "sector": "mobility",
-  "depth": "light",
+  "depth": "scene",
   "hover": "Builds electric motors with two rotors for cars, and now robots.",
   "address": "Carl-von-Linde-Straße 23, 85748 Garching",
   "at": [
@@ -12,19 +12,27 @@
   "founded": 2021,
   "sources": [
     {
+      "title": "VDI, series production",
+      "url": "https://www.ingenieur.de/technik/fachbereiche/verkehr/deepdive-der-dual-rotor-radialflussmotor-geht-in-serie/"
+    },
+    {
+      "title": "Munich Startup, Series B",
+      "url": "https://www.munich-startup.de/en/104794/deepdrive-series-b/"
+    },
+    {
+      "title": "BMW, road tests",
+      "url": "https://www.press.bmwgroup.com/global/article/detail/T0443809EN/bmw-startup-garage-to-road-test-revolutionary-e-drive-by-deepdrive"
+    },
+    {
       "title": "Company website",
       "url": "https://www.deepdrive.tech/imprint"
     },
     {
       "title": "Munich ecosystem overview",
       "url": "https://www.scalablepod.it/en/ecosystem/munich/"
-    },
-    {
-      "title": "Munich Startup, series B",
-      "url": "https://www.munich-startup.de/en/104794/deepdrive-series-b/"
     }
   ],
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "kit": "motor",
   "score": 86,
   "ratings": [
@@ -35,5 +43,54 @@
   ],
   "team": "51-250",
   "teamText": "51 to 100",
-  "stage": "Series B"
+  "stage": "Series B",
+  "sign": "One motor, two rotors",
+  "telling": "The motor is small enough to fit inside a wheel.",
+  "levels": {
+    "dinner": "An electric motor has a part that stands still and a part that turns. DeepDrive lets two parts turn at once, one inside and one outside. That gives more force from less material, and the motor fits into the wheel.",
+    "engineer": "One stator drives two rotors in a radial flux design. The wheel motor gives up to 180 kW and 2,000 Nm for 30 seconds. The company claims 30% less magnet material and half the copper. A simulation study found up to 1.5 points more efficiency.",
+    "investor": "€30 million Series B in September 2024, led by Leitmotif, with BMW i Ventures and Continental; about €50 million in total. An automaker that is not named chose it as a series supplier."
+  },
+  "facts": [
+    {
+      "value": "2,000 Nm",
+      "label": "peak torque of the wheel motor",
+      "source": 0
+    },
+    {
+      "value": "€50M",
+      "label": "raised in total, about",
+      "source": 1
+    },
+    {
+      "value": "2028",
+      "label": "planned start of series production",
+      "source": 0
+    }
+  ],
+  "today": "Motors in tests with carmakers.",
+  "next": "Planned to start series production in 2028 for an automaker that is not named.",
+  "timeline": [
+    {
+      "date": "2026-10",
+      "text": "Wins its first large series order",
+      "source": 0
+    },
+    {
+      "date": "2024-09",
+      "text": "Raises €30 million",
+      "source": 1
+    },
+    {
+      "date": "2024-07",
+      "text": "BMW announces road tests",
+      "source": 2
+    }
+  ],
+  "offset": [
+    0,
+    0
+  ],
+  "raised": 50,
+  "raisedYear": 2024
 }

@@ -1,5 +1,5 @@
 import {
-  BoxGeometry, BufferAttribute, BufferGeometry, Color, ConeGeometry, Curve, CylinderGeometry, DoubleSide, Group, Mesh, MeshLambertMaterial, SphereGeometry,
+  BoxGeometry, BufferAttribute, BufferGeometry, Color, ConeGeometry, Curve, CylinderGeometry, DoubleSide, Group, Mesh, MeshLambertMaterial, RingGeometry, SphereGeometry,
   TorusGeometry, TubeGeometry, Vector3,
 } from 'three'
 import { YAW } from './city'
@@ -1298,6 +1298,437 @@ const SCENES: Record<string, Build> = {
         a.position.set(Math.sin(i * 2.4) * 5 * u, inhale ? 74 - u * 24 : 50 + u * 24, 0)
         a.scale.setScalar(Math.sin(u * Math.PI) + 0.01)
       })
+    })
+  },
+
+  ceregate: (g, animate) => {
+    // A signal runs through an implant to the brain. The feet come unstuck and the person walks.
+    hall(g, 184, 42, 44, '#e3eef5')
+    const brain = new Group()
+    brain.position.set(-48, 74, 26)
+    for (const k of [-1, 1]) {
+      const half = ball(1, '#e58f9d', k * 9.5, 0, 0)
+      half.scale.set(12, 18, 25)
+      brain.add(half)
+      // Rows of soft bumps stand for the folds.
+      for (let i = 0; i < 34; i++) {
+        const y = 1 - (i + 0.5) / 17
+        const r = Math.sqrt(1 - y * y)
+        const v = i * 2.39996
+        const x = Math.cos(v) * r
+        if (x * k < -0.25) continue
+        const fold = ball(1, i % 3 ? '#f4b3bf' : '#eea2b0', k * 9.5 + x * 11, y * 17, Math.sin(v) * r * 24)
+        fold.scale.set(5, 4.2, 7)
+        fold.rotation.y = i
+        brain.add(fold)
+      }
+    }
+    brain.add(ball(9, '#e58f9d', 0, -15, -15), tube(5, 4, 20, '#f6bcc5', 0, -32, -8))
+    g.add(brain, tube(26, 30, 6, DARK, -48, 0, 26), tube(2.6, 2.6, 42, '#5d6f86', -48, 4, 18))
+    // The implant sits under the collarbone and is about the size of a matchbox.
+    g.add(mesh(new CylinderGeometry(12, 12, 6, 28).rotateX(Math.PI / 2), '#c9d5dc', -86, 34, 62), mesh(new CylinderGeometry(7, 7, 6.6, 28).rotateX(Math.PI / 2), BLUE, -86, 34, 62), tube(2.4, 2.4, 24, '#5d6f86', -86, 0, 62))
+    const lead = new Path((t, v) => v.set(-86 + t * 44, 44 + Math.sin(t * Math.PI * 0.62) * 66 * (1 - t * 0.22), 62 - t * 34))
+    g.add(mesh(new TubeGeometry(lead, 44, 1.5, 8), '#5d6f86'))
+    const sparks = Array.from({ length: 7 }, () => mesh(new SphereGeometry(3, 10, 8), YELLOW, 0, 0, 0, 1.02))
+    g.add(...sparks)
+    const glow = mesh(new SphereGeometry(6, 14, 10), YELLOW, -42, 94, 28, 1.02)
+    g.add(glow)
+    // The walker.
+    g.add(box(104, 2, 44, '#cfd9df', 44, 0, 52))
+    const steps = Array.from({ length: 6 }, (_, i) => box(8, 0.8, 30, '#ffffff', -2 + i * 18, 2, 52))
+    g.add(...steps)
+    const man = new Group()
+    man.add(box(13, 22, 17, GREEN, 0, 27, 0), ball(8, '#f0c7a4', 0, 58, 0), ball(8.4, '#e4e8ec', -1.6, 60.5, 0))
+    const legs = [-1, 1].map((k) => {
+      const l = new Group()
+      l.position.set(0, 28, k * 4.6)
+      l.add(box(7, 26, 7, '#4c5f8a', 0, -26, 0), box(12, 4, 7.4, DARK, 2.5, -28, 0))
+      man.add(l)
+      return l
+    })
+    const arms = [-1, 1].map((k) => {
+      const l = new Group()
+      l.position.set(0, 47, k * 11)
+      l.add(box(5.4, 21, 5.4, GREEN, 0, -20, 0), ball(3.4, '#f0c7a4', 0, -22, 0))
+      man.add(l)
+      return l
+    })
+    g.add(man)
+    animate((t) => {
+      const u = (t / 9) % 1
+      const on = u > 0.22 && u < 0.95
+      const x = u < 0.3 ? 0 : Math.min(1, (u - 0.3) / 0.62)
+      const gone = u > 0.96 ? 0.001 : Math.min(1, u * 25 + 0.001)
+      man.position.set(4 + x * 80, 3, 52)
+      man.scale.setScalar(gone)
+      const walking = u > 0.3 && u < 0.92
+      const s = walking ? Math.sin(t * 6) * 0.55 : Math.sin(t * 22) * 0.05
+      legs[0].rotation.z = s
+      legs[1].rotation.z = -s
+      arms[0].rotation.z = -s * 0.8
+      arms[1].rotation.z = s * 0.8
+      sparks.forEach((m, i) => {
+        lead.getPoint((t * 0.55 + i / 7) % 1, m.position)
+        m.visible = on
+      })
+      glow.visible = on
+      glow.scale.setScalar(1 + Math.sin(t * 9) * 0.22)
+      steps.forEach((o) => (o.material = mat(on && walking && Math.abs(man.position.x - o.position.x) < 10 ? YELLOW : '#ffffff', on ? 1.01 : 0.5)))
+      brain.rotation.y = -0.4 + Math.sin(t * 0.4) * 0.2
+    })
+  },
+
+  'peak-quantum': (g, animate) => {
+    // Errors bounce off, because the protection is part of the chip.
+    hall(g, 184, 42, 44, '#e3e0f5')
+    g.add(box(136, 8, 118, '#2a3947', 0, 0, 30), box(116, 4, 100, GOLD, 0, 8, 30), box(104, 3, 88, '#3a3f78', 0, 12, 30))
+    const xs = [-32, 0, 32]
+    const zs = [2, 30, 58]
+    for (const z of zs) g.add(box(66, 1.2, 2, '#9fd8f5', 0, 15, z))
+    for (const x of xs) g.add(box(2, 1.2, 58, '#9fd8f5', x, 15, 30))
+    const cells = xs.flatMap((x) => zs.map((z) => [x, z] as const))
+    const cores = cells.map(([x, z]) => {
+      g.add(tube(9, 9, 2.4, '#dfe6ea', x, 15, z), box(13, 1.4, 3, '#3a3f78', x, 17, z))
+      const c = mesh(new SphereGeometry(4.6, 16, 12), '#5fe3ff', x, 23, z, 1.02)
+      g.add(c)
+      return c
+    })
+    const shields = cells.map(([x, z]) => {
+      const s = new Group()
+      s.position.set(x, 18, z)
+      for (const [y, r] of [[2, 12.5], [9, 9.4]]) s.add(mesh(new TorusGeometry(r, 0.9, 8, 32).rotateX(Math.PI / 2), '#b9a5ff', 0, y, 0, 1.02))
+      for (let i = 0; i < 4; i++) {
+        const rib = mesh(new TorusGeometry(12.5, 0.9, 6, 20, Math.PI), '#b9a5ff', 0, 2, 0, 1.02)
+        rib.rotation.y = (i * Math.PI) / 4
+        s.add(rib)
+      }
+      g.add(s)
+      return s
+    })
+    for (let i = 0; i < 10; i++) for (const k of [-1, 1]) g.add(box(3, 2, 10, GOLD, -45 + i * 10, 11, 30 + k * 54))
+    const errors = Array.from({ length: 7 }, () => {
+      const e = new Group()
+      e.add(mesh(new SphereGeometry(3.2, 10, 8), '#ff5a5a', 0, 0, 0, 1.02))
+      for (let i = 0; i < 6; i++) {
+        const c = mesh(new ConeGeometry(1.4, 5, 6), '#ff5a5a', 0, 0, 0, 1.02)
+        const d = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]][i]
+        c.position.set(d[0] * 4.4, d[1] * 4.4, d[2] * 4.4)
+        c.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), new Vector3(...(d as [number, number, number])))
+        e.add(c)
+      }
+      g.add(e)
+      return e
+    })
+    animate((t) => {
+      const hit = shields.map(() => 0)
+      errors.forEach((e, i) => {
+        const p = t * 0.42 + i / 7
+        const u = p % 1
+        const turn = Math.floor(p)
+        const k = (i * 4 + turn * 5) % 9
+        const [x, z] = cells[k]
+        const a = i * 2.4 + turn
+        const v = u < 0.55 ? u / 0.55 : 1 - (u - 0.55) / 0.45
+        const out = u >= 0.55
+        const far = out ? 1 - v : 1 - v * v
+        const side = a + (out ? 1.1 : 0)
+        e.position.set(x + Math.cos(side) * far * 34 + Math.cos(a) * 9, 32 + far * 52, z + Math.sin(side) * far * 34 + Math.sin(a) * 9)
+        e.rotation.set(t * 3, t * 2 + i, 0)
+        e.scale.setScalar(Math.min(1, u * 8, (1 - u) * 5) + 0.001)
+        if (u > 0.5 && u < 0.68) hit[k] = Math.max(hit[k], 1 - Math.abs(u - 0.57) / 0.11)
+      })
+      shields.forEach((s, i) => s.scale.setScalar(1 + Math.max(0, hit[i]) * 0.22))
+      cores.forEach((c, i) => c.scale.setScalar(1 + Math.sin(t * 3 + i * 0.7) * 0.12))
+    })
+  },
+
+  'quantum-systems': (g, animate) => {
+    // A mapping aircraft rises straight up, tips forward and scans a field strip by strip.
+    g.add(box(200, 3, 200, '#8fc07a'))
+    const fields: Mesh[] = []
+    const tones = ['#c9b45a', '#a9cf7c', '#7fb765', '#dcc873', '#96c26f', '#b8a24c']
+    for (let r = 0; r < 4; r++) for (let i = 0; i < 6; i++) {
+      const f = box(28, 1.4, 28, tones[(i * 2 + r * 3) % 6], -75 + i * 30, 3, -70 + r * 32)
+      fields.push(f)
+      g.add(f)
+    }
+    g.add(box(24, 14, 18, '#fff3d6', 64, 4.4, -70), mesh(new ConeGeometry(19, 11, 4).rotateY(Math.PI / 4), '#c5533a', 64, 23.8, -70))
+    g.add(tube(15, 16, 1.5, '#d6dde2', -56, 3, 74), tube(12, 12, 1.8, ORANGE, -56, 3, 74), tube(10, 10, 2, '#d6dde2', -56, 3, 74))
+    g.add(box(9, 14, 7, DARK, -22, 3, 82), box(12, 16, 8, YELLOW, -22, 17, 82), ball(5.4, '#f0c7a4', -22, 38, 82), box(12, 2, 9, DARK, -30, 24, 80))
+    const craft = new Group()
+    const body = mesh(new SphereGeometry(6, 20, 14), '#ffffff')
+    body.scale.set(1, 0.9, 3.4)
+    craft.add(body, box(92, 1.8, 13, '#ffffff', 0, 2, 0), box(12, 2, 13.4, ORANGE, -42, 1.9, 0), box(12, 2, 13.4, ORANGE, 42, 1.9, 0), box(30, 1.4, 8, '#ffffff', 0, 3, -30), box(1.6, 10, 9, ORANGE, 0, 2, -30), ball(3, DARK, 0, -4, 8))
+    const pods = [-22, 22].map((x) => {
+      const p = new Group()
+      p.position.set(x, 3, 8)
+      p.add(tube(2.4, 2.4, 9, DARK, 0, -2, 0))
+      const blade = box(26, 0.8, 2.2, DARK, 0, 7.5, 0)
+      p.add(blade)
+      craft.add(p)
+      return { p, blade }
+    })
+    const tail = new Group()
+    tail.position.set(0, 8, -34)
+    const tailBlade = box(18, 0.8, 2, DARK, 0, 5, 0)
+    tail.add(tube(1.8, 1.8, 6, DARK, 0, -1, 0), tailBlade)
+    craft.add(tail)
+    g.add(craft)
+    const fan = mesh(new ConeGeometry(19, 1, 4, 1, true).rotateY(Math.PI / 4), '#9be8ff', 0, 0, 0, 1.02)
+    fan.material = mat('#9be8ff', 1.02, DoubleSide).clone()
+    ;(fan.material as MeshLambertMaterial).transparent = true
+    ;(fan.material as MeshLambertMaterial).opacity = 0.32
+    fan.castShadow = fan.receiveShadow = false
+    g.add(fan)
+    const done = mat('#5fc3ee', 1.01)
+    const own = fields.map((f) => f.material)
+    const p = new Vector3()
+    const q = new Vector3()
+    const strip = (u: number, v: Vector3) => {
+      const r = Math.min(3, Math.floor(u * 4))
+      const w = Math.min(1, u * 4 - r)
+      // Each strip ends with a half circle into the next one.
+      const x = w < 0.82 ? -86 + (w / 0.82) * 172 : 86 + Math.sin(((w - 0.82) / 0.18) * Math.PI) * 14
+      const z = 26 - r * 32 - (w < 0.82 ? 0 : ((1 - Math.cos(((w - 0.82) / 0.18) * Math.PI)) / 2) * 32)
+      return v.set(r % 2 ? -x : x, 72, z)
+    }
+    animate((t) => {
+      const u = (t / 26) % 1
+      const rise = Math.min(1, u / 0.1)
+      const e = rise * rise * (3 - 2 * rise)
+      const fly = Math.max(0, Math.min(1, (u - 0.14) / 0.72))
+      const home = Math.max(0, (u - 0.86) / 0.14)
+      if (u < 0.14) {
+        p.set(-56, 10 + e * 62, 74).lerp(strip(0, q), Math.max(0, (u - 0.1) / 0.04))
+        craft.rotation.set(0, 1.4, 0)
+      } else if (home === 0) {
+        strip(fly, p)
+        strip(Math.min(1, fly + 0.004), q)
+        if (fly < 0.995) craft.rotation.y = Math.atan2(q.x - p.x, q.z - p.z)
+      } else {
+        const k = Math.min(1, home / 0.55)
+        p.copy(strip(1, q)).lerp(q.set(-56, 72, 74), k * k * (3 - 2 * k))
+        if (home > 0.55) p.y = 72 - ((home - 0.55) / 0.45) * 62
+      }
+      craft.position.copy(p)
+      // Rotors point up to climb and forward to fly.
+      const tip = u < 0.1 || home > 0.55 ? 0 : 1
+      pods.forEach(({ p: o, blade }, i) => {
+        o.rotation.x += (tip * 1.5 - o.rotation.x) * 0.12
+        blade.rotation.y = t * (i ? 21 : -21)
+      })
+      tail.rotation.x = pods[0].p.rotation.x
+      tailBlade.rotation.y = t * 21
+      const scan = u > 0.14 && home === 0
+      fan.visible = scan
+      fan.scale.y = p.y - 6
+      fan.position.set(p.x, (p.y + 2) / 2, p.z)
+      fields.forEach((f, i) => {
+        const r = 3 - Math.floor(i / 6)
+        const c = i % 6
+        const at = (r + ((r % 2 ? 5 - c : c) + 0.6) / 6.6 * 0.82) / 4
+        f.material = u > 0.14 && u < 0.97 && fly > at ? done : own[i]
+      })
+    })
+  },
+
+  deepdrive: (g, animate) => {
+    // One stator drives two rotors: one turns inside it, one outside.
+    hall(g, 184, 42, 44, '#f3e2d6')
+    const motor = new Group()
+    motor.position.set(-26, 54, 34)
+    motor.rotation.y = -0.62
+    const ring = (inner: number, outer: number, depth: number, c: string, z: number) => {
+      const m = new Group()
+      m.add(mesh(new CylinderGeometry(outer, outer, depth, 48, 1, true).rotateX(Math.PI / 2), c), mesh(new CylinderGeometry(inner, inner, depth, 48, 1, true).rotateX(Math.PI / 2), c))
+      ;(m.children[1] as Mesh).material = mat(c, 0.5, DoubleSide)
+      for (const k of [-1, 1]) {
+        const f = mesh(new RingGeometry(inner, outer, 48), c, 0, 0, (k * depth) / 2)
+        f.material = mat(c, 0.5, DoubleSide)
+        m.add(f)
+      }
+      m.position.z = z
+      return m
+    }
+    const outer = new Group()
+    outer.add(ring(39, 45, 24, '#5d6f86', 0))
+    const inner = new Group()
+    inner.add(ring(8, 23, 24, '#5d6f86', 0), mesh(new CylinderGeometry(7, 7, 52, 24).rotateX(Math.PI / 2), LIGHT))
+    for (let i = 0; i < 20; i++) {
+      const a = (i / 20) * Math.PI * 2
+      const m = box(9, 4, 25, i % 2 ? BLUE : '#e14b4b')
+      m.position.set(Math.cos(a) * 38.5, Math.sin(a) * 38.5, 0)
+      m.rotation.z = a - Math.PI / 2
+      outer.add(m)
+      if (i % 2) continue
+      const n = box(10, 4, 25, i % 4 ? BLUE : '#e14b4b')
+      n.position.set(Math.cos(a) * 22.6, Math.sin(a) * 22.6, 0)
+      n.rotation.z = a - Math.PI / 2
+      inner.add(n)
+    }
+    const stator = new Group()
+    stator.add(ring(27, 34, 20, '#dfe6ea', 0))
+    const coils = Array.from({ length: 15 }, (_, i) => {
+      const a = (i / 15) * Math.PI * 2
+      const c = mesh(new BoxGeometry(6.4, 6.4, 26), ORANGE, Math.cos(a) * 30.5, Math.sin(a) * 30.5, 0)
+      c.rotation.z = a
+      stator.add(c)
+      return c
+    })
+    const hot = mat('#ffd45a', 1.02)
+    const cold = coils[0].material
+    motor.add(outer, stator, inner)
+    g.add(motor, box(60, 8, 40, DARK, -26, 0, 34), box(8, 10, 34, '#5d6f86', -26, 6, 34))
+    // A car on a test stand with one motor in each rear wheel.
+    const car = new Group()
+    car.add(box(68, 12, 30, BLUE, 0, 11, 0), box(38, 12, 26, '#cfe6f5', -3, 23, 0), box(34, 2, 27, BLUE, -3, 34, 0), box(2, 4, 24, YELLOW, 34, 15, 0))
+    const wheels = [[-21, -15], [-21, 15], [21, -15], [21, 15]].map(([x, z]) => {
+      const w = new Group()
+      w.position.set(x, 10, z)
+      w.add(mesh(new CylinderGeometry(9, 9, 6, 24).rotateX(Math.PI / 2), DARK), mesh(new CylinderGeometry(5.4, 5.4, 6.6, 24).rotateX(Math.PI / 2), x < 0 ? ORANGE : LIGHT), box(1.6, 14, 6.8, DARK, 0, -7, 0))
+      car.add(w)
+      return w
+    })
+    g.add(at(car, 62, 7, 46, 0.25), box(86, 6, 46, '#cfd9df', 62, 0, 46))
+    animate((t) => {
+      const a = t * 1.1
+      outer.rotation.z = a
+      inner.rotation.z = a
+      const n = Math.floor(t * 9)
+      coils.forEach((c, i) => (c.material = (i + n) % 5 === 0 ? hot : cold))
+      wheels.forEach((w) => (w.rotation.z = -t * 5))
+      motor.rotation.y = -0.62 + Math.sin(t * 0.3) * 0.14
+      // Pull the parts apart for a moment to show the two rotors.
+      const s = Math.max(0, Math.sin(t * 0.45)) ** 2
+      outer.position.z = -s * 26
+      inner.position.z = s * 34
+    })
+  },
+
+  robco: (g, animate) => {
+    // Modules click together into the arm that a job needs.
+    hall(g, 190, 46, 46, '#e8ecf0')
+    g.add(tube(17, 19, 10, DARK, -6, 0, 26))
+    const arm = new Group()
+    arm.position.set(-6, 10, 26)
+    g.add(arm)
+    const parts: Group[] = []
+    const joints: Group[] = []
+    let up: Group = arm
+    const lengths = [20, 34, 28, 16]
+    const shell = ['#ffffff', YELLOW, '#ffffff', YELLOW]
+    lengths.forEach((l, i) => {
+      const j = new Group()
+      j.position.y = i ? lengths[i - 1] : 0
+      const part = new Group()
+      part.add(mesh(new CylinderGeometry(8.6 - i, 8.6 - i, 19 - i * 2, 22).rotateX(Math.PI / 2), DARK), mesh(new CylinderGeometry(6.6 - i * 0.7, 7.4 - i * 0.7, l - 3, 20), shell[i], 0, l / 2, 0), mesh(new CylinderGeometry(7.4 - i * 0.7, 7.4 - i * 0.7, 2, 20), DARK, 0, l - 1.5, 0))
+      j.add(part)
+      up.add(j)
+      up = j
+      parts.push(part)
+      joints.push(j)
+    })
+    const hand = new Group()
+    hand.position.y = 16
+    hand.add(box(14, 3, 8, DARK), box(3, 9, 6, DARK, -6, 3, 0), box(3, 9, 6, DARK, 6, 3, 0))
+    up.add(hand)
+    // Spare modules on a rack.
+    g.add(box(58, 4, 20, WOOD, -66, 16, 70), box(4, 16, 18, DARK, -92, 0, 70), box(4, 16, 18, DARK, -40, 0, 70))
+    for (let i = 0; i < 4; i++) g.add(tube(5.6, 5.6, 15 + (i % 2) * 7, i % 2 ? YELLOW : '#ffffff', -86 + i * 13.4, 20, 70), tube(6.2, 6.2, 3, DARK, -86 + i * 13.4, 20, 70))
+    // A pallet with boxes.
+    g.add(box(46, 5, 40, WOOD, 62, 0, 40))
+    for (let i = 0; i < 6; i++) g.add(box(13.5, 11, 17, i % 2 ? '#c98f4e' : WOOD, 48 + (i % 3) * 14.2, 5, 31 + Math.floor(i / 3) * 18))
+    const load = box(13.5, 11, 14, ORANGE)
+    g.add(load, box(40, 14, 24, '#5d6f86', 30, 0, 84), box(42, 2, 20, DARK, 30, 14, 84))
+    const away = [[-60, 26, 44], [-50, 50, 10], [46, 60, 20], [40, 74, 36]]
+    const v = new Vector3()
+    animate((t) => {
+      const u = (t / 16) % 1
+      // First the arm builds itself, then it works, then it comes apart.
+      const build = Math.min(1, u / 0.3)
+      const leave = Math.max(0, (u - 0.93) / 0.07)
+      parts.forEach((p, i) => {
+        const w = Math.min(1, Math.max(0, build * 4 - i))
+        const f = (1 - (1 - (1 - w) ** 2)) * 1 + leave
+        p.position.set(away[i][0] * f, away[i][1] * f * 0.5, away[i][2] * f)
+        p.rotation.set(f * 2, f * 1.5, 0)
+        p.scale.setScalar(i === 0 || w > 0 ? 1 : 0.001)
+      })
+      const ready = build >= 1 && leave === 0
+      hand.visible = ready
+      const s = ready ? Math.sin((u - 0.3) * Math.PI * 8) : 0
+      const k = ready ? Math.min(1, (u - 0.3) * 14, (0.93 - u) * 14) : 0
+      arm.rotation.y = k * (-0.75 + s * 0.45)
+      joints[1].rotation.z = -k * (0.62 + Math.abs(s) * 0.06)
+      joints[2].rotation.z = -k * 1.15
+      joints[3].rotation.z = -k * 1.25
+      g.updateWorldMatrix(true, false)
+      hand.updateWorldMatrix(true, false)
+      load.visible = ready
+      load.position.copy(g.worldToLocal(hand.localToWorld(v.set(0, 14, 0))))
+      load.rotation.y = arm.rotation.y
+    })
+  },
+
+  kitekraft: (g, animate) => {
+    // The wing flies figures of eight. Its rotors make the power, the rope brings it down.
+    g.add(box(200, 3, 200, '#8fc07a'), tube(22, 24, 3, '#d6dde2', 6, 3, 40), box(24, 14, 20, '#ffffff', 6, 6, 40), box(25, 4, 21, BLUE, 6, 20, 40), tube(5, 6, 9, DARK, 6, 24, 40))
+    // An ordinary wind turbine for comparison.
+    g.add(tube(2.2, 4.6, 104, '#ffffff', -72, 3, -70), box(7, 6, 15, '#ffffff', -72, 105, -68))
+    const rotor = new Group()
+    rotor.position.set(-72, 108, -59)
+    for (let i = 0; i < 3; i++) {
+      const p = new Group()
+      p.rotation.z = (i / 3) * Math.PI * 2
+      p.add(box(4, 40, 1, '#ffffff'))
+      rotor.add(p)
+    }
+    rotor.add(ball(3.4, '#c9d5dc'))
+    g.add(rotor)
+    for (let i = 0; i < 12; i++) g.add(tube(1.4, 1.6, 6, WOOD, -90 + ((i * 61) % 180), 3, -88 + ((i * 37) % 50)), ball(7 + (i % 3) * 1.6, i % 2 ? GREEN : '#23794a', -90 + ((i * 61) % 180), 14, -88 + ((i * 37) % 50)))
+    g.add(box(30, 16, 24, '#fff3d6', 70, 3, 66), mesh(new ConeGeometry(24, 13, 4).rotateY(Math.PI / 4), '#c5533a', 70, 25.5, 66))
+    const lamps = [-7, 7].map((k) => mesh(new BoxGeometry(6, 7, 1), YELLOW, 70 + k, 11, 78.4, 1.02))
+    g.add(...lamps)
+    const kite = new Group()
+    kite.add(box(84, 2.4, 14, '#ffffff', 0, 9, 0), box(84, 2.4, 11, '#ffffff', 0, -9, 0), box(11, 2.6, 14.4, ORANGE, -37, 8.9, 0), box(11, 2.6, 14.4, ORANGE, 37, 8.9, 0))
+    const props: Mesh[] = []
+    for (const x of [-28, -10, 10, 28]) {
+      kite.add(box(2.2, 20, 9, ORANGE, x, -9, 0))
+      for (const y of [9, -7]) {
+        const b = box(14, 1.6, 1, DARK, 0, -0.8, 0)
+        const o = new Group()
+        o.position.set(x, y + 1, 10)
+        o.add(b, ball(1.8, DARK))
+        kite.add(o)
+        props.push(b)
+      }
+    }
+    kite.add(box(3, 3, 34, '#ffffff', 0, -2, -22), box(24, 1.8, 8, ORANGE, 0, -1, -38), box(1.8, 14, 8, '#ffffff', 0, 0, -38))
+    g.add(kite)
+    const rope = mesh(new CylinderGeometry(0.9, 0.9, 1, 6), '#ffffff')
+    const pulses = Array.from({ length: 5 }, () => mesh(new SphereGeometry(2.6, 10, 8), YELLOW, 0, 0, 0, 1.02))
+    g.add(rope, ...pulses)
+    const base = new Vector3(6, 33, 40)
+    const p = new Vector3()
+    const q = new Vector3()
+    const d = new Vector3()
+    const up = new Vector3(0, 1, 0)
+    const path = (a: number, v: Vector3) => v.set(24 + Math.sin(a) * 58, 122 + Math.sin(a * 2) * 17, -14 + Math.cos(a) * 8)
+    animate((t) => {
+      const a = t * 0.85
+      path(a, p)
+      path(a + 0.03, q)
+      kite.position.copy(p)
+      kite.lookAt(g.localToWorld(q))
+      kite.rotateZ(-Math.cos(a) * 0.35)
+      props.forEach((b, i) => (b.rotation.z = t * (i % 2 ? 19 : -19)))
+      rotor.rotation.z = -t * 0.9
+      d.copy(p).sub(base)
+      rope.scale.y = d.length()
+      rope.position.copy(base).addScaledVector(d, 0.5)
+      rope.quaternion.setFromUnitVectors(up, q.copy(d).normalize())
+      pulses.forEach((m, i) => m.position.copy(p).addScaledVector(d, -((t * 0.5 + i / 5) % 1)))
+      lamps.forEach((l, i) => l.scale.setScalar(1 + Math.sin(t * 3 + i) * 0.06))
     })
   },
 }

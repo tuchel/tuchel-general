@@ -3,7 +3,7 @@
   "name": "KiteKraft",
   "sector": "climate",
   "kit": "kite",
-  "depth": "light",
+  "depth": "scene",
   "hover": "Builds flying wind turbines that circle in the sky on a tether.",
   "address": "Adolf-Hackenberg-Str. 26, 81737 München",
   "at": [
@@ -22,6 +22,14 @@
   ],
   "sources": [
     {
+      "title": "Technical University of Munich, KiteKraft",
+      "url": "https://ed.tum.de/en/ed/news-single-view-start/article/startup-kitekraft-generates-wind-energy-using-kites"
+    },
+    {
+      "title": "KiteKraft, prototype",
+      "url": "https://www.kitekraft.de/blog/the-next-phase"
+    },
+    {
       "title": "Y Combinator companies in Munich",
       "url": "https://www.vcbacked.co/yc/location/munich"
     },
@@ -36,5 +44,58 @@
   ],
   "stage": "Seed",
   "checked": "2026-12-31",
-  "collected": true
+  "sign": "Wind power without a tower",
+  "telling": "It needs a tenth of the material of a normal wind turbine.",
+  "levels": {
+    "dinner": "A wind turbine needs a huge tower to hold its blades up in the wind. KiteKraft leaves the tower out. A wing on a rope flies figures of eight in the sky, small rotors on it make power, and the rope brings the power down.",
+    "engineer": "The kite takes off and lands upright like a multicopter and then flies crosswind loops. Rotors on the wing generate power, and the tether carries it to the ground. First products are to make 100 kW with a 10 meter wing on a 150 meter rope.",
+    "investor": "$1.6 million raised in December 2022. The company planned to have a product ready by 2024. No newer news was found in December 2026, so its progress since 2023 is unclear."
+  },
+  "facts": [
+    {
+      "value": "90%",
+      "label": "less material, by its own account",
+      "source": 0
+    },
+    {
+      "value": "100 kW",
+      "label": "planned for the first product",
+      "source": 0
+    },
+    {
+      "value": "9",
+      "label": "phases from takeoff to landing",
+      "source": 1
+    }
+  ],
+  "today": "A prototype that has flown on several test days in 2023.",
+  "next": "Planned to build kites of 500 kW and later more than 1 MW.",
+  "timeline": [
+    {
+      "date": "2023-05",
+      "text": "Flies its new prototype with ground station",
+      "source": 1
+    },
+    {
+      "date": "2022-12",
+      "text": "Raises $1.6 million",
+      "source": 0
+    },
+    {
+      "date": "2019",
+      "text": "Founded out of the Technical University of Munich",
+      "source": 0
+    }
+  ],
+  "offset": [
+    0,
+    0
+  ],
+  "founded": 2019,
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://www.kitekraft.de"
+    }
+  ]
 }
