@@ -1,6 +1,8 @@
 import { kitAbout, kitName } from './kits'
 import { FACETS, money, notes, NOVELTY, SECTORS, UNKNOWN, type Company, type Profile, type Store } from './data'
 
+import { PEEK, phone, sideways } from './screen'
+
 type Props = Record<string, unknown>
 type Child = Node | string | null | false | undefined
 
@@ -20,6 +22,26 @@ export function h(tag: string, props: Props = {}, ...children: Child[]): HTMLEle
 /** Replaces an element's contents, skipping empty children. */
 const fill = (el: Element, ...children: Child[]) =>
   el.replaceChildren(...(children.filter((c) => c !== null && c !== undefined && c !== false) as (Node | string)[]))
+
+const ICONS = {
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  close: 'M6 6l12 12M18 6L6 18',
+  search: 'M16 16l5 5M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15',
+  filters: 'M4 7h9M19 7h1M4 17h1M11 17h9M16 4v6M8 14v6',
+  list: 'M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1',
+  light: 'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8',
+  city: 'M3 20h18M5 20V10l4-3 4 3v10M13 20V4h6v16',
+}
+function icon(name: keyof typeof ICONS) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+  svg.setAttribute('viewBox', '0 0 24 24')
+  svg.setAttribute('class', `icon i-${name}`)
+  svg.setAttribute('aria-hidden', 'true')
+  const path = document.createElementNS(svg.namespaceURI!, 'path') as SVGPathElement
+  path.setAttribute('d', ICONS[name])
+  svg.append(path)
+  return svg
+}
 
 const link = (url: string, label: string) => h('a', { href: url, target: '_blank', rel: 'noopener' }, label)
 const color = (c: Company) => SECTORS[c.sector][1]
@@ -49,31 +71,41 @@ export class Ui {
   private status = h('button', { class: 'status', onclick: () => this.store.clear() })
   private results = h('ul', { class: 'results', hidden: true, id: 'results', role: 'listbox', 'aria-label': 'Search results' })
   private input = h('input', {
-    type: 'search', placeholder: innerWidth < 760 ? 'Search companies' : 'Search companies, places, products', 'aria-label': 'Search', autocomplete: 'off',
+    type: 'search', placeholder: phone() ? 'Search companies' : 'Search companies, places, products', 'aria-label': 'Search', autocomplete: 'off',
     role: 'combobox', 'aria-controls': 'results', 'aria-expanded': 'false',
   }) as HTMLInputElement
-  private lightButton = h('button', { onclick: () => this.nextLight() })
-  private filterButton = h('button', { 'aria-expanded': 'false', onclick: () => this.showFilters(this.filters.hidden) }, 'Filters')
-  private listButton = h('button', { 'aria-pressed': 'false', onclick: () => this.showList(this.list.hidden) }, 'List')
+  private lightLabel = h('span')
+  private lightButton = h('button', { onclick: () => this.nextLight() }, icon('light'), this.lightLabel)
+  private filterButton = h('button', { 'aria-expanded': 'false', onclick: () => (this.showMenu(false), this.showFilters(this.filters.hidden)) }, icon('filters'), 'Filters')
+  private listButton = h('button', { 'aria-pressed': 'false', onclick: () => (this.showMenu(false), this.showList(this.list.hidden)) }, icon('list'), 'List')
+  // Phones only: one button that floats over the map and opens everything else.
+  private badge = h('small', { hidden: true })
+  private menuButton = h('button', { class: 'menu', 'aria-label': 'Menu', 'aria-expanded': 'false', 'aria-controls': 'menu', onclick: () => this.showMenu(!this.menuOpen) }, icon('menu'), icon('close'), this.badge)
+  private menuOpen = false
   private toastBox = h('div', { class: 'toast', role: 'status' })
   private year = h('input', { type: 'range', 'aria-label': 'Show the city as of this year' }) as HTMLInputElement
   private yearLabel = h('output')
-  private filterBody = h('div')
+  private filterBody = h('div', { class: 'body' })
   private light: Light = 'now'
   private level: Level = (localStorage.getItem('munich-building:level') as Level) ?? 'dinner'
   private sort: { key: string; up: boolean } = { key: 'score', up: false }
   private cursor = -1
   private opener: Element | null = null
   current: Company | null = null
-  private grip = h('button', { class: 'grip', 'aria-label': 'Make the profile taller or shorter', onclick: () => this.stretch(!this.panel.classList.contains('tall')) })
+  private grip = this.gripFor(this.panel, 'Make the profile taller or shorter')
 
   constructor(root: HTMLElement, private store: Store, private act: Actions) {
     root.append(
       h('header', {},
         h('h1', {}, 'Munich, building'),
-        h('div', { class: 'search' }, this.input, this.results),
-        h('nav', {}, this.filterButton, this.listButton, this.lightButton),
+        h('div', { class: 'search' }, this.input, h('button', { class: 'close phone', 'aria-label': 'Close search', onclick: () => this.showSearch(false) }, '×'), this.results),
+        h('nav', { id: 'menu' },
+          h('button', { class: 'phone', onclick: () => this.showSearch(true) }, icon('search'), 'Search'),
+          this.filterButton, this.listButton, this.lightButton,
+          h('button', { class: 'phone', onclick: () => (this.showMenu(false), this.showList(false), act.home()) }, icon('city'), 'Whole city'),
+        ),
       ),
+      h('div', { class: 'scrim', onclick: () => this.showMenu(false) }), this.menuButton,
       this.status, this.legend,
       h('div', { class: 'zoom' },
         h('button', { 'aria-label': 'Zoom in', onclick: () => act.zoom(0.6) }, '+'),
@@ -87,9 +119,18 @@ export class Ui {
     this.wireSearch()
     this.buildFilters()
     this.dragSheet(this.panel, () => this.act.open(null))
+    this.dragSheet(this.filters, () => this.showFilters(false))
+    this.dragSheet(this.list, () => this.showList(false))
+    addEventListener('resize', () => this.layout())
+    const view = window.visualViewport // shrinks when the keyboard opens, innerHeight does not
+    const room = () => document.body.style.setProperty('--room', `${view?.height ?? innerHeight}px`)
+    view?.addEventListener('resize', room)
+    room()
     addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return
-      if (!this.results.hidden) this.closeResults()
+      if (this.menuOpen) (this.showMenu(false), this.menuButton.focus())
+      else if (document.body.classList.contains('searching')) this.showSearch(false)
+      else if (!this.results.hidden) this.closeResults()
       else if (this.current) act.open(null)
       else if (!this.filters.hidden) this.showFilters(false)
       else if (!this.list.hidden) this.showList(false)
@@ -98,11 +139,32 @@ export class Ui {
     this.refresh()
   }
 
+  // The floating menu on phones
+
+  private showMenu(open: boolean) {
+    this.menuOpen = open
+    this.menuButton.setAttribute('aria-expanded', String(open))
+    this.menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Menu')
+    document.body.classList.toggle('menu-open', open)
+  }
+
+  private showSearch(open: boolean) {
+    this.showMenu(false)
+    document.body.classList.toggle('searching', open)
+    if (open) return this.input.focus() // in the same tap, or iPhones do not open the keyboard
+    this.input.value = ''
+    this.closeResults()
+    this.input.blur()
+  }
+
   private refresh() {
     const { store } = this
     this.status.hidden = !store.active
     const n = store.matches.size
-    this.status.textContent = `${n} of ${store.companies.length} ${store.companies.length === 1 ? 'company' : 'companies'}. Clear filters`
+    const active = [...store.picked.values()].reduce((sum, set) => sum + set.size, 0) + (store.year ? 1 : 0) + (store.mine ? 1 : 0)
+    this.badge.hidden = !active
+    this.badge.textContent = String(active)
+    this.status.textContent = phone() ? `${n} of ${store.companies.length}. Clear` : `${n} of ${store.companies.length} ${store.companies.length === 1 ? 'company' : 'companies'}. Clear filters`
     const sector = FACETS[0]
     const counts = store.counts(sector)
     this.legend.replaceChildren(
@@ -118,6 +180,7 @@ export class Ui {
 
   showFilters(open: boolean) {
     this.filters.hidden = !open
+    if (open) this.stretch(this.filters, false)
     this.filterButton.setAttribute('aria-expanded', String(open))
     if (open) this.drawFilters()
     this.layout()
@@ -135,6 +198,7 @@ export class Ui {
     })
     const dated = store.companies.filter((c) => c.founded).length
     fill(this.filters,
+      this.gripFor(this.filters, 'Make the filters taller or shorter'),
       h('div', { class: 'top' }, h('h2', {}, 'Filters'), h('button', { class: 'close', 'aria-label': 'Close filters', onclick: () => this.showFilters(false) }, '×')),
       h('fieldset', { class: 'time' }, h('legend', {}, 'Time machine'), h('div', {}, year, this.yearLabel),
         h('p', {}, `Founding year is known for ${dated} of ${store.companies.length}. The others always stay lit.`)),
@@ -148,16 +212,16 @@ export class Ui {
     const focus = (document.activeElement as HTMLElement | null)?.dataset?.key
     const chip = (facet: string, value: string, label: string, n: number) => {
       const on = !!store.picked.get(facet)?.has(value)
-      return h('button', { class: 'chip', 'data-key': `${facet}:${value}`, 'aria-pressed': String(on), disabled: !n && !on, onclick: () => store.toggle(facet, value) }, label, h('small', {}, String(n)))
+      return h('button', { class: 'chip', color: facet === 'sector' && value in SECTORS ? SECTORS[value as Company['sector']][1] : undefined, 'data-key': `${facet}:${value}`, 'aria-pressed': String(on), disabled: !n && !on, onclick: () => store.toggle(facet, value) }, label, h('small', {}, String(n)))
     }
     const missing: string[] = []
-    const groups = FACETS.slice(1).map((f) => {
+    const groups = FACETS.slice(phone() ? 0 : 1).map((f) => {
       if (!store.companies.some((c) => f.get(c) !== undefined)) {
         missing.push(f.label.toLowerCase())
         return null
       }
       const counts = store.counts(f)
-      return h('fieldset', {}, h('legend', {}, f.label),
+      return h('fieldset', { class: f.key }, h('legend', {}, f.label),
         ...f.options.map(([k, label]) => chip(f.key, k, label, counts.get(k) ?? 0)),
         counts.get(UNKNOWN) || store.picked.get(f.key)?.has(UNKNOWN) ? chip(f.key, UNKNOWN, 'Not known', counts.get(UNKNOWN) ?? 0) : null)
     })
@@ -166,7 +230,7 @@ export class Ui {
     this.yearLabel.textContent = store.year ? `Founded by ${store.year}` : 'Today'
     fill(this.filterBody,
       ...groups,
-      h('fieldset', {}, h('legend', {}, 'My map'),
+      h('fieldset', { class: 'my' }, h('legend', {}, 'My map'),
         h('button', { class: 'chip', 'data-key': 'mine', 'aria-pressed': String(store.mine), onclick: () => ((store.mine = !store.mine), store.apply()) }, 'Marked by me', h('small', {}, String(Object.keys(notes.all).length)))),
       missing.length ? h('p', { class: 'missing' }, `Not collected yet: ${missing.join(', ')}.`) : null,
       h('button', { class: 'done', 'data-key': 'done', onclick: () => this.showFilters(false) }, `Show ${store.matches.size} ${store.matches.size === 1 ? 'company' : 'companies'}`),
@@ -180,6 +244,7 @@ export class Ui {
   showList(open: boolean) {
     this.list.hidden = !open
     this.listButton.setAttribute('aria-pressed', String(open))
+    if (open) this.stretch(this.list, false)
     if (open) this.drawList()
     this.layout()
   }
@@ -202,7 +267,8 @@ export class Ui {
       return (x < y ? -1 : x > y ? 1 : 0) * (this.sort.up ? 1 : -1)
     })
     this.list.replaceChildren(
-      h('div', { class: 'top' }, h('h2', {}, `${rows.length} ${rows.length === 1 ? 'company' : 'companies'}`), this.store.active && h('button', { class: 'clear', onclick: () => this.store.clear() }, 'Clear filters'), h('button', { class: 'close', 'aria-label': 'Close the list', onclick: () => this.showList(false) }, '×')),
+      h('div', { class: 'top' }, this.gripFor(this.list, 'Make the list taller or shorter'), h('h2', {}, `${rows.length} ${rows.length === 1 ? 'company' : 'companies'}`), this.store.active && h('button', { class: 'clear', onclick: () => this.store.clear() }, phone() ? 'Clear' : 'Clear filters'),
+        h('button', { class: 'clear phone', onclick: () => this.showFilters(true) }, 'Filters'), h('button', { class: 'close', 'aria-label': 'Close the list', onclick: () => this.showList(false) }, '×')),
       rows.length
         ? h('table', {},
             h('thead', {}, h('tr', {}, ...cols.map(([k, label]) =>
@@ -231,7 +297,7 @@ export class Ui {
       this.input.setAttribute('aria-expanded', String(open))
       this.results.replaceChildren(
         ...(found.length
-          ? found.map((c, i) => h('li', { role: 'option', id: `r${i}`, color: color(c), 'aria-selected': String(i === 0), onpointerdown: (e: Event) => (e.preventDefault(), this.choose(c)) }, h('b', {}, c.name), h('span', {}, c.hover)))
+          ? found.map((c, i) => h('li', { role: 'option', id: `r${i}`, color: color(c), 'aria-selected': String(i === 0), onmousedown: (e: Event) => e.preventDefault(), onclick: () => this.choose(c) }, h('b', {}, c.name), h('span', {}, c.hover)))
           : [h('li', { class: 'empty' }, 'Nothing on the map matches. Try a product, such as “robot”.')]),
       )
       this.input.setAttribute('aria-activedescendant', found.length ? 'r0' : '')
@@ -239,7 +305,11 @@ export class Ui {
     }
     this.input.addEventListener('input', show)
     this.input.addEventListener('focus', () => this.input.value && show())
-    this.input.addEventListener('blur', () => this.closeResults())
+    this.input.addEventListener('blur', () => {
+      // On a phone the results stay when the keyboard closes, so that they can be scrolled.
+      if (!phone()) this.closeResults()
+      else if (!this.input.value.trim()) document.body.classList.remove('searching')
+    })
     this.input.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && this.found[this.cursor]) {
         e.preventDefault() // or the same key press would click the profile's close button, which gets the focus
@@ -261,8 +331,7 @@ export class Ui {
   }
 
   private choose(c: Company) {
-    this.input.value = ''
-    this.input.blur()
+    this.showSearch(false)
     this.act.open(c)
   }
 
@@ -279,11 +348,15 @@ export class Ui {
     this.card.style.top = `${y + t + 30 > innerHeight ? y - t - 18 : y + 18}px`
   }
 
-  // On phones the profile is a sheet: drag its top edge up for more, down to close it.
+  // On phones the profile and the filters are sheets: drag the top edge up for more, down to close.
 
-  private stretch(tall: boolean) {
-    this.panel.classList.toggle('tall', tall)
-    if (!tall) this.panel.scrollTop = 0
+  private gripFor(sheet: HTMLElement, label: string) {
+    return h('button', { class: 'grip', 'aria-label': label, onclick: () => this.stretch(sheet, !sheet.classList.contains('tall')) })
+  }
+
+  private stretch(sheet: HTMLElement, tall: boolean) {
+    sheet.classList.toggle('tall', tall)
+    if (!tall) sheet.scrollTop = 0
   }
 
   private dragSheet(sheet: HTMLElement, close: () => void) {
@@ -297,14 +370,14 @@ export class Ui {
       sheet.classList.remove('dragging')
       if (Math.abs(dy) < 12) return
       const tall = sheet.classList.contains('tall')
-      if (dy < -40 || (quick && dy < 0)) this.stretch(true)
-      else if (dy > 90 || (quick && dy > 0)) tall && dy < innerHeight * 0.5 ? this.stretch(false) : close()
+      if (dy < -40 || (quick && dy < 0)) this.stretch(sheet, true)
+      else if (dy > 90 || (quick && dy > 0)) tall && dy < innerHeight * 0.5 ? this.stretch(sheet, false) : close()
     }
     sheet.addEventListener('touchstart', (e) => {
       // Inside a tall sheet a finger scrolls the text, unless it starts at the very top.
-      const top = (e.target as HTMLElement).closest('.grip, .kind, h2')
-      if (innerWidth >= 760 || e.touches.length > 1 || !(top || (sheet.scrollTop <= 0 && !sheet.classList.contains('tall')))) return
-      if ((e.target as HTMLElement).closest('.close, textarea, .tabs, .near')) return
+      const top = (e.target as HTMLElement).closest('.grip, .kind, .top, h2')
+      if (!phone() || sideways() || e.touches.length > 1 || !(top || (sheet.scrollTop <= 0 && !sheet.classList.contains('tall')))) return
+      if ((e.target as HTMLElement).closest('.close, textarea, input, .tabs, .near')) return
       start = { y: e.touches[0].clientY, at: performance.now() }
       dy = 0
     }, { passive: true })
@@ -327,8 +400,8 @@ export class Ui {
     this.current = c
     this.card.hidden = true
     this.panel.hidden = !c
-    this.stretch(false)
-    if (innerWidth < 760 && c) {
+    this.stretch(this.panel, false)
+    if (phone() && c) {
       this.showFilters(false)
       this.showList(false)
     }
@@ -419,19 +492,18 @@ export class Ui {
   private nextLight(keep = false) {
     const all: Light[] = ['now', 'day', 'night']
     if (!keep) this.light = all[(all.indexOf(this.light) + 1) % 3]
-    this.lightButton.textContent = { now: 'Light: Munich now', day: 'Light: day', night: 'Light: night' }[this.light]
+    this.lightLabel.textContent = { now: 'Light: Munich now', day: 'Light: day', night: 'Light: night' }[this.light]
     if (!keep) this.act.light(this.light)
   }
 
   private layout() {
-    const small = innerWidth < 760
-    document.body.classList.toggle('has-panel', !this.panel.hidden)
-    document.body.classList.toggle('has-filters', !this.filters.hidden)
-    this.act.layout({
-      left: small ? 0 : this.filters.hidden ? 0 : 340,
-      right: small || this.panel.hidden ? 0 : 480,
-      bottom: small && !this.panel.hidden ? innerHeight * 0.55 - 100 : 0, // the header covers the top 100 px
-    })
+    const [panel, filters, list] = [!this.panel.hidden, !this.filters.hidden, !this.list.hidden]
+    document.body.classList.toggle('has-panel', panel)
+    document.body.classList.toggle('has-filters', filters)
+    document.body.classList.toggle('has-list', list)
+    if (!phone()) return this.act.layout({ left: filters ? 340 : 0, right: panel ? 480 : 0, bottom: 0 })
+    const side = sideways()
+    this.act.layout({ left: 0, right: side && (panel || filters || list) ? PEEK.side() : 0, bottom: side ? 0 : panel ? PEEK.profile() : filters || list ? PEEK.half() : 0 })
   }
 
   toast(text: string) {
