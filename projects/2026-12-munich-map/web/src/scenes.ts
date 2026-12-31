@@ -951,6 +951,355 @@ const SCENES: Record<string, Build> = {
       })
     })
   },
+
+  'ithera-medical': (g, animate) => {
+    hall(g, 190, 42, 44, '#dceff0')
+    // Light goes into the arm, sound comes back out and draws the picture.
+    g.add(box(120, 5, 46, '#ffffff', -6, 26, 40), box(110, 26, 36, '#9fb4c0', -6, 0, 40))
+    const skin = '#f0c7a4'
+    const limb = mesh(new CylinderGeometry(10, 13, 92, 24).rotateZ(Math.PI / 2), skin, -12, 43, 40)
+    g.add(limb, ball(13, skin, 38, 43, 40), box(26, 28, 32, BLUE, -58, 30, 40))
+    for (let i = 0; i < 4; i++) g.add(mesh(new CylinderGeometry(3, 3, 20, 12).rotateZ(Math.PI / 2), skin, 54, 43, 31 + i * 6))
+    const probe = new Group()
+    probe.add(box(13, 12, 24, DARK, 0, 0, 0), box(12, 26, 18, '#ffffff', 0, 12, 0), tube(4, 4, 10, DARK, 0, 38, 0))
+    g.add(probe)
+    const flash = mesh(new CylinderGeometry(5, 9, 14, 16), ORANGE, 0, -7, 0, 1.02)
+    probe.add(flash)
+    const waves = [0, 1, 2].map(() => {
+      const w = mesh(new TorusGeometry(10, 1.1, 8, 36), '#4fd0e0', 0, 0, 0, 1.02)
+      g.add(w)
+      return w
+    })
+    // The screen shows the vessels that the sound found.
+    g.add(box(6, 44, 6, DARK, 40, 0, -14), box(104, 66, 5, DARK, 34, 40, -16))
+    const vessels = [[ORANGE, 0], ['#ff5a5a', 2.1], ['#4fd0e0', 4.2]].map(([c, p], k) => {
+      const path = new Path((u, v) => v.set(-14 + u * 96, 56 + k * 15 + Math.sin(u * 7 + (p as number)) * 6, -12.6))
+      const m = mesh(new TubeGeometry(path, 40, 2.1 - k * 0.3, 8), c as string, 0, 0, 0, 1.02)
+      g.add(m)
+      return m
+    })
+    const total = vessels.map((m) => m.geometry.index!.count)
+    animate((t) => {
+      const u = (Math.sin(t * 0.5) + 1) / 2
+      const x = -36 + u * 62
+      probe.position.set(x, 55, 40)
+      const beat = (t * 1.6) % 1
+      flash.visible = beat < 0.22
+      waves.forEach((w, i) => {
+        const v = Math.min(1, Math.max(0, beat * 1.3 - 0.15 - i * 0.14))
+        w.visible = v > 0 && v < 1
+        w.position.set(x, 43 + v * 16, 40)
+        w.scale.setScalar(0.5 + v * 2)
+      })
+      vessels.forEach((m, k) => m.geometry.setDrawRange(0, Math.floor((total[k] * (0.15 + 0.85 * u)) / 3) * 3))
+    })
+  },
+
+  'erc-system': (g, animate) => {
+    // It rises on eight propellers, then a ninth would push it forward.
+    hall(g, 150, 40, 40, '#d7e2ee')
+    g.add(tube(66, 68, 4, '#8b98a5', 8, 0, 34), tube(57, 57, 0.8, '#ffffff', 8, 4, 34), tube(54, 54, 1, '#8b98a5', 8, 4, 34))
+    g.add(box(8, 1.2, 40, '#ffffff', -4, 4.6, 34), box(8, 1.2, 40, '#ffffff', 20, 4.6, 34), box(18, 1.2, 8, '#ffffff', 8, 4.6, 34))
+    const craft = new Group()
+    const body = mesh(new SphereGeometry(13, 24, 16), '#ffffff', 0, 16, 0)
+    body.scale.set(1, 0.95, 2.5)
+    const glass = mesh(new SphereGeometry(10.5, 20, 14), DARK, 0, 19, 16)
+    glass.scale.set(1.05, 0.85, 1.4)
+    craft.add(body, glass, box(128, 3, 15, '#ffffff', 0, 27, 0), box(12, 3.2, 15.4, ORANGE, -58, 27, 0), box(12, 3.2, 15.4, ORANGE, 58, 27, 0))
+    craft.add(box(27, 4, 9, '#d8333f', 0, 14, -4), box(9, 4, 27.5, '#d8333f', 0, 14, -4))
+    const props: Group[] = []
+    for (const k of [-1, 1]) {
+      for (const x of [27, 50]) {
+        craft.add(box(4.5, 4.5, 74, '#c9d5dc', k * x, 26, 0))
+        for (const z of [-34, 34]) {
+          const p = new Group()
+          p.position.set(k * x, 34, z)
+          p.add(tube(1.6, 1.6, 5, DARK, 0, -5, 0), box(20, 1, 2.4, DARK), box(2.4, 1, 20, DARK))
+          craft.add(p)
+          props.push(p)
+        }
+      }
+      craft.add(box(3, 4, 40, DARK, k * 9, 0, 0), box(2, 7, 2, DARK, k * 9, 3, 10), box(2, 7, 2, DARK, k * 9, 3, -10))
+    }
+    craft.add(box(4, 5, 34, '#ffffff', 0, 18, -44), box(3, 20, 11, ORANGE, 0, 20, -56), box(38, 2.4, 10, '#ffffff', 0, 39, -57))
+    g.add(craft)
+    const dust = Array.from({ length: 14 }, () => ball(3, '#ffffff'))
+    g.add(...dust)
+    // A paramedic with a stretcher waits at the edge.
+    g.add(box(34, 3, 12, '#ffffff', -76, 13, 76), box(9, 4, 9, YELLOW, -88, 16, 76), box(2, 13, 2, DARK, -90, 0, 76), box(2, 13, 2, DARK, -62, 0, 76))
+    g.add(box(9, 15, 7, DARK, -52, 0, 82), box(12, 17, 8, ORANGE, -52, 15, 82), ball(5.5, '#f0c7a4', -52, 37, 82))
+    animate((t) => {
+      const u = (t / 14) % 1
+      const s = Math.min(1, Math.max(0, u < 0.5 ? (u - 0.1) / 0.25 : (0.92 - u) / 0.25))
+      const h = s * s * (3 - 2 * s)
+      craft.position.set(8 + Math.sin(t * 0.7) * 3 * h, 5 + h * 62, 34)
+      craft.rotation.set(Math.sin(t * 0.9) * 0.04 * h, -0.55 + Math.sin(t * 0.35) * 0.2 * h, Math.sin(t * 1.1) * 0.04 * h)
+      const spin = u > 0.04 && u < 0.97
+      props.forEach((p, i) => (p.rotation.y = spin ? t * (i % 2 ? 17 : -17) : 0.4))
+      dust.forEach((d, i) => {
+        const v = (t * 0.7 + i / 14) % 1
+        const a = i * 2.4
+        d.position.set(8 + Math.cos(a) * (24 + v * 46), 7 + v * 5, 34 + Math.sin(a) * (24 + v * 46))
+        d.scale.setScalar(spin && h < 0.55 ? Math.sin(v * Math.PI) * (1 - h) + 0.001 : 0.001)
+      })
+    })
+  },
+
+  adjucor: (g, animate) => {
+    hall(g, 180, 42, 44, '#f3dfe2')
+    // Three air cushions hug the heart and squeeze in its rhythm. They never touch the blood.
+    const heart = new Group()
+    heart.position.set(-6, 66, 34)
+    heart.rotation.z = -0.35
+    const main = ball(27, '#c8323f')
+    main.scale.set(1, 1.3, 0.95)
+    const tipOf = mesh(new ConeGeometry(23.6, 36, 28).rotateX(Math.PI), '#c8323f', 0, -27, 0)
+    const top = ball(15, '#a92634', -13, 26, 2)
+    const top2 = ball(14, '#a92634', 12, 27, -3)
+    heart.add(main, tipOf, top, top2)
+    const arch = new Path((t, v) => v.set(-4 + Math.sin(t * Math.PI) * 5 + t * 26, 30 + Math.sin(t * Math.PI) * 27, 2 - t * 10))
+    heart.add(mesh(new TubeGeometry(arch, 24, 6.4, 14), '#e5505c'), tube(5.4, 5.4, 26, '#3f6fb5', -18, 32, -2))
+    const cushions = [0, 1, 2].map((i) => {
+      const c = new Group()
+      c.rotation.y = i * ((Math.PI * 2) / 3) - 0.7
+      const pad = ball(15, '#8fdcea', 0, -4, 25)
+      pad.scale.set(1.3, 1.5, 0.42)
+      c.add(pad)
+      heart.add(c)
+      return pad
+    })
+    for (const [y, r] of [[-24, 22.5], [14, 27.5]]) heart.add(mesh(new TorusGeometry(r, 1.6, 8, 40).rotateX(Math.PI / 2), '#ffffff', 0, y, 0))
+    g.add(heart, tube(30, 34, 6, DARK, -6, 0, 34), tube(3, 3, 20, '#5d6f86', -6, 4, 34))
+    // The drive unit with its air hose, and the heartbeat on a screen.
+    g.add(box(34, 34, 24, '#ffffff', 66, 0, 48), box(35, 6, 25, PINK, 66, 34, 48), box(22, 12, 1, DARK, 66, 16, 60.5))
+    const hose = new Path((t, v) => v.set(66 - t * 55, 40 + Math.sin(t * Math.PI) * 16 + t * 2, 48 - t * 4))
+    g.add(mesh(new TubeGeometry(hose, 30, 2.4, 10), '#8fdcea'))
+    g.add(box(82, 40, 4, DARK, 44, 58, -34), box(4, 58, 4, DARK, 44, 0, -34))
+    const dots = Array.from({ length: 34 }, () => mesh(new SphereGeometry(1.7, 8, 6), '#7dffb0', 0, 0, -31, 1.02))
+    g.add(...dots)
+    const pulse = (u: number) => {
+      const v = ((u % 1) + 1) % 1
+      return v < 0.12 ? Math.sin((v / 0.12) * Math.PI) : v < 0.2 ? -0.3 * Math.sin(((v - 0.12) / 0.08) * Math.PI) : v > 0.38 && v < 0.56 ? 0.25 * Math.sin(((v - 0.38) / 0.18) * Math.PI) : 0
+    }
+    animate((t) => {
+      const v = (t * 1.05) % 1
+      const squeeze = v < 0.45 ? Math.sin((v / 0.45) * Math.PI) : 0
+      main.scale.set(1 - squeeze * 0.12, 1.3 - squeeze * 0.05, 0.95 - squeeze * 0.12)
+      tipOf.scale.set(1 - squeeze * 0.12, 1, 1 - squeeze * 0.12)
+      top.scale.setScalar(1 + squeeze * 0.1)
+      top2.scale.setScalar(1 + squeeze * 0.1)
+      cushions.forEach((p) => {
+        p.scale.set(1.3, 1.5, 0.42 + squeeze * 0.3)
+        p.position.z = 25 - squeeze * 1.5
+      })
+      heart.rotation.y = Math.sin(t * 0.3) * 0.35
+      dots.forEach((d, i) => d.position.set(8 + i * 2.2, 72 + pulse(t * 1.05 - (33 - i) / 20) * 17, -31))
+    })
+  },
+
+  cargokite: (g, animate) => {
+    // The hull lifts out of the water on foils, the kite pulls from high above.
+    g.add(box(206, 5, 206, '#2f7fb8', 0, -2, 0))
+    const crests = Array.from({ length: 26 }, (_, i) => {
+      const w = box(14 + (i % 3) * 6, 1.6, 3, '#bfe3f5')
+      g.add(w)
+      return w
+    })
+    const ship = new Group()
+    for (const k of [-1, 1]) {
+      const hull = box(9, 11, 84, '#ffffff', k * 21, 0, 0)
+      const bow = mesh(new ConeGeometry(6.4, 20, 4).rotateY(Math.PI / 4).rotateX(Math.PI / 2), '#ffffff', k * 21, 5.5, 51)
+      ship.add(hull, bow, box(9.4, 3, 84.4, ORANGE, k * 21, 8, 0), box(2.4, 15, 7, DARK, k * 21, -15, 24), box(2.4, 15, 7, DARK, k * 21, -15, -30))
+    }
+    ship.add(box(58, 2, 8, DARK, 0, -15, 24), box(58, 2, 8, DARK, 0, -15, -30), box(50, 4, 78, '#dfe6ea', 0, 11, 0))
+    const paints = [BLUE, ORANGE, GREEN, YELLOW, PINK, '#c5533a']
+    for (let r = 0; r < 4; r++) for (let k = 0; k < 2; k++) for (let l = 0; l < 2; l++) ship.add(box(18.5, 11, 14, paints[(r * 3 + k * 2 + l) % 6], -9.7 + k * 19.4, 15 + l * 11.3, -29 + r * 15))
+    ship.add(tube(5, 7, 9, DARK, 0, 15, 34))
+    g.add(ship)
+    const kite = new Group()
+    for (let i = -4; i <= 4; i++) {
+      const a = i * 0.27
+      const p = box(12, 2.4, 20, i % 2 ? '#ffffff' : ORANGE, Math.sin(a) * 40, Math.cos(a) * 40 - 40, 0)
+      p.rotation.z = -a
+      kite.add(p)
+    }
+    g.add(kite)
+    const lines = [0, 1, 2].map(() => {
+      const l = mesh(new CylinderGeometry(0.7, 0.7, 1, 6), '#ffffff')
+      g.add(l)
+      return l
+    })
+    const up = new Vector3(0, 1, 0)
+    const from = new Vector3()
+    const to = new Vector3()
+    const side = new Vector3()
+    const link = (m: Mesh, a: Vector3, b: Vector3) => {
+      side.copy(b).sub(a)
+      m.scale.y = side.length()
+      m.position.copy(a).addScaledVector(side, 0.5)
+      m.quaternion.setFromUnitVectors(up, side.normalize())
+    }
+    animate((t) => {
+      const lift = 17 + Math.sin(t * 0.8) * 1.6
+      ship.position.set(-8, lift, 4)
+      ship.rotation.set(Math.sin(t * 0.8 + 1) * 0.02, 0.35, Math.sin(t * 0.6) * 0.03)
+      // The kite flies figures of eight.
+      kite.position.set(30 + Math.sin(t * 0.9) * 32, 116 + Math.sin(t * 1.8) * 9, 62)
+      kite.rotation.set(0.45, 0.35, -Math.cos(t * 0.9) * 0.4)
+      kite.updateMatrixWorld()
+      from.set(4, lift + 24, 36)
+      const knot = lines[0].position.clone().copy(kite.position)
+      knot.y -= 30
+      link(lines[0], from, knot)
+      for (const k of [-1, 1]) {
+        to.set(k * 30, -13, 0).applyEuler(kite.rotation).add(kite.position)
+        link(lines[k < 0 ? 1 : 2], knot, to)
+      }
+      crests.forEach((w, i) => {
+        const v = (t * 0.11 + i * 0.618) % 1
+        w.position.set(((i * 47) % 180) - 90, 3, 98 - v * 196)
+        w.scale.setScalar(Math.sin(v * Math.PI) + 0.01)
+      })
+    })
+  },
+
+  telura: (g, animate) => {
+    // A cut through the ground. The bit sends lightning through the rock and the rock bursts from inside.
+    g.add(box(84, 1.5, 60, '#d6dde2', -40, 0, -56))
+    const layers: [string, number][] = [['#8a4b3c', 34], ['#a8694c', 22], ['#c79a68', 16], ['#8fc07a', 5]]
+    let y = 0
+    for (const [c, h] of layers) {
+      g.add(box(150, h, 34, c, 0, y, -20), box(48, h, 46, c, 51, y, 20))
+      y += h
+    }
+    for (let i = 0; i < 16; i++) g.add(ball(2.6 + (i % 3), '#6d392d', -70 + ((i * 53) % 142), 5 + ((i * 17) % 24), -70 + ((i * 53) % 142) > 29 ? 42 : -3.5))
+    // The rig on top.
+    for (const [x, z] of [[-15, 2], [15, 2], [-15, -26], [15, -26]]) {
+      const l = mesh(new CylinderGeometry(1.8, 1.8, 74, 8), BLUE, x * 0.62, y + 36, -12 + (z + 12) * 0.62)
+      l.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), new Vector3(-x * 0.76, 72, -(z + 12) * 0.76).normalize())
+      g.add(l)
+    }
+    g.add(box(16, 5, 16, YELLOW, 0, y + 70, -12), box(26, 16, 18, '#ffffff', 50, y, -10), box(27, 4, 19, ORANGE, 50, y + 16, -10), box(20, 12, 14, '#ffffff', -50, y, -10))
+    const string = new Group()
+    string.add(mesh(new CylinderGeometry(3.4, 3.4, 116, 14), '#aab8c4', 0, 58, 0), mesh(new CylinderGeometry(11, 11, 20, 24), LIGHT, 0, 6, 0), mesh(new CylinderGeometry(11.4, 11.4, 4, 24), ORANGE, 0, 12, 0))
+    for (let i = 0; i < 6; i++) string.add(tube(1.8, 1.2, 8, DARK, Math.cos(i * 1.047) * 8, -11, Math.sin(i * 1.047) * 8))
+    g.add(string)
+    g.add(box(102, 6, 46, '#6d392d', -24, 0, 20))
+    const bolts = Array.from({ length: 5 }, () => {
+      const b = new Group()
+      for (let k = 0; k < 4; k++) {
+        const s = mesh(new CylinderGeometry(1.2, 1.2, 9, 6), '#fff27a', 0, 0, 0, 1.02)
+        s.castShadow = false
+        b.add(s)
+      }
+      g.add(b)
+      return b
+    })
+    const glow = mesh(new CylinderGeometry(20, 20, 0.6, 28), '#7fe3ff', 0, 6.4, 12, 1.02)
+    const chips = Array.from({ length: 14 }, (_, i) => box(4 + (i % 3), 4, 4, i % 2 ? '#8a4b3c' : '#a8694c'))
+    g.add(glow, ...chips)
+    const rand = (n: number) => (Math.imul(n + 11, 2654435761) >>> 0) / 4294967296
+    animate((t) => {
+      const beat = Math.floor(t * 2)
+      const u = (t * 2) % 1
+      const h = 20 + Math.sin(t * 0.5) * 3
+      string.position.set(0, h + 8, 12)
+      const on = u < 0.5
+      glow.visible = on
+      glow.scale.set(0.5 + u, 1, 0.5 + u)
+      bolts.forEach((b, i) => {
+        b.visible = on
+        let x = Math.cos(i * 1.257) * 11
+        let yy = h - 8
+        b.children.forEach((s, k) => {
+          const dx = (rand(beat * 31 + i * 7 + k) - 0.5) * 14
+          s.position.set(x + dx / 2, yy - 2.2, 12 + Math.sin(i * 1.257) * 11 + k)
+          s.rotation.z = Math.atan2(dx, 4.4)
+          x += dx
+          yy -= 4.4
+        })
+      })
+      chips.forEach((c, i) => {
+        const v = (t * 0.55 + i / 14) % 1
+        const a = i * 2.4
+        const r = 14 + Math.sin(i) * 3
+        // Mud carries the pieces up along the pipe.
+        c.position.set(Math.cos(a) * r, 8 + v * (y - 4), 12 + Math.sin(a) * r * 0.7)
+        c.rotation.set(t * 2 + i, t + i, 0)
+        c.scale.setScalar(Math.min(1, v * 8, (1 - v) * 6) + 0.001)
+      })
+    })
+  },
+
+  ebenbuild: (g, animate) => {
+    hall(g, 184, 42, 44, '#e6eef8')
+    // On the left the lungs of a patient, on the right their copy in the computer.
+    const lung = (k: number, r: number, h: number, f: (v: Vector3) => void) => {
+      const n = 120
+      for (let i = 0; i < n; i++) {
+        const y = 1 - ((i + 0.5) / n) * 2
+        const q = Math.sqrt(1 - y * y)
+        const a = i * 2.39996
+        const v = new Vector3(Math.cos(a) * q, y, Math.sin(a) * q)
+        const wide = 1 - 0.32 * y
+        v.set(v.x * r * wide, v.y * h, v.z * r * 0.85 * wide)
+        // The inner side is flat, where the heart sits.
+        if (v.x * k < -r * 0.45) v.x = -k * r * 0.45
+        v.x += k * (r + 5)
+        f(v)
+      }
+    }
+    const real = new Group()
+    const twin = new Group()
+    for (const k of [-1, 1]) {
+      const l = ball(1, '#ef8f9d', k * 21, 0, 0)
+      l.scale.set(16, 31, 15)
+      const low = ball(1, '#e37b8b', k * 23, -13, 0)
+      low.scale.set(18, 20, 16)
+      real.add(l, low)
+      lung(k, 16, 32, (v) => twin.add(mesh(new SphereGeometry(1.5, 6, 5), '#3fb8f0', v.x, v.y, v.z, 1.02)))
+    }
+    const windpipe = (o: Group, c: string, glow: number) => {
+      o.add(mesh(new CylinderGeometry(4.6, 4.6, 26, 16), c, 0, 37, 0, glow))
+      for (const k of [-1, 1]) {
+        const p = new Path((t, v) => v.set(k * t * 17, 25 - t * 14 - Math.sin(t * 3) * 1.5, t * 3))
+        o.add(mesh(new TubeGeometry(p, 12, 3.4, 10), c, 0, 0, 0, glow))
+      }
+    }
+    windpipe(real, '#f7d6cf', 0.5)
+    windpipe(twin, '#8fdcff', 1.02)
+    real.position.set(-48, 58, 40)
+    twin.position.set(52, 62, 14)
+    real.rotation.y = twin.rotation.y = -0.45
+    g.add(real, twin, tube(34, 38, 6, DARK, -48, 0, 40), tube(3, 3, 26, '#5d6f86', -48, 4, 40), tube(38, 42, 8, DARK, 52, 0, 14), mesh(new TorusGeometry(33, 1.6, 8, 48).rotateX(Math.PI / 2), '#3fb8f0', 52, 9, 14, 1.02))
+    const scan = mesh(new TorusGeometry(45, 1.5, 8, 56).rotateX(Math.PI / 2), YELLOW, -48, 60, 40, 1.02)
+    g.add(scan)
+    const path = new Path((t, v) => v.set(-10 + t * 34, 66 + Math.sin(t * Math.PI) * 18, 36 - t * 18))
+    const bits = Array.from({ length: 6 }, () => box(3.4, 3.4, 3.4, '#3fb8f0'))
+    bits.forEach((b) => (b.material = mat('#3fb8f0', 1.02)))
+    const air = Array.from({ length: 6 }, () => ball(2.3, '#ffffff'))
+    g.add(...bits)
+    real.add(...air)
+    animate((t) => {
+      const breath = (Math.sin(t * 1.3) + 1) / 2
+      const late = (Math.sin(t * 1.3 - 0.35) + 1) / 2
+      real.scale.set(0.95 + breath * 0.12, 0.98 + breath * 0.05, 0.95 + breath * 0.14)
+      twin.scale.set(0.95 + late * 0.12, 0.98 + late * 0.05, 0.95 + late * 0.14)
+      scan.position.y = 62 + Math.sin(t * 0.8) * 32
+      bits.forEach((b, i) => {
+        const u = (t * 0.4 + i / 6) % 1
+        path.getPoint(u, b.position)
+        b.rotation.set(t * 2, t * 2 + i, 0)
+        b.scale.setScalar(Math.sin(u * Math.PI) + 0.01)
+      })
+      const inhale = Math.cos(t * 1.3) > 0
+      air.forEach((a, i) => {
+        const u = (t * 0.8 + i / 6) % 1
+        a.position.set(Math.sin(i * 2.4) * 5 * u, inhale ? 74 - u * 24 : 50 + u * 24, 0)
+        a.scale.setScalar(Math.sin(u * Math.PI) + 0.01)
+      })
+    })
+  },
 }
 
 export const hasScene = (id: string) => id in SCENES

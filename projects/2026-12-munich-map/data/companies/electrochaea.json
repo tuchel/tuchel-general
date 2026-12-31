@@ -26,6 +26,10 @@
     {
       "title": "Dealroom, company page",
       "url": "https://app.dealroom.co/companies/electrochaea"
+    },
+    {
+      "title": "Insolvency administrator, press release",
+      "url": "https://www.webdisclosure.com/press-release/dr-jur-michael-jaffe-insolvency-administrator-of-electrochaea-gmbh-global-patent-portfolio-for-the-production-of-green-gas-monetized-hitachi-takes-over-further-development-of-the-technology-rfIMNHpDjYz"
     }
   ],
   "website": "https://www.electrochaea.com",
@@ -33,5 +37,6 @@
   "teamText": "11 to 50",
   "founded": 2010,
   "checked": "2026-12-31",
-  "collected": true
+  "collected": true,
+  "history": "Filed for insolvency in April 2026 after a funding round failed. Hitachi bought its patents and takes over the technology."
 }

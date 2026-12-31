@@ -3,7 +3,7 @@
   "name": "AdjuCor",
   "sector": "life",
   "kit": "heart",
-  "depth": "light",
+  "depth": "scene",
   "hover": "Supports weak hearts with a soft pump that never touches the blood.",
   "address": "Lichtenbergstr. 8, 85748 Garching",
   "at": [
@@ -18,6 +18,22 @@
     3
   ],
   "sources": [
+    {
+      "title": "Open Access Government, trial results",
+      "url": "https://www.openaccessgovernment.org/article/cardiac-support-without-touching-the-blood/217665/"
+    },
+    {
+      "title": "AdjuCor, first patients",
+      "url": "https://www.prweb.com/releases/german-start-up-adjucor-marks-milestone-with-successful-first-in-human-implantations-of-rebeat-system-301962827.html"
+    },
+    {
+      "title": "AdjuCor, end of the trial",
+      "url": "https://www.prweb.com/releases/successful-conclusion-of-groundbreaking-first-in-human-trial-for-revolutionary-non-blood-contacting-rebeat-heart-support-device-clears-path-for-transformative-us-study-302521240.html"
+    },
+    {
+      "title": "European Commission, grant",
+      "url": "https://cordis.europa.eu/project/id/190170931/reporting"
+    },
     {
       "title": "EU-Startups, medical devices in Munich",
       "url": "https://www.eu-startups.com/27-top-medical-device-startups-and-companies-in-munich/"
@@ -34,5 +50,58 @@
   "website": "https://www.adjucor.com",
   "stage": "Series B",
   "checked": "2026-12-31",
-  "collected": true
+  "sign": "Hugs a weak heart",
+  "telling": "Surgeons put it around a beating heart in about three minutes.",
+  "levels": {
+    "dinner": "A failing heart needs help to pump. Most pumps sit in the bloodstream, where clots can form. AdjuCor puts three air cushions around the heart instead. They squeeze gently with every beat and never touch the blood.",
+    "engineer": "reBEAT places three inflatable cushions around the ventricles. An outside controller drives them with air, timed by the heart's own electrical signal. In seven patients measured, blood pressure rose by 13% and the heart's power output by 23%.",
+    "investor": "First tests in 10 patients at three European hospitals showed safety and feasibility, not yet a benefit for patients. A European grant of €2.5 million ran from 2023 to 2024."
+  },
+  "facts": [
+    {
+      "value": "10",
+      "label": "patients in the first trial",
+      "source": 0
+    },
+    {
+      "value": "3 min",
+      "label": "to put it in place",
+      "source": 0
+    },
+    {
+      "value": "0",
+      "label": "contact with blood",
+      "source": 0
+    }
+  ],
+  "today": "Tested in 10 patients just before they got another heart pump.",
+  "next": "Planned as a study in San Francisco for people who wait up to 30 days for a new heart.",
+  "timeline": [
+    {
+      "date": "2025-08",
+      "text": "Completes its first trial in people",
+      "source": 2
+    },
+    {
+      "date": "2023-10",
+      "text": "Reports the first five patients, in Newcastle and Hannover",
+      "source": 1
+    },
+    {
+      "date": "2012",
+      "text": "Founded by heart surgeon Stephen Wildhirt",
+      "source": 1
+    }
+  ],
+  "offset": [
+    0,
+    0
+  ],
+  "founded": 2012,
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://www.adjucor.com"
+    }
+  ]
 }

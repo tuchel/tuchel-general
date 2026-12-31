@@ -3,15 +3,14 @@
   "name": "ERC System",
   "sector": "space",
   "kit": "vtol",
-  "depth": "light",
+  "depth": "scene",
   "hover": "Builds hybrid-electric aircraft that take off vertically to carry patients.",
   "address": "Einsteinstraße 32, 85521 Ottobrunn",
   "at": [
     11.66222,
     48.05114
   ],
-  "founded": 2020,
-  "stage": "Series A",
+  "founded": 2019,
   "team": "51-250",
   "teamText": "51 to 200",
   "score": 88,
@@ -23,18 +22,73 @@
   ],
   "sources": [
     {
+      "title": "FlightGlobal, hover tests",
+      "url": "https://www.flightglobal.com/aerospace/2026/02/erc-system-pivots-to-vtol-cargo-prototype-after-munich-hover-tests-of-romeo-aircraft/"
+    },
+    {
+      "title": "The Next Web, cargo aircraft",
+      "url": "https://thenextweb.com/news/erc-system-victor-evtol-cargo-drone-ila-berlin-2026"
+    },
+    {
+      "title": "German lobby register, owner and address",
+      "url": "https://www.lobbyregister.bundestag.de/suche/R008113"
+    },
+    {
       "title": "Clera, company page",
       "url": "https://www.getclera.com/companies/erc-system"
     },
     {
       "title": "Clera, Munich startup map",
       "url": "https://www.getclera.com/map/city/munich/all?page=6"
-    },
-    {
-      "title": "German lobby register, address",
-      "url": "https://www.lobbyregister.bundestag.de/suche/R008113"
     }
   ],
   "checked": "2026-12-31",
-  "collected": true
+  "sign": "Lifts patients without a runway",
+  "telling": "Its test aircraft weighs 2.7 tons and rises on eight propellers.",
+  "levels": {
+    "dinner": "Moving a patient between hospitals often takes a helicopter, which is loud and costly. ERC System builds an aircraft that rises straight up on eight propellers and then flies on wings.",
+    "engineer": "Romeo is a full-size demonstrator with 2.7 tons takeoff weight and a 16 meter wingspan. It made just under ten hover flights of up to 5 minutes. The next aircraft add a pusher propeller and a piston engine that extends the range.",
+    "investor": "Fully owned by IABG, a testing company in Ottobrunn, which put in a double-digit million sum. No revenue, no certified aircraft and no published customer contracts as of June 2026."
+  },
+  "facts": [
+    {
+      "value": "2.7 t",
+      "label": "takeoff weight of the demonstrator",
+      "source": 0
+    },
+    {
+      "value": "16 m",
+      "label": "wingspan",
+      "source": 0
+    },
+    {
+      "value": "250 kg",
+      "label": "planned load of the cargo aircraft",
+      "source": 1
+    }
+  ],
+  "today": "A full-size demonstrator that has hovered near Munich.",
+  "next": "Planned to deliver an uncrewed cargo aircraft from 2028 and fly patients with DRF Luftrettung from about 2031.",
+  "timeline": [
+    {
+      "date": "2026-06",
+      "text": "Shows the cargo aircraft Victor in Berlin",
+      "source": 1
+    },
+    {
+      "date": "2025-11",
+      "text": "First hover flights near Munich",
+      "source": 0
+    },
+    {
+      "date": "2024-07",
+      "text": "Goes public with its plans",
+      "source": 1
+    }
+  ],
+  "offset": [
+    40,
+    -69
+  ],
+  "history": "Belongs fully to the testing company IABG."
 }

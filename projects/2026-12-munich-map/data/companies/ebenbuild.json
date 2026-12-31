@@ -3,7 +3,7 @@
   "name": "Ebenbuild",
   "sector": "life",
   "kit": "lungs",
-  "depth": "light",
+  "depth": "scene",
   "hover": "Builds digital twins of a patient's lungs to improve ventilation.",
   "address": "Holzstraße 28, 80469 München",
   "at": [
@@ -21,6 +21,22 @@
   ],
   "sources": [
     {
+      "title": "Munich Startup, seed round",
+      "url": "https://www.munich-startup.de/en/81244/ebenbuild-secures-25-million-euro-seed-financing/"
+    },
+    {
+      "title": "OINDP News, grant",
+      "url": "https://www.oindpnews.com/2025/07/ebenbuild-gets-e2-3-million-grant-for-continued-development-of-its-twinhale-digital-twin-technology-for-pulmonary-drug-delivery/"
+    },
+    {
+      "title": "European Commission, project",
+      "url": "https://cordis.europa.eu/project/id/101247575"
+    },
+    {
+      "title": "Technical University of Munich, lung models",
+      "url": "https://www.mirmi.tum.de/en/mirmi/news/article/digital-twins-help-improve-treatment-of-acute-respiratory-distress-syndrome-ards"
+    },
+    {
       "title": "Seedtable, Munich startup map",
       "url": "https://seedtable.com/startup-map/munich"
     },
@@ -31,14 +47,62 @@
     {
       "title": "Clera, Munich startup map",
       "url": "https://www.getclera.com/map/city/munich/all?page=5"
-    },
-    {
-      "title": "Munich Startup, seed round",
-      "url": "https://www.munich-startup.de/en/81244/ebenbuild-secures-25-million-euro-seed-financing/"
     }
   ],
   "website": "https://www.ebenbuild.com",
   "stage": "Seed",
   "checked": "2026-12-31",
-  "collected": true
+  "sign": "Copies your lungs",
+  "telling": "It tries a treatment on a copy of the lungs before the patient gets it.",
+  "levels": {
+    "dinner": "When lungs fail, a machine has to breathe for the patient, and too much pressure can hurt them. Ebenbuild builds a copy of the patient's lungs in the computer. Doctors could try the settings there first.",
+    "engineer": "Physics models built from medical images predict airflow, forces and tissue stretch for one patient. A second product, Twinhale, shows where an inhaled drug lands, so companies can test it in simulated patients.",
+    "investor": "€2.5 million seed round in 2022 from High-Tech Gründerfonds and Bayern Kapital. In 2025 a European grant of €2.3 million, with up to €10 million of investment to follow."
+  },
+  "facts": [
+    {
+      "value": "€2.3M",
+      "label": "European grant in 2025",
+      "source": 1
+    },
+    {
+      "value": "3M+",
+      "label": "people a year get acute lung failure",
+      "source": 0
+    },
+    {
+      "value": "2019",
+      "label": "founded",
+      "source": 0
+    }
+  ],
+  "today": "Pilot studies with drug makers PARI Pharma and Pieris.",
+  "next": "Planned to develop the inhaled drug simulation until 2027.",
+  "timeline": [
+    {
+      "date": "2025-10",
+      "text": "Starts the European project for Twinhale",
+      "source": 2
+    },
+    {
+      "date": "2022-04",
+      "text": "Raises €2.5 million",
+      "source": 0
+    },
+    {
+      "date": "2019-04",
+      "text": "Founded by four researchers",
+      "source": 3
+    }
+  ],
+  "offset": [
+    0,
+    0
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://www.ebenbuild.com"
+    }
+  ]
 }

@@ -2,7 +2,7 @@
   "id": "telura",
   "name": "Telura",
   "sector": "climate",
-  "depth": "light",
+  "depth": "scene",
   "hover": "Drills deep for geothermal heat with high-voltage pulses.",
   "address": "Freddie-Mercury-Straße 5, 80797 München",
   "at": [
@@ -12,19 +12,27 @@
   "founded": 2025,
   "sources": [
     {
+      "title": "Munich Startup, 500,000 volts",
+      "url": "https://www.munich-startup.de/en/news/telura-500000-volts-against-granite"
+    },
+    {
+      "title": "The Next Web, first round",
+      "url": "https://thenextweb.com/news/telura-exits-stealth-with-e4m"
+    },
+    {
+      "title": "SPRIND, Telura",
+      "url": "https://www.sprind.org/en/words/magazine/telura"
+    },
+    {
       "title": "Company website",
       "url": "https://www.telura.com/imprint"
     },
     {
       "title": "Munich ecosystem overview",
       "url": "https://www.scalablepod.it/en/ecosystem/munich/"
-    },
-    {
-      "title": "The Next Web, pre-seed round",
-      "url": "https://thenextweb.com/news/telura-exits-stealth-with-e4m"
     }
   ],
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "kit": "drill",
   "score": 88,
   "ratings": [
@@ -36,5 +44,59 @@
   "team": "11-50",
   "teamText": "11 to 50",
   "stage": "Pre-seed",
-  "raised": 4
+  "raised": 4,
+  "sign": "Drills with lightning",
+  "telling": "Its drill bit breaks granite with 500,000 volts.",
+  "levels": {
+    "dinner": "Deep down the ground is hot enough to heat and power cities. Getting there is the hard part, because granite wears out drill bits. Telura sends lightning through the rock instead, and the rock bursts from the inside.",
+    "engineer": "The bit sends 500 kilovolt pulses through the rock, which breaks along its weak points from within. It needs no pressure and no torque, so the machines above ground can be smaller. That it works at depth is not proven yet.",
+    "investor": "€4 million pre-seed round in autumn 2025 from Nucleus Capital, First Momentum and Possible Ventures. Germany's agency for breakthrough innovation, SPRIND, tests the drill with the company."
+  },
+  "facts": [
+    {
+      "value": "500,000 V",
+      "label": "in every pulse",
+      "source": 0
+    },
+    {
+      "value": "€4M",
+      "label": "raised in 2025",
+      "source": 1
+    },
+    {
+      "value": "2025",
+      "label": "founded",
+      "source": 1
+    }
+  ],
+  "today": "A drill bit that has drilled hard granite.",
+  "next": "Planned to run the bit on a standard drilling rig.",
+  "timeline": [
+    {
+      "date": "2026-03",
+      "text": "Goes public with a €4 million round",
+      "source": 1
+    },
+    {
+      "date": "2025-12",
+      "text": "Starts tests with the German innovation agency",
+      "source": 2
+    },
+    {
+      "date": "2025",
+      "text": "Founded by Philipp Engelkamp and Andrew Welling",
+      "source": 0
+    }
+  ],
+  "offset": [
+    132,
+    -48
+  ],
+  "raisedYear": 2025,
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://www.telura.com"
+    }
+  ]
 }
