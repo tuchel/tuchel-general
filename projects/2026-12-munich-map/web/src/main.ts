@@ -26,6 +26,8 @@ async function start() {
   const shade = () => {
     setLight()
     document.body.classList.toggle('night', light === 'night' || (light === 'now' && darkness(sunHeight()) > 0.5))
+    // Phones color the bars around the page like this.
+    document.querySelector('meta[name=theme-color]')!.setAttribute('content', document.body.classList.contains('night') ? '#12304a' : '#d3e8f2')
   }
   const go = (c: Company | null) => {
     const next = c ? `#/${c.id}` : location.pathname + location.search
@@ -47,7 +49,11 @@ async function start() {
     },
     zoom: (f) => map?.zoomTo(f),
     home: () => map?.fly(HOME.x, HOME.y, HOME.h),
-    layout: (inset) => map && (map.inset = inset),
+    layout: (inset) => {
+      if (!map) return
+      map.inset = inset
+      map.touch() // labels move out from under a menu or sheet that opened
+    },
   })
   shade()
   setInterval(shade, 60_000)
@@ -64,7 +70,7 @@ async function start() {
       if (hit === 'dog') ui.toast('You found the dachshund. It moves to a new spot every Monday.')
       else if (hit || ui.current) go(hit)
     }
-    map.covers = () => [...root.querySelectorAll('header, .legend, .zoom, .filters, .profile, .status')].filter((e) => !(e as HTMLElement).hidden).map((e) => e.getBoundingClientRect())
+    map.covers = () => [...root.querySelectorAll('header, .legend, .zoom, .filters, .list, .profile, .status, .menu')].filter((e) => e.getClientRects().length).map((e) => e.getBoundingClientRect())
     map.onArea = (a) => map!.fly(a.at[0], a.at[1], 3600)
     await map.city.load()
   }

@@ -109,7 +109,8 @@ fieldset legend { font-weight: 800; margin-bottom: 6px; padding: 0; }
 .profile { position: fixed; right: 0; top: 0; bottom: 0; width: 480px; overflow: auto; overscroll-behavior: contain; background: var(--paper); border-left: 10px solid var(--c); padding: 28px 30px 40px; z-index: 7; }
 #map:focus-visible { outline-offset: -4px; }
 #map.pointed { outline: none; }
-.done { display: none; }
+.done, .menu, .scrim, .phone, .icon { display: none; }
+.icon { fill: none; stroke: currentColor; stroke-width: 2.4; width: 24px; height: 24px; flex: none; }
 .grip { display: none; }
 .profile .close { position: absolute; right: 12px; top: 12px; }
 .profile > div, .profile .links { margin-top: 24px; }
@@ -153,60 +154,128 @@ textarea { width: 100%; background: var(--wash); padding: 10px 12px; margin-top:
   nav button { padding: 0 11px; }
   h1 { font-size: 18px; }
 }
-@media (max-width: 759px) {
-  header { left: 0; right: 0; top: 0; height: auto; padding: calc(8px + env(safe-area-inset-top)) 12px 0; flex-wrap: wrap; gap: 6px 12px; }
-  h1 { font-size: 17px; }
-  .search { flex: 1; min-width: 0; }
-  .search input { width: 100%; height: 42px; font-size: 16px; }
-  .results { position: fixed; left: 0; right: 0; top: calc(58px + env(safe-area-inset-top)); width: auto; }
-  nav { width: calc(100% + 24px); margin: 0 -12px; height: 44px; }
-  nav button { flex: 1 1 auto; text-align: center; font-size: 15px; padding: 0 8px; }
-  .status { left: 12px; top: calc(112px + env(safe-area-inset-top)); }
-  .has-filters .status { left: 12px; }
-  .legend { left: 0; right: 0; bottom: 0; display: flex; overflow-x: auto; padding: 4px 6px calc(4px + env(safe-area-inset-bottom)); scrollbar-width: none; }
-  .legend button { flex: none; min-height: 44px; }
-  .legend small { padding-left: 0; }
-  .credit { bottom: calc(52px + env(safe-area-inset-bottom)); font-size: 11px; }
-  .zoom { right: 12px; bottom: calc(80px + env(safe-area-inset-bottom)); }
-  .has-panel :is(.zoom, .legend, .credit) { display: none; }
-  .filters { left: 0; right: 0; top: 40%; bottom: 0; width: auto; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
-  .chip { min-height: 40px; }
-  .list { padding: calc(110px + env(safe-area-inset-top)) 16px 80px; }
+/* Phones: the map fills the screen and one button floats over it. Keep the condition in step with screen.ts. */
+@media (max-width: 759px), (max-height: 520px) {
+  :root { --top: env(safe-area-inset-top, 0px); --low: env(safe-area-inset-bottom, 0px); --side: calc(16px + env(safe-area-inset-right, 0px)); --float: 0 6px 22px #06203a4d; }
+  header { display: contents; }
+  .zoom, .legend { display: none; }
+  .phone { display: flex; align-items: center; }
+  .icon { display: block; }
+
+  .menu { display: grid; place-items: center; position: fixed; right: var(--side); bottom: calc(20px + var(--low)); width: 64px; height: 64px; background: var(--ink); color: #fff; box-shadow: var(--float); z-index: 11; touch-action: manipulation; }
+  .menu .icon { grid-area: 1 / 1; width: 30px; height: 30px; transition: transform .2s, opacity .2s; }
+  .menu .i-close, .menu-open .menu .i-menu { opacity: 0; transform: rotate(-90deg); }
+  .menu-open .menu .i-close { opacity: 1; transform: none; }
+  .menu small { position: absolute; right: -8px; top: -8px; min-width: 26px; padding: 0 7px; background: var(--orange); color: #2b1600; font: inherit; font-size: 15px; font-weight: 800; line-height: 26px; text-align: center; }
+  .night .menu { background: #fff; color: var(--ink); }
+  :is(.has-panel, .has-filters, .has-list, .searching) .menu { display: none; }
+
+  .scrim { display: block; position: fixed; inset: 0; z-index: 10; visibility: hidden; }
+  .menu-open .scrim { visibility: visible; }
+  nav { position: fixed; right: var(--side); bottom: calc(96px + var(--low)); height: auto; flex-direction: column; align-items: flex-end; gap: 8px; z-index: 11; pointer-events: none; }
+  nav button { display: flex; align-items: center; gap: 14px; height: 56px; padding: 0 22px 0 18px; background: var(--paper); font-size: 18px; box-shadow: var(--float); opacity: 0; visibility: hidden; transform: translateY(28px); transition: transform .24s cubic-bezier(.2,.8,.2,1), opacity .16s, visibility .24s; touch-action: manipulation; }
+  nav button:is(:hover, [aria-expanded=true], [aria-pressed=true]) { background: var(--paper); color: var(--ink); }
+  nav button:active { background: var(--wash); }
+  .menu-open nav { pointer-events: auto; }
+  .menu-open nav button { opacity: 1; visibility: visible; transform: none; }
+  /* The items rise one after the other, starting at the button. */
+  .menu-open nav button:nth-last-child(2) { transition-delay: .03s; }
+  .menu-open nav button:nth-last-child(3) { transition-delay: .06s; }
+  .menu-open nav button:nth-last-child(4) { transition-delay: .09s; }
+  .menu-open nav button:nth-last-child(5) { transition-delay: .12s; }
+  h1 { position: fixed; left: calc(16px + env(safe-area-inset-left, 0px)); top: calc(16px + var(--top)); padding: 8px 14px; background: var(--paper); font-size: 20px; box-shadow: var(--float); z-index: 11; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+  .menu-open h1 { opacity: 1; visibility: visible; }
+
+  .search { display: none; position: fixed; left: calc(12px + env(safe-area-inset-left, 0px)); right: calc(12px + env(safe-area-inset-right, 0px)); top: calc(12px + var(--top)); background: var(--paper); box-shadow: var(--float); z-index: 9; }
+  .searching .search { display: flex; }
+  .search input { flex: 1; min-width: 0; height: 56px; padding: 0 16px; background: none; font-size: 18px; appearance: none; }
+  .search input::-webkit-search-cancel-button { display: none; }
+  .search .close { display: block; position: static; width: 56px; height: 56px; }
+  .search input:focus-visible { outline: 0; }
+  .results { left: 0; right: 0; top: 62px; width: auto; max-height: calc(var(--room, 100dvh) - 90px - var(--top)); overflow: auto; overscroll-behavior: contain; }
+  .results li { padding: 12px 14px; }
+
+  .status { left: calc(16px + env(safe-area-inset-left, 0px)); top: auto; bottom: calc(28px + var(--low)); min-height: 48px; padding: 0 16px; box-shadow: var(--float); }
+  .has-filters .status { left: calc(16px + env(safe-area-inset-left, 0px)); }
+  :is(.has-panel, .has-filters, .has-list, .searching, .menu-open) .status { display: none; }
+  .credit { left: env(safe-area-inset-left, 0px); right: auto; bottom: 0; padding: 1px 8px calc(1px + var(--low) / 2); font-size: 11px; background: #ffffffa8; }
+  :is(.has-panel, .has-filters, .has-list) .credit { display: none; }
+  .toast { bottom: calc(104px + var(--low)); width: max-content; }
+
+  .chip { min-height: 48px; padding: 6px 14px; font-size: 16px; }
+  .sector .chip { border-left: 6px solid var(--c, var(--line)); }
+  fieldset { gap: 8px; }
+  .time input { height: 48px; }
+  .close { width: 48px; height: 48px; }
+  .tabs button, .mine button, .near button { min-height: 48px; }
+  .links a, .profile footer a { display: inline-block; padding: 14px 0; }
+  .cite { position: relative; display: inline-block; padding: 2px 8px; font-size: 13px; }
+  .cite::after { content: ''; position: absolute; inset: -12px -8px; }
+
+  .list { z-index: 6; top: 50%; padding: 0 16px calc(30px + var(--low)); }
   .has-filters .list { padding-left: 16px; }
+  .list .top { position: sticky; top: 0; z-index: 2; height: 78px; margin: 0 -16px; padding: 18px 8px 0 16px; background: var(--paper); gap: 10px; }
+  .list .top h2 { margin-right: auto; font-size: 22px; white-space: nowrap; }
+  .list .top .close { margin-left: 0; }
+  .list .grip { position: absolute; left: 0; top: 0; margin: 0; height: 24px; background-size: 52px 6px, 0 0; }
+  .filters { z-index: 7; }
+  .no-map .list { top: 0 !important; padding-bottom: calc(110px + var(--low)); }
+  .no-map.has-list:not(.has-filters, .has-panel, .searching) .menu { display: grid; }
+  .clear.phone { background: var(--wash); color: var(--ink); padding: 0 14px; font-weight: 700; }
+  .clear { min-height: 48px; }
   /* On phones every row is a card, and the column titles become a strip of sort buttons. */
   .list table, .list tbody { display: block; }
-  .list thead { display: block; position: sticky; top: 0; background: var(--paper); margin: 0 -16px; z-index: 1; }
-  .list { padding-top: 0; top: calc(100px + env(safe-area-inset-top)); }
-  .list thead tr { display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 16px; border-bottom: 1px solid var(--line); }
-  .list thead th { flex: none; border: 0; padding: 0 20px 0 0; }
-  .list thead button { min-height: 44px; }
+  .list thead { display: block; position: sticky; top: 78px; background: var(--paper); margin: 0 -16px; z-index: 1; }
+  .list thead tr { display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 6px; border-bottom: 1px solid var(--line); }
+  .list thead th { flex: none; border: 0; padding: 0; }
+  .list thead button { padding: 0 10px; }
+  .list thead button { min-height: 48px; }
   .list [aria-sort='ascending'] button, .list [aria-sort='descending'] button { color: var(--blue); }
   .list tbody tr { display: flex; flex-wrap: wrap; gap: 0 14px; padding: 13px 0 13px 24px; border-bottom: 1px solid var(--line); }
   .list tbody th { flex: 0 0 calc(100% + 24px); margin-left: -24px; padding: 0 0 5px; border: 0; }
-  .list tbody th button { font-size: 18px; min-height: 30px; }
+  .list tbody th button { font-size: 18px; min-height: 48px; margin: -9px 0; width: 100%; }
   .list tbody th span { font-size: 16px; padding-left: 24px; }
   .list td { border: 0; padding: 0; font-size: 14px; color: var(--soft); }
   .list td:empty, .list td.score { display: none; }
   .list td.team::after { content: ' people'; }
   .list td.founded::before { content: 'since '; }
-  .filters { opacity: .999; padding-bottom: 0; }
-  .done { display: block; position: sticky; bottom: 0; width: calc(100% + 32px); margin: 16px -12px 0 -20px; min-height: 56px; padding-bottom: env(safe-area-inset-bottom); background: var(--ink); color: #fff; font-weight: 800; text-align: center; }
-  .has-panel .list { right: 0; }
+
   /* The opacity works around Chromium leaving the canvas blank behind a full-width scrolling panel. */
-  .profile { opacity: .999; left: 0; top: 45%; width: auto; border-left: 0; border-top: 8px solid var(--c); padding: 18px 18px calc(30px + env(safe-area-inset-bottom)); }
-  .profile { transition: top .28s cubic-bezier(.2,.8,.2,1), transform .22s; }
-  .profile.dragging { transition: top .28s; }
-  .profile.tall { top: calc(100px + env(safe-area-inset-top)); }
+  .profile, .filters, .list { opacity: .999; left: 0; right: 0; bottom: 0; width: auto; overscroll-behavior: contain; box-shadow: 0 -6px 26px #06203a3d; transition: top .28s cubic-bezier(.2,.8,.2,1), transform .22s; }
+  .profile { top: calc(100% - max(250px, 38%)); border-left: 0; border-top: 8px solid var(--c); padding: 18px 18px calc(30px + var(--low)); }
+  .filters { top: 50%; padding: 18px 12px 0 18px; display: flex; flex-direction: column; }
+  .filters[hidden] { display: none; }
+  .filters > * { flex: none; }
+  .filters > .body { display: contents; }
+  /* Sectors first: they are also the key to the colors on the map. */
+  .body > * { flex: none; }
+  .filters .time, .my { order: 1; }
+  .missing { order: 2; }
+  .filters .done { order: 3; }
+  .dragging { transition: top .28s !important; }
+  .tall { top: calc(12px + var(--top)) !important; }
   .profile:not(.tall) { overflow: hidden; touch-action: none; }
-  .grip { display: block; position: sticky; top: -18px; z-index: 1; width: 100%; height: 30px; margin: -18px 0 -4px; background: linear-gradient(var(--line), var(--line)) center / 46px 5px no-repeat, linear-gradient(#fff 70%, #fff0); }
-  .profile .close { top: 22px; z-index: 2; }
+  .grip { display: block; position: sticky; top: -18px; z-index: 1; width: 100%; height: 34px; margin: -18px 0 -8px; background: linear-gradient(var(--line), var(--line)) center / 52px 6px no-repeat, linear-gradient(#fff 70%, #fff0); }
+  .profile .close { top: 14px; right: 8px; z-index: 2; }
   .profile h2 { font-size: 32px; }
   .lead { font-size: 18px; }
-  .tabs button, .mine button, .near button { min-height: 44px; }
+  .done { display: block; position: sticky; bottom: 0; width: calc(100% + 30px); margin: 16px -12px 0 -18px; min-height: calc(60px + var(--low)); padding-bottom: var(--low); background: var(--ink); color: #fff; font-size: 18px; font-weight: 800; text-align: center; }
+
   .sign b { font-size: 16px; }
   .sign span { max-width: 190px; font-size: 13px; }
   .area { padding: 4px 9px 5px; }
   .area b { font-size: 15px; }
   .area span { font-size: 12px; max-width: 150px; }
+}
+/* A phone on its side: sheets stand at the right, and the menu runs along the bottom. */
+@media (max-width: 759px) and (orientation: landscape), (max-height: 520px) and (orientation: landscape) {
+  .profile, .filters, .list, .tall { top: 0 !important; left: auto; width: min(380px, 50vw); padding-right: calc(14px + env(safe-area-inset-right, 0px)); }
+  .profile { border-top: 0; border-left: 8px solid var(--c); }
+  .profile:not(.tall) { overflow: auto; touch-action: auto; }
+  .grip { display: none; }
+  .done { width: calc(100% + 32px + env(safe-area-inset-right, 0px)); margin-right: calc(-14px - env(safe-area-inset-right, 0px)); }
+  nav { right: calc(80px + var(--side)); bottom: calc(24px + var(--low)); flex-direction: row; }
+  nav button { padding: 0 14px 0 12px; gap: 9px; font-size: 16px; white-space: nowrap; }
+  nav .icon { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

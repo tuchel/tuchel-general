@@ -6,6 +6,7 @@ import { City, YAW } from './city'
 import { SECTORS, type Area, type Company, type Store } from './data'
 import { paint } from './light'
 import { Exhibits, PLINTH, seat, TALL } from './exhibits'
+import { phone, sideways } from './screen'
 import { buildScene, dachshund, HALF, hasScene, plotPaint, setSceneNight, type Scene } from './scenes'
 
 const AZIMUTH = (-35 * Math.PI) / 180
@@ -71,7 +72,7 @@ export class CityMap {
     this.gl.shadowMap.type = PCFShadowMap
     this.gl.shadowMap.autoUpdate = false
     this.sun.castShadow = true
-    this.sun.shadow.mapSize.setScalar(innerWidth < 760 ? 1024 : 2048)
+    this.sun.shadow.mapSize.setScalar(phone() ? 1024 : 2048)
     this.sun.shadow.bias = -0.0006
     this.sun.shadow.normalBias = 1.5
     this.sun.shadow.intensity = 0.55
@@ -163,7 +164,7 @@ export class CityMap {
   }
 
   private resize() {
-    const small = innerWidth < 760
+    const small = phone()
     const best = Math.min(devicePixelRatio, small ? 2 : 1.75)
     this.pace.ratio = this.pace.ratio ? Math.min(this.pace.ratio, best) : best
     this.gl.setPixelRatio(this.pace.ratio)
@@ -244,8 +245,8 @@ export class CityMap {
   flyTo(c: Company) {
     if (c.nowhere) return
     const [x, y] = this.spot(c)
-    const phone = innerWidth < 760
-    this.fly(x, y, this.staged.has(c) ? (phone ? 820 : 560) : phone ? 560 : 460, 1400, this.staged.has(c) ? 40 : PLINTH + TALL / 2 + 14)
+    const close = phone() && !sideways()
+    this.fly(x, y, this.staged.has(c) ? (close ? 640 : 560) : close ? 440 : 460, 1400, this.staged.has(c) ? 40 : PLINTH + TALL / 2 + 14)
   }
 
   /** Where a company's scene or plinth stands. */
@@ -483,7 +484,7 @@ export class CityMap {
   /** How large models are drawn: life size up close, larger than life from afar so that they stay readable. */
   private size() {
     const pixel = this.view.h / innerHeight
-    return Math.max(1, (pixel * (this.view.h >= SCENES ? (innerWidth < 760 ? 40 : 50) : innerWidth < 760 ? 36 : 40)) / 48)
+    return Math.max(1, (pixel * (this.view.h >= SCENES ? (phone() ? 40 : 50) : phone() ? 36 : 40)) / 48)
   }
 
   private toScreen(x: number, y: number, z: number): [number, number] | null {
@@ -502,7 +503,7 @@ export class CityMap {
     {
       // From afar only the highest-rated companies stand out, spread over the region and clear of its labels.
       const far = this.view.h >= SCENES
-      const small = innerWidth < 760
+      const small = phone()
       const size = this.size()
       const wide = (48 * size) / (this.view.h / innerHeight)
       const [gapX, gapY] = far ? (small ? [1.45, 1.5] : [2, 1.9]) : [1.05, 1.25]
@@ -561,7 +562,7 @@ export class CityMap {
   private drawLabels(between?: () => void) {
     const used = new Set<string>()
     const taken = this.taken = this.covers().map((r): [number, number, number, number] => [r.left, r.top, r.right, r.bottom])
-    const small = innerWidth < 760
+    const small = phone()
     const place = (key: string, x: number, y: number, make: () => HTMLElement, force = false, avoid?: Company, share = 0) => {
       let l = this.labels.get(key)
       if (!l) {

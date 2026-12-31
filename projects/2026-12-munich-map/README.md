@@ -47,7 +47,7 @@ The city's own startup directory, [Munich Startup](https://www.munich-startup.de
 
 ## Code
 
-- `web/src/data.ts` holds sectors, filters and search. `map.ts` draws the camera, lights and signs, `city.ts` the city, `scenes.ts` the company scenes, `kits.ts` the 60 shared exhibits, `exhibits.ts` their places, `light.ts` the sun over Munich and `ui.ts` everything that is not 3D.
+- `web/src/data.ts` holds sectors, filters and search. `map.ts` draws the camera, lights and signs, `city.ts` the city, `scenes.ts` the company scenes, `kits.ts` the 60 shared exhibits, `exhibits.ts` their places, `light.ts` the sun over Munich and `ui.ts` everything that is not 3D. On phones the map fills the screen and one floating button opens the rest; `screen.ts` and the last block of `style.css` hold that layout.
 - Without WebGL the site shows the list instead of the map.
 - Notes, follows and visits stay in the visitor's browser.
 - `notes/prior-art.md` compares similar maps.
