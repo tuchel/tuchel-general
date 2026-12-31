@@ -2,8 +2,8 @@
   "id": "tubulis",
   "name": "Tubulis",
   "sector": "life",
-  "depth": "light",
-  "hover": "Develops targeted cancer drugs; bought by Gilead in 2026.",
+  "depth": "scene",
+  "hover": "Sends cancer drugs straight to the tumor. Gilead bought it in 2026.",
   "address": "Am Klopferspitz 19, 82152 Planegg",
   "at": [
     11.45981,
@@ -13,6 +13,18 @@
   "stage": "Acquired",
   "sources": [
     {
+      "title": "Fierce Biotech, purchase and trial",
+      "url": "https://www.fiercebiotech.com/biotech/asco-tubulis-touts-ovarian-cancer-data-attracted-gilead-buyout-deal-closes"
+    },
+    {
+      "title": "BioPharma Dive, Series C",
+      "url": "https://www.biopharmadive.com/news/tubulis-adcs-antibody-drug-conjugate-series-c-esmo-2025/802753/"
+    },
+    {
+      "title": "Business Wire, Series C total",
+      "url": "https://www.businesswire.com/news/home/20251030732465/en"
+    },
+    {
       "title": "Company website",
       "url": "https://tubulis.com/imprint/"
     },
@@ -21,7 +33,7 @@
       "url": "https://www.munich-startup.de/en/news/these-munich-unicorns-shape-the-startup-scene-in-2026"
     }
   ],
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "kit": "dna",
   "score": 92,
   "ratings": [
@@ -31,5 +43,59 @@
     5
   ],
   "team": "51-250",
-  "teamText": "51 to 100"
+  "teamText": "51 to 100",
+  "sign": "Drops medicine inside tumors",
+  "telling": "Gilead paid $3.15 billion up front for it in 2026.",
+  "levels": {
+    "dinner": "Chemotherapy hits the whole body. Tubulis ties the drug to an antibody, a protein that finds cancer cells and sticks to them. The drug stays locked up on the way and is released at the tumor.",
+    "engineer": "Tubulis makes antibody-drug conjugates: an antibody, a linker and a cancer drug. Its own linker is meant to hold the drug tightly until it reaches the tumor. In a first trial of TUB-040, tumors shrank in 61% of 46 patients with ovarian cancer that no longer responded to platinum drugs. Of all 67 patients, 42% had a severe drop in white blood cells.",
+    "investor": "Gilead bought it for $3.15 billion up front; the deal closed in May 2026. In October 2025 Tubulis had raised a Series C of €308 million, later raised to €344 million."
+  },
+  "facts": [
+    {
+      "value": "$3.15B",
+      "label": "paid up front by Gilead",
+      "source": 0
+    },
+    {
+      "value": "61%",
+      "label": "of 46 patients saw their tumors shrink",
+      "source": 0
+    },
+    {
+      "value": "11 months",
+      "label": "on average before the cancer grew again",
+      "source": 0
+    }
+  ],
+  "today": "Three drugs in human trials.",
+  "next": "Gilead plans a research center for these drugs in Munich and is discussing a phase 3 trial with the US regulator.",
+  "timeline": [
+    {
+      "date": "2026-05",
+      "text": "Gilead completes the purchase",
+      "source": 0
+    },
+    {
+      "date": "2025-10",
+      "text": "Raises €308 million",
+      "source": 1
+    },
+    {
+      "date": "2019",
+      "text": "Founded out of two research institutes",
+      "source": 1
+    }
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://tubulis.com"
+    }
+  ],
+  "offset": [
+    0,
+    0
+  ],
+  "history": "Gilead bought it in 2026 and plans a research center in Munich."
 }

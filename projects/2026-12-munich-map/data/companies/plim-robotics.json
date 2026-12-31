@@ -1,0 +1,105 @@
+{
+  "id": "plim-robotics",
+  "name": "Plim Robotics",
+  "sector": "robotics",
+  "kit": "arm",
+  "depth": "scene",
+  "hover": "Builds a home robot that helps with chores and keeps older people company.",
+  "founded": 2018,
+  "score": 92,
+  "ratings": [
+    5,
+    4,
+    5,
+    3
+  ],
+  "sources": [
+    {
+      "title": "Humanoids Daily, new name",
+      "url": "https://www.humanoidsdaily.com/news/devanthro-plim-robotics-home-robot-teleoperation"
+    },
+    {
+      "title": "Devanthro, about us",
+      "url": "https://www.devanthro.com/about-us"
+    },
+    {
+      "title": "European Commission, grant",
+      "url": "https://cordis.europa.eu/project/id/101329100"
+    },
+    {
+      "title": "Devanthro, investor and address",
+      "url": "https://www.devanthro.com/ai-pioneer-jonas-andrulis-makes-first-ever-angel-investment-and-joins-devanthro-as-active-investor/"
+    },
+    {
+      "title": "Munich Startup, city directory",
+      "url": "https://www.munich-startup.de/en/startups-and-ecosystem/devanthro"
+    }
+  ],
+  "team": "1-10",
+  "teamText": "1 to 10",
+  "checked": "2026-12-31",
+  "at": [
+    11.55203,
+    48.1565
+  ],
+  "address": "Freddie-Mercury-Straße 5, 80797 München",
+  "history": "Called Devanthro until October 2026.",
+  "sign": "A robot that keeps company",
+  "telling": "A distant relative can step into the robot and visit with their own face and voice.",
+  "levels": {
+    "dinner": "Many older people want to stay at home but need a hand. Plim is a robot on wheels that helps with small tasks and talks. A relative or caregiver far away can also take over its arms, and their face appears on the robot.",
+    "engineer": "A mobile robot with two arms, stereo and depth cameras and radar. It computes on board with an Nvidia Jetson Thor. A person can step in from afar with their own voice and movements. It runs for two hours and docks itself to charge. How often a person has to step in is not published.",
+    "investor": "Jonas Andrulis, founder of Aleph Alpha, is an investor. A European Innovation Council grant of €300,000 runs until May 2027. Price and delivery date are not announced."
+  },
+  "facts": [
+    {
+      "value": "12+",
+      "label": "care locations tested in 2025",
+      "source": 1
+    },
+    {
+      "value": "2 hours",
+      "label": "on one battery charge",
+      "source": 0
+    },
+    {
+      "value": "€300,000",
+      "label": "European grant for 2026 and 2027",
+      "source": 2
+    }
+  ],
+  "today": "Tested with hundreds of older people.",
+  "next": "Planned to move from pilots to sales. No date is announced.",
+  "timeline": [
+    {
+      "date": "2026-10",
+      "text": "Takes the name Plim Robotics",
+      "source": 0
+    },
+    {
+      "date": "2025",
+      "text": "Tests in more than 12 care locations",
+      "source": 1
+    },
+    {
+      "date": "2023-10",
+      "text": "First test in a home",
+      "source": 1
+    },
+    {
+      "date": "2018-05",
+      "text": "Founded out of the student project Roboy",
+      "source": 1
+    }
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://plim.com"
+    }
+  ],
+  "offset": [
+    0,
+    0
+  ]
+}

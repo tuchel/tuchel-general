@@ -3,8 +3,8 @@
   "name": "Phlair",
   "sector": "climate",
   "kit": "plant",
-  "depth": "light",
-  "hover": "Pulls CO2 out of the air with electricity.",
+  "depth": "scene",
+  "hover": "Pulls CO2 out of the air with fans and electricity.",
   "address": "Am Lenzenfleck 17, 85737 Ismaning",
   "at": [
     11.68553,
@@ -19,21 +19,82 @@
   ],
   "sources": [
     {
+      "title": "Munich Startup, seed round",
+      "url": "https://www.munich-startup.de/en/news/phlair-raises-e14-5-million"
+    },
+    {
+      "title": "Frontier, purchase",
+      "url": "https://frontierclimate.com/writing/phlair"
+    },
+    {
+      "title": "Frontier, how it works",
+      "url": "https://frontierclimate.com/portfolio/phlair"
+    },
+    {
       "title": "UnternehmerTUM Funding for Innovators, portfolio",
       "url": "https://f4.fund/firms/unternehmertum-funding-for-innovators/portfolio"
     },
     {
       "title": "Overture Maps, address",
       "url": "https://overturemaps.org"
-    },
-    {
-      "title": "Munich Startup, seed round",
-      "url": "https://www.munich-startup.de/en/news/phlair-raises-e14-5-million"
     }
   ],
   "website": "https://www.phlair.com",
   "stage": "Seed",
   "raised": 14.5,
   "checked": "2026-12-31",
-  "collected": true
+  "sign": "Vacuums CO2 from the air",
+  "telling": "Large companies will pay for 47,000 tons of CO2 it is to remove.",
+  "levels": {
+    "dinner": "Some CO2 will always end up in the air, so someone has to take it out again. Phlair builds machines with big fans. Air flows through, the CO2 stays behind, and it is stored for good or used, for example in cement.",
+    "engineer": "A liquid with a high pH takes CO2 out of the air, a second liquid with a low pH releases it. A cell that loops hydrogen renews both. When solar power is cheap it makes extra liquid for the tanks, so capture goes on at night without batteries.",
+    "investor": "Raised €14.5 million in 2024, led by Extantia, including a €2.5 million European grant. In 2025 the Frontier buyers signed for $30.6 million: 47,000 tons of removal between 2027 and 2030."
+  },
+  "facts": [
+    {
+      "value": "47,000 t",
+      "label": "of CO2 sold in advance",
+      "source": 1
+    },
+    {
+      "value": "$30.6M",
+      "label": "contract with the Frontier buyers",
+      "source": 1
+    },
+    {
+      "value": "€14.5M",
+      "label": "raised in 2024",
+      "source": 0
+    }
+  ],
+  "today": "CO2 removal sold before the big plant is built.",
+  "next": "Planned to deliver from its first commercial plant in Alberta, Canada, from 2027.",
+  "timeline": [
+    {
+      "date": "2025-02",
+      "text": "Signs the Frontier contract",
+      "source": 1
+    },
+    {
+      "date": "2024-09",
+      "text": "Raises €14.5 million",
+      "source": 0
+    },
+    {
+      "date": "2022",
+      "text": "Founded as Carbon Atlantis",
+      "source": 0
+    }
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://phlair.com"
+    }
+  ],
+  "offset": [
+    0,
+    0
+  ],
+  "founded": 2022
 }

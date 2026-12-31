@@ -592,6 +592,365 @@ const SCENES: Record<string, Build> = {
       hands[1].rotation.z = -t * 0.02
     })
   },
+  reverion: (g, animate) => {
+    // Biogas becomes power. When the sun makes too much power, the same machine runs backwards and makes gas.
+    g.add(box(200, 3, 200, '#8fc07a'), box(120, 1.5, 84, '#d6dde2', 34, 3, 34))
+    const domes = [[-58, -48, 40], [30, -56, 32]].map(([x, z, r]) => {
+      g.add(tube(r, r, 22, '#3f7d57', x, 3, z), tube(r + 1.5, r + 1.5, 3, '#ffffff', x, 24, z))
+      const d = mesh(new SphereGeometry(r, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2), '#e9efe6', x, 26, z)
+      g.add(d)
+      return d
+    })
+    const cow = (x: number, z: number, turn: number) => {
+      const c = new Group()
+      c.add(box(18, 10, 9, '#ffffff', 0, 7, 0), box(6, 6, 9.4, DARK, 3, 11, 0), box(5, 5, 9.4, DARK, -6, 8, 0), box(7, 7, 6, '#ffffff', 12, 12, 0), box(2.5, 4, 6.2, '#e8b7a5', 16, 12, 0))
+      for (const k of [-7, 7]) for (const e of [-3, 3]) c.add(box(2, 7, 2, DARK, k, 0, e))
+      g.add(at(c, x, 3, z, turn))
+    }
+    cow(-78, 40, 0.4)
+    cow(-62, 74, -0.6)
+    cow(-86, 84, 1.2)
+    // The container with its stack of fuel cells.
+    g.add(box(92, 34, 34, '#ffffff', 34, 4, 22), box(93, 4, 35, GREEN, 34, 34, 22), box(58, 24, 2, DARK, 26, 9, 39))
+    const cells = Array.from({ length: 12 }, (_, i) => {
+      const c = mesh(new BoxGeometry(3, 20, 2), ORANGE, 0.5 + i * 4.7, 21, 40.5, 1.02)
+      g.add(c)
+      return c
+    })
+    const pipe = new Path((t, v) => v.set(-34 + t * 24, 12 + Math.sin(t * Math.PI) * 5, -30 + t * 52))
+    g.add(mesh(new TubeGeometry(pipe, 24, 3.4, 10), '#f2f5f7'))
+    // Power line to a house, and the sun that turns the flow around.
+    for (const x of [92, 60]) g.add(box(2.4, 58, 2.4, WOOD, x, 3, x === 92 ? 24 : 84), box(16, 2, 2, WOOD, x, 54, x === 92 ? 24 : 84))
+    g.add(box(34, 20, 26, '#fff3d6', 24, 3, 82), mesh(new ConeGeometry(27, 15, 4).rotateY(Math.PI / 4), '#c5533a', 24, 30.5, 82))
+    const windows = [-9, 9].map((k) => box(8, 8, 1, YELLOW, 24 + k, 9, 95.4))
+    windows.forEach((w) => (w.material = mat(YELLOW, 1.02)))
+    g.add(...windows)
+    const wire = new Path((t, v) => (t < 0.4 ? v.set(80 + t * 30, 40 + t * 36, 22 + t * 5) : t < 0.75 ? v.set(92 - ((t - 0.4) / 0.35) * 32, 54.4 - Math.sin(((t - 0.4) / 0.35) * Math.PI) * 7, 24 + ((t - 0.4) / 0.35) * 60) : v.set(60 - ((t - 0.75) / 0.25) * 28, 54.4 - ((t - 0.75) / 0.25) * 22, 84)))
+    g.add(mesh(new TubeGeometry(wire, 50, 0.8, 5), DARK))
+    const sun = mesh(new SphereGeometry(15, 20, 14), YELLOW, 70, 130, -60, 1.02)
+    g.add(sun)
+    const bolts = Array.from({ length: 6 }, () => mesh(new SphereGeometry(3, 10, 8), YELLOW, 0, 0, 0, 1.02))
+    const gas = Array.from({ length: 5 }, () => mesh(new SphereGeometry(4.4, 12, 10), '#57c785', 0, 0, 0, 1.02))
+    g.add(...bolts, ...gas)
+    const v = new Vector3()
+    let flow = 0
+    let last = 0
+    animate((t) => {
+      const back = Math.max(-1, Math.min(1, Math.sin(t * 0.42) * 3))
+      const step = Math.min(0.1, Math.max(0, t - last))
+      last = t
+      flow -= back * step * 0.3
+      const wrap = (n: number) => ((n % 1) + 1) % 1
+      bolts.forEach((b, i) => b.position.copy(wire.getPoint(wrap(flow + i / 6), v)))
+      gas.forEach((b, i) => b.position.copy(pipe.getPoint(wrap(flow + i / 5), v)).setY(v.y + 6))
+      sun.scale.setScalar(Math.max(0.01, 0.5 + back * 0.5))
+      sun.position.y = 100 + back * 34
+      cells.forEach((c, i) => (c.scale.y = 0.72 + Math.sin(t * 5 + i * 0.6 * (back > 0 ? 1 : -1)) * 0.24))
+      domes.forEach((d) => (d.scale.y = 0.62 + (Math.sin(t * 0.42 - 1.2) + 1) * 0.16))
+      windows.forEach((w) => (w.visible = back < 0.4))
+    })
+  },
+
+  'plim-robotics': (g, animate) => {
+    // A living room. The robot brings tea.
+    g.add(box(176, 4, 150, WOOD, 0, 0, -8), box(176, 92, 5, '#dcebf2', 0, 4, -84), box(5, 92, 150, '#eaf3f7', 88, 4, -8))
+    g.add(tube(56, 56, 1.4, '#e98f6f', 6, 4, 4), tube(44, 44, 1.6, '#fff3d6', 6, 4, 4))
+    g.add(box(44, 36, 2, '#8fd0ee', 22, 44, -81), box(2, 36, 3, '#ffffff', 22, 44, -80.4), box(48, 3, 4, '#ffffff', 22, 41, -80))
+    g.add(box(26, 20, 2, YELLOW, -40, 56, -81), box(18, 12, 2.4, BLUE, -40, 60, -81))
+    // Armchair, and the woman in it.
+    const chair = new Group()
+    chair.add(box(44, 15, 40, GREEN, 0, 3, 0), box(44, 46, 11, GREEN, 0, 3, -18), box(9, 27, 40, GREEN, -21, 3, 0), box(9, 27, 40, GREEN, 21, 3, 0))
+    const lady = new Group()
+    lady.add(box(20, 24, 13, PINK, 0, 18, -5), box(7, 7, 24, '#4c5f8a', -5, 18, 8), box(7, 7, 24, '#4c5f8a', 5, 18, 8), box(6, 17, 6, '#4c5f8a', -5, 3, 19), box(6, 17, 6, '#4c5f8a', 5, 3, 19))
+    const face = new Group()
+    face.position.set(0, 50, -4)
+    face.add(ball(8, '#f0c7a4'), ball(8.6, '#e4e8ec', 0, 2.5, -2), ball(4, '#e4e8ec', 0, 11, -3), box(4, 3.4, 1, DARK, -3.6, -1, 7.4), box(4, 3.4, 1, DARK, 3.6, -1, 7.4))
+    lady.add(face)
+    const hand = new Group()
+    hand.position.set(12, 40, -3)
+    hand.add(box(5, 5, 20, PINK, 0, -3, 8), ball(3.4, '#f0c7a4', 0, 0, 20))
+    lady.add(hand)
+    chair.add(lady)
+    g.add(at(chair, -34, 4, -44, 0.2))
+    g.add(tube(2, 2, 66, DARK, -74, 4, -66), tube(9, 17, 17, YELLOW, -74, 66, -66), tube(9, 9, 2, DARK, -74, 4, -66))
+    g.add(tube(13, 10, 14, '#c5533a', 72, 4, -66), ball(17, GREEN, 72, 32, -66), ball(12, '#23794a', 62, 44, -62), ball(11, GREEN, 81, 46, -68))
+    // The robot: a wheeled base, a slim body and two arms with a tray.
+    const bot = new Group()
+    bot.add(tube(17, 19, 10, DARK, 0, 1, 0), tube(8, 14, 26, LIGHT, 0, 11, 0), box(26, 26, 15, '#ffffff', 0, 36, 0), box(16, 3, 1, BLUE, 0, 48, 8), tube(4, 4, 5, DARK, 0, 61, 0))
+    const head = new Group()
+    head.position.y = 75
+    head.add(ball(11, '#ffffff'), box(17, 9, 4, DARK, 0, -4.5, 8))
+    const eyes = [-4, 4].map((k) => mesh(new SphereGeometry(1.7, 10, 8), '#6fe0ff', k, 0.5, 10.4, 1.02))
+    head.add(...eyes)
+    bot.add(head)
+    for (const k of [-1, 1]) bot.add(ball(5, DARK, k * 17, 57, 0), box(6, 17, 6, LIGHT, k * 17, 39, 0), box(5, 5, 23, LIGHT, k * 14, 36, 12))
+    const tray = new Group()
+    tray.position.set(0, 41, 26)
+    tray.add(box(36, 2, 18, WOOD), tube(5, 4, 7, BLUE, -8, 2, 0), ball(6, '#ffffff', 8, 7, 0), box(4, 2, 2, '#ffffff', 15, 7, 0))
+    bot.add(tray)
+    g.add(bot)
+    const steam = [0, 1, 2].map(() => ball(2, '#ffffff'))
+    tray.add(...steam)
+    animate((t) => {
+      const u = (Math.sin(t * 0.45 - 1.2) + 1) / 2
+      const e = u * u * (3 - 2 * u)
+      bot.position.set(62 - e * 40, 5.6, 40 - e * 46)
+      bot.rotation.y = -1.35 - 0.5 * (1 - e)
+      head.rotation.set(0.06 * Math.sin(t * 1.4), Math.sin(t * 0.6) * 0.3, Math.sin(t * 0.9) * 0.09)
+      eyes.forEach((o) => (o.scale.y = t % 3.4 < 0.14 ? 0.15 : 1))
+      hand.rotation.x = -0.25 - e * 0.35 + Math.sin(t * 5) * 0.08 * (1 - e)
+      face.rotation.y = 0.25 * Math.sin(t * 0.45)
+      steam.forEach((m, i) => {
+        const w = (t * 0.5 + i / 3) % 1
+        m.position.set(-8 + Math.sin(t * 2 + i * 2) * 1.6, 11 + w * 17, 0)
+        m.scale.setScalar(Math.sin(w * Math.PI) + 0.01)
+      })
+    })
+  },
+
+  tubulis: (g, animate) => {
+    hall(g, 180, 42, 44, '#e9e2f2')
+    // Antibodies carry a drug to a cancer cell and let go of it only there.
+    const cell = new Group()
+    cell.position.set(0, 50, 30)
+    cell.add(ball(33, '#8d5fb0'))
+    for (let i = 0; i < 26; i++) {
+      const y = 1 - (i + 0.5) / 13
+      const r = Math.sqrt(1 - y * y)
+      const a = i * 2.4
+      cell.add(ball(8.5 + (i % 3) * 1.6, i % 4 ? '#9b6cc0' : '#7d4fa0', r * Math.cos(a) * 30, y * 30, r * Math.sin(a) * 30))
+    }
+    g.add(cell, tube(26, 32, 5, DARK, 0, 0, 30), tube(2.4, 2.4, 18, DARK, 0, 3, 30))
+    const up = new Vector3(0, 1, 0)
+    const antibodies = Array.from({ length: 9 }, (_, i) => {
+      const y = [0.15, 0.6, -0.12][i % 3]
+      const a = i * 2.4 + 0.5
+      const dir = new Vector3(Math.cos(a) * Math.sqrt(1 - y * y), y, Math.sin(a) * Math.sqrt(1 - y * y))
+      const b = new Group()
+      const stem = mesh(new CylinderGeometry(2.4, 2.4, 14, 10), BLUE, 0, 15, 0)
+      b.add(stem)
+      for (const k of [-1, 1]) {
+        const f = mesh(new CylinderGeometry(2.4, 2.4, 14, 10), BLUE, k * 5, 4, 0)
+        f.rotation.z = k * 0.75
+        const cap = mesh(new CylinderGeometry(2.8, 2.8, 5, 10), '#66b6e8', k * 9.4, -0.6, 0)
+        cap.rotation.z = k * 0.75
+        b.add(f, cap)
+      }
+      const drugs = [-1, 1].map((k) => mesh(new SphereGeometry(3.4, 12, 10), ORANGE, k * 4.6, 17, 0, 1.02))
+      b.add(...drugs)
+      b.quaternion.setFromUnitVectors(up, dir)
+      g.add(b)
+      return { b, dir, drugs }
+    })
+    animate((t) => {
+      const u = (t / 11) % 1
+      let hurt = 0
+      antibodies.forEach(({ b, dir, drugs }, i) => {
+        const v = Math.min(1, Math.max(0, (u - i * 0.035) / 0.3))
+        const e = 1 - (1 - v) ** 3
+        const give = Math.min(1, Math.max(0, (u - 0.36 - i * 0.03) / 0.14))
+        hurt += give / 9
+        const shrink = u > 0.94 ? (1 - u) / 0.06 : Math.min(1, v * 6)
+        b.position.copy(cell.position).addScaledVector(dir, 41 + (1 - e) * 52)
+        b.scale.setScalar(Math.max(0.001, shrink))
+        drugs.forEach((d, k) => {
+          d.position.set((k ? 1 : -1) * 4.6 * (1 - give), 17 - give * 34, 0)
+          d.visible = give < 1
+        })
+      })
+      const grow = u > 0.94 ? (u - 0.94) / 0.06 : 0
+      cell.scale.setScalar(1 - hurt * 0.5 + grow * 0.5 * hurt + Math.sin(t * 2) * 0.012)
+      cell.rotation.y = t * 0.06
+    })
+  },
+
+  planqc: (g, animate) => {
+    hall(g, 180, 42, 44, '#dfe3f5')
+    // Beams of light cross and form an egg carton. One atom sits in every hollow.
+    g.add(box(150, 12, 132, '#2a3947', 0, 0, 30))
+    const N = 6
+    const S = 17
+    const n = 48
+    const size = N * S
+    const pos: number[] = []
+    const idx: number[] = []
+    for (let i = 0; i <= n; i++)
+      for (let j = 0; j <= n; j++) {
+        const x = (i / n - 0.5) * size
+        const z = (j / n - 0.5) * size
+        pos.push(x, 38 - 9 * Math.sin((x / S) * Math.PI) ** 2 * Math.sin((z / S) * Math.PI) ** 2, z)
+        if (i < n && j < n) {
+          const p = i * (n + 1) + j
+          idx.push(p, p + 1, p + n + 1, p + n + 1, p + 1, p + n + 2)
+        }
+      }
+    const geo = new BufferGeometry()
+    geo.setAttribute('position', new BufferAttribute(new Float32Array(pos), 3))
+    geo.setIndex(idx)
+    geo.computeVertexNormals()
+    const light = new Mesh(geo, mat('#7b6fe0', 1.01, DoubleSide))
+    light.position.z = 30
+    g.add(light)
+    for (const [x, z, turn] of [[-66, 30, 0], [66, 30, Math.PI], [0, -30, -Math.PI / 2], [0, 90, Math.PI / 2]]) {
+      const l = new Group()
+      l.add(box(16, 18, 26, '#ffffff', -4, 0, 0), box(16.4, 4, 26.4, '#7b6fe0', -4, 9, 0), mesh(new CylinderGeometry(5, 6, 7, 18).rotateZ(-Math.PI / 2), DARK, 7, 12, 0))
+      g.add(at(l, x, 12, z, turn))
+    }
+    const atoms: Mesh[] = []
+    for (let i = 0; i < N; i++)
+      for (let j = 0; j < N; j++) {
+        const a = mesh(new SphereGeometry(4.6, 14, 12), '#ffffff', (i - (N - 1) / 2) * S, 38, 30 + (j - (N - 1) / 2) * S, 1.02)
+        atoms.push(a)
+        g.add(a)
+      }
+    const paints = ['#ff5fa8', '#ffd23f', '#5fe3ff', '#ffffff'].map((c) => mat(c, 1.02))
+    const pair = [0, 1, 2].map(() => {
+      const m = mesh(new CylinderGeometry(1.3, 1.3, S, 8), '#ff5fa8', 0, 0, 0, 1.02)
+      g.add(m)
+      return m
+    })
+    const read = mesh(new CylinderGeometry(1.2, 1.2, 66, 8), '#ff5fa8', 0, 0, 0, 1.02)
+    g.add(read, box(26, 12, 26, '#ffffff', 0, 108, 30), box(5, 118, 5, '#5d6f86', -34, 0, -26), box(5, 5, 60, '#5d6f86', -34, 114, 4), box(40, 5, 5, '#5d6f86', -16, 114, 32))
+    animate((t) => {
+      const beat = Math.floor(t * 1.4)
+      atoms.forEach((a, k) => {
+        const h = (Math.imul(k + 7, 2654435761) ^ Math.imul(beat, 40503)) >>> 0
+        a.material = h % 5 ? paints[3] : paints[(h >>> 4) % 3]
+        a.position.y = 38 + Math.sin(t * 3 + k * 1.3) * 0.9
+      })
+      // A gate joins two neighbors for a moment.
+      pair.forEach((m, k) => {
+        const h = (Math.imul(beat * 3 + k + 1, 2654435761) >>> 0) / 4294967296
+        const i = Math.floor(h * (N - 1))
+        const j = Math.floor(((h * 97) % 1) * N)
+        const across = (beat + k) % 2 === 0
+        const [p, q] = across ? [i * N + j, (i + 1) * N + j] : [Math.min(j, N - 1) * N + i, Math.min(j, N - 1) * N + i + 1]
+        m.position.copy(atoms[p].position).add(atoms[q].position).multiplyScalar(0.5)
+        m.rotation.set(across ? 0 : Math.PI / 2, 0, across ? Math.PI / 2 : 0)
+        atoms[p].material = atoms[q].material = paints[0]
+      })
+      const target = atoms[(beat * 11) % atoms.length].position
+      read.position.set(target.x / 2, 75, 30 + (target.z - 30) / 2)
+      read.scale.y = Math.hypot(target.x, 68, target.z - 30) / 66
+      read.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), new Vector3(-target.x, 68, 30 - target.z).normalize())
+      read.visible = (t * 1.4) % 1 < 0.55
+    })
+  },
+
+  'marvel-fusion': (g, animate) => {
+    hall(g, 196, 44, 46, '#e4def2')
+    // Many lasers hit one tiny target at the same instant.
+    const mid = new Vector3(0, 52, 34)
+    g.add(tube(46, 50, 8, '#5d6f86', 0, 0, 34), tube(8, 16, 20, DARK, 0, 6, 34))
+    for (const [r, x, y] of [[33, 0, 0], [33, Math.PI / 2, 0], [33, 0, Math.PI / 2], [33, 0, Math.PI / 4], [33, 0, -Math.PI / 4]]) {
+      const ring = mesh(new TorusGeometry(r, 2.2, 8, 48), '#aab8c4', mid.x, mid.y, mid.z)
+      ring.rotation.set(x, y, 0)
+      g.add(ring)
+    }
+    const up = new Vector3(0, 1, 0)
+    const beams: Mesh[] = []
+    for (let i = 0; i < 10; i++) {
+      const a = (i / 10) * Math.PI * 2 + 0.31
+      const high = i % 2 ? 78 : 26
+      const from = new Vector3(Math.cos(a) * 84, high, 34 + Math.sin(a) * 56)
+      const gun = new Group()
+      gun.add(mesh(new CylinderGeometry(6, 6, 27, 16), '#ffffff'), mesh(new CylinderGeometry(6.4, 6.4, 5, 16), PINK, 0, 6, 0), mesh(new CylinderGeometry(4, 5.4, 5, 16), DARK, 0, 15, 0))
+      const dir = mid.clone().sub(from)
+      gun.position.copy(from)
+      gun.quaternion.setFromUnitVectors(up, dir.clone().normalize())
+      g.add(gun, box(4, high - 4, 4, '#5d6f86', from.x, 0, from.z))
+      const beam = mesh(new CylinderGeometry(1.5, 2.6, dir.length() - 17, 8), '#ff3fa0', 0, 0, 0, 1.02)
+      beam.position.copy(from).addScaledVector(dir.normalize(), (beam.geometry as CylinderGeometry).parameters.height / 2 + 17)
+      beam.quaternion.copy(gun.quaternion)
+      beam.castShadow = false
+      beams.push(beam)
+      g.add(beam)
+    }
+    const pellet = mesh(new SphereGeometry(3.4, 14, 12), GOLD, 0, 0, 34, 1.02)
+    const flash = mesh(new SphereGeometry(10, 20, 16), '#fff3b0', mid.x, mid.y, mid.z, 1.02)
+    const wave = mesh(new TorusGeometry(14, 1.6, 8, 44).rotateX(Math.PI / 2), YELLOW, mid.x, mid.y, mid.z, 1.02)
+    const sparks = Array.from({ length: 12 }, () => mesh(new SphereGeometry(1.8, 8, 6), YELLOW, 0, 0, 0, 1.02))
+    g.add(pellet, flash, wave, ...sparks, tube(5, 5, 22, '#ffffff', 0, 96, 34), box(4, 116, 4, '#5d6f86', 0, 0, -12), box(4, 4, 48, '#5d6f86', 0, 116, 12))
+    animate((t) => {
+      const u = (t % 3) / 3
+      const fall = Math.min(1, u / 0.45)
+      pellet.visible = u < 0.52
+      pellet.position.y = 96 - 44 * fall * fall
+      const shot = u > 0.45 && u < 0.56
+      beams.forEach((b) => (b.visible = shot))
+      const v = Math.min(1, Math.max(0, (u - 0.5) / 0.32))
+      flash.visible = v > 0 && v < 1
+      flash.scale.setScalar(0.3 + Math.sin(Math.min(1, v * 1.6) * Math.PI) * 1.7)
+      wave.visible = flash.visible
+      wave.scale.setScalar(0.4 + v * 1.9)
+      sparks.forEach((s, i) => {
+        const y = 1 - (i + 0.5) / 6
+        const r = Math.sqrt(1 - y * y)
+        s.visible = flash.visible
+        s.position.set(mid.x + Math.cos(i * 2.4) * r * v * 58, mid.y + y * v * 46, mid.z + Math.sin(i * 2.4) * r * v * 58)
+        s.scale.setScalar(1.2 - v)
+      })
+    })
+  },
+
+  phlair: (g, animate) => {
+    // Fans pull in air. CO2 stays behind and goes into the ground.
+    g.add(box(200, 3, 200, '#8fc07a'), box(178, 3, 66, '#d6dde2', 0, 2, -30))
+    g.add(box(150, 70, 30, '#ffffff', -8, 5, -44), box(154, 5, 34, GREEN, -8, 74, -44))
+    const fans = [0, 1, 2, 3, 4, 5].map((i) => {
+      const x = -56 + (i % 3) * 48
+      const y = i < 3 ? 57 : 24
+      g.add(mesh(new CylinderGeometry(15.5, 15.5, 3, 32).rotateX(Math.PI / 2), DARK, x, y, -28.5), mesh(new TorusGeometry(15.5, 1.8, 8, 36), '#c9d5dc', x, y, -27))
+      const f = new Group()
+      f.position.set(x, y, -26)
+      for (let k = 0; k < 5; k++) {
+        const b = mesh(new BoxGeometry(5.4, 13, 1), '#cfe9f7', 0, 7.5, 0)
+        b.rotation.y = 0.5
+        const p = new Group()
+        p.rotation.z = (k / 5) * Math.PI * 2
+        p.add(b)
+        f.add(p)
+      }
+      f.add(ball(3, BLUE, 0, 0, 1))
+      g.add(f)
+      return f
+    })
+    const air = Array.from({ length: 26 }, (_, i) => (i % 3 ? ball(2.2, '#ffffff') : ball(3.2, DARK)))
+    g.add(...air)
+    // Solar panels in front, the well at the side.
+    for (let r = 0; r < 2; r++)
+      for (let i = 0; i < 4; i++) {
+        const p = box(29, 1.6, 20, BLUE, -74 + i * 34, 12, 40 + r * 34)
+        p.rotation.x = 0.5
+        const line = box(29.4, 1.8, 1, '#cfe6f5', -74 + i * 34, 12, 40 + r * 34)
+        line.rotation.x = 0.5
+        g.add(p, line, box(2, 11, 2, DARK, -74 + i * 34, 2, 40 + r * 34))
+      }
+    const pipe = new Path((t, v) => (t < 0.45 ? v.set(66 + t * 42, 14, -44 + t * 4) : v.set(85, 14, -42 + ((t - 0.45) / 0.55) * 66)))
+    g.add(mesh(new TubeGeometry(pipe, 44, 4, 12), ORANGE), tube(12, 14, 8, DARK, 85, 2, 28), tube(5, 5, 26, ORANGE, 85, 4, 28), mesh(new TorusGeometry(8, 1.6, 8, 24).rotateX(Math.PI / 2), YELLOW, 85, 32, 28))
+    const lumps = Array.from({ length: 6 }, () => ball(4.8, DARK))
+    g.add(...lumps)
+    animate((t) => {
+      fans.forEach((f, i) => (f.rotation.z = -t * (2.6 + (i % 2) * 0.5)))
+      air.forEach((a, i) => {
+        const dark = i % 3 === 0
+        const u = (t * 0.17 + i * 0.618) % 1
+        const k = i % 6
+        const x = -56 + (k % 3) * 48
+        const y = k < 3 ? 57 : 24
+        const spread = (1 - u) * (1 - u)
+        // Clean air passes over the top, CO2 ends at the filter.
+        a.position.set(x + Math.sin(i * 2.4) * 26 * spread, y + Math.cos(i * 1.7) * 13 * spread + 4 * spread, -26 + (1 - u) * 104)
+        a.scale.setScalar(Math.min(1, u * 5, (1 - u) * 7) * (dark ? 1.1 : 1) + 0.001)
+      })
+      lumps.forEach((l, i) => {
+        const u = (t * 0.12 + i / 6) % 1
+        if (u < 0.8) pipe.getPoint(u / 0.8, l.position)
+        l.position.y = u < 0.8 ? 21 : 34 - ((u - 0.8) / 0.2) * 40
+        if (u >= 0.8) l.position.set(85, l.position.y, 28)
+      })
+    })
+  },
 }
 
 export const hasScene = (id: string) => id in SCENES
