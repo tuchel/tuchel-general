@@ -2,7 +2,7 @@
   "id": "quantumdiamonds",
   "name": "QuantumDiamonds",
   "sector": "quantum",
-  "depth": "light",
+  "depth": "scene",
   "hover": "Finds faults in computer chips with diamond sensors.",
   "address": "St.-Martin-Straße 76, 81541 München",
   "at": [
@@ -14,6 +14,14 @@
   "stage": "Equity round",
   "sources": [
     {
+      "title": "The Next Web, funding",
+      "url": "https://thenextweb.com/news/quantumdiamonds-91m-eu-chips-act-inspection"
+    },
+    {
+      "title": "The Quantum Insider, plant in Munich",
+      "url": "https://thequantuminsider.com/2025/12/15/qd-plans-e152-million-investment-in-next-gen-quantum-based-chip-inspection-facility-in-munich-germany/"
+    },
+    {
       "title": "Company website",
       "url": "https://www.qd-st.com/legal/imprint"
     },
@@ -22,7 +30,7 @@
       "url": "https://www.munich-startup.de/en/tag/deeptech/"
     }
   ],
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "kit": "diamond",
   "score": 96,
   "ratings": [
@@ -32,5 +40,58 @@
     5
   ],
   "team": "51-250",
-  "teamText": "51 to 100"
+  "teamText": "About 70",
+  "sign": "Sees currents through chips",
+  "telling": "A gap in a diamond, one atom wide, can feel the current inside a chip.",
+  "levels": {
+    "dinner": "A computer chip is a stack of tiny wires, and a broken one is hard to find. QuantumDiamonds holds a lab-grown diamond over the chip. Flaws in the diamond glow differently near a magnetic field, so the current below becomes a picture.",
+    "engineer": "Nitrogen-vacancy centers in diamond sense the magnetic field of the currents below. The QDm.1 turns that into a 3D map of current paths without opening or damaging the chip, including how deep a buried defect lies.",
+    "investor": "Raised €91 million in July 2026: €15 million in equity led by World Fund and €76 million in state aid under the EU Chips Act. It says it works with nine of the ten largest chipmakers."
+  },
+  "facts": [
+    {
+      "value": "€91M",
+      "label": "raised in 2026, of which €76M is state aid",
+      "source": 0
+    },
+    {
+      "value": "9 of 10",
+      "label": "largest chipmakers work with it, by its own count",
+      "source": 0
+    },
+    {
+      "value": "70",
+      "label": "employees in mid-2026",
+      "source": 0
+    }
+  ],
+  "today": "Systems running in Europe, California and Taiwan.",
+  "next": "Planned to open the first part of a €152 million plant in eastern Munich.",
+  "timeline": [
+    {
+      "date": "2026-07",
+      "text": "Raises €91 million, the first startup with Chips Act money for manufacturing",
+      "source": 0
+    },
+    {
+      "date": "2026-04",
+      "text": "First American system starts in Sunnyvale, California",
+      "source": 0
+    },
+    {
+      "date": "2025-12",
+      "text": "Announces a €152 million plant in Munich",
+      "source": 1
+    }
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://www.qd-st.com"
+    }
+  ],
+  "offset": [
+    -20,
+    -30
+  ]
 }
