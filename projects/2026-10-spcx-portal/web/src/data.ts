@@ -299,6 +299,7 @@ const CLOSES = `
 2026-12-28 154.47
 2026-12-29 154.50
 2026-12-30 151.00
+2026-12-31 152.34
 `;
 
 /** `intraday` marks a price taken during the session, before the close. */
@@ -308,7 +309,6 @@ export const PRICES: Close[] = [
     const [date, close] = l.split(' ');
     return { date, close: Number(close) };
   }),
-  { date: '2026-12-31', close: 149.73, intraday: '11:59 AM ET' },
 ];
 
 export type TargetPoint = {
